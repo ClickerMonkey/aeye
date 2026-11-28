@@ -101,6 +101,20 @@ function isNumericStrictPreference(strict: boolean | number | undefined): boolea
 }
 
 /**
+ * Chat request settings a model may not accept, which a request can do without: each parameter name (as models list
+ * them in `supportedParameters`) and the request field that carries it. A model that doesn't list one is still
+ * chosen, and the setting is left out of what it is sent.
+ */
+const SAMPLING: ReadonlyArray<readonly [ModelParameter, 'temperature' | 'topP' | 'frequencyPenalty' | 'presencePenalty' | 'logitBias' | 'seed']> = [
+  ['temperature', 'temperature'],
+  ['topP', 'topP'],
+  ['frequencyPenalty', 'frequencyPenalty'],
+  ['presencePenalty', 'presencePenalty'],
+  ['logitBias', 'logitBias'],
+  ['seed', 'seed'],
+];
+
+/**
  * ChatAPI provides methods for chat completions with automatic model selection.
  * Inherits get() and stream() methods from BaseAPI.
  *
@@ -163,26 +177,11 @@ export class ChatAPI<T extends AIBaseTypes> extends BaseAPI<
     if (request.maxTokens !== undefined) {
       params.add('maxTokens');
     }
-    if (request.temperature !== undefined) {
-      params.add('temperature');
-    }
-    if (request.topP !== undefined) {
-      params.add('topP');
-    }
-    if (request.frequencyPenalty !== undefined) {
-      params.add('frequencyPenalty');
-    }
-    if (request.presencePenalty !== undefined) {
-      params.add('presencePenalty');
-    }
     if (request.stop !== undefined) {
       params.add('stop');
     }
     if (request.logProbabilities !== undefined) {
       params.add('logProbabilities');
-    }
-    if (request.logitBias !== undefined) {
-      params.add('logitBias');
     }
     const output = outputMode(request.responseFormat);
     if (request.responseFormat === 'text' || output) {
@@ -235,6 +234,14 @@ export class ChatAPI<T extends AIBaseTypes> extends BaseAPI<
   protected getOptionalParameters(provided: ModelParameter[], request: Request, forStreaming: boolean): ModelParameter[] {
     const params = new Set<ModelParameter>(provided);
 
+    // Sampling settings are preferences: a model that doesn't take them is still chosen, and they are left out of
+    // what it is sent (`forModel`).
+    for (const [param, field] of SAMPLING) {
+      if (request[field] !== undefined) {
+        params.add(param);
+      }
+    }
+
     if (request.tools?.some(t => isNumericStrictPreference(t.strict))) {
       params.add('toolsStrict');
     }
@@ -261,6 +268,28 @@ export class ChatAPI<T extends AIBaseTypes> extends BaseAPI<
 
   protected getErrorMessage(operation: 'request' | 'stream'): string {
     return operation === 'request' ? 'Chat request failed' : 'Chat streaming failed';
+  }
+
+  /**
+   * The request without the sampling settings the chosen model doesn't accept. A model's `supportedParameters`
+   * (from its provider's model list) says which it takes; one that refuses `temperature` (some reasoning models)
+   * would otherwise fail the whole request, and providers that require every parameter refuse it outright. A model
+   * whose parameters aren't known gets the request unchanged.
+   */
+  protected forModel(request: Request, selected: SelectedModelFor<T>): Request {
+    const supported = selected.model.supportedParameters;
+    if (supported === undefined || supported.size === 0) {
+      return request;
+    }
+    const dropped = SAMPLING.filter(([param, field]) => request[field] !== undefined && !supported.has(param));
+    if (dropped.length === 0) {
+      return request;
+    }
+    const sent: Request = { ...request };
+    for (const [, field] of dropped) {
+      delete sent[field];
+    }
+    return sent;
   }
 
   protected estimateRequestUsage(request: Request, selected: SelectedModelFor<T>): Usage {

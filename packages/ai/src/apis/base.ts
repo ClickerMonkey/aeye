@@ -161,6 +161,9 @@ export abstract class BaseAPI<
       // Run onModelSelected hook
       const finalSelected = (await hooks.onModelSelected?.(fullCtx, request, selected)) || selected;
 
+      // Send only what the chosen model accepts (its `supportedParameters`): optional settings it doesn't list go.
+      request = this.forModel(request, finalSelected);
+
       // Estimate usage
       const estimatedUsage = this.estimateRequestUsage(request, finalSelected);
       const estimatedCost = this.estimateRequestCost(estimatedUsage, finalSelected);
@@ -236,6 +239,9 @@ export abstract class BaseAPI<
       const finalSelected = hooks.onModelSelected
         ? (await hooks.onModelSelected(fullCtx, request, selected)) || selected
         : selected;
+
+      // Send only what the chosen model accepts (its `supportedParameters`): optional settings it doesn't list go.
+      request = this.forModel(request, finalSelected);
 
       // Estimate usage
       const estimatedUsage = this.estimateRequestUsage(request, finalSelected);
@@ -408,6 +414,16 @@ export abstract class BaseAPI<
    */
   protected getOptionalParameters(provided: ModelParameter[], request: TRequest, forStreaming: boolean): ModelParameter[] {
     return [...provided];
+  }
+
+  /**
+   * The request as it is sent to the chosen model. The default sends it unchanged; an API whose requests carry
+   * optional settings a model may not accept (chat's sampling settings) drops the ones the model's
+   * `supportedParameters` doesn't list, so a model that refuses, say, `temperature` still answers. A model whose
+   * parameters aren't known (no `supportedParameters`, or an empty set) gets the request unchanged.
+   */
+  protected forModel(request: TRequest, selected: SelectedModelFor<T>): TRequest {
+    return request;
   }
 
   /**
