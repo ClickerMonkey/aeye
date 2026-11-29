@@ -494,7 +494,7 @@ describe('query: requests, fallback and caching', () => {
   });
 
   it('OpenAI strict: the whole grammar fits one strict schema', () => {
-    const req = profileFor({ id: 'gpt-5', provider: 'openai', capabilities: ['toolsStrict', 'structured'] })
+    const req = profileFor({ id: 'gpt-5', provider: 'openai', schema: { base: 'openai' }, capabilities: ['toolsStrict', 'structured'] })
       .request([{ kind: 'tool', name: 'query_set', schema: QueryModule.result(QuerySchemaValue).bind(catalog, { strict: true }) }]);
     const e = req.get('query_set');
     expect([e.strict, e.adjustments, req.degradations]).toEqual([true, [], []]);

@@ -8,7 +8,7 @@ import * as fs from 'fs/promises';
 import * as path from 'path';
 import * as url from 'url';
 import { convertOpenRouterModel, fetchEndpointMetrics, fetchModels, fetchZDRModels, type OpenRouterMetrics } from '@aeye/openrouter';
-import { writeModelTS } from '../codegen';
+import { writeScraped } from '../scraped';
 
 const __filename = url.fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -107,7 +107,7 @@ export async function scrapeOpenRouter(
 
   // Generate TypeScript file
   const srcDir = path.join(__dirname, '../../src/models');
-  await writeModelTS(modelInfos, 'openrouterModels', path.join(srcDir, 'openrouter.ts'));
+  await writeScraped('openrouter', modelInfos);
   console.log(`✓ Generated TypeScript file: src/models/openrouter.ts`);
 
   console.log('\n✓ OpenRouter scraping complete\n');

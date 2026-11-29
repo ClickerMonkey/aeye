@@ -6,6 +6,7 @@ export * from './schema';
 export * from './module';
 export * from './render';
 export * from './profile';
+export * from './rules';
 export * from './model';
 export * from './request';
 export * from './measure';

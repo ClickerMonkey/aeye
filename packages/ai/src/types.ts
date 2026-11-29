@@ -25,6 +25,7 @@ import type {
   Message,
   Model,
   ModelInput,
+  ModelSchema,
   OptionalParams,
   PromptInput,
   ReasoningEffort,
@@ -278,12 +279,52 @@ export interface ModelInfo<TProvider extends string = string> extends Model {
    *   auto-derived from a successful resolution.
    */
   strictFormat?: ProfileFamily | 'none';
+  /**
+   * The schemas this model reads, as plain data (`@aeye/schema`
+   * `ModelSchema`): a named base (`'anthropic'`, `'openai'`, `'google'`,
+   * `'xai'`, `'ollama'`, `'lenient'`, …) overridden field by field with the
+   * tool-argument and structured-output dialects, their strictness, output
+   * delivery, the enforced constraint keywords and the model's exact limits
+   * (per schema and per request). `@aeye/models` fills it from the scrape
+   * and the measured overrides; `profileFor(model)` reads only this (then
+   * `strictFormat`, then the provider's declared default).
+   *
+   * @example { base: 'anthropic', limits: { requestProperties: 66 }, tools: { limits: { objectProperties: 38 } } }
+   */
+  schema?: ModelSchema;
+  /**
+   * What only one provider reads about this model, under the provider's
+   * name: thinking kind and levels, forced tool choice, caching, media
+   * rules, aliases, extra prices… Each provider package types its own key
+   * (`ModelProviderOptions` is augmented by `@aeye/anthropic`,
+   * `@aeye/google`, …). Providers read these fields and keep no per-model
+   * tables of their own; general request parameters stay in
+   * `supportedParameters`.
+   */
+  providerOptions?: ModelProviderOptions;
   // Reasoning efforts the model accepts, lowest to highest (all when omitted)
   reasoningEfforts?: ReasoningEffort[];
   // ISO date (YYYY-MM-DD) the provider stops serving the model
   retiresAt?: string;
   // Additional provider-specific metadata
   metadata?: Record<string, unknown>;
+}
+
+/**
+ * Per-provider model options (`ModelInfo.providerOptions`), keyed by
+ * provider name. Provider packages add their typed key by augmentation:
+ *
+ * ```ts
+ * declare module '@aeye/ai' {
+ *   interface ModelProviderOptions { anthropic?: AnthropicModelOptions }
+ * }
+ * ```
+ *
+ * Every value is plain, serializable data, so `@aeye/models` can generate
+ * it and an app can override it per model (`modelOverrides`).
+ */
+export interface ModelProviderOptions {
+  [provider: string]: object | undefined;
 }
 
 /**

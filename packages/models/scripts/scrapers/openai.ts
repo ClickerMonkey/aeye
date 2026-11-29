@@ -11,7 +11,8 @@ import * as path from 'path';
 import { fileURLToPath } from 'url';
 import { detectTier, type ModelCapability, type ModelInfo, type ModelParameter, type ModelPricing } from '@aeye/ai';
 import type { ReasoningEffort } from '@aeye/core';
-import { writeModelJSON, writeModelTS } from '../codegen';
+import { writeModelJSON } from '../codegen';
+import { writeScraped } from '../scraped';
 import { amount, bullets, fetchMarkdown, isoDate, reasoningEfforts, section, subsections, tableRows } from './docs';
 
 const DOCS = 'https://developers.openai.com/api/docs';
@@ -235,7 +236,7 @@ export async function scrapeOpenAI(
   console.log(`✓ Parsed ${models.length} models${skipped.length ? `, no docs page for: ${skipped.join(', ')}` : ''}`);
 
   await writeModelJSON(models, path.join(outputDir, 'openai-modelinfo.json'));
-  await writeModelTS(models, 'openaiModels', path.join(__dirname, '../../src/models/openai.ts'));
+  await writeScraped('openai', models);
   console.log('✓ Generated TypeScript file: src/models/openai.ts\n');
 }
 

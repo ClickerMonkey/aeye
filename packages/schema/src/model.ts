@@ -1,53 +1,68 @@
 /**
- * From a model to its profiles. The family and strictness come from the
- * model's own capabilities (`@aeye/models`: `strictFormat`, `'toolsStrict'`,
- * `'structured'`, `'json'`), mirroring `@aeye/ai`'s `resolveStrictFormat` and
- * `buildSchemaBudget`, so a call site never picks a profile by hand.
+ * From a model to its profiles. Everything comes from data on the model:
+ * its `schema` rules (`@aeye/ai` `ModelInfo.schema`, generated into
+ * `@aeye/models`) and its capabilities (`'toolsStrict'`, `'structured'`,
+ * `'json'`). Nothing is chosen by matching the model's id or provider name,
+ * so a call site never picks a profile by hand and a model's own measured
+ * limits reach the planner.
  */
-import { familyProfile, OPENAI_FINETUNED_STRICT, type Profile, type ProfileFamily } from './profile';
+import { familyProfile, type Profile, type ProfileFamily } from './profile';
 import { planRequest, type RenderedRequest, type RequestItem, type RequestOptions } from './request';
+import { getSchemaBase, resolveModelSchema, rulesFamily, sideProfiles, type ModelSchema, type ResolvedModelSchema } from './rules';
 
 /**
  * A model, structurally — `@aeye/ai`'s `ModelInfo` (and `@aeye/models`'
- * entries with `strictSupport` applied) fit as they are.
+ * entries) fit as they are.
  */
 export interface ModelLike {
   readonly id: string;
   readonly provider: string;
-  /** `@aeye/models` `strictSupport` pins this; `'none'` opts out. */
+  /** The model's schema rules (see `rules.ts`). Unset: `strictFormat`, else the provider's defaults, else `lenient`. */
+  readonly schema?: ModelSchema;
+  /**
+   * Shorthand for `schema: { base: strictFormat }` (a base name), read only
+   * when `schema` is unset; `'none'` is `lenient`.
+   */
   readonly strictFormat?: string;
-  /** `'toolsStrict'` → strict tools; `'structured'` → structured output (strict where the family has it). */
+  /** `'toolsStrict'` → strict tools; `'structured'` → strict structured output; `'json'` → non-strict structured output. */
   readonly capabilities?: ReadonlySet<string> | readonly string[];
 }
 
-const PROVIDER_FAMILY: Record<string, ProfileFamily> = {
-  openai: 'openai',
-  anthropic: 'anthropic',
-  google: 'google',
-  gemini: 'google',
-  xai: 'xai',
-  'x-ai': 'xai',
-  ollama: 'ollama',
-};
+/** How `profileFor` reads a model. */
+export interface ProfileForOptions {
+  /** The families a provider can send; a model of another family gets `lenient` rules. */
+  readonly speaks?: ReadonlySet<string>;
+  /** The rules of a model that has none (`schema` and `strictFormat` unset): the provider's declared default. */
+  readonly defaults?: ModelSchema;
+  /** `false` when the provider's API has no structured output without strict (Bedrock Converse): non-strict output goes as prompt text. */
+  readonly nonStrictOutput?: boolean;
+}
 
-/** The family a model's schemas are written for (see `@aeye/ai` `resolveStrictFormat`). */
-export function familyOf(model: ModelLike): ProfileFamily {
-  if (model.strictFormat === 'none') return model.provider === 'ollama' ? 'ollama' : 'lenient';
-  if (model.strictFormat) return PROVIDER_FAMILY[model.strictFormat] ?? model.strictFormat;
-  const id = model.id.replace(/^~/, '');
-  if (model.provider === 'aws') {
-    // Bedrock ids are `[region.]vendor.model`: Claude speaks Anthropic's dialect through Converse.
-    return /(^|\.)anthropic\.claude/.test(id) ? 'anthropic' : 'lenient';
+/** The rules a model's schemas follow: its own, else its `strictFormat`, else the defaults, else `lenient`. */
+export function modelSchemaOf(model: ModelLike, defaults?: ModelSchema): ModelSchema {
+  if (model.schema) return model.schema;
+  const format = model.strictFormat;
+  if (format === 'none') return { base: 'lenient' };
+  if (format) {
+    if (getSchemaBase(format)) return { base: format };
+    // A family registered with `registerProfile` but no base: its own strict and loose profiles
+    const strictProfile = familyProfile(format, true);
+    const strict = strictProfile.id;
+    const loose = strictProfile.loose?.id ?? familyProfile(format, false).id;
+    return { tools: { dialect: strict, loose }, output: { dialect: strict, loose } };
   }
-  const direct = PROVIDER_FAMILY[model.provider];
-  if (direct) return direct;
-  // Routers (OpenRouter and the like) pass the schema through to the
-  // upstream family named by the id prefix. Open-weight models under a vendor
-  // prefix are served by third-party hosts with their own rules
-  // (`@aeye/models` strictSupport pins them to 'none').
-  if (/^(openai\/gpt-oss|google\/gemma)/.test(id)) return 'lenient';
-  const slash = id.indexOf('/');
-  return slash > 0 ? PROVIDER_FAMILY[id.slice(0, slash)] ?? 'lenient' : 'lenient';
+  return defaults ?? { base: 'lenient' };
+}
+
+/** A model's rules with their base chain merged in; `lenient` when the provider doesn't speak their family. */
+export function rulesFor(model: ModelLike, opts: ProfileForOptions = {}): ResolvedModelSchema {
+  const rules = resolveModelSchema(modelSchemaOf(model, opts.defaults));
+  return opts.speaks && !opts.speaks.has(rulesFamily(rules)) ? resolveModelSchema({ base: 'lenient' }) : rules;
+}
+
+/** The family a model's schemas are written for, from its rules. */
+export function familyOf(model: ModelLike, opts: ProfileForOptions = {}): ProfileFamily {
+  return rulesFamily(rulesFor(model, opts));
 }
 
 function has(caps: ModelLike['capabilities'], cap: string): boolean {
@@ -84,35 +99,26 @@ export class ModelProfile {
 }
 
 /**
- * The profiles for a model, from its capabilities (`@aeye/models`):
+ * The profiles for a model, from its data alone:
  *
- * - the family comes from `strictFormat`, else the provider, else the
- *   `vendor/` id prefix (OpenRouter passes schemas through to the upstream);
- * - tools are strict when the model has `'toolsStrict'`, except xAI, whose
- *   tools are always strict;
- * - output is strict structured output when the model has `'structured'`;
- *   with neither `'structured'` nor a family that offers non-strict output,
- *   the schema is delivered as prompt text;
- * - OpenAI fine-tunes (`ft:` ids) get the stripped fine-tune dialect;
- * - `speaks` limits the families a provider can send (others are LENIENT).
+ * - the rules are `model.schema` (a named base overridden field by field),
+ *   else `strictFormat`, else `opts.defaults` (the provider's), else `lenient`;
+ * - tools are strict when the rules say so (`tools.strict`), else when the
+ *   model has `'toolsStrict'`; output when `output.strict`, else `'structured'`;
+ * - each side is written with its rules' strict or loose dialect, with the
+ *   model's own limits (per schema and per request) applied;
+ * - output that isn't strict is delivered as the rules say (`delivery`),
+ *   else as prompt text when the strict output is always compiled, the
+ *   provider has no non-strict output, or the model has no `'json'`;
+ * - `speaks` limits the families a provider can send (others are `lenient`).
  */
-export function profileFor(model: ModelLike, opts: { speaks?: ReadonlySet<string> } = {}): ModelProfile {
-  let family = familyOf(model);
-  if (opts.speaks && !opts.speaks.has(family)) family = 'lenient';
-  const toolsStrict = family === 'xai' || has(model.capabilities, 'toolsStrict');
-  const structured = has(model.capabilities, 'structured');
-  const finetuned = family === 'openai' && /(^|\/)ft:/.test(model.id);
-  const pick = (strict: boolean): Profile =>
-    finetuned && strict ? OPENAI_FINETUNED_STRICT : familyProfile(family, strict);
-  const tool = pick(toolsStrict);
-  // A family whose output grammar has its own limits renders output with its own profile
-  const strictOutput = pick(true);
-  const output = structured ? strictOutput.output ?? strictOutput : pick(false);
-  // Bedrock's Converse has no non-strict json_schema (packages/aws), and a
-  // model with no structured output at all gets the schema as prompt text.
-  const delivery = !structured && (model.provider === 'aws' || output.alwaysStrictOutput || familyProfile(family, true).alwaysStrictOutput || !has(model.capabilities, 'json'))
-    ? 'prompt'
-    : 'structured';
-  return new ModelProfile(tool, output, delivery);
+export function profileFor(model: ModelLike, opts: ProfileForOptions = {}): ModelProfile {
+  const rules = rulesFor(model, opts);
+  const tools = sideProfiles(rules, 'tools');
+  const output = sideProfiles(rules, 'output');
+  const toolsStrict = rules.tools.strict ?? has(model.capabilities, 'toolsStrict');
+  const outputStrict = rules.output.strict ?? has(model.capabilities, 'structured');
+  const delivery = outputStrict ? 'structured'
+    : rules.delivery ?? (opts.nonStrictOutput === false || output.strict.alwaysStrictOutput || !has(model.capabilities, 'json') ? 'prompt' : 'structured');
+  return new ModelProfile(toolsStrict ? tools.strict : tools.loose, outputStrict ? output.strict : output.loose, delivery);
 }
-

@@ -1,5 +1,5 @@
-import { MessageContentType, ModelInput, OutputModality, REASONING_EFFORTS, ReasoningEffort } from "@aeye/core";
-import { ModelCapability, ModelInfo } from "./types";
+import { MessageContentType, ModelInput, OutputModality, REASONING_EFFORTS, ReasoningEffort, Request } from "@aeye/core";
+import { ModelCapability, ModelInfo, ModelParameter, ModelProviderOptions } from "./types";
 
 /**
  * The capability a model needs to read each kind of message content.
@@ -54,4 +54,99 @@ export function clampReasoningEffort(effort: ReasoningEffort, accepted?: readonl
   const candidates = effort === 'none' || !reasoning.length ? accepted : reasoning;
   const distance = (e: ReasoningEffort) => Math.abs(REASONING_EFFORTS.indexOf(e) - REASONING_EFFORTS.indexOf(effort));
   return candidates.reduce((best, e) => distance(e) < distance(best) ? e : best);
+}
+
+// ============================================================================
+// Model data: supported parameters, provider options, merging
+// ============================================================================
+
+/**
+ * The optional request settings a model may not take, and the
+ * `supportedParameters` entry that says it does. A model whose
+ * `supportedParameters` doesn't list one is never sent it.
+ */
+export const OPTIONAL_REQUEST_PARAMETERS: ReadonlyArray<readonly [ModelParameter, keyof Request]> = [
+  ['temperature', 'temperature'],
+  ['topP', 'topP'],
+  ['frequencyPenalty', 'frequencyPenalty'],
+  ['presencePenalty', 'presencePenalty'],
+  ['logitBias', 'logitBias'],
+  ['seed', 'seed'],
+  ['stop', 'stop'],
+  ['logProbabilities', 'logProbabilities'],
+  ['reason', 'reason'],
+  ['verbosity', 'verbosity'],
+  ['serviceTier', 'serviceTier'],
+];
+
+/**
+ * A request without the optional settings the model doesn't take (by its
+ * `supportedParameters`; see {@link OPTIONAL_REQUEST_PARAMETERS}), and the
+ * names of those dropped. A model whose parameters aren't known (no
+ * `supportedParameters`, or an empty set) gets the request unchanged. The
+ * AI layer applies it to every chat request (`forModel`) and providers
+ * apply it again on the wire, so a provider called directly with a
+ * `ModelInfo` is held to the same data.
+ */
+export function supportedRequest<R extends Partial<Request>>(request: R, model: Pick<ModelInfo, 'supportedParameters'> | undefined): { request: R; dropped: ModelParameter[] } {
+  const supported = model?.supportedParameters;
+  if (!supported || supported.size === 0) {
+    return { request, dropped: [] };
+  }
+  const dropped = OPTIONAL_REQUEST_PARAMETERS.filter(([param, field]) => request[field] !== undefined && !supported.has(param));
+  if (dropped.length === 0) {
+    return { request, dropped: [] };
+  }
+  const sent = { ...request };
+  for (const [, field] of dropped) {
+    delete sent[field];
+  }
+  return { request: sent, dropped: dropped.map(([param]) => param) };
+}
+
+/**
+ * A model's options for one provider (`ModelInfo.providerOptions[name]`),
+ * typed by the provider's `ModelProviderOptions` key.
+ */
+export function providerOptionsOf<K extends keyof ModelProviderOptions & string>(model: Pick<ModelInfo, 'providerOptions'> | undefined, provider: K): NonNullable<ModelProviderOptions[K]> | undefined {
+  return model?.providerOptions?.[provider] as NonNullable<ModelProviderOptions[K]> | undefined;
+}
+
+function isPlainObject(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null && !Array.isArray(value) && !(value instanceof Set) && !(value instanceof Map) && Object.getPrototypeOf(value) === Object.prototype;
+}
+
+/**
+ * Deep merge of plain data (`providerOptions`, `schema`, metadata): objects
+ * merge key by key, `over` wins; arrays, sets and other values replace; an
+ * `undefined` in `over` leaves the base value.
+ */
+export function mergeData<T>(base: T, over: unknown): T {
+  if (over === undefined) return base;
+  if (!isPlainObject(base) || !isPlainObject(over)) return over as T;
+  const out: Record<string, unknown> = { ...base };
+  for (const [key, value] of Object.entries(over)) {
+    out[key] = mergeData(out[key], value);
+  }
+  return out as T;
+}
+
+/**
+ * A model with overrides applied: every field of `over` replaces the
+ * model's, except `pricing`, `metrics`, `metadata`, `schema` and
+ * `providerOptions`, which merge deeply (so an override can change one
+ * limit or one provider option and keep the rest). Sets in `over`
+ * (capabilities, supportedParameters) replace.
+ */
+export function applyModelOverride<M extends ModelInfo>(model: M, over: Partial<ModelInfo>): M {
+  const { pricing, metrics, metadata, schema, providerOptions, ...rest } = over;
+  return {
+    ...model,
+    ...rest,
+    ...(pricing ? { pricing: mergeData(model.pricing, pricing) } : {}),
+    ...(metrics ? { metrics: mergeData(model.metrics ?? {}, metrics) } : {}),
+    ...(metadata ? { metadata: mergeData(model.metadata ?? {}, metadata) } : {}),
+    ...(schema ? { schema: mergeData(model.schema ?? {}, schema) } : {}),
+    ...(providerOptions ? { providerOptions: mergeData(model.providerOptions ?? {}, providerOptions) } : {}),
+  };
 }

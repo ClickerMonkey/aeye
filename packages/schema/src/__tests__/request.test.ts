@@ -118,7 +118,7 @@ const strings = (n: number) => a.object(Object.fromEntries(Array.from({ length: 
 
 describe('Anthropic: the grammar ceilings measured live (2026-11-29, packages/anthropic/live)', () => {
   // As profileFor picks them for a Claude model: tools and output have their own limits
-  const claude = profileFor({ id: 'claude-haiku-5-5', provider: 'anthropic', capabilities: ['toolsStrict', 'structured', 'json'] });
+  const claude = profileFor({ id: 'claude-haiku-5-5', provider: 'anthropic', schema: { base: 'anthropic' }, capabilities: ['toolsStrict', 'structured', 'json'] });
 
   it('picks the output profile for structured output', () => {
     expect(claude.tool.id).toBe('anthropic-strict');
@@ -160,7 +160,7 @@ describe('Anthropic: the grammar ceilings measured live (2026-11-29, packages/an
 });
 
 describe('OpenAI: per-schema limits, adjusted rather than abandoned', () => {
-  const gpt = profileFor({ id: 'gpt-5.4', provider: 'openai', capabilities: ['toolsStrict', 'structured', 'json'] });
+  const gpt = profileFor({ id: 'gpt-5.4', provider: 'openai', schema: { base: 'openai' }, capabilities: ['toolsStrict', 'structured', 'json'] });
 
   it('over 1,000 enum values: the big enums are widened (still enforced), the tool stays strict', () => {
     const names = Array.from({ length: 1200 }, (_, i) => `fn_${i}`) as [string, ...string[]];
@@ -218,7 +218,7 @@ describe('a custom profile with depth and property limits', () => {
 
 describe('delivery and families', () => {
   it('no structured output → the output schema goes as prompt text; tools still get JSON Schema', () => {
-    const old = profileFor({ id: 'claude-3-haiku', provider: 'anthropic', capabilities: ['tools'] });
+    const old = profileFor({ id: 'claude-3-haiku', provider: 'anthropic', schema: { base: 'anthropic' }, capabilities: ['tools'] });
     const req = old.request([tool('t'), { kind: 'output', name: 'answer', schema: Q }]);
     expect(req.get('answer').delivery).toBe('prompt');
     expect(req.get('answer').adjustments).toEqual([{ kind: 'prompt-text', reason: 'the model has no structured output' }]);

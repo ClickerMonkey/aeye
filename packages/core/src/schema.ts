@@ -40,6 +40,7 @@ import {
   type ErrorFormatInput,
   type JsonSchema,
   type ModelLike,
+  type ModelSchema,
   type RenderedRequest,
   type RequestEntry,
   type RequestItem,
@@ -64,6 +65,16 @@ export {
   familyProfile,
   getProfile,
   registerProfile,
+  registerSchemaBase,
+  getSchemaBase,
+  schemaBases,
+  mergeModelSchema,
+  resolveModelSchema,
+  modelSchemaOf,
+  rulesFor,
+  rulesFamily,
+  sideProfiles,
+  applySchemaRules,
 } from '@aeye/schema';
 export type {
   Bindable,
@@ -76,6 +87,12 @@ export type {
   Issue,
   JsonSchema,
   ModelLike,
+  ModelSchema,
+  ModelSchemaSide,
+  ModelSchemaLimits,
+  ModelRequestLimits,
+  ResolvedModelSchema,
+  ProfileForOptions,
   ParseResult,
   Profile,
   ProfileFamily,
@@ -190,6 +207,10 @@ export interface PlanOptions {
    * …). A model of another family is sent lenient schemas. Default: all.
    */
   readonly speaks?: ReadonlySet<string>;
+  /** The schema rules of a model that has none (`schema`, `strictFormat`): the provider's declared default. */
+  readonly defaults?: ModelSchema;
+  /** `false` when the provider's API takes no structured output without strict: non-strict output goes as prompt text. */
+  readonly nonStrictOutput?: boolean;
   /** The dispatcher tool's name, when a request has more tools than the provider takes (default `run_tool`). */
   readonly dispatcherName?: string;
 }
@@ -205,7 +226,7 @@ export interface PlanOptions {
 export function planRequest(request: Pick<Request, 'tools' | 'responseFormat' | 'errorFormat'>, model?: ModelLike, opts: PlanOptions = {}): RequestPlan {
   // A model known only by its id (no capabilities at all) keeps the old default: non-strict structured output.
   const known = model && !model.capabilities ? { ...model, capabilities: ['json'] } : model;
-  const target = known ? profileFor(known, opts.speaks ? { speaks: opts.speaks } : {}) : ModelProfile.of(LENIENT);
+  const target = known ? profileFor(known, { speaks: opts.speaks, defaults: opts.defaults, nonStrictOutput: opts.nonStrictOutput }) : ModelProfile.of(LENIENT);
   const items: RequestItem[] = (request.tools ?? []).map(tool => ({
     kind: 'tool' as const,
     name: tool.name,

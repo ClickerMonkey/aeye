@@ -11,7 +11,8 @@ import * as path from 'path';
 import { fileURLToPath } from 'url';
 import type { ModelCapability, ModelInfo, ModelPricing } from '@aeye/ai';
 import { detectAWSFamily, detectAWSTier } from '@aeye/aws';
-import { writeModelJSON, writeModelTS } from '../codegen';
+import { writeModelJSON } from '../codegen';
+import { writeScraped } from '../scraped';
 import { amount, bullets, fetchMarkdown, isoDate, reasoningEfforts, section, tableRecords } from './docs';
 
 const DOCS = 'https://docs.aws.amazon.com/bedrock/latest/userguide';
@@ -259,7 +260,7 @@ export async function scrapeAWS(
   console.log(`✓ Parsed ${models.length} bedrock-runtime models${unpriced.length ? `, no prices for: ${unpriced.join(', ')}` : ''}`);
 
   await writeModelJSON(models, path.join(outputDir, 'aws-modelinfo.json'));
-  await writeModelTS(models, 'awsModels', path.join(__dirname, '../../src/models/aws.ts'));
+  await writeScraped('aws', models);
   console.log('✓ Generated TypeScript file: src/models/aws.ts\n');
 }
 

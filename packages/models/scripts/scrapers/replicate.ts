@@ -14,7 +14,7 @@ import Replicate from 'replicate';
 import ts from 'typescript';
 import * as url from 'url';
 import { a } from '@aeye/core';
-import { writeModelTS } from '../codegen';
+import { writeScraped } from '../scraped';
 import { exec, spawn } from 'child_process';
 
 const __filename = url.fileURLToPath(import.meta.url);
@@ -1069,7 +1069,7 @@ export const replicateTransformers: Record<string, ReplicateTransformer> = {
 
   // Generate TypeScript file
   const srcDir = path.join(__dirname, '../../src/models');
-  await writeModelTS(modelInfos, 'replicateModels', path.join(srcDir, 'replicate.ts'));
+  await writeScraped('replicate', modelInfos);
   console.log(`✓ Generated TypeScript file: src/models/replicate.ts`);
 
   console.log('\n✓ Replicate scraping complete\n');
