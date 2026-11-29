@@ -1,0 +1,88 @@
+{
+ "runs": [
+  {
+   "at": "2026-11-29T11:45:06.145Z",
+   "part": "params",
+   "models": 1,
+   "calls": 23,
+   "dollars": 0.008
+  },
+  {
+   "at": "2026-11-29T11:46:25.030Z",
+   "part": "params",
+   "models": 15,
+   "calls": 393,
+   "dollars": 0.5913
+  },
+  {
+   "at": "2026-11-29T11:54:21.214Z",
+   "part": "dialect",
+   "models": 15,
+   "calls": 840,
+   "dollars": 3.7438
+  },
+  {
+   "at": "2026-11-29T11:59:56.966Z",
+   "part": "schemas",
+   "models": 1,
+   "calls": 16,
+   "dollars": 0.007
+  },
+  {
+   "at": "2026-11-29T12:05:04.579Z",
+   "part": "schemas",
+   "models": 15,
+   "calls": 240,
+   "dollars": 4.0991
+  },
+  {
+   "at": "2026-11-29T12:08:33.320Z",
+   "part": "schemas",
+   "models": 7,
+   "calls": 112,
+   "dollars": 1.85
+  },
+  {
+   "at": "2026-11-29T12:14:04.958Z",
+   "part": "features",
+   "models": 1,
+   "calls": 40,
+   "dollars": 0.3696
+  },
+  {
+   "at": "2026-11-29T12:19:56.811Z",
+   "part": "features",
+   "models": 1,
+   "calls": 40,
+   "dollars": 0.3687
+  },
+  {
+   "at": "2026-11-29T12:41:27.165Z",
+   "part": "schemas",
+   "models": 15,
+   "calls": 255,
+   "dollars": 5.027
+  },
+  {
+   "at": "2026-11-29T12:44:53.685Z",
+   "part": "features",
+   "models": 1,
+   "calls": 41,
+   "dollars": 0.3693
+  },
+  {
+   "at": "2026-11-29T12:59:45.803Z",
+   "part": "schemas",
+   "models": 6,
+   "calls": 102,
+   "dollars": 0.9769
+  },
+  {
+   "at": "2026-11-29T13:30:00.000Z",
+   "part": "limits (live-limits.ts, live-limits-request.ts), integration tests, MCP check: printed $0.61 plus two stopped runs, estimated up to",
+   "calls": 0,
+   "dollars": 1
+  }
+ ],
+ "total": 18.4107
+}

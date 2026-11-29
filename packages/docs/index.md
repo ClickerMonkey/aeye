@@ -14,7 +14,7 @@ hero:
 features:
   - icon: "\U0001F3AF"
     title: Multi-Provider
-    details: Single interface for OpenAI, OpenRouter, Replicate, AWS Bedrock, and custom OpenAI-compatible providers.
+    details: Single interface for OpenAI, Anthropic, OpenRouter, Replicate, AWS Bedrock, and custom OpenAI-compatible providers.
   - icon: "\U0001F916"
     title: Intelligent Model Selection
     details: Automatic model selection based on capabilities, cost, speed, and quality with weighted scoring.
@@ -74,6 +74,7 @@ console.log(result?.suggestion);
 | [`@aeye/core`](/reference/core/types) | Core primitives: Tool, Prompt, Agent, and shared types |
 | [`@aeye/ai`](/reference/ai/ai-class) | Main AI library with model selection, APIs (chat, images, speech, transcription, embeddings, reranking, decisions, batches), and hooks |
 | [`@aeye/openai`](/providers/openai) | OpenAI provider (chat, images, speech, transcription, embeddings, decisions, batches) |
+| [`@aeye/anthropic`](/providers/anthropic) | Anthropic provider (Claude Messages API: chat, tools, thinking, caching, server tools, batches, files) |
 | [`@aeye/openrouter`](/providers/openrouter) | OpenRouter multi-provider gateway (plus reranking, decisions, batches) |
 | [`@aeye/ollama`](/providers/ollama) | Ollama provider (chat, embeddings, System One decisions) |
 | [`@aeye/replicate`](/providers/replicate) | Replicate open-source model provider |

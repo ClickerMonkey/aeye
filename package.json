@@ -9,6 +9,7 @@
     "packages/ai",
     "packages/openai",
     "packages/openrouter",
+    "packages/anthropic",
     "packages/ollama",
     "packages/replicate",
     "packages/aws",

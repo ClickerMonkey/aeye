@@ -2,7 +2,7 @@ import { defineConfig } from 'vitepress'
 
 export default defineConfig({
   title: '@aeye',
-  description: 'Multi-provider AI library for TypeScript with intelligent model selection, type-safe context management, and comprehensive provider support for OpenAI, OpenRouter, Replicate, and AWS Bedrock.',
+  description: 'Multi-provider AI library for TypeScript with intelligent model selection, type-safe context management, and comprehensive provider support for OpenAI, Anthropic, OpenRouter, Replicate, and AWS Bedrock.',
   base: '/aeye/',
   lang: 'en-US',
   sitemap: {
@@ -110,6 +110,7 @@ export default defineConfig({
           items: [
             { text: 'OpenAI', link: '/providers/openai' },
             { text: 'OpenRouter', link: '/providers/openrouter' },
+            { text: 'Anthropic', link: '/providers/anthropic' },
             { text: 'Ollama', link: '/providers/ollama' },
             { text: 'Replicate', link: '/providers/replicate' },
             { text: 'AWS Bedrock', link: '/providers/aws' },
@@ -151,6 +152,7 @@ export default defineConfig({
           items: [
             { text: '@aeye/openai', link: '/reference/providers/openai' },
             { text: '@aeye/openrouter', link: '/reference/providers/openrouter' },
+            { text: '@aeye/anthropic', link: '/reference/providers/anthropic' },
             { text: '@aeye/replicate', link: '/reference/providers/replicate' },
             { text: '@aeye/aws', link: '/reference/providers/aws' },
           ],

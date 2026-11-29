@@ -26,10 +26,14 @@ export interface SchemaMeasure {
   readonly optional: number;
   /** Nodes with a union type: `anyOf`/`oneOf` with 2+ options, or a `type` array with 2+ types. */
   readonly unions: number;
+  /** The most properties one object has. */
+  readonly objectProperties: number;
+  /** The most optional properties one object has. */
+  readonly objectOptional: number;
 }
 
 export const ZERO_MEASURE: SchemaMeasure = Object.freeze({
-  properties: 0, depth: 0, stringChars: 0, enumValues: 0, enums: Object.freeze([]), optional: 0, unions: 0,
+  properties: 0, depth: 0, stringChars: 0, enumValues: 0, enums: Object.freeze([]), optional: 0, unions: 0, objectProperties: 0, objectOptional: 0,
 });
 
 export function measureJson(schema: J): SchemaMeasure {
@@ -38,6 +42,8 @@ export function measureJson(schema: J): SchemaMeasure {
   let enumValues = 0;
   let optional = 0;
   let unions = 0;
+  let objectProperties = 0;
+  let objectOptional = 0;
   const enums: { values: number; chars: number }[] = [];
   const defs = (schema.$defs ?? {}) as Record<string, J>;
   for (const name of Object.keys(defs)) stringChars += name.length;
@@ -49,6 +55,9 @@ export function measureJson(schema: J): SchemaMeasure {
     if (o.properties && typeof o.properties === 'object') {
       const props = o.properties as Record<string, unknown>;
       const required = new Set(Array.isArray(o.required) ? (o.required as string[]) : []);
+      const keys = Object.keys(props);
+      objectProperties = Math.max(objectProperties, keys.length);
+      objectOptional = Math.max(objectOptional, keys.filter((k) => !required.has(k)).length);
       for (const [k, p] of Object.entries(props)) {
         properties++;
         stringChars += k.length;
@@ -122,7 +131,7 @@ export function measureJson(schema: J): SchemaMeasure {
   };
   const depth = depthOf(body);
 
-  return { properties, depth, stringChars, enumValues, enums, optional, unions };
+  return { properties, depth, stringChars, enumValues, enums, optional, unions, objectProperties, objectOptional };
 }
 
 /**
@@ -193,6 +202,8 @@ export function addMeasures(a: SchemaMeasure, b: SchemaMeasure): SchemaMeasure {
     enums: [...a.enums, ...b.enums],
     optional: a.optional + b.optional,
     unions: a.unions + b.unions,
+    objectProperties: Math.max(a.objectProperties, b.objectProperties),
+    objectOptional: Math.max(a.objectOptional, b.objectOptional),
   };
 }
 
@@ -209,6 +220,8 @@ export function overLimits(m: SchemaMeasure, limits: SchemaLimits | undefined, s
   over('enum values', m.enumValues, limits.maxEnumValues);
   over('optional properties', m.optional, limits.maxOptional);
   over('union-typed properties', m.unions, limits.maxUnions);
+  over('properties in one object', m.objectProperties, limits.maxObjectProperties);
+  over('optional properties in one object', m.objectOptional, limits.maxObjectOptional);
   if (limits.largeEnumValues !== undefined && limits.maxLargeEnumChars !== undefined) {
     for (const e of m.enums) {
       if (e.values > limits.largeEnumValues && e.chars > limits.maxLargeEnumChars) {
@@ -232,6 +245,8 @@ export function brokenLimits(m: SchemaMeasure, limits: SchemaLimits | undefined,
   over('maxEnumValues', m.enumValues, limits.maxEnumValues);
   over('maxOptional', m.optional, limits.maxOptional);
   over('maxUnions', m.unions, limits.maxUnions);
+  over('maxObjectProperties', m.objectProperties, limits.maxObjectProperties);
+  over('maxObjectOptional', m.objectOptional, limits.maxObjectOptional);
   if (limits.largeEnumValues !== undefined && limits.maxLargeEnumChars !== undefined) {
     for (const e of m.enums) if (e.values > limits.largeEnumValues && e.chars > limits.maxLargeEnumChars) out.add('largeEnum');
   }

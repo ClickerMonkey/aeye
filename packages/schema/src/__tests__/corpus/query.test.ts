@@ -480,7 +480,7 @@ describe('query: requests, fallback and caching', () => {
     expect(q.strict).toBe(true);
     // Optionals and unions are over: only cutting depth helps, so the enums are kept (no 'enums-widened').
     expect(q.adjustments).toEqual([{ kind: 'depth-limited', maxDepth: 1 }]);
-    expect(q.reasons).toEqual(['"query_set" alone: 140 optional properties (limit 24)', '"query_set" alone: 62 union-typed properties (limit 16)']);
+    expect(q.reasons).toEqual(['"query_set" alone: 690 object properties (limit 54)', '"query_set" alone: 140 optional properties (limit 24)', '"query_set" alone: 62 union-typed properties (limit 16)']);
     expect(q.measure.optional + req.get('system_set').measure.optional).toBeLessThanOrEqual(24);
     expect(req.used.unions).toBeLessThanOrEqual(16);
     expect(unexplained(req)).toEqual([]);

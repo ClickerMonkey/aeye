@@ -100,14 +100,16 @@ import { openaiModels } from './openai';
 import { openrouterModels } from './openrouter';
 import { replicateModels } from './replicate';
 import { awsModels } from './aws';
+import { anthropicModels } from './anthropic';
 
-export { openaiModels, openrouterModels, replicateModels, awsModels };
+export { openaiModels, openrouterModels, replicateModels, awsModels, anthropicModels };
 
 export const models: ModelInfo[] = [
   ...openaiModels,
   ...openrouterModels,
   ...replicateModels,
   ...awsModels,
+  ...anthropicModels,
 ];
 `;
 }
@@ -125,7 +127,7 @@ export function generateMainIndexTS(): string {
  * To regenerate, run: npm run scrape
  */
 
-export { models, openaiModels, openrouterModels, replicateModels, awsModels } from './models';
+export { models, openaiModels, openrouterModels, replicateModels, awsModels, anthropicModels } from './models';
 export { transformers } from './transformers';
 export { replicateTransformers } from './transformers/replicate';
 export { strictSupport } from './strict-support';

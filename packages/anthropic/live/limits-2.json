@@ -1,0 +1,180 @@
+{
+ "measured": "2026-11-29T13:04:20.329Z",
+ "results": [
+  {
+   "model": "claude-opus-4-6",
+   "mode": "strict tool",
+   "shape": "required strings",
+   "max": 35,
+   "error": "Schema is too complex."
+  },
+  {
+   "model": "claude-opus-4-6",
+   "mode": "strict tool",
+   "shape": "optional strings",
+   "max": 24,
+   "error": "Schemas contains too many optional parameters (25), which would make grammar compilation inefficient. Reduce the number of optional parameters in your tool schemas (limit: 24)."
+  },
+  {
+   "model": "claude-opus-4-6",
+   "mode": "strict tool",
+   "shape": "union properties",
+   "max": 16,
+   "error": "Schemas contains too many parameters with union types (17 parameters with type arrays or anyOf). This causes exponential compilation cost. Reduce the number of nullable or union-typed parameters (limit: 16 parameters with unions)."
+  },
+  {
+   "model": "claude-opus-4-6",
+   "mode": "strict tool",
+   "shape": "enum properties (10 values)",
+   "max": 57,
+   "error": "The compiled grammar is too large, which would cause performance issues. Simplify your tool schemas or reduce the number of strict tools."
+  },
+  {
+   "model": "claude-opus-4-6",
+   "mode": "strict tool",
+   "shape": "nested objects (3 strings each)",
+   "max": 14,
+   "error": "The compiled grammar is too large, which would cause performance issues. Simplify your tool schemas or reduce the number of strict tools."
+  },
+  {
+   "model": "claude-opus-4-6",
+   "mode": "strict tool",
+   "shape": "two objects of n required strings",
+   "max": 27,
+   "error": "The compiled grammar is too large, which would cause performance issues. Simplify your tool schemas or reduce the number of strict tools."
+  },
+  {
+   "model": "claude-opus-4-6",
+   "mode": "strict tool",
+   "shape": "n required + 6 optional strings",
+   "max": 29,
+   "error": "Schema is too complex."
+  },
+  {
+   "model": "claude-opus-4-6",
+   "mode": "strict tool",
+   "shape": "optional strings in nested objects (2 each)",
+   "max": 12,
+   "error": "Schemas contains too many optional parameters (26), which would make grammar compilation inefficient. Reduce the number of optional parameters in your tool schemas (limit: 24)."
+  },
+  {
+   "model": "claude-opus-4-6",
+   "mode": "output",
+   "shape": "required strings",
+   "max": 73,
+   "error": "The compiled grammar is too large, which would cause performance issues. Simplify your tool schemas or reduce the number of strict tools."
+  },
+  {
+   "model": "claude-opus-4-6",
+   "mode": "output",
+   "shape": "optional strings",
+   "max": 13,
+   "error": "Schema is too complex."
+  },
+  {
+   "model": "claude-opus-4-6",
+   "mode": "output",
+   "shape": "union properties",
+   "max": 16,
+   "error": "Schemas contains too many parameters with union types (17 parameters with type arrays or anyOf). This causes exponential compilation cost. Reduce the number of nullable or union-typed parameters (limit: 16 parameters with unions)."
+  },
+  {
+   "model": "claude-opus-4-6",
+   "mode": "output",
+   "shape": "enum properties (10 values)",
+   "max": 73,
+   "error": "The compiled grammar is too large, which would cause performance issues. Simplify your tool schemas or reduce the number of strict tools."
+  },
+  {
+   "model": "claude-opus-4-6",
+   "mode": "output",
+   "shape": "nested objects (3 strings each)",
+   "max": 18,
+   "error": "The compiled grammar is too large, which would cause performance issues. Simplify your tool schemas or reduce the number of strict tools."
+  },
+  {
+   "model": "claude-opus-4-6",
+   "mode": "output",
+   "shape": "two objects of n required strings",
+   "max": 35,
+   "error": "The compiled grammar is too large, which would cause performance issues. Simplify your tool schemas or reduce the number of strict tools."
+  },
+  {
+   "model": "claude-opus-4-6",
+   "mode": "output",
+   "shape": "n required + 6 optional strings",
+   "max": 67,
+   "error": "The compiled grammar is too large, which would cause performance issues. Simplify your tool schemas or reduce the number of strict tools."
+  },
+  {
+   "model": "claude-opus-4-6",
+   "mode": "output",
+   "shape": "optional strings in nested objects (2 each)",
+   "max": 12,
+   "error": "Schemas contains too many optional parameters (26), which would make grammar compilation inefficient. Reduce the number of optional parameters in your tool schemas (limit: 24)."
+  },
+  {
+   "model": "claude-opus-4-7",
+   "mode": "strict tool",
+   "shape": "required strings",
+   "max": 35,
+   "error": "Schema is too complex."
+  },
+  {
+   "model": "claude-opus-4-7",
+   "mode": "strict tool",
+   "shape": "optional strings",
+   "max": 24,
+   "error": "Schemas contains too many optional parameters (25), which would make grammar compilation inefficient. Reduce the number of optional parameters in your tool schemas (limit: 24)."
+  },
+  {
+   "model": "claude-opus-4-7",
+   "mode": "strict tool",
+   "shape": "union properties",
+   "max": 16,
+   "error": "Schemas contains too many parameters with union types (17 parameters with type arrays or anyOf). This causes exponential compilation cost. Reduce the number of nullable or union-typed parameters (limit: 16 parameters with unions)."
+  },
+  {
+   "model": "claude-opus-4-7",
+   "mode": "strict tool",
+   "shape": "enum properties (10 values)",
+   "max": 57,
+   "error": "The compiled grammar is too large, which would cause performance issues. Simplify your tool schemas or reduce the number of strict tools."
+  },
+  {
+   "model": "claude-opus-4-7",
+   "mode": "strict tool",
+   "shape": "nested objects (3 strings each)",
+   "max": 14,
+   "error": "The compiled grammar is too large, which would cause performance issues. Simplify your tool schemas or reduce the number of strict tools."
+  },
+  {
+   "model": "claude-opus-4-7",
+   "mode": "strict tool",
+   "shape": "two objects of n required strings",
+   "max": 27,
+   "error": "The compiled grammar is too large, which would cause performance issues. Simplify your tool schemas or reduce the number of strict tools."
+  },
+  {
+   "model": "claude-opus-4-7",
+   "mode": "strict tool",
+   "shape": "n required + 6 optional strings",
+   "max": 29,
+   "error": "Schema is too complex."
+  },
+  {
+   "model": "claude-opus-4-7",
+   "mode": "strict tool",
+   "shape": "optional strings in nested objects (2 each)",
+   "max": 12,
+   "error": "Schemas contains too many optional parameters (26), which would make grammar compilation inefficient. Reduce the number of optional parameters in your tool schemas (limit: 24)."
+  },
+  {
+   "model": "claude-opus-4-7",
+   "mode": "output",
+   "shape": "required strings",
+   "max": 73,
+   "error": "The compiled grammar is too large, which would cause performance issues. Simplify your tool schemas or reduce the number of strict tools."
+  }
+ ]
+}

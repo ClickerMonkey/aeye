@@ -18,6 +18,9 @@ Install one or more provider packages depending on which AI services you want to
 # OpenAI (GPT-4, DALL-E, Whisper, TTS, Embeddings)
 npm install @aeye/openai openai
 
+# Anthropic (Claude through the Messages API)
+npm install @aeye/anthropic
+
 # OpenRouter (access hundreds of models from multiple providers)
 npm install @aeye/openrouter
 

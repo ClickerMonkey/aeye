@@ -139,7 +139,13 @@ export function dialectProblems(json: JsonSchema, profile: Profile): string[] {
     if (Array.isArray(n.enum) && n.enum.length === 0) out.push(`${path}: empty enum`);
     if (Array.isArray(n.anyOf) && n.anyOf.length === 0) out.push(`${path}: empty anyOf`);
   });
-  out.push(...overLimits(measureJson(json), p.limits, '#'));
+  // Anthropic's grammar-size ceilings (measured 2026-11-29) are the request
+  // planner's to meet: it sends a schema past them non-strict or as prompt
+  // text (request.test.ts). A bare render of a large corpus schema is past them.
+  const limits = p.family === 'anthropic' && p.limits
+    ? (({ maxProperties: _p, maxObjectProperties: _o, maxObjectOptional: _n, ...rest }) => rest)(p.limits)
+    : p.limits;
+  out.push(...overLimits(measureJson(json), limits, '#'));
   return out;
 }
 
