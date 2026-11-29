@@ -1,0 +1,145 @@
+{
+ "measured": "2026-11-29T13:14:49.065Z",
+ "results": [
+  {
+   "model": "claude-fable-5-2",
+   "mode": "strict tool",
+   "shape": "required strings",
+   "max": 38,
+   "error": "Schema is too complex."
+  },
+  {
+   "model": "claude-fable-5-2",
+   "mode": "strict tool",
+   "shape": "two objects of n required strings",
+   "max": 32,
+   "error": "The compiled grammar is too large, which would cause performance issues. Simplify your tool schemas or reduce the number of strict tools."
+  },
+  {
+   "model": "claude-fable-5-2",
+   "mode": "output",
+   "shape": "required strings",
+   "max": 72,
+   "error": "The compiled grammar is too large, which would cause performance issues. Simplify your tool schemas or reduce the number of strict tools."
+  },
+  {
+   "model": "claude-fable-5-2",
+   "mode": "output",
+   "shape": "two objects of n required strings",
+   "max": 35,
+   "error": "The compiled grammar is too large, which would cause performance issues. Simplify your tool schemas or reduce the number of strict tools."
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "mode": "strict tool",
+   "shape": "required strings",
+   "max": 38,
+   "error": "Schema is too complex."
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "mode": "strict tool",
+   "shape": "two objects of n required strings",
+   "max": 32,
+   "error": "The compiled grammar is too large, which would cause performance issues. Simplify your tool schemas or reduce the number of strict tools."
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "mode": "output",
+   "shape": "required strings",
+   "max": 72,
+   "error": "The compiled grammar is too large, which would cause performance issues. Simplify your tool schemas or reduce the number of strict tools."
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "mode": "output",
+   "shape": "two objects of n required strings",
+   "max": 35,
+   "error": "The compiled grammar is too large, which would cause performance issues. Simplify your tool schemas or reduce the number of strict tools."
+  },
+  {
+   "model": "claude-opus-4-5-20251101",
+   "mode": "strict tool",
+   "shape": "required strings",
+   "max": 35,
+   "error": "Schema is too complex."
+  },
+  {
+   "model": "claude-opus-4-5-20251101",
+   "mode": "strict tool",
+   "shape": "two objects of n required strings",
+   "max": 27,
+   "error": "The compiled grammar is too large, which would cause performance issues. Simplify your tool schemas or reduce the number of strict tools."
+  },
+  {
+   "model": "claude-opus-4-5-20251101",
+   "mode": "output",
+   "shape": "required strings",
+   "max": 73,
+   "error": "The compiled grammar is too large, which would cause performance issues. Simplify your tool schemas or reduce the number of strict tools."
+  },
+  {
+   "model": "claude-opus-4-5-20251101",
+   "mode": "output",
+   "shape": "two objects of n required strings",
+   "max": 35,
+   "error": "The compiled grammar is too large, which would cause performance issues. Simplify your tool schemas or reduce the number of strict tools."
+  },
+  {
+   "model": "claude-sonnet-4-5-20250929",
+   "mode": "strict tool",
+   "shape": "required strings",
+   "max": 35,
+   "error": "Schema is too complex."
+  },
+  {
+   "model": "claude-sonnet-4-5-20250929",
+   "mode": "strict tool",
+   "shape": "two objects of n required strings",
+   "max": 27,
+   "error": "The compiled grammar is too large, which would cause performance issues. Simplify your tool schemas or reduce the number of strict tools."
+  },
+  {
+   "model": "claude-sonnet-4-5-20250929",
+   "mode": "output",
+   "shape": "required strings",
+   "max": 73,
+   "error": "The compiled grammar is too large, which would cause performance issues. Simplify your tool schemas or reduce the number of strict tools."
+  },
+  {
+   "model": "claude-sonnet-4-5-20250929",
+   "mode": "output",
+   "shape": "two objects of n required strings",
+   "max": 35,
+   "error": "The compiled grammar is too large, which would cause performance issues. Simplify your tool schemas or reduce the number of strict tools."
+  },
+  {
+   "model": "claude-opus-4-8",
+   "mode": "strict tool",
+   "shape": "required strings",
+   "max": 38,
+   "error": "Schema is too complex."
+  },
+  {
+   "model": "claude-opus-4-8",
+   "mode": "strict tool",
+   "shape": "two objects of n required strings",
+   "max": 33,
+   "error": "The compiled grammar is too large, which would cause performance issues. Simplify your tool schemas or reduce the number of strict tools."
+  },
+  {
+   "model": "claude-opus-4-8",
+   "mode": "output",
+   "shape": "required strings",
+   "max": 73,
+   "error": "The compiled grammar is too large, which would cause performance issues. Simplify your tool schemas or reduce the number of strict tools."
+  },
+  {
+   "model": "claude-opus-4-8",
+   "mode": "output",
+   "shape": "two objects of n required strings",
+   "max": 35,
+   "error": "The compiled grammar is too large, which would cause performance issues. Simplify your tool schemas or reduce the number of strict tools."
+  }
+ ]
+}

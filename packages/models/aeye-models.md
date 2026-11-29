@@ -2,7 +2,7 @@
 
 **Static, pre-scraped model catalog** for the `@aeye` AI stack. Ships ready-to-use arrays of
 `ModelInfo` records (ids, pricing, capabilities, context windows, metrics, metadata) scraped from
-**OpenAI**, **OpenRouter**, **Replicate**, **AWS Bedrock**, and **Google Gemini**, plus a hand-curated **strict-mode
+**OpenAI**, **OpenRouter**, **Replicate**, **AWS Bedrock**, **Anthropic**, and **Google Gemini**, plus a hand-curated **strict-mode
 support** table and **Replicate request/response transformers** for models with non-standard APIs.
 
 It contains **no runtime API calls** — everything is baked into TypeScript source at scrape time.
@@ -28,6 +28,7 @@ import {
   openrouterModels,    // ModelInfo[]  — OpenRouter only
   replicateModels,     // ModelInfo[]  — Replicate only
   awsModels,           // ModelInfo[]  — AWS Bedrock only
+  anthropicModels,     // ModelInfo[]  — Anthropic (Claude, Messages API) only
   googleModels,        // ModelInfo[]  — Google Gemini API only
   strictSupport,       // ModelOverride[] — curated strict-mode overrides
   transformers,        // Record<string, ModelTransformer> — generic registry (currently empty)
@@ -45,16 +46,16 @@ There is a **single entry point** — `@aeye/models`. There are no subpath expor
 ### The model arrays
 
 Each provider array is a `ModelInfo[]` (type defined in `@aeye/ai`). The aggregate `models`
-array is simply `[...openaiModels, ...openrouterModels, ...replicateModels, ...awsModels, ...googleModels]`.
+array is simply `[...openaiModels, ...openrouterModels, ...replicateModels, ...awsModels, ...anthropicModels, ...googleModels]`.
 
-Approximate counts at last scrape: OpenAI ~136, OpenRouter ~677, Replicate ~304, AWS ~126, Google ~42.
+Approximate counts at last scrape: OpenAI ~136, OpenRouter ~677, Replicate ~304, AWS ~126, Anthropic 15, Google ~41.
 
 `ModelInfo` shape (from `@aeye/ai`, abbreviated to the fields populated here):
 
 ```ts
 interface ModelInfo {
   id: string;                         // e.g. "gpt-4o", "anthropic/claude-sonnet-4", "stability-ai/sdxl"
-  provider: string;                   // "openai" | "openrouter" | "replicate" | "aws" | "google"
+  provider: string;                   // "openai" | "openrouter" | "replicate" | "aws" | "anthropic" | "google"
   name: string;                       // human-readable name
   contextWindow: number;              // max context tokens (0 for non-text models like image OCR)
   maxOutputTokens?: number;
@@ -98,6 +99,10 @@ The `metadata` bag is provider-specific. Examples observed in the generated file
   audio `perSecond`
 - **AWS Bedrock**: `{ modelArn, providerName, responseStreamingSupported, customizationsSupported,
   inferenceTypesSupported, inputModalities, outputModalities }`
+- **Anthropic**: the request traits `@aeye/anthropic` reads (`thinking` mode, `thinkingOff`, `sampling`,
+  `forcedToolChoice`, `midConversationSystem`, `dynamicWebTools`, `inferenceGeo`, `prefill`), extra
+  prices in `metadata.pricing` (`cacheWrite1h`, `longContext`, `fast`, `fastBeta`), and `lifecycle`,
+  `line`, `created`, `batch`, `citations`, `webSearch`, `codeExecution` from the Models API
 - **Google**: `{ kind, methods, thinking, thinkingStyle, explicitCaching, googleSearch, codeExecution,
   urlContext, fileSearch, batch, embeddingDimensions, longContextPricing, scheduledPricing,
   batchPricing, flexPricing, priorityPricing, cacheStoragePerHour, aliasOf, docs }`
@@ -218,7 +223,7 @@ in `scripts/codegen.ts` (serializes `ModelInfo[]` back into TypeScript source, i
 | Script | What it does |
 |---|---|
 | `npm run scrape` | Scrape **all** sources and regenerate `src/index.ts` + `src/models/index.ts` |
-| `npm run scrape:auto` | The unattended set the weekly workflow runs: OpenRouter with metrics, OpenAI, AWS, Google |
+| `npm run scrape:auto` | The unattended set the weekly workflow runs: OpenRouter with metrics, OpenAI, AWS, Anthropic, Google |
 | `npm run scrape:openai` | OpenAI only (reads the Markdown versions of OpenAI's docs pages) |
 | `npm run scrape:openrouter` | OpenRouter only (API via `@aeye/openrouter`) |
 | `npm run scrape:openrouter:full` | OpenRouter + performance metrics (`--metrics`, slower) |
@@ -228,6 +233,7 @@ in `scripts/codegen.ts` (serializes `ModelInfo[]` back into TypeScript source, i
 | `npm run scrape:replicate:test` | Single-model transformer dry run |
 | `npm run scrape:replicate:patch` | `scripts/patch-modelinfo.ts` — patch existing model fields |
 | `npm run scrape:aws` | AWS Bedrock from the user guide's model cards and the public price list (no credentials) |
+| `npm run scrape:anthropic` | Anthropic: the Models API (needs `ANTHROPIC_API_KEY`) and the pricing, thinking, fast mode and mid-conversation system message docs pages |
 | `npm run scrape:google` | Google Gemini API: models.list (needs `GEMINI_API_KEY`) plus each model's docs page and the pricing page |
 | `npm run build` / `typecheck` / `clean` | Standard `tsc` build / typecheck / clean |
 
@@ -247,6 +253,14 @@ Source-specific notes:
   premium). Only models the `bedrock-runtime` endpoint serves are kept; `metadata.inRegion` is false
   for models that need an inference profile (`modelPrefix`), listed in `metadata.inferenceIds`.
   `scrape:aws` accepts `--region=` for the price list region (default `us-east-1`).
+- **Anthropic**: lists models through the Models API (limits, effort levels, thinking types,
+  image/PDF input, structured outputs, server tools, retirement), prices them from the pricing page
+  (base, 5-minute and 1-hour cache writes, cache hits, output; Haiku 5.5 long-prompt prices; web
+  search per call; fast mode), and reads from the thinking page which models think by default,
+  reject sampling parameters and reject forced tool use. Traits were checked against the live API
+  (`packages/anthropic/live`, `docs/plans/anthropic-measured-2026-11.md`); where they differ the
+  scraper's `MEASURED` table wins. No model takes `temperature`/`topP` on API version 2026-10-21, so
+  `supportedParameters` never lists them.
 - **Google**: lists models through the Gemini API (`GEMINI_API_KEY` or `GOOGLE_API_KEY`; skipped
   without one), keeps those `@aeye/google` can call, and applies `@aeye/google`'s model rules
   (kind, capabilities, the parameters each model accepts, thinking levels or budgets). Each model's
@@ -286,7 +300,7 @@ Dependencies it pulls in: `@aeye/ai` (types), `@aeye/aws`, `@aeye/google`, `@aey
 - **Do not hand-edit** `src/models/*.ts` or the index files — re-scraping overwrites them. The only
   hand-curated source is `src/strict-support.ts`.
 - **Scrapers have external requirements**: an OpenAI key (model list), an OpenRouter key, a
-  Replicate token + an LLM key for transformer generation, a Gemini API key. AWS needs none. They are dev-only
+  Replicate token + an LLM key for transformer generation, an Anthropic key (Models API), a Gemini API key. AWS needs none. They are dev-only
   (`devDependencies`) and not needed to *consume* the package.
 </content>
 </invoke>

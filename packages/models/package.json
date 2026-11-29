@@ -1,7 +1,7 @@
 {
   "name": "@aeye/models",
   "version": "0.10.2",
-  "description": "Static model information scraped from OpenAI, OpenRouter, Replicate, AWS Bedrock, and Google Gemini",
+  "description": "Static model information scraped from OpenAI, OpenRouter, Replicate, AWS Bedrock, Anthropic, and Google Gemini",
   "type": "module",
   "main": "dist/src/index.js",
   "types": "dist/src/index.d.ts",
@@ -23,7 +23,7 @@
     "typecheck": "tsc --noEmit",
     "clean": "rimraf dist tsconfig.tsbuildinfo",
     "scrape": "tsx scripts/scrape.ts",
-    "scrape:auto": "tsx scripts/scrape.ts --sources=openrouter,openai,aws,google --metrics",
+    "scrape:auto": "tsx scripts/scrape.ts --sources=openrouter,openai,aws,anthropic,google --metrics",
     "scrape:openrouter": "tsx scripts/scrapers/openrouter.ts",
     "scrape:openrouter:full": "tsx scripts/scrapers/openrouter.ts --metrics",
     "scrape:openai": "tsx scripts/scrapers/openai.ts",
@@ -33,6 +33,7 @@
     "scrape:replicate:models": "tsx scripts/scrapers/replicate.ts --transformers-only",
     "scrape:replicate:patch": "tsx scripts/patch-modelinfo.ts",
     "scrape:aws": "tsx scripts/scrapers/aws.ts",
+    "scrape:anthropic": "tsx scripts/scrapers/anthropic.ts",
     "scrape:google": "tsx scripts/scrapers/google.ts"
   },
   "keywords": [

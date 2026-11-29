@@ -609,7 +609,8 @@ export function planRequest<const I extends readonly RequestItem[]>(target: Mode
       const broken = brokenLimits(m, base.limits);
       brokenLimits(m, totals, broken);
       brokenLimits(addMeasures(used, m), totals, broken);
-      const wantNull = !!totals?.maxOptional && (used.optional + m.optional > totals.maxOptional);
+      // Absent optionals written as null help the request's optional total, and one object's optional ceiling
+      const wantNull = (!!totals?.maxOptional && (used.optional + m.optional > totals.maxOptional)) || broken.has('maxObjectOptional');
       chosen = climb(base, first, broken, wantNull, attempt);
     } else reasons.push(...firstProblems);
 

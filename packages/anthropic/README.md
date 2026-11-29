@@ -1,0 +1,93 @@
+# @aeye/anthropic
+
+One-line purpose: Anthropic provider for the `@aeye/ai` framework — Claude through the Messages API via the official `@anthropic-ai/sdk`: chat and streaming, tool use (parallel calls, tool choice, strict tools), structured output, image and PDF/text document input, thinking (adaptive with effort, or a token budget), prompt caching, server tools (web search, web fetch, code execution, MCP servers), message batches, token counting, the Files API and the Models API.
+
+## When to use
+
+- You want Claude models directly from Anthropic (not through Bedrock or OpenRouter).
+- You want each Claude model sent only the parameters it takes: the provider knows, per model, which thinking modes, efforts, sampling parameters, forced tool choices and request fields the API accepts (measured live; see `docs/plans/anthropic-measured-2026-11.md`).
+
+## Install / import
+
+```bash
+npm install @aeye/anthropic @aeye/ai @aeye/core
+```
+
+```typescript
+import {
+  AnthropicProvider,
+  type AnthropicConfig,
+  anthropicModels,     // curated ModelInfo[] (prices, limits, traits) for offline use
+  curatedModel,        // one curated ModelInfo by id
+  ProviderError, ProviderAuthError, RateLimitError, ProviderQuotaError, ContextWindowError,
+} from '@aeye/anthropic';
+```
+
+Requires Node >= 22. `@aeye/models` also ships `anthropicModels` (scraped from the Models API and the docs).
+
+## Register with an `@aeye/ai` instance
+
+```typescript
+import { AI } from '@aeye/ai';
+import { AnthropicProvider } from '@aeye/anthropic';
+
+const anthropic = new AnthropicProvider({ apiKey: process.env.ANTHROPIC_API_KEY });
+const ai = AI.with().providers({ anthropic }).create({});
+
+const response = await ai.chat.get(
+  { messages: [{ role: 'user', content: 'Hello!' }] },
+  { metadata: { model: 'claude-sonnet-5-5' } },
+);
+```
+
+`listModels()` reads the Models API and merges each model with the curated prices and request traits, so `ai.models.refresh()` (or the registry's provider refresh) gives selection accurate data. Without a refresh, pass `models: anthropicModels()` (or `@aeye/models`).
+
+## Configuration (`AnthropicConfig`)
+
+| Field | Meaning |
+|---|---|
+| `apiKey` / `authToken` | Credential. Without either, the SDK's chain applies (`ANTHROPIC_API_KEY`, `ANTHROPIC_AUTH_TOKEN`, an `ant auth login` profile). |
+| `baseURL` | Anthropic-compatible endpoint. |
+| `apiVersion` | `'2026-10-21'` (default, the SDK's) or `'2023-06-01'`. The new version rejects `temperature`, `top_p`, `top_k` on every model; `2023-06-01` still takes them on Claude 4.6 and earlier. |
+| `betas` | Beta headers on every Messages request. |
+| `defaultHeaders`, `workspaceId` | Extra headers; workspace for multi-workspace credentials. |
+| `inferenceGeo` | `inference_geo` (sent only to models that take it: Claude 4.6+). |
+| `fetch`, `timeout` | Custom fetch; per-attempt HTTP timeout. |
+| `maxTokens` | Default `max_tokens` (else 16,000 non-streaming, 64,000 streaming, capped at the model's limit). |
+| `cache` | `{ automatic?: boolean; ttl?: '5m' \| '1h' }`: top-level automatic caching, and the TTL for breakpoints. |
+| `maxContinuations` | How often a `pause_turn` (long server tool use) is continued in one call (default 5). |
+| `retry`, `retryEvents` | Retries (below) and their events. |
+| `hooks` | `chat`, `countTokens`, `batch`: `beforeRequest(request, params, ctx, metadata)`, `afterRequest(...)`, `onError(...)`. |
+| `defaultModels` | `chat`, `imageAnalyze` (default `claude-sonnet-5-5`). |
+
+## How requests map
+
+- **Messages**: leading system messages become `system`; later ones go in the conversation as `role: 'system'` where the model takes them (Opus 4.8+, Sonnet 5+, Haiku 5.5, Fable/Mythos) and the API allows them there, else join `system`. Tool results become `tool_result` blocks in one user turn (`failure` → `is_error`). Assistant turns replay their thinking blocks first (signature intact). A conversation that ends with the assistant gets a "Continue." user turn on models that reject prefill (4.6+).
+- **Content**: `image` → base64, URL or Files API id (`file_...`); `file` → PDF (base64/URL/file id) or plain-text document; audio and video become a note (Claude doesn't take them). `cacheBreakpoint` → `cache_control` (the last four kept).
+- **Tools**: schemas are planned by `@aeye/schema` (the `anthropic` / `anthropic-strict` profiles): strict tools within Anthropic's request totals, the rest non-strict. `required` → `any`, `{ tool }` → `tool`, `none` → `none`, `{ allowed }` sends only the allowed tools, `toolsOneAtATime` → `disable_parallel_tool_use`. Models that reject forced tool use (Opus 5.5, Sonnet 5.5, Fable/Mythos 5.1+) get only the tool(s) to call, with `auto`. `defer: true` tools load through the BM25 tool search tool.
+- **Hosted tools**: `web_search` and `web_fetch` (the `_20260318` dynamic-filtering versions on Claude 4.6+, the basic ones before), `code_interpreter` → code execution, `mcp` → `mcp_servers` + `mcp_toolset` (beta `mcp-client-2025-11-20`). `file_search` and `image_generation` throw: Claude has none.
+- **Output**: a schema the plan renders strict goes as `output_config.format`; otherwise it goes in the prompt. `'json'` adds a JSON-only instruction (the API has no JSON mode).
+- **Reasoning** (`request.reason`): adaptive thinking with `output_config.effort` (clamped to the model's efforts) on Claude 4.6+; a `budget_tokens` budget on 4.5 (from `maxTokens` or the effort, `max_tokens` raised to fit). `effort: 'none'` turns thinking off where the model allows (`disabled`, or `between_tools` on Sonnet 5.5), and is the lowest effort on models that always think. `exclude` → `display: 'omitted'`, else `'summarized'`. A forced tool turn on a budget model goes without thinking.
+- **Sampling**: `temperature` / `topP` only on `2023-06-01` and only to models that take them (never both; with thinking on, no temperature and `top_p` ≥ 0.95). `supportedParameters` lists them only then, so `ai.chat` drops them for other models.
+- **Other**: `stop` → `stop_sequences`, `userKey` → `metadata.user_id`, `serviceTier`: `auto`/`scale` → `service_tier: auto`, `default` → `standard_only`, `fast` → `speed: 'fast'` on models with fast mode (beta header on research-preview models). `extra` is merged into the body (`extra.betas`, `extra.headers`, `extra.retry` configure the call).
+
+## Responses
+
+`content`, `toolCalls`, `reasoning` (`anthropic-messages-v1` details, `provider: 'anthropic'`), `citations` (web sources, with their span in `content`), `refusal` (from `stop_details`), `serviceTier`, and `usage`: `text.input` (uncached), `text.cached` (cache reads), `text.cacheWrite`, `text.output` without thinking, `reasoning.output` (thinking tokens), `tools.web_search` / `web_fetch`, and `cost` priced from the model (1-hour cache writes, Haiku 5.5's long-prompt prices, fast mode and the batch discount included). `pause_turn` is continued; `model_context_window_exceeded` and `max_tokens` are `length`; a prompt over the context window ends as `length` (so prompts can trim) rather than throwing.
+
+## Errors and retries
+
+Retries follow the API: `x-should-retry` decides when present; otherwise connection errors, 408, 409, 429, 5xx and 529 retry, waiting `retry-after-ms` / `retry-after` or backing off exponentially. A spend-limit 429 never retries. After the retries: 401/403 → `ProviderAuthError`, spend limits → `ProviderQuotaError`, 429/529 → `RateLimitError` (with `retryAfter`), a rejected schema → `SchemaRejectedError` (for the prompt's schema fallbacks). Abort signals stop calls, waits between retries and streams.
+
+## Other operations
+
+- `countTokens(request, ctx)` — input tokens as the API counts them (free).
+- `uploadFile(resource, { name, mimeType })`, `listFiles()`, `deleteFile(id)` — the Files API; use the id as content.
+- `submitBatch(requests)` / `getBatch(job)` — Message Batches at half price.
+- `analyzeImage` / `analyzeImageStream` — vision as chat.
+
+Not offered (Claude has no such endpoints): embeddings, image generation and editing, speech, transcription, rerank, decisions.
+
+## Live validation
+
+`npm run live:matrix -w @aeye/anthropic -- params|dialect|schemas|features|all [--models a,b]` measures every listed model; `npm run live:report` writes `docs/plans/anthropic-measured-2026-11.md`. `src/__tests__/support-table.test.ts` replays the measured table against the request builder.

@@ -28,6 +28,8 @@ describe('measureJson', () => {
       enums: [{ values: 2, chars: 3 }],
       optional: 3, // maybe, node, c
       unions: 1, // the type array
+      objectProperties: 4, // the root: name kind maybe node
+      objectOptional: 2, // the root: maybe, node
     });
   });
 

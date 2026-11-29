@@ -106,6 +106,7 @@ The selected model's provider must offer batches, or `submit` throws.
 |----------|-----|-------|
 | OpenAI | Uploads the requests as a JSONL file, then creates a batch with a 24 hour window | About 50% of the normal price. Requests go to Chat Completions, or to the Responses API when any of them needs it. |
 | OpenRouter | Posts the requests inline to `/batches` | Results come back inline when the batch completes. |
+| Anthropic | Creates a Message Batch with every request inline | Half price; results stream back as JSONL by `custom_id`, put back in request order, each priced at the batch rate. |
 
 Replicate and AWS Bedrock don't offer batches through @aeye.
 

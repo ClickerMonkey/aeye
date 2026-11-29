@@ -118,7 +118,7 @@ import { replaysTo } from '@aeye/core';
 if (replaysTo(message.reasoning, 'openai')) { /* replay it */ }
 ```
 
-Providers that produce signed or encrypted reasoning set `provider` on it (OpenAI, OpenRouter, and AWS Bedrock as `aws-bedrock`). Reasoning rides on the assistant message it came with, and an assistant turn of only tool calls sends no text content.
+Providers that produce signed or encrypted reasoning set `provider` on it (OpenAI, OpenRouter, Anthropic as `anthropic`, and AWS Bedrock as `aws-bedrock`). Reasoning rides on the assistant message it came with, and an assistant turn of only tool calls sends no text content.
 
 ## Provider Support
 
@@ -126,6 +126,7 @@ Providers that produce signed or encrypted reasoning set `provider` on it (OpenA
 |----------|--------|-------|
 | OpenAI | gpt-5.x, gpt-6, o3 | `effort` goes as `reasoning_effort`. `mode`, `summary`, or `context`, or an effort with tools, route the request to the Responses API, where reasoning comes back encrypted (unless `store` is on) as `openai-responses-v1` details and is replayed on later turns. `maxTokens` and `exclude` are not used. |
 | OpenRouter | Any reasoning model | Sent as one `reasoning` object with a token budget (`maxTokens`) or an `effort`, never both (`maxTokens` wins), plus `exclude`, `summary`, `mode`, and `context`. `reasoning` and `reasoning_details` are replayed on the assistant message they came with. |
+| Anthropic | Claude: adaptive thinking with effort (4.6+), a budget (4.5) | Thinking comes back as `anthropic-messages-v1` details marked `provider: 'anthropic'` (signatures and redacted thinking kept), replayed as thinking blocks ahead of the turn's text and tool calls. `effort: 'none'` turns thinking off where the model allows it. |
 | AWS Bedrock | Claude models with extended thinking | Reasoning comes back as `bedrock-converse-v1` details marked `provider: 'aws-bedrock'`, so OpenAI and OpenRouter don't replay it; Bedrock replays it as reasoning blocks ahead of the turn's text and tool calls. |
 
 Models with reasoning capability are selected automatically when `reason` is set:

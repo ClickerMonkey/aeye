@@ -405,20 +405,22 @@ describe('request budget: every cletus tool at once', () => {
     .filter(([k, v]) => k.endsWith('Args') && !k.endsWith('Uncast') && typeof (v as { bind?: unknown }).bind === 'function')
     .map(([k, v]) => ({ kind: 'tool', name: k, schema: (v as { bind(c: CletusCtx): RequestItem['schema'] }).bind(c), ...(k === 'ChartDisplayArgs' ? { strict: false } : {}) }));
 
-  it('Anthropic strict: 20 strict tools, optionals traded for nulls, the rest non-strict; parse goes through the entry', () => {
+  it('Anthropic strict: strict tools until the request grammar (54 properties) is full, the rest non-strict; parse goes through the entry', () => {
     const items = all(ctx);
     expect(items.length).toBe(58);
     const req = ModelProfile.of(ANTHROPIC_STRICT).request(items);
-    expect(req.strictTools).toBe(20);
+    expect(req.strictTools).toBeGreaterThan(0);
+    expect(req.strictTools).toBeLessThanOrEqual(20);
     expect(unexplained(req)).toEqual([]);
+    expect(req.used.properties).toBeLessThanOrEqual(54);
     expect(req.used.optional).toBeLessThanOrEqual(24);
     expect(req.used.unions).toBeLessThanOrEqual(16);
     expect(req.get('ChartDisplayArgs').adjustments).toEqual([{ kind: 'not-strict', reason: 'strict: false' }]);
+    // The whole cletus toolset is far past what one request's grammar takes (measured live 2026-11-29)
     const fs = req.get('FileSummaryArgs');
-    expect([fs.strict, fs.adjustments]).toEqual([true, [{ kind: 'optional-as-null' }]]);
-    expect(fs.reasons[0]).toMatch(/optional properties \(limit 24\)/);
-    // Its answer uses null for absent; another tool's doesn't.
-    const r = fs.parse({ path: 'a', limit: null, offset: null, limitOffsetMode: 'lines', describeImages: null, extractImages: null, transcribeImages: null });
+    expect(fs.strict).toBe(false);
+    expect(fs.reasons.join(' ')).toMatch(/object properties \(limit 54\)/);
+    const r = fs.parse({ path: 'a', limitOffsetMode: 'lines' });
     expect(r.ok && r.value).toEqual({ path: 'a', limitOffsetMode: 'lines' });
     const ask = req.get('AskArgs');
     expect(ask.strict).toBe(false);

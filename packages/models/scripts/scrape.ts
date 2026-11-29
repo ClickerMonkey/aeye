@@ -1,7 +1,7 @@
 /**
  * Main Model Scraper
  *
- * Coordinates scraping from all sources: OpenAI, OpenRouter, Replicate, and AWS
+ * Coordinates scraping from all sources: OpenAI, OpenRouter, Replicate, AWS, and Anthropic
  */
 
 import * as fs from 'fs/promises';
@@ -12,11 +12,12 @@ import { scrapeOpenRouter } from './scrapers/openrouter';
 import { scrapeReplicate } from './scrapers/replicate';
 import { scrapeAWS } from './scrapers/aws';
 import { scrapeGoogle } from './scrapers/google';
+import { scrapeAnthropic } from './scrapers/anthropic';
 import { generateModelsIndexTS, generateMainIndexTS } from './codegen';
 
-type Source = 'openai' | 'openrouter' | 'replicate' | 'aws' | 'google';
+type Source = 'openai' | 'openrouter' | 'replicate' | 'aws' | 'anthropic' | 'google';
 
-const SOURCES: Source[] = ['openai', 'openrouter', 'replicate', 'aws', 'google'];
+const SOURCES: Source[] = ['openai', 'openrouter', 'replicate', 'aws', 'anthropic', 'google'];
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -101,6 +102,18 @@ export async function scrapeAllModels(options: ScraperOptions = {}): Promise<voi
       const message = error instanceof Error ? error.message : String(error);
       console.error(`\n✗ AWS scraping failed: ${message}\n`);
       results.aws = { success: false, error: message };
+    }
+  }
+
+  // Scrape Anthropic
+  if (sources.includes('anthropic')) {
+    try {
+      await scrapeAnthropic(outputDir);
+      results.anthropic = { success: true };
+    } catch (error) {
+      const message = error instanceof Error ? error.message : String(error);
+      console.error(`\n✗ Anthropic scraping failed: ${message}\n`);
+      results.anthropic = { success: false, error: message };
     }
   }
 

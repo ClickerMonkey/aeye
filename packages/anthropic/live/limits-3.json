@@ -1,0 +1,61 @@
+{
+ "measured": "2026-11-29T13:08:11.782Z",
+ "results": [
+  {
+   "model": "claude-haiku-4-5-20251001",
+   "mode": "strict tool",
+   "shape": "required strings",
+   "max": 35,
+   "error": "Schema is too complex."
+  },
+  {
+   "model": "claude-haiku-4-5-20251001",
+   "mode": "strict tool",
+   "shape": "optional strings",
+   "max": 24,
+   "error": "Schemas contains too many optional parameters (25), which would make grammar compilation inefficient. Reduce the number of optional parameters in your tool schemas (limit: 24)."
+  },
+  {
+   "model": "claude-haiku-4-5-20251001",
+   "mode": "strict tool",
+   "shape": "two objects of n required strings",
+   "max": 27,
+   "error": "The compiled grammar is too large, which would cause performance issues. Simplify your tool schemas or reduce the number of strict tools."
+  },
+  {
+   "model": "claude-haiku-4-5-20251001",
+   "mode": "strict tool",
+   "shape": "n required + 6 optional strings",
+   "max": 29,
+   "error": "Schema is too complex."
+  },
+  {
+   "model": "claude-haiku-4-5-20251001",
+   "mode": "output",
+   "shape": "required strings",
+   "max": 73,
+   "error": "The compiled grammar is too large, which would cause performance issues. Simplify your tool schemas or reduce the number of strict tools."
+  },
+  {
+   "model": "claude-haiku-4-5-20251001",
+   "mode": "output",
+   "shape": "optional strings",
+   "max": 13,
+   "error": "Schema is too complex."
+  },
+  {
+   "model": "claude-haiku-4-5-20251001",
+   "mode": "output",
+   "shape": "two objects of n required strings",
+   "max": 35,
+   "error": "The compiled grammar is too large, which would cause performance issues. Simplify your tool schemas or reduce the number of strict tools."
+  },
+  {
+   "model": "claude-haiku-4-5-20251001",
+   "mode": "output",
+   "shape": "n required + 6 optional strings",
+   "max": 67,
+   "error": "The compiled grammar is too large, which would cause performance issues. Simplify your tool schemas or reduce the number of strict tools."
+  }
+ ]
+}
