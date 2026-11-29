@@ -724,6 +724,10 @@ export class AnthropicProvider implements Provider<AnthropicConfig> {
             received.push(chunk);
             yield chunk;
           }
+          // The SDK ends an aborted stream quietly, as if it had finished
+          if (run.signal?.aborted) {
+            throw abortError(run.signal);
+          }
         } catch (e) {
           throw this.mapError(e, request);
         }

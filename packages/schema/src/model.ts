@@ -105,7 +105,9 @@ export function profileFor(model: ModelLike, opts: { speaks?: ReadonlySet<string
   const pick = (strict: boolean): Profile =>
     finetuned && strict ? OPENAI_FINETUNED_STRICT : familyProfile(family, strict);
   const tool = pick(toolsStrict);
-  const output = pick(structured);
+  // A family whose output grammar has its own limits renders output with its own profile
+  const strictOutput = pick(true);
+  const output = structured ? strictOutput.output ?? strictOutput : pick(false);
   // Bedrock's Converse has no non-strict json_schema (packages/aws), and a
   // model with no structured output at all gets the schema as prompt text.
   const delivery = !structured && (model.provider === 'aws' || output.alwaysStrictOutput || familyProfile(family, true).alwaysStrictOutput || !has(model.capabilities, 'json'))

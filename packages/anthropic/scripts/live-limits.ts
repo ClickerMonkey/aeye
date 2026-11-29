@@ -22,7 +22,12 @@ const shapes: Record<string, (n: number) => Record<string, unknown>> = {
   'union properties': n => { const p = Object.fromEntries(Array.from({ length: n }, (_, i) => [`u${i}`, { anyOf: [str, { type: 'integer' }] }])); return object(p, Object.keys(p)); },
   'enum properties (10 values)': n => { const p = Object.fromEntries(Array.from({ length: n }, (_, i) => [`e${i}`, { type: 'string', enum: Array.from({ length: 10 }, (_, j) => `v${j}`) }])); return object(p, Object.keys(p)); },
   'nested objects (3 strings each)': n => { const p = Object.fromEntries(Array.from({ length: n }, (_, i) => [`n${i}`, object({ a: str, b: str, c: str }, ['a', 'b', 'c'])])); return object(p, Object.keys(p)); },
+  'two objects of n required strings': n => { const inner = () => { const p = Object.fromEntries(Array.from({ length: n }, (_, i) => [`p${i}`, str])); return object(p, Object.keys(p)); }; return object({ a: inner(), b: inner() }, ['a', 'b']); },
+  'n required + 6 optional strings': n => object({ ...Object.fromEntries(Array.from({ length: n }, (_, i) => [`p${i}`, str])), ...Object.fromEntries(Array.from({ length: 6 }, (_, i) => [`o${i}`, str])) }, Array.from({ length: n }, (_, i) => `p${i}`)),
+  'optional strings in nested objects (2 each)': n => object(Object.fromEntries(Array.from({ length: n }, (_, i) => [`n${i}`, object({ a: str, b: str }, [])])), Array.from({ length: n }, (_, i) => `n${i}`)),
 };
+const only = process.argv.includes('--shapes') ? process.argv[process.argv.indexOf('--shapes') + 1].split('|') : undefined;
+for (const name of Object.keys(shapes)) if (only && !only.includes(name)) delete shapes[name];
 
 async function accepted(model: string, mode: 'strict tool' | 'output', schema: Record<string, unknown>): Promise<true | string> {
   const body = {

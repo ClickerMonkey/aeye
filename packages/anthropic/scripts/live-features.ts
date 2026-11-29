@@ -195,12 +195,12 @@ export async function runFeatures(only?: string[]): Promise<void> {
       let n = 0;
       try {
         for await (const chunk of s) {
-          if (chunk.content && ++n === 3) controller.abort();
+          if (chunk.content && ++n === 1) controller.abort();
         }
       } catch (e) {
         return { abortedAfter: n, error: (e as Error).name };
       }
-      throw new Error('stream did not stop');
+      throw new Error(`stream did not stop (${n} content chunks)`);
     });
   }
 
@@ -228,7 +228,7 @@ export async function runFeatures(only?: string[]): Promise<void> {
       return response.content.trim().slice(-40);
     });
     await check(sonnet.id, 'deferred tools through tool search', async () => {
-      const tools = Array.from({ length: 12 }, (_, i) => ({ name: `lookup_${['weather', 'stock', 'flight', 'hotel', 'news', 'sports', 'recipe', 'movie', 'book', 'music', 'traffic', 'tide'][i]}`, description: `Looks up ${['weather', 'stock prices', 'flights', 'hotels', 'news', 'sports scores', 'recipes', 'movies', 'books', 'music', 'traffic', 'tides'][i]}.`, parameters: a.object({ query: a.string() }).bind(), defer: i > 0 }));
+      const tools = Array.from({ length: 12 }, (_, i) => ({ name: `lookup_${['weather', 'stock', 'flight', 'hotel', 'news', 'sports', 'recipe', 'movie', 'book', 'music', 'traffic', 'tide'][i]}`, description: `Looks up ${['weather', 'stock prices', 'flights', 'hotels', 'news', 'sports scores', 'recipes', 'movies', 'books', 'music', 'traffic', 'tides'][i]}.`, parameters: a.object({ query: a.string() }).bind(), defer: i !== 8 }));
       const response = await provider.createExecutor()({ messages: [{ role: 'user', content: 'What time is high tide in Boston today? Use a tool.' }], tools, maxTokens: 3000 }, {}, { model: sonnet });
       track(response);
       assert(response.toolCalls?.some(c => c.name === 'lookup_tide'), `no tide call: ${JSON.stringify(response.toolCalls)} ${response.content}`);

@@ -211,9 +211,12 @@ describe('separate tool and output profiles (core:schema-budget.test.ts:251-276)
 });
 
 describe('per-schema size limits (core:schema-size-limits.test.ts)', () => {
-  it('OpenAI strict declares the post-July-2025 numbers, only OpenAI strict declares any', () => {
+  it('OpenAI strict declares the post-July-2025 numbers; Anthropic strict its measured grammar ceilings (2026-11-29)', () => {
     expect(OPENAI_STRICT.limits).toEqual({ maxProperties: 5000, maxDepth: 10, maxStringChars: 120_000, maxEnumValues: 1000, largeEnumValues: 250, maxLargeEnumChars: 15_000 });
-    for (const p of [OPENAI_NON_STRICT, LENIENT, ANTHROPIC_STRICT, GOOGLE_STRICT]) expect(p.limits).toBeUndefined();
+    expect(ANTHROPIC_STRICT.limits).toEqual({ maxObjectProperties: 36 });
+    expect(ANTHROPIC_STRICT.request?.totals).toEqual({ maxOptional: 24, maxUnions: 16, maxProperties: 64 });
+    expect(ANTHROPIC_STRICT.output?.limits).toEqual({ maxObjectOptional: 12 });
+    for (const p of [OPENAI_NON_STRICT, LENIENT, GOOGLE_STRICT]) expect(p.limits).toBeUndefined();
   });
 
   it('nothing to say when the dialect publishes no limits, however big the schema', () => {

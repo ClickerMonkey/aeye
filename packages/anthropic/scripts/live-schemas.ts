@@ -10,11 +10,13 @@
  */
 
 import type { ModelInfo, Request } from '@aeye/ai';
-import type { ToolDefinition } from '@aeye/core';
+import { extractJSONObject, type ToolDefinition } from '@aeye/core';
 import { a } from '@aeye/schema';
 import Anthropic from '@anthropic-ai/sdk';
 import { AnthropicProvider } from '../src/anthropic';
-import { CONCURRENCY, describeError, pool, save, spend } from './live-matrix';
+import fs from 'node:fs';
+import path from 'node:path';
+import { CONCURRENCY, describeError, OUT, pool, save, spend } from './live-matrix';
 
 type Schema = Parameters<typeof a.object>[0][string];
 
@@ -64,7 +66,7 @@ export const SCHEMA_CASES: SchemaCase[] = [
 const asObject = (c: SchemaCase) => (c.schema as { kind?: string }).kind === 'object' ? c.schema : a.object({ value: c.schema });
 
 interface Outcome {
-  model: string; mode: string; case: string;
+  model: string; mode: string; case: string; finish?: string;
   accepted: boolean; error?: string;
   strict?: boolean; delivered?: string;
   called?: boolean; decoded?: boolean; issue?: string;
@@ -120,10 +122,11 @@ async function runOutputPack(provider: AnthropicProvider, info: ModelInfo, cases
   try {
     const response = await provider.createExecutor({ hooks: { chat: { beforeRequest: (_, params) => { sentParams = params; } } } })(request, {}, { model: info });
     track(response.usage?.cost);
-    const parsed = responseFormat.plan?.output?.parseText(response.content);
+    // As the prompt reads an answer: the JSON out of any fences or text around it
+    const parsed = responseFormat.plan?.output?.parseText(extractJSONObject(response.content));
     const delivered = sentParams?.output_config?.format ? 'structured' : 'prompt';
     for (const c of cases) {
-      out.push({ model: info.id, mode: 'output', case: c.name, accepted: true, delivered, decoded: parsed?.ok, issue: parsed && !parsed.ok ? JSON.stringify((parsed as { error?: unknown }).error ?? parsed).slice(0, 300) : undefined });
+      out.push({ model: info.id, mode: 'output', case: c.name, accepted: true, delivered, decoded: parsed?.ok, issue: parsed && !parsed.ok ? `${response.finishReason}: ${JSON.stringify((parsed as { error?: unknown }).error ?? parsed).slice(0, 200)} | content: ${response.content.slice(0, 120)}` : undefined });
     }
   } catch (e) {
     for (const c of cases) out.push({ model: info.id, mode: 'output', case: c.name, accepted: false, error: describeError(e).error });
@@ -155,6 +158,11 @@ export async function runSchemas(models: string[]): Promise<void> {
     ...outputAlone.map(c => () => runOutputPack(provider, info, [c], out)),
   ]);
   await pool(jobs, CONCURRENCY, job => job());
-  save('schemas', { measured: new Date().toISOString(), models: infos.map(m => m.id), cases: SCHEMA_CASES.map(c => c.name), results: out });
+  // A run on some models replaces their results and keeps the others'
+  const file = path.join(OUT, 'schemas.json');
+  const prior = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) as { models: string[]; results: Outcome[] } : { models: [], results: [] };
+  const ids = infos.map(m => m.id);
+  const measured = [...prior.models.filter(id => !ids.includes(id)), ...ids];
+  save('schemas', { measured: new Date().toISOString(), models: measured, cases: SCHEMA_CASES.map(c => c.name), results: [...prior.results.filter(r => !ids.includes(r.model)), ...out] });
   console.log(`schemas: ${out.length} outcomes, ${out.filter(o => o.accepted).length} accepted, ${out.filter(o => o.decoded).length} decoded (${spend.calls - before} metered calls)`);
 }

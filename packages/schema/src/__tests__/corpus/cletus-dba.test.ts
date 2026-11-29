@@ -286,7 +286,7 @@ describe('the examples in prompts: {{encode}} shows them in the model\'s shape',
     const req = ModelProfile.of(ANTHROPIC_STRICT).request([{ kind: 'output', schema: QueryOutput.bind({}, { types: TYPES }) }]);
     const e = req.get('output');
     expect([e.strict, e.delivery]).toEqual([true, 'structured']);
-    expect(e.reasons).toEqual(['"output" alone: 113 optional properties (limit 24)', '"output" alone: 130 union-typed properties (limit 16)']);
+    expect(e.reasons).toEqual(['"output" alone: 285 object properties (limit 64)', '"output" alone: 113 optional properties (limit 24)', '"output" alone: 130 union-typed properties (limit 16)']);
     expect(e.adjustments.at(-1)).toEqual({ kind: 'depth-limited', maxDepth: 1 });
     expect(e.measure).toMatchObject({ depth: 1, optional: 0 });
     // {{queryExamples}} then shows each example the way this model writes it: as JSON text.

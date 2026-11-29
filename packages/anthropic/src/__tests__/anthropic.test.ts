@@ -197,7 +197,7 @@ describe('AnthropicProvider', () => {
       expect(api.last.system).toEqual([{ type: 'text', text: 'First.' }]);
       expect(api.last.messages[1]).toEqual({ role: 'system', content: [{ type: 'text', text: 'Be terse now.' }] });
 
-      await provider.createExecutor()({ messages }, ctx, { model: model('claude-sonnet-5') });
+      await provider.createExecutor()({ messages }, ctx, { model: model('claude-opus-4-7') });
       expect(api.last.system).toEqual([{ type: 'text', text: 'First.' }, { type: 'text', text: 'Be terse now.' }]);
       expect(api.last.messages).toHaveLength(1);
     });
@@ -523,6 +523,20 @@ describe('AnthropicProvider', () => {
       api.reply({ json: message([]) });
       await expect(provider.createExecutor()(hi, { ...ctx, signal: controller.signal }, { model: model('claude-haiku-5-5') })).rejects.toThrow();
       expect(api.sent).toHaveLength(0);
+    });
+
+    it('fails a stream the SDK ends quietly after an abort', async () => {
+      const { api, provider } = fakeProvider();
+      const controller = new AbortController();
+      api.reply({ sse: streamEvents([{ start: { type: 'text', text: 'a', citations: null } }]) });
+      const stream = provider.createStreamer()(hi, { ...ctx, signal: controller.signal }, { model: model('claude-haiku-5-5') });
+      for (;;) {
+        const next = await stream.next();
+        if (next.done) throw new Error('finished');
+        if (next.value.finishReason) break;
+      }
+      controller.abort();
+      await expect(stream.next()).rejects.toThrow();
     });
 
     it('stops a stream when the signal aborts mid-way', async () => {

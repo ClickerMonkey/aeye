@@ -35,7 +35,28 @@ function errors(results: Array<{ ok?: boolean; accepted?: boolean; error?: strin
   return [...byKey].map(([k, messages]) => `- **${k}**: ${[...messages].map(([m, models]) => `"${m}" (${models.join(', ')})`).join('; ')}`).join('\n');
 }
 
-const parts: string[] = [];
+const HEADER = `# Anthropic API: measured support (2026-11)
+
+Every model the Models API listed for the account on 2026-11-29 (Claude 4.5 through Fable 5.2; the Mythos models are verified-organization only and weren't listed), measured with real requests by \`packages/anthropic/scripts/live-matrix.ts\` (rerun it with \`npm run live:matrix -w @aeye/anthropic -- all\`, then \`npm run live:report -w @aeye/anthropic\`). Raw results: \`packages/anthropic/live/*.json\`. \`packages/anthropic/src/__tests__/support-table.test.ts\` replays the parameter table against the request builder.
+
+Sources the measurements were checked against: [Thinking](https://platform.claude.com/docs/en/build-with-claude/thinking) [ANT-TH], [Effort](https://platform.claude.com/docs/en/build-with-claude/effort) [ANT-EF], [Structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs) [ANT-SO], [Strict tool use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use) [ANT-ST], [Mid-conversation system messages](https://platform.claude.com/docs/en/build-with-claude/mid-conversation-system-messages) [ANT-MS], [Fast mode](https://platform.claude.com/docs/en/build-with-claude/fast-mode) [ANT-FM], [API version 2026-10-21](https://platform.claude.com/docs/en/api/migration-2026-10-21) [ANT-V], [Pricing](https://platform.claude.com/docs/en/about-claude/pricing) [ANT-PR], [Errors](https://platform.claude.com/docs/en/api/errors) [ANT-ER].
+
+## What the measurements changed
+
+- **Sampling** [ANT-V, ANT-TH]: on API version \`2026-10-21\` (the SDK's) \`temperature\`, \`top_p\` and \`top_k\` are 400s on every model ("Extra inputs are not permitted"). On \`2023-06-01\` they work on Claude 4.6 and earlier only (Sonnet/Opus 4.6, Opus/Sonnet/Haiku 4.5), one of \`temperature\` and \`top_p\` at a time, and with thinking on only \`temperature: 1\` and \`top_p\` ≥ 0.95. Newer models answer "\`temperature\` is deprecated for this model". \`supportedParameters\` lists them only for those models on \`2023-06-01\`.
+- **Thinking** [ANT-TH]: four kinds of model, matching the docs: always on (Opus 5.5, Fable 5, 5.1, 5.2: \`disabled\` and budgets 400), on by default (Opus 5, Sonnet 5, Haiku 5.5 with \`disabled\`; Sonnet 5.5 with \`between_tools\` only), on request (Opus 4.6–4.8, Sonnet 4.6: omitting \`thinking\` doesn't think), and budget (the 4.5 models: adaptive 400s). \`disabled\` with effort above \`high\` 400s on Opus 5 and Haiku 5.5; the provider sends no effort then.
+- **Effort** [ANT-EF]: none on Sonnet 4.5 and Haiku 4.5; low–high on Opus 4.5; low–high and max (no xhigh) on the 4.6 models; all five elsewhere. Clamped per model.
+- **Forced tool use**: \`any\`/\`tool\` 400 on Opus 5.5, Sonnet 5.5, Fable 5.1 and 5.2 (Fable 5 takes it); with a thinking budget it 400s everywhere. The provider narrows the tools instead, and drops the budget on a forced turn.
+- **Mid-conversation system messages** [ANT-MS]: taken by Opus 4.8+, Sonnet 5 (not in the docs' list, but accepted), Sonnet 5.5, Haiku 5.5 and the Fable models; 400 on Opus 4.7, the 4.6 and the 4.5 models.
+- **Prefill**: only the 4.5 models take a conversation that ends with the assistant; the provider adds a "Continue." turn elsewhere.
+- **inference_geo**: 400 on the 4.5 models; sent only from 4.6 on.
+- **Fast mode** [ANT-FM]: Opus 5.5 and Fable 5.2 without a header; Opus 5 and 4.8 need \`fast-mode-2026-02-01\` (and this account has no fast-mode rate limit for them: 429 "0 fast mode input tokens per minute"); Opus 4.6 accepts it with the header but runs at standard speed.
+- **\`max_tokens\`** over a model's limit is a 400; the provider caps it.
+- **Strict schemas** [ANT-SO, ANT-ST]: every model takes the same dialect (tables below). Beyond the documented limits (20 strict tools, 24 optional and 16 union parameters across the request), two undocumented ones: "The compiled grammar is too large" past about 66 properties **across the whole request** (6 strict tools of 10 properties pass, 7 don't; no strict tool fits beside a 60-property output), and "Schema is too complex" past 38 properties in one object of a strict tool, or past 13 optional properties in one object of structured output. \`@aeye/schema\`'s Anthropic profiles now carry these (request total 64 properties, 36 per tool object, 12 optional per output object, the output with its own profile \`anthropic-strict-output\`), so the planner sends what doesn't fit non-strict (tools) or as prompt text (output) instead of getting a 400.
+- **Also accepted, though the docs say otherwise**: \`minLength\`/\`maxLength\` and \`if\`/\`then\`/\`else\` in strict schemas (whether they are enforced wasn't measured, so the profile still states them in words), \`$ref: '#'\` self-recursion (only \`$defs\` cycles are rejected), and non-object roots for structured output. The profile keeps the documented, conservative choices.
+`;
+
+const parts: string[] = [HEADER];
 const params = read('params');
 if (params) {
   const rows = [...new Set<string>(params.results.map((r: { probe: string }) => r.probe))];
@@ -58,6 +79,16 @@ if (dialect) {
       table(dialect.models, rows.filter(c => results.some((r: { case: string }) => r.case === c)), (m, c) => cell(find(m, c))) +
       `\n\n### Rejections\n\n${errors(results, r => r.case)}`);
   }
+}
+const limits = read('limits');
+if (limits) {
+  const models = [...new Set<string>(limits.results.map((r: { model: string }) => r.model))];
+  const rows = [...new Set<string>(limits.results.map((r: { mode: string; shape: string }) => `${r.mode}: ${r.shape}`))];
+  parts.push(`## Strict schema size limits (measured ${limits.measured.slice(0, 10)}, \`scripts/live-limits.ts\`)\n\nThe largest n accepted (binary search, one schema per request), and the error past it.\n\n` +
+    table(models, rows, (m, row) => {
+      const r = limits.results.find((x: { model: string; mode: string; shape: string }) => x.model === m && `${x.mode}: ${x.shape}` === row);
+      return r ? String(r.max) : '';
+    }) + `\n\n${[...new Set(limits.results.map((r: { error?: string }) => r.error).filter(Boolean))].map(e => `- "${e}"`).join('\n')}`);
 }
 const schemas = read('schemas');
 if (schemas) {
