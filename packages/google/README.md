@@ -1,0 +1,101 @@
+# @aeye/google
+
+Google Gemini provider for [@aeye](https://github.com/ClickerMonkey/aeye): the Gemini API (`generativelanguage.googleapis.com`) through the official [`@google/genai`](https://www.npmjs.com/package/@google/genai) SDK, and Vertex AI through the same SDK.
+
+## Installation
+
+```bash
+npm install @aeye/google @aeye/ai @aeye/core
+```
+
+Requires Node 22 or later.
+
+## Quick start
+
+```typescript
+import { AI } from '@aeye/ai';
+import { GoogleProvider } from '@aeye/google';
+import { googleModels } from '@aeye/models';
+
+const google = new GoogleProvider({ apiKey: process.env.GEMINI_API_KEY }); // or GOOGLE_API_KEY, read when apiKey is left out
+const ai = AI.with().providers({ google }).create({ models: googleModels });
+
+const response = await ai.chat.get(
+  { messages: [{ role: 'user', content: 'Hello!' }] },
+  { metadata: { model: 'gemini-3.8-flash' } },
+);
+```
+
+`googleModels` (from `@aeye/models`) carries prices, capabilities, thinking levels and the parameters each model accepts. Pass it as `modelInfo` too, and `listModels()` merges it into the live model list:
+
+```typescript
+const google = new GoogleProvider({ modelInfo: googleModels });
+```
+
+### Vertex AI
+
+```typescript
+const google = new GoogleProvider({ vertexai: true, project: 'my-project', location: 'global' });
+```
+
+Credentials come from Application Default Credentials, or `googleAuthOptions`.
+
+## What it supports
+
+| Request | Gemini |
+| --- | --- |
+| Chat and streaming | `generateContent` / `streamGenerateContent` |
+| System instructions | System messages become `systemInstruction` |
+| Function calling | Function declarations in Gemini's JSON Schema dialect (`parametersJsonSchema`); parallel calls; tool choice as `AUTO`, `ANY`, `NONE`, or `VALIDATED` (strict tools, and `{ allowed }`) |
+| Structured output | `responseJsonSchema` with `application/json`; `responseFormat: 'json'` for JSON mode |
+| Thinking | `reason.effort` as `thinkingLevel` (Gemini 3 and 4), or `thinkingBudget` (Gemini 2.5, from `reason.maxTokens` or the effort); thought summaries as `reasoning`; thought signatures replayed on later turns |
+| Media input | Images, audio, video and documents (PDF, text, Office), inline, by URL (Files API, Cloud Storage, YouTube, http), or uploaded through the Files API above `uploadThreshold`; `detail` as per-part media resolution |
+| Hosted tools | `web_search` (Google Search grounding, with citations), `web_fetch` (URL context), `code_interpreter` (code execution), `file_search` (File Search stores), `mcp` |
+| Context caching | Implicit by default; `explicitCaching` caches the prefix a `cacheBreakpoint` ends; `createCache` / `deleteCache`; `extra.cachedContent` |
+| Token counting | `countTokens(request)` |
+| Image output | `modalities: ['image']` on image models; `ai.image.generate` / `edit` (and streaming) with Gemini image models; Imagen on Vertex AI |
+| Speech | `ai.speech` with Gemini TTS models (WAV or PCM; `instructions` and `speed` as the speaking style) |
+| Transcription | `ai.transcribe` with Gemini 3.5 Transcribe (languages, custom vocabulary, diarization, word timestamps, SRT/WebVTT), or any Gemini model |
+| Embeddings | `ai.embed` with `gemini-embedding-2` (text and images, one space) and `gemini-embedding-001`; `dimensions`; `extra.taskType` |
+| Decisions | `ai.decide` with Gemini Decision 1 |
+| Batches | `ai.batch` (inlined requests, half price) |
+| Service tiers | `serviceTier: 'flex' \| 'fast' \| 'default'` as Flex, Priority and Standard inference |
+| Safety | `safetySettings` in the config (or `extra.safetySettings`); blocked prompts and filtered answers end as `content_filter` with a `refusal` |
+
+Rerank isn't offered by Gemini, so the provider has no `rerank`.
+
+## Configuration
+
+| Option | Purpose |
+| --- | --- |
+| `apiKey` | Gemini API key (default `GEMINI_API_KEY`, then `GOOGLE_API_KEY`) |
+| `vertexai`, `project`, `location`, `googleAuthOptions` | Vertex AI |
+| `apiVersion` | API version (default `v1beta` on the Gemini API) |
+| `baseURL`, `headers`, `timeout`, `fetch` | HTTP |
+| `retry`, `retryEvents` | Retries with backoff; `retryDelay` from the API is honored |
+| `hooks` | `beforeRequest` / `afterRequest` / `onError` per operation |
+| `safetySettings` | Sent with every request |
+| `uploadThreshold` | Bytes above which a part goes through the Files API (default 20 MB) |
+| `explicitCaching` | `true` or `{ ttl }` to cache breakpoint prefixes explicitly |
+| `modelInfo` | Model info merged into `listModels` |
+| `defaultModels` | Models per operation |
+
+Anything in `request.extra` goes into the request's `GenerateContentConfig` (for example `topK`, `mediaResolution`, `safetySettings`, `cachedContent`, `speechConfig`).
+
+## Errors
+
+`GoogleAuthError`, `GoogleRateLimitError` (with `retryAfter`), `GoogleQuotaError` (daily limits, depleted credits), `GoogleContextWindowError`, `GoogleSafetyError`, and `GoogleError` for the rest, each with the HTTP `status` and error `body`. A request over the context window ends with `finishReason: 'length'` instead of throwing, so prompts can trim and retry; a rejected schema becomes a `SchemaRejectedError` naming the tool or output.
+
+## Testing
+
+```bash
+npm test                    # unit tests (mocked HTTP)
+npm run test:integration    # live tests; needs GEMINI_API_KEY or GOOGLE_API_KEY
+npm run matrix              # live support matrix (parameters, thinking, tools, caching, schemas)
+```
+
+See `docs/measured/` for the measured support matrix.
+
+## License
+
+GPL-3.0

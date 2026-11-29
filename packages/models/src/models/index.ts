@@ -12,12 +12,14 @@ import { openaiModels } from './openai';
 import { openrouterModels } from './openrouter';
 import { replicateModels } from './replicate';
 import { awsModels } from './aws';
+import { googleModels } from './google';
 
-export { openaiModels, openrouterModels, replicateModels, awsModels };
+export { openaiModels, openrouterModels, replicateModels, awsModels, googleModels };
 
 export const models: ModelInfo[] = [
   ...openaiModels,
   ...openrouterModels,
   ...replicateModels,
   ...awsModels,
+  ...googleModels,
 ];

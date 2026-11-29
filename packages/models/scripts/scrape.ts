@@ -11,11 +11,12 @@ import { scrapeOpenAI } from './scrapers/openai';
 import { scrapeOpenRouter } from './scrapers/openrouter';
 import { scrapeReplicate } from './scrapers/replicate';
 import { scrapeAWS } from './scrapers/aws';
+import { scrapeGoogle } from './scrapers/google';
 import { generateModelsIndexTS, generateMainIndexTS } from './codegen';
 
-type Source = 'openai' | 'openrouter' | 'replicate' | 'aws';
+type Source = 'openai' | 'openrouter' | 'replicate' | 'aws' | 'google';
 
-const SOURCES: Source[] = ['openai', 'openrouter', 'replicate', 'aws'];
+const SOURCES: Source[] = ['openai', 'openrouter', 'replicate', 'aws', 'google'];
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -100,6 +101,20 @@ export async function scrapeAllModels(options: ScraperOptions = {}): Promise<voi
       const message = error instanceof Error ? error.message : String(error);
       console.error(`\n✗ AWS scraping failed: ${message}\n`);
       results.aws = { success: false, error: message };
+    }
+  }
+
+  // Scrape Google (Gemini API; needs GEMINI_API_KEY)
+  if (sources.includes('google') && !process.env.GEMINI_API_KEY && !process.env.GOOGLE_API_KEY) {
+    console.log('\n- Google skipped: set GEMINI_API_KEY (or GOOGLE_API_KEY) to list Gemini API models\n');
+  } else if (sources.includes('google')) {
+    try {
+      await scrapeGoogle(outputDir, { concurrency });
+      results.google = { success: true };
+    } catch (error) {
+      const message = error instanceof Error ? error.message : String(error);
+      console.error(`\n✗ Google scraping failed: ${message}\n`);
+      results.google = { success: false, error: message };
     }
   }
 

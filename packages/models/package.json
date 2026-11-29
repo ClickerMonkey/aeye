@@ -1,7 +1,7 @@
 {
   "name": "@aeye/models",
   "version": "0.10.2",
-  "description": "Static model information scraped from OpenAI, OpenRouter, Replicate, and AWS Bedrock",
+  "description": "Static model information scraped from OpenAI, OpenRouter, Replicate, AWS Bedrock, and Google Gemini",
   "type": "module",
   "main": "dist/src/index.js",
   "types": "dist/src/index.d.ts",
@@ -23,7 +23,7 @@
     "typecheck": "tsc --noEmit",
     "clean": "rimraf dist tsconfig.tsbuildinfo",
     "scrape": "tsx scripts/scrape.ts",
-    "scrape:auto": "tsx scripts/scrape.ts --sources=openrouter,openai,aws --metrics",
+    "scrape:auto": "tsx scripts/scrape.ts --sources=openrouter,openai,aws,google --metrics",
     "scrape:openrouter": "tsx scripts/scrapers/openrouter.ts",
     "scrape:openrouter:full": "tsx scripts/scrapers/openrouter.ts --metrics",
     "scrape:openai": "tsx scripts/scrapers/openai.ts",
@@ -32,7 +32,8 @@
     "scrape:replicate:chunk": "tsx scripts/scrapers/replicate.ts --transformers --transformers-only --transformer-model=\"google/gemini-3-pro-preview\" --n=50 --transform-concurrency=0",
     "scrape:replicate:models": "tsx scripts/scrapers/replicate.ts --transformers-only",
     "scrape:replicate:patch": "tsx scripts/patch-modelinfo.ts",
-    "scrape:aws": "tsx scripts/scrapers/aws.ts"
+    "scrape:aws": "tsx scripts/scrapers/aws.ts",
+    "scrape:google": "tsx scripts/scrapers/google.ts"
   },
   "keywords": [
     "ai",
@@ -41,7 +42,9 @@
     "openrouter",
     "replicate",
     "aws",
-    "bedrock"
+    "bedrock",
+    "google",
+    "gemini"
   ],
   "author": "ClickerMonkey",
   "license": "GPL-3.0",
@@ -53,6 +56,7 @@
   "dependencies": {
     "@aeye/ai": "0.10.2",
     "@aeye/aws": "0.10.2",
+    "@aeye/google": "0.10.2",
     "@aeye/openrouter": "0.10.2",
     "@aeye/replicate": "0.10.2"
   },

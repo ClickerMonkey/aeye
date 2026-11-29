@@ -12,6 +12,7 @@
     "packages/ollama",
     "packages/replicate",
     "packages/aws",
+    "packages/google",
     "packages/models",
     "packages/gin",
     "packages/ginny",

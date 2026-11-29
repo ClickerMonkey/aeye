@@ -120,6 +120,8 @@ describe('record encoding (core:schema-formats.test.ts:113-147)', () => {
   });
   it('Gemini OpenAPI (responseSchema has no additionalProperties): pairs', () => {
     expect(props(render(S.Tags, GOOGLE_OPENAPI)).tags.type).toBe('array');
+    // The entries can't say `additionalProperties: false` either: the API 400s on the keyword (measured 2026-11-29)
+    expect(props(render(S.Tags, GOOGLE_OPENAPI)).tags.items).toEqual({ type: 'object', properties: { key: { type: 'string' }, value: { type: 'string' } }, required: ['key', 'value'], propertyOrdering: ['key', 'value'] });
   });
   it('a record decodes from each shape (pairs: one new object; open: none)', () => {
     const pairs = S.Tags.render(OPENAI_STRICT).parse({ tags: [{ key: 'kind', value: 'note' }] });
