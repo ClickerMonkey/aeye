@@ -9,6 +9,7 @@
     { "path": "./packages/anthropic" },
     { "path": "./packages/ollama" },
     { "path": "./packages/aws" },
+    { "path": "./packages/google" },
     { "path": "./packages/models" }
   ]
 }

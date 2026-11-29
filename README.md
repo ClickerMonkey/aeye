@@ -80,6 +80,7 @@ npm install @aeye/openrouter          # OpenRouter (multi-provider)
 npm install @aeye/ollama              # Ollama (local models)
 npm install @aeye/replicate replicate # Replicate
 npm install @aeye/aws                 # AWS
+npm install @aeye/google              # Google Gemini
 ```
 
 ### Basic Usage

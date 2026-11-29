@@ -13,8 +13,9 @@ import { openrouterModels } from './openrouter';
 import { replicateModels } from './replicate';
 import { awsModels } from './aws';
 import { anthropicModels } from './anthropic';
+import { googleModels } from './google';
 
-export { openaiModels, openrouterModels, replicateModels, awsModels, anthropicModels };
+export { openaiModels, openrouterModels, replicateModels, awsModels, anthropicModels, googleModels };
 
 export const models: ModelInfo[] = [
   ...openaiModels,
@@ -22,4 +23,5 @@ export const models: ModelInfo[] = [
   ...replicateModels,
   ...awsModels,
   ...anthropicModels,
+  ...googleModels,
 ];

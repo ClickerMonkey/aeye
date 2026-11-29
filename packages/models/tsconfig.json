@@ -11,6 +11,7 @@
     { "path": "../core" },
     { "path": "../openrouter" },
     { "path": "../aws" },
+    { "path": "../google" },
     { "path": "../replicate" }
   ]
 }

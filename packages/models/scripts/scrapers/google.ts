@@ -1,0 +1,489 @@
+/**
+ * Google Gemini API Model Scraper
+ *
+ * Builds model information for the Gemini API from:
+ * - the models.list API (ids, token limits, generation methods, thinking),
+ *   which needs GEMINI_API_KEY (or GOOGLE_API_KEY);
+ * - each model's docs page (/docs/models/<id>.md: input and output types,
+ *   capability badges, thinking levels, consumption options, prices);
+ * - the pricing page (/docs/pricing.md) for models without their own page,
+ *   and the deprecations page for shutdown dates.
+ *
+ * Kinds, capabilities and the parameters each model accepts come from the
+ * `@aeye/google` rules (which record what the API refuses or ignores), and
+ * the docs pages correct them per model. Prices are those in effect on the
+ * day of the scrape; later scheduled prices and the over-200K-token tier go
+ * in metadata.
+ */
+
+import * as path from 'path';
+import { fileURLToPath } from 'url';
+import type { ModelCapability, ModelInfo, ModelParameter, ModelPricing } from '@aeye/ai';
+import type { ReasoningEffort } from '@aeye/core';
+import { bareModelId, isUsableModel, modelKind, thinkingStyle, toModelInfo } from '@aeye/google';
+import { writeModelJSON, writeModelTS } from '../codegen';
+import { amount, fetchMarkdown, isoDate, reasoningEfforts } from './docs';
+import * as fs from 'fs/promises';
+
+const API = 'https://generativelanguage.googleapis.com/v1beta';
+const DOCS = 'https://aistudio.google.com/docs';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+
+/**
+ * Models served under another model's name, priced as it: deprecated models
+ * the API routes on (/docs/deprecations), aliases and alternate endpoints.
+ * The `-latest` aliases follow the newest model of their line
+ * (/docs/models "Latest").
+ */
+const ALIASES: Record<string, string> = {
+  'gemini-3.5-flash': 'gemini-3.6-flash',
+  'gemini-3.7-flash': 'gemini-3.8-flash',
+  'gemini-3.1-pro-preview-customtools': 'gemini-3.1-pro-preview',
+  'nano-banana-pro-preview': 'gemini-3-pro-image',
+  'gemini-flash-latest': 'gemini-3.8-flash',
+  'gemini-flash-lite-latest': 'gemini-3.5-flash-lite',
+  'gemini-pro-latest': 'gemini-3.1-pro-preview',
+};
+
+/**
+ * A models.list entry.
+ */
+interface ApiModel {
+  name: string;
+  displayName?: string;
+  description?: string;
+  version?: string;
+  inputTokenLimit?: number;
+  outputTokenLimit?: number;
+  supportedGenerationMethods?: string[];
+  thinking?: boolean;
+  temperature?: number;
+  maxTemperature?: number;
+  topP?: number;
+  topK?: number;
+}
+
+/**
+ * Every model the API lists.
+ */
+async function listModels(key: string): Promise<ApiModel[]> {
+  const models: ApiModel[] = [];
+  let token = '';
+  do {
+    const response = await fetch(`${API}/models?pageSize=1000${token ? `&pageToken=${token}` : ''}`, { headers: { 'x-goog-api-key': key } });
+    if (!response.ok) {
+      throw new Error(`models.list failed with ${response.status}`);
+    }
+    const page = await response.json() as { models?: ApiModel[]; nextPageToken?: string };
+    models.push(...page.models ?? []);
+    token = page.nextPageToken ?? '';
+  } while (token);
+  return models;
+}
+
+// ============================================================================
+// Prices
+// ============================================================================
+
+/**
+ * One price in a cell, with what it applies to.
+ */
+interface Price {
+  value: number;
+  /** Text after the price, up to the next one: modality, unit, dates, tiers */
+  note: string;
+}
+
+/**
+ * The prices in a cell. A cell such as "$0.75 through December 31, 2026.
+ * $1.50 starting January 1, 2027." has two.
+ */
+function prices(cell: string): Price[] {
+  return [...cell.matchAll(/\$([\d.,]+)([^$]*)/g)].map(m => ({ value: amount(m[1]) ?? NaN, note: m[2] })).filter(p => Number.isFinite(p.value));
+}
+
+/**
+ * Whether a price is in effect on a day: not past its "through" date and
+ * not before its "starting" date.
+ */
+function inEffect(price: Price, today: string): boolean {
+  const through = /through ([A-Z][a-z]+ \d{1,2}, \d{4})/.exec(price.note)?.[1];
+  const starting = /starting ([A-Z][a-z]+ \d{1,2}, \d{4})/.exec(price.note)?.[1];
+  return (!through || (isoDate(through) ?? '9999') >= today) && (!starting || (isoDate(starting) ?? '0000') <= today);
+}
+
+/**
+ * A pricing table's rows: label and paid-tier cell (the last column).
+ */
+function tableRows(table: string): Map<string, string> {
+  const rows = new Map<string, string>();
+  for (const row of table.split(/\n\s*---\s*\n/).slice(1)) {
+    const cells = row.split(/\n\s*\* /).map(c => c.replace(/\{%[^%]*%\}/g, '').replace(/\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/\s+/g, ' ').trim()).filter(Boolean);
+    const [label, ...rest] = cells.map(c => c.replace(/^\* /, ''));
+    if (label && rest.length) rows.set(label, rest[rest.length - 1]);
+  }
+  return rows;
+}
+
+/**
+ * The tabs of a pricing section, by title (Standard, Batch, Flex, Priority),
+ * or the one table when it has no tabs.
+ */
+function pricingTabs(section: string): Map<string, Map<string, string>> {
+  const tabs = new Map<string, Map<string, string>>();
+  const parts = section.split(/\{% tab title="/).slice(1);
+  for (const part of parts) {
+    const title = part.slice(0, part.indexOf('"'));
+    const table = /\{% table %\}([\s\S]*?)\{% \/table %\}/.exec(part)?.[1];
+    // A page with several models prices its own first
+    if (table && !tabs.has(title)) tabs.set(title, tableRows(table));
+  }
+  if (!tabs.size) {
+    const table = /\{% table %\}([\s\S]*?)\{% \/table %\}/.exec(section)?.[1];
+    if (table) tabs.set('Standard', tableRows(table));
+  }
+  return tabs;
+}
+
+/**
+ * Prices of one tab in a cell, in effect today, base tier (prompts up to
+ * 200K) first.
+ */
+function current(cell: string | undefined, today: string, filter: (p: Price) => boolean = () => true): Price[] {
+  return prices(cell ?? '').filter(p => inEffect(p, today)).filter(filter);
+}
+
+/**
+ * The tokens an image's price is quoted per, when the docs give a price per
+ * image (Nano Banana 1: 1290 tokens per 1024px image).
+ */
+const IMAGE_TOKENS = 1290;
+
+/**
+ * Pricing from a pricing section's tabs: per 1M tokens by modality, cache
+ * reads, hosted search per call, and the over-200K tier, later prices and
+ * other tiers (batch, flex, priority) in `extra`.
+ */
+function parsePricing(section: string, kind: string, today: string): { pricing: ModelPricing; extra: Record<string, unknown> } {
+  const tabs = pricingTabs(section);
+  const standard = tabs.get('Standard') ?? [...tabs.values()][0] ?? new Map<string, string>();
+  const pricing: ModelPricing = {};
+  const extra: Record<string, unknown> = {};
+  const row = (pattern: RegExp, tab = standard) => [...tab].find(([label]) => pattern.test(label))?.[1];
+  const base = (p: Price) => !/> ?200k|over 200k/i.test(p.note);
+  // Audio's own price, not one shared with text, images and video
+  const audio = (p: Price) => /\(audio\)/i.test(p.note) || (/audio/i.test(p.note) && !/text|image|video/i.test(p.note));
+  const notAudio = (p: Price) => !audio(p);
+
+  const tokenPrices = (cell: string | undefined) => current(cell, today, p => base(p) && !/per hour|storage|\/min|per (song|image|second|frame|1k|0\.5k)/i.test(p.note));
+
+  if (kind === 'embedding') {
+    const text = tokenPrices(row(/^(Text )?[Ii]nput price/))[0];
+    const image = current(row(/Image input price/), today);
+    const audioIn = current(row(/Audio input price/), today)[0];
+    pricing.embeddings = { cost: text?.value };
+    const perImage = image.map(p => /per image/.exec(p.note) ? p : undefined).find(Boolean) ?? prices(row(/Image input price/) ?? '').find(p => /per image/.test(p.note));
+    const perImageValue = /\(\$([\d.]+) per image\)/.exec(row(/Image input price/) ?? '')?.[1];
+    if (perImageValue || perImage) pricing.embeddings.perImage = Number(perImageValue ?? perImage?.value);
+    if (audioIn) pricing.audio = { input: audioIn.value };
+    return { pricing, extra };
+  }
+
+  const input = tokenPrices(row(/^Input price/));
+  const output = tokenPrices(row(/^Output price/));
+  const cache = current(row(/^Context caching price/), today, p => base(p) && !/storage/i.test(p.note));
+  const storage = current(row(/^Context caching price/), today, p => /storage/i.test(p.note))[0];
+
+  const textIn = input.find(notAudio);
+  const audioIn = input.find(audio) ?? (input.length === 1 ? input[0] : undefined);
+  const textOut = output.find(p => !/\((images?|audio|video)/i.test(p.note));
+  const imageOut = output.find(p => /\(images?\)/i.test(p.note));
+  const audioOut = output.find(p => /\(audio\)/i.test(p.note));
+
+  if (kind === 'tts') {
+    pricing.text = { input: textIn?.value };
+    pricing.audio = { output: audioOut?.value ?? textOut?.value };
+  } else if (kind === 'transcribe') {
+    pricing.audio = { input: audioIn?.value };
+    pricing.text = { output: textOut?.value };
+  } else if (kind === 'decision') {
+    pricing.text = { input: textIn?.value };
+    pricing.image = { input: textIn?.value };
+    pricing.audio = { input: textIn?.value };
+  } else {
+    pricing.text = { input: textIn?.value, output: textOut?.value, cached: cache.find(notAudio)?.value };
+    if (textIn) pricing.image = { input: textIn.value };
+    if (audioIn && audioIn !== textIn) pricing.audio = { input: audioIn.value };
+    else if (textIn && kind === 'chat') pricing.audio = { input: textIn.value };
+    if (textOut) pricing.reasoning = { output: textOut.value };
+    if (imageOut) pricing.image = { ...pricing.image, tokens: imageOut.value };
+    const perImage = /\$([\d.]+) per image/.exec(row(/^Output price/) ?? '')?.[1];
+    if (!imageOut && perImage && kind === 'image') {
+      pricing.image = { ...pricing.image, tokens: Math.round(Number(perImage) / IMAGE_TOKENS * 1e6 * 100) / 100 };
+    }
+    if (storage) extra.cacheStoragePerHour = storage.value;
+  }
+
+  const search = row(/Grounding with Google (Web and Image )?Search/);
+  const perThousand = /\$([\d.]+) (?:per|\/) 1,000/.exec(search ?? '')?.[1];
+  if (perThousand) pricing.tools = { web_search: Number(perThousand) / 1000 };
+
+  // Prompts over 200K tokens, where priced apart
+  const above = (cell: string | undefined) => current(cell, today, p => /> ?200k/i.test(p.note))[0]?.value;
+  if (above(row(/^Input price/)) !== undefined) {
+    extra.longContextPricing = { above: 200000, input: above(row(/^Input price/)), output: above(row(/^Output price/)), cached: above(row(/^Context caching price/)) };
+  }
+  // Prices scheduled to change
+  const later = prices(row(/^Input price/) ?? '').filter(p => !inEffect(p, today) && /starting/.test(p.note));
+  if (later.length) {
+    extra.scheduledPricing = {
+      from: isoDate(/starting ([A-Z][a-z]+ \d{1,2}, \d{4})/.exec(later[0].note)?.[1] ?? ''),
+      input: later[0].value,
+      output: prices(row(/^Output price/) ?? '').find(p => !inEffect(p, today) && /starting/.test(p.note))?.value,
+    };
+  }
+  // Other consumption tiers
+  for (const [title, tab] of tabs) {
+    if (title === 'Standard') continue;
+    const tierIn = tokenPrices(row(/^Input price/, tab)).find(notAudio)?.value;
+    const tierOut = tokenPrices(row(/^Output price/, tab)).find(p => !/\((images?|audio|video)/i.test(p.note))?.value;
+    if (tierIn !== undefined || tierOut !== undefined) {
+      extra[`${title.toLowerCase()}Pricing`] = { input: tierIn, output: tierOut };
+    }
+  }
+  return { pricing, extra };
+}
+
+// ============================================================================
+// Model pages
+// ============================================================================
+
+/**
+ * What a model page says beyond prices.
+ */
+interface PageFacts {
+  inputs: string[];
+  outputs: string[];
+  badges: Map<string, { supported: boolean; label?: string; note?: string }>;
+  consumption: Map<string, boolean>;
+  preview: boolean;
+  dimensions?: number[];
+}
+
+/**
+ * A model page's properties table and capability badges.
+ */
+function parsePage(markdown: string): PageFacts {
+  const types = /Supported data types[\s\S]*?\*\*Inputs?\*\*([^\n]*)[\s\S]*?\*\*Outputs?\*\*([^\n]*)/.exec(markdown);
+  const list = (text: string | undefined) => (text ?? '').toLowerCase().replace(/\band\b/g, ',').split(/[,/]/).map(s => s.trim()).filter(Boolean);
+  const badges = new Map<string, { supported: boolean; label?: string; note?: string }>();
+  for (const match of markdown.matchAll(/\[\*\*([^*]+)\*\*\]\([^)]*\)\s*\{% badge (?:label=([^%]*?) )?type="([a-z-]+)" \/%\}([^{]*)/g)) {
+    badges.set(match[1].trim(), { supported: match[3] === 'supported', label: match[2]?.trim(), note: match[4].replace(/\s+/g, ' ').trim() || undefined });
+  }
+  const consumption = new Map<string, boolean>();
+  const options = /Consumption options[\s\S]*?(?=\n\s*---)/.exec(markdown)?.[0] ?? '';
+  for (const match of options.matchAll(/\[\*\*([^*]+)\*\*\]\([^)]*\)\s*\{% badge (?:label=[^%]*? )?type="([a-z-]+)"/g)) {
+    consumption.set(match[1].trim(), match[2] === 'supported');
+  }
+  const dimensions = /Output dimension[^\n]*\n?[^\n]*?([\d, ]{3,}(?:,\s*\d+)*)/i.exec(markdown)?.[1];
+  return {
+    inputs: list(types?.[1]),
+    outputs: list(types?.[2]),
+    badges,
+    consumption,
+    preview: /^\s*\*\s+Preview:/m.test(markdown) && !/^\s*\*\s+Stable:/m.test(markdown),
+    dimensions: dimensions ? dimensions.split(/[,\s]+/).map(Number).filter(n => n >= 64) : undefined,
+  };
+}
+
+/**
+ * The `## Pricing` section of a page.
+ */
+function pagePricing(markdown: string): string {
+  const start = markdown.search(/^## Pricing/m);
+  if (start < 0) return '';
+  const rest = markdown.slice(start + 1);
+  const end = rest.search(/^## /m);
+  return end < 0 ? rest : rest.slice(0, end);
+}
+
+/**
+ * Pricing page sections by the model ids they name.
+ */
+function pricingSections(markdown: string): Map<string, string> {
+  const sections = new Map<string, string>();
+  for (const section of markdown.split(/\n## /).slice(1)) {
+    for (const match of section.matchAll(/\*\[`([^`]+)`\]/g)) {
+      sections.set(match[1], section);
+    }
+  }
+  return sections;
+}
+
+/**
+ * Shutdown dates on the deprecations page, by model id.
+ */
+function shutdownDates(markdown: string): Map<string, string> {
+  const dates = new Map<string, string>();
+  for (const match of markdown.matchAll(/\*\s+`([a-z0-9.-]+)`\s*\n\s*\*\s+[^\n]*\n\s*\*\s+([A-Z][a-z]+ \d{1,2}, \d{4})/g)) {
+    const date = isoDate(match[2]);
+    if (date) dates.set(match[1], date);
+  }
+  return dates;
+}
+
+/**
+ * Apply a page's facts to model info: modalities, capability badges,
+ * thinking levels, and consumption options.
+ */
+function applyFacts(info: ModelInfo, facts: PageFacts): void {
+  const caps = info.capabilities;
+  const params = info.supportedParameters ?? new Set<ModelParameter>();
+  const set = (on: boolean | undefined, cap: ModelCapability) => {
+    if (on === undefined) return;
+    if (on) caps.add(cap);
+    else caps.delete(cap);
+  };
+  const kind = modelKind(info.id);
+  const chatty = kind === 'chat' || kind === 'image';
+  if (facts.inputs.length && chatty) {
+    set(facts.inputs.some(i => i.includes('image')), 'vision');
+    set(facts.inputs.some(i => i.includes('video')), 'videoInput');
+    set(facts.inputs.some(i => i.includes('audio')), 'hearing');
+    set(facts.inputs.some(i => i.includes('pdf')), 'files');
+  }
+  if (facts.outputs.length) {
+    if (facts.outputs.some(o => o.includes('image'))) caps.add('image');
+    if (facts.outputs.some(o => o.includes('audio'))) caps.add('audio');
+  }
+  const badge = (name: string) => facts.badges.get(name);
+  if (chatty) {
+    const calling = badge('Function calling');
+    if (calling && !calling.supported) {
+      caps.delete('tools');
+      caps.delete('toolsStrict');
+      params.delete('tools');
+      params.delete('toolChoice');
+      params.delete('toolsStrict');
+    } else if (calling?.supported) {
+      caps.add('tools').add('toolsStrict');
+      params.add('tools').add('toolChoice').add('toolsStrict');
+    }
+    const structured = badge('Structured outputs');
+    if (structured) {
+      set(structured.supported, 'structured');
+      if (structured.supported) params.add('structuredOutput');
+      else params.delete('structuredOutput');
+    }
+    const thinking = badge('Thinking');
+    if (thinking) {
+      set(thinking.supported, 'reasoning');
+      if (!thinking.supported) {
+        params.delete('reason');
+        delete info.reasoningEfforts;
+      } else if (thinking.label && thinkingStyle(info.id) === 'level') {
+        const levels = reasoningEfforts(thinking.label.toLowerCase());
+        if (levels.length) info.reasoningEfforts = levels as ReasoningEffort[];
+      }
+    }
+    const caching = badge('Context caching');
+    if (caching) info.metadata = { ...info.metadata, explicitCaching: caching.supported };
+    for (const [name, key] of [['Grounding with Google Search', 'googleSearch'], ['Code execution', 'codeExecution'], ['URL context', 'urlContext'], ['File search', 'fileSearch'], ['Grounding with Google Maps', 'googleMaps'], ['Computer use', 'computerUse']] as const) {
+      const b = badge(name);
+      if (b) info.metadata = { ...info.metadata, [key]: b.supported };
+    }
+  }
+  const flex = facts.consumption.get('Flex inference');
+  const priority = facts.consumption.get('Priority inference');
+  if (flex !== undefined || priority !== undefined) {
+    if ((flex || priority) && kind === 'chat') params.add('serviceTier');
+    else params.delete('serviceTier');
+  }
+  if (facts.consumption.has('Batch API')) info.metadata = { ...info.metadata, batch: facts.consumption.get('Batch API') };
+  if (facts.preview) info.tier = 'experimental';
+  if (facts.dimensions?.length) info.metadata = { ...info.metadata, embeddingDimensions: { default: Math.max(...facts.dimensions), recommended: facts.dimensions } };
+  info.supportedParameters = params;
+}
+
+/**
+ * Main scraper function.
+ *
+ * @param outputDir - Where the JSON goes
+ * @param options - The API key (default GEMINI_API_KEY / GOOGLE_API_KEY), concurrency, and the day prices apply on
+ */
+export async function scrapeGoogle(
+  outputDir: string,
+  options: { apiKey?: string; concurrency?: number; today?: string } = {}
+): Promise<void> {
+  const { concurrency = 6, today = new Date().toISOString().slice(0, 10) } = options;
+  const key = options.apiKey ?? process.env.GEMINI_API_KEY ?? process.env.GOOGLE_API_KEY;
+  if (!key) {
+    throw new Error('GEMINI_API_KEY (or GOOGLE_API_KEY) is required to list Gemini API models');
+  }
+  console.log('\n=== Google Gemini API Scraper ===\n');
+
+  const [listed, pricingPage, deprecations] = await Promise.all([
+    listModels(key),
+    fetchMarkdown(`${DOCS}/pricing.md`),
+    fetchMarkdown(`${DOCS}/deprecations.md`),
+  ]);
+  const usable = listed.filter(m => isUsableModel(m as any));
+  console.log(`✓ ${listed.length} models listed, ${usable.length} @aeye can call`);
+  const sections = pricingSections(pricingPage ?? '');
+  const retirements = shutdownDates(deprecations ?? '');
+
+  const models: ModelInfo[] = [];
+  const missing: string[] = [];
+  for (let i = 0; i < usable.length; i += concurrency) {
+    await Promise.all(usable.slice(i, i + concurrency).map(async api => {
+      const info = toModelInfo(api as any, 'google');
+      const id = bareModelId(api.name);
+      const page = await fetchMarkdown(`${DOCS}/models/${id}.md`);
+      // A page that exists has the model's id in its properties table
+      const own = page && page.includes(`\`${id}\``) ? page : undefined;
+      if (own) applyFacts(info, parsePage(own));
+      const section = (own && pagePricing(own)) || sections.get(id) || sections.get(id.replace(/-preview.*$/, '')) || '';
+      if (section) {
+        const { pricing, extra } = parsePricing(section, modelKind(id), today);
+        info.pricing = pricing;
+        if (Object.keys(extra).length) info.metadata = { ...info.metadata, ...extra };
+      } else {
+        missing.push(id);
+      }
+      const retires = retirements.get(id);
+      if (retires) info.retiresAt = retires;
+      info.metadata = { ...info.metadata, docs: own ? `${DOCS}/models/${id}` : undefined };
+      models.push(info);
+    }));
+  }
+  // Aliases and models the API routes to another are priced as their target
+  for (const model of models) {
+    const target = ALIASES[model.id];
+    const priced = target && models.find(m => m.id === target);
+    if (priced && !Object.keys(model.pricing).length) {
+      model.pricing = priced.pricing;
+      model.metadata = { ...model.metadata, aliasOf: target };
+      missing.splice(missing.indexOf(model.id), 1);
+    }
+  }
+  models.sort((a, b) => a.id.localeCompare(b.id));
+  console.log(`✓ Built ${models.length} models${missing.length ? `, no prices for: ${missing.join(', ')}` : ''}`);
+
+  await fs.mkdir(outputDir, { recursive: true });
+  await fs.writeFile(path.join(outputDir, 'google-models.json'), JSON.stringify(listed, null, 2));
+  await writeModelJSON(models, path.join(outputDir, 'google-modelinfo.json'));
+  await writeModelTS(models, 'googleModels', path.join(__dirname, '../../src/models/google.ts'));
+  console.log('✓ Generated TypeScript file: src/models/google.ts\n');
+}
+
+// CLI execution
+if (process.argv[1].endsWith('google.ts')) {
+  const args = process.argv.slice(2);
+  const outputDir = args.find((arg) => !arg.startsWith('--')) || path.join(__dirname, '../../data');
+  const today = args.find((arg) => arg.startsWith('--date='))?.split('=')[1];
+  scrapeGoogle(outputDir, { today }).catch((error) => {
+    console.error('✗ Google scraping failed:', error);
+    process.exit(1);
+  });
+}

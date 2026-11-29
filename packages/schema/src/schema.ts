@@ -876,7 +876,10 @@ export class RecordType<V extends AnySchema, K extends string = string> extends 
       hint: (view) => this.hintOf(pairs ? [`A map written as ${view.recordWord}; each key at most once.`] : []),
       emit: () => {
         if (pairs) {
-          return { type: 'array', items: c.object({ key: key.json(), value: val.json() }, ['key', 'value'], true) };
+          // Entries are closed only where the dialect closes objects: Gemini's OpenAPI
+          // `responseSchema` has no `additionalProperties` at all and 400s on it
+          // (https://aistudio.google.com/api-reference/generate-content#Resource:Schema, measured 2026-11-29).
+          return { type: 'array', items: c.object({ key: key.json(), value: val.json() }, ['key', 'value'], c.profile.closedObjects) };
         }
         const j: JsonSchema = { type: 'object', additionalProperties: val.json() };
         // A plain string key gets no `propertyNames` (DeepInfra/Cloudflare reject the keyword, measured 2026-11-04).

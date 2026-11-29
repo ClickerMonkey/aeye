@@ -2,7 +2,7 @@
 
 **Static, pre-scraped model catalog** for the `@aeye` AI stack. Ships ready-to-use arrays of
 `ModelInfo` records (ids, pricing, capabilities, context windows, metrics, metadata) scraped from
-**OpenAI**, **OpenRouter**, **Replicate**, **AWS Bedrock**, and **Anthropic**, plus a hand-curated **strict-mode
+**OpenAI**, **OpenRouter**, **Replicate**, **AWS Bedrock**, **Anthropic**, and **Google Gemini**, plus a hand-curated **strict-mode
 support** table and **Replicate request/response transformers** for models with non-standard APIs.
 
 It contains **no runtime API calls** — everything is baked into TypeScript source at scrape time.
@@ -29,6 +29,7 @@ import {
   replicateModels,     // ModelInfo[]  — Replicate only
   awsModels,           // ModelInfo[]  — AWS Bedrock only
   anthropicModels,     // ModelInfo[]  — Anthropic (Claude, Messages API) only
+  googleModels,        // ModelInfo[]  — Google Gemini API only
   strictSupport,       // ModelOverride[] — curated strict-mode overrides
   transformers,        // Record<string, ModelTransformer> — generic registry (currently empty)
   replicateTransformers, // Record<string, ReplicateTransformer> — per-model Replicate adapters
@@ -45,16 +46,16 @@ There is a **single entry point** — `@aeye/models`. There are no subpath expor
 ### The model arrays
 
 Each provider array is a `ModelInfo[]` (type defined in `@aeye/ai`). The aggregate `models`
-array is simply `[...openaiModels, ...openrouterModels, ...replicateModels, ...awsModels, ...anthropicModels]`.
+array is simply `[...openaiModels, ...openrouterModels, ...replicateModels, ...awsModels, ...anthropicModels, ...googleModels]`.
 
-Approximate counts at last scrape: OpenAI ~136, OpenRouter ~677, Replicate ~304, AWS ~126, Anthropic 15.
+Approximate counts at last scrape: OpenAI ~136, OpenRouter ~677, Replicate ~304, AWS ~126, Anthropic 15, Google ~41.
 
 `ModelInfo` shape (from `@aeye/ai`, abbreviated to the fields populated here):
 
 ```ts
 interface ModelInfo {
   id: string;                         // e.g. "gpt-4o", "anthropic/claude-sonnet-4", "stability-ai/sdxl"
-  provider: string;                   // "openai" | "openrouter" | "replicate" | "aws" | "anthropic"
+  provider: string;                   // "openai" | "openrouter" | "replicate" | "aws" | "anthropic" | "google"
   name: string;                       // human-readable name
   contextWindow: number;              // max context tokens (0 for non-text models like image OCR)
   maxOutputTokens?: number;
@@ -102,6 +103,9 @@ The `metadata` bag is provider-specific. Examples observed in the generated file
   `forcedToolChoice`, `midConversationSystem`, `dynamicWebTools`, `inferenceGeo`, `prefill`), extra
   prices in `metadata.pricing` (`cacheWrite1h`, `longContext`, `fast`, `fastBeta`), and `lifecycle`,
   `line`, `created`, `batch`, `citations`, `webSearch`, `codeExecution` from the Models API
+- **Google**: `{ kind, methods, thinking, thinkingStyle, explicitCaching, googleSearch, codeExecution,
+  urlContext, fileSearch, batch, embeddingDimensions, longContextPricing, scheduledPricing,
+  batchPricing, flexPricing, priorityPricing, cacheStoragePerHour, aliasOf, docs }`
 
 ### `strictSupport` — curated strict-mode table
 
@@ -219,7 +223,7 @@ in `scripts/codegen.ts` (serializes `ModelInfo[]` back into TypeScript source, i
 | Script | What it does |
 |---|---|
 | `npm run scrape` | Scrape **all** sources and regenerate `src/index.ts` + `src/models/index.ts` |
-| `npm run scrape:auto` | The unattended set the weekly workflow runs: OpenRouter with metrics, OpenAI, AWS, Anthropic |
+| `npm run scrape:auto` | The unattended set the weekly workflow runs: OpenRouter with metrics, OpenAI, AWS, Anthropic, Google |
 | `npm run scrape:openai` | OpenAI only (reads the Markdown versions of OpenAI's docs pages) |
 | `npm run scrape:openrouter` | OpenRouter only (API via `@aeye/openrouter`) |
 | `npm run scrape:openrouter:full` | OpenRouter + performance metrics (`--metrics`, slower) |
@@ -230,6 +234,7 @@ in `scripts/codegen.ts` (serializes `ModelInfo[]` back into TypeScript source, i
 | `npm run scrape:replicate:patch` | `scripts/patch-modelinfo.ts` — patch existing model fields |
 | `npm run scrape:aws` | AWS Bedrock from the user guide's model cards and the public price list (no credentials) |
 | `npm run scrape:anthropic` | Anthropic: the Models API (needs `ANTHROPIC_API_KEY`) and the pricing, thinking, fast mode and mid-conversation system message docs pages |
+| `npm run scrape:google` | Google Gemini API: models.list (needs `GEMINI_API_KEY`) plus each model's docs page and the pricing page |
 | `npm run build` / `typecheck` / `clean` | Standard `tsc` build / typecheck / clean |
 
 Source-specific notes:
@@ -256,6 +261,15 @@ Source-specific notes:
   (`packages/anthropic/live`, `docs/plans/anthropic-measured-2026-11.md`); where they differ the
   scraper's `MEASURED` table wins. No model takes `temperature`/`topP` on API version 2026-10-21, so
   `supportedParameters` never lists them.
+- **Google**: lists models through the Gemini API (`GEMINI_API_KEY` or `GOOGLE_API_KEY`; skipped
+  without one), keeps those `@aeye/google` can call, and applies `@aeye/google`'s model rules
+  (kind, capabilities, the parameters each model accepts, thinking levels or budgets). Each model's
+  Markdown docs page (`aistudio.google.com/docs/models/<id>.md`) corrects modalities, capability
+  badges, thinking levels and Flex/Priority support, and gives prices; models without a page are
+  priced from the pricing page or as the model they alias. Prices are the Standard tier in effect
+  on the scrape date (`--date=` to pick another day); the over-200K-token tier, scheduled price
+  changes and the Batch/Flex/Priority tiers go in `metadata`. Shutdown dates come from the
+  deprecations page.
 
 After scraping, run `npm run build` to compile to `dist/` (the published `main`/`types` point at
 `dist/src/index.*`).
@@ -266,13 +280,13 @@ After scraping, run `npm run build` to compile to `dist/` (the published `main`/
 - `@aeye/ginny` — `models`, `strictSupport`
 - `@aeye/ai` tests (`ai.test.ts`, `embed-api`, `image-api`, `speech-api`) — for realistic model data
 
-Dependencies it pulls in: `@aeye/ai` (types), `@aeye/aws`, `@aeye/openrouter`, `@aeye/replicate`.
+Dependencies it pulls in: `@aeye/ai` (types), `@aeye/aws`, `@aeye/google`, `@aeye/openrouter`, `@aeye/replicate`.
 
 ## Gotchas
 
 - **The data is a static snapshot and goes stale.** Pricing, context windows, new model ids, and
   deprecations only update when the scrapers re-run (the weekly workflow proposes OpenRouter,
-  OpenAI, and AWS refreshes as a draft PR) and the package is re-published. Treat it as a starting
+  OpenAI, AWS, and Google refreshes as a draft PR) and the package is re-published. Treat it as a starting
   catalog, not a source of truth for live pricing/availability.
 - **`capabilities` and `supportedParameters` are `Set`s**, not arrays — use `.has(...)`, and remember
   `JSON.stringify` will not serialize them as arrays.
@@ -286,7 +300,7 @@ Dependencies it pulls in: `@aeye/ai` (types), `@aeye/aws`, `@aeye/openrouter`, `
 - **Do not hand-edit** `src/models/*.ts` or the index files — re-scraping overwrites them. The only
   hand-curated source is `src/strict-support.ts`.
 - **Scrapers have external requirements**: an OpenAI key (model list), an OpenRouter key, a
-  Replicate token + an LLM key for transformer generation, an Anthropic key (Models API). AWS needs none. They are dev-only
+  Replicate token + an LLM key for transformer generation, an Anthropic key (Models API), a Gemini API key. AWS needs none. They are dev-only
   (`devDependencies`) and not needed to *consume* the package.
 </content>
 </invoke>

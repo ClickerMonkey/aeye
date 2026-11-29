@@ -10,6 +10,7 @@
 - @aeye/openrouter: OpenRouter provider — multi-provider gateway, routing, ZDR, reranking, decisions, batches, model source
 - @aeye/replicate: Replicate provider — open-source models with adapter/transformer system
 - @aeye/aws: AWS Bedrock provider — Converse API for Claude, Llama, Mistral, Titan, Stability AI
+- @aeye/google: Google Gemini provider — Gemini API and Vertex AI: chat, tools, thinking, grounding, images, speech, transcription, embeddings, decisions
 - @aeye/models: Auto-generated model registry with pricing, capabilities, and Replicate transformers
 
 ## Quick Start
