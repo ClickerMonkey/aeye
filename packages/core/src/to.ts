@@ -19,6 +19,61 @@ function isAsyncIterable(x: any): x is AsyncIterable<Uint8Array> {
   return x && typeof x[Symbol.asyncIterator] === 'function';
 }
 
+/** MIME types by the file extension (or bare format name, such as `png` or `mp3`) they're spelled with. */
+const MIME_BY_EXTENSION: Record<string, string> = {
+  png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', gif: 'image/gif', webp: 'image/webp',
+  pdf: 'application/pdf', mp3: 'audio/mpeg', mpeg: 'audio/mpeg', wav: 'audio/wav', ogg: 'audio/ogg', oga: 'audio/ogg',
+  opus: 'audio/ogg', flac: 'audio/flac', m4a: 'audio/mp4', mp4: 'video/mp4', webm: 'audio/webm', aac: 'audio/aac',
+  txt: 'text/plain', json: 'application/json', csv: 'text/csv', md: 'text/markdown', html: 'text/html',
+};
+
+/** The usual file extension of a MIME type. */
+const EXTENSION_BY_MIME: Record<string, string> = {
+  'image/png': 'png', 'image/jpeg': 'jpg', 'image/gif': 'gif', 'image/webp': 'webp', 'application/pdf': 'pdf',
+  'audio/mpeg': 'mp3', 'audio/mp3': 'mp3', 'audio/wav': 'wav', 'audio/x-wav': 'wav', 'audio/ogg': 'ogg', 'audio/flac': 'flac',
+  'audio/mp4': 'm4a', 'video/mp4': 'mp4', 'audio/webm': 'webm', 'video/webm': 'webm', 'audio/aac': 'aac',
+  'text/plain': 'txt', 'application/json': 'json', 'text/csv': 'csv', 'text/markdown': 'md', 'text/html': 'html',
+};
+
+/**
+ * A MIME type as given: a full type passes through, a bare format or
+ * extension (`png`, `.mp3`) becomes its type, anything else is undefined.
+ */
+export function normalizeMimeType(type: string | undefined): string | undefined {
+  if (!type) return undefined;
+  if (type.includes('/')) return type;
+  return MIME_BY_EXTENSION[type.replace(/^\./, '').toLowerCase()];
+}
+
+/**
+ * The MIME type of some bytes from their signature, for the formats models
+ * take (images, PDF, audio, video), or undefined. Data with no known type
+ * would otherwise go as `application/octet-stream`, which APIs refuse
+ * ("Invalid MIME type. Only image types are supported").
+ */
+export function sniffMimeType(bytes: Uint8Array): string | undefined {
+  const at = (offset: number, ...values: number[]) => values.every((v, i) => bytes[offset + i] === v);
+  const ascii = (offset: number, text: string) => at(offset, ...[...text].map(c => c.charCodeAt(0)));
+  if (at(0, 0x89, 0x50, 0x4e, 0x47)) return 'image/png';
+  if (at(0, 0xff, 0xd8, 0xff)) return 'image/jpeg';
+  if (ascii(0, 'GIF8')) return 'image/gif';
+  if (ascii(0, 'RIFF') && ascii(8, 'WEBP')) return 'image/webp';
+  if (ascii(0, 'RIFF') && ascii(8, 'WAVE')) return 'audio/wav';
+  if (ascii(0, '%PDF')) return 'application/pdf';
+  if (ascii(0, 'ID3') || (bytes[0] === 0xff && (bytes[1] & 0xe0) === 0xe0 && (bytes[1] & 0x06) !== 0)) return 'audio/mpeg';
+  if (ascii(0, 'OggS')) return 'audio/ogg';
+  if (ascii(0, 'fLaC')) return 'audio/flac';
+  if (at(0, 0x1a, 0x45, 0xdf, 0xa3)) return 'audio/webm';
+  if (ascii(4, 'ftyp')) return ascii(8, 'M4A') ? 'audio/mp4' : 'video/mp4';
+  if (bytes[0] === 0xff && (bytes[1] & 0xf6) === 0xf0) return 'audio/aac';
+  return undefined;
+}
+
+/** The usual file extension of a MIME type, if known. */
+export function mimeExtension(type: string | undefined): string | undefined {
+  return type ? EXTENSION_BY_MIME[type.split(';')[0].trim().toLowerCase()] : undefined;
+}
+
 /**
  * Determines the ideal format of a given resource.
  * 
@@ -151,11 +206,13 @@ export async function toBase64(
   }
   
   const buffer = Buffer.isBuffer(input)
-    ? input 
+    ? input
     : Buffer.from(input)
   const base64 = buffer.toString('base64');
-  
-  return `data:${mimeType || 'application/octet-stream'};base64,${base64}`;
+  // A given format name (`png`) is spelled as its type; unknown bytes are told by their signature
+  const type = normalizeMimeType(mimeType) ?? sniffMimeType(buffer) ?? 'application/octet-stream';
+
+  return `data:${type};base64,${base64}`;
 }
 
 /**
@@ -325,7 +382,19 @@ export async function toFile(input: Resource, mimeType?: string, filename?: stri
     }
     input = new Blob(chunks);
   }
-  return new File([input], filename || 'file', {
-    type: mimeType || 'application/octet-stream',
+  // Bytes with no type given are told by their signature, and a nameless
+  // file gets the type's extension (OpenAI's audio endpoints read the format
+  // from the file name: "Unrecognized file format")
+  let type = normalizeMimeType(mimeType) ?? (input instanceof Blob && input.type ? input.type : undefined);
+  if (!type) {
+    const head = input instanceof Blob
+      ? new Uint8Array(await input.slice(0, 16).arrayBuffer())
+      : input instanceof Uint8Array ? input.subarray(0, 16) : undefined;
+    type = head && sniffMimeType(head);
+  }
+  const extension = mimeExtension(type);
+  const name = filename || (extension ? `file.${extension}` : 'file');
+  return new File([input as Blob], name, {
+    type: type || 'application/octet-stream',
   });
 }
