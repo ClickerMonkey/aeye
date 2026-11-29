@@ -1,0 +1,6778 @@
+{
+ "measured": "2026-11-29T19:02:13.086Z",
+ "models": [
+  "gpt-4o-mini",
+  "gpt-4.1-mini",
+  "gpt-5-nano",
+  "o3",
+  "gpt-5.4-nano",
+  "gpt-5.4-nano@responses",
+  "gpt-5.6-luna",
+  "gpt-6-luna",
+  "gpt-6.2-sol"
+ ],
+ "cases": [
+  "primitives",
+  "enum",
+  "literals",
+  "nullable and optional",
+  "union",
+  "discriminated union",
+  "nested objects",
+  "arrays",
+  "tuple",
+  "record",
+  "enum-keyed record",
+  "record of objects",
+  "recursive",
+  "refs reused",
+  "recursive expression union",
+  "deep nesting (8)",
+  "long descriptions",
+  "constraints",
+  "formats",
+  "defaults",
+  "array of unions",
+  "tuple of objects",
+  "nullable union of objects",
+  "empty object",
+  "any and unknown",
+  "intersection",
+  "enum of 300",
+  "200 properties",
+  "60 optional properties",
+  "deep nesting (12)"
+ ],
+ "results": [
+  {
+   "model": "gpt-4o-mini",
+   "mode": "tool",
+   "case": "any and unknown",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-4o-mini",
+   "mode": "tool",
+   "case": "intersection",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-4o-mini",
+   "mode": "tool",
+   "case": "enum of 300",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-4o-mini",
+   "mode": "strict tool",
+   "case": "any and unknown",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-4o-mini",
+   "mode": "strict tool",
+   "case": "intersection",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-4o-mini",
+   "mode": "strict tool",
+   "case": "enum of 300",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-4o-mini",
+   "mode": "tool",
+   "case": "primitives",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-4o-mini",
+   "mode": "tool",
+   "case": "enum",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-4o-mini",
+   "mode": "tool",
+   "case": "literals",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-4o-mini",
+   "mode": "tool",
+   "case": "nullable and optional",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-4o-mini",
+   "mode": "tool",
+   "case": "union",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-4o-mini",
+   "mode": "tool",
+   "case": "discriminated union",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-4o-mini",
+   "mode": "tool",
+   "case": "nested objects",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-4o-mini",
+   "mode": "tool",
+   "case": "arrays",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-4o-mini",
+   "mode": "tool",
+   "case": "tuple",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-4o-mini",
+   "mode": "tool",
+   "case": "record",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": false,
+   "issue": "{\"ok\":false,\"tool\":\"case_9_record\",\"issues\":[{\"path\":[\"value\"],\"codePath\":[\"value\"],\"message\":\"Required.\"}],\"message\":\"1 problem in the arguments of case_9_record:\\n\\n- at value: Required.\"}"
+  },
+  {
+   "model": "gpt-4o-mini",
+   "mode": "tool",
+   "case": "enum-keyed record",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": false,
+   "issue": "{\"ok\":false,\"tool\":\"case_10_enum_keyed_record\",\"issues\":[{\"path\":[\"value\",\"red\"],\"codePath\":[\"value\",\"red\"],\"message\":\"Expected one of: a, b.\"},{\"path\":[\"value\",\"green\"],\"codePath\":[\"value\",\"green\"],\"message\":\"Expected one of: a, b.\"}],\"message\":\"2 problems in the arguments of case_10_enum_keyed_rec"
+  },
+  {
+   "model": "gpt-4o-mini",
+   "mode": "tool",
+   "case": "record of objects",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": false,
+   "issue": "{\"ok\":false,\"tool\":\"case_11_record_of_objects\",\"issues\":[{\"path\":[\"value\",\"object1\",\"qty\"],\"codePath\":[\"value\",\"object1\",\"qty\"],\"message\":\"Required.\"},{\"path\":[\"value\",\"object2\",\"qty\"],\"codePath\":[\"value\",\"object2\",\"qty\"],\"message\":\"Required.\"}],\"message\":\"2 problems in the arguments of case_11_reco"
+  },
+  {
+   "model": "gpt-4o-mini",
+   "mode": "strict tool",
+   "case": "primitives",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-4o-mini",
+   "mode": "strict tool",
+   "case": "enum",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-4o-mini",
+   "mode": "strict tool",
+   "case": "literals",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-4o-mini",
+   "mode": "strict tool",
+   "case": "nullable and optional",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-4o-mini",
+   "mode": "strict tool",
+   "case": "union",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-4o-mini",
+   "mode": "strict tool",
+   "case": "discriminated union",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-4o-mini",
+   "mode": "strict tool",
+   "case": "nested objects",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-4o-mini",
+   "mode": "strict tool",
+   "case": "arrays",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-4o-mini",
+   "mode": "strict tool",
+   "case": "tuple",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-4o-mini",
+   "mode": "strict tool",
+   "case": "record",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-4o-mini",
+   "mode": "strict tool",
+   "case": "enum-keyed record",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-4o-mini",
+   "mode": "strict tool",
+   "case": "record of objects",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-4o-mini",
+   "mode": "strict tool",
+   "case": "deep nesting (12)",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": false,
+   "issue": "{\"ok\":false,\"tool\":\"case_0_deep_nesting_12_\",\"issues\":[{\"path\":[\"next\",\"next\",\"next\",\"next\",\"next\",\"next\",\"next\",\"next\",\"next\",\"next\"],\"codePath\":[\"next\",\"next\",\"next\",\"next\",\"next\",\"next\",\"next\",\"next\",\"next\",\"next\"],\"message\":\"Not valid JSON text: Unexpected non-whitespace character after JSON at "
+  },
+  {
+   "model": "gpt-4o-mini",
+   "mode": "output",
+   "case": "deep nesting (12)",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": false,
+   "issue": "stop: {\"ok\":false,\"issues\":[{\"path\":[\"next\",\"next\",\"next\",\"next\",\"next\",\"next\",\"next\",\"next\",\"next\",\"next\"],\"codePath\":[\"next\",\"next\",\"next\",\"next\",\"next\",\"next\",\"next\",\"next\",\"next\",\"next\"],\"message\":\"Not  | content: {\"level\":1,\"next\":{\"level\":2,\"next\":{\"level\":3,\"next\":{\"level\":4,\"next\":{\"level\":5,\"next\":{\"level\":6,\"next\":{\"level\":7,\""
+  },
+  {
+   "model": "gpt-4o-mini",
+   "mode": "output",
+   "case": "primitives",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-4o-mini",
+   "mode": "output",
+   "case": "enum",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-4o-mini",
+   "mode": "output",
+   "case": "literals",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-4o-mini",
+   "mode": "output",
+   "case": "nullable and optional",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-4o-mini",
+   "mode": "output",
+   "case": "union",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-4o-mini",
+   "mode": "output",
+   "case": "60 optional properties",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-4o-mini",
+   "mode": "output",
+   "case": "discriminated union",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-4o-mini",
+   "mode": "output",
+   "case": "nested objects",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-4o-mini",
+   "mode": "output",
+   "case": "arrays",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-4o-mini",
+   "mode": "output",
+   "case": "tuple",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-4o-mini",
+   "mode": "output",
+   "case": "record",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-4o-mini",
+   "mode": "strict tool",
+   "case": "60 optional properties",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-4o-mini",
+   "mode": "tool",
+   "case": "recursive",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-4o-mini",
+   "mode": "tool",
+   "case": "refs reused",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-4o-mini",
+   "mode": "tool",
+   "case": "recursive expression union",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-4o-mini",
+   "mode": "tool",
+   "case": "deep nesting (8)",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-4o-mini",
+   "mode": "tool",
+   "case": "long descriptions",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-4o-mini",
+   "mode": "tool",
+   "case": "constraints",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-4o-mini",
+   "mode": "tool",
+   "case": "formats",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-4o-mini",
+   "mode": "tool",
+   "case": "defaults",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-4o-mini",
+   "mode": "tool",
+   "case": "array of unions",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-4o-mini",
+   "mode": "tool",
+   "case": "tuple of objects",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-4o-mini",
+   "mode": "tool",
+   "case": "nullable union of objects",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-4o-mini",
+   "mode": "tool",
+   "case": "empty object",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-4o-mini",
+   "mode": "output",
+   "case": "empty object",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-4o-mini",
+   "mode": "output",
+   "case": "any and unknown",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-4o-mini",
+   "mode": "output",
+   "case": "intersection",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-4o-mini",
+   "mode": "output",
+   "case": "enum of 300",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-4o-mini",
+   "mode": "output",
+   "case": "refs reused",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-4o-mini",
+   "mode": "output",
+   "case": "recursive expression union",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-4o-mini",
+   "mode": "output",
+   "case": "enum-keyed record",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-4o-mini",
+   "mode": "output",
+   "case": "record of objects",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-4o-mini",
+   "mode": "output",
+   "case": "deep nesting (8)",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-4o-mini",
+   "mode": "output",
+   "case": "long descriptions",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-4o-mini",
+   "mode": "output",
+   "case": "constraints",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-4o-mini",
+   "mode": "strict tool",
+   "case": "recursive",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-4o-mini",
+   "mode": "strict tool",
+   "case": "refs reused",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-4o-mini",
+   "mode": "strict tool",
+   "case": "recursive expression union",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-4o-mini",
+   "mode": "strict tool",
+   "case": "deep nesting (8)",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-4o-mini",
+   "mode": "strict tool",
+   "case": "long descriptions",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-4o-mini",
+   "mode": "strict tool",
+   "case": "constraints",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-4o-mini",
+   "mode": "strict tool",
+   "case": "formats",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-4o-mini",
+   "mode": "strict tool",
+   "case": "defaults",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-4o-mini",
+   "mode": "strict tool",
+   "case": "array of unions",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-4o-mini",
+   "mode": "strict tool",
+   "case": "tuple of objects",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-4o-mini",
+   "mode": "strict tool",
+   "case": "nullable union of objects",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-4o-mini",
+   "mode": "strict tool",
+   "case": "empty object",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-4o-mini",
+   "mode": "output",
+   "case": "recursive",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-4o-mini",
+   "mode": "output",
+   "case": "formats",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-4o-mini",
+   "mode": "output",
+   "case": "defaults",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-4o-mini",
+   "mode": "output",
+   "case": "array of unions",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-4o-mini",
+   "mode": "output",
+   "case": "tuple of objects",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-4o-mini",
+   "mode": "output",
+   "case": "nullable union of objects",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-4.1-mini",
+   "mode": "tool",
+   "case": "any and unknown",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-4.1-mini",
+   "mode": "tool",
+   "case": "intersection",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-4.1-mini",
+   "mode": "tool",
+   "case": "enum of 300",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-4.1-mini",
+   "mode": "strict tool",
+   "case": "any and unknown",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-4.1-mini",
+   "mode": "strict tool",
+   "case": "intersection",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-4.1-mini",
+   "mode": "strict tool",
+   "case": "enum of 300",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-4.1-mini",
+   "mode": "tool",
+   "case": "primitives",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-4.1-mini",
+   "mode": "tool",
+   "case": "enum",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-4.1-mini",
+   "mode": "tool",
+   "case": "literals",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-4.1-mini",
+   "mode": "tool",
+   "case": "nullable and optional",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-4.1-mini",
+   "mode": "tool",
+   "case": "union",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-4.1-mini",
+   "mode": "tool",
+   "case": "discriminated union",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-4.1-mini",
+   "mode": "tool",
+   "case": "nested objects",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-4.1-mini",
+   "mode": "tool",
+   "case": "arrays",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-4.1-mini",
+   "mode": "tool",
+   "case": "tuple",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-4.1-mini",
+   "mode": "tool",
+   "case": "record",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": false,
+   "issue": "{\"ok\":false,\"tool\":\"case_9_record\",\"issues\":[{\"path\":[\"value\",\"key1\"],\"codePath\":[\"value\",\"key1\"],\"message\":\"Expected a number, got string.\"}],\"message\":\"1 problem in the arguments of case_9_record:\\n\\n{\\n  \\\"value\\\": {\\n    \\\"key1\\\": \\\"value1\\\",\\n            ^^^^^^^^ value.key1: Expected a number, "
+  },
+  {
+   "model": "gpt-4.1-mini",
+   "mode": "tool",
+   "case": "enum-keyed record",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": false,
+   "issue": "{\"ok\":false,\"tool\":\"case_10_enum_keyed_record\",\"issues\":[{\"path\":[\"value\",\"red\"],\"codePath\":[\"value\",\"red\"],\"message\":\"Expected one of: a, b.\"},{\"path\":[\"value\",\"green\"],\"codePath\":[\"value\",\"green\"],\"message\":\"Expected one of: a, b.\"},{\"path\":[\"value\",\"blue\"],\"codePath\":[\"value\",\"blue\"],\"message\":\"E"
+  },
+  {
+   "model": "gpt-4.1-mini",
+   "mode": "tool",
+   "case": "record of objects",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": false,
+   "issue": "{\"ok\":false,\"tool\":\"case_11_record_of_objects\",\"issues\":[{\"path\":[\"value\",\"obj1\",\"qty\"],\"codePath\":[\"value\",\"obj1\",\"qty\"],\"message\":\"Required.\"},{\"path\":[\"value\",\"obj2\",\"qty\"],\"codePath\":[\"value\",\"obj2\",\"qty\"],\"message\":\"Required.\"}],\"message\":\"2 problems in the arguments of case_11_record_of_object"
+  },
+  {
+   "model": "gpt-4.1-mini",
+   "mode": "strict tool",
+   "case": "primitives",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-4.1-mini",
+   "mode": "strict tool",
+   "case": "enum",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-4.1-mini",
+   "mode": "strict tool",
+   "case": "literals",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-4.1-mini",
+   "mode": "strict tool",
+   "case": "nullable and optional",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-4.1-mini",
+   "mode": "strict tool",
+   "case": "union",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-4.1-mini",
+   "mode": "strict tool",
+   "case": "discriminated union",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-4.1-mini",
+   "mode": "strict tool",
+   "case": "nested objects",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-4.1-mini",
+   "mode": "strict tool",
+   "case": "arrays",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-4.1-mini",
+   "mode": "strict tool",
+   "case": "tuple",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-4.1-mini",
+   "mode": "strict tool",
+   "case": "record",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-4.1-mini",
+   "mode": "strict tool",
+   "case": "enum-keyed record",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-4.1-mini",
+   "mode": "strict tool",
+   "case": "record of objects",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-4.1-mini",
+   "mode": "strict tool",
+   "case": "recursive",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-4.1-mini",
+   "mode": "strict tool",
+   "case": "refs reused",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-4.1-mini",
+   "mode": "strict tool",
+   "case": "recursive expression union",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-4.1-mini",
+   "mode": "strict tool",
+   "case": "deep nesting (8)",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-4.1-mini",
+   "mode": "strict tool",
+   "case": "long descriptions",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-4.1-mini",
+   "mode": "strict tool",
+   "case": "constraints",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-4.1-mini",
+   "mode": "strict tool",
+   "case": "formats",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-4.1-mini",
+   "mode": "strict tool",
+   "case": "defaults",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-4.1-mini",
+   "mode": "strict tool",
+   "case": "array of unions",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-4.1-mini",
+   "mode": "strict tool",
+   "case": "tuple of objects",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-4.1-mini",
+   "mode": "strict tool",
+   "case": "nullable union of objects",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-4.1-mini",
+   "mode": "strict tool",
+   "case": "empty object",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-4o-mini",
+   "mode": "strict tool",
+   "case": "200 properties",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-4.1-mini",
+   "mode": "output",
+   "case": "deep nesting (12)",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-4.1-mini",
+   "mode": "tool",
+   "case": "recursive",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-4.1-mini",
+   "mode": "tool",
+   "case": "refs reused",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-4.1-mini",
+   "mode": "tool",
+   "case": "recursive expression union",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-4.1-mini",
+   "mode": "tool",
+   "case": "deep nesting (8)",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-4.1-mini",
+   "mode": "tool",
+   "case": "long descriptions",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-4.1-mini",
+   "mode": "tool",
+   "case": "constraints",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-4.1-mini",
+   "mode": "tool",
+   "case": "formats",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-4.1-mini",
+   "mode": "tool",
+   "case": "defaults",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-4.1-mini",
+   "mode": "tool",
+   "case": "array of unions",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-4.1-mini",
+   "mode": "tool",
+   "case": "tuple of objects",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-4.1-mini",
+   "mode": "tool",
+   "case": "nullable union of objects",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-4.1-mini",
+   "mode": "tool",
+   "case": "empty object",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-4.1-mini",
+   "mode": "output",
+   "case": "primitives",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-4.1-mini",
+   "mode": "output",
+   "case": "enum",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-4.1-mini",
+   "mode": "output",
+   "case": "literals",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-4.1-mini",
+   "mode": "output",
+   "case": "nullable and optional",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-4.1-mini",
+   "mode": "output",
+   "case": "union",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-4.1-mini",
+   "mode": "strict tool",
+   "case": "deep nesting (12)",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-4.1-mini",
+   "mode": "output",
+   "case": "60 optional properties",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-4.1-mini",
+   "mode": "output",
+   "case": "discriminated union",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-4.1-mini",
+   "mode": "output",
+   "case": "nested objects",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-4.1-mini",
+   "mode": "output",
+   "case": "arrays",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-4.1-mini",
+   "mode": "output",
+   "case": "tuple",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-4.1-mini",
+   "mode": "output",
+   "case": "record",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-4.1-mini",
+   "mode": "strict tool",
+   "case": "60 optional properties",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-4.1-mini",
+   "mode": "output",
+   "case": "formats",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-4.1-mini",
+   "mode": "output",
+   "case": "defaults",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-4.1-mini",
+   "mode": "output",
+   "case": "array of unions",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-4.1-mini",
+   "mode": "output",
+   "case": "tuple of objects",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-4.1-mini",
+   "mode": "output",
+   "case": "nullable union of objects",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-4.1-mini",
+   "mode": "output",
+   "case": "empty object",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-4.1-mini",
+   "mode": "output",
+   "case": "any and unknown",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-4.1-mini",
+   "mode": "output",
+   "case": "intersection",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-4.1-mini",
+   "mode": "output",
+   "case": "enum of 300",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-4.1-mini",
+   "mode": "output",
+   "case": "enum-keyed record",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-4.1-mini",
+   "mode": "output",
+   "case": "record of objects",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-4.1-mini",
+   "mode": "output",
+   "case": "deep nesting (8)",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-4.1-mini",
+   "mode": "output",
+   "case": "long descriptions",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-4.1-mini",
+   "mode": "output",
+   "case": "constraints",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-4.1-mini",
+   "mode": "output",
+   "case": "refs reused",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-4.1-mini",
+   "mode": "output",
+   "case": "recursive",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-4.1-mini",
+   "mode": "output",
+   "case": "recursive expression union",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-4.1-mini",
+   "mode": "output",
+   "case": "200 properties",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-4.1-mini",
+   "mode": "strict tool",
+   "case": "200 properties",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5-nano",
+   "mode": "strict tool",
+   "case": "any and unknown",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5-nano",
+   "mode": "strict tool",
+   "case": "intersection",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5-nano",
+   "mode": "strict tool",
+   "case": "enum of 300",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-4o-mini",
+   "mode": "output",
+   "case": "200 properties",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-5-nano",
+   "mode": "tool",
+   "case": "any and unknown",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5-nano",
+   "mode": "tool",
+   "case": "intersection",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5-nano",
+   "mode": "tool",
+   "case": "enum of 300",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5-nano",
+   "mode": "tool",
+   "case": "primitives",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5-nano",
+   "mode": "tool",
+   "case": "enum",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5-nano",
+   "mode": "tool",
+   "case": "literals",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5-nano",
+   "mode": "tool",
+   "case": "nullable and optional",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5-nano",
+   "mode": "tool",
+   "case": "union",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5-nano",
+   "mode": "tool",
+   "case": "discriminated union",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5-nano",
+   "mode": "tool",
+   "case": "nested objects",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5-nano",
+   "mode": "tool",
+   "case": "arrays",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5-nano",
+   "mode": "tool",
+   "case": "tuple",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5-nano",
+   "mode": "tool",
+   "case": "record",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5-nano",
+   "mode": "tool",
+   "case": "enum-keyed record",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5-nano",
+   "mode": "tool",
+   "case": "record of objects",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5-nano",
+   "mode": "strict tool",
+   "case": "recursive",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5-nano",
+   "mode": "strict tool",
+   "case": "refs reused",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5-nano",
+   "mode": "strict tool",
+   "case": "recursive expression union",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5-nano",
+   "mode": "strict tool",
+   "case": "deep nesting (8)",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5-nano",
+   "mode": "strict tool",
+   "case": "long descriptions",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5-nano",
+   "mode": "strict tool",
+   "case": "constraints",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5-nano",
+   "mode": "strict tool",
+   "case": "formats",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5-nano",
+   "mode": "strict tool",
+   "case": "defaults",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5-nano",
+   "mode": "strict tool",
+   "case": "array of unions",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5-nano",
+   "mode": "strict tool",
+   "case": "tuple of objects",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5-nano",
+   "mode": "strict tool",
+   "case": "nullable union of objects",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5-nano",
+   "mode": "strict tool",
+   "case": "empty object",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5-nano",
+   "mode": "strict tool",
+   "case": "200 properties",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5-nano",
+   "mode": "strict tool",
+   "case": "60 optional properties",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5-nano",
+   "mode": "tool",
+   "case": "recursive",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5-nano",
+   "mode": "tool",
+   "case": "refs reused",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5-nano",
+   "mode": "tool",
+   "case": "recursive expression union",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5-nano",
+   "mode": "tool",
+   "case": "deep nesting (8)",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5-nano",
+   "mode": "tool",
+   "case": "long descriptions",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5-nano",
+   "mode": "tool",
+   "case": "constraints",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5-nano",
+   "mode": "tool",
+   "case": "formats",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5-nano",
+   "mode": "tool",
+   "case": "defaults",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5-nano",
+   "mode": "tool",
+   "case": "array of unions",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5-nano",
+   "mode": "tool",
+   "case": "tuple of objects",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5-nano",
+   "mode": "tool",
+   "case": "nullable union of objects",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5-nano",
+   "mode": "tool",
+   "case": "empty object",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5-nano",
+   "mode": "strict tool",
+   "case": "primitives",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5-nano",
+   "mode": "strict tool",
+   "case": "enum",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5-nano",
+   "mode": "strict tool",
+   "case": "literals",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5-nano",
+   "mode": "strict tool",
+   "case": "nullable and optional",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5-nano",
+   "mode": "strict tool",
+   "case": "union",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5-nano",
+   "mode": "strict tool",
+   "case": "discriminated union",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5-nano",
+   "mode": "strict tool",
+   "case": "nested objects",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5-nano",
+   "mode": "strict tool",
+   "case": "arrays",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5-nano",
+   "mode": "strict tool",
+   "case": "tuple",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5-nano",
+   "mode": "strict tool",
+   "case": "record",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5-nano",
+   "mode": "strict tool",
+   "case": "enum-keyed record",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5-nano",
+   "mode": "strict tool",
+   "case": "record of objects",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5-nano",
+   "mode": "output",
+   "case": "deep nesting (12)",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": false,
+   "issue": "stop: {\"ok\":false,\"issues\":[{\"path\":[\"next\",\"next\",\"next\",\"next\",\"next\",\"next\",\"next\",\"next\",\"next\",\"next\"],\"codePath\":[\"next\",\"next\",\"next\",\"next\",\"next\",\"next\",\"next\",\"next\",\"next\",\"next\"],\"message\":\"Not  | content: {\"level\":7,\"next\":{\"level\":4,\"next\": \n \t\t{\"level\":2,\"next\": \n \t\t\t{\"level\":1,\"next\": \t{\"level\":0,\"next\": \n \t\t\t\t\t{\"level\":"
+  },
+  {
+   "model": "gpt-5-nano",
+   "mode": "output",
+   "case": "60 optional properties",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-5-nano",
+   "mode": "output",
+   "case": "discriminated union",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-5-nano",
+   "mode": "output",
+   "case": "nested objects",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-5-nano",
+   "mode": "output",
+   "case": "arrays",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-5-nano",
+   "mode": "output",
+   "case": "tuple",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-5-nano",
+   "mode": "output",
+   "case": "record",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-5-nano",
+   "mode": "strict tool",
+   "case": "deep nesting (12)",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": false,
+   "issue": "{\"ok\":false,\"tool\":\"case_0_deep_nesting_12_\",\"issues\":[{\"path\":[\"next\",\"next\",\"next\",\"next\",\"next\",\"next\",\"next\",\"next\",\"next\",\"next\"],\"codePath\":[\"next\",\"next\",\"next\",\"next\",\"next\",\"next\",\"next\",\"next\",\"next\",\"next\"],\"message\":\"Not valid JSON text: Unexpected non-whitespace character after JSON at "
+  },
+  {
+   "model": "gpt-5-nano",
+   "mode": "output",
+   "case": "primitives",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-5-nano",
+   "mode": "output",
+   "case": "enum",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-5-nano",
+   "mode": "output",
+   "case": "literals",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-5-nano",
+   "mode": "output",
+   "case": "nullable and optional",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-5-nano",
+   "mode": "output",
+   "case": "union",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-5-nano",
+   "mode": "output",
+   "case": "formats",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-5-nano",
+   "mode": "output",
+   "case": "defaults",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-5-nano",
+   "mode": "output",
+   "case": "array of unions",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-5-nano",
+   "mode": "output",
+   "case": "tuple of objects",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-5-nano",
+   "mode": "output",
+   "case": "nullable union of objects",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-5-nano",
+   "mode": "output",
+   "case": "enum-keyed record",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-5-nano",
+   "mode": "output",
+   "case": "record of objects",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-5-nano",
+   "mode": "output",
+   "case": "deep nesting (8)",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-5-nano",
+   "mode": "output",
+   "case": "long descriptions",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-5-nano",
+   "mode": "output",
+   "case": "constraints",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "o3",
+   "mode": "strict tool",
+   "case": "primitives",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "o3",
+   "mode": "strict tool",
+   "case": "enum",
+   "accepted": true,
+   "strict": true,
+   "called": false
+  },
+  {
+   "model": "o3",
+   "mode": "strict tool",
+   "case": "literals",
+   "accepted": true,
+   "strict": true,
+   "called": false
+  },
+  {
+   "model": "o3",
+   "mode": "strict tool",
+   "case": "nullable and optional",
+   "accepted": true,
+   "strict": true,
+   "called": false
+  },
+  {
+   "model": "o3",
+   "mode": "strict tool",
+   "case": "union",
+   "accepted": true,
+   "strict": true,
+   "called": false
+  },
+  {
+   "model": "o3",
+   "mode": "strict tool",
+   "case": "discriminated union",
+   "accepted": true,
+   "strict": true,
+   "called": false
+  },
+  {
+   "model": "o3",
+   "mode": "strict tool",
+   "case": "nested objects",
+   "accepted": true,
+   "strict": true,
+   "called": false
+  },
+  {
+   "model": "o3",
+   "mode": "strict tool",
+   "case": "arrays",
+   "accepted": true,
+   "strict": true,
+   "called": false
+  },
+  {
+   "model": "o3",
+   "mode": "strict tool",
+   "case": "tuple",
+   "accepted": true,
+   "strict": true,
+   "called": false
+  },
+  {
+   "model": "o3",
+   "mode": "strict tool",
+   "case": "record",
+   "accepted": true,
+   "strict": true,
+   "called": false
+  },
+  {
+   "model": "o3",
+   "mode": "strict tool",
+   "case": "enum-keyed record",
+   "accepted": true,
+   "strict": true,
+   "called": false
+  },
+  {
+   "model": "o3",
+   "mode": "strict tool",
+   "case": "record of objects",
+   "accepted": true,
+   "strict": true,
+   "called": false
+  },
+  {
+   "model": "gpt-5-nano",
+   "mode": "output",
+   "case": "recursive",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "o3",
+   "mode": "tool",
+   "case": "primitives",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "o3",
+   "mode": "tool",
+   "case": "enum",
+   "accepted": true,
+   "strict": false,
+   "called": false
+  },
+  {
+   "model": "o3",
+   "mode": "tool",
+   "case": "literals",
+   "accepted": true,
+   "strict": false,
+   "called": false
+  },
+  {
+   "model": "o3",
+   "mode": "tool",
+   "case": "nullable and optional",
+   "accepted": true,
+   "strict": false,
+   "called": false
+  },
+  {
+   "model": "o3",
+   "mode": "tool",
+   "case": "union",
+   "accepted": true,
+   "strict": false,
+   "called": false
+  },
+  {
+   "model": "o3",
+   "mode": "tool",
+   "case": "discriminated union",
+   "accepted": true,
+   "strict": false,
+   "called": false
+  },
+  {
+   "model": "o3",
+   "mode": "tool",
+   "case": "nested objects",
+   "accepted": true,
+   "strict": false,
+   "called": false
+  },
+  {
+   "model": "o3",
+   "mode": "tool",
+   "case": "arrays",
+   "accepted": true,
+   "strict": false,
+   "called": false
+  },
+  {
+   "model": "o3",
+   "mode": "tool",
+   "case": "tuple",
+   "accepted": true,
+   "strict": false,
+   "called": false
+  },
+  {
+   "model": "o3",
+   "mode": "tool",
+   "case": "record",
+   "accepted": true,
+   "strict": false,
+   "called": false
+  },
+  {
+   "model": "o3",
+   "mode": "tool",
+   "case": "enum-keyed record",
+   "accepted": true,
+   "strict": false,
+   "called": false
+  },
+  {
+   "model": "o3",
+   "mode": "tool",
+   "case": "record of objects",
+   "accepted": true,
+   "strict": false,
+   "called": false
+  },
+  {
+   "model": "gpt-5-nano",
+   "mode": "output",
+   "case": "empty object",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": false,
+   "issue": "stop: {\"ok\":false,\"issues\":[{\"path\":[\"case_1\",\"meta\"],\"codePath\":[\"case_1\",\"meta\"],\"message\":\"Not valid JSON text: Unexpected token 'S', \\\"Sample out\\\"... is not valid JSON\"},{\"path\":[\"case_1\",\"extra\"],\"cod | content: {\"case_0\":{},\"case_1\":{\"meta\":\"Sample output: job_id=78910; status=complete; processed_records=152\",\"extra\":\"It represen"
+  },
+  {
+   "model": "gpt-5-nano",
+   "mode": "output",
+   "case": "any and unknown",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": false,
+   "issue": "stop: {\"ok\":false,\"issues\":[{\"path\":[\"case_1\",\"meta\"],\"codePath\":[\"case_1\",\"meta\"],\"message\":\"Not valid JSON text: Unexpected token 'S', \\\"Sample out\\\"... is not valid JSON\"},{\"path\":[\"case_1\",\"extra\"],\"cod | content: {\"case_0\":{},\"case_1\":{\"meta\":\"Sample output: job_id=78910; status=complete; processed_records=152\",\"extra\":\"It represen"
+  },
+  {
+   "model": "gpt-5-nano",
+   "mode": "output",
+   "case": "intersection",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": false,
+   "issue": "stop: {\"ok\":false,\"issues\":[{\"path\":[\"case_1\",\"meta\"],\"codePath\":[\"case_1\",\"meta\"],\"message\":\"Not valid JSON text: Unexpected token 'S', \\\"Sample out\\\"... is not valid JSON\"},{\"path\":[\"case_1\",\"extra\"],\"cod | content: {\"case_0\":{},\"case_1\":{\"meta\":\"Sample output: job_id=78910; status=complete; processed_records=152\",\"extra\":\"It represen"
+  },
+  {
+   "model": "gpt-5-nano",
+   "mode": "output",
+   "case": "enum of 300",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": false,
+   "issue": "stop: {\"ok\":false,\"issues\":[{\"path\":[\"case_1\",\"meta\"],\"codePath\":[\"case_1\",\"meta\"],\"message\":\"Not valid JSON text: Unexpected token 'S', \\\"Sample out\\\"... is not valid JSON\"},{\"path\":[\"case_1\",\"extra\"],\"cod | content: {\"case_0\":{},\"case_1\":{\"meta\":\"Sample output: job_id=78910; status=complete; processed_records=152\",\"extra\":\"It represen"
+  },
+  {
+   "model": "gpt-5-nano",
+   "mode": "output",
+   "case": "refs reused",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-5-nano",
+   "mode": "output",
+   "case": "recursive expression union",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "o3",
+   "mode": "strict tool",
+   "case": "any and unknown",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "o3",
+   "mode": "strict tool",
+   "case": "intersection",
+   "accepted": true,
+   "strict": true,
+   "called": false
+  },
+  {
+   "model": "o3",
+   "mode": "strict tool",
+   "case": "enum of 300",
+   "accepted": true,
+   "strict": true,
+   "called": false
+  },
+  {
+   "model": "o3",
+   "mode": "strict tool",
+   "case": "recursive",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "o3",
+   "mode": "strict tool",
+   "case": "refs reused",
+   "accepted": true,
+   "strict": true,
+   "called": false
+  },
+  {
+   "model": "o3",
+   "mode": "strict tool",
+   "case": "recursive expression union",
+   "accepted": true,
+   "strict": true,
+   "called": false
+  },
+  {
+   "model": "o3",
+   "mode": "strict tool",
+   "case": "deep nesting (8)",
+   "accepted": true,
+   "strict": true,
+   "called": false
+  },
+  {
+   "model": "o3",
+   "mode": "strict tool",
+   "case": "long descriptions",
+   "accepted": true,
+   "strict": true,
+   "called": false
+  },
+  {
+   "model": "o3",
+   "mode": "strict tool",
+   "case": "constraints",
+   "accepted": true,
+   "strict": true,
+   "called": false
+  },
+  {
+   "model": "o3",
+   "mode": "strict tool",
+   "case": "formats",
+   "accepted": true,
+   "strict": true,
+   "called": false
+  },
+  {
+   "model": "o3",
+   "mode": "strict tool",
+   "case": "defaults",
+   "accepted": true,
+   "strict": true,
+   "called": false
+  },
+  {
+   "model": "o3",
+   "mode": "strict tool",
+   "case": "array of unions",
+   "accepted": true,
+   "strict": true,
+   "called": false
+  },
+  {
+   "model": "o3",
+   "mode": "strict tool",
+   "case": "tuple of objects",
+   "accepted": true,
+   "strict": true,
+   "called": false
+  },
+  {
+   "model": "o3",
+   "mode": "strict tool",
+   "case": "nullable union of objects",
+   "accepted": true,
+   "strict": true,
+   "called": false
+  },
+  {
+   "model": "o3",
+   "mode": "strict tool",
+   "case": "empty object",
+   "accepted": true,
+   "strict": true,
+   "called": false
+  },
+  {
+   "model": "o3",
+   "mode": "tool",
+   "case": "any and unknown",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "o3",
+   "mode": "tool",
+   "case": "intersection",
+   "accepted": true,
+   "strict": false,
+   "called": false
+  },
+  {
+   "model": "o3",
+   "mode": "tool",
+   "case": "enum of 300",
+   "accepted": true,
+   "strict": false,
+   "called": false
+  },
+  {
+   "model": "o3",
+   "mode": "tool",
+   "case": "recursive",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "o3",
+   "mode": "tool",
+   "case": "refs reused",
+   "accepted": true,
+   "strict": false,
+   "called": false
+  },
+  {
+   "model": "o3",
+   "mode": "tool",
+   "case": "recursive expression union",
+   "accepted": true,
+   "strict": false,
+   "called": false
+  },
+  {
+   "model": "o3",
+   "mode": "tool",
+   "case": "deep nesting (8)",
+   "accepted": true,
+   "strict": false,
+   "called": false
+  },
+  {
+   "model": "o3",
+   "mode": "tool",
+   "case": "long descriptions",
+   "accepted": true,
+   "strict": false,
+   "called": false
+  },
+  {
+   "model": "o3",
+   "mode": "tool",
+   "case": "constraints",
+   "accepted": true,
+   "strict": false,
+   "called": false
+  },
+  {
+   "model": "o3",
+   "mode": "tool",
+   "case": "formats",
+   "accepted": true,
+   "strict": false,
+   "called": false
+  },
+  {
+   "model": "o3",
+   "mode": "tool",
+   "case": "defaults",
+   "accepted": true,
+   "strict": false,
+   "called": false
+  },
+  {
+   "model": "o3",
+   "mode": "tool",
+   "case": "array of unions",
+   "accepted": true,
+   "strict": false,
+   "called": false
+  },
+  {
+   "model": "o3",
+   "mode": "tool",
+   "case": "tuple of objects",
+   "accepted": true,
+   "strict": false,
+   "called": false
+  },
+  {
+   "model": "o3",
+   "mode": "tool",
+   "case": "nullable union of objects",
+   "accepted": true,
+   "strict": false,
+   "called": false
+  },
+  {
+   "model": "o3",
+   "mode": "tool",
+   "case": "empty object",
+   "accepted": true,
+   "strict": false,
+   "called": false
+  },
+  {
+   "model": "o3",
+   "mode": "strict tool",
+   "case": "60 optional properties",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "o3",
+   "mode": "output",
+   "case": "60 optional properties",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "o3",
+   "mode": "strict tool",
+   "case": "deep nesting (12)",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "o3",
+   "mode": "output",
+   "case": "200 properties",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "o3",
+   "mode": "strict tool",
+   "case": "200 properties",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "o3",
+   "mode": "output",
+   "case": "primitives",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "o3",
+   "mode": "output",
+   "case": "enum",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "o3",
+   "mode": "output",
+   "case": "literals",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "o3",
+   "mode": "output",
+   "case": "nullable and optional",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "o3",
+   "mode": "output",
+   "case": "union",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "o3",
+   "mode": "output",
+   "case": "discriminated union",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "o3",
+   "mode": "output",
+   "case": "nested objects",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "o3",
+   "mode": "output",
+   "case": "arrays",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "o3",
+   "mode": "output",
+   "case": "tuple",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "o3",
+   "mode": "output",
+   "case": "record",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "o3",
+   "mode": "output",
+   "case": "deep nesting (12)",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": false,
+   "issue": "stop: {\"ok\":false,\"issues\":[{\"path\":[\"next\",\"next\",\"next\",\"next\",\"next\",\"next\",\"next\",\"next\",\"next\",\"next\"],\"codePath\":[\"next\",\"next\",\"next\",\"next\",\"next\",\"next\",\"next\",\"next\",\"next\",\"next\"],\"message\":\"Not  | content: {\"level\":1,\"next\":{\"level\":2,\"next\":{\"level\":3,\"next\":{\"level\":4,\"next\":{\"level\":5,\"next\":{\"level\":6,\"next\":{\"level\":7,\""
+  },
+  {
+   "model": "o3",
+   "mode": "output",
+   "case": "enum-keyed record",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "o3",
+   "mode": "output",
+   "case": "record of objects",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "o3",
+   "mode": "output",
+   "case": "deep nesting (8)",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "o3",
+   "mode": "output",
+   "case": "long descriptions",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "o3",
+   "mode": "output",
+   "case": "constraints",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "o3",
+   "mode": "output",
+   "case": "recursive expression union",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "o3",
+   "mode": "output",
+   "case": "refs reused",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "o3",
+   "mode": "output",
+   "case": "empty object",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "o3",
+   "mode": "output",
+   "case": "any and unknown",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "o3",
+   "mode": "output",
+   "case": "intersection",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "o3",
+   "mode": "output",
+   "case": "enum of 300",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "o3",
+   "mode": "output",
+   "case": "formats",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "o3",
+   "mode": "output",
+   "case": "defaults",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "o3",
+   "mode": "output",
+   "case": "array of unions",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "o3",
+   "mode": "output",
+   "case": "tuple of objects",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "o3",
+   "mode": "output",
+   "case": "nullable union of objects",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.4-nano",
+   "mode": "tool",
+   "case": "primitives",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.4-nano",
+   "mode": "tool",
+   "case": "enum",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.4-nano",
+   "mode": "tool",
+   "case": "literals",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.4-nano",
+   "mode": "tool",
+   "case": "nullable and optional",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.4-nano",
+   "mode": "tool",
+   "case": "union",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.4-nano",
+   "mode": "tool",
+   "case": "discriminated union",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.4-nano",
+   "mode": "tool",
+   "case": "nested objects",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.4-nano",
+   "mode": "tool",
+   "case": "arrays",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.4-nano",
+   "mode": "tool",
+   "case": "tuple",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.4-nano",
+   "mode": "tool",
+   "case": "record",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.4-nano",
+   "mode": "tool",
+   "case": "enum-keyed record",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.4-nano",
+   "mode": "tool",
+   "case": "record of objects",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.4-nano",
+   "mode": "strict tool",
+   "case": "any and unknown",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.4-nano",
+   "mode": "strict tool",
+   "case": "intersection",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.4-nano",
+   "mode": "strict tool",
+   "case": "enum of 300",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.4-nano",
+   "mode": "strict tool",
+   "case": "primitives",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.4-nano",
+   "mode": "strict tool",
+   "case": "enum",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.4-nano",
+   "mode": "strict tool",
+   "case": "literals",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.4-nano",
+   "mode": "strict tool",
+   "case": "nullable and optional",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.4-nano",
+   "mode": "strict tool",
+   "case": "union",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.4-nano",
+   "mode": "strict tool",
+   "case": "discriminated union",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.4-nano",
+   "mode": "strict tool",
+   "case": "nested objects",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.4-nano",
+   "mode": "strict tool",
+   "case": "arrays",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.4-nano",
+   "mode": "strict tool",
+   "case": "tuple",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.4-nano",
+   "mode": "strict tool",
+   "case": "record",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.4-nano",
+   "mode": "strict tool",
+   "case": "enum-keyed record",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.4-nano",
+   "mode": "strict tool",
+   "case": "record of objects",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.4-nano",
+   "mode": "tool",
+   "case": "recursive",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.4-nano",
+   "mode": "tool",
+   "case": "refs reused",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.4-nano",
+   "mode": "tool",
+   "case": "recursive expression union",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.4-nano",
+   "mode": "tool",
+   "case": "deep nesting (8)",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.4-nano",
+   "mode": "tool",
+   "case": "long descriptions",
+   "accepted": true,
+   "strict": false,
+   "called": false
+  },
+  {
+   "model": "gpt-5.4-nano",
+   "mode": "tool",
+   "case": "constraints",
+   "accepted": true,
+   "strict": false,
+   "called": false
+  },
+  {
+   "model": "gpt-5.4-nano",
+   "mode": "tool",
+   "case": "formats",
+   "accepted": true,
+   "strict": false,
+   "called": false
+  },
+  {
+   "model": "gpt-5.4-nano",
+   "mode": "tool",
+   "case": "defaults",
+   "accepted": true,
+   "strict": false,
+   "called": false
+  },
+  {
+   "model": "gpt-5.4-nano",
+   "mode": "tool",
+   "case": "array of unions",
+   "accepted": true,
+   "strict": false,
+   "called": false
+  },
+  {
+   "model": "gpt-5.4-nano",
+   "mode": "tool",
+   "case": "tuple of objects",
+   "accepted": true,
+   "strict": false,
+   "called": false
+  },
+  {
+   "model": "gpt-5.4-nano",
+   "mode": "tool",
+   "case": "nullable union of objects",
+   "accepted": true,
+   "strict": false,
+   "called": false
+  },
+  {
+   "model": "gpt-5.4-nano",
+   "mode": "tool",
+   "case": "empty object",
+   "accepted": true,
+   "strict": false,
+   "called": false
+  },
+  {
+   "model": "o3",
+   "mode": "output",
+   "case": "recursive",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.4-nano",
+   "mode": "tool",
+   "case": "any and unknown",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.4-nano",
+   "mode": "tool",
+   "case": "intersection",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.4-nano",
+   "mode": "tool",
+   "case": "enum of 300",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.4-nano",
+   "mode": "strict tool",
+   "case": "deep nesting (12)",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": false,
+   "issue": "{\"ok\":false,\"tool\":\"case_0_deep_nesting_12_\",\"issues\":[{\"path\":[\"next\",\"next\",\"next\",\"next\",\"next\",\"next\",\"next\",\"next\",\"next\",\"next\"],\"codePath\":[\"next\",\"next\",\"next\",\"next\",\"next\",\"next\",\"next\",\"next\",\"next\",\"next\"],\"message\":\"Not valid JSON text: Unexpected token ':', \\\":{\\\" is not valid JSON\"}],"
+  },
+  {
+   "model": "gpt-5.4-nano",
+   "mode": "output",
+   "case": "deep nesting (12)",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": false,
+   "issue": "stop: {\"ok\":false,\"issues\":[{\"path\":[\"next\",\"next\",\"next\",\"next\",\"next\",\"next\",\"next\",\"next\",\"next\",\"next\",\"(json)\",\"next\"],\"codePath\":[\"next\",\"next\",\"next\",\"next\",\"next\",\"next\",\"next\",\"next\",\"next\",\"next\", | content: {\"level\":1,\"next\":{\"level\":2,\"next\":{\"level\":3,\"next\":{\"level\":4,\"next\":{\"level\":5,\"next\":{\"level\":6,\"next\":{\"level\":7,\""
+  },
+  {
+   "model": "gpt-5.4-nano",
+   "mode": "output",
+   "case": "primitives",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.4-nano",
+   "mode": "output",
+   "case": "enum",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.4-nano",
+   "mode": "output",
+   "case": "literals",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.4-nano",
+   "mode": "output",
+   "case": "nullable and optional",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.4-nano",
+   "mode": "output",
+   "case": "union",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.4-nano",
+   "mode": "output",
+   "case": "discriminated union",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.4-nano",
+   "mode": "output",
+   "case": "nested objects",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.4-nano",
+   "mode": "output",
+   "case": "arrays",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.4-nano",
+   "mode": "output",
+   "case": "tuple",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.4-nano",
+   "mode": "output",
+   "case": "record",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.4-nano",
+   "mode": "strict tool",
+   "case": "60 optional properties",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5-nano",
+   "mode": "output",
+   "case": "200 properties",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.4-nano",
+   "mode": "output",
+   "case": "60 optional properties",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.4-nano",
+   "mode": "strict tool",
+   "case": "recursive",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.4-nano",
+   "mode": "strict tool",
+   "case": "refs reused",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.4-nano",
+   "mode": "strict tool",
+   "case": "recursive expression union",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.4-nano",
+   "mode": "strict tool",
+   "case": "deep nesting (8)",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.4-nano",
+   "mode": "strict tool",
+   "case": "long descriptions",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.4-nano",
+   "mode": "strict tool",
+   "case": "constraints",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.4-nano",
+   "mode": "strict tool",
+   "case": "formats",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.4-nano",
+   "mode": "strict tool",
+   "case": "defaults",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.4-nano",
+   "mode": "strict tool",
+   "case": "array of unions",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.4-nano",
+   "mode": "strict tool",
+   "case": "tuple of objects",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.4-nano",
+   "mode": "strict tool",
+   "case": "nullable union of objects",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.4-nano",
+   "mode": "strict tool",
+   "case": "empty object",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.4-nano",
+   "mode": "output",
+   "case": "enum-keyed record",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.4-nano",
+   "mode": "output",
+   "case": "record of objects",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.4-nano",
+   "mode": "output",
+   "case": "deep nesting (8)",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.4-nano",
+   "mode": "output",
+   "case": "long descriptions",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.4-nano",
+   "mode": "output",
+   "case": "constraints",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.4-nano",
+   "mode": "output",
+   "case": "refs reused",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.4-nano",
+   "mode": "output",
+   "case": "recursive",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.4-nano",
+   "mode": "output",
+   "case": "recursive expression union",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.4-nano",
+   "mode": "output",
+   "case": "empty object",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.4-nano",
+   "mode": "output",
+   "case": "any and unknown",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.4-nano",
+   "mode": "output",
+   "case": "intersection",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.4-nano",
+   "mode": "output",
+   "case": "enum of 300",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.4-nano",
+   "mode": "output",
+   "case": "formats",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.4-nano",
+   "mode": "output",
+   "case": "defaults",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.4-nano",
+   "mode": "output",
+   "case": "array of unions",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.4-nano",
+   "mode": "output",
+   "case": "tuple of objects",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.4-nano",
+   "mode": "output",
+   "case": "nullable union of objects",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.4-nano@responses",
+   "mode": "tool",
+   "case": "any and unknown",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.4-nano@responses",
+   "mode": "tool",
+   "case": "intersection",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.4-nano@responses",
+   "mode": "tool",
+   "case": "enum of 300",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.4-nano@responses",
+   "mode": "strict tool",
+   "case": "any and unknown",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.4-nano@responses",
+   "mode": "strict tool",
+   "case": "intersection",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.4-nano@responses",
+   "mode": "strict tool",
+   "case": "enum of 300",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.4-nano@responses",
+   "mode": "strict tool",
+   "case": "recursive",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.4-nano@responses",
+   "mode": "strict tool",
+   "case": "refs reused",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.4-nano@responses",
+   "mode": "strict tool",
+   "case": "recursive expression union",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.4-nano@responses",
+   "mode": "strict tool",
+   "case": "deep nesting (8)",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.4-nano@responses",
+   "mode": "strict tool",
+   "case": "long descriptions",
+   "accepted": true,
+   "strict": true,
+   "called": false
+  },
+  {
+   "model": "gpt-5.4-nano@responses",
+   "mode": "strict tool",
+   "case": "constraints",
+   "accepted": true,
+   "strict": true,
+   "called": false
+  },
+  {
+   "model": "gpt-5.4-nano@responses",
+   "mode": "strict tool",
+   "case": "formats",
+   "accepted": true,
+   "strict": true,
+   "called": false
+  },
+  {
+   "model": "gpt-5.4-nano@responses",
+   "mode": "strict tool",
+   "case": "defaults",
+   "accepted": true,
+   "strict": true,
+   "called": false
+  },
+  {
+   "model": "gpt-5.4-nano@responses",
+   "mode": "strict tool",
+   "case": "array of unions",
+   "accepted": true,
+   "strict": true,
+   "called": false
+  },
+  {
+   "model": "gpt-5.4-nano@responses",
+   "mode": "strict tool",
+   "case": "tuple of objects",
+   "accepted": true,
+   "strict": true,
+   "called": false
+  },
+  {
+   "model": "gpt-5.4-nano@responses",
+   "mode": "strict tool",
+   "case": "nullable union of objects",
+   "accepted": true,
+   "strict": true,
+   "called": false
+  },
+  {
+   "model": "gpt-5.4-nano@responses",
+   "mode": "strict tool",
+   "case": "empty object",
+   "accepted": true,
+   "strict": true,
+   "called": false
+  },
+  {
+   "model": "gpt-5.4-nano@responses",
+   "mode": "strict tool",
+   "case": "primitives",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.4-nano@responses",
+   "mode": "strict tool",
+   "case": "enum",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.4-nano@responses",
+   "mode": "strict tool",
+   "case": "literals",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.4-nano@responses",
+   "mode": "strict tool",
+   "case": "nullable and optional",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.4-nano@responses",
+   "mode": "strict tool",
+   "case": "union",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.4-nano@responses",
+   "mode": "strict tool",
+   "case": "discriminated union",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.4-nano@responses",
+   "mode": "strict tool",
+   "case": "nested objects",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.4-nano@responses",
+   "mode": "strict tool",
+   "case": "arrays",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.4-nano@responses",
+   "mode": "strict tool",
+   "case": "tuple",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.4-nano@responses",
+   "mode": "strict tool",
+   "case": "record",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.4-nano@responses",
+   "mode": "strict tool",
+   "case": "enum-keyed record",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.4-nano@responses",
+   "mode": "strict tool",
+   "case": "record of objects",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.4-nano@responses",
+   "mode": "tool",
+   "case": "recursive",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.4-nano@responses",
+   "mode": "tool",
+   "case": "refs reused",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.4-nano@responses",
+   "mode": "tool",
+   "case": "recursive expression union",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.4-nano@responses",
+   "mode": "tool",
+   "case": "deep nesting (8)",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": false,
+   "issue": "{\"ok\":false,\"tool\":\"case_3_deep_nesting_8_\",\"issues\":[{\"path\":[\"next\",\"next\",\"next\",\"next\",\"next\",\"next\",\"next\",\"next\"],\"codePath\":[\"next\",\"next\",\"next\",\"next\",\"next\",\"next\",\"next\",\"next\"],\"message\":\"Expected a string, got an object.\"}],\"message\":\"1 problem in the arguments of case_3_deep_nesting_8_"
+  },
+  {
+   "model": "gpt-5.4-nano@responses",
+   "mode": "tool",
+   "case": "long descriptions",
+   "accepted": true,
+   "strict": false,
+   "called": false
+  },
+  {
+   "model": "gpt-5.4-nano@responses",
+   "mode": "tool",
+   "case": "constraints",
+   "accepted": true,
+   "strict": false,
+   "called": false
+  },
+  {
+   "model": "gpt-5.4-nano@responses",
+   "mode": "tool",
+   "case": "formats",
+   "accepted": true,
+   "strict": false,
+   "called": false
+  },
+  {
+   "model": "gpt-5.4-nano@responses",
+   "mode": "tool",
+   "case": "defaults",
+   "accepted": true,
+   "strict": false,
+   "called": false
+  },
+  {
+   "model": "gpt-5.4-nano@responses",
+   "mode": "tool",
+   "case": "array of unions",
+   "accepted": true,
+   "strict": false,
+   "called": false
+  },
+  {
+   "model": "gpt-5.4-nano@responses",
+   "mode": "tool",
+   "case": "tuple of objects",
+   "accepted": true,
+   "strict": false,
+   "called": false
+  },
+  {
+   "model": "gpt-5.4-nano@responses",
+   "mode": "tool",
+   "case": "nullable union of objects",
+   "accepted": true,
+   "strict": false,
+   "called": false
+  },
+  {
+   "model": "gpt-5.4-nano@responses",
+   "mode": "tool",
+   "case": "empty object",
+   "accepted": true,
+   "strict": false,
+   "called": false
+  },
+  {
+   "model": "gpt-5.4-nano@responses",
+   "mode": "tool",
+   "case": "primitives",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.4-nano@responses",
+   "mode": "tool",
+   "case": "enum",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.4-nano@responses",
+   "mode": "tool",
+   "case": "literals",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.4-nano@responses",
+   "mode": "tool",
+   "case": "nullable and optional",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.4-nano@responses",
+   "mode": "tool",
+   "case": "union",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.4-nano@responses",
+   "mode": "tool",
+   "case": "discriminated union",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.4-nano@responses",
+   "mode": "tool",
+   "case": "nested objects",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.4-nano@responses",
+   "mode": "tool",
+   "case": "arrays",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.4-nano@responses",
+   "mode": "tool",
+   "case": "tuple",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.4-nano@responses",
+   "mode": "tool",
+   "case": "record",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.4-nano@responses",
+   "mode": "tool",
+   "case": "enum-keyed record",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.4-nano@responses",
+   "mode": "tool",
+   "case": "record of objects",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.4-nano@responses",
+   "mode": "strict tool",
+   "case": "deep nesting (12)",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": false,
+   "issue": "{\"ok\":false,\"tool\":\"case_0_deep_nesting_12_\",\"issues\":[{\"path\":[\"next\",\"next\",\"next\",\"next\",\"next\",\"next\",\"next\",\"next\",\"next\",\"next\"],\"codePath\":[\"next\",\"next\",\"next\",\"next\",\"next\",\"next\",\"next\",\"next\",\"next\",\"next\"],\"message\":\"Not valid JSON text: Unexpected token 'd', \\\"done\\\" is not valid JSON\"}"
+  },
+  {
+   "model": "gpt-5.4-nano@responses",
+   "mode": "output",
+   "case": "deep nesting (12)",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": false,
+   "issue": "stop: {\"ok\":false,\"issues\":[{\"path\":[\"next\",\"next\",\"next\",\"next\",\"next\",\"next\",\"next\",\"next\",\"next\",\"next\"],\"codePath\":[\"next\",\"next\",\"next\",\"next\",\"next\",\"next\",\"next\",\"next\",\"next\",\"next\"],\"message\":\"Not  | content: {\"level\":1,\"next\":{\"level\":2,\"next\":{\"level\":3,\"next\":{\"level\":4,\"next\":{\"level\":5,\"next\":{\"level\":6,\"next\":{\"level\":7,\""
+  },
+  {
+   "model": "gpt-5.4-nano@responses",
+   "mode": "output",
+   "case": "primitives",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.4-nano@responses",
+   "mode": "output",
+   "case": "enum",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.4-nano@responses",
+   "mode": "output",
+   "case": "literals",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.4-nano@responses",
+   "mode": "output",
+   "case": "nullable and optional",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.4-nano@responses",
+   "mode": "output",
+   "case": "union",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.4-nano@responses",
+   "mode": "output",
+   "case": "discriminated union",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.4-nano@responses",
+   "mode": "output",
+   "case": "nested objects",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.4-nano@responses",
+   "mode": "output",
+   "case": "arrays",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.4-nano@responses",
+   "mode": "output",
+   "case": "tuple",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.4-nano@responses",
+   "mode": "output",
+   "case": "record",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.4-nano@responses",
+   "mode": "strict tool",
+   "case": "60 optional properties",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.4-nano@responses",
+   "mode": "output",
+   "case": "enum-keyed record",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.4-nano@responses",
+   "mode": "output",
+   "case": "record of objects",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.4-nano@responses",
+   "mode": "output",
+   "case": "deep nesting (8)",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.4-nano@responses",
+   "mode": "output",
+   "case": "long descriptions",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.4-nano@responses",
+   "mode": "output",
+   "case": "constraints",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.4-nano@responses",
+   "mode": "output",
+   "case": "empty object",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.4-nano@responses",
+   "mode": "output",
+   "case": "any and unknown",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.4-nano@responses",
+   "mode": "output",
+   "case": "intersection",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.4-nano@responses",
+   "mode": "output",
+   "case": "enum of 300",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.4-nano@responses",
+   "mode": "output",
+   "case": "formats",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.4-nano@responses",
+   "mode": "output",
+   "case": "defaults",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.4-nano@responses",
+   "mode": "output",
+   "case": "array of unions",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.4-nano@responses",
+   "mode": "output",
+   "case": "tuple of objects",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.4-nano@responses",
+   "mode": "output",
+   "case": "nullable union of objects",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.4-nano@responses",
+   "mode": "output",
+   "case": "60 optional properties",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.4-nano",
+   "mode": "output",
+   "case": "200 properties",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.4-nano@responses",
+   "mode": "output",
+   "case": "refs reused",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.4-nano@responses",
+   "mode": "output",
+   "case": "recursive expression union",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.4-nano@responses",
+   "mode": "output",
+   "case": "recursive",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.4-nano@responses",
+   "mode": "output",
+   "case": "200 properties",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.6-luna",
+   "mode": "strict tool",
+   "case": "any and unknown",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.6-luna",
+   "mode": "strict tool",
+   "case": "intersection",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.6-luna",
+   "mode": "strict tool",
+   "case": "enum of 300",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.4-nano@responses",
+   "mode": "strict tool",
+   "case": "200 properties",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.6-luna",
+   "mode": "strict tool",
+   "case": "primitives",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.6-luna",
+   "mode": "strict tool",
+   "case": "enum",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.6-luna",
+   "mode": "strict tool",
+   "case": "literals",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.6-luna",
+   "mode": "strict tool",
+   "case": "nullable and optional",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.6-luna",
+   "mode": "strict tool",
+   "case": "union",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.6-luna",
+   "mode": "strict tool",
+   "case": "discriminated union",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.6-luna",
+   "mode": "strict tool",
+   "case": "nested objects",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.6-luna",
+   "mode": "strict tool",
+   "case": "arrays",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.6-luna",
+   "mode": "strict tool",
+   "case": "tuple",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.6-luna",
+   "mode": "strict tool",
+   "case": "record",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.6-luna",
+   "mode": "strict tool",
+   "case": "enum-keyed record",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.6-luna",
+   "mode": "strict tool",
+   "case": "record of objects",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.6-luna",
+   "mode": "tool",
+   "case": "primitives",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.6-luna",
+   "mode": "tool",
+   "case": "enum",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.6-luna",
+   "mode": "tool",
+   "case": "literals",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.6-luna",
+   "mode": "tool",
+   "case": "nullable and optional",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.6-luna",
+   "mode": "tool",
+   "case": "union",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.6-luna",
+   "mode": "tool",
+   "case": "discriminated union",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.6-luna",
+   "mode": "tool",
+   "case": "nested objects",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.6-luna",
+   "mode": "tool",
+   "case": "arrays",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.6-luna",
+   "mode": "tool",
+   "case": "tuple",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.6-luna",
+   "mode": "tool",
+   "case": "record",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.6-luna",
+   "mode": "tool",
+   "case": "enum-keyed record",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.6-luna",
+   "mode": "tool",
+   "case": "record of objects",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.6-luna",
+   "mode": "tool",
+   "case": "any and unknown",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.6-luna",
+   "mode": "tool",
+   "case": "intersection",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.6-luna",
+   "mode": "tool",
+   "case": "enum of 300",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.6-luna",
+   "mode": "strict tool",
+   "case": "recursive",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.6-luna",
+   "mode": "strict tool",
+   "case": "refs reused",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.6-luna",
+   "mode": "strict tool",
+   "case": "recursive expression union",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.6-luna",
+   "mode": "strict tool",
+   "case": "deep nesting (8)",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.6-luna",
+   "mode": "strict tool",
+   "case": "long descriptions",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.6-luna",
+   "mode": "strict tool",
+   "case": "constraints",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.6-luna",
+   "mode": "strict tool",
+   "case": "formats",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.6-luna",
+   "mode": "strict tool",
+   "case": "defaults",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.6-luna",
+   "mode": "strict tool",
+   "case": "array of unions",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.6-luna",
+   "mode": "strict tool",
+   "case": "tuple of objects",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.6-luna",
+   "mode": "strict tool",
+   "case": "nullable union of objects",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.6-luna",
+   "mode": "strict tool",
+   "case": "empty object",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.6-luna",
+   "mode": "tool",
+   "case": "recursive",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.6-luna",
+   "mode": "tool",
+   "case": "refs reused",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.6-luna",
+   "mode": "tool",
+   "case": "recursive expression union",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.6-luna",
+   "mode": "tool",
+   "case": "deep nesting (8)",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.6-luna",
+   "mode": "tool",
+   "case": "long descriptions",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.6-luna",
+   "mode": "tool",
+   "case": "constraints",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": false,
+   "issue": "{\"ok\":false,\"tool\":\"case_5_constraints\",\"issues\":[{\"path\":[\"code\"],\"codePath\":[\"code\"],\"message\":\"Must match /^[A-Z]+$/.\"}],\"message\":\"1 problem in the arguments of case_5_constraints:\\n\\n{\\n  \\\"code\\\": \\\"ABC123\\\",\\n          ^^^^^^^^ code: Must match /^[A-Z]+$/.\\n  \\\"email\\\": \\\"user@example.com\\\",\\"
+  },
+  {
+   "model": "gpt-5.6-luna",
+   "mode": "tool",
+   "case": "formats",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.6-luna",
+   "mode": "tool",
+   "case": "defaults",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.6-luna",
+   "mode": "tool",
+   "case": "array of unions",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.6-luna",
+   "mode": "tool",
+   "case": "tuple of objects",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.6-luna",
+   "mode": "tool",
+   "case": "nullable union of objects",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.6-luna",
+   "mode": "tool",
+   "case": "empty object",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.4-nano",
+   "mode": "strict tool",
+   "case": "200 properties",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.6-luna",
+   "mode": "output",
+   "case": "primitives",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.6-luna",
+   "mode": "output",
+   "case": "enum",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.6-luna",
+   "mode": "output",
+   "case": "literals",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.6-luna",
+   "mode": "output",
+   "case": "nullable and optional",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.6-luna",
+   "mode": "output",
+   "case": "union",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.6-luna",
+   "mode": "strict tool",
+   "case": "deep nesting (12)",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": false,
+   "issue": "{\"ok\":false,\"tool\":\"case_0_deep_nesting_12_\",\"issues\":[{\"path\":[\"next\",\"next\",\"next\",\"next\",\"next\",\"next\",\"next\",\"next\",\"next\",\"next\"],\"codePath\":[\"next\",\"next\",\"next\",\"next\",\"next\",\"next\",\"next\",\"next\",\"next\",\"next\"],\"message\":\"Not valid JSON text: Unexpected token 'e', \\\"example\\\" is not valid JSO"
+  },
+  {
+   "model": "gpt-5.6-luna",
+   "mode": "strict tool",
+   "case": "60 optional properties",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.6-luna",
+   "mode": "output",
+   "case": "discriminated union",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.6-luna",
+   "mode": "output",
+   "case": "nested objects",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.6-luna",
+   "mode": "output",
+   "case": "arrays",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.6-luna",
+   "mode": "output",
+   "case": "tuple",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.6-luna",
+   "mode": "output",
+   "case": "record",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.6-luna",
+   "mode": "output",
+   "case": "60 optional properties",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.6-luna",
+   "mode": "output",
+   "case": "recursive",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.6-luna",
+   "mode": "output",
+   "case": "formats",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.6-luna",
+   "mode": "output",
+   "case": "defaults",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.6-luna",
+   "mode": "output",
+   "case": "array of unions",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.6-luna",
+   "mode": "output",
+   "case": "tuple of objects",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.6-luna",
+   "mode": "output",
+   "case": "nullable union of objects",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.6-luna",
+   "mode": "output",
+   "case": "empty object",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.6-luna",
+   "mode": "output",
+   "case": "any and unknown",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.6-luna",
+   "mode": "output",
+   "case": "intersection",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.6-luna",
+   "mode": "output",
+   "case": "enum of 300",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.6-luna",
+   "mode": "output",
+   "case": "enum-keyed record",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.6-luna",
+   "mode": "output",
+   "case": "record of objects",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.6-luna",
+   "mode": "output",
+   "case": "deep nesting (8)",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.6-luna",
+   "mode": "output",
+   "case": "long descriptions",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.6-luna",
+   "mode": "output",
+   "case": "constraints",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.6-luna",
+   "mode": "output",
+   "case": "refs reused",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.6-luna",
+   "mode": "output",
+   "case": "recursive expression union",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-6-luna",
+   "mode": "strict tool",
+   "case": "any and unknown",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-6-luna",
+   "mode": "strict tool",
+   "case": "intersection",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-6-luna",
+   "mode": "strict tool",
+   "case": "enum of 300",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-6-luna",
+   "mode": "strict tool",
+   "case": "primitives",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-6-luna",
+   "mode": "strict tool",
+   "case": "enum",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-6-luna",
+   "mode": "strict tool",
+   "case": "literals",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-6-luna",
+   "mode": "strict tool",
+   "case": "nullable and optional",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-6-luna",
+   "mode": "strict tool",
+   "case": "union",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-6-luna",
+   "mode": "strict tool",
+   "case": "discriminated union",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-6-luna",
+   "mode": "strict tool",
+   "case": "nested objects",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-6-luna",
+   "mode": "strict tool",
+   "case": "arrays",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-6-luna",
+   "mode": "strict tool",
+   "case": "tuple",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-6-luna",
+   "mode": "strict tool",
+   "case": "record",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-6-luna",
+   "mode": "strict tool",
+   "case": "enum-keyed record",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-6-luna",
+   "mode": "strict tool",
+   "case": "record of objects",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.6-luna",
+   "mode": "output",
+   "case": "deep nesting (12)",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": false,
+   "issue": "stop: {\"ok\":false,\"issues\":[{\"path\":[\"next\",\"next\",\"next\",\"next\",\"next\",\"next\",\"next\",\"next\",\"next\",\"next\"],\"codePath\":[\"next\",\"next\",\"next\",\"next\",\"next\",\"next\",\"next\",\"next\",\"next\",\"next\"],\"message\":\"Not  | content: {\"level\":1,\"next\":{\"level\":2,\"next\":{\"level\":3,\"next\":{\"level\":4,\"next\":{\"level\":5,\"next\":{\"level\":6,\"next\":{\"level\":7,\""
+  },
+  {
+   "model": "gpt-6-luna",
+   "mode": "tool",
+   "case": "primitives",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-6-luna",
+   "mode": "tool",
+   "case": "enum",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-6-luna",
+   "mode": "tool",
+   "case": "literals",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-6-luna",
+   "mode": "tool",
+   "case": "nullable and optional",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-6-luna",
+   "mode": "tool",
+   "case": "union",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-6-luna",
+   "mode": "tool",
+   "case": "discriminated union",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-6-luna",
+   "mode": "tool",
+   "case": "nested objects",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-6-luna",
+   "mode": "tool",
+   "case": "arrays",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-6-luna",
+   "mode": "tool",
+   "case": "tuple",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-6-luna",
+   "mode": "tool",
+   "case": "record",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-6-luna",
+   "mode": "tool",
+   "case": "enum-keyed record",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-6-luna",
+   "mode": "tool",
+   "case": "record of objects",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.6-luna",
+   "mode": "output",
+   "case": "200 properties",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-6-luna",
+   "mode": "tool",
+   "case": "any and unknown",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-6-luna",
+   "mode": "tool",
+   "case": "intersection",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-6-luna",
+   "mode": "tool",
+   "case": "enum of 300",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-6-luna",
+   "mode": "tool",
+   "case": "recursive",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-6-luna",
+   "mode": "tool",
+   "case": "refs reused",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-6-luna",
+   "mode": "tool",
+   "case": "recursive expression union",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-6-luna",
+   "mode": "tool",
+   "case": "deep nesting (8)",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-6-luna",
+   "mode": "tool",
+   "case": "long descriptions",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-6-luna",
+   "mode": "tool",
+   "case": "constraints",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-6-luna",
+   "mode": "tool",
+   "case": "formats",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-6-luna",
+   "mode": "tool",
+   "case": "defaults",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-6-luna",
+   "mode": "tool",
+   "case": "array of unions",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-6-luna",
+   "mode": "tool",
+   "case": "tuple of objects",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-6-luna",
+   "mode": "tool",
+   "case": "nullable union of objects",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-6-luna",
+   "mode": "tool",
+   "case": "empty object",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-6-luna",
+   "mode": "strict tool",
+   "case": "recursive",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-6-luna",
+   "mode": "strict tool",
+   "case": "refs reused",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-6-luna",
+   "mode": "strict tool",
+   "case": "recursive expression union",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-6-luna",
+   "mode": "strict tool",
+   "case": "deep nesting (8)",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-6-luna",
+   "mode": "strict tool",
+   "case": "long descriptions",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-6-luna",
+   "mode": "strict tool",
+   "case": "constraints",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-6-luna",
+   "mode": "strict tool",
+   "case": "formats",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-6-luna",
+   "mode": "strict tool",
+   "case": "defaults",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-6-luna",
+   "mode": "strict tool",
+   "case": "array of unions",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-6-luna",
+   "mode": "strict tool",
+   "case": "tuple of objects",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-6-luna",
+   "mode": "strict tool",
+   "case": "nullable union of objects",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-6-luna",
+   "mode": "strict tool",
+   "case": "empty object",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-6-luna",
+   "mode": "strict tool",
+   "case": "deep nesting (12)",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-6-luna",
+   "mode": "output",
+   "case": "primitives",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-6-luna",
+   "mode": "output",
+   "case": "enum",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-6-luna",
+   "mode": "output",
+   "case": "literals",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-6-luna",
+   "mode": "output",
+   "case": "nullable and optional",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-6-luna",
+   "mode": "output",
+   "case": "union",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-6-luna",
+   "mode": "output",
+   "case": "discriminated union",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-6-luna",
+   "mode": "output",
+   "case": "nested objects",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-6-luna",
+   "mode": "output",
+   "case": "arrays",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-6-luna",
+   "mode": "output",
+   "case": "tuple",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-6-luna",
+   "mode": "output",
+   "case": "record",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-6-luna",
+   "mode": "output",
+   "case": "60 optional properties",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-5.6-luna",
+   "mode": "strict tool",
+   "case": "200 properties",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-6-luna",
+   "mode": "strict tool",
+   "case": "60 optional properties",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-6-luna",
+   "mode": "output",
+   "case": "refs reused",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-6-luna",
+   "mode": "output",
+   "case": "recursive",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-6-luna",
+   "mode": "output",
+   "case": "empty object",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-6-luna",
+   "mode": "output",
+   "case": "any and unknown",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-6-luna",
+   "mode": "output",
+   "case": "intersection",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-6-luna",
+   "mode": "output",
+   "case": "enum of 300",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-6-luna",
+   "mode": "output",
+   "case": "formats",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-6-luna",
+   "mode": "output",
+   "case": "defaults",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-6-luna",
+   "mode": "output",
+   "case": "array of unions",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-6-luna",
+   "mode": "output",
+   "case": "tuple of objects",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-6-luna",
+   "mode": "output",
+   "case": "nullable union of objects",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-6-luna",
+   "mode": "output",
+   "case": "deep nesting (12)",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": false,
+   "issue": "stop: {\"ok\":false,\"issues\":[{\"path\":[\"next\",\"next\",\"next\",\"next\",\"next\",\"next\",\"next\",\"next\",\"next\",\"next\"],\"codePath\":[\"next\",\"next\",\"next\",\"next\",\"next\",\"next\",\"next\",\"next\",\"next\",\"next\"],\"message\":\"Not  | content: {\"level\":1,\"next\":{\"level\":2,\"next\":{\"level\":3,\"next\":{\"level\":4,\"next\":{\"level\":5,\"next\":{\"level\":6,\"next\":{\"level\":7,\""
+  },
+  {
+   "model": "gpt-6-luna",
+   "mode": "output",
+   "case": "200 properties",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-6-luna",
+   "mode": "output",
+   "case": "recursive expression union",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-6-luna",
+   "mode": "output",
+   "case": "enum-keyed record",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-6-luna",
+   "mode": "output",
+   "case": "record of objects",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-6-luna",
+   "mode": "output",
+   "case": "deep nesting (8)",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-6-luna",
+   "mode": "output",
+   "case": "long descriptions",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-6-luna",
+   "mode": "output",
+   "case": "constraints",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-6.2-sol",
+   "mode": "strict tool",
+   "case": "any and unknown",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-6.2-sol",
+   "mode": "strict tool",
+   "case": "intersection",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-6.2-sol",
+   "mode": "strict tool",
+   "case": "enum of 300",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-6.2-sol",
+   "mode": "tool",
+   "case": "any and unknown",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-6.2-sol",
+   "mode": "tool",
+   "case": "intersection",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-6.2-sol",
+   "mode": "tool",
+   "case": "enum of 300",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-6-luna",
+   "mode": "strict tool",
+   "case": "200 properties",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-6.2-sol",
+   "mode": "strict tool",
+   "case": "primitives",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-6.2-sol",
+   "mode": "strict tool",
+   "case": "enum",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-6.2-sol",
+   "mode": "strict tool",
+   "case": "literals",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-6.2-sol",
+   "mode": "strict tool",
+   "case": "nullable and optional",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-6.2-sol",
+   "mode": "strict tool",
+   "case": "union",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-6.2-sol",
+   "mode": "strict tool",
+   "case": "discriminated union",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-6.2-sol",
+   "mode": "strict tool",
+   "case": "nested objects",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-6.2-sol",
+   "mode": "strict tool",
+   "case": "arrays",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-6.2-sol",
+   "mode": "strict tool",
+   "case": "tuple",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-6.2-sol",
+   "mode": "strict tool",
+   "case": "record",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-6.2-sol",
+   "mode": "strict tool",
+   "case": "enum-keyed record",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-6.2-sol",
+   "mode": "strict tool",
+   "case": "record of objects",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-6.2-sol",
+   "mode": "tool",
+   "case": "primitives",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-6.2-sol",
+   "mode": "tool",
+   "case": "enum",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-6.2-sol",
+   "mode": "tool",
+   "case": "literals",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-6.2-sol",
+   "mode": "tool",
+   "case": "nullable and optional",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-6.2-sol",
+   "mode": "tool",
+   "case": "union",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-6.2-sol",
+   "mode": "tool",
+   "case": "discriminated union",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-6.2-sol",
+   "mode": "tool",
+   "case": "nested objects",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-6.2-sol",
+   "mode": "tool",
+   "case": "arrays",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-6.2-sol",
+   "mode": "tool",
+   "case": "tuple",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-6.2-sol",
+   "mode": "tool",
+   "case": "record",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-6.2-sol",
+   "mode": "tool",
+   "case": "enum-keyed record",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-6.2-sol",
+   "mode": "tool",
+   "case": "record of objects",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-6.2-sol",
+   "mode": "strict tool",
+   "case": "recursive",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-6.2-sol",
+   "mode": "strict tool",
+   "case": "refs reused",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-6.2-sol",
+   "mode": "strict tool",
+   "case": "recursive expression union",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-6.2-sol",
+   "mode": "strict tool",
+   "case": "deep nesting (8)",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-6.2-sol",
+   "mode": "strict tool",
+   "case": "long descriptions",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-6.2-sol",
+   "mode": "strict tool",
+   "case": "constraints",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-6.2-sol",
+   "mode": "strict tool",
+   "case": "formats",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-6.2-sol",
+   "mode": "strict tool",
+   "case": "defaults",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-6.2-sol",
+   "mode": "strict tool",
+   "case": "array of unions",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-6.2-sol",
+   "mode": "strict tool",
+   "case": "tuple of objects",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-6.2-sol",
+   "mode": "strict tool",
+   "case": "nullable union of objects",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-6.2-sol",
+   "mode": "strict tool",
+   "case": "empty object",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-6.2-sol",
+   "mode": "tool",
+   "case": "recursive",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-6.2-sol",
+   "mode": "tool",
+   "case": "refs reused",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-6.2-sol",
+   "mode": "tool",
+   "case": "recursive expression union",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-6.2-sol",
+   "mode": "tool",
+   "case": "deep nesting (8)",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-6.2-sol",
+   "mode": "tool",
+   "case": "long descriptions",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-6.2-sol",
+   "mode": "tool",
+   "case": "constraints",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-6.2-sol",
+   "mode": "tool",
+   "case": "formats",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-6.2-sol",
+   "mode": "tool",
+   "case": "defaults",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-6.2-sol",
+   "mode": "tool",
+   "case": "array of unions",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-6.2-sol",
+   "mode": "tool",
+   "case": "tuple of objects",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-6.2-sol",
+   "mode": "tool",
+   "case": "nullable union of objects",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-6.2-sol",
+   "mode": "tool",
+   "case": "empty object",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-6.2-sol",
+   "mode": "strict tool",
+   "case": "deep nesting (12)",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-6.2-sol",
+   "mode": "output",
+   "case": "deep nesting (12)",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": false,
+   "issue": "stop: {\"ok\":false,\"issues\":[{\"path\":[\"next\",\"next\",\"next\",\"next\",\"next\",\"next\",\"next\",\"next\",\"next\",\"next\",\"(json)\",\"next\"],\"codePath\":[\"next\",\"next\",\"next\",\"next\",\"next\",\"next\",\"next\",\"next\",\"next\",\"next\", | content: {\n  \"level\": 1,\n  \"next\": {\n    \"level\": 2,\n    \"next\": {\n      \"level\": 3,\n      \"next\": {\n        \"level\": 4,\n        "
+  },
+  {
+   "model": "gpt-6.2-sol",
+   "mode": "output",
+   "case": "primitives",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-6.2-sol",
+   "mode": "output",
+   "case": "enum",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-6.2-sol",
+   "mode": "output",
+   "case": "literals",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-6.2-sol",
+   "mode": "output",
+   "case": "nullable and optional",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-6.2-sol",
+   "mode": "output",
+   "case": "union",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-6.2-sol",
+   "mode": "strict tool",
+   "case": "60 optional properties",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "gpt-6.2-sol",
+   "mode": "output",
+   "case": "discriminated union",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-6.2-sol",
+   "mode": "output",
+   "case": "nested objects",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-6.2-sol",
+   "mode": "output",
+   "case": "arrays",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-6.2-sol",
+   "mode": "output",
+   "case": "tuple",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-6.2-sol",
+   "mode": "output",
+   "case": "record",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-6.2-sol",
+   "mode": "output",
+   "case": "60 optional properties",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-6.2-sol",
+   "mode": "output",
+   "case": "empty object",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-6.2-sol",
+   "mode": "output",
+   "case": "any and unknown",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-6.2-sol",
+   "mode": "output",
+   "case": "intersection",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-6.2-sol",
+   "mode": "output",
+   "case": "enum of 300",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-6.2-sol",
+   "mode": "output",
+   "case": "refs reused",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-6.2-sol",
+   "mode": "output",
+   "case": "enum-keyed record",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-6.2-sol",
+   "mode": "output",
+   "case": "record of objects",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-6.2-sol",
+   "mode": "output",
+   "case": "deep nesting (8)",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-6.2-sol",
+   "mode": "output",
+   "case": "long descriptions",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-6.2-sol",
+   "mode": "output",
+   "case": "constraints",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-6.2-sol",
+   "mode": "output",
+   "case": "formats",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-6.2-sol",
+   "mode": "output",
+   "case": "defaults",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-6.2-sol",
+   "mode": "output",
+   "case": "array of unions",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-6.2-sol",
+   "mode": "output",
+   "case": "tuple of objects",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-6.2-sol",
+   "mode": "output",
+   "case": "nullable union of objects",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-6.2-sol",
+   "mode": "output",
+   "case": "recursive",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-6.2-sol",
+   "mode": "output",
+   "case": "recursive expression union",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-6.2-sol",
+   "mode": "output",
+   "case": "200 properties",
+   "accepted": true,
+   "delivered": "strict",
+   "decoded": true
+  },
+  {
+   "model": "gpt-6.2-sol",
+   "mode": "strict tool",
+   "case": "200 properties",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  }
+ ]
+}

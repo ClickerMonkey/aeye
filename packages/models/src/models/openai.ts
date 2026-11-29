@@ -16,8 +16,8 @@ export const openaiModels: ModelInfo[] = [{
   contextWindow: 400000,
   maxOutputTokens: 128000,
   tier: 'flagship',
-  capabilities: new Set(['chat', 'streaming', 'tools', 'structured', 'json', 'vision', 'toolsStrict']),
-  supportedParameters: new Set(['maxTokens', 'serviceTier', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'temperature', 'topP', 'frequencyPenalty', 'presencePenalty', 'stop', 'seed', 'logitBias', 'logProbabilities']),
+  capabilities: new Set(['chat', 'streaming', 'tools', 'structured', 'json', 'vision', 'toolsStrict', 'reasoning', 'files']),
+  supportedParameters: new Set(['maxTokens', 'serviceTier', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'seed', 'reason', 'verbosity']),
   pricing: {
     text: {
       input: 5,
@@ -25,12 +25,38 @@ export const openaiModels: ModelInfo[] = [{
       cached: 0.5
     }
   },
+  reasoningEfforts: ["medium"],
   schema: {
     base: "openai"
   },
   providerOptions: {
     openai: {
-      responsesOnly: false
+      responsesOnly: false,
+      defaultEffort: "medium",
+      reasoningOffOnly: [],
+      serviceTiers: [
+        "auto",
+        "default",
+        "fast"
+      ],
+      parallelToolCalls: true,
+      cacheBreakpoints: false,
+      toolSearch: false,
+      customTools: true,
+      responsesRefuses: [
+        "verbosity"
+      ],
+      reasoningModes: [],
+      reasoningContexts: [
+        "auto",
+        "current_turn",
+        "all_turns"
+      ],
+      reasoningSummaries: [
+        "auto",
+        "concise",
+        "detailed"
+      ]
     }
   },
   metadata: {
@@ -61,7 +87,10 @@ export const openaiModels: ModelInfo[] = [{
   },
   providerOptions: {
     openai: {
-      responsesOnly: false
+      responsesOnly: false,
+      transparentBackground: true,
+      inputFidelity: true,
+      partialImages: true
     }
   },
   metadata: {}
@@ -87,7 +116,20 @@ export const openaiModels: ModelInfo[] = [{
   },
   providerOptions: {
     openai: {
-      responsesOnly: false
+      responsesOnly: false,
+      serviceTiers: [
+        "auto",
+        "default",
+        "fast"
+      ],
+      parallelToolCalls: true,
+      cacheBreakpoints: false,
+      toolSearch: false,
+      customTools: false,
+      responsesRefuses: [],
+      reasoningModes: [],
+      reasoningContexts: [],
+      reasoningSummaries: []
     }
   },
   metadata: {
@@ -143,7 +185,20 @@ export const openaiModels: ModelInfo[] = [{
   },
   providerOptions: {
     openai: {
-      responsesOnly: false
+      responsesOnly: false,
+      serviceTiers: [
+        "auto",
+        "default",
+        "fast"
+      ],
+      parallelToolCalls: true,
+      cacheBreakpoints: false,
+      toolSearch: false,
+      customTools: false,
+      responsesRefuses: [],
+      reasoningModes: [],
+      reasoningContexts: [],
+      reasoningSummaries: []
     }
   },
   metadata: {
@@ -199,7 +254,20 @@ export const openaiModels: ModelInfo[] = [{
   },
   providerOptions: {
     openai: {
-      responsesOnly: false
+      responsesOnly: false,
+      serviceTiers: [
+        "auto",
+        "default",
+        "fast"
+      ],
+      parallelToolCalls: true,
+      cacheBreakpoints: false,
+      toolSearch: false,
+      customTools: false,
+      responsesRefuses: [],
+      reasoningModes: [],
+      reasoningContexts: [],
+      reasoningSummaries: []
     }
   },
   metadata: {
@@ -279,11 +347,45 @@ export const openaiModels: ModelInfo[] = [{
   },
   retiresAt: '2027-01-14',
   schema: {
-    base: "openai"
+    base: "openai",
+    tools: {
+      limits: {
+        properties: 5000,
+        depth: 10,
+        enumValues: 1000,
+        largeEnumChars: 50200,
+        stringChars: 120000
+      }
+    },
+    output: {
+      limits: {
+        properties: 5000,
+        depth: 10,
+        enumValues: 1000,
+        largeEnumChars: 50200,
+        stringChars: 120000
+      }
+    },
+    limits: {
+      tools: 128
+    }
   },
   providerOptions: {
     openai: {
-      responsesOnly: false
+      responsesOnly: false,
+      serviceTiers: [
+        "auto",
+        "default",
+        "fast"
+      ],
+      parallelToolCalls: true,
+      cacheBreakpoints: false,
+      toolSearch: false,
+      customTools: false,
+      responsesRefuses: [],
+      reasoningModes: [],
+      reasoningContexts: [],
+      reasoningSummaries: []
     }
   },
   metadata: {
@@ -324,7 +426,7 @@ export const openaiModels: ModelInfo[] = [{
   contextWindow: 16000,
   maxOutputTokens: 2000,
   tier: 'efficient',
-  capabilities: new Set(['hearing', 'toolsStrict']),
+  capabilities: new Set(['hearing']),
   supportedParameters: new Set(['transcribeStream', 'transcribePrompt']),
   pricing: {
     audio: {
@@ -338,7 +440,12 @@ export const openaiModels: ModelInfo[] = [{
   },
   providerOptions: {
     openai: {
-      responsesOnly: false
+      responsesOnly: false,
+      transcriptionFormats: [
+        "json",
+        "text"
+      ],
+      transcriptionChunking: true
     }
   },
   metadata: {
@@ -351,7 +458,7 @@ export const openaiModels: ModelInfo[] = [{
   contextWindow: 16000,
   maxOutputTokens: 2000,
   tier: 'efficient',
-  capabilities: new Set(['hearing', 'toolsStrict']),
+  capabilities: new Set(['hearing']),
   supportedParameters: new Set(['transcribeStream', 'transcribePrompt']),
   pricing: {
     audio: {
@@ -378,7 +485,7 @@ export const openaiModels: ModelInfo[] = [{
   contextWindow: 16000,
   maxOutputTokens: 2000,
   tier: 'efficient',
-  capabilities: new Set(['hearing', 'toolsStrict']),
+  capabilities: new Set(['hearing']),
   supportedParameters: new Set(['transcribeStream', 'transcribePrompt']),
   pricing: {
     audio: {
@@ -404,7 +511,7 @@ export const openaiModels: ModelInfo[] = [{
   name: 'GPT-4o mini TTS',
   contextWindow: 0,
   tier: 'efficient',
-  capabilities: new Set(['audio', 'toolsStrict']),
+  capabilities: new Set(['audio']),
   supportedParameters: new Set(['speechInstructions']),
   pricing: {
     text: {
@@ -430,7 +537,7 @@ export const openaiModels: ModelInfo[] = [{
   name: 'GPT-4o mini TTS',
   contextWindow: 0,
   tier: 'efficient',
-  capabilities: new Set(['audio', 'toolsStrict']),
+  capabilities: new Set(['audio']),
   supportedParameters: new Set(['speechInstructions']),
   pricing: {
     text: {
@@ -456,7 +563,7 @@ export const openaiModels: ModelInfo[] = [{
   name: 'GPT-4o mini TTS',
   contextWindow: 0,
   tier: 'efficient',
-  capabilities: new Set(['audio', 'toolsStrict']),
+  capabilities: new Set(['audio']),
   supportedParameters: new Set(['speechInstructions']),
   pricing: {
     text: {
@@ -483,7 +590,7 @@ export const openaiModels: ModelInfo[] = [{
   contextWindow: 16000,
   maxOutputTokens: 2000,
   tier: 'flagship',
-  capabilities: new Set(['hearing', 'toolsStrict']),
+  capabilities: new Set(['hearing']),
   supportedParameters: new Set(['transcribeStream', 'transcribePrompt']),
   pricing: {
     audio: {
@@ -497,7 +604,12 @@ export const openaiModels: ModelInfo[] = [{
   },
   providerOptions: {
     openai: {
-      responsesOnly: false
+      responsesOnly: false,
+      transcriptionFormats: [
+        "json",
+        "text"
+      ],
+      transcriptionChunking: true
     }
   },
   metadata: {
@@ -510,8 +622,8 @@ export const openaiModels: ModelInfo[] = [{
   contextWindow: 16000,
   maxOutputTokens: 2000,
   tier: 'flagship',
-  capabilities: new Set(['hearing', 'toolsStrict']),
-  supportedParameters: new Set(['transcribeStream', 'transcribePrompt']),
+  capabilities: new Set(['hearing']),
+  supportedParameters: new Set(['transcribeStream']),
   pricing: {
     audio: {
       input: 2.5,
@@ -524,7 +636,13 @@ export const openaiModels: ModelInfo[] = [{
   },
   providerOptions: {
     openai: {
-      responsesOnly: false
+      responsesOnly: false,
+      transcriptionFormats: [
+        "json",
+        "text",
+        "diarized_json"
+      ],
+      transcriptionChunking: true
     }
   },
   metadata: {
@@ -538,7 +656,7 @@ export const openaiModels: ModelInfo[] = [{
   maxOutputTokens: 128000,
   tier: 'flagship',
   capabilities: new Set(['chat', 'streaming', 'tools', 'structured', 'json', 'vision', 'files', 'reasoning', 'toolsStrict']),
-  supportedParameters: new Set(['maxTokens', 'serviceTier', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason', 'verbosity']),
+  supportedParameters: new Set(['maxTokens', 'serviceTier', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason', 'verbosity', 'seed']),
   pricing: {
     text: {
       input: 1.25,
@@ -553,7 +671,31 @@ export const openaiModels: ModelInfo[] = [{
   },
   providerOptions: {
     openai: {
-      responsesOnly: false
+      responsesOnly: false,
+      defaultEffort: "medium",
+      reasoningOffOnly: [],
+      serviceTiers: [
+        "auto",
+        "default",
+        "flex",
+        "fast"
+      ],
+      chatToolsWhileReasoning: true,
+      parallelToolCalls: true,
+      cacheBreakpoints: false,
+      toolSearch: false,
+      customTools: true,
+      responsesRefuses: [],
+      reasoningModes: [],
+      reasoningContexts: [
+        "auto",
+        "current_turn"
+      ],
+      reasoningSummaries: [
+        "auto",
+        "concise",
+        "detailed"
+      ]
     }
   },
   metadata: {
@@ -596,7 +738,7 @@ export const openaiModels: ModelInfo[] = [{
   maxOutputTokens: 128000,
   tier: 'efficient',
   capabilities: new Set(['chat', 'streaming', 'tools', 'structured', 'json', 'vision', 'files', 'reasoning', 'toolsStrict']),
-  supportedParameters: new Set(['maxTokens', 'serviceTier', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason', 'verbosity']),
+  supportedParameters: new Set(['maxTokens', 'serviceTier', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason', 'verbosity', 'seed']),
   pricing: {
     text: {
       input: 0.25,
@@ -611,7 +753,31 @@ export const openaiModels: ModelInfo[] = [{
   },
   providerOptions: {
     openai: {
-      responsesOnly: false
+      responsesOnly: false,
+      defaultEffort: "medium",
+      reasoningOffOnly: [],
+      serviceTiers: [
+        "auto",
+        "default",
+        "flex",
+        "fast"
+      ],
+      chatToolsWhileReasoning: true,
+      parallelToolCalls: true,
+      cacheBreakpoints: false,
+      toolSearch: false,
+      customTools: true,
+      responsesRefuses: [],
+      reasoningModes: [],
+      reasoningContexts: [
+        "auto",
+        "current_turn"
+      ],
+      reasoningSummaries: [
+        "auto",
+        "concise",
+        "detailed"
+      ]
     }
   },
   metadata: {
@@ -654,7 +820,7 @@ export const openaiModels: ModelInfo[] = [{
   maxOutputTokens: 128000,
   tier: 'flagship',
   capabilities: new Set(['chat', 'streaming', 'tools', 'structured', 'json', 'vision', 'files', 'reasoning', 'toolsStrict']),
-  supportedParameters: new Set(['maxTokens', 'serviceTier', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason', 'verbosity']),
+  supportedParameters: new Set(['maxTokens', 'serviceTier', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason', 'verbosity', 'seed']),
   pricing: {
     text: {
       input: 0.05,
@@ -669,7 +835,31 @@ export const openaiModels: ModelInfo[] = [{
   },
   providerOptions: {
     openai: {
-      responsesOnly: false
+      responsesOnly: false,
+      defaultEffort: "medium",
+      reasoningOffOnly: [],
+      serviceTiers: [
+        "auto",
+        "default",
+        "flex",
+        "fast"
+      ],
+      chatToolsWhileReasoning: true,
+      parallelToolCalls: true,
+      cacheBreakpoints: false,
+      toolSearch: false,
+      customTools: true,
+      responsesRefuses: [],
+      reasoningModes: [],
+      reasoningContexts: [
+        "auto",
+        "current_turn"
+      ],
+      reasoningSummaries: [
+        "auto",
+        "concise",
+        "detailed"
+      ]
     }
   },
   metadata: {
@@ -719,13 +909,36 @@ export const openaiModels: ModelInfo[] = [{
       output: 120
     }
   },
+  reasoningEfforts: ["high"],
   retiresAt: '2026-12-11',
   schema: {
     base: "openai"
   },
   providerOptions: {
     openai: {
-      responsesOnly: true
+      responsesOnly: true,
+      defaultEffort: "high",
+      reasoningOffOnly: [],
+      serviceTiers: [
+        "auto",
+        "default",
+        "fast"
+      ],
+      cacheBreakpoints: false,
+      toolSearch: false,
+      customTools: true,
+      reasoningModes: [
+        "pro"
+      ],
+      reasoningContexts: [
+        "auto",
+        "current_turn"
+      ],
+      reasoningSummaries: [
+        "auto",
+        "concise",
+        "detailed"
+      ]
     }
   },
   metadata: {
@@ -766,7 +979,7 @@ export const openaiModels: ModelInfo[] = [{
   maxOutputTokens: 128000,
   tier: 'flagship',
   capabilities: new Set(['chat', 'streaming', 'tools', 'structured', 'json', 'vision', 'files', 'reasoning', 'toolsStrict']),
-  supportedParameters: new Set(['maxTokens', 'serviceTier', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason', 'verbosity']),
+  supportedParameters: new Set(['maxTokens', 'serviceTier', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason', 'verbosity', 'temperature', 'topP', 'frequencyPenalty', 'presencePenalty', 'logProbabilities', 'seed']),
   pricing: {
     text: {
       input: 1.25,
@@ -781,7 +994,37 @@ export const openaiModels: ModelInfo[] = [{
   },
   providerOptions: {
     openai: {
-      responsesOnly: false
+      responsesOnly: false,
+      defaultEffort: "none",
+      reasoningOffOnly: [
+        "temperature",
+        "topP",
+        "frequencyPenalty",
+        "presencePenalty",
+        "logProbabilities"
+      ],
+      serviceTiers: [
+        "auto",
+        "default",
+        "flex",
+        "fast"
+      ],
+      chatToolsWhileReasoning: true,
+      parallelToolCalls: true,
+      cacheBreakpoints: false,
+      toolSearch: false,
+      customTools: true,
+      responsesRefuses: [],
+      reasoningModes: [],
+      reasoningContexts: [
+        "auto",
+        "current_turn"
+      ],
+      reasoningSummaries: [
+        "auto",
+        "concise",
+        "detailed"
+      ]
     }
   },
   metadata: {
@@ -824,7 +1067,7 @@ export const openaiModels: ModelInfo[] = [{
   maxOutputTokens: 128000,
   tier: 'flagship',
   capabilities: new Set(['chat', 'streaming', 'tools', 'structured', 'json', 'vision', 'files', 'reasoning', 'toolsStrict']),
-  supportedParameters: new Set(['maxTokens', 'serviceTier', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason', 'verbosity']),
+  supportedParameters: new Set(['maxTokens', 'serviceTier', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason', 'verbosity', 'temperature', 'topP', 'frequencyPenalty', 'presencePenalty', 'logProbabilities', 'seed']),
   pricing: {
     text: {
       input: 1.75,
@@ -838,7 +1081,37 @@ export const openaiModels: ModelInfo[] = [{
   },
   providerOptions: {
     openai: {
-      responsesOnly: false
+      responsesOnly: false,
+      defaultEffort: "none",
+      reasoningOffOnly: [
+        "temperature",
+        "topP",
+        "frequencyPenalty",
+        "presencePenalty",
+        "logProbabilities"
+      ],
+      serviceTiers: [
+        "auto",
+        "default",
+        "flex",
+        "fast"
+      ],
+      chatToolsWhileReasoning: true,
+      parallelToolCalls: true,
+      cacheBreakpoints: false,
+      toolSearch: true,
+      customTools: true,
+      responsesRefuses: [],
+      reasoningModes: [],
+      reasoningContexts: [
+        "auto",
+        "current_turn"
+      ],
+      reasoningSummaries: [
+        "auto",
+        "concise",
+        "detailed"
+      ]
     }
   },
   metadata: {
@@ -879,7 +1152,7 @@ export const openaiModels: ModelInfo[] = [{
   contextWindow: 400000,
   maxOutputTokens: 128000,
   tier: 'flagship',
-  capabilities: new Set(['chat', 'streaming', 'tools', 'vision', 'reasoning', 'toolsStrict']),
+  capabilities: new Set(['chat', 'streaming', 'tools', 'vision', 'reasoning', 'toolsStrict', 'structured']),
   supportedParameters: new Set(['maxTokens', 'serviceTier', 'tools', 'toolChoice', 'reason', 'verbosity']),
   pricing: {
     text: {
@@ -887,12 +1160,35 @@ export const openaiModels: ModelInfo[] = [{
       output: 168
     }
   },
+  reasoningEfforts: ["medium","high","xhigh"],
   schema: {
     base: "openai"
   },
   providerOptions: {
     openai: {
-      responsesOnly: true
+      responsesOnly: true,
+      defaultEffort: "medium",
+      reasoningOffOnly: [],
+      serviceTiers: [
+        "auto",
+        "default",
+        "fast"
+      ],
+      cacheBreakpoints: false,
+      toolSearch: false,
+      customTools: true,
+      reasoningModes: [
+        "pro"
+      ],
+      reasoningContexts: [
+        "auto",
+        "current_turn"
+      ],
+      reasoningSummaries: [
+        "auto",
+        "concise",
+        "detailed"
+      ]
     }
   },
   metadata: {
@@ -932,7 +1228,7 @@ export const openaiModels: ModelInfo[] = [{
   maxOutputTokens: 128000,
   tier: 'flagship',
   capabilities: new Set(['chat', 'streaming', 'tools', 'structured', 'json', 'vision', 'reasoning', 'toolsStrict']),
-  supportedParameters: new Set(['maxTokens', 'serviceTier', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason', 'verbosity']),
+  supportedParameters: new Set(['maxTokens', 'serviceTier', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason', 'verbosity', 'temperature', 'topP', 'logProbabilities']),
   pricing: {
     text: {
       input: 1.75,
@@ -940,13 +1236,38 @@ export const openaiModels: ModelInfo[] = [{
       cached: 0.175
     }
   },
+  reasoningEfforts: ["none","low","medium","high","xhigh"],
   retiresAt: '2027-04-01',
   schema: {
     base: "openai"
   },
   providerOptions: {
     openai: {
-      responsesOnly: true
+      responsesOnly: true,
+      defaultEffort: "none",
+      reasoningOffOnly: [
+        "temperature",
+        "topP",
+        "logProbabilities"
+      ],
+      serviceTiers: [
+        "auto",
+        "default",
+        "fast"
+      ],
+      cacheBreakpoints: false,
+      toolSearch: true,
+      customTools: true,
+      reasoningModes: [],
+      reasoningContexts: [
+        "auto",
+        "current_turn"
+      ],
+      reasoningSummaries: [
+        "auto",
+        "concise",
+        "detailed"
+      ]
     }
   },
   metadata: {
@@ -960,7 +1281,7 @@ export const openaiModels: ModelInfo[] = [{
   maxOutputTokens: 128000,
   tier: 'flagship',
   capabilities: new Set(['chat', 'streaming', 'tools', 'structured', 'json', 'vision', 'files', 'reasoning', 'toolsStrict']),
-  supportedParameters: new Set(['maxTokens', 'serviceTier', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason', 'verbosity']),
+  supportedParameters: new Set(['maxTokens', 'serviceTier', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason', 'verbosity', 'temperature', 'topP', 'frequencyPenalty', 'presencePenalty', 'logProbabilities', 'seed']),
   pricing: {
     text: {
       input: 2.5,
@@ -974,7 +1295,38 @@ export const openaiModels: ModelInfo[] = [{
   },
   providerOptions: {
     openai: {
-      responsesOnly: false
+      responsesOnly: false,
+      defaultEffort: "none",
+      reasoningOffOnly: [
+        "temperature",
+        "topP",
+        "frequencyPenalty",
+        "presencePenalty",
+        "logProbabilities"
+      ],
+      serviceTiers: [
+        "auto",
+        "default",
+        "flex",
+        "fast"
+      ],
+      chatToolsWhileReasoning: false,
+      parallelToolCalls: true,
+      cacheBreakpoints: false,
+      toolSearch: true,
+      customTools: true,
+      responsesRefuses: [],
+      reasoningModes: [],
+      reasoningContexts: [
+        "auto",
+        "current_turn",
+        "all_turns"
+      ],
+      reasoningSummaries: [
+        "auto",
+        "concise",
+        "detailed"
+      ]
     }
   },
   metadata: {
@@ -1016,7 +1368,7 @@ export const openaiModels: ModelInfo[] = [{
   maxOutputTokens: 128000,
   tier: 'efficient',
   capabilities: new Set(['chat', 'streaming', 'tools', 'structured', 'json', 'vision', 'files', 'reasoning', 'toolsStrict']),
-  supportedParameters: new Set(['maxTokens', 'serviceTier', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason', 'verbosity']),
+  supportedParameters: new Set(['maxTokens', 'serviceTier', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason', 'verbosity', 'temperature', 'topP', 'frequencyPenalty', 'presencePenalty', 'logProbabilities', 'seed']),
   pricing: {
     text: {
       input: 0.75,
@@ -1030,7 +1382,38 @@ export const openaiModels: ModelInfo[] = [{
   },
   providerOptions: {
     openai: {
-      responsesOnly: false
+      responsesOnly: false,
+      defaultEffort: "none",
+      reasoningOffOnly: [
+        "temperature",
+        "topP",
+        "frequencyPenalty",
+        "presencePenalty",
+        "logProbabilities"
+      ],
+      serviceTiers: [
+        "auto",
+        "default",
+        "flex",
+        "fast"
+      ],
+      chatToolsWhileReasoning: false,
+      parallelToolCalls: true,
+      cacheBreakpoints: false,
+      toolSearch: true,
+      customTools: true,
+      responsesRefuses: [],
+      reasoningModes: [],
+      reasoningContexts: [
+        "auto",
+        "current_turn",
+        "all_turns"
+      ],
+      reasoningSummaries: [
+        "auto",
+        "concise",
+        "detailed"
+      ]
     }
   },
   metadata: {
@@ -1072,7 +1455,7 @@ export const openaiModels: ModelInfo[] = [{
   maxOutputTokens: 128000,
   tier: 'flagship',
   capabilities: new Set(['chat', 'streaming', 'tools', 'structured', 'json', 'vision', 'files', 'reasoning', 'toolsStrict']),
-  supportedParameters: new Set(['maxTokens', 'serviceTier', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason', 'verbosity']),
+  supportedParameters: new Set(['maxTokens', 'serviceTier', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason', 'verbosity', 'temperature', 'topP', 'frequencyPenalty', 'presencePenalty', 'logProbabilities', 'seed']),
   pricing: {
     text: {
       input: 0.2,
@@ -1083,11 +1466,63 @@ export const openaiModels: ModelInfo[] = [{
   reasoningEfforts: ["none","low","medium","high","xhigh"],
   retiresAt: '2027-04-01',
   schema: {
-    base: "openai"
+    base: "openai",
+    tools: {
+      limits: {
+        properties: 5000,
+        depth: 10,
+        enumValues: 1000,
+        largeEnumChars: 50200,
+        stringChars: 120000
+      }
+    },
+    output: {
+      limits: {
+        properties: 5000,
+        depth: 10,
+        enumValues: 1000,
+        largeEnumChars: 50200,
+        stringChars: 120000
+      }
+    },
+    limits: {
+      tools: 128
+    }
   },
   providerOptions: {
     openai: {
-      responsesOnly: false
+      responsesOnly: false,
+      defaultEffort: "none",
+      reasoningOffOnly: [
+        "temperature",
+        "topP",
+        "frequencyPenalty",
+        "presencePenalty",
+        "logProbabilities"
+      ],
+      serviceTiers: [
+        "auto",
+        "default",
+        "flex",
+        "fast"
+      ],
+      chatToolsWhileReasoning: false,
+      parallelToolCalls: true,
+      cacheBreakpoints: false,
+      toolSearch: false,
+      customTools: true,
+      responsesRefuses: [],
+      reasoningModes: [],
+      reasoningContexts: [
+        "auto",
+        "current_turn",
+        "all_turns"
+      ],
+      reasoningSummaries: [
+        "auto",
+        "concise",
+        "detailed"
+      ]
     }
   },
   metadata: {
@@ -1129,7 +1564,7 @@ export const openaiModels: ModelInfo[] = [{
   contextWindow: 1050000,
   maxOutputTokens: 128000,
   tier: 'flagship',
-  capabilities: new Set(['chat', 'streaming', 'tools', 'vision', 'reasoning', 'toolsStrict']),
+  capabilities: new Set(['chat', 'streaming', 'tools', 'vision', 'reasoning', 'toolsStrict', 'structured']),
   supportedParameters: new Set(['maxTokens', 'serviceTier', 'tools', 'toolChoice', 'reason', 'verbosity']),
   pricing: {
     text: {
@@ -1143,7 +1578,30 @@ export const openaiModels: ModelInfo[] = [{
   },
   providerOptions: {
     openai: {
-      responsesOnly: true
+      responsesOnly: true,
+      defaultEffort: "medium",
+      reasoningOffOnly: [],
+      serviceTiers: [
+        "auto",
+        "default",
+        "fast"
+      ],
+      cacheBreakpoints: false,
+      toolSearch: true,
+      customTools: true,
+      reasoningModes: [
+        "pro"
+      ],
+      reasoningContexts: [
+        "auto",
+        "current_turn",
+        "all_turns"
+      ],
+      reasoningSummaries: [
+        "auto",
+        "concise",
+        "detailed"
+      ]
     }
   },
   metadata: {
@@ -1184,7 +1642,7 @@ export const openaiModels: ModelInfo[] = [{
   maxOutputTokens: 128000,
   tier: 'flagship',
   capabilities: new Set(['chat', 'streaming', 'tools', 'structured', 'json', 'vision', 'files', 'reasoning', 'toolsStrict']),
-  supportedParameters: new Set(['maxTokens', 'serviceTier', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason', 'verbosity']),
+  supportedParameters: new Set(['maxTokens', 'serviceTier', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason', 'verbosity', 'temperature', 'topP', 'frequencyPenalty', 'presencePenalty', 'logProbabilities', 'seed']),
   pricing: {
     text: {
       input: 5,
@@ -1198,7 +1656,38 @@ export const openaiModels: ModelInfo[] = [{
   },
   providerOptions: {
     openai: {
-      responsesOnly: false
+      responsesOnly: false,
+      defaultEffort: "medium",
+      reasoningOffOnly: [
+        "temperature",
+        "topP",
+        "frequencyPenalty",
+        "presencePenalty",
+        "logProbabilities"
+      ],
+      serviceTiers: [
+        "auto",
+        "default",
+        "flex",
+        "fast"
+      ],
+      chatToolsWhileReasoning: false,
+      parallelToolCalls: true,
+      cacheBreakpoints: false,
+      toolSearch: true,
+      customTools: true,
+      responsesRefuses: [],
+      reasoningModes: [],
+      reasoningContexts: [
+        "auto",
+        "current_turn",
+        "all_turns"
+      ],
+      reasoningSummaries: [
+        "auto",
+        "concise",
+        "detailed"
+      ]
     }
   },
   metadata: {
@@ -1253,7 +1742,30 @@ export const openaiModels: ModelInfo[] = [{
   },
   providerOptions: {
     openai: {
-      responsesOnly: true
+      responsesOnly: true,
+      defaultEffort: "high",
+      reasoningOffOnly: [],
+      serviceTiers: [
+        "auto",
+        "default",
+        "fast"
+      ],
+      cacheBreakpoints: false,
+      toolSearch: true,
+      customTools: true,
+      reasoningModes: [
+        "pro"
+      ],
+      reasoningContexts: [
+        "auto",
+        "current_turn",
+        "all_turns"
+      ],
+      reasoningSummaries: [
+        "auto",
+        "concise",
+        "detailed"
+      ]
     }
   },
   metadata: {
@@ -1293,8 +1805,8 @@ export const openaiModels: ModelInfo[] = [{
   contextWindow: 1050000,
   maxOutputTokens: 128000,
   tier: 'flagship',
-  capabilities: new Set(['chat', 'streaming', 'tools', 'structured', 'json', 'vision', 'reasoning', 'toolsStrict']),
-  supportedParameters: new Set(['maxTokens', 'serviceTier', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason', 'verbosity']),
+  capabilities: new Set(['chat', 'streaming', 'tools', 'structured', 'json', 'vision', 'reasoning', 'toolsStrict', 'files']),
+  supportedParameters: new Set(['maxTokens', 'serviceTier', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason', 'verbosity', 'temperature', 'topP', 'frequencyPenalty', 'presencePenalty', 'logProbabilities', 'seed']),
   pricing: {
     text: {
       input: 0.2,
@@ -1304,11 +1816,71 @@ export const openaiModels: ModelInfo[] = [{
   },
   reasoningEfforts: ["none","low","medium","high","xhigh","max"],
   schema: {
-    base: "openai"
+    base: "openai",
+    tools: {
+      limits: {
+        properties: 5000,
+        depth: 10,
+        enumValues: 1000,
+        largeEnumChars: 50200,
+        stringChars: 120000
+      }
+    },
+    output: {
+      limits: {
+        properties: 5000,
+        depth: 10,
+        enumValues: 1000,
+        largeEnumChars: 50200,
+        stringChars: 120000
+      }
+    },
+    limits: {
+      tools: 128
+    }
   },
   providerOptions: {
     openai: {
-      responsesOnly: false
+      responsesOnly: false,
+      chatEfforts: [
+        "none",
+        "low",
+        "medium",
+        "high",
+        "xhigh"
+      ],
+      defaultEffort: "medium",
+      reasoningOffOnly: [
+        "temperature",
+        "topP",
+        "frequencyPenalty",
+        "presencePenalty",
+        "logProbabilities"
+      ],
+      serviceTiers: [
+        "auto",
+        "default",
+        "flex",
+        "fast"
+      ],
+      chatToolsWhileReasoning: false,
+      cacheBreakpoints: true,
+      toolSearch: true,
+      customTools: true,
+      responsesRefuses: [],
+      reasoningModes: [
+        "pro"
+      ],
+      reasoningContexts: [
+        "auto",
+        "current_turn",
+        "all_turns"
+      ],
+      reasoningSummaries: [
+        "auto",
+        "concise",
+        "detailed"
+      ]
     }
   },
   metadata: {
@@ -1321,8 +1893,8 @@ export const openaiModels: ModelInfo[] = [{
   contextWindow: 1050000,
   maxOutputTokens: 128000,
   tier: 'flagship',
-  capabilities: new Set(['chat', 'streaming', 'tools', 'structured', 'json', 'vision', 'reasoning', 'toolsStrict']),
-  supportedParameters: new Set(['maxTokens', 'serviceTier', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason', 'verbosity']),
+  capabilities: new Set(['chat', 'streaming', 'tools', 'structured', 'json', 'vision', 'reasoning', 'toolsStrict', 'files']),
+  supportedParameters: new Set(['maxTokens', 'serviceTier', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason', 'verbosity', 'temperature', 'topP', 'frequencyPenalty', 'presencePenalty', 'logProbabilities', 'seed']),
   pricing: {
     text: {
       input: 4,
@@ -1336,7 +1908,46 @@ export const openaiModels: ModelInfo[] = [{
   },
   providerOptions: {
     openai: {
-      responsesOnly: false
+      responsesOnly: false,
+      chatEfforts: [
+        "none",
+        "low",
+        "medium",
+        "high",
+        "xhigh"
+      ],
+      defaultEffort: "medium",
+      reasoningOffOnly: [
+        "temperature",
+        "topP",
+        "frequencyPenalty",
+        "presencePenalty",
+        "logProbabilities"
+      ],
+      serviceTiers: [
+        "auto",
+        "default",
+        "flex",
+        "fast"
+      ],
+      chatToolsWhileReasoning: false,
+      cacheBreakpoints: true,
+      toolSearch: true,
+      customTools: true,
+      responsesRefuses: [],
+      reasoningModes: [
+        "pro"
+      ],
+      reasoningContexts: [
+        "auto",
+        "current_turn",
+        "all_turns"
+      ],
+      reasoningSummaries: [
+        "auto",
+        "concise",
+        "detailed"
+      ]
     }
   },
   metadata: {
@@ -1349,8 +1960,8 @@ export const openaiModels: ModelInfo[] = [{
   contextWindow: 1050000,
   maxOutputTokens: 128000,
   tier: 'flagship',
-  capabilities: new Set(['chat', 'streaming', 'tools', 'structured', 'json', 'vision', 'reasoning', 'toolsStrict']),
-  supportedParameters: new Set(['maxTokens', 'serviceTier', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason', 'verbosity']),
+  capabilities: new Set(['chat', 'streaming', 'tools', 'structured', 'json', 'vision', 'reasoning', 'toolsStrict', 'files']),
+  supportedParameters: new Set(['maxTokens', 'serviceTier', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason', 'verbosity', 'temperature', 'topP', 'frequencyPenalty', 'presencePenalty', 'logProbabilities', 'seed']),
   pricing: {
     text: {
       input: 2,
@@ -1364,7 +1975,46 @@ export const openaiModels: ModelInfo[] = [{
   },
   providerOptions: {
     openai: {
-      responsesOnly: false
+      responsesOnly: false,
+      chatEfforts: [
+        "none",
+        "low",
+        "medium",
+        "high",
+        "xhigh"
+      ],
+      defaultEffort: "medium",
+      reasoningOffOnly: [
+        "temperature",
+        "topP",
+        "frequencyPenalty",
+        "presencePenalty",
+        "logProbabilities"
+      ],
+      serviceTiers: [
+        "auto",
+        "default",
+        "flex",
+        "fast"
+      ],
+      chatToolsWhileReasoning: false,
+      cacheBreakpoints: true,
+      toolSearch: true,
+      customTools: true,
+      responsesRefuses: [],
+      reasoningModes: [
+        "pro"
+      ],
+      reasoningContexts: [
+        "auto",
+        "current_turn",
+        "all_turns"
+      ],
+      reasoningSummaries: [
+        "auto",
+        "concise",
+        "detailed"
+      ]
     }
   },
   metadata: {
@@ -1377,8 +2027,8 @@ export const openaiModels: ModelInfo[] = [{
   contextWindow: 1050000,
   maxOutputTokens: 128000,
   tier: 'flagship',
-  capabilities: new Set(['chat', 'streaming', 'tools', 'structured', 'json', 'vision', 'reasoning', 'toolsStrict']),
-  supportedParameters: new Set(['maxTokens', 'serviceTier', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason', 'verbosity']),
+  capabilities: new Set(['chat', 'streaming', 'tools', 'structured', 'json', 'vision', 'reasoning', 'toolsStrict', 'files']),
+  supportedParameters: new Set(['maxTokens', 'serviceTier', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason', 'verbosity', 'seed']),
   pricing: {
     text: {
       input: 10,
@@ -1387,12 +2037,45 @@ export const openaiModels: ModelInfo[] = [{
       cacheWrite: 12.5
     }
   },
+  reasoningEfforts: ["low","medium","high","xhigh","max"],
   schema: {
     base: "openai"
   },
   providerOptions: {
     openai: {
-      responsesOnly: false
+      responsesOnly: false,
+      chatEfforts: [
+        "low",
+        "medium",
+        "high",
+        "xhigh"
+      ],
+      defaultEffort: "medium",
+      reasoningOffOnly: [],
+      serviceTiers: [
+        "auto",
+        "default",
+        "flex",
+        "fast"
+      ],
+      chatToolsWhileReasoning: false,
+      cacheBreakpoints: true,
+      toolSearch: true,
+      customTools: true,
+      responsesRefuses: [],
+      reasoningModes: [
+        "pro"
+      ],
+      reasoningContexts: [
+        "auto",
+        "current_turn",
+        "all_turns"
+      ],
+      reasoningSummaries: [
+        "auto",
+        "concise",
+        "detailed"
+      ]
     }
   },
   metadata: {
@@ -1405,8 +2088,8 @@ export const openaiModels: ModelInfo[] = [{
   contextWindow: 1050000,
   maxOutputTokens: 128000,
   tier: 'flagship',
-  capabilities: new Set(['chat', 'streaming', 'tools', 'structured', 'json', 'vision', 'reasoning', 'decision', 'toolsStrict']),
-  supportedParameters: new Set(['maxTokens', 'serviceTier', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason', 'verbosity']),
+  capabilities: new Set(['chat', 'streaming', 'tools', 'structured', 'json', 'vision', 'reasoning', 'decision', 'toolsStrict', 'files']),
+  supportedParameters: new Set(['maxTokens', 'serviceTier', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason', 'verbosity', 'temperature', 'topP', 'logProbabilities', 'seed']),
   pricing: {
     text: {
       input: 0.1,
@@ -1415,12 +2098,70 @@ export const openaiModels: ModelInfo[] = [{
       cacheWrite: 0.125
     }
   },
+  reasoningEfforts: ["none","low","medium","high","xhigh","max"],
   schema: {
-    base: "openai"
+    base: "openai",
+    tools: {
+      limits: {
+        depth: 10,
+        enumValues: 1000,
+        largeEnumChars: 50200,
+        stringChars: 120000
+      }
+    },
+    output: {
+      limits: {
+        properties: 5000,
+        depth: 10,
+        enumValues: 1000,
+        largeEnumChars: 50200,
+        stringChars: 120000
+      }
+    },
+    limits: {
+      tools: 128
+    }
   },
   providerOptions: {
     openai: {
-      responsesOnly: false
+      responsesOnly: false,
+      chatEfforts: [
+        "none",
+        "low",
+        "medium",
+        "high",
+        "xhigh"
+      ],
+      defaultEffort: "medium",
+      reasoningOffOnly: [
+        "temperature",
+        "topP",
+        "logProbabilities"
+      ],
+      serviceTiers: [
+        "auto",
+        "default",
+        "flex",
+        "fast"
+      ],
+      chatToolsWhileReasoning: false,
+      cacheBreakpoints: true,
+      toolSearch: true,
+      customTools: true,
+      responsesRefuses: [],
+      reasoningModes: [
+        "pro"
+      ],
+      reasoningContexts: [
+        "auto",
+        "current_turn",
+        "all_turns"
+      ],
+      reasoningSummaries: [
+        "auto",
+        "concise",
+        "detailed"
+      ]
     }
   },
   metadata: {
@@ -1433,8 +2174,8 @@ export const openaiModels: ModelInfo[] = [{
   contextWindow: 1050000,
   maxOutputTokens: 128000,
   tier: 'flagship',
-  capabilities: new Set(['chat', 'streaming', 'tools', 'structured', 'json', 'vision', 'reasoning', 'toolsStrict']),
-  supportedParameters: new Set(['maxTokens', 'serviceTier', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason', 'verbosity']),
+  capabilities: new Set(['chat', 'streaming', 'tools', 'structured', 'json', 'vision', 'reasoning', 'toolsStrict', 'files']),
+  supportedParameters: new Set(['maxTokens', 'serviceTier', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason', 'verbosity', 'temperature', 'topP', 'frequencyPenalty', 'presencePenalty', 'logProbabilities', 'seed']),
   pricing: {
     text: {
       input: 2,
@@ -1443,12 +2184,52 @@ export const openaiModels: ModelInfo[] = [{
       cacheWrite: 2.5
     }
   },
+  reasoningEfforts: ["none","low","medium","high","xhigh","max"],
   schema: {
     base: "openai"
   },
   providerOptions: {
     openai: {
-      responsesOnly: false
+      responsesOnly: false,
+      chatEfforts: [
+        "none",
+        "low",
+        "medium",
+        "high",
+        "xhigh"
+      ],
+      defaultEffort: "medium",
+      reasoningOffOnly: [
+        "temperature",
+        "topP",
+        "frequencyPenalty",
+        "presencePenalty",
+        "logProbabilities"
+      ],
+      serviceTiers: [
+        "auto",
+        "default",
+        "flex",
+        "fast"
+      ],
+      chatToolsWhileReasoning: false,
+      cacheBreakpoints: true,
+      toolSearch: true,
+      customTools: true,
+      responsesRefuses: [],
+      reasoningModes: [
+        "pro"
+      ],
+      reasoningContexts: [
+        "auto",
+        "current_turn",
+        "all_turns"
+      ],
+      reasoningSummaries: [
+        "auto",
+        "concise",
+        "detailed"
+      ]
     }
   },
   metadata: {
@@ -1461,8 +2242,8 @@ export const openaiModels: ModelInfo[] = [{
   contextWindow: 1050000,
   maxOutputTokens: 128000,
   tier: 'flagship',
-  capabilities: new Set(['chat', 'streaming', 'tools', 'structured', 'json', 'vision', 'reasoning', 'toolsStrict']),
-  supportedParameters: new Set(['maxTokens', 'serviceTier', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason', 'verbosity']),
+  capabilities: new Set(['chat', 'streaming', 'tools', 'structured', 'json', 'vision', 'reasoning', 'toolsStrict', 'files']),
+  supportedParameters: new Set(['maxTokens', 'serviceTier', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason', 'verbosity', 'seed']),
   pricing: {
     text: {
       input: 2,
@@ -1471,12 +2252,45 @@ export const openaiModels: ModelInfo[] = [{
       cacheWrite: 2.5
     }
   },
+  reasoningEfforts: ["low","medium","high","xhigh","max"],
   schema: {
     base: "openai"
   },
   providerOptions: {
     openai: {
-      responsesOnly: false
+      responsesOnly: false,
+      chatEfforts: [
+        "low",
+        "medium",
+        "high",
+        "xhigh"
+      ],
+      defaultEffort: "medium",
+      reasoningOffOnly: [],
+      serviceTiers: [
+        "auto",
+        "default",
+        "flex",
+        "fast"
+      ],
+      chatToolsWhileReasoning: false,
+      cacheBreakpoints: true,
+      toolSearch: true,
+      customTools: true,
+      responsesRefuses: [],
+      reasoningModes: [
+        "pro"
+      ],
+      reasoningContexts: [
+        "auto",
+        "current_turn",
+        "all_turns"
+      ],
+      reasoningSummaries: [
+        "auto",
+        "concise",
+        "detailed"
+      ]
     }
   },
   metadata: {
@@ -1489,8 +2303,8 @@ export const openaiModels: ModelInfo[] = [{
   contextWindow: 1050000,
   maxOutputTokens: 128000,
   tier: 'flagship',
-  capabilities: new Set(['chat', 'streaming', 'tools', 'structured', 'json', 'vision', 'reasoning', 'toolsStrict']),
-  supportedParameters: new Set(['maxTokens', 'serviceTier', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason', 'verbosity']),
+  capabilities: new Set(['chat', 'streaming', 'tools', 'structured', 'json', 'vision', 'reasoning', 'toolsStrict', 'files']),
+  supportedParameters: new Set(['maxTokens', 'serviceTier', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason', 'verbosity', 'temperature', 'topP', 'frequencyPenalty', 'presencePenalty', 'logProbabilities', 'seed']),
   pricing: {
     text: {
       input: 1,
@@ -1499,12 +2313,52 @@ export const openaiModels: ModelInfo[] = [{
       cacheWrite: 1.25
     }
   },
+  reasoningEfforts: ["none","low","medium","high","xhigh","max"],
   schema: {
     base: "openai"
   },
   providerOptions: {
     openai: {
-      responsesOnly: false
+      responsesOnly: false,
+      chatEfforts: [
+        "none",
+        "low",
+        "medium",
+        "high",
+        "xhigh"
+      ],
+      defaultEffort: "medium",
+      reasoningOffOnly: [
+        "temperature",
+        "topP",
+        "frequencyPenalty",
+        "presencePenalty",
+        "logProbabilities"
+      ],
+      serviceTiers: [
+        "auto",
+        "default",
+        "flex",
+        "fast"
+      ],
+      chatToolsWhileReasoning: false,
+      cacheBreakpoints: true,
+      toolSearch: true,
+      customTools: true,
+      responsesRefuses: [],
+      reasoningModes: [
+        "pro"
+      ],
+      reasoningContexts: [
+        "auto",
+        "current_turn",
+        "all_turns"
+      ],
+      reasoningSummaries: [
+        "auto",
+        "concise",
+        "detailed"
+      ]
     }
   },
   metadata: {
@@ -1517,8 +2371,8 @@ export const openaiModels: ModelInfo[] = [{
   contextWindow: 1050000,
   maxOutputTokens: 128000,
   tier: 'flagship',
-  capabilities: new Set(['chat', 'streaming', 'tools', 'structured', 'json', 'vision', 'reasoning', 'toolsStrict']),
-  supportedParameters: new Set(['maxTokens', 'serviceTier', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason', 'verbosity']),
+  capabilities: new Set(['chat', 'streaming', 'tools', 'structured', 'json', 'vision', 'reasoning', 'toolsStrict', 'files']),
+  supportedParameters: new Set(['maxTokens', 'serviceTier', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason', 'verbosity', 'seed']),
   pricing: {
     text: {
       input: 8,
@@ -1527,12 +2381,44 @@ export const openaiModels: ModelInfo[] = [{
       cacheWrite: 10
     }
   },
+  reasoningEfforts: ["low","medium","high","xhigh","max"],
   schema: {
     base: "openai"
   },
   providerOptions: {
     openai: {
-      responsesOnly: false
+      responsesOnly: false,
+      chatEfforts: [
+        "low",
+        "medium",
+        "high",
+        "xhigh"
+      ],
+      defaultEffort: "medium",
+      reasoningOffOnly: [],
+      serviceTiers: [
+        "auto",
+        "default",
+        "fast"
+      ],
+      chatToolsWhileReasoning: false,
+      cacheBreakpoints: true,
+      toolSearch: true,
+      customTools: true,
+      responsesRefuses: [],
+      reasoningModes: [
+        "pro"
+      ],
+      reasoningContexts: [
+        "auto",
+        "current_turn",
+        "all_turns"
+      ],
+      reasoningSummaries: [
+        "auto",
+        "concise",
+        "detailed"
+      ]
     }
   },
   metadata: {
@@ -1545,8 +2431,8 @@ export const openaiModels: ModelInfo[] = [{
   contextWindow: 1050000,
   maxOutputTokens: 128000,
   tier: 'flagship',
-  capabilities: new Set(['chat', 'streaming', 'tools', 'structured', 'json', 'vision', 'reasoning', 'toolsStrict']),
-  supportedParameters: new Set(['maxTokens', 'serviceTier', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason', 'verbosity']),
+  capabilities: new Set(['chat', 'streaming', 'tools', 'structured', 'json', 'vision', 'reasoning', 'toolsStrict', 'files']),
+  supportedParameters: new Set(['maxTokens', 'serviceTier', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason', 'verbosity', 'seed']),
   pricing: {
     text: {
       input: 2,
@@ -1555,12 +2441,44 @@ export const openaiModels: ModelInfo[] = [{
       cacheWrite: 2.5
     }
   },
+  reasoningEfforts: ["low","medium","high","xhigh","max"],
   schema: {
     base: "openai"
   },
   providerOptions: {
     openai: {
-      responsesOnly: false
+      responsesOnly: false,
+      chatEfforts: [
+        "low",
+        "medium",
+        "high",
+        "xhigh"
+      ],
+      defaultEffort: "medium",
+      reasoningOffOnly: [],
+      serviceTiers: [
+        "auto",
+        "default",
+        "fast"
+      ],
+      chatToolsWhileReasoning: false,
+      cacheBreakpoints: true,
+      toolSearch: true,
+      customTools: true,
+      responsesRefuses: [],
+      reasoningModes: [
+        "pro"
+      ],
+      reasoningContexts: [
+        "auto",
+        "current_turn",
+        "all_turns"
+      ],
+      reasoningSummaries: [
+        "auto",
+        "concise",
+        "detailed"
+      ]
     }
   },
   metadata: {
@@ -1573,8 +2491,8 @@ export const openaiModels: ModelInfo[] = [{
   contextWindow: 128000,
   maxOutputTokens: 16384,
   tier: 'flagship',
-  capabilities: new Set(['chat', 'streaming', 'tools', 'hearing', 'audio']),
-  supportedParameters: new Set(['maxTokens', 'serviceTier', 'tools', 'toolChoice', 'temperature', 'topP', 'frequencyPenalty', 'presencePenalty', 'stop', 'seed', 'logitBias', 'logProbabilities']),
+  capabilities: new Set(['chat', 'streaming', 'tools', 'hearing', 'audio', 'files', 'toolsStrict']),
+  supportedParameters: new Set(['maxTokens', 'serviceTier', 'tools', 'toolChoice', 'temperature', 'topP', 'frequencyPenalty', 'presencePenalty', 'stop', 'seed', 'logitBias']),
   pricing: {
     text: {
       input: 2.5,
@@ -1591,7 +2509,15 @@ export const openaiModels: ModelInfo[] = [{
   },
   providerOptions: {
     openai: {
-      responsesOnly: false
+      responsesOnly: false,
+      chatOnly: true,
+      serviceTiers: [
+        "auto",
+        "default",
+        "fast"
+      ],
+      parallelToolCalls: true,
+      cacheBreakpoints: false
     }
   },
   metadata: {
@@ -1604,8 +2530,8 @@ export const openaiModels: ModelInfo[] = [{
   contextWindow: 128000,
   maxOutputTokens: 16384,
   tier: 'flagship',
-  capabilities: new Set(['chat', 'streaming', 'tools', 'hearing', 'audio']),
-  supportedParameters: new Set(['maxTokens', 'serviceTier', 'tools', 'toolChoice', 'temperature', 'topP', 'frequencyPenalty', 'presencePenalty', 'stop', 'seed', 'logitBias', 'logProbabilities']),
+  capabilities: new Set(['chat', 'streaming', 'tools', 'hearing', 'audio', 'files', 'toolsStrict']),
+  supportedParameters: new Set(['maxTokens', 'serviceTier', 'tools', 'toolChoice', 'temperature', 'topP', 'frequencyPenalty', 'presencePenalty', 'stop', 'seed', 'logitBias']),
   pricing: {
     text: {
       input: 2.5,
@@ -1621,7 +2547,15 @@ export const openaiModels: ModelInfo[] = [{
   },
   providerOptions: {
     openai: {
-      responsesOnly: false
+      responsesOnly: false,
+      chatOnly: true,
+      serviceTiers: [
+        "auto",
+        "default",
+        "fast"
+      ],
+      parallelToolCalls: true,
+      cacheBreakpoints: false
     }
   },
   metadata: {
@@ -1665,8 +2599,8 @@ export const openaiModels: ModelInfo[] = [{
   contextWindow: 128000,
   maxOutputTokens: 16384,
   tier: 'efficient',
-  capabilities: new Set(['chat', 'tools', 'hearing', 'audio']),
-  supportedParameters: new Set(['maxTokens', 'serviceTier', 'tools', 'toolChoice', 'temperature', 'topP', 'frequencyPenalty', 'presencePenalty', 'stop', 'seed', 'logitBias', 'logProbabilities']),
+  capabilities: new Set(['chat', 'tools', 'hearing', 'audio', 'files', 'toolsStrict']),
+  supportedParameters: new Set(['maxTokens', 'serviceTier', 'tools', 'toolChoice', 'temperature', 'topP', 'frequencyPenalty', 'presencePenalty', 'stop', 'seed', 'logitBias']),
   pricing: {
     text: {
       input: 0.6,
@@ -1679,7 +2613,15 @@ export const openaiModels: ModelInfo[] = [{
   },
   providerOptions: {
     openai: {
-      responsesOnly: false
+      responsesOnly: false,
+      chatOnly: true,
+      serviceTiers: [
+        "auto",
+        "default",
+        "fast"
+      ],
+      parallelToolCalls: true,
+      cacheBreakpoints: false
     }
   },
   metadata: {
@@ -1736,7 +2678,10 @@ export const openaiModels: ModelInfo[] = [{
   },
   providerOptions: {
     openai: {
-      responsesOnly: false
+      responsesOnly: false,
+      transparentBackground: true,
+      inputFidelity: false,
+      partialImages: true
     }
   },
   metadata: {}
@@ -1765,7 +2710,10 @@ export const openaiModels: ModelInfo[] = [{
   },
   providerOptions: {
     openai: {
-      responsesOnly: false
+      responsesOnly: false,
+      transparentBackground: true,
+      inputFidelity: true,
+      partialImages: true
     }
   },
   metadata: {}
@@ -1784,7 +2732,10 @@ export const openaiModels: ModelInfo[] = [{
   },
   providerOptions: {
     openai: {
-      responsesOnly: false
+      responsesOnly: false,
+      transparentBackground: false,
+      inputFidelity: false,
+      partialImages: false
     }
   },
   metadata: {}
@@ -1830,7 +2781,10 @@ export const openaiModels: ModelInfo[] = [{
   },
   providerOptions: {
     openai: {
-      responsesOnly: false
+      responsesOnly: false,
+      transparentBackground: true,
+      inputFidelity: false,
+      partialImages: false
     }
   },
   metadata: {}
@@ -1884,7 +2838,10 @@ export const openaiModels: ModelInfo[] = [{
   },
   providerOptions: {
     openai: {
-      responsesOnly: false
+      responsesOnly: false,
+      transparentBackground: true,
+      inputFidelity: false,
+      partialImages: false
     }
   },
   metadata: {}
@@ -1938,7 +2895,10 @@ export const openaiModels: ModelInfo[] = [{
   },
   providerOptions: {
     openai: {
-      responsesOnly: false
+      responsesOnly: false,
+      transparentBackground: true,
+      inputFidelity: false,
+      partialImages: false
     }
   },
   metadata: {}
@@ -1965,7 +2925,10 @@ export const openaiModels: ModelInfo[] = [{
   },
   providerOptions: {
     openai: {
-      responsesOnly: false
+      responsesOnly: false,
+      transparentBackground: true,
+      inputFidelity: false,
+      partialImages: false
     }
   },
   metadata: {}
@@ -2334,7 +3297,12 @@ export const openaiModels: ModelInfo[] = [{
   },
   providerOptions: {
     openai: {
-      responsesOnly: false
+      responsesOnly: false,
+      transcriptionFormats: [
+        "json",
+        "text"
+      ],
+      transcriptionChunking: true
     }
   },
   metadata: {}
@@ -2346,7 +3314,7 @@ export const openaiModels: ModelInfo[] = [{
   maxOutputTokens: 100000,
   tier: 'flagship',
   capabilities: new Set(['chat', 'streaming', 'tools', 'structured', 'json', 'vision', 'files', 'reasoning', 'toolsStrict']),
-  supportedParameters: new Set(['maxTokens', 'serviceTier', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason', 'verbosity']),
+  supportedParameters: new Set(['maxTokens', 'serviceTier', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason', 'seed']),
   pricing: {
     text: {
       input: 1,
@@ -2354,14 +3322,42 @@ export const openaiModels: ModelInfo[] = [{
       cached: 0.25
     }
   },
-  reasoningEfforts: ["low","medium","high"],
+  reasoningEfforts: ["low","medium","high","xhigh"],
   retiresAt: '2026-12-11',
   schema: {
     base: "openai"
   },
   providerOptions: {
     openai: {
-      responsesOnly: false
+      responsesOnly: false,
+      responsesEfforts: [
+        "low",
+        "medium",
+        "high"
+      ],
+      defaultEffort: "medium",
+      reasoningOffOnly: [],
+      serviceTiers: [
+        "auto",
+        "default",
+        "flex",
+        "fast"
+      ],
+      chatToolsWhileReasoning: true,
+      parallelToolCalls: false,
+      cacheBreakpoints: false,
+      toolSearch: false,
+      customTools: false,
+      responsesRefuses: [],
+      reasoningModes: [],
+      reasoningContexts: [
+        "auto",
+        "current_turn"
+      ],
+      reasoningSummaries: [
+        "auto",
+        "detailed"
+      ]
     }
   },
   metadata: {
@@ -2404,20 +3400,42 @@ export const openaiModels: ModelInfo[] = [{
   maxOutputTokens: 100000,
   tier: 'flagship',
   capabilities: new Set(['chat', 'tools', 'structured', 'json', 'vision', 'reasoning', 'toolsStrict']),
-  supportedParameters: new Set(['maxTokens', 'serviceTier', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason', 'verbosity']),
+  supportedParameters: new Set(['maxTokens', 'serviceTier', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason']),
   pricing: {
     text: {
       input: 20,
       output: 80
     }
   },
+  reasoningEfforts: ["low","medium","high"],
   retiresAt: '2026-12-11',
   schema: {
     base: "openai"
   },
   providerOptions: {
     openai: {
-      responsesOnly: true
+      responsesOnly: true,
+      defaultEffort: "medium",
+      reasoningOffOnly: [],
+      serviceTiers: [
+        "auto",
+        "default",
+        "fast"
+      ],
+      cacheBreakpoints: false,
+      toolSearch: false,
+      customTools: false,
+      reasoningModes: [
+        "pro"
+      ],
+      reasoningContexts: [
+        "auto",
+        "current_turn"
+      ],
+      reasoningSummaries: [
+        "auto",
+        "detailed"
+      ]
     }
   },
   metadata: {
@@ -2485,7 +3503,8 @@ export const openaiModels: ModelInfo[] = [{
   },
   providerOptions: {
     openai: {
-      responsesOnly: false
+      responsesOnly: false,
+      dimensions: true
     }
   },
   metadata: {}
@@ -2507,7 +3526,8 @@ export const openaiModels: ModelInfo[] = [{
   },
   providerOptions: {
     openai: {
-      responsesOnly: false
+      responsesOnly: false,
+      dimensions: true
     }
   },
   metadata: {}
@@ -2518,7 +3538,6 @@ export const openaiModels: ModelInfo[] = [{
   contextWindow: 0,
   tier: 'flagship',
   capabilities: new Set(['embedding']),
-  supportedParameters: new Set(['embeddingDimensions']),
   pricing: {
     embeddings: {
       cost: 0.1
@@ -2529,7 +3548,8 @@ export const openaiModels: ModelInfo[] = [{
   },
   providerOptions: {
     openai: {
-      responsesOnly: false
+      responsesOnly: false,
+      dimensions: false
     }
   },
   metadata: {}
@@ -2616,7 +3636,7 @@ export const openaiModels: ModelInfo[] = [{
   contextWindow: 0,
   tier: 'flagship',
   capabilities: new Set(['hearing']),
-  supportedParameters: new Set(['transcribeStream', 'transcribePrompt']),
+  supportedParameters: new Set(['transcribePrompt']),
   pricing: {},
   retiresAt: '2027-02-26',
   schema: {
@@ -2624,7 +3644,15 @@ export const openaiModels: ModelInfo[] = [{
   },
   providerOptions: {
     openai: {
-      responsesOnly: false
+      responsesOnly: false,
+      transcriptionFormats: [
+        "json",
+        "text",
+        "srt",
+        "vtt",
+        "verbose_json"
+      ],
+      transcriptionChunking: false
     }
   },
   metadata: {}

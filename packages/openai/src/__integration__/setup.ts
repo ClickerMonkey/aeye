@@ -25,9 +25,15 @@ export const hasAPIKey = (): boolean => {
   return !!process.env.OPENAI_API_KEY;
 };
 
+/**
+ * Live suites run only when asked (OPENAI_LIVE=1) and a key is set: a key in
+ * the environment alone never makes `npm test` spend money.
+ */
+export const liveEnabled = (): boolean => hasAPIKey() && process.env.OPENAI_LIVE === '1';
+
 export const skipIfNoAPIKey = () => {
-  if (!hasAPIKey()) {
-    console.warn('Skipping OpenAI integration tests - no API key found');
+  if (!liveEnabled()) {
+    console.warn('Skipping OpenAI integration tests - set OPENAI_LIVE=1 (and OPENAI_API_KEY) to run them');
     return describe.skip;
   }
   return describe;

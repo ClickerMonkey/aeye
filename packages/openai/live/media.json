@@ -1,0 +1,2009 @@
+{
+ "measured": "2026-11-29T18:42:03.085Z",
+ "models": [
+  "text-embedding-3-large",
+  "text-embedding-3-small",
+  "text-embedding-ada-002",
+  "gpt-4o-mini-tts",
+  "tts-1",
+  "tts-1-1106",
+  "tts-1-hd",
+  "tts-1-hd-1106",
+  "gpt-4o-mini-transcribe",
+  "gpt-4o-transcribe",
+  "gpt-4o-transcribe-diarize",
+  "gpt-transcribe",
+  "whisper-1",
+  "chatgpt-image-latest",
+  "gpt-image-1-mini",
+  "gpt-image-1.5",
+  "gpt-image-2",
+  "gpt-image-2.5-flare",
+  "gpt-image-2.5-sunburst",
+  "gpt-image-2.6-flare",
+  "gpt-image-2.6-sunburst"
+ ],
+ "results": [
+  {
+   "model": "text-embedding-3-large",
+   "kind": "embed",
+   "probe": "baseline",
+   "ok": true,
+   "detail": "1 × 3072 dims",
+   "cost": 2.6e-7
+  },
+  {
+   "model": "text-embedding-3-large",
+   "kind": "embed",
+   "probe": "options: dimensions=256",
+   "ok": true,
+   "detail": "1 × base64 1368 chars",
+   "cost": 2.6e-7,
+   "packed": 3
+  },
+  {
+   "model": "text-embedding-3-large",
+   "kind": "embed",
+   "probe": "options: encoding_format=base64",
+   "ok": true,
+   "detail": "1 × base64 1368 chars",
+   "cost": 2.6e-7,
+   "packed": 3
+  },
+  {
+   "model": "text-embedding-3-large",
+   "kind": "embed",
+   "probe": "options: user",
+   "ok": true,
+   "detail": "1 × base64 1368 chars",
+   "cost": 2.6e-7,
+   "packed": 3
+  },
+  {
+   "model": "text-embedding-3-large",
+   "kind": "embed",
+   "probe": "input array of 3",
+   "ok": true,
+   "detail": "3 × 3072 dims",
+   "cost": 3.9e-7
+  },
+  {
+   "model": "text-embedding-3-small",
+   "kind": "embed",
+   "probe": "baseline",
+   "ok": true,
+   "detail": "1 × 1536 dims",
+   "cost": 4e-8
+  },
+  {
+   "model": "text-embedding-3-small",
+   "kind": "embed",
+   "probe": "options: dimensions=256",
+   "ok": true,
+   "detail": "1 × base64 1368 chars",
+   "cost": 4e-8,
+   "packed": 3
+  },
+  {
+   "model": "text-embedding-3-small",
+   "kind": "embed",
+   "probe": "options: encoding_format=base64",
+   "ok": true,
+   "detail": "1 × base64 1368 chars",
+   "cost": 4e-8,
+   "packed": 3
+  },
+  {
+   "model": "text-embedding-3-small",
+   "kind": "embed",
+   "probe": "options: user",
+   "ok": true,
+   "detail": "1 × base64 1368 chars",
+   "cost": 4e-8,
+   "packed": 3
+  },
+  {
+   "model": "text-embedding-3-small",
+   "kind": "embed",
+   "probe": "input array of 3",
+   "ok": true,
+   "detail": "3 × 1536 dims",
+   "cost": 6e-8
+  },
+  {
+   "model": "text-embedding-ada-002",
+   "kind": "embed",
+   "probe": "baseline",
+   "ok": true,
+   "detail": "1 × 1536 dims",
+   "cost": 2.0000000000000002e-7
+  },
+  {
+   "model": "text-embedding-ada-002",
+   "kind": "embed",
+   "probe": "options: dimensions=256",
+   "ok": false,
+   "status": 400,
+   "error": "This model does not support specifying dimensions."
+  },
+  {
+   "model": "text-embedding-ada-002",
+   "kind": "embed",
+   "probe": "options: encoding_format=base64",
+   "ok": true,
+   "detail": "1 × base64 8192 chars",
+   "cost": 2.0000000000000002e-7,
+   "packed": 1
+  },
+  {
+   "model": "text-embedding-ada-002",
+   "kind": "embed",
+   "probe": "options: user",
+   "ok": true,
+   "detail": "1 × 1536 dims",
+   "cost": 2.0000000000000002e-7,
+   "packed": 1
+  },
+  {
+   "model": "text-embedding-ada-002",
+   "kind": "embed",
+   "probe": "input array of 3",
+   "ok": true,
+   "detail": "3 × 1536 dims",
+   "cost": 3.0000000000000004e-7
+  },
+  {
+   "model": "gpt-4o-mini-tts",
+   "kind": "speech",
+   "probe": "baseline",
+   "ok": true,
+   "detail": "13824 bytes audio/mpeg",
+   "cost": 0.00029
+  },
+  {
+   "model": "gpt-4o-mini-tts",
+   "kind": "speech",
+   "probe": "options: instructions",
+   "ok": true,
+   "detail": "11520 bytes audio/mpeg",
+   "cost": 0.00029,
+   "packed": 2
+  },
+  {
+   "model": "gpt-4o-mini-tts",
+   "kind": "speech",
+   "probe": "options: speed=1.2",
+   "ok": true,
+   "detail": "11520 bytes audio/mpeg",
+   "cost": 0.00029,
+   "packed": 2
+  },
+  {
+   "model": "gpt-4o-mini-tts",
+   "kind": "speech",
+   "probe": "response_format=opus",
+   "ok": true,
+   "detail": "5536 bytes audio/opus",
+   "cost": 0.00029
+  },
+  {
+   "model": "gpt-4o-mini-tts",
+   "kind": "speech",
+   "probe": "response_format=aac",
+   "ok": true,
+   "detail": "6879 bytes audio/aac",
+   "cost": 0.00029
+  },
+  {
+   "model": "gpt-4o-mini-tts",
+   "kind": "speech",
+   "probe": "response_format=flac",
+   "ok": true,
+   "detail": "25002 bytes audio/flac",
+   "cost": 0.00029
+  },
+  {
+   "model": "gpt-4o-mini-tts",
+   "kind": "speech",
+   "probe": "response_format=wav",
+   "ok": true,
+   "detail": "38444 bytes audio/wav",
+   "cost": 0.00029
+  },
+  {
+   "model": "gpt-4o-mini-tts",
+   "kind": "speech",
+   "probe": "response_format=pcm",
+   "ok": true,
+   "detail": "81600 bytes audio/pcm",
+   "cost": 0.00029
+  },
+  {
+   "model": "gpt-4o-mini-tts",
+   "kind": "speech",
+   "probe": "voice=marin",
+   "ok": true,
+   "detail": "5760 bytes audio/mpeg",
+   "cost": 0.00029
+  },
+  {
+   "model": "gpt-4o-mini-tts",
+   "kind": "speech",
+   "probe": "voice=cedar",
+   "ok": true,
+   "detail": "5760 bytes audio/mpeg",
+   "cost": 0.00029
+  },
+  {
+   "model": "gpt-4o-mini-tts",
+   "kind": "speech",
+   "probe": "voice=ballad",
+   "ok": true,
+   "detail": "30720 bytes audio/mpeg",
+   "cost": 0.00029
+  },
+  {
+   "model": "gpt-4o-mini-tts",
+   "kind": "speech",
+   "probe": "stream_format=sse",
+   "ok": true,
+   "detail": "20000 bytes text/event-stream; charset=utf-8",
+   "cost": 0.00029
+  },
+  {
+   "model": "tts-1",
+   "kind": "speech",
+   "probe": "baseline",
+   "ok": true,
+   "detail": "8448 bytes audio/mpeg",
+   "cost": 0.00029
+  },
+  {
+   "model": "tts-1",
+   "kind": "speech",
+   "probe": "options: instructions",
+   "ok": true,
+   "detail": "6144 bytes audio/mpeg",
+   "cost": 0.00029,
+   "packed": 2
+  },
+  {
+   "model": "tts-1",
+   "kind": "speech",
+   "probe": "options: speed=1.2",
+   "ok": true,
+   "detail": "6144 bytes audio/mpeg",
+   "cost": 0.00029,
+   "packed": 2
+  },
+  {
+   "model": "tts-1",
+   "kind": "speech",
+   "probe": "response_format=opus",
+   "ok": true,
+   "detail": "4237 bytes audio/opus",
+   "cost": 0.00029
+  },
+  {
+   "model": "tts-1",
+   "kind": "speech",
+   "probe": "response_format=aac",
+   "ok": true,
+   "detail": "3982 bytes audio/aac",
+   "cost": 0.00029
+  },
+  {
+   "model": "tts-1",
+   "kind": "speech",
+   "probe": "response_format=flac",
+   "ok": true,
+   "detail": "17558 bytes audio/flac",
+   "cost": 0.00029
+  },
+  {
+   "model": "tts-1",
+   "kind": "speech",
+   "probe": "response_format=wav",
+   "ok": true,
+   "detail": "21044 bytes audio/wav",
+   "cost": 0.00029
+  },
+  {
+   "model": "tts-1",
+   "kind": "speech",
+   "probe": "response_format=pcm",
+   "ok": true,
+   "detail": "18000 bytes audio/pcm",
+   "cost": 0.00029
+  },
+  {
+   "model": "tts-1",
+   "kind": "speech",
+   "probe": "voice=marin",
+   "ok": false,
+   "status": 400,
+   "error": "[{'type': 'enum', 'loc': ('body', 'voice'), 'msg': \"Input should be 'nova', 'shimmer', 'echo', 'onyx', 'fable', 'alloy', 'ash', 'sage' or 'coral'\", 'ctx': {'expected': \"'nova', 'shimmer', 'echo', 'onyx', 'fable', 'alloy', 'ash', 'sage' or 'coral'\"}}]"
+  },
+  {
+   "model": "tts-1",
+   "kind": "speech",
+   "probe": "voice=cedar",
+   "ok": false,
+   "status": 400,
+   "error": "[{'type': 'enum', 'loc': ('body', 'voice'), 'msg': \"Input should be 'nova', 'shimmer', 'echo', 'onyx', 'fable', 'alloy', 'ash', 'sage' or 'coral'\", 'ctx': {'expected': \"'nova', 'shimmer', 'echo', 'onyx', 'fable', 'alloy', 'ash', 'sage' or 'coral'\"}}]"
+  },
+  {
+   "model": "tts-1",
+   "kind": "speech",
+   "probe": "voice=ballad",
+   "ok": false,
+   "status": 400,
+   "error": "[{'type': 'enum', 'loc': ('body', 'voice'), 'msg': \"Input should be 'nova', 'shimmer', 'echo', 'onyx', 'fable', 'alloy', 'ash', 'sage' or 'coral'\", 'ctx': {'expected': \"'nova', 'shimmer', 'echo', 'onyx', 'fable', 'alloy', 'ash', 'sage' or 'coral'\"}}]"
+  },
+  {
+   "model": "tts-1",
+   "kind": "speech",
+   "probe": "stream_format=sse",
+   "ok": true,
+   "detail": "7680 bytes audio/mpeg",
+   "cost": 0.00029
+  },
+  {
+   "model": "tts-1-1106",
+   "kind": "speech",
+   "probe": "baseline",
+   "ok": true,
+   "detail": "6912 bytes audio/mpeg",
+   "cost": 0.00029
+  },
+  {
+   "model": "tts-1-1106",
+   "kind": "speech",
+   "probe": "options: instructions",
+   "ok": true,
+   "detail": "6528 bytes audio/mpeg",
+   "cost": 0.00029,
+   "packed": 2
+  },
+  {
+   "model": "tts-1-1106",
+   "kind": "speech",
+   "probe": "options: speed=1.2",
+   "ok": true,
+   "detail": "6528 bytes audio/mpeg",
+   "cost": 0.00029,
+   "packed": 2
+  },
+  {
+   "model": "tts-1-1106",
+   "kind": "speech",
+   "probe": "response_format=opus",
+   "ok": true,
+   "detail": "3950 bytes audio/opus",
+   "cost": 0.00029
+  },
+  {
+   "model": "tts-1-1106",
+   "kind": "speech",
+   "probe": "response_format=aac",
+   "ok": true,
+   "detail": "4474 bytes audio/aac",
+   "cost": 0.00029
+  },
+  {
+   "model": "tts-1-1106",
+   "kind": "speech",
+   "probe": "response_format=flac",
+   "ok": true,
+   "detail": "18870 bytes audio/flac",
+   "cost": 0.00029
+  },
+  {
+   "model": "tts-1-1106",
+   "kind": "speech",
+   "probe": "response_format=wav",
+   "ok": true,
+   "detail": "16244 bytes audio/wav",
+   "cost": 0.00029
+  },
+  {
+   "model": "tts-1-1106",
+   "kind": "speech",
+   "probe": "response_format=pcm",
+   "ok": true,
+   "detail": "21600 bytes audio/pcm",
+   "cost": 0.00029
+  },
+  {
+   "model": "tts-1-1106",
+   "kind": "speech",
+   "probe": "voice=marin",
+   "ok": false,
+   "status": 400,
+   "error": "[{'type': 'enum', 'loc': ('body', 'voice'), 'msg': \"Input should be 'nova', 'shimmer', 'echo', 'onyx', 'fable', 'alloy', 'ash', 'sage' or 'coral'\", 'ctx': {'expected': \"'nova', 'shimmer', 'echo', 'onyx', 'fable', 'alloy', 'ash', 'sage' or 'coral'\"}}]"
+  },
+  {
+   "model": "tts-1-1106",
+   "kind": "speech",
+   "probe": "voice=cedar",
+   "ok": false,
+   "status": 400,
+   "error": "[{'type': 'enum', 'loc': ('body', 'voice'), 'msg': \"Input should be 'nova', 'shimmer', 'echo', 'onyx', 'fable', 'alloy', 'ash', 'sage' or 'coral'\", 'ctx': {'expected': \"'nova', 'shimmer', 'echo', 'onyx', 'fable', 'alloy', 'ash', 'sage' or 'coral'\"}}]"
+  },
+  {
+   "model": "tts-1-1106",
+   "kind": "speech",
+   "probe": "voice=ballad",
+   "ok": false,
+   "status": 400,
+   "error": "[{'type': 'enum', 'loc': ('body', 'voice'), 'msg': \"Input should be 'nova', 'shimmer', 'echo', 'onyx', 'fable', 'alloy', 'ash', 'sage' or 'coral'\", 'ctx': {'expected': \"'nova', 'shimmer', 'echo', 'onyx', 'fable', 'alloy', 'ash', 'sage' or 'coral'\"}}]"
+  },
+  {
+   "model": "tts-1-1106",
+   "kind": "speech",
+   "probe": "stream_format=sse",
+   "ok": true,
+   "detail": "7680 bytes audio/mpeg",
+   "cost": 0.00029
+  },
+  {
+   "model": "tts-1-hd",
+   "kind": "speech",
+   "probe": "baseline",
+   "ok": true,
+   "detail": "8064 bytes audio/mpeg",
+   "cost": 0.00029
+  },
+  {
+   "model": "tts-1-hd",
+   "kind": "speech",
+   "probe": "options: instructions",
+   "ok": true,
+   "detail": "6144 bytes audio/mpeg",
+   "cost": 0.00029,
+   "packed": 2
+  },
+  {
+   "model": "tts-1-hd",
+   "kind": "speech",
+   "probe": "options: speed=1.2",
+   "ok": true,
+   "detail": "6144 bytes audio/mpeg",
+   "cost": 0.00029,
+   "packed": 2
+  },
+  {
+   "model": "tts-1-hd",
+   "kind": "speech",
+   "probe": "response_format=opus",
+   "ok": true,
+   "detail": "3999 bytes audio/opus",
+   "cost": 0.00029
+  },
+  {
+   "model": "tts-1-hd",
+   "kind": "speech",
+   "probe": "response_format=aac",
+   "ok": true,
+   "detail": "3953 bytes audio/aac",
+   "cost": 0.00029
+  },
+  {
+   "model": "tts-1-hd",
+   "kind": "speech",
+   "probe": "response_format=flac",
+   "ok": true,
+   "detail": "19290 bytes audio/flac",
+   "cost": 0.00029
+  },
+  {
+   "model": "tts-1-hd",
+   "kind": "speech",
+   "probe": "response_format=wav",
+   "ok": true,
+   "detail": "20444 bytes audio/wav",
+   "cost": 0.00029
+  },
+  {
+   "model": "tts-1-hd",
+   "kind": "speech",
+   "probe": "response_format=pcm",
+   "ok": true,
+   "detail": "19200 bytes audio/pcm",
+   "cost": 0.00029
+  },
+  {
+   "model": "tts-1-hd",
+   "kind": "speech",
+   "probe": "voice=marin",
+   "ok": false,
+   "status": 400,
+   "error": "[{'type': 'enum', 'loc': ('body', 'voice'), 'msg': \"Input should be 'nova', 'shimmer', 'echo', 'onyx', 'fable', 'alloy', 'ash', 'sage' or 'coral'\", 'ctx': {'expected': \"'nova', 'shimmer', 'echo', 'onyx', 'fable', 'alloy', 'ash', 'sage' or 'coral'\"}}]"
+  },
+  {
+   "model": "tts-1-hd",
+   "kind": "speech",
+   "probe": "voice=cedar",
+   "ok": false,
+   "status": 400,
+   "error": "[{'type': 'enum', 'loc': ('body', 'voice'), 'msg': \"Input should be 'nova', 'shimmer', 'echo', 'onyx', 'fable', 'alloy', 'ash', 'sage' or 'coral'\", 'ctx': {'expected': \"'nova', 'shimmer', 'echo', 'onyx', 'fable', 'alloy', 'ash', 'sage' or 'coral'\"}}]"
+  },
+  {
+   "model": "tts-1-hd",
+   "kind": "speech",
+   "probe": "voice=ballad",
+   "ok": false,
+   "status": 400,
+   "error": "[{'type': 'enum', 'loc': ('body', 'voice'), 'msg': \"Input should be 'nova', 'shimmer', 'echo', 'onyx', 'fable', 'alloy', 'ash', 'sage' or 'coral'\", 'ctx': {'expected': \"'nova', 'shimmer', 'echo', 'onyx', 'fable', 'alloy', 'ash', 'sage' or 'coral'\"}}]"
+  },
+  {
+   "model": "tts-1-hd",
+   "kind": "speech",
+   "probe": "stream_format=sse",
+   "ok": true,
+   "detail": "8064 bytes audio/mpeg",
+   "cost": 0.00029
+  },
+  {
+   "model": "tts-1-hd-1106",
+   "kind": "speech",
+   "probe": "baseline",
+   "ok": true,
+   "detail": "8064 bytes audio/mpeg",
+   "cost": 0.00029
+  },
+  {
+   "model": "tts-1-hd-1106",
+   "kind": "speech",
+   "probe": "options: instructions",
+   "ok": true,
+   "detail": "6144 bytes audio/mpeg",
+   "cost": 0.00029,
+   "packed": 2
+  },
+  {
+   "model": "tts-1-hd-1106",
+   "kind": "speech",
+   "probe": "options: speed=1.2",
+   "ok": true,
+   "detail": "6144 bytes audio/mpeg",
+   "cost": 0.00029,
+   "packed": 2
+  },
+  {
+   "model": "tts-1-hd-1106",
+   "kind": "speech",
+   "probe": "response_format=opus",
+   "ok": true,
+   "detail": "4056 bytes audio/opus",
+   "cost": 0.00029
+  },
+  {
+   "model": "tts-1-hd-1106",
+   "kind": "speech",
+   "probe": "response_format=aac",
+   "ok": true,
+   "detail": "3944 bytes audio/aac",
+   "cost": 0.00029
+  },
+  {
+   "model": "tts-1-hd-1106",
+   "kind": "speech",
+   "probe": "response_format=flac",
+   "ok": true,
+   "detail": "18757 bytes audio/flac",
+   "cost": 0.00029
+  },
+  {
+   "model": "tts-1-hd-1106",
+   "kind": "speech",
+   "probe": "response_format=wav",
+   "ok": true,
+   "detail": "19844 bytes audio/wav",
+   "cost": 0.00029
+  },
+  {
+   "model": "tts-1-hd-1106",
+   "kind": "speech",
+   "probe": "response_format=pcm",
+   "ok": true,
+   "detail": "20400 bytes audio/pcm",
+   "cost": 0.00029
+  },
+  {
+   "model": "tts-1-hd-1106",
+   "kind": "speech",
+   "probe": "voice=marin",
+   "ok": false,
+   "status": 400,
+   "error": "[{'type': 'enum', 'loc': ('body', 'voice'), 'msg': \"Input should be 'nova', 'shimmer', 'echo', 'onyx', 'fable', 'alloy', 'ash', 'sage' or 'coral'\", 'ctx': {'expected': \"'nova', 'shimmer', 'echo', 'onyx', 'fable', 'alloy', 'ash', 'sage' or 'coral'\"}}]"
+  },
+  {
+   "model": "tts-1-hd-1106",
+   "kind": "speech",
+   "probe": "voice=cedar",
+   "ok": false,
+   "status": 400,
+   "error": "[{'type': 'enum', 'loc': ('body', 'voice'), 'msg': \"Input should be 'nova', 'shimmer', 'echo', 'onyx', 'fable', 'alloy', 'ash', 'sage' or 'coral'\", 'ctx': {'expected': \"'nova', 'shimmer', 'echo', 'onyx', 'fable', 'alloy', 'ash', 'sage' or 'coral'\"}}]"
+  },
+  {
+   "model": "tts-1-hd-1106",
+   "kind": "speech",
+   "probe": "voice=ballad",
+   "ok": false,
+   "status": 400,
+   "error": "[{'type': 'enum', 'loc': ('body', 'voice'), 'msg': \"Input should be 'nova', 'shimmer', 'echo', 'onyx', 'fable', 'alloy', 'ash', 'sage' or 'coral'\", 'ctx': {'expected': \"'nova', 'shimmer', 'echo', 'onyx', 'fable', 'alloy', 'ash', 'sage' or 'coral'\"}}]"
+  },
+  {
+   "model": "tts-1-hd-1106",
+   "kind": "speech",
+   "probe": "stream_format=sse",
+   "ok": true,
+   "detail": "8064 bytes audio/mpeg",
+   "cost": 0.00029
+  },
+  {
+   "model": "gpt-4o-mini-transcribe",
+   "kind": "transcribe",
+   "probe": "baseline",
+   "ok": true,
+   "detail": "json: The quick brown fox jumps over the lazy dog.",
+   "cost": 0.0005
+  },
+  {
+   "model": "gpt-4o-mini-transcribe",
+   "kind": "transcribe",
+   "probe": "options: language",
+   "ok": true,
+   "detail": "json: The quick brown fox jumps over the lazy dog.",
+   "cost": 0.0005,
+   "packed": 5
+  },
+  {
+   "model": "gpt-4o-mini-transcribe",
+   "kind": "transcribe",
+   "probe": "options: prompt",
+   "ok": true,
+   "detail": "json: The quick brown fox jumps over the lazy dog.",
+   "cost": 0.0005,
+   "packed": 5
+  },
+  {
+   "model": "gpt-4o-mini-transcribe",
+   "kind": "transcribe",
+   "probe": "options: temperature",
+   "ok": true,
+   "detail": "json: The quick brown fox jumps over the lazy dog.",
+   "cost": 0.0005,
+   "packed": 5
+  },
+  {
+   "model": "gpt-4o-mini-transcribe",
+   "kind": "transcribe",
+   "probe": "options: include logprobs",
+   "ok": true,
+   "detail": "json: The quick brown fox jumps over the lazy dog.",
+   "cost": 0.0005,
+   "packed": 5
+  },
+  {
+   "model": "gpt-4o-mini-transcribe",
+   "kind": "transcribe",
+   "probe": "options: chunking_strategy",
+   "ok": true,
+   "detail": "json: The quick brown fox jumps over the lazy dog.",
+   "cost": 0.0005,
+   "packed": 5
+  },
+  {
+   "model": "gpt-4o-mini-transcribe",
+   "kind": "transcribe",
+   "probe": "response_format=text",
+   "ok": true,
+   "detail": "string: The quick brown fox jumps over the lazy dog. ",
+   "cost": 0.0005
+  },
+  {
+   "model": "gpt-4o-mini-transcribe",
+   "kind": "transcribe",
+   "probe": "response_format=srt",
+   "ok": false,
+   "status": 400,
+   "param": "response_format",
+   "code": "unsupported_value",
+   "error": "response_format 'srt' is not compatible with model 'gpt-4o-mini-transcribe-api-ev3'. Use 'json' or 'text' instead."
+  },
+  {
+   "model": "gpt-4o-mini-transcribe",
+   "kind": "transcribe",
+   "probe": "response_format=vtt",
+   "ok": false,
+   "status": 400,
+   "param": "response_format",
+   "code": "unsupported_value",
+   "error": "response_format 'vtt' is not compatible with model 'gpt-4o-mini-transcribe-api-ev3'. Use 'json' or 'text' instead."
+  },
+  {
+   "model": "gpt-4o-mini-transcribe",
+   "kind": "transcribe",
+   "probe": "response_format=verbose_json",
+   "ok": false,
+   "status": 400,
+   "param": "response_format",
+   "code": "unsupported_value",
+   "error": "response_format 'verbose_json' is not compatible with model 'gpt-4o-mini-transcribe-api-ev3'. Use 'json' or 'text' instead."
+  },
+  {
+   "model": "gpt-4o-mini-transcribe",
+   "kind": "transcribe",
+   "probe": "response_format=diarized_json",
+   "ok": false,
+   "status": 400,
+   "param": "response_format",
+   "code": "unsupported_value",
+   "error": "response_format 'diarized_json' is not compatible with model 'gpt-4o-mini-transcribe-api-ev3'."
+  },
+  {
+   "model": "gpt-4o-mini-transcribe",
+   "kind": "transcribe",
+   "probe": "timestamp_granularities word+segment",
+   "ok": false,
+   "status": 400,
+   "param": "response_format",
+   "code": "unsupported_value",
+   "error": "response_format 'verbose_json' is not compatible with model 'gpt-4o-mini-transcribe-api-ev3'. Use 'json' or 'text' instead."
+  },
+  {
+   "model": "gpt-4o-mini-transcribe",
+   "kind": "transcribe",
+   "probe": "stream",
+   "ok": true,
+   "detail": "stream 11 events: The quick brown fox jumps over the lazy dog.",
+   "cost": 0.0005
+  },
+  {
+   "model": "gpt-4o-transcribe",
+   "kind": "transcribe",
+   "probe": "baseline",
+   "ok": true,
+   "detail": "json: The quick brown fox jumps over the lazy dog.",
+   "cost": 0.0005
+  },
+  {
+   "model": "gpt-4o-transcribe",
+   "kind": "transcribe",
+   "probe": "options: language",
+   "ok": true,
+   "detail": "json: The quick brown fox jumps over the lazy dog.",
+   "cost": 0.0005,
+   "packed": 5
+  },
+  {
+   "model": "gpt-4o-transcribe",
+   "kind": "transcribe",
+   "probe": "options: prompt",
+   "ok": true,
+   "detail": "json: The quick brown fox jumps over the lazy dog.",
+   "cost": 0.0005,
+   "packed": 5
+  },
+  {
+   "model": "gpt-4o-transcribe",
+   "kind": "transcribe",
+   "probe": "options: temperature",
+   "ok": true,
+   "detail": "json: The quick brown fox jumps over the lazy dog.",
+   "cost": 0.0005,
+   "packed": 5
+  },
+  {
+   "model": "gpt-4o-transcribe",
+   "kind": "transcribe",
+   "probe": "options: include logprobs",
+   "ok": true,
+   "detail": "json: The quick brown fox jumps over the lazy dog.",
+   "cost": 0.0005,
+   "packed": 5
+  },
+  {
+   "model": "gpt-4o-transcribe",
+   "kind": "transcribe",
+   "probe": "options: chunking_strategy",
+   "ok": true,
+   "detail": "json: The quick brown fox jumps over the lazy dog.",
+   "cost": 0.0005,
+   "packed": 5
+  },
+  {
+   "model": "gpt-4o-transcribe",
+   "kind": "transcribe",
+   "probe": "response_format=text",
+   "ok": true,
+   "detail": "string: The quick brown fox jumps over the lazy dog. ",
+   "cost": 0.0005
+  },
+  {
+   "model": "gpt-4o-transcribe",
+   "kind": "transcribe",
+   "probe": "response_format=srt",
+   "ok": false,
+   "status": 400,
+   "param": "response_format",
+   "code": "unsupported_value",
+   "error": "response_format 'srt' is not compatible with model 'gpt-4o-transcribe-api-ev3'. Use 'json' or 'text' instead."
+  },
+  {
+   "model": "gpt-4o-transcribe",
+   "kind": "transcribe",
+   "probe": "response_format=vtt",
+   "ok": false,
+   "status": 400,
+   "param": "response_format",
+   "code": "unsupported_value",
+   "error": "response_format 'vtt' is not compatible with model 'gpt-4o-transcribe-api-ev3'. Use 'json' or 'text' instead."
+  },
+  {
+   "model": "gpt-4o-transcribe",
+   "kind": "transcribe",
+   "probe": "response_format=verbose_json",
+   "ok": false,
+   "status": 400,
+   "param": "response_format",
+   "code": "unsupported_value",
+   "error": "response_format 'verbose_json' is not compatible with model 'gpt-4o-transcribe-api-ev3'. Use 'json' or 'text' instead."
+  },
+  {
+   "model": "gpt-4o-transcribe",
+   "kind": "transcribe",
+   "probe": "response_format=diarized_json",
+   "ok": false,
+   "status": 400,
+   "param": "response_format",
+   "code": "unsupported_value",
+   "error": "response_format 'diarized_json' is not compatible with model 'gpt-4o-transcribe-api-ev3'."
+  },
+  {
+   "model": "gpt-4o-transcribe",
+   "kind": "transcribe",
+   "probe": "timestamp_granularities word+segment",
+   "ok": false,
+   "status": 400,
+   "param": "response_format",
+   "code": "unsupported_value",
+   "error": "response_format 'verbose_json' is not compatible with model 'gpt-4o-transcribe-api-ev3'. Use 'json' or 'text' instead."
+  },
+  {
+   "model": "gpt-4o-transcribe",
+   "kind": "transcribe",
+   "probe": "stream",
+   "ok": true,
+   "detail": "stream 11 events: The quick brown fox jumps over the lazy dog.",
+   "cost": 0.0005
+  },
+  {
+   "model": "gpt-4o-transcribe-diarize",
+   "kind": "transcribe",
+   "probe": "baseline",
+   "ok": true,
+   "detail": "json: The quick brown fox jumps over the lazy dog.",
+   "cost": 0.0005
+  },
+  {
+   "model": "gpt-4o-transcribe-diarize",
+   "kind": "transcribe",
+   "probe": "options: prompt",
+   "ok": false,
+   "status": 400,
+   "param": "prompt",
+   "code": "invalid_value",
+   "error": "Prompt is not supported for diarization models"
+  },
+  {
+   "model": "gpt-4o-transcribe-diarize",
+   "kind": "transcribe",
+   "probe": "options: include logprobs",
+   "ok": false,
+   "status": 400,
+   "param": "include",
+   "code": "invalid_value",
+   "error": "Logprobs are not supported for diarization models"
+  },
+  {
+   "model": "gpt-4o-transcribe-diarize",
+   "kind": "transcribe",
+   "probe": "options: language",
+   "ok": true,
+   "detail": "json: The quick brown fox jumps over the lazy dog.",
+   "cost": 0.0005,
+   "packed": 3
+  },
+  {
+   "model": "gpt-4o-transcribe-diarize",
+   "kind": "transcribe",
+   "probe": "options: temperature",
+   "ok": true,
+   "detail": "json: The quick brown fox jumps over the lazy dog.",
+   "cost": 0.0005,
+   "packed": 3
+  },
+  {
+   "model": "gpt-4o-transcribe-diarize",
+   "kind": "transcribe",
+   "probe": "options: chunking_strategy",
+   "ok": true,
+   "detail": "json: The quick brown fox jumps over the lazy dog.",
+   "cost": 0.0005,
+   "packed": 3
+  },
+  {
+   "model": "gpt-4o-transcribe-diarize",
+   "kind": "transcribe",
+   "probe": "response_format=text",
+   "ok": true,
+   "detail": "string: The quick brown fox jumps over the lazy dog. ",
+   "cost": 0.0005
+  },
+  {
+   "model": "gpt-4o-transcribe-diarize",
+   "kind": "transcribe",
+   "probe": "response_format=srt",
+   "ok": false,
+   "status": 400,
+   "param": "response_format",
+   "code": "unsupported_value",
+   "error": "response_format 'srt' is not compatible with model 'gpt-4o-transcribe-diarize-api-ev3'. Use 'json' or 'text' instead."
+  },
+  {
+   "model": "gpt-4o-transcribe-diarize",
+   "kind": "transcribe",
+   "probe": "response_format=vtt",
+   "ok": false,
+   "status": 400,
+   "param": "response_format",
+   "code": "unsupported_value",
+   "error": "response_format 'vtt' is not compatible with model 'gpt-4o-transcribe-diarize-api-ev3'. Use 'json' or 'text' instead."
+  },
+  {
+   "model": "gpt-4o-transcribe-diarize",
+   "kind": "transcribe",
+   "probe": "response_format=verbose_json",
+   "ok": false,
+   "status": 400,
+   "param": "response_format",
+   "code": "unsupported_value",
+   "error": "response_format 'verbose_json' is not compatible with model 'gpt-4o-transcribe-diarize-api-ev3'. Use 'json' or 'text' instead."
+  },
+  {
+   "model": "gpt-4o-transcribe-diarize",
+   "kind": "transcribe",
+   "probe": "response_format=diarized_json",
+   "ok": true,
+   "detail": "json 1 segments: The quick brown fox jumps over the lazy dog.",
+   "cost": 0.0005
+  },
+  {
+   "model": "gpt-4o-transcribe-diarize",
+   "kind": "transcribe",
+   "probe": "timestamp_granularities word+segment",
+   "ok": false,
+   "status": 400,
+   "param": "response_format",
+   "code": "unsupported_value",
+   "error": "response_format 'verbose_json' is not compatible with model 'gpt-4o-transcribe-diarize-api-ev3'. Use 'json' or 'text' instead."
+  },
+  {
+   "model": "gpt-4o-transcribe-diarize",
+   "kind": "transcribe",
+   "probe": "stream",
+   "ok": true,
+   "detail": "stream 2 events: The quick brown fox jumps over the lazy dog.",
+   "cost": 0.0005
+  },
+  {
+   "model": "gpt-transcribe",
+   "kind": "transcribe",
+   "probe": "baseline",
+   "ok": true,
+   "detail": "json: The quick brown fox jumps over the lazy dog.",
+   "cost": 0.0005
+  },
+  {
+   "model": "gpt-transcribe",
+   "kind": "transcribe",
+   "probe": "options: language",
+   "ok": true,
+   "detail": "json: The quick brown fox jumps over the lazy dog.",
+   "cost": 0.0005,
+   "packed": 5
+  },
+  {
+   "model": "gpt-transcribe",
+   "kind": "transcribe",
+   "probe": "options: prompt",
+   "ok": true,
+   "detail": "json: The quick brown fox jumps over the lazy dog.",
+   "cost": 0.0005,
+   "packed": 5
+  },
+  {
+   "model": "gpt-transcribe",
+   "kind": "transcribe",
+   "probe": "options: temperature",
+   "ok": true,
+   "detail": "json: The quick brown fox jumps over the lazy dog.",
+   "cost": 0.0005,
+   "packed": 5
+  },
+  {
+   "model": "gpt-transcribe",
+   "kind": "transcribe",
+   "probe": "options: include logprobs",
+   "ok": true,
+   "detail": "json: The quick brown fox jumps over the lazy dog.",
+   "cost": 0.0005,
+   "packed": 5
+  },
+  {
+   "model": "gpt-transcribe",
+   "kind": "transcribe",
+   "probe": "options: chunking_strategy",
+   "ok": true,
+   "detail": "json: The quick brown fox jumps over the lazy dog.",
+   "cost": 0.0005,
+   "packed": 5
+  },
+  {
+   "model": "gpt-transcribe",
+   "kind": "transcribe",
+   "probe": "response_format=text",
+   "ok": true,
+   "detail": "string: The quick brown fox jumps over the lazy dog. ",
+   "cost": 0.0005
+  },
+  {
+   "model": "gpt-transcribe",
+   "kind": "transcribe",
+   "probe": "response_format=srt",
+   "ok": false,
+   "status": 400,
+   "param": "response_format",
+   "code": "unsupported_value",
+   "error": "response_format 'srt' is not compatible with model 'gpt-transcribe-api-ev3'. Use 'json' or 'text' instead."
+  },
+  {
+   "model": "gpt-transcribe",
+   "kind": "transcribe",
+   "probe": "response_format=vtt",
+   "ok": false,
+   "status": 400,
+   "param": "response_format",
+   "code": "unsupported_value",
+   "error": "response_format 'vtt' is not compatible with model 'gpt-transcribe-api-ev3'. Use 'json' or 'text' instead."
+  },
+  {
+   "model": "gpt-transcribe",
+   "kind": "transcribe",
+   "probe": "response_format=verbose_json",
+   "ok": false,
+   "status": 400,
+   "param": "response_format",
+   "code": "unsupported_value",
+   "error": "response_format 'verbose_json' is not compatible with model 'gpt-transcribe-api-ev3'. Use 'json' or 'text' instead."
+  },
+  {
+   "model": "gpt-transcribe",
+   "kind": "transcribe",
+   "probe": "response_format=diarized_json",
+   "ok": false,
+   "status": 400,
+   "param": "response_format",
+   "code": "unsupported_value",
+   "error": "response_format 'diarized_json' is not compatible with model 'gpt-transcribe-api-ev3'."
+  },
+  {
+   "model": "gpt-transcribe",
+   "kind": "transcribe",
+   "probe": "timestamp_granularities word+segment",
+   "ok": false,
+   "status": 400,
+   "param": "response_format",
+   "code": "unsupported_value",
+   "error": "response_format 'verbose_json' is not compatible with model 'gpt-transcribe-api-ev3'. Use 'json' or 'text' instead."
+  },
+  {
+   "model": "gpt-transcribe",
+   "kind": "transcribe",
+   "probe": "stream",
+   "ok": true,
+   "detail": "stream 11 events: The quick brown fox jumps over the lazy dog.",
+   "cost": 0.0005
+  },
+  {
+   "model": "whisper-1",
+   "kind": "transcribe",
+   "probe": "baseline",
+   "ok": true,
+   "detail": "json: The quick brown fox jumps over the lazy dog.",
+   "cost": 0.0005
+  },
+  {
+   "model": "whisper-1",
+   "kind": "transcribe",
+   "probe": "options: chunking_strategy",
+   "ok": false,
+   "status": 400,
+   "param": "chunking_strategy",
+   "code": "unsupported_value",
+   "error": "chunking_strategy is not supported with this model"
+  },
+  {
+   "model": "whisper-1",
+   "kind": "transcribe",
+   "probe": "options: language",
+   "ok": true,
+   "detail": "json: The quick brown fox jumps over the lazy dog.",
+   "cost": 0.0005,
+   "packed": 4
+  },
+  {
+   "model": "whisper-1",
+   "kind": "transcribe",
+   "probe": "options: prompt",
+   "ok": true,
+   "detail": "json: The quick brown fox jumps over the lazy dog.",
+   "cost": 0.0005,
+   "packed": 4
+  },
+  {
+   "model": "whisper-1",
+   "kind": "transcribe",
+   "probe": "options: temperature",
+   "ok": true,
+   "detail": "json: The quick brown fox jumps over the lazy dog.",
+   "cost": 0.0005,
+   "packed": 4
+  },
+  {
+   "model": "whisper-1",
+   "kind": "transcribe",
+   "probe": "options: include logprobs",
+   "ok": true,
+   "detail": "json: The quick brown fox jumps over the lazy dog.",
+   "cost": 0.0005,
+   "packed": 4
+  },
+  {
+   "model": "whisper-1",
+   "kind": "transcribe",
+   "probe": "response_format=text",
+   "ok": true,
+   "detail": "string: The quick brown fox jumps over the lazy dog. ",
+   "cost": 0.0005
+  },
+  {
+   "model": "whisper-1",
+   "kind": "transcribe",
+   "probe": "response_format=srt",
+   "ok": true,
+   "detail": "string: 1 00:00:00,000 --> 00:00:02,800 The quick brown fo",
+   "cost": 0.0005
+  },
+  {
+   "model": "whisper-1",
+   "kind": "transcribe",
+   "probe": "response_format=vtt",
+   "ok": true,
+   "detail": "string: WEBVTT 00:00:00.000 --> 00:00:02.800 The quick bro",
+   "cost": 0.0005
+  },
+  {
+   "model": "whisper-1",
+   "kind": "transcribe",
+   "probe": "response_format=verbose_json",
+   "ok": true,
+   "detail": "json 1 segments: The quick brown fox jumps over the lazy dog.",
+   "cost": 0.0005
+  },
+  {
+   "model": "whisper-1",
+   "kind": "transcribe",
+   "probe": "response_format=diarized_json",
+   "ok": false,
+   "status": 400,
+   "param": "chunking_strategy",
+   "code": "unsupported_value",
+   "error": "chunking_strategy is not supported with this model"
+  },
+  {
+   "model": "whisper-1",
+   "kind": "transcribe",
+   "probe": "timestamp_granularities word+segment",
+   "ok": true,
+   "detail": "json 1 segments 9 words: The quick brown fox jumps over the lazy dog.",
+   "cost": 0.0005
+  },
+  {
+   "model": "whisper-1",
+   "kind": "transcribe",
+   "probe": "stream",
+   "ok": true,
+   "detail": "stream 0 events: ",
+   "cost": 0.0005
+  },
+  {
+   "model": "chatgpt-image-latest",
+   "kind": "image",
+   "probe": "baseline (1024x1024 low)",
+   "ok": true,
+   "detail": "1 image(s) 1024x1024 low png opaque",
+   "cost": 0.015787
+  },
+  {
+   "model": "chatgpt-image-latest",
+   "kind": "image",
+   "probe": "options: background=transparent",
+   "ok": true,
+   "detail": "1 image(s) 1024x1024 low webp transparent",
+   "cost": 0.013931,
+   "packed": 5
+  },
+  {
+   "model": "chatgpt-image-latest",
+   "kind": "image",
+   "probe": "options: output_format=webp",
+   "ok": true,
+   "detail": "1 image(s) 1024x1024 low webp transparent",
+   "cost": 0.013931,
+   "packed": 5
+  },
+  {
+   "model": "chatgpt-image-latest",
+   "kind": "image",
+   "probe": "options: output_compression=50",
+   "ok": true,
+   "detail": "1 image(s) 1024x1024 low webp transparent",
+   "cost": 0.013931,
+   "packed": 5
+  },
+  {
+   "model": "chatgpt-image-latest",
+   "kind": "image",
+   "probe": "options: moderation=low",
+   "ok": true,
+   "detail": "1 image(s) 1024x1024 low webp transparent",
+   "cost": 0.013931,
+   "packed": 5
+  },
+  {
+   "model": "chatgpt-image-latest",
+   "kind": "image",
+   "probe": "options: user",
+   "ok": true,
+   "detail": "1 image(s) 1024x1024 low webp transparent",
+   "cost": 0.013931,
+   "packed": 5
+  },
+  {
+   "model": "chatgpt-image-latest",
+   "kind": "image",
+   "probe": "size=512x512",
+   "ok": false,
+   "status": 400,
+   "param": "size",
+   "code": "invalid_value",
+   "error": "Invalid size '512x512'. Supported sizes are 1024x1024, 1024x1536, 1536x1024, and auto."
+  },
+  {
+   "model": "chatgpt-image-latest",
+   "kind": "image",
+   "probe": "size=1536x1024",
+   "ok": true,
+   "detail": "1 image(s) 1536x1024 low png opaque",
+   "cost": 0.019019
+  },
+  {
+   "model": "chatgpt-image-latest",
+   "kind": "image",
+   "probe": "quality=auto size=auto",
+   "ok": true,
+   "detail": "1 image(s) 1024x1024 medium png opaque",
+   "cost": 0.039851
+  },
+  {
+   "model": "chatgpt-image-latest",
+   "kind": "image",
+   "probe": "stream partial_images=1",
+   "ok": true,
+   "detail": "stream: 1 partials, 1 done",
+   "cost": 0.018059
+  },
+  {
+   "model": "chatgpt-image-latest",
+   "kind": "edit",
+   "probe": "edit: input_fidelity=high",
+   "ok": true,
+   "detail": "1 image(s) 1024x1024 low",
+   "cost": 0.048796,
+   "packed": 1
+  },
+  {
+   "model": "gpt-image-1-mini",
+   "kind": "image",
+   "probe": "baseline (1024x1024 low)",
+   "ok": true,
+   "detail": "1 image(s) 1024x1024 low png opaque",
+   "cost": 0.002206
+  },
+  {
+   "model": "gpt-image-1-mini",
+   "kind": "image",
+   "probe": "options: background=transparent",
+   "ok": true,
+   "detail": "1 image(s) 1024x1024 low webp transparent",
+   "cost": 0.002206,
+   "packed": 5
+  },
+  {
+   "model": "gpt-image-1-mini",
+   "kind": "image",
+   "probe": "options: output_format=webp",
+   "ok": true,
+   "detail": "1 image(s) 1024x1024 low webp transparent",
+   "cost": 0.002206,
+   "packed": 5
+  },
+  {
+   "model": "gpt-image-1-mini",
+   "kind": "image",
+   "probe": "options: output_compression=50",
+   "ok": true,
+   "detail": "1 image(s) 1024x1024 low webp transparent",
+   "cost": 0.002206,
+   "packed": 5
+  },
+  {
+   "model": "gpt-image-1-mini",
+   "kind": "image",
+   "probe": "options: moderation=low",
+   "ok": true,
+   "detail": "1 image(s) 1024x1024 low webp transparent",
+   "cost": 0.002206,
+   "packed": 5
+  },
+  {
+   "model": "gpt-image-1-mini",
+   "kind": "image",
+   "probe": "options: user",
+   "ok": true,
+   "detail": "1 image(s) 1024x1024 low webp transparent",
+   "cost": 0.002206,
+   "packed": 5
+  },
+  {
+   "model": "gpt-image-1-mini",
+   "kind": "image",
+   "probe": "size=512x512",
+   "ok": false,
+   "status": 400,
+   "param": "size",
+   "code": "invalid_value",
+   "error": "Invalid size '512x512'. Supported sizes are 1024x1024, 1024x1536, 1536x1024, and auto."
+  },
+  {
+   "model": "gpt-image-1-mini",
+   "kind": "image",
+   "probe": "size=1536x1024",
+   "ok": true,
+   "detail": "1 image(s) 1536x1024 low png opaque",
+   "cost": 0.00323
+  },
+  {
+   "model": "gpt-image-1-mini",
+   "kind": "image",
+   "probe": "quality=auto size=auto",
+   "ok": true,
+   "detail": "1 image(s) 1024x1024 medium png opaque",
+   "cost": 0.008478
+  },
+  {
+   "model": "gpt-image-1-mini",
+   "kind": "image",
+   "probe": "stream partial_images=1",
+   "ok": true,
+   "detail": "stream: 1 partials, 1 done",
+   "cost": 0.003006
+  },
+  {
+   "model": "gpt-image-1-mini",
+   "kind": "edit",
+   "probe": "edit: input_fidelity=high",
+   "ok": false,
+   "status": 400,
+   "param": "input_fidelity",
+   "code": "invalid_input_fidelity_model",
+   "error": "input_fidelity 'high' is not supported for gpt-image-1-mini."
+  },
+  {
+   "model": "gpt-image-1.5",
+   "kind": "image",
+   "probe": "baseline (1024x1024 low)",
+   "ok": true,
+   "detail": "1 image(s) 1024x1024 low png opaque",
+   "cost": 0.012363
+  },
+  {
+   "model": "gpt-image-1.5",
+   "kind": "image",
+   "probe": "options: background=transparent",
+   "ok": true,
+   "detail": "1 image(s) 1024x1024 low webp transparent",
+   "cost": 0.012395,
+   "packed": 5
+  },
+  {
+   "model": "gpt-image-1.5",
+   "kind": "image",
+   "probe": "options: output_format=webp",
+   "ok": true,
+   "detail": "1 image(s) 1024x1024 low webp transparent",
+   "cost": 0.012395,
+   "packed": 5
+  },
+  {
+   "model": "gpt-image-1.5",
+   "kind": "image",
+   "probe": "options: output_compression=50",
+   "ok": true,
+   "detail": "1 image(s) 1024x1024 low webp transparent",
+   "cost": 0.012395,
+   "packed": 5
+  },
+  {
+   "model": "gpt-image-1.5",
+   "kind": "image",
+   "probe": "options: moderation=low",
+   "ok": true,
+   "detail": "1 image(s) 1024x1024 low webp transparent",
+   "cost": 0.012395,
+   "packed": 5
+  },
+  {
+   "model": "gpt-image-1.5",
+   "kind": "image",
+   "probe": "options: user",
+   "ok": true,
+   "detail": "1 image(s) 1024x1024 low webp transparent",
+   "cost": 0.012395,
+   "packed": 5
+  },
+  {
+   "model": "gpt-image-1.5",
+   "kind": "image",
+   "probe": "size=512x512",
+   "ok": false,
+   "status": 400,
+   "param": "size",
+   "code": "invalid_value",
+   "error": "Invalid size '512x512'. Supported sizes are 1024x1024, 1024x1536, 1536x1024, and auto."
+  },
+  {
+   "model": "gpt-image-1.5",
+   "kind": "image",
+   "probe": "size=1536x1024",
+   "ok": true,
+   "detail": "1 image(s) 1536x1024 low png opaque",
+   "cost": 0.016587
+  },
+  {
+   "model": "gpt-image-1.5",
+   "kind": "image",
+   "probe": "quality=auto size=auto",
+   "ok": true,
+   "detail": "1 image(s) 1024x1024 medium png opaque",
+   "cost": 0.039627
+  },
+  {
+   "model": "gpt-image-1.5",
+   "kind": "image",
+   "probe": "stream partial_images=1",
+   "ok": true,
+   "detail": "stream: 1 partials, 1 done",
+   "cost": 0.015915
+  },
+  {
+   "model": "gpt-image-1.5",
+   "kind": "edit",
+   "probe": "edit: input_fidelity=high",
+   "ok": true,
+   "detail": "1 image(s) 1024x1024 low",
+   "cost": 0.046012,
+   "packed": 1
+  },
+  {
+   "model": "gpt-image-2",
+   "kind": "image",
+   "probe": "baseline (1024x1024 low)",
+   "ok": true,
+   "detail": "1 image(s) 1024x1024 low png opaque",
+   "cost": 0.007915
+  },
+  {
+   "model": "gpt-image-2",
+   "kind": "image",
+   "probe": "options: background=transparent",
+   "ok": false,
+   "status": 400,
+   "param": "background",
+   "code": "invalid_value",
+   "error": "Transparent background is not supported for this model."
+  },
+  {
+   "model": "gpt-image-2",
+   "kind": "image",
+   "probe": "options: output_format=webp",
+   "ok": true,
+   "detail": "1 image(s) 1024x1024 low webp opaque",
+   "cost": 0.007915,
+   "packed": 4
+  },
+  {
+   "model": "gpt-image-2",
+   "kind": "image",
+   "probe": "options: output_compression=50",
+   "ok": true,
+   "detail": "1 image(s) 1024x1024 low webp opaque",
+   "cost": 0.007915,
+   "packed": 4
+  },
+  {
+   "model": "gpt-image-2",
+   "kind": "image",
+   "probe": "options: moderation=low",
+   "ok": true,
+   "detail": "1 image(s) 1024x1024 low webp opaque",
+   "cost": 0.007915,
+   "packed": 4
+  },
+  {
+   "model": "gpt-image-2",
+   "kind": "image",
+   "probe": "options: user",
+   "ok": true,
+   "detail": "1 image(s) 1024x1024 low webp opaque",
+   "cost": 0.007915,
+   "packed": 4
+  },
+  {
+   "model": "gpt-image-2",
+   "kind": "image",
+   "probe": "size=512x512",
+   "ok": false,
+   "status": 400,
+   "param": "size",
+   "code": "invalid_value",
+   "error": "Invalid size '512x512'. Requested resolution is below the current minimum pixel budget."
+  },
+  {
+   "model": "gpt-image-2",
+   "kind": "image",
+   "probe": "size=1536x1024",
+   "ok": true,
+   "detail": "1 image(s) 1536x1024 low png opaque",
+   "cost": 0.006395
+  },
+  {
+   "model": "gpt-image-2",
+   "kind": "image",
+   "probe": "quality=auto size=auto",
+   "ok": true,
+   "detail": "1 image(s) 1254x1254 low png opaque",
+   "cost": 0.009235
+  },
+  {
+   "model": "gpt-image-2",
+   "kind": "image",
+   "probe": "stream partial_images=1",
+   "ok": true,
+   "detail": "stream: 0 partials, 1 done",
+   "cost": 0.007915
+  },
+  {
+   "model": "gpt-image-2",
+   "kind": "edit",
+   "probe": "edit: input_fidelity=high",
+   "ok": false,
+   "status": 400,
+   "param": "input_fidelity",
+   "code": "invalid_input_fidelity_model",
+   "error": "The model 'gpt-image-2' does not support the 'input_fidelity' parameter."
+  },
+  {
+   "model": "gpt-image-2.5-flare",
+   "kind": "image",
+   "probe": "baseline (1024x1024 low)",
+   "ok": true,
+   "detail": "1 image(s) 1024x1024 low png opaque",
+   "cost": 0.005955
+  },
+  {
+   "model": "gpt-image-2.5-flare",
+   "kind": "image",
+   "probe": "options: background=transparent",
+   "ok": true,
+   "detail": "1 image(s) 1024x1024 low webp transparent",
+   "cost": 0.005955,
+   "packed": 5
+  },
+  {
+   "model": "gpt-image-2.5-flare",
+   "kind": "image",
+   "probe": "options: output_format=webp",
+   "ok": true,
+   "detail": "1 image(s) 1024x1024 low webp transparent",
+   "cost": 0.005955,
+   "packed": 5
+  },
+  {
+   "model": "gpt-image-2.5-flare",
+   "kind": "image",
+   "probe": "options: output_compression=50",
+   "ok": true,
+   "detail": "1 image(s) 1024x1024 low webp transparent",
+   "cost": 0.005955,
+   "packed": 5
+  },
+  {
+   "model": "gpt-image-2.5-flare",
+   "kind": "image",
+   "probe": "options: moderation=low",
+   "ok": true,
+   "detail": "1 image(s) 1024x1024 low webp transparent",
+   "cost": 0.005955,
+   "packed": 5
+  },
+  {
+   "model": "gpt-image-2.5-flare",
+   "kind": "image",
+   "probe": "options: user",
+   "ok": true,
+   "detail": "1 image(s) 1024x1024 low webp transparent",
+   "cost": 0.005955,
+   "packed": 5
+  },
+  {
+   "model": "gpt-image-2.5-flare",
+   "kind": "image",
+   "probe": "size=512x512",
+   "ok": false,
+   "status": 400,
+   "param": "size",
+   "code": "invalid_value",
+   "error": "Invalid size '512x512'. Requested resolution is below the current minimum pixel budget."
+  },
+  {
+   "model": "gpt-image-2.5-flare",
+   "kind": "image",
+   "probe": "size=1536x1024",
+   "ok": true,
+   "detail": "1 image(s) 1536x1024 low png opaque",
+   "cost": 0.004815
+  },
+  {
+   "model": "gpt-image-2.5-flare",
+   "kind": "image",
+   "probe": "quality=auto size=auto",
+   "ok": true,
+   "detail": "1 image(s) 1254x1254 high png opaque",
+   "cost": 0.061815
+  },
+  {
+   "model": "gpt-image-2.5-flare",
+   "kind": "image",
+   "probe": "stream partial_images=1",
+   "ok": true,
+   "detail": "stream: 0 partials, 1 done",
+   "cost": 0.005955
+  },
+  {
+   "model": "gpt-image-2.5-flare",
+   "kind": "edit",
+   "probe": "edit: input_fidelity=high",
+   "ok": false,
+   "status": 400,
+   "param": "input_fidelity",
+   "code": "invalid_input_fidelity_model",
+   "error": "The model 'gpt-image-2.5-flare' does not support the 'input_fidelity' parameter."
+  },
+  {
+   "model": "gpt-image-2.5-sunburst",
+   "kind": "image",
+   "probe": "baseline (1024x1024 low)",
+   "ok": true,
+   "detail": "1 image(s) 1024x1024 low png opaque",
+   "cost": 0.005955
+  },
+  {
+   "model": "gpt-image-2.5-sunburst",
+   "kind": "image",
+   "probe": "options: background=transparent",
+   "ok": true,
+   "detail": "1 image(s) 1024x1024 low webp transparent",
+   "cost": 0.005955,
+   "packed": 5
+  },
+  {
+   "model": "gpt-image-2.5-sunburst",
+   "kind": "image",
+   "probe": "options: output_format=webp",
+   "ok": true,
+   "detail": "1 image(s) 1024x1024 low webp transparent",
+   "cost": 0.005955,
+   "packed": 5
+  },
+  {
+   "model": "gpt-image-2.5-sunburst",
+   "kind": "image",
+   "probe": "options: output_compression=50",
+   "ok": true,
+   "detail": "1 image(s) 1024x1024 low webp transparent",
+   "cost": 0.005955,
+   "packed": 5
+  },
+  {
+   "model": "gpt-image-2.5-sunburst",
+   "kind": "image",
+   "probe": "options: moderation=low",
+   "ok": true,
+   "detail": "1 image(s) 1024x1024 low webp transparent",
+   "cost": 0.005955,
+   "packed": 5
+  },
+  {
+   "model": "gpt-image-2.5-sunburst",
+   "kind": "image",
+   "probe": "options: user",
+   "ok": true,
+   "detail": "1 image(s) 1024x1024 low webp transparent",
+   "cost": 0.005955,
+   "packed": 5
+  },
+  {
+   "model": "gpt-image-2.5-sunburst",
+   "kind": "image",
+   "probe": "size=512x512",
+   "ok": false,
+   "status": 400,
+   "param": "size",
+   "code": "invalid_value",
+   "error": "Invalid size '512x512'. Requested resolution is below the current minimum pixel budget."
+  },
+  {
+   "model": "gpt-image-2.5-sunburst",
+   "kind": "image",
+   "probe": "size=1536x1024",
+   "ok": true,
+   "detail": "1 image(s) 1536x1024 low png opaque",
+   "cost": 0.004815
+  },
+  {
+   "model": "gpt-image-2.5-sunburst",
+   "kind": "image",
+   "probe": "quality=auto size=auto",
+   "ok": true,
+   "detail": "1 image(s) 1254x1254 high png opaque",
+   "cost": 0.061815
+  },
+  {
+   "model": "gpt-image-2.5-sunburst",
+   "kind": "image",
+   "probe": "stream partial_images=1",
+   "ok": true,
+   "detail": "stream: 0 partials, 1 done",
+   "cost": 0.005955
+  },
+  {
+   "model": "gpt-image-2.5-sunburst",
+   "kind": "edit",
+   "probe": "edit: input_fidelity=high",
+   "ok": false,
+   "status": 400,
+   "param": "input_fidelity",
+   "code": "invalid_input_fidelity_model",
+   "error": "The model 'gpt-image-2.5-sunburst' does not support the 'input_fidelity' parameter."
+  },
+  {
+   "model": "gpt-image-2.6-flare",
+   "kind": "image",
+   "probe": "baseline (1024x1024 low)",
+   "ok": true,
+   "detail": "1 image(s) 1024x1024 low png opaque",
+   "cost": 0.024795
+  },
+  {
+   "model": "gpt-image-2.6-flare",
+   "kind": "image",
+   "probe": "options: background=transparent",
+   "ok": true,
+   "detail": "1 image(s) 1024x1024 low webp transparent",
+   "cost": 0.024795,
+   "packed": 5
+  },
+  {
+   "model": "gpt-image-2.6-flare",
+   "kind": "image",
+   "probe": "options: output_format=webp",
+   "ok": true,
+   "detail": "1 image(s) 1024x1024 low webp transparent",
+   "cost": 0.024795,
+   "packed": 5
+  },
+  {
+   "model": "gpt-image-2.6-flare",
+   "kind": "image",
+   "probe": "options: output_compression=50",
+   "ok": true,
+   "detail": "1 image(s) 1024x1024 low webp transparent",
+   "cost": 0.024795,
+   "packed": 5
+  },
+  {
+   "model": "gpt-image-2.6-flare",
+   "kind": "image",
+   "probe": "options: moderation=low",
+   "ok": true,
+   "detail": "1 image(s) 1024x1024 low webp transparent",
+   "cost": 0.024795,
+   "packed": 5
+  },
+  {
+   "model": "gpt-image-2.6-flare",
+   "kind": "image",
+   "probe": "options: user",
+   "ok": true,
+   "detail": "1 image(s) 1024x1024 low webp transparent",
+   "cost": 0.024795,
+   "packed": 5
+  },
+  {
+   "model": "gpt-image-2.6-flare",
+   "kind": "image",
+   "probe": "size=512x512",
+   "ok": false,
+   "status": 400,
+   "param": "size",
+   "code": "invalid_value",
+   "error": "Invalid size '512x512'. Requested resolution is below the current minimum pixel budget."
+  },
+  {
+   "model": "gpt-image-2.6-flare",
+   "kind": "image",
+   "probe": "size=1536x1024",
+   "ok": true,
+   "detail": "1 image(s) 1536x1024 low png opaque",
+   "cost": 0.019995
+  },
+  {
+   "model": "gpt-image-2.6-flare",
+   "kind": "image",
+   "probe": "quality=auto size=auto",
+   "ok": true,
+   "detail": "1 image(s) 1254x1254 high png opaque",
+   "cost": 0.061845
+  },
+  {
+   "model": "gpt-image-2.6-flare",
+   "kind": "image",
+   "probe": "stream partial_images=1",
+   "ok": true,
+   "detail": "stream: 0 partials, 1 done",
+   "cost": 0.024795
+  },
+  {
+   "model": "gpt-image-2.6-flare",
+   "kind": "edit",
+   "probe": "edit: input_fidelity=high",
+   "ok": false,
+   "status": 400,
+   "param": "input_fidelity",
+   "code": "invalid_input_fidelity_model",
+   "error": "The model 'gpt-image-2.6-flare' does not support the 'input_fidelity' parameter."
+  },
+  {
+   "model": "gpt-image-2.6-sunburst",
+   "kind": "image",
+   "probe": "baseline (1024x1024 low)",
+   "ok": true,
+   "detail": "1 image(s) 1024x1024 low png opaque",
+   "cost": 0.024795
+  },
+  {
+   "model": "gpt-image-2.6-sunburst",
+   "kind": "image",
+   "probe": "options: background=transparent",
+   "ok": true,
+   "detail": "1 image(s) 1024x1024 low webp transparent",
+   "cost": 0.024795,
+   "packed": 5
+  },
+  {
+   "model": "gpt-image-2.6-sunburst",
+   "kind": "image",
+   "probe": "options: output_format=webp",
+   "ok": true,
+   "detail": "1 image(s) 1024x1024 low webp transparent",
+   "cost": 0.024795,
+   "packed": 5
+  },
+  {
+   "model": "gpt-image-2.6-sunburst",
+   "kind": "image",
+   "probe": "options: output_compression=50",
+   "ok": true,
+   "detail": "1 image(s) 1024x1024 low webp transparent",
+   "cost": 0.024795,
+   "packed": 5
+  },
+  {
+   "model": "gpt-image-2.6-sunburst",
+   "kind": "image",
+   "probe": "options: moderation=low",
+   "ok": true,
+   "detail": "1 image(s) 1024x1024 low webp transparent",
+   "cost": 0.024795,
+   "packed": 5
+  },
+  {
+   "model": "gpt-image-2.6-sunburst",
+   "kind": "image",
+   "probe": "options: user",
+   "ok": true,
+   "detail": "1 image(s) 1024x1024 low webp transparent",
+   "cost": 0.024795,
+   "packed": 5
+  },
+  {
+   "model": "gpt-image-2.6-sunburst",
+   "kind": "image",
+   "probe": "size=512x512",
+   "ok": false,
+   "status": 400,
+   "param": "size",
+   "code": "invalid_value",
+   "error": "Invalid size '512x512'. Requested resolution is below the current minimum pixel budget."
+  },
+  {
+   "model": "gpt-image-2.6-sunburst",
+   "kind": "image",
+   "probe": "size=1536x1024",
+   "ok": true,
+   "detail": "1 image(s) 1536x1024 low png opaque",
+   "cost": 0.019995
+  },
+  {
+   "model": "gpt-image-2.6-sunburst",
+   "kind": "image",
+   "probe": "quality=auto size=auto",
+   "ok": true,
+   "detail": "1 image(s) 1254x1254 high png opaque",
+   "cost": 0.061815
+  },
+  {
+   "model": "gpt-image-2.6-sunburst",
+   "kind": "image",
+   "probe": "stream partial_images=1",
+   "ok": true,
+   "detail": "stream: 0 partials, 1 done",
+   "cost": 0.024795
+  },
+  {
+   "model": "gpt-image-2.6-sunburst",
+   "kind": "edit",
+   "probe": "edit: input_fidelity=high",
+   "ok": false,
+   "status": 400,
+   "param": "input_fidelity",
+   "code": "invalid_input_fidelity_model",
+   "error": "The model 'gpt-image-2.6-sunburst' does not support the 'input_fidelity' parameter."
+  }
+ ]
+}

@@ -1,0 +1,110 @@
+{
+ "runs": [
+  {
+   "at": "2026-11-29T18:33:52.735Z",
+   "part": "params",
+   "models": "gpt-4o-mini,gpt-5.4-nano",
+   "calls": 94,
+   "dollars": 0.0025
+  },
+  {
+   "at": "2026-11-29T18:40:51.869Z",
+   "part": "params",
+   "models": "listed",
+   "calls": 1361,
+   "dollars": 0.5456
+  },
+  {
+   "at": "2026-11-29T18:42:03.088Z",
+   "part": "media",
+   "models": "listed",
+   "calls": 125,
+   "dollars": 0.8665
+  },
+  {
+   "at": "2026-11-29T18:48:19.659Z",
+   "part": "params",
+   "models": "listed",
+   "calls": 1437,
+   "dollars": 0.6955
+  },
+  {
+   "at": "2026-11-29T18:49:21.435Z",
+   "part": "dialect",
+   "models": "listed",
+   "calls": 154,
+   "dollars": 0.0339
+  },
+  {
+   "at": "2026-11-29T18:56:07.797Z",
+   "part": "dialect",
+   "models": "listed",
+   "calls": 226,
+   "dollars": 0.1433
+  },
+  {
+   "at": "2026-11-29T18:59:17.441Z",
+   "part": "dialect",
+   "models": "gpt-6.2-sol,gpt-5.6-luna",
+   "calls": 71,
+   "dollars": 0.1096
+  },
+  {
+   "at": "2026-11-29T19:02:13.089Z",
+   "part": "schemas",
+   "models": "listed",
+   "calls": 180,
+   "dollars": 0.3098
+  },
+  {
+   "at": "2026-11-29T19:05:08.971Z",
+   "part": "dialect",
+   "models": "listed",
+   "calls": 188,
+   "dollars": 0.1342
+  },
+  {
+   "at": "2026-11-29T19:05:22.959Z",
+   "part": "features",
+   "models": "listed",
+   "calls": 206,
+   "dollars": 0.3183
+  },
+  {
+   "at": "2026-11-29T19:11:02.150Z",
+   "part": "params",
+   "models": "listed",
+   "calls": 42,
+   "dollars": 0.0934
+  },
+  {
+   "at": "2026-11-29T19:15:49.268Z",
+   "part": "features",
+   "models": "listed",
+   "calls": 239,
+   "dollars": 0.3849
+  },
+  {
+   "at": "2026-11-29T19:18:33.032Z",
+   "part": "features",
+   "models": "listed",
+   "calls": 12,
+   "dollars": 0.026
+  },
+  {
+   "at": "2026-11-29T19:20:35.046Z",
+   "part": "limits",
+   "models": "gpt-4o-mini,gpt-5.4-nano",
+   "calls": 1,
+   "dollars": 0.0004
+  },
+  {
+   "at": "2026-11-29T19:20:00.000Z",
+   "part": "limits (live-limits.ts on gpt-4o-mini, gpt-5.4-nano, gpt-5.6-luna, gpt-6-luna; its calls were not metered into the ledger, estimated from schema sizes at list prices)",
+   "models": "4",
+   "calls": 0,
+   "dollars": 1
+  }
+ ],
+ "total": 4.6639
+}

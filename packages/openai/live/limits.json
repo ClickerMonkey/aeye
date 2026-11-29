@@ -1,0 +1,649 @@
+{
+ "measured": "2026-11-29T19:20:35.045Z",
+ "results": [
+  {
+   "model": "gpt-5.4-nano",
+   "mode": "strict tool",
+   "shape": "properties (flat, required strings)",
+   "max": 5000,
+   "error": "400 Invalid schema for function 't0': 5001 parameters exceeds limit of 5000."
+  },
+  {
+   "model": "gpt-4o-mini",
+   "mode": "strict tool",
+   "shape": "properties (flat, required strings)",
+   "max": 5000,
+   "error": "400 Invalid schema for function 't0': 5001 parameters exceeds limit of 5000."
+  },
+  {
+   "model": "gpt-5.4-nano",
+   "mode": "strict tool",
+   "shape": "properties (100 objects of n strings)",
+   "max": 49,
+   "error": "400 Invalid schema for function 't0': 5100 parameters exceeds limit of 5000."
+  },
+  {
+   "model": "gpt-5.4-nano",
+   "mode": "strict tool",
+   "shape": "nesting depth (objects)",
+   "max": 10,
+   "error": "400 Invalid schema for function 't0': 11 levels of nesting exceeds limit of 10."
+  },
+  {
+   "model": "gpt-5.4-nano",
+   "mode": "strict tool",
+   "shape": "nesting depth (arrays of objects)",
+   "max": 10,
+   "error": "400 Invalid schema for function 't0': 11 levels of nesting exceeds limit of 10."
+  },
+  {
+   "model": "gpt-5.4-nano",
+   "mode": "strict tool",
+   "shape": "one enum of n values",
+   "max": 1000,
+   "error": "400 Invalid schema for function 't0': Expected at most 1000 enum values in total within a single schema when using structured outputs, but received 1001. Consider reducing the number of enums, or use 'strict: false' to opt out of structured outputs."
+  },
+  {
+   "model": "gpt-5.4-nano",
+   "mode": "strict tool",
+   "shape": "enum values over n properties of 10",
+   "max": 100,
+   "error": "400 Invalid schema for function 't0': Expected at most 1000 enum values in total within a single schema when using structured outputs, but received 1010. Consider reducing the number of enums, or use 'strict: false' to opt out of structured outputs."
+  },
+  {
+   "model": "gpt-5.4-nano",
+   "mode": "strict tool",
+   "shape": "chars of a 251-value enum (n per value)",
+   "max": 200,
+   "above": true
+  },
+  {
+   "model": "gpt-4o-mini",
+   "mode": "strict tool",
+   "shape": "properties (100 objects of n strings)",
+   "max": 49,
+   "error": "400 Invalid schema for function 't0': 5100 parameters exceeds limit of 5000."
+  },
+  {
+   "model": "gpt-4o-mini",
+   "mode": "strict tool",
+   "shape": "nesting depth (objects)",
+   "max": 10,
+   "error": "400 Invalid schema for function 't0': 11 levels of nesting exceeds limit of 10."
+  },
+  {
+   "model": "gpt-4o-mini",
+   "mode": "strict tool",
+   "shape": "nesting depth (arrays of objects)",
+   "max": 10,
+   "error": "400 Invalid schema for function 't0': 11 levels of nesting exceeds limit of 10."
+  },
+  {
+   "model": "gpt-5.4-nano",
+   "mode": "strict tool",
+   "shape": "chars of a 250-value enum (n per value)",
+   "max": 479,
+   "error": "400 Invalid schema for function 't0': Maximum schema size exceeded. Expected the total schema size (including property names, definition names, enum values, and const values) to be less than 120000 characters, but your schema has more than 120002 characters. Consider reducing the length or count of string literals in your schema, or use strict: false to opt out of structured outputs."
+  },
+  {
+   "model": "gpt-4o-mini",
+   "mode": "strict tool",
+   "shape": "one enum of n values",
+   "max": 1000,
+   "error": "400 Invalid schema for function 't0': Expected at most 1000 enum values in total within a single schema when using structured outputs, but received 1001. Consider reducing the number of enums, or use 'strict: false' to opt out of structured outputs."
+  },
+  {
+   "model": "gpt-4o-mini",
+   "mode": "strict tool",
+   "shape": "enum values over n properties of 10",
+   "max": 100,
+   "error": "400 Invalid schema for function 't0': Expected at most 1000 enum values in total within a single schema when using structured outputs, but received 1010. Consider reducing the number of enums, or use 'strict: false' to opt out of structured outputs."
+  },
+  {
+   "model": "gpt-4o-mini",
+   "mode": "strict tool",
+   "shape": "chars of a 251-value enum (n per value)",
+   "max": 200,
+   "above": true
+  },
+  {
+   "model": "gpt-5.4-nano",
+   "mode": "strict tool",
+   "shape": "chars of property names (n names of 100 chars)",
+   "max": 1200,
+   "error": "400 Invalid schema for function 't0': Maximum schema size exceeded. Expected the total schema size (including property names, definition names, enum values, and const values) to be less than 120000 characters, but your schema has more than 120100 characters. Consider reducing the length or count of string literals in your schema, or use strict: false to opt out of structured outputs."
+  },
+  {
+   "model": "gpt-4o-mini",
+   "mode": "strict tool",
+   "shape": "chars of a 250-value enum (n per value)",
+   "max": 479,
+   "error": "400 Invalid schema for function 't0': Maximum schema size exceeded. Expected the total schema size (including property names, definition names, enum values, and const values) to be less than 120000 characters, but your schema has more than 120002 characters. Consider reducing the length or count of string literals in your schema, or use strict: false to opt out of structured outputs."
+  },
+  {
+   "model": "gpt-4o-mini",
+   "mode": "strict tool",
+   "shape": "chars of property names (n names of 100 chars)",
+   "max": 1200,
+   "error": "400 Invalid schema for function 't0': Maximum schema size exceeded. Expected the total schema size (including property names, definition names, enum values, and const values) to be less than 120000 characters, but your schema has more than 120100 characters. Consider reducing the length or count of string literals in your schema, or use strict: false to opt out of structured outputs."
+  },
+  {
+   "model": "gpt-5.4-nano",
+   "mode": "strict tool",
+   "shape": "union properties (anyOf string|integer)",
+   "max": 5000,
+   "error": "400 Invalid schema for function 't0': 5001 parameters exceeds limit of 5000."
+  },
+  {
+   "model": "gpt-4o-mini",
+   "mode": "strict tool",
+   "shape": "union properties (anyOf string|integer)",
+   "max": 5000,
+   "error": "400 Invalid schema for function 't0': 5001 parameters exceeds limit of 5000."
+  },
+  {
+   "model": "gpt-5.4-nano",
+   "mode": "output",
+   "shape": "properties (flat, required strings)",
+   "max": 5000,
+   "error": "400 Invalid schema for response_format 'response': 5001 parameters exceeds limit of 5000."
+  },
+  {
+   "model": "gpt-4o-mini",
+   "mode": "output",
+   "shape": "properties (flat, required strings)",
+   "max": 5000,
+   "error": "400 Invalid schema for response_format 'response': 5001 parameters exceeds limit of 5000."
+  },
+  {
+   "model": "gpt-5.4-nano",
+   "mode": "output",
+   "shape": "properties (100 objects of n strings)",
+   "max": 49,
+   "error": "400 Invalid schema for response_format 'response': 5100 parameters exceeds limit of 5000."
+  },
+  {
+   "model": "gpt-5.4-nano",
+   "mode": "output",
+   "shape": "nesting depth (objects)",
+   "max": 10,
+   "error": "400 Invalid schema for response_format 'response': 11 levels of nesting exceeds limit of 10."
+  },
+  {
+   "model": "gpt-5.4-nano",
+   "mode": "output",
+   "shape": "nesting depth (arrays of objects)",
+   "max": 10,
+   "error": "400 Invalid schema for response_format 'response': 11 levels of nesting exceeds limit of 10."
+  },
+  {
+   "model": "gpt-5.4-nano",
+   "mode": "output",
+   "shape": "one enum of n values",
+   "max": 1000,
+   "error": "400 Invalid schema for response_format 'response': Expected at most 1000 enum values in total within a single schema when using structured outputs, but received 1001. Consider reducing the number of enums, or use 'strict: false' to opt out of structured outputs."
+  },
+  {
+   "model": "gpt-4o-mini",
+   "mode": "output",
+   "shape": "properties (100 objects of n strings)",
+   "max": 49,
+   "error": "400 Invalid schema for response_format 'response': 5100 parameters exceeds limit of 5000."
+  },
+  {
+   "model": "gpt-4o-mini",
+   "mode": "output",
+   "shape": "nesting depth (objects)",
+   "max": 10,
+   "error": "400 Invalid schema for response_format 'response': 11 levels of nesting exceeds limit of 10."
+  },
+  {
+   "model": "gpt-5.4-nano",
+   "mode": "output",
+   "shape": "enum values over n properties of 10",
+   "max": 100,
+   "error": "400 Invalid schema for response_format 'response': Expected at most 1000 enum values in total within a single schema when using structured outputs, but received 1010. Consider reducing the number of enums, or use 'strict: false' to opt out of structured outputs."
+  },
+  {
+   "model": "gpt-4o-mini",
+   "mode": "output",
+   "shape": "nesting depth (arrays of objects)",
+   "max": 10,
+   "error": "400 Invalid schema for response_format 'response': 11 levels of nesting exceeds limit of 10."
+  },
+  {
+   "model": "gpt-5.4-nano",
+   "mode": "output",
+   "shape": "chars of a 251-value enum (n per value)",
+   "max": 200,
+   "above": true
+  },
+  {
+   "model": "gpt-4o-mini",
+   "mode": "output",
+   "shape": "one enum of n values",
+   "max": 1000,
+   "error": "400 Invalid schema for response_format 'response': Expected at most 1000 enum values in total within a single schema when using structured outputs, but received 1001. Consider reducing the number of enums, or use 'strict: false' to opt out of structured outputs."
+  },
+  {
+   "model": "gpt-5.4-nano",
+   "mode": "output",
+   "shape": "chars of a 250-value enum (n per value)",
+   "max": 479,
+   "error": "400 Invalid schema for response_format 'response': Maximum schema size exceeded. Expected the total schema size (including property names, definition names, enum values, and const values) to be less than 120000 characters, but your schema has more than 120002 characters. Consider reducing the length or count of string literals in your schema, or use strict: false to opt out of structured outputs."
+  },
+  {
+   "model": "gpt-4o-mini",
+   "mode": "output",
+   "shape": "enum values over n properties of 10",
+   "max": 100,
+   "error": "400 Invalid schema for response_format 'response': Expected at most 1000 enum values in total within a single schema when using structured outputs, but received 1010. Consider reducing the number of enums, or use 'strict: false' to opt out of structured outputs."
+  },
+  {
+   "model": "gpt-4o-mini",
+   "mode": "output",
+   "shape": "chars of a 251-value enum (n per value)",
+   "max": 200,
+   "above": true
+  },
+  {
+   "model": "gpt-4o-mini",
+   "mode": "output",
+   "shape": "chars of a 250-value enum (n per value)",
+   "max": 479,
+   "error": "400 Invalid schema for response_format 'response': Maximum schema size exceeded. Expected the total schema size (including property names, definition names, enum values, and const values) to be less than 120000 characters, but your schema has more than 120002 characters. Consider reducing the length or count of string literals in your schema, or use strict: false to opt out of structured outputs."
+  },
+  {
+   "model": "gpt-5.4-nano",
+   "mode": "output",
+   "shape": "chars of property names (n names of 100 chars)",
+   "max": 1200,
+   "error": "400 Invalid schema for response_format 'response': Maximum schema size exceeded. Expected the total schema size (including property names, definition names, enum values, and const values) to be less than 120000 characters, but your schema has more than 120100 characters. Consider reducing the length or count of string literals in your schema, or use strict: false to opt out of structured outputs."
+  },
+  {
+   "model": "gpt-4o-mini",
+   "mode": "output",
+   "shape": "chars of property names (n names of 100 chars)",
+   "max": 1200,
+   "error": "400 Invalid schema for response_format 'response': Maximum schema size exceeded. Expected the total schema size (including property names, definition names, enum values, and const values) to be less than 120000 characters, but your schema has more than 120100 characters. Consider reducing the length or count of string literals in your schema, or use strict: false to opt out of structured outputs."
+  },
+  {
+   "model": "gpt-4o-mini",
+   "mode": "output",
+   "shape": "union properties (anyOf string|integer)",
+   "max": 5000,
+   "error": "400 Invalid schema for response_format 'response': 5001 parameters exceeds limit of 5000."
+  },
+  {
+   "model": "gpt-4o-mini",
+   "mode": "request",
+   "shape": "strict tools of 1000 properties",
+   "max": 12,
+   "above": true
+  },
+  {
+   "model": "gpt-4o-mini",
+   "mode": "request",
+   "shape": "strict tools of 1000 properties beside a 3000-property output",
+   "max": 12,
+   "above": true
+  },
+  {
+   "model": "gpt-5.4-nano",
+   "mode": "output",
+   "shape": "union properties (anyOf string|integer)",
+   "max": 5000,
+   "error": "400 Invalid schema for response_format 'response': 5001 parameters exceeds limit of 5000."
+  },
+  {
+   "model": "gpt-5.4-nano",
+   "mode": "request",
+   "shape": "strict tools of 1000 properties",
+   "max": 12,
+   "above": true
+  },
+  {
+   "model": "gpt-5.4-nano",
+   "mode": "request",
+   "shape": "strict tools of 1000 properties beside a 3000-property output",
+   "max": 12,
+   "above": true
+  },
+  {
+   "model": "gpt-5.6-luna",
+   "mode": "strict tool",
+   "shape": "properties (flat, required strings)",
+   "max": 5000,
+   "error": "400 Invalid schema for function 't0': 5001 parameters exceeds limit of 5000."
+  },
+  {
+   "model": "gpt-5.6-luna",
+   "mode": "strict tool",
+   "shape": "properties (100 objects of n strings)",
+   "max": 49,
+   "error": "400 Invalid schema for function 't0': 5100 parameters exceeds limit of 5000."
+  },
+  {
+   "model": "gpt-5.6-luna",
+   "mode": "strict tool",
+   "shape": "nesting depth (objects)",
+   "max": 10,
+   "error": "400 Invalid schema for function 't0': 11 levels of nesting exceeds limit of 10."
+  },
+  {
+   "model": "gpt-5.6-luna",
+   "mode": "strict tool",
+   "shape": "nesting depth (arrays of objects)",
+   "max": 10,
+   "error": "400 Invalid schema for function 't0': 11 levels of nesting exceeds limit of 10."
+  },
+  {
+   "model": "gpt-5.6-luna",
+   "mode": "strict tool",
+   "shape": "one enum of n values",
+   "max": 1000,
+   "error": "400 Invalid schema for function 't0': Expected at most 1000 enum values in total within a single schema when using structured outputs, but received 1001. Consider reducing the number of enums, or use 'strict: false' to opt out of structured outputs."
+  },
+  {
+   "model": "gpt-6-luna",
+   "mode": "strict tool",
+   "shape": "properties (flat, required strings)",
+   "max": 2949,
+   "error": "500 The server had an error while processing your request. Sorry about that!"
+  },
+  {
+   "model": "gpt-5.6-luna",
+   "mode": "strict tool",
+   "shape": "enum values over n properties of 10",
+   "max": 100,
+   "error": "400 Invalid schema for function 't0': Expected at most 1000 enum values in total within a single schema when using structured outputs, but received 1010. Consider reducing the number of enums, or use 'strict: false' to opt out of structured outputs."
+  },
+  {
+   "model": "gpt-5.6-luna",
+   "mode": "strict tool",
+   "shape": "chars of a 251-value enum (n per value)",
+   "max": 200,
+   "above": true
+  },
+  {
+   "model": "gpt-5.6-luna",
+   "mode": "strict tool",
+   "shape": "chars of a 250-value enum (n per value)",
+   "max": 479,
+   "error": "400 Invalid schema for function 't0': Maximum schema size exceeded. Expected the total schema size (including property names, definition names, enum values, and const values) to be less than 120000 characters, but your schema has more than 120002 characters. Consider reducing the length or count of string literals in your schema, or use strict: false to opt out of structured outputs."
+  },
+  {
+   "model": "gpt-5.6-luna",
+   "mode": "strict tool",
+   "shape": "chars of property names (n names of 100 chars)",
+   "max": 1200,
+   "error": "400 Invalid schema for function 't0': Maximum schema size exceeded. Expected the total schema size (including property names, definition names, enum values, and const values) to be less than 120000 characters, but your schema has more than 120100 characters. Consider reducing the length or count of string literals in your schema, or use strict: false to opt out of structured outputs."
+  },
+  {
+   "model": "gpt-6-luna",
+   "mode": "strict tool",
+   "shape": "properties (100 objects of n strings)",
+   "max": 33,
+   "error": "500 The server had an error while processing your request. Sorry about that!"
+  },
+  {
+   "model": "gpt-6-luna",
+   "mode": "strict tool",
+   "shape": "nesting depth (objects)",
+   "max": 10,
+   "error": "400 Invalid schema for function 't0': 11 levels of nesting exceeds limit of 10."
+  },
+  {
+   "model": "gpt-6-luna",
+   "mode": "strict tool",
+   "shape": "nesting depth (arrays of objects)",
+   "max": 10,
+   "error": "400 Invalid schema for function 't0': 11 levels of nesting exceeds limit of 10."
+  },
+  {
+   "model": "gpt-6-luna",
+   "mode": "strict tool",
+   "shape": "one enum of n values",
+   "max": 1000,
+   "error": "400 Invalid schema for function 't0': Expected at most 1000 enum values in total within a single schema when using structured outputs, but received 1001. Consider reducing the number of enums, or use 'strict: false' to opt out of structured outputs."
+  },
+  {
+   "model": "gpt-6-luna",
+   "mode": "strict tool",
+   "shape": "enum values over n properties of 10",
+   "max": 100,
+   "error": "400 Invalid schema for function 't0': Expected at most 1000 enum values in total within a single schema when using structured outputs, but received 1010. Consider reducing the number of enums, or use 'strict: false' to opt out of structured outputs."
+  },
+  {
+   "model": "gpt-6-luna",
+   "mode": "strict tool",
+   "shape": "chars of a 251-value enum (n per value)",
+   "max": 200,
+   "above": true
+  },
+  {
+   "model": "gpt-6-luna",
+   "mode": "strict tool",
+   "shape": "chars of a 250-value enum (n per value)",
+   "max": 479,
+   "error": "400 Invalid schema for function 't0': Maximum schema size exceeded. Expected the total schema size (including property names, definition names, enum values, and const values) to be less than 120000 characters, but your schema has more than 120002 characters. Consider reducing the length or count of string literals in your schema, or use strict: false to opt out of structured outputs."
+  },
+  {
+   "model": "gpt-6-luna",
+   "mode": "strict tool",
+   "shape": "chars of property names (n names of 100 chars)",
+   "max": 1200,
+   "error": "400 Invalid schema for function 't0': Maximum schema size exceeded. Expected the total schema size (including property names, definition names, enum values, and const values) to be less than 120000 characters, but your schema has more than 120100 characters. Consider reducing the length or count of string literals in your schema, or use strict: false to opt out of structured outputs."
+  },
+  {
+   "model": "gpt-5.6-luna",
+   "mode": "strict tool",
+   "shape": "union properties (anyOf string|integer)",
+   "max": 5000,
+   "error": "400 Invalid schema for function 't0': 5001 parameters exceeds limit of 5000."
+  },
+  {
+   "model": "gpt-5.6-luna",
+   "mode": "output",
+   "shape": "properties (flat, required strings)",
+   "max": 5000,
+   "error": "400 Invalid schema for response_format 'response': 5001 parameters exceeds limit of 5000."
+  },
+  {
+   "model": "gpt-6-luna",
+   "mode": "strict tool",
+   "shape": "union properties (anyOf string|integer)",
+   "max": 2083,
+   "error": "500 The server had an error while processing your request. Sorry about that!"
+  },
+  {
+   "model": "gpt-5.6-luna",
+   "mode": "output",
+   "shape": "properties (100 objects of n strings)",
+   "max": 49,
+   "error": "400 Invalid schema for response_format 'response': 5100 parameters exceeds limit of 5000."
+  },
+  {
+   "model": "gpt-5.6-luna",
+   "mode": "output",
+   "shape": "nesting depth (objects)",
+   "max": 10,
+   "error": "400 Invalid schema for response_format 'response': 11 levels of nesting exceeds limit of 10."
+  },
+  {
+   "model": "gpt-5.6-luna",
+   "mode": "output",
+   "shape": "nesting depth (arrays of objects)",
+   "max": 10,
+   "error": "400 Invalid schema for response_format 'response': 11 levels of nesting exceeds limit of 10."
+  },
+  {
+   "model": "gpt-5.6-luna",
+   "mode": "output",
+   "shape": "one enum of n values",
+   "max": 1000,
+   "error": "400 Invalid schema for response_format 'response': Expected at most 1000 enum values in total within a single schema when using structured outputs, but received 1001. Consider reducing the number of enums, or use 'strict: false' to opt out of structured outputs."
+  },
+  {
+   "model": "gpt-5.6-luna",
+   "mode": "output",
+   "shape": "enum values over n properties of 10",
+   "max": 100,
+   "error": "400 Invalid schema for response_format 'response': Expected at most 1000 enum values in total within a single schema when using structured outputs, but received 1010. Consider reducing the number of enums, or use 'strict: false' to opt out of structured outputs."
+  },
+  {
+   "model": "gpt-5.6-luna",
+   "mode": "output",
+   "shape": "chars of a 251-value enum (n per value)",
+   "max": 200,
+   "above": true
+  },
+  {
+   "model": "gpt-5.6-luna",
+   "mode": "output",
+   "shape": "chars of a 250-value enum (n per value)",
+   "max": 479,
+   "error": "400 Invalid schema for response_format 'response': Maximum schema size exceeded. Expected the total schema size (including property names, definition names, enum values, and const values) to be less than 120000 characters, but your schema has more than 120002 characters. Consider reducing the length or count of string literals in your schema, or use strict: false to opt out of structured outputs."
+  },
+  {
+   "model": "gpt-6-luna",
+   "mode": "output",
+   "shape": "properties (flat, required strings)",
+   "max": 5000,
+   "error": "400 Invalid schema for response_format 'response': 5001 parameters exceeds limit of 5000."
+  },
+  {
+   "model": "gpt-5.6-luna",
+   "mode": "output",
+   "shape": "chars of property names (n names of 100 chars)",
+   "max": 1200,
+   "error": "400 Invalid schema for response_format 'response': Maximum schema size exceeded. Expected the total schema size (including property names, definition names, enum values, and const values) to be less than 120000 characters, but your schema has more than 120100 characters. Consider reducing the length or count of string literals in your schema, or use strict: false to opt out of structured outputs."
+  },
+  {
+   "model": "gpt-6-luna",
+   "mode": "output",
+   "shape": "properties (100 objects of n strings)",
+   "max": 49,
+   "error": "400 Invalid schema for response_format 'response': 5100 parameters exceeds limit of 5000."
+  },
+  {
+   "model": "gpt-6-luna",
+   "mode": "output",
+   "shape": "nesting depth (objects)",
+   "max": 10,
+   "error": "400 Invalid schema for response_format 'response': 11 levels of nesting exceeds limit of 10."
+  },
+  {
+   "model": "gpt-6-luna",
+   "mode": "output",
+   "shape": "nesting depth (arrays of objects)",
+   "max": 10,
+   "error": "400 Invalid schema for response_format 'response': 11 levels of nesting exceeds limit of 10."
+  },
+  {
+   "model": "gpt-6-luna",
+   "mode": "output",
+   "shape": "one enum of n values",
+   "max": 1000,
+   "error": "400 Invalid schema for response_format 'response': Expected at most 1000 enum values in total within a single schema when using structured outputs, but received 1001. Consider reducing the number of enums, or use 'strict: false' to opt out of structured outputs."
+  },
+  {
+   "model": "gpt-6-luna",
+   "mode": "output",
+   "shape": "enum values over n properties of 10",
+   "max": 100,
+   "error": "400 Invalid schema for response_format 'response': Expected at most 1000 enum values in total within a single schema when using structured outputs, but received 1010. Consider reducing the number of enums, or use 'strict: false' to opt out of structured outputs."
+  },
+  {
+   "model": "gpt-6-luna",
+   "mode": "output",
+   "shape": "chars of a 251-value enum (n per value)",
+   "max": 200,
+   "above": true
+  },
+  {
+   "model": "gpt-6-luna",
+   "mode": "output",
+   "shape": "chars of a 250-value enum (n per value)",
+   "max": 479,
+   "error": "400 Invalid schema for response_format 'response': Maximum schema size exceeded. Expected the total schema size (including property names, definition names, enum values, and const values) to be less than 120000 characters, but your schema has more than 120002 characters. Consider reducing the length or count of string literals in your schema, or use strict: false to opt out of structured outputs."
+  },
+  {
+   "model": "gpt-6-luna",
+   "mode": "output",
+   "shape": "chars of property names (n names of 100 chars)",
+   "max": 1200,
+   "error": "400 Invalid schema for response_format 'response': Maximum schema size exceeded. Expected the total schema size (including property names, definition names, enum values, and const values) to be less than 120000 characters, but your schema has more than 120100 characters. Consider reducing the length or count of string literals in your schema, or use strict: false to opt out of structured outputs."
+  },
+  {
+   "model": "gpt-5.6-luna",
+   "mode": "output",
+   "shape": "union properties (anyOf string|integer)",
+   "max": 5000,
+   "error": "400 Invalid schema for response_format 'response': 5001 parameters exceeds limit of 5000."
+  },
+  {
+   "model": "gpt-5.6-luna",
+   "mode": "request",
+   "shape": "strict tools (1 property each)",
+   "max": 128,
+   "error": "400 Invalid 'tools': array too long. Expected an array with maximum length 128, but got an array with length 129 instead."
+  },
+  {
+   "model": "gpt-5.6-luna",
+   "mode": "request",
+   "shape": "strict tools of 1000 properties",
+   "max": 12,
+   "above": true
+  },
+  {
+   "model": "gpt-5.6-luna",
+   "mode": "request",
+   "shape": "strict tools of 1000 properties beside a 3000-property output",
+   "max": 12,
+   "above": true
+  },
+  {
+   "model": "gpt-6-luna",
+   "mode": "output",
+   "shape": "union properties (anyOf string|integer)",
+   "max": 3963,
+   "error": "500 The server had an error while processing your request. Sorry about that!"
+  },
+  {
+   "model": "gpt-6-luna",
+   "mode": "request",
+   "shape": "strict tools (1 property each)",
+   "max": 128,
+   "error": "400 Invalid 'tools': array too long. Expected an array with maximum length 128, but got an array with length 129 instead."
+  },
+  {
+   "model": "gpt-6-luna",
+   "mode": "request",
+   "shape": "strict tools of 1000 properties",
+   "max": 5,
+   "error": "500 The server had an error while processing your request. Sorry about that!"
+  },
+  {
+   "model": "gpt-6-luna",
+   "mode": "request",
+   "shape": "strict tools of 1000 properties beside a 3000-property output",
+   "max": 12,
+   "above": true
+  },
+  {
+   "model": "gpt-5.4-nano",
+   "mode": "request",
+   "shape": "strict tools (1 property each)",
+   "max": 128,
+   "error": "400 Invalid 'tools': array too long. Expected an array with maximum length 128, but got an array with length 129 instead."
+  },
+  {
+   "model": "gpt-4o-mini",
+   "mode": "request",
+   "shape": "strict tools (1 property each)",
+   "max": 128,
+   "error": "400 Invalid 'tools': array too long. Expected an array with maximum length 128, but got an array with length 129 instead."
+  }
+ ]
+}

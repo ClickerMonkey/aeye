@@ -22,6 +22,7 @@ import type {
   ImageGenerationResponse,
   Message,
   ModelInfo,
+  ModelParameter,
   Provider,
   RerankRequest,
   RerankResponse,
@@ -32,7 +33,7 @@ import type {
   TranscriptionResponse,
   TranscriptionSegment
 } from '@aeye/ai';
-import { clampReasoningEffort, detectTier, supportedRequest, embeddingInputs, embeddingTexts, type EmbeddingInput, isEmbeddingImage, isModelInfo } from '@aeye/ai';
+import { clampReasoningEffort, detectTier, OPTIONAL_REQUEST_PARAMETERS, supportedRequest, embeddingInputs, embeddingTexts, type EmbeddingInput, isEmbeddingImage, isModelInfo } from '@aeye/ai';
 import { type AudioFormat, BaseRequest, type Chunk, describeTool, type Executor, type GeneratedImage, getModel, getResponseFromChunks, type MessageContent, type Model, type ModelLike, type ModelSchema, ModelInput, type PlanOptions, planRequest, prepareRequest, type Request, type Response, type SchemaRejectedError, schemaRejection, sentOutput, sentTools, type Streamer, toBase64, toFile, type ToolCall, toText, toURL } from '@aeye/core';
 import OpenAI from 'openai';
 import { chatUsage, MODERATION_MODEL, responsesUsage, toChatAudioFormat, toCitation, toModeration, toServiceTier, transcriptionUsage } from './convert';
@@ -298,6 +299,9 @@ export interface BatchOutputLine {
  * request that overflowed the context window.
  */
 type ChatSent<R> = { result: R } | { overflow: Response };
+
+/** The 400 Chat Completions answers when a reasoning model ran out of tokens before answering. */
+const OUT_OF_TOKENS = /Could not finish the message because max_tokens or model output limit was reached/;
 
 // ============================================================================
 // OpenAI Provider Class
@@ -609,7 +613,8 @@ export class OpenAIProvider<TConfig extends OpenAIConfig = OpenAIConfig> impleme
     content: MessageContent,
     config: TConfig,
   ) {
-    const part = content.cacheBreakpoint ? { ...chatContent, prompt_cache_breakpoint: {} } : chatContent;
+    // The API requires the mode ("Missing required parameter: prompt_cache_breakpoint.mode", measured 2026-11-29)
+    const part = content.cacheBreakpoint ? { ...chatContent, prompt_cache_breakpoint: { mode: 'explicit' as const } } : chatContent;
     this.augmentChatContent(part, content, config);
     return part;
   }
@@ -823,11 +828,12 @@ export class OpenAIProvider<TConfig extends OpenAIConfig = OpenAIConfig> impleme
    * @param request @aeye request object
    * @param config Provider configuration
    */
-  protected async convertResponsesInput(request: Request, config: TConfig): Promise<OpenAI.Responses.ResponseInputItem[]> {
+  protected async convertResponsesInput(request: Request, config: TConfig, customTools = true): Promise<OpenAI.Responses.ResponseInputItem[]> {
     const content = async (msg: Message) =>
       (await this.convertContent(msg.content, msg.name || msg.role, config)).map(toInputContent);
     // Calls to free-text tools replay as custom tool calls
-    const textTools = new Set((request.tools ?? []).flatMap(tool => tool.format ? [tool.name] : []));
+    // (a model without custom tools gets them as ordinary functions, `customTools: false`)
+    const textTools = new Set(customTools ? (request.tools ?? []).flatMap(tool => tool.format ? [tool.name] : []) : []);
     const textCalls = new Set(request.messages.flatMap(msg => msg.toolCalls ?? []).flatMap(tc => textTools.has(tc.name) ? [tc.id] : []));
 
     return (await Promise.all(request.messages.map(async (msg): Promise<OpenAI.Responses.ResponseInputItem[]> => {
@@ -910,13 +916,56 @@ export class OpenAIProvider<TConfig extends OpenAIConfig = OpenAIConfig> impleme
   }
 
   /**
-   * The request as the call's model takes it: the optional settings its
-   * `supportedParameters` doesn't list are left out (`supportedRequest`), so
-   * nothing a model doesn't take goes on the wire even when the provider is
-   * called directly.
+   * The request as the call's model takes it, by its data alone (never its
+   * id), so nothing a model refuses goes on the wire even when the provider
+   * is called directly:
+   *
+   * - the optional settings its `supportedParameters` doesn't list are left
+   *   out (`supportedRequest`);
+   * - the settings it takes only with reasoning off (`reasoningOffOnly`)
+   *   are left out when the request, or the model by default, reasons;
+   * - a service tier, reasoning mode, context or summary it doesn't list is
+   *   left out (a summary falls back to `auto` where that is taken);
+   * - cache breakpoints are dropped where `cacheBreakpoints` is false;
+   * - `maxTokens` is capped at `maxOutputTokens` (a larger one is a 400).
    */
   protected forWire<R extends Request>(request: R, run: OperationRun<TConfig>): R {
-    return supportedRequest(request, run.modelInfo).request;
+    const info = run.modelInfo;
+    const sent: R = { ...supportedRequest(request, info).request };
+    if (!info) {
+      return sent;
+    }
+    const options = openaiModelOptions(info, this.name);
+    if (options.reasoningOffOnly?.length) {
+      const effort = sent.reason?.effort ? clampReasoningEffort(sent.reason.effort, info.reasoningEfforts) : options.defaultEffort;
+      if (effort && effort !== 'none') {
+        for (const [param, field] of OPTIONAL_REQUEST_PARAMETERS) {
+          if (options.reasoningOffOnly.includes(param)) delete sent[field];
+        }
+      }
+    }
+    if (sent.serviceTier && options.serviceTiers && !options.serviceTiers.includes(sent.serviceTier)) {
+      delete sent.serviceTier;
+    }
+    if (sent.reason) {
+      const reason = { ...sent.reason };
+      if (reason.mode && options.reasoningModes && !options.reasoningModes.includes(reason.mode)) delete reason.mode;
+      if (reason.context && options.reasoningContexts && !options.reasoningContexts.includes(reason.context)) delete reason.context;
+      if (reason.summary && options.reasoningSummaries && !options.reasoningSummaries.includes(reason.summary)) {
+        if (options.reasoningSummaries.includes('auto')) reason.summary = 'auto';
+        else delete reason.summary;
+      }
+      sent.reason = reason;
+    }
+    if (options.cacheBreakpoints === false && sent.messages?.some(m => Array.isArray(m.content) && m.content.some(part => part.cacheBreakpoint))) {
+      sent.messages = sent.messages.map(m => Array.isArray(m.content) && m.content.some(part => part.cacheBreakpoint)
+        ? { ...m, content: m.content.map(({ cacheBreakpoint: _, ...part }) => part) }
+        : m);
+    }
+    if (sent.maxTokens && info.maxOutputTokens && sent.maxTokens > info.maxOutputTokens) {
+      sent.maxTokens = info.maxOutputTokens;
+    }
+    return sent;
   }
 
   /**
@@ -1064,7 +1113,8 @@ export class OpenAIProvider<TConfig extends OpenAIConfig = OpenAIConfig> impleme
       ctx,
       metadata,
       model,
-      modelInfo: pickModelInfo(metadata, ctx, model.id),
+      // The full model: from selection (metadata), or a ModelInfo the request names itself
+      modelInfo: pickModelInfo(metadata, ctx, model.id) ?? (request.model && isModelInfo(request.model) && request.model.id === model.id ? request.model : undefined),
       signal: effectiveSignal,
       retry: (call) => withRetry(() => call(effectiveSignal), retryContext, retryConfig, retryEvents, effectiveSignal),
     };
@@ -1139,6 +1189,12 @@ export class OpenAIProvider<TConfig extends OpenAIConfig = OpenAIConfig> impleme
     } catch (e) {
       if (!(e instanceof ContextWindowError)) {
         const badRequest = e instanceof Error && 'status' in e && (e.status === 400 || e.status === 422);
+        // A reasoning model that spends maxTokens before it can answer is a 400 on Chat Completions
+        // (o3, gpt-5 at minimal, measured 2026-11-29): it ran out of tokens, so it ends as `length`
+        if (badRequest && OUT_OF_TOKENS.test((e as Error).message)) {
+          const length: Response = { content: '', toolCalls: [], finishReason: 'length', model: run.model };
+          return { overflow: await this.finish(op, run, request, params, length) };
+        }
         throw (badRequest && this.rejectedSchema(request, e)) || e;
       }
       const overflow: Response = { content: '', toolCalls: [], finishReason: 'length', model: run.model, usage: { text: { input: e.contextWindow } } };
@@ -1167,6 +1223,10 @@ export class OpenAIProvider<TConfig extends OpenAIConfig = OpenAIConfig> impleme
         received.push(chunk);
         yield chunk;
       }
+      // The SDK ends an aborted stream quietly; an abort is still an abort (measured 2026-11-29)
+      if (run.signal?.aborted) {
+        throw new Error('Request aborted');
+      }
     } finally {
       response = getResponseFromChunks(received, run.model);
       await this.finish(op, run, request, params, response);
@@ -1194,13 +1254,24 @@ export class OpenAIProvider<TConfig extends OpenAIConfig = OpenAIConfig> impleme
     if (api !== 'auto') {
       return api === 'responses';
     }
-    const { responsesOnly } = openaiModelOptions(model, this.name);
+    const options = openaiModelOptions(model, this.name);
+    if (options.chatOnly) {
+      return false;
+    }
     const { effort, mode, summary, context } = request.reason ?? {};
-    const responsesTools = request.tools?.some(tool => tool.format || tool.defer || tool.async);
+    // Free-text tools need Responses only where it takes them (not gpt-4.1, gpt-4o, o3)
+    const responsesTools = request.tools?.some(tool => (tool.format && options.customTools !== false) || (tool.defer && options.toolSearch !== false) || tool.async);
     // Only Responses carries reasoning across tool calls, and newer models
     // reject function tools with reasoning on Chat Completions
-    const reasonsWithTools = !!request.tools?.length && !!effort && effort !== 'none';
-    return responsesOnly === true || !!request.hostedTools?.length || !!responsesTools || reasonsWithTools || !!(mode || summary || context);
+    // (by the effort the model would get: `none` asked of a model without it still reasons)
+    const chatEffort = effort && clampReasoningEffort(effort, options.chatEfforts ?? model?.reasoningEfforts);
+    const reasonsWithTools = !!request.tools?.length && !!chatEffort && chatEffort !== 'none';
+    // ...also when they reason by default (gpt-5.6 and later), which their data says
+    const reasonsByDefault = !effort && !!options.defaultEffort && options.defaultEffort !== 'none';
+    const defaultReasoningTools = !!request.tools?.length && reasonsByDefault && options.chatToolsWhileReasoning === false;
+    // An effort only Responses takes (`max` on gpt-5.6 and later)
+    const responsesEffort = !!effort && !!options.chatEfforts && !options.chatEfforts.includes(clampReasoningEffort(effort, model?.reasoningEfforts));
+    return options.responsesOnly === true || !!request.hostedTools?.length || !!responsesTools || reasonsWithTools || defaultReasoningTools || responsesEffort || !!(mode || summary || context);
   }
 
   /**
@@ -1217,6 +1288,7 @@ export class OpenAIProvider<TConfig extends OpenAIConfig = OpenAIConfig> impleme
     const audio = request.modalities?.includes('audio') ? request.audio : undefined;
     const audioFormat = outputAudioFormat(request, streaming);
     const store = run.config.store ?? false;
+    const options = openaiModelOptions(run.modelInfo, this.name);
 
     return {
       model: run.model.id,
@@ -1232,10 +1304,10 @@ export class OpenAIProvider<TConfig extends OpenAIConfig = OpenAIConfig> impleme
       stop: request.stop,
       tools,
       tool_choice: tools?.length ? this.convertToolChoice(request) : undefined,
-      // Parallel calls are the default; reasoning models such as o3 reject the parameter itself
-      parallel_tool_calls: tools?.length && request.toolsOneAtATime ? false : undefined,
+      // Parallel calls are the default; reasoning models such as o3 reject the parameter itself (their data says so)
+      parallel_tool_calls: tools?.length && request.toolsOneAtATime && options.parallelToolCalls !== false ? false : undefined,
       response_format: this.convertResponseFormat(request),
-      reasoning_effort: request.reason?.effort && clampReasoningEffort(request.reason.effort, run.modelInfo?.reasoningEfforts),
+      reasoning_effort: request.reason?.effort && clampReasoningEffort(request.reason.effort, options.chatEfforts ?? run.modelInfo?.reasoningEfforts),
       verbosity: request.verbosity,
       service_tier: request.serviceTier,
       // Chat Completions only takes metadata on stored completions
@@ -1260,29 +1332,40 @@ export class OpenAIProvider<TConfig extends OpenAIConfig = OpenAIConfig> impleme
    */
   protected async buildResponsesParams(request: Request, run: OperationRun<TConfig>): Promise<OpenAI.Responses.ResponseCreateParamsNonStreaming> {
     request = this.planned(request, run);
+    // What this model takes on Chat Completions but not here
+    const refused = openaiModelOptions(run.modelInfo, this.name).responsesRefuses;
+    if (refused?.length) {
+      request = { ...request };
+      for (const [param, field] of OPTIONAL_REQUEST_PARAMETERS) {
+        if (refused.includes(param)) delete request[field];
+      }
+    }
     const store = run.config.store ?? false;
     const format = this.convertResponseFormat(request);
     const definitions = request.tools ?? [];
     // Deferred tools load through hosted tool search
-    const search: OpenAI.Responses.Tool[] = definitions.some(tool => tool.defer) ? [{ type: 'tool_search' }] : [];
+    // (a model without hosted tool search, gpt-5.4-nano among them, gets them all up front)
+    const toolSearch = openaiModelOptions(run.modelInfo, this.name).toolSearch !== false;
+    const customTools = openaiModelOptions(run.modelInfo, this.name).customTools !== false;
+    const search: OpenAI.Responses.Tool[] = toolSearch && definitions.some(tool => tool.defer) ? [{ type: 'tool_search' }] : [];
     const tools: OpenAI.Responses.Tool[] = [
       ...sentTools(request).map((sent): OpenAI.Responses.Tool => {
         const tool = sent.definition;
-        const shared = { name: sent.name, description: sent.description, defer_loading: tool?.defer, async: tool?.async };
-        return tool?.format
+        const shared = { name: sent.name, description: sent.description, defer_loading: toolSearch ? tool?.defer : undefined, async: tool?.async };
+        return tool?.format && customTools
           ? { type: 'custom', ...shared, format: tool.format }
           : { type: 'function', ...shared, parameters: sent.parameters, strict: sent.strict };
       }),
       ...search,
       ...(request.hostedTools ?? []).map(tool => toHostedTool(tool, this.name)),
     ];
-    const kind = (name: string) => definitions.find(tool => tool.name === name)?.format ? 'custom' : 'function';
+    const kind = (name: string) => customTools && definitions.find(tool => tool.name === name)?.format ? 'custom' : 'function';
     const choice = request.toolChoice;
     const reason = request.reason;
 
     return {
       model: run.model.id,
-      input: await this.convertResponsesInput(request, run.config),
+      input: await this.convertResponsesInput(request, run.config, customTools),
       tools: tools.length ? tools : undefined,
       tool_choice: !tools.length ? undefined
         : typeof choice !== 'object' ? choice
@@ -1297,7 +1380,7 @@ export class OpenAIProvider<TConfig extends OpenAIConfig = OpenAIConfig> impleme
         verbosity: request.verbosity,
       },
       reasoning: reason && {
-        effort: reason.effort && clampReasoningEffort(reason.effort, run.modelInfo?.reasoningEfforts),
+        effort: reason.effort && clampReasoningEffort(reason.effort, openaiModelOptions(run.modelInfo, this.name).responsesEfforts ?? run.modelInfo?.reasoningEfforts),
         summary: reason.summary,
         mode: reason.mode,
         context: reason.context,
@@ -1558,6 +1641,9 @@ export class OpenAIProvider<TConfig extends OpenAIConfig = OpenAIConfig> impleme
         usage: done ? imageUsage(event, 1) : undefined,
       };
     }
+    if (run.signal?.aborted) {
+      throw new Error('Request aborted');
+    }
     await this.finish(op, run, request, params, { images, model: run.model });
   }
 
@@ -1627,7 +1713,7 @@ export class OpenAIProvider<TConfig extends OpenAIConfig = OpenAIConfig> impleme
       ...imageParams(request, run.model.id, run.modelInfo),
       image: await Promise.all([request.image, ...request.references ?? []].map((image) => toFile(image))),
       mask: request.mask ? await toFile(request.mask) : undefined,
-      input_fidelity: request.inputFidelity,
+      input_fidelity: openaiModelOptions(run.modelInfo, this.name).inputFidelity === false ? undefined : request.inputFidelity,
       ...request.extra,
     };
   }
@@ -1689,15 +1775,22 @@ export class OpenAIProvider<TConfig extends OpenAIConfig = OpenAIConfig> impleme
    */
   private async transcriptionParams(request: TranscriptionRequest, run: OperationRun<TConfig>): Promise<Omit<OpenAI.Audio.TranscriptionCreateParamsNonStreaming, 'stream'>> {
     const speakers = request.knownSpeakers;
+    const info = run.modelInfo;
+    const options = openaiModelOptions(info, this.name);
+    // A media model's supportedParameters, when it has them, say which options it takes
+    const takes = (param: ModelParameter) => !info?.supportedParameters || info.supportedParameters.has(param);
+    // A format the model refuses (verbose_json on gpt-4o-transcribe, srt on the diarizer) falls back to json
+    const format = request.responseFormat && options.transcriptionFormats && !options.transcriptionFormats.includes(request.responseFormat) ? 'json' : request.responseFormat;
     return {
       model: run.model.id,
       file: await toFile(request.audio),
       language: request.language,
-      prompt: request.prompt,
+      prompt: takes('transcribePrompt') ? request.prompt : undefined,
       temperature: request.temperature,
-      response_format: request.responseFormat,
-      timestamp_granularities: request.timestampGranularities,
-      chunking_strategy: request.responseFormat === 'diarized_json' ? 'auto' : undefined,
+      response_format: format,
+      // Timestamps come only with verbose_json
+      timestamp_granularities: format === 'verbose_json' ? request.timestampGranularities : undefined,
+      chunking_strategy: format === 'diarized_json' && options.transcriptionChunking !== false ? 'auto' : undefined,
       known_speaker_names: speakers?.map((speaker) => speaker.name),
       known_speaker_references: speakers && await Promise.all(speakers.map((speaker) => toURL(speaker.audio))),
       ...request.extra,
@@ -1753,6 +1846,14 @@ export class OpenAIProvider<TConfig extends OpenAIConfig = OpenAIConfig> impleme
     config?: TConfig
   ): AsyncIterable<TranscriptionChunk> {
     const run = this.prepare('transcribe stream', request, ctx, undefined, config, undefined, 'transcription');
+    // A model that doesn't stream (whisper-1 answers a stream request with the whole text, and no events)
+    const supported = run.modelInfo?.supportedParameters;
+    if (supported?.size && !supported.has('transcribeStream')) {
+      const result = await this.transcribe!(request, ctx, config);
+      for (const segment of result.segments ?? []) yield { segment };
+      yield { delta: result.text, text: result.text, usage: result.usage, model: result.model };
+      return;
+    }
     const params: OpenAI.Audio.TranscriptionCreateParamsStreaming = { ...await this.transcriptionParams(request, run), stream: true };
     this.augmentTranscriptionRequest?.(params, request, run.config);
 
@@ -1829,7 +1930,8 @@ export class OpenAIProvider<TConfig extends OpenAIConfig = OpenAIConfig> impleme
     const params: OpenAI.EmbeddingCreateParams = {
       model: run.model.id,
       input: await this.convertEmbeddingInputs(inputs, run.model.id),
-      dimensions: request.dimensions,
+      // text-embedding-ada-002 refuses dimensions: sent where the model's data lists them (or says nothing)
+      dimensions: openaiModelOptions(run.modelInfo, this.name).dimensions !== false && (!run.modelInfo?.supportedParameters || run.modelInfo.supportedParameters.has('embeddingDimensions')) ? request.dimensions : undefined,
       encoding_format: request.encodingFormat,
       user: request.userIdentifier,
       ...request.extra,

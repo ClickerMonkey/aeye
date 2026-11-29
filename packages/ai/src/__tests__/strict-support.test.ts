@@ -281,7 +281,8 @@ describe('@aeye/models: strict support is data on each model', () => {
     ['openai', 'gpt-5.4-mini', 'openai', true],
     ['openai', 'chat-latest', 'openai', true],
     ['openai', 'gpt-4.1-mini', 'openai', true],
-    ['openai', 'gpt-audio', 'openai', false],
+    // Measured 2026-11-29: gpt-audio takes strict function tools (with audio output)
+    ['openai', 'gpt-audio', 'openai', true],
     ['aws', 'anthropic.claude-sonnet-4-5-20250929-v1:0', 'anthropic', true],
     ['aws', 'anthropic.claude-opus-5', 'anthropic', true],
     ['aws', 'anthropic.claude-opus-4-1-20250805-v1:0', 'anthropic', false],

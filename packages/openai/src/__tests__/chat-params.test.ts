@@ -110,7 +110,7 @@ describe('chat params', () => {
     }, ctx, { model: 'gpt-5.4' });
 
     const [message] = sentParams().messages;
-    expect(message.content[0]).toMatchObject({ type: 'text', prompt_cache_breakpoint: {} });
+    expect(message.content[0]).toMatchObject({ type: 'text', prompt_cache_breakpoint: { mode: 'explicit' } });
     expect(message.content[1]).toMatchObject({ image_url: { url: 'https://example.com/a.png', detail: 'original' } });
     expect(message.content[1].prompt_cache_breakpoint).toBeUndefined();
     expect(message.content[2].file.filename).toBe('report.pdf');

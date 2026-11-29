@@ -5,6 +5,7 @@
 
 import type { ImageOutputOptions, ModelInfo } from '@aeye/ai';
 import type { Usage } from '@aeye/core';
+import { openaiModelOptions } from './models';
 
 interface Size {
   width: number;
@@ -62,7 +63,8 @@ export function imageParams(request: ImageOutputOptions, modelId: string, model:
     n: request.n === undefined ? undefined : Math.min(Math.max(request.n, 1), MAX_IMAGES),
     size: !request.size || request.size === 'auto' ? request.size : nearestSize(request.size, sizes.length ? sizes : DEFAULT_SIZES),
     quality: request.quality,
-    background: request.background,
+    // gpt-image-2 refuses transparency ("Transparent background is not supported for this model")
+    background: request.background === 'transparent' && openaiModelOptions(model).transparentBackground === false ? undefined : request.background,
     output_format: request.outputFormat,
     output_compression: request.outputCompression,
     user: request.userIdentifier,

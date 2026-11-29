@@ -104,7 +104,9 @@ export function isContextWindowError(error: any): boolean {
   if (!error) return false;
 
   const status = error.status || error.statusCode;
-  if (status !== 413 && status !== 429) return false;
+  // OpenAI answers an overlong prompt with a 400 (code context_length_exceeded), measured 2026-11-29
+  if (status === 400 && error.code === 'context_length_exceeded') return true;
+  if (status !== 413 && status !== 429 && status !== 400) return false;
 
   const message = error.message || '';
   return CONTEXT_WINDOW_PATTERNS.some((pattern) => pattern.test(message));

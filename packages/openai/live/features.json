@@ -1,0 +1,2279 @@
+{
+ "measured": "2026-11-29T19:18:33.030Z",
+ "results": [
+  {
+   "model": "gpt-4.1",
+   "feature": "wire: every optional setting + reason none",
+   "ok": true,
+   "detail": {
+    "api": "chat",
+    "finish": "stop",
+    "tier": "default"
+   }
+  },
+  {
+   "model": "gpt-4.1",
+   "feature": "wire: every optional setting + reason low",
+   "ok": true,
+   "detail": {
+    "api": "chat",
+    "finish": "stop",
+    "tier": "default"
+   }
+  },
+  {
+   "model": "gpt-4.1",
+   "feature": "wire: every optional setting",
+   "ok": true,
+   "detail": {
+    "api": "chat",
+    "finish": "stop",
+    "tier": "default"
+   }
+  },
+  {
+   "model": "chat-latest",
+   "feature": "wire: every optional setting",
+   "ok": true,
+   "detail": {
+    "api": "chat",
+    "finish": "stop",
+    "tier": "default"
+   }
+  },
+  {
+   "model": "chat-latest",
+   "feature": "wire: every optional setting + reason low",
+   "ok": true,
+   "detail": {
+    "api": "chat",
+    "finish": "stop",
+    "tier": "default"
+   }
+  },
+  {
+   "model": "chat-latest",
+   "feature": "wire: every optional setting + reason none",
+   "ok": true,
+   "detail": {
+    "api": "chat",
+    "finish": "stop",
+    "tier": "default"
+   }
+  },
+  {
+   "model": "chat-latest",
+   "feature": "wire: strict output + strict tool + cache breakpoint",
+   "ok": true,
+   "detail": {
+    "api": "chat",
+    "finish": "stop",
+    "tier": "default"
+   }
+  },
+  {
+   "model": "chat-latest",
+   "feature": "wire: tools + reason high + summary (Responses)",
+   "ok": true,
+   "detail": {
+    "api": "responses",
+    "finish": "tool_calls",
+    "tier": "default"
+   }
+  },
+  {
+   "model": "gpt-4.1-mini",
+   "feature": "wire: every optional setting",
+   "ok": true,
+   "detail": {
+    "api": "chat",
+    "finish": "stop",
+    "tier": "default"
+   }
+  },
+  {
+   "model": "gpt-4.1",
+   "feature": "wire: strict output + strict tool + cache breakpoint",
+   "ok": true,
+   "detail": {
+    "api": "chat",
+    "finish": "stop",
+    "tier": "default"
+   }
+  },
+  {
+   "model": "gpt-4.1-mini",
+   "feature": "wire: every optional setting + reason low",
+   "ok": true,
+   "detail": {
+    "api": "chat",
+    "finish": "stop",
+    "tier": "default"
+   }
+  },
+  {
+   "model": "gpt-4.1",
+   "feature": "wire: tools + reason high + summary (Responses)",
+   "ok": true,
+   "detail": {
+    "api": "chat",
+    "finish": "tool_calls",
+    "tier": "default"
+   }
+  },
+  {
+   "model": "gpt-4.1-mini",
+   "feature": "wire: every optional setting + reason none",
+   "ok": true,
+   "detail": {
+    "api": "chat",
+    "finish": "stop",
+    "tier": "default"
+   }
+  },
+  {
+   "model": "gpt-4o",
+   "feature": "wire: every optional setting",
+   "ok": true,
+   "detail": {
+    "api": "chat",
+    "finish": "stop",
+    "tier": "default"
+   }
+  },
+  {
+   "model": "gpt-4.1-mini",
+   "feature": "wire: strict output + strict tool + cache breakpoint",
+   "ok": true,
+   "detail": {
+    "api": "chat",
+    "finish": "stop",
+    "tier": "default"
+   }
+  },
+  {
+   "model": "gpt-4o",
+   "feature": "wire: every optional setting + reason low",
+   "ok": true,
+   "detail": {
+    "api": "chat",
+    "finish": "stop",
+    "tier": "default"
+   }
+  },
+  {
+   "model": "gpt-4o",
+   "feature": "wire: every optional setting + reason none",
+   "ok": true,
+   "detail": {
+    "api": "chat",
+    "finish": "stop",
+    "tier": "default"
+   }
+  },
+  {
+   "model": "gpt-4.1-mini",
+   "feature": "wire: tools + reason high + summary (Responses)",
+   "ok": true,
+   "detail": {
+    "api": "chat",
+    "finish": "tool_calls",
+    "tier": "default"
+   }
+  },
+  {
+   "model": "gpt-4o",
+   "feature": "wire: strict output + strict tool + cache breakpoint",
+   "ok": true,
+   "detail": {
+    "api": "chat",
+    "finish": "stop",
+    "tier": "default"
+   }
+  },
+  {
+   "model": "gpt-4o-mini",
+   "feature": "wire: every optional setting",
+   "ok": true,
+   "detail": {
+    "api": "chat",
+    "finish": "stop",
+    "tier": "default"
+   }
+  },
+  {
+   "model": "gpt-4o",
+   "feature": "wire: tools + reason high + summary (Responses)",
+   "ok": true,
+   "detail": {
+    "api": "chat",
+    "finish": "tool_calls",
+    "tier": "default"
+   }
+  },
+  {
+   "model": "gpt-4o-mini",
+   "feature": "wire: every optional setting + reason low",
+   "ok": true,
+   "detail": {
+    "api": "chat",
+    "finish": "stop",
+    "tier": "default"
+   }
+  },
+  {
+   "model": "gpt-4o-mini",
+   "feature": "wire: every optional setting + reason none",
+   "ok": true,
+   "detail": {
+    "api": "chat",
+    "finish": "stop",
+    "tier": "default"
+   }
+  },
+  {
+   "model": "gpt-4o-mini",
+   "feature": "wire: strict output + strict tool + cache breakpoint",
+   "ok": true,
+   "detail": {
+    "api": "chat",
+    "finish": "stop",
+    "tier": "default"
+   }
+  },
+  {
+   "model": "gpt-4o-mini",
+   "feature": "wire: tools + reason high + summary (Responses)",
+   "ok": true,
+   "detail": {
+    "api": "chat",
+    "finish": "tool_calls",
+    "tier": "default"
+   }
+  },
+  {
+   "model": "gpt-5",
+   "feature": "wire: every optional setting",
+   "ok": true,
+   "detail": {
+    "api": "chat",
+    "finish": "length",
+    "tier": "default"
+   }
+  },
+  {
+   "model": "gpt-5",
+   "feature": "wire: every optional setting + reason none",
+   "ok": true,
+   "detail": {
+    "api": "chat",
+    "finish": "length"
+   }
+  },
+  {
+   "model": "gpt-5",
+   "feature": "wire: every optional setting + reason low",
+   "ok": true,
+   "detail": {
+    "api": "chat",
+    "finish": "length",
+    "tier": "default"
+   }
+  },
+  {
+   "model": "gpt-5-mini",
+   "feature": "wire: every optional setting",
+   "ok": true,
+   "detail": {
+    "api": "chat",
+    "finish": "length",
+    "tier": "default"
+   }
+  },
+  {
+   "model": "gpt-5-mini",
+   "feature": "wire: every optional setting + reason low",
+   "ok": true,
+   "detail": {
+    "api": "chat",
+    "finish": "length",
+    "tier": "default"
+   }
+  },
+  {
+   "model": "gpt-5-mini",
+   "feature": "wire: every optional setting + reason none",
+   "ok": true,
+   "detail": {
+    "api": "chat",
+    "finish": "length"
+   }
+  },
+  {
+   "model": "gpt-5-nano",
+   "feature": "wire: every optional setting + reason low",
+   "ok": true,
+   "detail": {
+    "api": "chat",
+    "finish": "length"
+   }
+  },
+  {
+   "model": "gpt-5-nano",
+   "feature": "wire: every optional setting + reason none",
+   "ok": true,
+   "detail": {
+    "api": "chat",
+    "finish": "length"
+   }
+  },
+  {
+   "model": "gpt-5-nano",
+   "feature": "wire: every optional setting",
+   "ok": true,
+   "detail": {
+    "api": "chat",
+    "finish": "length",
+    "tier": "default"
+   }
+  },
+  {
+   "model": "gpt-5-mini",
+   "feature": "wire: tools + reason high + summary (Responses)",
+   "ok": true,
+   "detail": {
+    "api": "responses",
+    "finish": "tool_calls",
+    "tier": "default"
+   }
+  },
+  {
+   "model": "gpt-5-mini",
+   "feature": "wire: strict output + strict tool + cache breakpoint",
+   "ok": true,
+   "detail": {
+    "api": "chat",
+    "finish": "stop",
+    "tier": "default"
+   }
+  },
+  {
+   "model": "gpt-5-nano",
+   "feature": "wire: strict output + strict tool + cache breakpoint",
+   "ok": true,
+   "detail": {
+    "api": "chat",
+    "finish": "length",
+    "tier": "default"
+   }
+  },
+  {
+   "model": "gpt-5",
+   "feature": "wire: tools + reason high + summary (Responses)",
+   "ok": true,
+   "detail": {
+    "api": "responses",
+    "finish": "tool_calls",
+    "tier": "default"
+   }
+  },
+  {
+   "model": "gpt-5",
+   "feature": "wire: strict output + strict tool + cache breakpoint",
+   "ok": true,
+   "detail": {
+    "api": "chat",
+    "finish": "length",
+    "tier": "default"
+   }
+  },
+  {
+   "model": "gpt-5.1",
+   "feature": "wire: every optional setting",
+   "ok": true,
+   "detail": {
+    "api": "chat",
+    "finish": "stop",
+    "tier": "default"
+   }
+  },
+  {
+   "model": "gpt-5.1",
+   "feature": "wire: every optional setting + reason low",
+   "ok": true,
+   "detail": {
+    "api": "chat",
+    "finish": "stop",
+    "tier": "default"
+   }
+  },
+  {
+   "model": "gpt-5.1",
+   "feature": "wire: every optional setting + reason none",
+   "ok": true,
+   "detail": {
+    "api": "chat",
+    "finish": "stop",
+    "tier": "default"
+   }
+  },
+  {
+   "model": "gpt-5-nano",
+   "feature": "wire: tools + reason high + summary (Responses)",
+   "ok": true,
+   "detail": {
+    "api": "responses",
+    "finish": "tool_calls",
+    "tier": "default"
+   }
+  },
+  {
+   "model": "gpt-5.1",
+   "feature": "wire: strict output + strict tool + cache breakpoint",
+   "ok": true,
+   "detail": {
+    "api": "chat",
+    "finish": "stop",
+    "tier": "default"
+   }
+  },
+  {
+   "model": "gpt-5.1",
+   "feature": "wire: tools + reason high + summary (Responses)",
+   "ok": true,
+   "detail": {
+    "api": "responses",
+    "finish": "tool_calls",
+    "tier": "default"
+   }
+  },
+  {
+   "model": "gpt-5.2",
+   "feature": "wire: every optional setting + reason low",
+   "ok": true,
+   "detail": {
+    "api": "chat",
+    "finish": "stop",
+    "tier": "default"
+   }
+  },
+  {
+   "model": "gpt-5.2",
+   "feature": "wire: every optional setting",
+   "ok": true,
+   "detail": {
+    "api": "chat",
+    "finish": "stop",
+    "tier": "default"
+   }
+  },
+  {
+   "model": "gpt-5.2",
+   "feature": "wire: every optional setting + reason none",
+   "ok": true,
+   "detail": {
+    "api": "chat",
+    "finish": "stop",
+    "tier": "default"
+   }
+  },
+  {
+   "model": "gpt-5.2",
+   "feature": "wire: tools + reason high + summary (Responses)",
+   "ok": true,
+   "detail": {
+    "api": "responses",
+    "finish": "tool_calls",
+    "tier": "default"
+   }
+  },
+  {
+   "model": "gpt-5.2",
+   "feature": "wire: strict output + strict tool + cache breakpoint",
+   "ok": true,
+   "detail": {
+    "api": "chat",
+    "finish": "stop",
+    "tier": "default"
+   }
+  },
+  {
+   "model": "gpt-5-pro",
+   "feature": "wire: every optional setting",
+   "ok": true,
+   "detail": {
+    "api": "responses",
+    "finish": "length",
+    "tier": "default"
+   }
+  },
+  {
+   "model": "gpt-5-pro",
+   "feature": "wire: every optional setting + reason low",
+   "ok": true,
+   "detail": {
+    "api": "responses",
+    "finish": "length",
+    "tier": "default"
+   }
+  },
+  {
+   "model": "gpt-5.2-pro",
+   "feature": "wire: every optional setting",
+   "ok": true,
+   "detail": {
+    "api": "responses",
+    "finish": "stop",
+    "tier": "default"
+   }
+  },
+  {
+   "model": "gpt-5.2-pro",
+   "feature": "wire: every optional setting + reason low",
+   "ok": true,
+   "detail": {
+    "api": "responses",
+    "finish": "stop",
+    "tier": "default"
+   }
+  },
+  {
+   "model": "gpt-5.3-codex",
+   "feature": "wire: every optional setting",
+   "ok": true,
+   "detail": {
+    "api": "responses",
+    "finish": "stop",
+    "tier": "default"
+   }
+  },
+  {
+   "model": "gpt-5.3-codex",
+   "feature": "wire: every optional setting + reason low",
+   "ok": true,
+   "detail": {
+    "api": "responses",
+    "finish": "stop",
+    "tier": "default"
+   }
+  },
+  {
+   "model": "gpt-5.2-pro",
+   "feature": "wire: every optional setting + reason none",
+   "ok": true,
+   "detail": {
+    "api": "responses",
+    "finish": "stop",
+    "tier": "default"
+   }
+  },
+  {
+   "model": "gpt-5.3-codex",
+   "feature": "wire: every optional setting + reason none",
+   "ok": true,
+   "detail": {
+    "api": "responses",
+    "finish": "stop",
+    "tier": "default"
+   }
+  },
+  {
+   "model": "gpt-5-pro",
+   "feature": "wire: every optional setting + reason none",
+   "ok": true,
+   "detail": {
+    "api": "responses",
+    "finish": "length",
+    "tier": "default"
+   }
+  },
+  {
+   "model": "gpt-5.3-codex",
+   "feature": "wire: tools + reason high + summary (Responses)",
+   "ok": true,
+   "detail": {
+    "api": "responses",
+    "finish": "tool_calls",
+    "tier": "default"
+   }
+  },
+  {
+   "model": "gpt-5.4",
+   "feature": "wire: every optional setting + reason low",
+   "ok": true,
+   "detail": {
+    "api": "chat",
+    "finish": "stop",
+    "tier": "default"
+   }
+  },
+  {
+   "model": "gpt-5.4",
+   "feature": "wire: every optional setting",
+   "ok": true,
+   "detail": {
+    "api": "chat",
+    "finish": "stop",
+    "tier": "default"
+   }
+  },
+  {
+   "model": "gpt-5.3-codex",
+   "feature": "wire: strict output + strict tool + cache breakpoint",
+   "ok": true,
+   "detail": {
+    "api": "responses",
+    "finish": "stop",
+    "tier": "default"
+   }
+  },
+  {
+   "model": "gpt-5.4",
+   "feature": "wire: every optional setting + reason none",
+   "ok": true,
+   "detail": {
+    "api": "chat",
+    "finish": "stop",
+    "tier": "default"
+   }
+  },
+  {
+   "model": "gpt-5.4-mini",
+   "feature": "wire: every optional setting",
+   "ok": true,
+   "detail": {
+    "api": "chat",
+    "finish": "stop",
+    "tier": "default"
+   }
+  },
+  {
+   "model": "gpt-5.4",
+   "feature": "wire: strict output + strict tool + cache breakpoint",
+   "ok": true,
+   "detail": {
+    "api": "chat",
+    "finish": "stop",
+    "tier": "default"
+   }
+  },
+  {
+   "model": "gpt-5.4-mini",
+   "feature": "wire: every optional setting + reason low",
+   "ok": true,
+   "detail": {
+    "api": "chat",
+    "finish": "stop",
+    "tier": "default"
+   }
+  },
+  {
+   "model": "gpt-5.4-mini",
+   "feature": "wire: every optional setting + reason none",
+   "ok": true,
+   "detail": {
+    "api": "chat",
+    "finish": "stop",
+    "tier": "default"
+   }
+  },
+  {
+   "model": "gpt-5.4-nano",
+   "feature": "wire: every optional setting",
+   "ok": true,
+   "detail": {
+    "api": "chat",
+    "finish": "stop",
+    "tier": "default"
+   }
+  },
+  {
+   "model": "gpt-5.4-mini",
+   "feature": "wire: strict output + strict tool + cache breakpoint",
+   "ok": true,
+   "detail": {
+    "api": "chat",
+    "finish": "stop",
+    "tier": "default"
+   }
+  },
+  {
+   "model": "gpt-5.4-nano",
+   "feature": "wire: every optional setting + reason none",
+   "ok": true,
+   "detail": {
+    "api": "chat",
+    "finish": "stop",
+    "tier": "default"
+   }
+  },
+  {
+   "model": "gpt-5.4",
+   "feature": "wire: tools + reason high + summary (Responses)",
+   "ok": true,
+   "detail": {
+    "api": "responses",
+    "finish": "tool_calls",
+    "tier": "default"
+   }
+  },
+  {
+   "model": "gpt-5.4-nano",
+   "feature": "wire: every optional setting + reason low",
+   "ok": true,
+   "detail": {
+    "api": "chat",
+    "finish": "stop",
+    "tier": "default"
+   }
+  },
+  {
+   "model": "gpt-5.4-nano",
+   "feature": "wire: tools + reason high + summary (Responses)",
+   "ok": true,
+   "detail": {
+    "api": "responses",
+    "finish": "tool_calls",
+    "tier": "default"
+   }
+  },
+  {
+   "model": "gpt-5.4-nano",
+   "feature": "wire: strict output + strict tool + cache breakpoint",
+   "ok": true,
+   "detail": {
+    "api": "chat",
+    "finish": "stop",
+    "tier": "default"
+   }
+  },
+  {
+   "model": "gpt-5.2-pro",
+   "feature": "wire: tools + reason high + summary (Responses)",
+   "ok": true,
+   "detail": {
+    "api": "responses",
+    "finish": "tool_calls",
+    "tier": "default"
+   }
+  },
+  {
+   "model": "gpt-5.4-mini",
+   "feature": "wire: tools + reason high + summary (Responses)",
+   "ok": true,
+   "detail": {
+    "api": "responses",
+    "finish": "tool_calls",
+    "tier": "default"
+   }
+  },
+  {
+   "model": "gpt-5.2-pro",
+   "feature": "wire: strict output + strict tool + cache breakpoint",
+   "ok": true,
+   "detail": {
+    "api": "responses",
+    "finish": "stop",
+    "tier": "default"
+   }
+  },
+  {
+   "model": "gpt-5.5",
+   "feature": "wire: every optional setting",
+   "ok": true,
+   "detail": {
+    "api": "chat",
+    "finish": "stop",
+    "tier": "default"
+   }
+  },
+  {
+   "model": "gpt-5.5",
+   "feature": "wire: every optional setting + reason low",
+   "ok": true,
+   "detail": {
+    "api": "chat",
+    "finish": "stop",
+    "tier": "default"
+   }
+  },
+  {
+   "model": "gpt-5.5",
+   "feature": "wire: every optional setting + reason none",
+   "ok": true,
+   "detail": {
+    "api": "chat",
+    "finish": "stop",
+    "tier": "default"
+   }
+  },
+  {
+   "model": "gpt-5.5",
+   "feature": "wire: tools + reason high + summary (Responses)",
+   "ok": true,
+   "detail": {
+    "api": "responses",
+    "finish": "tool_calls",
+    "tier": "default"
+   }
+  },
+  {
+   "model": "gpt-5.4-pro",
+   "feature": "wire: every optional setting",
+   "ok": true,
+   "detail": {
+    "api": "responses",
+    "finish": "length",
+    "tier": "default"
+   }
+  },
+  {
+   "model": "gpt-5.5",
+   "feature": "wire: strict output + strict tool + cache breakpoint",
+   "ok": true,
+   "detail": {
+    "api": "responses",
+    "finish": "stop",
+    "tier": "default"
+   }
+  },
+  {
+   "model": "gpt-5.4-pro",
+   "feature": "wire: every optional setting + reason none",
+   "ok": true,
+   "detail": {
+    "api": "responses",
+    "finish": "stop",
+    "tier": "default"
+   }
+  },
+  {
+   "model": "gpt-5.5-pro",
+   "feature": "wire: every optional setting + reason none",
+   "ok": true,
+   "detail": {
+    "api": "responses",
+    "finish": "length",
+    "tier": "default"
+   }
+  },
+  {
+   "model": "gpt-5.5-pro",
+   "feature": "wire: every optional setting + reason low",
+   "ok": true,
+   "detail": {
+    "api": "responses",
+    "finish": "stop",
+    "tier": "default"
+   }
+  },
+  {
+   "model": "gpt-5.4-pro",
+   "feature": "wire: every optional setting + reason low",
+   "ok": true,
+   "detail": {
+    "api": "responses",
+    "finish": "length",
+    "tier": "default"
+   }
+  },
+  {
+   "model": "gpt-5.5-pro",
+   "feature": "wire: every optional setting",
+   "ok": true,
+   "detail": {
+    "api": "responses",
+    "finish": "length",
+    "tier": "default"
+   }
+  },
+  {
+   "model": "gpt-5-pro",
+   "feature": "wire: tools + reason high + summary (Responses)",
+   "ok": true,
+   "detail": {
+    "api": "responses",
+    "finish": "tool_calls",
+    "tier": "default"
+   }
+  },
+  {
+   "model": "gpt-5.6-luna",
+   "feature": "wire: every optional setting",
+   "ok": true,
+   "detail": {
+    "api": "chat",
+    "finish": "stop",
+    "tier": "default"
+   }
+  },
+  {
+   "model": "gpt-5.6-luna",
+   "feature": "wire: every optional setting + reason low",
+   "ok": true,
+   "detail": {
+    "api": "chat",
+    "finish": "stop",
+    "tier": "default"
+   }
+  },
+  {
+   "model": "gpt-5.6-luna",
+   "feature": "wire: every optional setting + reason none",
+   "ok": true,
+   "detail": {
+    "api": "chat",
+    "finish": "stop",
+    "tier": "default"
+   }
+  },
+  {
+   "model": "gpt-5.6-luna",
+   "feature": "wire: tools + reason high + summary (Responses)",
+   "ok": true,
+   "detail": {
+    "api": "responses",
+    "finish": "tool_calls",
+    "tier": "default"
+   }
+  },
+  {
+   "model": "gpt-5.6-luna",
+   "feature": "wire: strict output + strict tool + cache breakpoint",
+   "ok": true,
+   "detail": {
+    "api": "responses",
+    "finish": "stop",
+    "tier": "default"
+   }
+  },
+  {
+   "model": "gpt-5.6-sol",
+   "feature": "wire: every optional setting",
+   "ok": true,
+   "detail": {
+    "api": "chat",
+    "finish": "stop",
+    "tier": "default"
+   }
+  },
+  {
+   "model": "gpt-5.6-sol",
+   "feature": "wire: every optional setting + reason low",
+   "ok": true,
+   "detail": {
+    "api": "chat",
+    "finish": "stop",
+    "tier": "default"
+   }
+  },
+  {
+   "model": "gpt-5.6-sol",
+   "feature": "wire: every optional setting + reason none",
+   "ok": true,
+   "detail": {
+    "api": "chat",
+    "finish": "stop",
+    "tier": "default"
+   }
+  },
+  {
+   "model": "gpt-5.6-sol",
+   "feature": "wire: tools + reason high + summary (Responses)",
+   "ok": true,
+   "detail": {
+    "api": "responses",
+    "finish": "tool_calls",
+    "tier": "default"
+   }
+  },
+  {
+   "model": "gpt-5.6-sol",
+   "feature": "wire: strict output + strict tool + cache breakpoint",
+   "ok": true,
+   "detail": {
+    "api": "responses",
+    "finish": "stop",
+    "tier": "default"
+   }
+  },
+  {
+   "model": "gpt-5.6-terra",
+   "feature": "wire: every optional setting",
+   "ok": true,
+   "detail": {
+    "api": "chat",
+    "finish": "stop",
+    "tier": "default"
+   }
+  },
+  {
+   "model": "gpt-5.6-terra",
+   "feature": "wire: every optional setting + reason low",
+   "ok": true,
+   "detail": {
+    "api": "chat",
+    "finish": "stop",
+    "tier": "default"
+   }
+  },
+  {
+   "model": "gpt-5.6-terra",
+   "feature": "wire: every optional setting + reason none",
+   "ok": true,
+   "detail": {
+    "api": "chat",
+    "finish": "stop",
+    "tier": "default"
+   }
+  },
+  {
+   "model": "gpt-5.6-terra",
+   "feature": "wire: tools + reason high + summary (Responses)",
+   "ok": true,
+   "detail": {
+    "api": "responses",
+    "finish": "tool_calls",
+    "tier": "default"
+   }
+  },
+  {
+   "model": "gpt-5.6-terra",
+   "feature": "wire: strict output + strict tool + cache breakpoint",
+   "ok": true,
+   "detail": {
+    "api": "responses",
+    "finish": "stop",
+    "tier": "default"
+   }
+  },
+  {
+   "model": "gpt-6-astra",
+   "feature": "wire: every optional setting",
+   "ok": true,
+   "detail": {
+    "api": "chat",
+    "finish": "stop",
+    "tier": "default"
+   }
+  },
+  {
+   "model": "gpt-5-pro",
+   "feature": "wire: strict output + strict tool + cache breakpoint",
+   "ok": true,
+   "detail": {
+    "api": "responses",
+    "finish": "stop",
+    "tier": "default"
+   }
+  },
+  {
+   "model": "gpt-6-astra",
+   "feature": "wire: every optional setting + reason low",
+   "ok": true,
+   "detail": {
+    "api": "chat",
+    "finish": "stop",
+    "tier": "default"
+   }
+  },
+  {
+   "model": "gpt-6-luna",
+   "feature": "wire: every optional setting",
+   "ok": true,
+   "detail": {
+    "api": "chat",
+    "finish": "stop",
+    "tier": "default"
+   }
+  },
+  {
+   "model": "gpt-6-astra",
+   "feature": "wire: tools + reason high + summary (Responses)",
+   "ok": true,
+   "detail": {
+    "api": "responses",
+    "finish": "tool_calls",
+    "tier": "default"
+   }
+  },
+  {
+   "model": "gpt-6-astra",
+   "feature": "wire: every optional setting + reason none",
+   "ok": true,
+   "detail": {
+    "api": "chat",
+    "finish": "stop",
+    "tier": "default"
+   }
+  },
+  {
+   "model": "gpt-5.5-pro",
+   "feature": "wire: strict output + strict tool + cache breakpoint",
+   "ok": true,
+   "detail": {
+    "api": "responses",
+    "finish": "stop",
+    "tier": "default"
+   }
+  },
+  {
+   "model": "gpt-6-luna",
+   "feature": "wire: every optional setting + reason low",
+   "ok": true,
+   "detail": {
+    "api": "chat",
+    "finish": "stop",
+    "tier": "default"
+   }
+  },
+  {
+   "model": "gpt-6-luna",
+   "feature": "wire: every optional setting + reason none",
+   "ok": true,
+   "detail": {
+    "api": "chat",
+    "finish": "stop",
+    "tier": "default"
+   }
+  },
+  {
+   "model": "gpt-5.5-pro",
+   "feature": "wire: tools + reason high + summary (Responses)",
+   "ok": true,
+   "detail": {
+    "api": "responses",
+    "finish": "tool_calls",
+    "tier": "default"
+   }
+  },
+  {
+   "model": "gpt-6-astra",
+   "feature": "wire: strict output + strict tool + cache breakpoint",
+   "ok": true,
+   "detail": {
+    "api": "responses",
+    "finish": "stop",
+    "tier": "default"
+   }
+  },
+  {
+   "model": "gpt-6-luna",
+   "feature": "wire: tools + reason high + summary (Responses)",
+   "ok": true,
+   "detail": {
+    "api": "responses",
+    "finish": "tool_calls",
+    "tier": "default"
+   }
+  },
+  {
+   "model": "gpt-6-sol",
+   "feature": "wire: every optional setting",
+   "ok": true,
+   "detail": {
+    "api": "chat",
+    "finish": "stop",
+    "tier": "default"
+   }
+  },
+  {
+   "model": "gpt-6-luna",
+   "feature": "wire: strict output + strict tool + cache breakpoint",
+   "ok": true,
+   "detail": {
+    "api": "responses",
+    "finish": "stop",
+    "tier": "default"
+   }
+  },
+  {
+   "model": "gpt-6-sol",
+   "feature": "wire: every optional setting + reason low",
+   "ok": true,
+   "detail": {
+    "api": "chat",
+    "finish": "stop",
+    "tier": "default"
+   }
+  },
+  {
+   "model": "gpt-6-sol",
+   "feature": "wire: every optional setting + reason none",
+   "ok": true,
+   "detail": {
+    "api": "chat",
+    "finish": "stop",
+    "tier": "default"
+   }
+  },
+  {
+   "model": "gpt-6-sol",
+   "feature": "wire: tools + reason high + summary (Responses)",
+   "ok": true,
+   "detail": {
+    "api": "responses",
+    "finish": "tool_calls",
+    "tier": "default"
+   }
+  },
+  {
+   "model": "gpt-6.1-sol",
+   "feature": "wire: every optional setting + reason low",
+   "ok": true,
+   "detail": {
+    "api": "chat",
+    "finish": "stop",
+    "tier": "default"
+   }
+  },
+  {
+   "model": "gpt-6-sol",
+   "feature": "wire: strict output + strict tool + cache breakpoint",
+   "ok": true,
+   "detail": {
+    "api": "responses",
+    "finish": "stop",
+    "tier": "default"
+   }
+  },
+  {
+   "model": "gpt-6.1-sol",
+   "feature": "wire: every optional setting",
+   "ok": true,
+   "detail": {
+    "api": "chat",
+    "finish": "stop",
+    "tier": "default"
+   }
+  },
+  {
+   "model": "gpt-6.1-sol",
+   "feature": "wire: every optional setting + reason none",
+   "ok": true,
+   "detail": {
+    "api": "chat",
+    "finish": "stop",
+    "tier": "default"
+   }
+  },
+  {
+   "model": "gpt-5.4-pro",
+   "feature": "wire: strict output + strict tool + cache breakpoint",
+   "ok": true,
+   "detail": {
+    "api": "responses",
+    "finish": "stop",
+    "tier": "default"
+   }
+  },
+  {
+   "model": "gpt-6.1-terra",
+   "feature": "wire: every optional setting + reason low",
+   "ok": true,
+   "detail": {
+    "api": "chat",
+    "finish": "stop",
+    "tier": "default"
+   }
+  },
+  {
+   "model": "gpt-6.1-sol",
+   "feature": "wire: tools + reason high + summary (Responses)",
+   "ok": true,
+   "detail": {
+    "api": "responses",
+    "finish": "tool_calls",
+    "tier": "default"
+   }
+  },
+  {
+   "model": "gpt-6.1-terra",
+   "feature": "wire: every optional setting",
+   "ok": true,
+   "detail": {
+    "api": "chat",
+    "finish": "stop",
+    "tier": "default"
+   }
+  },
+  {
+   "model": "gpt-6.1-sol",
+   "feature": "wire: strict output + strict tool + cache breakpoint",
+   "ok": true,
+   "detail": {
+    "api": "responses",
+    "finish": "stop",
+    "tier": "default"
+   }
+  },
+  {
+   "model": "gpt-6.1-terra",
+   "feature": "wire: tools + reason high + summary (Responses)",
+   "ok": true,
+   "detail": {
+    "api": "responses",
+    "finish": "tool_calls",
+    "tier": "default"
+   }
+  },
+  {
+   "model": "gpt-6.1-terra",
+   "feature": "wire: every optional setting + reason none",
+   "ok": true,
+   "detail": {
+    "api": "chat",
+    "finish": "stop",
+    "tier": "default"
+   }
+  },
+  {
+   "model": "gpt-6.2-sol",
+   "feature": "wire: every optional setting",
+   "ok": true,
+   "detail": {
+    "api": "chat",
+    "finish": "stop",
+    "tier": "default"
+   }
+  },
+  {
+   "model": "gpt-6.1-terra",
+   "feature": "wire: strict output + strict tool + cache breakpoint",
+   "ok": true,
+   "detail": {
+    "api": "responses",
+    "finish": "stop",
+    "tier": "default"
+   }
+  },
+  {
+   "model": "gpt-6.2-astra",
+   "feature": "wire: every optional setting",
+   "ok": true,
+   "detail": {
+    "api": "chat",
+    "finish": "stop",
+    "tier": "default"
+   }
+  },
+  {
+   "model": "gpt-6.2-astra",
+   "feature": "wire: every optional setting + reason low",
+   "ok": true,
+   "detail": {
+    "api": "chat",
+    "finish": "stop",
+    "tier": "default"
+   }
+  },
+  {
+   "model": "gpt-6.2-astra",
+   "feature": "wire: every optional setting + reason none",
+   "ok": true,
+   "detail": {
+    "api": "chat",
+    "finish": "stop",
+    "tier": "default"
+   }
+  },
+  {
+   "model": "gpt-6.2-sol",
+   "feature": "wire: every optional setting + reason low",
+   "ok": true,
+   "detail": {
+    "api": "chat",
+    "finish": "stop",
+    "tier": "default"
+   }
+  },
+  {
+   "model": "gpt-6.2-sol",
+   "feature": "wire: every optional setting + reason none",
+   "ok": true,
+   "detail": {
+    "api": "chat",
+    "finish": "stop",
+    "tier": "default"
+   }
+  },
+  {
+   "model": "gpt-6.2-astra",
+   "feature": "wire: tools + reason high + summary (Responses)",
+   "ok": true,
+   "detail": {
+    "api": "responses",
+    "finish": "tool_calls",
+    "tier": "default"
+   }
+  },
+  {
+   "model": "gpt-6.2-sol",
+   "feature": "wire: tools + reason high + summary (Responses)",
+   "ok": true,
+   "detail": {
+    "api": "responses",
+    "finish": "tool_calls",
+    "tier": "default"
+   }
+  },
+  {
+   "model": "gpt-6.2-sol",
+   "feature": "wire: strict output + strict tool + cache breakpoint",
+   "ok": true,
+   "detail": {
+    "api": "responses",
+    "finish": "stop",
+    "tier": "default"
+   }
+  },
+  {
+   "model": "gpt-audio",
+   "feature": "wire: every optional setting + reason low",
+   "ok": true,
+   "detail": {
+    "api": "chat",
+    "finish": "stop",
+    "tier": "default"
+   }
+  },
+  {
+   "model": "gpt-audio",
+   "feature": "wire: every optional setting",
+   "ok": true,
+   "detail": {
+    "api": "chat",
+    "finish": "stop",
+    "tier": "default"
+   }
+  },
+  {
+   "model": "gpt-6.2-astra",
+   "feature": "wire: strict output + strict tool + cache breakpoint",
+   "ok": true,
+   "detail": {
+    "api": "responses",
+    "finish": "stop",
+    "tier": "default"
+   }
+  },
+  {
+   "model": "gpt-audio",
+   "feature": "wire: every optional setting + reason none",
+   "ok": true,
+   "detail": {
+    "api": "chat",
+    "finish": "stop",
+    "tier": "default"
+   }
+  },
+  {
+   "model": "gpt-audio",
+   "feature": "wire: tools + reason high + summary (Responses)",
+   "ok": true,
+   "detail": {
+    "api": "chat",
+    "finish": "tool_calls",
+    "tier": "default"
+   }
+  },
+  {
+   "model": "gpt-audio-1.5",
+   "feature": "wire: every optional setting + reason low",
+   "ok": true,
+   "detail": {
+    "api": "chat",
+    "finish": "stop",
+    "tier": "default"
+   }
+  },
+  {
+   "model": "gpt-audio-1.5",
+   "feature": "wire: every optional setting",
+   "ok": true,
+   "detail": {
+    "api": "chat",
+    "finish": "stop",
+    "tier": "default"
+   }
+  },
+  {
+   "model": "gpt-audio",
+   "feature": "wire: strict output + strict tool + cache breakpoint",
+   "ok": true,
+   "detail": {
+    "api": "chat",
+    "finish": "stop",
+    "tier": "default"
+   }
+  },
+  {
+   "model": "gpt-audio-1.5",
+   "feature": "wire: every optional setting + reason none",
+   "ok": true,
+   "detail": {
+    "api": "chat",
+    "finish": "stop",
+    "tier": "default"
+   }
+  },
+  {
+   "model": "gpt-audio-1.5",
+   "feature": "wire: tools + reason high + summary (Responses)",
+   "ok": true,
+   "detail": {
+    "api": "chat",
+    "finish": "tool_calls",
+    "tier": "default"
+   }
+  },
+  {
+   "model": "gpt-audio-1.5",
+   "feature": "wire: strict output + strict tool + cache breakpoint",
+   "ok": true,
+   "detail": {
+    "api": "chat",
+    "finish": "stop",
+    "tier": "default"
+   }
+  },
+  {
+   "model": "o3",
+   "feature": "wire: every optional setting",
+   "ok": true,
+   "detail": {
+    "api": "chat",
+    "finish": "length",
+    "tier": "default"
+   }
+  },
+  {
+   "model": "o3",
+   "feature": "wire: every optional setting + reason low",
+   "ok": true,
+   "detail": {
+    "api": "chat",
+    "finish": "length"
+   }
+  },
+  {
+   "model": "gpt-5.4-pro",
+   "feature": "wire: tools + reason high + summary (Responses)",
+   "ok": true,
+   "detail": {
+    "api": "responses",
+    "finish": "tool_calls",
+    "tier": "default"
+   }
+  },
+  {
+   "model": "o3",
+   "feature": "wire: every optional setting + reason none",
+   "ok": true,
+   "detail": {
+    "api": "chat",
+    "finish": "length"
+   }
+  },
+  {
+   "model": "gpt-audio-mini",
+   "feature": "wire: every optional setting",
+   "ok": true,
+   "detail": {
+    "api": "chat",
+    "finish": "stop",
+    "tier": "default"
+   }
+  },
+  {
+   "model": "gpt-audio-mini",
+   "feature": "wire: every optional setting + reason none",
+   "ok": true,
+   "detail": {
+    "api": "chat",
+    "finish": "stop",
+    "tier": "default"
+   }
+  },
+  {
+   "model": "gpt-audio-mini",
+   "feature": "wire: tools + reason high + summary (Responses)",
+   "ok": true,
+   "detail": {
+    "api": "chat",
+    "finish": "tool_calls",
+    "tier": "default"
+   }
+  },
+  {
+   "model": "gpt-audio-mini",
+   "feature": "wire: every optional setting + reason low",
+   "ok": true,
+   "detail": {
+    "api": "chat",
+    "finish": "stop",
+    "tier": "default"
+   }
+  },
+  {
+   "model": "gpt-audio-mini",
+   "feature": "wire: strict output + strict tool + cache breakpoint",
+   "ok": true,
+   "detail": {
+    "api": "chat",
+    "finish": "stop",
+    "tier": "default"
+   }
+  },
+  {
+   "model": "o3",
+   "feature": "wire: tools + reason high + summary (Responses)",
+   "ok": true,
+   "detail": {
+    "api": "responses",
+    "finish": "tool_calls",
+    "tier": "default"
+   }
+  },
+  {
+   "model": "o3",
+   "feature": "wire: strict output + strict tool + cache breakpoint",
+   "ok": true,
+   "detail": {
+    "api": "chat",
+    "finish": "stop",
+    "tier": "default"
+   }
+  },
+  {
+   "model": "o3-pro",
+   "feature": "wire: every optional setting",
+   "ok": true,
+   "detail": {
+    "api": "responses",
+    "finish": "length",
+    "tier": "default"
+   }
+  },
+  {
+   "model": "o3-pro",
+   "feature": "wire: every optional setting + reason low",
+   "ok": true,
+   "detail": {
+    "api": "responses",
+    "finish": "length",
+    "tier": "default"
+   }
+  },
+  {
+   "model": "o3-pro",
+   "feature": "wire: every optional setting + reason none",
+   "ok": true,
+   "detail": {
+    "api": "responses",
+    "finish": "length",
+    "tier": "default"
+   }
+  },
+  {
+   "model": "o3-pro",
+   "feature": "wire: strict output + strict tool + cache breakpoint",
+   "ok": true,
+   "detail": {
+    "api": "responses",
+    "finish": "stop",
+    "tier": "default"
+   }
+  },
+  {
+   "model": "o3-pro",
+   "feature": "wire: tools + reason high + summary (Responses)",
+   "ok": true,
+   "detail": {
+    "api": "responses",
+    "finish": "tool_calls",
+    "tier": "default"
+   }
+  },
+  {
+   "model": "gpt-4.1-mini",
+   "feature": "stream: vision + strict tool, then the tool result",
+   "ok": true,
+   "detail": {
+    "chunks": 15,
+    "args": "{\"color\":\"red\",\"confidence\":0.99}",
+    "answer": "The main color of the image is red, and it has been recorded"
+   }
+  },
+  {
+   "model": "gpt-5.4-nano",
+   "feature": "stream: vision + strict tool, then the tool result",
+   "ok": true,
+   "detail": {
+    "chunks": 15,
+    "args": "{\"color\":\"red\",\"confidence\":0.99}",
+    "answer": "Main color recorded: **red** (confidence **0.99**)."
+   }
+  },
+  {
+   "model": "gpt-6-luna",
+   "feature": "stream: vision + strict tool, then the tool result",
+   "ok": true,
+   "detail": {
+    "chunks": 14,
+    "args": "{\"color\":\"red\",\"confidence\":0.99}",
+    "answer": "The main color is red."
+   }
+  },
+  {
+   "model": "gpt-4o-mini",
+   "feature": "stream: vision + strict tool, then the tool result",
+   "ok": true,
+   "detail": {
+    "chunks": 13,
+    "args": "{\"color\":\"red\",\"confidence\":100}",
+    "answer": "The main color of the image has been recorded as red."
+   }
+  },
+  {
+   "model": "gpt-5.6-luna",
+   "feature": "stream: vision + strict tool, then the tool result",
+   "ok": true,
+   "detail": {
+    "chunks": 12,
+    "args": "{\"color\":\"red\",\"confidence\":1}",
+    "answer": "The main color is red."
+   }
+  },
+  {
+   "model": "gpt-4.1-mini",
+   "feature": "PDF file + strict structured output",
+   "ok": true,
+   "detail": {
+    "content": "{\"word\":\"PELICAN\",\"pages\":1}",
+    "decoded": true,
+    "strict": true
+   }
+  },
+  {
+   "model": "gpt-4o-mini",
+   "feature": "PDF file + strict structured output",
+   "ok": true,
+   "detail": {
+    "content": "{\"word\":\"PELICAN\",\"pages\":1}",
+    "decoded": true,
+    "strict": true
+   }
+  },
+  {
+   "model": "gpt-6-luna",
+   "feature": "Responses stream: reasoning summary + tool, then the result with reasoning replayed (encrypted)",
+   "ok": true,
+   "detail": {}
+  },
+  {
+   "model": "gpt-5-mini",
+   "feature": "stream: vision + strict tool, then the tool result",
+   "ok": true,
+   "detail": {
+    "chunks": 15,
+    "args": "{\"color\":\"red\",\"confidence\":0.98}",
+    "answer": "I recorded the main color as red (confidence 0.98)."
+   }
+  },
+  {
+   "model": "gpt-4.1-mini",
+   "feature": "parallel tool calls, then one at a time",
+   "ok": true,
+   "detail": {
+    "parallel": 2,
+    "oneAtATime": 1
+   }
+  },
+  {
+   "model": "gpt-5.4-nano",
+   "feature": "Responses stream: reasoning summary + tool, then the result with reasoning replayed (encrypted)",
+   "ok": true,
+   "detail": {
+    "encrypted": true,
+    "reasoningTokens": 16
+   }
+  },
+  {
+   "model": "gpt-5.4-nano",
+   "feature": "PDF file + strict structured output",
+   "ok": true,
+   "detail": {
+    "content": "{\"word\":\"PELICAN\",\"pages\":1}",
+    "decoded": true,
+    "strict": true
+   }
+  },
+  {
+   "model": "gpt-4.1-mini",
+   "feature": "moderated chat + logprobs + seed + flex tier where taken",
+   "ok": true,
+   "detail": {
+    "moderation": true,
+    "tier": "default"
+   }
+  },
+  {
+   "model": "gpt-4o-mini",
+   "feature": "parallel tool calls, then one at a time",
+   "ok": true,
+   "detail": {
+    "parallel": 2,
+    "oneAtATime": 1
+   }
+  },
+  {
+   "model": "gpt-4.1-mini",
+   "feature": "abort a stream mid-way",
+   "ok": true,
+   "detail": {
+    "aborted": true,
+    "error": "Request aborted",
+    "chunks": 3
+   }
+  },
+  {
+   "model": "gpt-4o-mini",
+   "feature": "moderated chat + logprobs + seed + flex tier where taken",
+   "ok": true,
+   "detail": {
+    "moderation": true,
+    "tier": "default"
+   }
+  },
+  {
+   "model": "gpt-6-luna",
+   "feature": "PDF file + strict structured output",
+   "ok": true,
+   "detail": {
+    "content": "{\"word\":\"PELICAN\",\"pages\":1}",
+    "decoded": true,
+    "strict": true
+   }
+  },
+  {
+   "model": "gpt-4o-mini",
+   "feature": "abort a stream mid-way",
+   "ok": true,
+   "detail": {
+    "aborted": true,
+    "error": "Request aborted",
+    "chunks": 3
+   }
+  },
+  {
+   "model": "gpt-5.4-nano",
+   "feature": "parallel tool calls, then one at a time",
+   "ok": true,
+   "detail": {
+    "parallel": 2,
+    "oneAtATime": 1
+   }
+  },
+  {
+   "model": "gpt-5.6-luna",
+   "feature": "Responses stream: reasoning summary + tool, then the result with reasoning replayed (encrypted)",
+   "ok": true,
+   "detail": {
+    "summary": "**Calculating and recording a number**\n\nI need to convert th",
+    "encrypted": true,
+    "reasoningTokens": 68
+   }
+  },
+  {
+   "model": "gpt-5.6-luna",
+   "feature": "PDF file + strict structured output",
+   "ok": true,
+   "detail": {
+    "content": "{\"word\":\"PELICAN\",\"pages\":1}",
+    "decoded": true,
+    "strict": true
+   }
+  },
+  {
+   "model": "gpt-6-luna",
+   "feature": "parallel tool calls, then one at a time",
+   "ok": true,
+   "detail": {
+    "parallel": 2,
+    "oneAtATime": 1
+   }
+  },
+  {
+   "model": "gpt-5-mini",
+   "feature": "Responses stream: reasoning summary + tool, then the result with reasoning replayed (encrypted)",
+   "ok": true,
+   "detail": {
+    "encrypted": true,
+    "reasoningTokens": 128
+   }
+  },
+  {
+   "model": "gpt-5.6-luna",
+   "feature": "parallel tool calls, then one at a time",
+   "ok": true,
+   "detail": {
+    "parallel": 2,
+    "oneAtATime": 1
+   }
+  },
+  {
+   "model": "gpt-6-luna",
+   "feature": "moderated chat + logprobs + seed + flex tier where taken",
+   "ok": true,
+   "detail": {
+    "moderation": true,
+    "tier": "flex",
+    "sentTier": "flex"
+   }
+  },
+  {
+   "model": "gpt-5.4-nano",
+   "feature": "moderated chat + logprobs + seed + flex tier where taken",
+   "ok": true,
+   "detail": {
+    "moderation": true,
+    "tier": "flex",
+    "sentTier": "flex"
+   }
+  },
+  {
+   "model": "gpt-6-luna",
+   "feature": "abort a stream mid-way",
+   "ok": true,
+   "detail": {
+    "aborted": true,
+    "error": "Request aborted",
+    "chunks": 3
+   }
+  },
+  {
+   "model": "gpt-5.6-luna",
+   "feature": "moderated chat + logprobs + seed + flex tier where taken",
+   "ok": true,
+   "detail": {
+    "moderation": true,
+    "tier": "flex",
+    "sentTier": "flex"
+   }
+  },
+  {
+   "model": "gpt-5.4-nano",
+   "feature": "abort a stream mid-way",
+   "ok": true,
+   "detail": {
+    "aborted": true,
+    "error": "Request aborted",
+    "chunks": 3
+   }
+  },
+  {
+   "model": "gpt-5.6-luna",
+   "feature": "abort a stream mid-way",
+   "ok": true,
+   "detail": {
+    "aborted": true,
+    "error": "Request aborted",
+    "chunks": 3
+   }
+  },
+  {
+   "model": "gpt-5-mini",
+   "feature": "PDF file + strict structured output",
+   "ok": true,
+   "detail": {
+    "content": "{\"word\":\"PELICAN\",\"pages\":1}",
+    "decoded": true,
+    "strict": true
+   }
+  },
+  {
+   "model": "gpt-5-mini",
+   "feature": "parallel tool calls, then one at a time",
+   "ok": true,
+   "detail": {
+    "parallel": 2,
+    "oneAtATime": 1
+   }
+  },
+  {
+   "model": "gpt-5-mini",
+   "feature": "moderated chat + logprobs + seed + flex tier where taken",
+   "ok": true,
+   "detail": {
+    "moderation": true,
+    "tier": "flex",
+    "sentTier": "flex"
+   }
+  },
+  {
+   "model": "gpt-5-mini",
+   "feature": "abort a stream mid-way",
+   "ok": true,
+   "detail": {
+    "aborted": true,
+    "error": "Request aborted",
+    "chunks": 3
+   }
+  },
+  {
+   "model": "-",
+   "feature": "listModels",
+   "ok": true,
+   "detail": {
+    "count": 105
+   }
+  },
+  {
+   "model": "-",
+   "feature": "checkHealth",
+   "ok": true
+  },
+  {
+   "model": "nope-9",
+   "feature": "unknown model is an error, not retried",
+   "ok": true,
+   "detail": {
+    "error": "The model `nope-9` does not exist or you do not have access to it."
+   }
+  },
+  {
+   "model": "gpt-4o-mini",
+   "feature": "context window overflow ends as length",
+   "ok": true,
+   "detail": {
+    "input": 128000
+   }
+  },
+  {
+   "model": "gpt-5.4-nano",
+   "feature": "prompt caching: cacheKey + breakpoint, second call reads the cache",
+   "ok": true,
+   "detail": {
+    "cached": 3840
+   }
+  },
+  {
+   "model": "gpt-5.4-nano",
+   "feature": "hosted web search: citations and search count",
+   "ok": true,
+   "detail": {
+    "citations": 1,
+    "searches": 1
+   }
+  },
+  {
+   "model": "gpt-5.4-nano",
+   "feature": "hosted code interpreter",
+   "ok": true,
+   "detail": {
+    "calls": 1
+   }
+  },
+  {
+   "model": "gpt-5.4-nano",
+   "feature": "free-text (custom) tool with a regex grammar",
+   "ok": true,
+   "detail": {
+    "arguments": "{\"input\":\"ABC-123\"}"
+   }
+  },
+  {
+   "model": "gpt-5.4-nano",
+   "feature": "deferred tools through hosted tool search",
+   "ok": true,
+   "detail": {
+    "calls": [
+     "lookup_tide"
+    ]
+   }
+  },
+  {
+   "model": "gpt-5.4-nano",
+   "feature": "serviceTier flex runs on flex",
+   "ok": true,
+   "detail": {
+    "tier": "flex"
+   }
+  },
+  {
+   "model": "gpt-audio-mini",
+   "feature": "audio output (wav) and an audio question",
+   "ok": true,
+   "detail": {
+    "bytes": 54460,
+    "transcript": "Hello!",
+    "heard": "Hello! I'm here to help with text-based questions or tasks. If you'd like to describe a sound or the context, I can try to assist with that information. Just let me know what you're working on."
+   }
+  },
+  {
+   "model": "gpt-6-luna",
+   "feature": "decisions: predicate, choice and score",
+   "ok": true,
+   "detail": {
+    "late": {
+     "type": "predicate",
+     "probability": 1
+    },
+    "topic": {
+     "type": "choice",
+     "choice": "shipping",
+     "probabilities": {
+      "shipping": 0.99,
+      "billing": 0.01,
+      "product": 0
+     },
+     "confidence": 0.99
+    },
+    "mood": {
+     "type": "score",
+     "score": 1.15,
+     "probabilities": [
+      0.02,
+      0.82,
+      0.15,
+      0.01,
+      0
+     ],
+     "confidence": 0.84
+    }
+   }
+  },
+  {
+   "model": "gpt-5.4-nano",
+   "feature": "analyzeImage",
+   "ok": true,
+   "detail": {
+    "content": "Blue"
+   }
+  },
+  {
+   "model": "gpt-5.4-nano",
+   "feature": "batch: submit, poll, results in order",
+   "ok": true,
+   "detail": {
+    "status": "completed",
+    "texts": [
+     "ONE",
+     "TWO"
+    ],
+    "minutes": "1.4"
+   }
+  },
+  {
+   "model": "text-embedding-3-small",
+   "feature": "embed two texts at 256 dimensions where taken",
+   "ok": true,
+   "detail": {
+    "count": 2,
+    "dims": 256
+   }
+  },
+  {
+   "model": "text-embedding-3-large",
+   "feature": "embed two texts at 256 dimensions where taken",
+   "ok": true,
+   "detail": {
+    "count": 2,
+    "dims": 256
+   }
+  },
+  {
+   "model": "text-embedding-ada-002",
+   "feature": "embed two texts at 256 dimensions where taken",
+   "ok": true,
+   "detail": {
+    "count": 2,
+    "dims": 1536
+   }
+  },
+  {
+   "model": "tts-1",
+   "feature": "speech with instructions where taken (wav)",
+   "ok": true,
+   "detail": {
+    "bytes": 75044
+   }
+  },
+  {
+   "model": "gpt-4o-mini-tts",
+   "feature": "speech with instructions where taken (wav)",
+   "ok": true,
+   "detail": {
+    "bytes": 110444
+   }
+  },
+  {
+   "model": "whisper-1",
+   "feature": "transcribe (verbose_json) with a prompt, and stream where taken",
+   "ok": true,
+   "detail": {
+    "text": "The quick brown fox jumps over the lazy dog.",
+    "segments": 1,
+    "speakers": ""
+   }
+  },
+  {
+   "model": "gpt-4o-mini-transcribe",
+   "feature": "transcribe (json) with a prompt, and stream where taken",
+   "ok": true,
+   "detail": {
+    "text": "The quick brown fox jumps over the lazy dog.",
+    "speakers": "",
+    "streamed": "The quick brown fox jumps over the lazy "
+   }
+  },
+  {
+   "model": "gpt-4o-transcribe-diarize",
+   "feature": "transcribe (diarized_json) with a prompt, and stream where taken",
+   "ok": true,
+   "detail": {
+    "text": "The quick brown fox jumps over the lazy dog.",
+    "segments": 1,
+    "speakers": "A"
+   }
+  },
+  {
+   "model": "gpt-transcribe",
+   "feature": "transcribe (json) with a prompt, and stream where taken",
+   "ok": true,
+   "detail": {
+    "text": "The quick brown fox jumps over the lazy dog.",
+    "speakers": "",
+    "streamed": "The quick brown fox jumps over the lazy "
+   }
+  },
+  {
+   "model": "gpt-image-1-mini",
+   "feature": "generate (low, webp) then stream partials then edit",
+   "ok": true,
+   "detail": {
+    "usage": {
+     "text": {
+      "input": 13
+     },
+     "image": {
+      "input": 0,
+      "tokens": 272,
+      "output": [
+       {
+        "quality": "low",
+        "size": {
+         "width": 1024,
+         "height": 1024
+        },
+        "count": 1
+       }
+      ]
+     }
+    },
+    "partials": 1
+   }
+  }
+ ]
+}
