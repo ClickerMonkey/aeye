@@ -1,0 +1,72 @@
+{
+  "name": "@aeye/anthropic",
+  "version": "0.10.2",
+  "description": "@aeye Anthropic - Claude (Anthropic Messages API) integration for @aeye",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc",
+    "test": "jest",
+    "test:unit": "jest --testPathIgnorePatterns=__integration__",
+    "test:integration": "jest --testPathPattern=__integration__",
+    "test:coverage": "jest --coverage --testPathIgnorePatterns=__integration__",
+    "test:watch": "jest --watch",
+    "clean": "rimraf dist tsconfig.tsbuildinfo",
+    "typecheck": "tsc --noEmit"
+  },
+  "keywords": [
+    "ai",
+    "anthropic",
+    "claude",
+    "typescript"
+  ],
+  "author": "ClickerMonkey",
+  "license": "GPL-3.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ClickerMonkey/aeye.git",
+    "directory": "packages/anthropic"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "aeye-*.md"
+  ],
+  "dependencies": {
+    "@aeye/ai": "^0.10.2",
+    "@aeye/core": "^0.10.2",
+    "@anthropic-ai/sdk": "^1.14.0"
+  },
+  "devDependencies": {
+    "@types/jest": "^30.0.0",
+    "@types/node": "^24.10.1",
+    "jest": "^30.2.0",
+    "ts-jest": "^29.4.5",
+    "typescript": "^5.9.3"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "homepage": "https://github.com/ClickerMonkey/aeye#readme",
+  "bugs": {
+    "url": "https://github.com/ClickerMonkey/aeye/issues"
+  }
+}
