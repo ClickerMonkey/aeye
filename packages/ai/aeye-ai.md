@@ -184,11 +184,11 @@ Every callback given to `ai.prompt` (`input`, `schema`, `config`, `reconfig`, `r
 ## Provider & core integration
 
 - **Provider packages** export classes implementing the core `Provider` interface, e.g. `new OpenAIProvider({ apiKey })`, `new OpenRouterProvider({ apiKey })`, `new AWSProvider(...)`, `new ReplicateProvider(...)`. You map them under arbitrary keys in `.providers({ ... })`; the key is the provider identifier used in `metadata.providers.allow/deny`, model IDs (`provider/model`), and `ai.providers`.
-- **`@aeye/models`** provides a curated `models` array and a `strictSupport` `ModelOverride[]`. Splat both so selection knows real pricing/capabilities and which models truly support strict tool/output mode:
+- **`@aeye/models`** provides the `models` catalog: pricing, capabilities, `supportedParameters`, and per model its schema rules (`ModelInfo.schema`) and provider options (`ModelInfo.providerOptions`). Register it so selection knows real pricing/capabilities and which models truly support strict tool/output mode (`strictSupport` is now an empty, deprecated array):
 
   ```typescript
-  import { models, strictSupport } from '@aeye/models';
-  const ai = AI.with().providers({ openai }).create({ models, modelOverrides: [...strictSupport] });
+  import { models } from '@aeye/models';
+  const ai = AI.with().providers({ openai }).create({ models });
   ```
 - **`@aeye/core`** supplies the building blocks `@aeye/ai` re-exports (`Request`, `Response`, `Chunk`, `Message`, `Usage`, `Executor`, `Streamer`, `ToolInput`, `PromptInput`, `AgentInput`, `Component*`). Strict-mode descriptor mechanics live in core; `@aeye/ai` only wires the `strict` flag into selection (`true` → required `toolsStrict`, numeric/omitted → optional preference). Custom format families are registered in core via `registerDescriptor`.
 
@@ -221,7 +221,8 @@ const chatAI = ai.extend<{ chatId: string }>({ defaultContext: {} });
 
 - `ModelRegistry` — the registry class (`getModel`, `registerModel(s)`, `listModels`, `providedModels`, `searchModels`, `selectModel`, `getProvider`, `getProviderCapabilities`, `getStrictFormat`, `refresh`). Accessible as `ai.registry`.
 - `getProviderCapabilities(provider)` → `Set<ModelCapability>` inferred from provider methods.
-- `resolveStrictFormat(model)` → strict dialect family or `undefined` (checks `strictFormat`, then `provider`, then `id` prefix).
+- `resolveStrictFormat(model)` → strict dialect family or `undefined`, from the model's data only (`schema`, then `strictFormat`); never from its provider name or id.
+- `supportedRequest(request, model)` → the request without the optional settings the model's `supportedParameters` doesn't list (used by `forModel` and by every provider on the wire); `applyModelOverride` / `mergeData` → the deep merge `modelOverrides` uses for `schema`, `providerOptions`, `pricing`, `metadata`.
 - `clampReasoningEffort(effort, accepted?)` — the accepted reasoning effort nearest the one asked for (unchanged when `accepted` is unknown).
 - `isModelInfo(input)` — type guard distinguishing a full `ModelInfo` from a model reference.
 - `detectTier(name)`, `detectCapabilitiesFromModality(modality, id)`, `detectZDRFromModeration(isModerated)` — heuristics used as fallbacks during refresh.
@@ -235,7 +236,7 @@ const chatAI = ai.extend<{ chatId: string }>({ defaultContext: {} });
 - **`refresh()` clears and re-fetches** all models. Models passed via `config.models` are preserved because they are also added as an internal `'config'` model source.
 - **Pricing is per 1M tokens** (image output pricing is per-image by quality/size; `perRequest` is a flat add-on). `estimate*Usage` is heuristic (char-count divisors), not a real tokenizer — treat estimated cost as approximate.
 - **Selection without registered models fails** — with no `models`/`modelSources`/provider `listModels`, only an explicit `metadata.model` will resolve. Call `models.refresh()` or pass `config.models` first.
-- **`strict: true` is a hard filter**; numeric or omitted `strict` is only a scoring preference. Without `@aeye/models` `strictSupport` overrides (or explicit `strictFormat`), models default to lenient even if the API supports strict.
+- **`strict: true` is a hard filter**; numeric or omitted `strict` is only a scoring preference. Without `@aeye/models` data (or an explicit `schema` / `strictFormat`), a model gets its provider's declared default rules and no `'toolsStrict'` capability.
 - **Builder generics carry no runtime data** — `AI.with<Ctx, Meta>()` only types the instance; actual defaults come from `.create(config)`.
 </content>
 </invoke>

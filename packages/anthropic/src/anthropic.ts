@@ -18,7 +18,7 @@ import type {
   ModelInfo,
   Provider,
 } from '@aeye/ai';
-import { detectTier, isModelInfo } from '@aeye/ai';
+import { isModelInfo, supportedRequest } from '@aeye/ai';
 import {
   type BaseRequest,
   type Chunk,
@@ -59,12 +59,13 @@ import {
 } from './convert';
 import {
   type AnthropicApiVersion,
+  type AnthropicModelOptions,
   claudeParameters,
-  type ClaudeExtraPricing,
   type ClaudeModelTraits,
-  curatedModel,
   DEFAULT_API_VERSION,
-  traitsFor,
+  ANTHROPIC_SCHEMA_DEFAULTS,
+  findModel,
+  traitsOf,
 } from './models';
 import { abortError, errorStatus, isSpendLimit, retryAfterMs, type RetryConfig, type RetryContext, type RetryEvents, withRetry } from './retry';
 import { ContextWindowError, ProviderAuthError, ProviderError, ProviderQuotaError, RateLimitError } from './types';
@@ -185,6 +186,11 @@ export interface AnthropicConfig {
   retryEvents?: RetryEvents;
   // Hooks around requests
   hooks?: AnthropicHooks;
+  // What the provider knows about models it is called with by id alone
+  // (found by id or `providerOptions.anthropic.aliases`), e.g. `anthropicModels`
+  // from `@aeye/models`. A model given as `ModelInfo` (as the AI layer does)
+  // is read as given; a model found nowhere gets ANTHROPIC_MODEL_DEFAULTS.
+  models?: ModelInfo[];
   // Default models
   defaultModels?: {
     chat?: ModelInput;
@@ -351,7 +357,7 @@ export class AnthropicProvider implements Provider<AnthropicConfig> {
       throw new ProviderError(this.name, `Model is required for ${this.name} requests`);
     }
     const apiVersion = effectiveConfig.apiVersion ?? DEFAULT_API_VERSION;
-    const modelInfo = (isModelInfo(model) ? model as ModelInfo : undefined) ?? pickModelInfo(metadata, ctx, model.id) ?? curatedModel(model.id, apiVersion);
+    const modelInfo = (isModelInfo(model) ? model as ModelInfo : undefined) ?? pickModelInfo(metadata, ctx, model.id) ?? findModel(effectiveConfig.models, model.id);
     const retryConfig: RetryConfig = { ...effectiveConfig.retry, ...request.extra?.retry };
     const retryEvents: RetryEvents = request.extra?.retryEvents || effectiveConfig.retryEvents || {};
     const retryContext: RetryContext = { operation, model: model.id, provider: this.name, startTime: Date.now() };
@@ -364,7 +370,7 @@ export class AnthropicProvider implements Provider<AnthropicConfig> {
       metadata,
       model,
       modelInfo,
-      traits: traitsFor(model.id, modelInfo),
+      traits: traitsOf(modelInfo),
       apiVersion,
       signal: effectiveSignal,
       retry: (call) => withRetry(call, retryContext, retryConfig, retryEvents, effectiveSignal),
@@ -372,10 +378,12 @@ export class AnthropicProvider implements Provider<AnthropicConfig> {
   }
 
   /**
-   * The model a call's schemas are planned for.
+   * The model a call's schemas are planned for: its `ModelInfo`, or its id
+   * alone (then planned with {@link ANTHROPIC_SCHEMA_DEFAULTS} and no strict
+   * capabilities, so nothing is sent strict that isn't known to be taken).
    */
   protected schemaModel(run: OperationRun): ModelLike {
-    return run.modelInfo ?? { id: run.model.id, provider: this.name, strictFormat: 'anthropic', capabilities: ['structured', 'toolsStrict', 'json'] };
+    return run.modelInfo ?? { id: run.model.id, provider: this.name };
   }
 
   /**
@@ -383,20 +391,33 @@ export class AnthropicProvider implements Provider<AnthropicConfig> {
    */
   protected supportedStrictFamilies: ReadonlySet<string> = new Set<string>(['anthropic']);
 
+  /**
+   * How a request's schemas are planned: the families the provider speaks,
+   * and the rules of a model whose `ModelInfo` has no `schema`.
+   */
+  protected planOptions() {
+    return { speaks: this.supportedStrictFamilies, defaults: ANTHROPIC_SCHEMA_DEFAULTS };
+  }
+
   // ============================================================================
   // Models
   // ============================================================================
 
   /**
-   * A Models API entry as `ModelInfo`: limits, effort levels, thinking
-   * modes and input types from the API; prices and what the API doesn't
-   * report (sampling, forced tool choice, server tool versions) from the
-   * curated table, or guessed from the id for a model it doesn't know.
+   * A Models API entry as `ModelInfo`, from what the API reports alone:
+   * limits, effort levels, thinking modes (`always` when thinking can't be
+   * turned off, `budget` without adaptive thinking, `adaptive` otherwise,
+   * which only thinks when asked), input types and strict-schema support.
+   * Everything the API doesn't report (prices, sampling, forced tool choice,
+   * mid-conversation system messages, prefill, fast mode, measured schema
+   * limits) is left to the model's data: the AI registry merges
+   * `@aeye/models` over these entries, and `config.models` entries are used
+   * as they are.
    */
   protected convertModel(model: Anthropic.Models.ModelInfo, apiVersion: AnthropicApiVersion): ModelInfo {
-    const curated = curatedModel(model.id, apiVersion);
+    const known = findModel(this.config.models, model.id);
     const caps = model.capabilities;
-    const capabilities = new Set<ModelCapability>(curated?.capabilities ?? ['chat', 'streaming', 'tools', 'json']);
+    const capabilities = new Set<ModelCapability>(known?.capabilities ?? ['chat', 'streaming', 'tools', 'json']);
     const toggle = (capability: ModelCapability, supported: boolean | undefined) => {
       if (supported === true) capabilities.add(capability);
       if (supported === false) capabilities.delete(capability);
@@ -411,34 +432,34 @@ export class AnthropicProvider implements Provider<AnthropicConfig> {
     const levels: ReasoningEffort[] = ['low', 'medium', 'high', 'xhigh', 'max'];
     const efforts = caps?.effort?.supported
       ? levels.filter(level => (caps.effort as unknown as Record<string, { supported?: boolean } | null>)[level]?.supported)
-      : caps?.effort ? undefined : curated?.reasoningEfforts;
+      : caps?.effort ? undefined : known?.reasoningEfforts;
 
-    const guessed = traitsFor(model.id, curated);
     const types = caps?.thinking?.types;
-    const traits: ClaudeModelTraits = curated ? guessed : {
-      ...guessed,
-      thinking: !types ? guessed.thinking
-        : types.adaptive?.supported && !types.disabled?.supported && !types.between_tools?.supported ? 'always'
+    const listed: AnthropicModelOptions = types ? {
+      thinking: types.adaptive?.supported && !types.disabled?.supported && !types.between_tools?.supported ? 'always'
         : !types.adaptive?.supported && types.enabled?.supported ? 'budget'
-        : guessed.thinking === 'budget' ? 'adaptive' : guessed.thinking,
-      thinkingOff: types?.between_tools?.supported ? 'between_tools' : types?.disabled?.supported ? 'disabled' : undefined,
-      dynamicWebTools: caps?.code_execution?.supported ?? guessed.dynamicWebTools,
-    };
+        : 'adaptive',
+      thinkingOff: types.between_tools?.supported ? 'between_tools' : types.disabled?.supported ? 'disabled' : undefined,
+    } : {};
+    const options: AnthropicModelOptions = { ...listed, ...known?.providerOptions?.anthropic };
+    const traits = traitsOf({ providerOptions: { anthropic: options } });
 
     return {
-      ...(curated ?? { pricing: {}, tier: detectTier(model.id), tokenizer: 'Claude' as const, strictFormat: 'anthropic' as const }),
+      // Without data: no prices, and the tier from the API's lifecycle (not from the id)
+      ...(known ?? { pricing: {}, tier: model.lifecycle && model.lifecycle !== 'active' ? 'legacy' as const : 'flagship' as const, tokenizer: 'Claude' as const }),
       id: model.id,
       provider: this.name,
-      name: model.display_name || curated?.name || model.id,
+      name: model.display_name || known?.name || model.id,
       capabilities,
-      contextWindow: model.max_input_tokens ?? curated?.contextWindow ?? 0,
-      maxOutputTokens: model.max_tokens ?? curated?.maxOutputTokens,
+      contextWindow: model.max_input_tokens ?? known?.contextWindow ?? 0,
+      maxOutputTokens: model.max_tokens ?? known?.maxOutputTokens,
       supportedParameters: claudeParameters(traits, apiVersion),
       reasoningEfforts: efforts,
-      retiresAt: model.retires_at?.slice(0, 10) ?? curated?.retiresAt,
+      retiresAt: model.retires_at?.slice(0, 10) ?? known?.retiresAt,
+      schema: known?.schema ?? (caps?.structured_outputs?.supported ? ANTHROPIC_SCHEMA_DEFAULTS : undefined),
+      providerOptions: { ...known?.providerOptions, anthropic: options },
       metadata: {
-        ...curated?.metadata,
-        ...traits,
+        ...known?.metadata,
         created: model.created_at,
         lifecycle: model.lifecycle,
         line: model.line,
@@ -451,8 +472,8 @@ export class AnthropicProvider implements Provider<AnthropicConfig> {
   }
 
   /**
-   * List the models the account can use (the Models API), with prices and
-   * request traits from the curated table.
+   * List the models the account can use (the Models API), from what the API
+   * reports (see `convertModel`) and `config.models`.
    */
   async listModels(config?: AnthropicConfig): Promise<ModelInfo[]> {
     const effective = { ...this.config, ...config };
@@ -486,6 +507,20 @@ export class AnthropicProvider implements Provider<AnthropicConfig> {
   // ============================================================================
 
   /**
+   * A request without the optional settings the model's data says it
+   * doesn't take (`supportedRequest` over its `supportedParameters`, with
+   * `temperature` and `top_p` on API version 2023-06-01 for a model whose
+   * `sampling` option says so). A model with no `supportedParameters` keeps
+   * them; the options decide the rest.
+   */
+  protected supported(request: Request, run: OperationRun): Request {
+    const listed = run.modelInfo?.supportedParameters;
+    if (!listed?.size) return request;
+    const sampling = run.traits.sampling && run.apiVersion === '2023-06-01' ? ['temperature', 'topP'] as const : [];
+    return supportedRequest(request, { supportedParameters: new Set([...listed, ...sampling]) }).request;
+  }
+
+  /**
    * The Messages parameters for a request (prepared by `prepareRequest`):
    *
    * - only the allowed tools, and forced tool use as the model takes it;
@@ -501,8 +536,10 @@ export class AnthropicProvider implements Provider<AnthropicConfig> {
    *
    * @param streaming - Whether the response streams, which sets the default `max_tokens`.
    */
-  protected async buildParams(request: Request, run: OperationRun, streaming: boolean): Promise<BuiltParams> {
+  protected async buildParams(planned: Request, run: OperationRun, streaming: boolean): Promise<BuiltParams> {
     const { traits, modelInfo, config } = run;
+    // Only what the model's data says it takes goes on the wire
+    const request = this.supported(planned, run);
     const cache: Anthropic.Messages.CacheControlEphemeral = config.cache?.ttl ? { type: 'ephemeral', ttl: config.cache.ttl } : { type: 'ephemeral' };
     const allowed = withAllowedTools(request);
     const tools = toTools(allowed, traits, this.name);
@@ -513,7 +550,7 @@ export class AnthropicProvider implements Provider<AnthropicConfig> {
       sent = { ...sent, messages: withSystemText(sent.messages, JSON_INSTRUCTION) };
     }
     const { system, messages } = await toMessages(sent.messages, traits, cache);
-    // Claude 4.6 and later reject a conversation that ends with the assistant (prefill)
+    // A model that takes no prefill rejects a conversation that ends with the assistant
     if (!traits.prefill && messages[messages.length - 1]?.role === 'assistant') {
       messages.push({ role: 'user', content: [{ type: 'text', text: 'Continue.' }] });
     }
@@ -525,7 +562,7 @@ export class AnthropicProvider implements Provider<AnthropicConfig> {
     const thinking = toThinking(traits, request.reason, modelInfo?.reasoningEfforts, maxTokens, tools.forced, limit);
     const thinkingOn = thinking.thinking?.type === 'adaptive' || thinking.thinking?.type === 'enabled' || (!thinking.thinking && traits.thinking !== 'adaptive' && traits.thinking !== 'budget');
 
-    // Sampling: only on 2023-06-01, only on models that ever took it, one of
+    // Sampling: only on 2023-06-01, only on models whose data says so, one of
     // temperature and top_p, and with thinking on only a top_p of 0.95 to 1
     const sampling = traits.sampling && run.apiVersion === '2023-06-01';
     const temperature = sampling && !thinkingOn ? request.temperature : undefined;
@@ -534,8 +571,8 @@ export class AnthropicProvider implements Provider<AnthropicConfig> {
       : undefined;
 
     const extra = Object.fromEntries(Object.entries(request.extra ?? {}).filter(([key]) => !CALL_KEYS.has(key)));
-    const fast = request.serviceTier === 'fast' && !!(modelInfo?.metadata?.pricing as ClaudeExtraPricing | undefined)?.fast;
-    const fastBeta = fast && !!(modelInfo?.metadata?.pricing as ClaudeExtraPricing | undefined)?.fastBeta;
+    const fast = request.serviceTier === 'fast' && !!traits.fastMode;
+    const fastBeta = fast && traits.fastMode === 'beta';
     const stop = request.stop === undefined ? undefined : Array.isArray(request.stop) ? request.stop : [request.stop];
 
     const params = {
@@ -554,7 +591,7 @@ export class AnthropicProvider implements Provider<AnthropicConfig> {
       ...(request.userKey ? { metadata: { user_id: request.userKey } } : {}),
       ...(toWireServiceTier(request.serviceTier) ? { service_tier: toWireServiceTier(request.serviceTier) } : {}),
       ...(fast ? { speed: 'fast' } : {}),
-      ...(config.inferenceGeo && traits.inferenceGeo !== false ? { inference_geo: config.inferenceGeo } : {}),
+      ...(config.inferenceGeo && traits.inferenceGeo ? { inference_geo: config.inferenceGeo } : {}),
       ...(config.cache?.automatic ? { cache_control: cache } : {}),
       ...extra,
     } as MessageCreateParams;
@@ -752,7 +789,7 @@ export class AnthropicProvider implements Provider<AnthropicConfig> {
    */
   private async start(operation: string, request: Request, ctx: AIContextAny, metadata: AIMetadataAny | undefined, config: AnthropicConfig | undefined, signal: AbortSignal | undefined): Promise<[Request, OperationRun]> {
     const run = this.prepare(operation, request, ctx, metadata, config, signal, 'chat');
-    const sent = await prepareRequest(request, this.schemaModel(run), { speaks: this.supportedStrictFamilies });
+    const sent = await prepareRequest(request, this.schemaModel(run), this.planOptions());
     return [sent, run];
   }
 
@@ -864,7 +901,7 @@ export class AnthropicProvider implements Provider<AnthropicConfig> {
     }
     const run = this.prepare('submit batch', first, ctx, undefined, config, undefined, 'chat');
     const entries = await Promise.all(requests.map(async (request, index) => {
-      const sent = await prepareRequest({ ...request, model: run.model }, this.schemaModel(run), { speaks: this.supportedStrictFamilies });
+      const sent = await prepareRequest({ ...request, model: run.model }, this.schemaModel(run), this.planOptions());
       const { params } = await this.buildParams(sent, run, false);
       return { custom_id: String(index), params };
     }));

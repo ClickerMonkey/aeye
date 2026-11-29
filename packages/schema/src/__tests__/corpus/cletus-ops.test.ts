@@ -167,10 +167,10 @@ describe('query_type_selector (dba.tsx:682) and unique fields (dba.tsx:1123)', (
 
   it('unique fields: strict structured output on OpenAI; on Claude without structured output it is prompt text', () => {
     expect(profileProblems(O.UniqueFieldsOutput, [{ fields: ['email'] }, { fields: [] }], { tool: false })).toEqual([]);
-    const gpt = profileFor({ id: 'gpt-5.4', provider: 'openai', capabilities: ['toolsStrict', 'structured', 'json'] }).request([{ kind: 'output', schema: O.UniqueFieldsOutput }]).get('output');
+    const gpt = profileFor({ id: 'gpt-5.4', provider: 'openai', schema: { base: 'openai' }, capabilities: ['toolsStrict', 'structured', 'json'] }).request([{ kind: 'output', schema: O.UniqueFieldsOutput }]).get('output');
     expect([gpt.strict, gpt.delivery]).toEqual([true, 'structured']);
     expect(gpt.jsonSchema).toEqual({ type: 'object', properties: { fields: { type: 'array', items: { type: 'string' } } }, required: ['fields'], additionalProperties: false });
-    const claude = profileFor({ id: 'claude-old', provider: 'anthropic', capabilities: ['json'] }).request([{ kind: 'output', schema: O.UniqueFieldsOutput }]).get('output');
+    const claude = profileFor({ id: 'claude-old', provider: 'anthropic', schema: { base: 'anthropic' }, capabilities: ['json'] }).request([{ kind: 'output', schema: O.UniqueFieldsOutput }]).get('output');
     expect(claude.delivery).toBe('prompt');
     expect(claude.promptText).toContain('fields: string[]');
     expect(claude.parseText('{"fields":["email"]}').ok).toBe(true);

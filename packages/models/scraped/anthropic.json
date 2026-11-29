@@ -1,0 +1,1070 @@
+[
+ {
+  "id": "claude-fable-5",
+  "provider": "anthropic",
+  "name": "Claude Fable 5",
+  "contextWindow": 1000000,
+  "maxOutputTokens": 128000,
+  "tier": "legacy",
+  "tokenizer": "Claude",
+  "capabilities": [
+   "chat",
+   "streaming",
+   "tools",
+   "json",
+   "vision",
+   "files",
+   "structured",
+   "toolsStrict",
+   "reasoning"
+  ],
+  "supportedParameters": [
+   "maxTokens",
+   "stop",
+   "tools",
+   "toolChoice",
+   "toolsStrict",
+   "responseFormat",
+   "structuredOutput",
+   "reason",
+   "serviceTier"
+  ],
+  "pricing": {
+   "text": {
+    "input": 10,
+    "output": 50,
+    "cached": 1,
+    "cacheWrite": 12.5
+   },
+   "tools": {
+    "web_search": 0.01,
+    "web_fetch": 0
+   }
+  },
+  "reasoningEfforts": [
+   "low",
+   "medium",
+   "high",
+   "xhigh",
+   "max"
+  ],
+  "providerOptions": {
+   "anthropic": {
+    "thinking": "always",
+    "sampling": false,
+    "forcedToolChoice": true,
+    "midConversationSystem": true,
+    "pricing": {
+     "cacheWrite1h": 20
+    }
+   }
+  },
+  "metadata": {
+   "lifecycle": "active",
+   "line": "fable",
+   "created": "2026-06-07",
+   "batch": true,
+   "citations": true,
+   "webSearch": true,
+   "codeExecution": true
+  }
+ },
+ {
+  "id": "claude-fable-5-1",
+  "provider": "anthropic",
+  "name": "Claude Fable 5.1",
+  "contextWindow": 1000000,
+  "maxOutputTokens": 128000,
+  "tier": "legacy",
+  "tokenizer": "Claude",
+  "capabilities": [
+   "chat",
+   "streaming",
+   "tools",
+   "json",
+   "vision",
+   "files",
+   "structured",
+   "toolsStrict",
+   "reasoning"
+  ],
+  "supportedParameters": [
+   "maxTokens",
+   "stop",
+   "tools",
+   "toolChoice",
+   "toolsStrict",
+   "responseFormat",
+   "structuredOutput",
+   "reason",
+   "serviceTier"
+  ],
+  "pricing": {
+   "text": {
+    "input": 10,
+    "output": 50,
+    "cached": 0.25,
+    "cacheWrite": 12.5
+   },
+   "tools": {
+    "web_search": 0.01,
+    "web_fetch": 0
+   }
+  },
+  "reasoningEfforts": [
+   "low",
+   "medium",
+   "high",
+   "xhigh",
+   "max"
+  ],
+  "providerOptions": {
+   "anthropic": {
+    "thinking": "always",
+    "sampling": false,
+    "forcedToolChoice": false,
+    "midConversationSystem": true,
+    "pricing": {
+     "cacheWrite1h": 20
+    }
+   }
+  },
+  "metadata": {
+   "lifecycle": "active",
+   "line": "fable",
+   "created": "2026-08-28",
+   "batch": true,
+   "citations": true,
+   "webSearch": true,
+   "codeExecution": true
+  }
+ },
+ {
+  "id": "claude-fable-5-2",
+  "provider": "anthropic",
+  "name": "Claude Fable 5.2",
+  "contextWindow": 1000000,
+  "maxOutputTokens": 128000,
+  "tier": "flagship",
+  "tokenizer": "Claude",
+  "capabilities": [
+   "chat",
+   "streaming",
+   "tools",
+   "json",
+   "vision",
+   "files",
+   "structured",
+   "toolsStrict",
+   "reasoning"
+  ],
+  "supportedParameters": [
+   "maxTokens",
+   "stop",
+   "tools",
+   "toolChoice",
+   "toolsStrict",
+   "responseFormat",
+   "structuredOutput",
+   "reason",
+   "serviceTier"
+  ],
+  "pricing": {
+   "text": {
+    "input": 8,
+    "output": 40,
+    "cached": 0.2,
+    "cacheWrite": 10
+   },
+   "tools": {
+    "web_search": 0.01,
+    "web_fetch": 0
+   }
+  },
+  "reasoningEfforts": [
+   "low",
+   "medium",
+   "high",
+   "xhigh",
+   "max"
+  ],
+  "providerOptions": {
+   "anthropic": {
+    "thinking": "always",
+    "sampling": false,
+    "forcedToolChoice": false,
+    "midConversationSystem": true,
+    "fastMode": "ga",
+    "pricing": {
+     "cacheWrite1h": 16,
+     "fast": {
+      "input": 16,
+      "output": 80
+     }
+    }
+   }
+  },
+  "metadata": {
+   "lifecycle": "active",
+   "line": "fable",
+   "created": "2026-11-09",
+   "batch": true,
+   "citations": true,
+   "webSearch": true,
+   "codeExecution": true
+  }
+ },
+ {
+  "id": "claude-haiku-4-5-20251001",
+  "provider": "anthropic",
+  "name": "Claude Haiku 4.5",
+  "contextWindow": 200000,
+  "maxOutputTokens": 64000,
+  "tier": "legacy",
+  "tokenizer": "Claude",
+  "capabilities": [
+   "chat",
+   "streaming",
+   "tools",
+   "json",
+   "vision",
+   "files",
+   "structured",
+   "toolsStrict",
+   "reasoning"
+  ],
+  "supportedParameters": [
+   "maxTokens",
+   "stop",
+   "tools",
+   "toolChoice",
+   "toolsStrict",
+   "responseFormat",
+   "structuredOutput",
+   "reason",
+   "serviceTier"
+  ],
+  "pricing": {
+   "text": {
+    "input": 1,
+    "output": 5,
+    "cached": 0.1,
+    "cacheWrite": 1.25
+   },
+   "tools": {
+    "web_search": 0.01,
+    "web_fetch": 0
+   }
+  },
+  "providerOptions": {
+   "anthropic": {
+    "thinking": "budget",
+    "thinkingOff": "disabled",
+    "forcedToolChoice": true,
+    "midConversationSystem": false,
+    "pricing": {
+     "cacheWrite1h": 2
+    }
+   }
+  },
+  "metadata": {
+   "lifecycle": "active",
+   "line": "haiku",
+   "created": "2025-10-15",
+   "batch": true,
+   "citations": true,
+   "webSearch": true,
+   "codeExecution": true
+  }
+ },
+ {
+  "id": "claude-haiku-5-5",
+  "provider": "anthropic",
+  "name": "Claude Haiku 5.5",
+  "contextWindow": 1000000,
+  "maxOutputTokens": 128000,
+  "tier": "efficient",
+  "tokenizer": "Claude",
+  "capabilities": [
+   "chat",
+   "streaming",
+   "tools",
+   "json",
+   "vision",
+   "files",
+   "structured",
+   "toolsStrict",
+   "reasoning"
+  ],
+  "supportedParameters": [
+   "maxTokens",
+   "stop",
+   "tools",
+   "toolChoice",
+   "toolsStrict",
+   "responseFormat",
+   "structuredOutput",
+   "reason",
+   "serviceTier"
+  ],
+  "pricing": {
+   "text": {
+    "input": 0.1,
+    "output": 0.5,
+    "cached": 0.01,
+    "cacheWrite": 0.125
+   },
+   "tools": {
+    "web_search": 0.01,
+    "web_fetch": 0
+   }
+  },
+  "reasoningEfforts": [
+   "low",
+   "medium",
+   "high",
+   "xhigh",
+   "max"
+  ],
+  "providerOptions": {
+   "anthropic": {
+    "thinking": "default",
+    "thinkingOff": "disabled",
+    "sampling": false,
+    "forcedToolChoice": true,
+    "midConversationSystem": true,
+    "pricing": {
+     "cacheWrite1h": 0.2,
+     "longContext": {
+      "threshold": 100000,
+      "input": 0.5,
+      "output": 2.5,
+      "cached": 0.05,
+      "cacheWrite": 0.625,
+      "cacheWrite1h": 1
+     }
+    }
+   }
+  },
+  "metadata": {
+   "lifecycle": "active",
+   "line": "haiku",
+   "created": "2026-10-07",
+   "batch": true,
+   "citations": true,
+   "webSearch": true,
+   "codeExecution": true
+  }
+ },
+ {
+  "id": "claude-opus-4-5-20251101",
+  "provider": "anthropic",
+  "name": "Claude Opus 4.5",
+  "contextWindow": 200000,
+  "maxOutputTokens": 64000,
+  "tier": "legacy",
+  "tokenizer": "Claude",
+  "capabilities": [
+   "chat",
+   "streaming",
+   "tools",
+   "json",
+   "vision",
+   "files",
+   "structured",
+   "toolsStrict",
+   "reasoning"
+  ],
+  "supportedParameters": [
+   "maxTokens",
+   "stop",
+   "tools",
+   "toolChoice",
+   "toolsStrict",
+   "responseFormat",
+   "structuredOutput",
+   "reason",
+   "serviceTier"
+  ],
+  "pricing": {
+   "text": {
+    "input": 5,
+    "output": 25,
+    "cached": 0.5,
+    "cacheWrite": 6.25
+   },
+   "tools": {
+    "web_search": 0.01,
+    "web_fetch": 0
+   }
+  },
+  "reasoningEfforts": [
+   "low",
+   "medium",
+   "high"
+  ],
+  "retiresAt": "2027-01-22",
+  "providerOptions": {
+   "anthropic": {
+    "thinking": "budget",
+    "thinkingOff": "disabled",
+    "forcedToolChoice": true,
+    "midConversationSystem": false,
+    "pricing": {
+     "cacheWrite1h": 10
+    }
+   }
+  },
+  "metadata": {
+   "lifecycle": "deprecated",
+   "line": "opus",
+   "created": "2025-11-24",
+   "batch": true,
+   "citations": true,
+   "webSearch": true,
+   "codeExecution": true
+  }
+ },
+ {
+  "id": "claude-opus-4-6",
+  "provider": "anthropic",
+  "name": "Claude Opus 4.6",
+  "contextWindow": 1000000,
+  "maxOutputTokens": 128000,
+  "tier": "legacy",
+  "tokenizer": "Claude",
+  "capabilities": [
+   "chat",
+   "streaming",
+   "tools",
+   "json",
+   "vision",
+   "files",
+   "structured",
+   "toolsStrict",
+   "reasoning"
+  ],
+  "supportedParameters": [
+   "maxTokens",
+   "stop",
+   "tools",
+   "toolChoice",
+   "toolsStrict",
+   "responseFormat",
+   "structuredOutput",
+   "reason",
+   "serviceTier"
+  ],
+  "pricing": {
+   "text": {
+    "input": 5,
+    "output": 25,
+    "cached": 0.5,
+    "cacheWrite": 6.25
+   },
+   "tools": {
+    "web_search": 0.01,
+    "web_fetch": 0
+   }
+  },
+  "reasoningEfforts": [
+   "low",
+   "medium",
+   "high",
+   "max"
+  ],
+  "providerOptions": {
+   "anthropic": {
+    "thinking": "adaptive",
+    "thinkingOff": "disabled",
+    "forcedToolChoice": true,
+    "midConversationSystem": false,
+    "pricing": {
+     "cacheWrite1h": 10
+    }
+   }
+  },
+  "metadata": {
+   "lifecycle": "active",
+   "line": "opus",
+   "created": "2026-02-04",
+   "batch": true,
+   "citations": true,
+   "webSearch": true,
+   "codeExecution": true
+  }
+ },
+ {
+  "id": "claude-opus-4-7",
+  "provider": "anthropic",
+  "name": "Claude Opus 4.7",
+  "contextWindow": 1000000,
+  "maxOutputTokens": 128000,
+  "tier": "legacy",
+  "tokenizer": "Claude",
+  "capabilities": [
+   "chat",
+   "streaming",
+   "tools",
+   "json",
+   "vision",
+   "files",
+   "structured",
+   "toolsStrict",
+   "reasoning"
+  ],
+  "supportedParameters": [
+   "maxTokens",
+   "stop",
+   "tools",
+   "toolChoice",
+   "toolsStrict",
+   "responseFormat",
+   "structuredOutput",
+   "reason",
+   "serviceTier"
+  ],
+  "pricing": {
+   "text": {
+    "input": 5,
+    "output": 25,
+    "cached": 0.5,
+    "cacheWrite": 6.25
+   },
+   "tools": {
+    "web_search": 0.01,
+    "web_fetch": 0
+   }
+  },
+  "reasoningEfforts": [
+   "low",
+   "medium",
+   "high",
+   "xhigh",
+   "max"
+  ],
+  "providerOptions": {
+   "anthropic": {
+    "thinking": "adaptive",
+    "thinkingOff": "disabled",
+    "sampling": false,
+    "forcedToolChoice": true,
+    "midConversationSystem": false,
+    "pricing": {
+     "cacheWrite1h": 10
+    }
+   }
+  },
+  "metadata": {
+   "lifecycle": "active",
+   "line": "opus",
+   "created": "2026-04-14",
+   "batch": true,
+   "citations": true,
+   "webSearch": true,
+   "codeExecution": true
+  }
+ },
+ {
+  "id": "claude-opus-4-8",
+  "provider": "anthropic",
+  "name": "Claude Opus 4.8",
+  "contextWindow": 1000000,
+  "maxOutputTokens": 128000,
+  "tier": "legacy",
+  "tokenizer": "Claude",
+  "capabilities": [
+   "chat",
+   "streaming",
+   "tools",
+   "json",
+   "vision",
+   "files",
+   "structured",
+   "toolsStrict",
+   "reasoning"
+  ],
+  "supportedParameters": [
+   "maxTokens",
+   "stop",
+   "tools",
+   "toolChoice",
+   "toolsStrict",
+   "responseFormat",
+   "structuredOutput",
+   "reason",
+   "serviceTier"
+  ],
+  "pricing": {
+   "text": {
+    "input": 5,
+    "output": 25,
+    "cached": 0.5,
+    "cacheWrite": 6.25
+   },
+   "tools": {
+    "web_search": 0.01,
+    "web_fetch": 0
+   }
+  },
+  "reasoningEfforts": [
+   "low",
+   "medium",
+   "high",
+   "xhigh",
+   "max"
+  ],
+  "providerOptions": {
+   "anthropic": {
+    "thinking": "adaptive",
+    "thinkingOff": "disabled",
+    "sampling": false,
+    "forcedToolChoice": true,
+    "midConversationSystem": true,
+    "fastMode": "beta",
+    "pricing": {
+     "cacheWrite1h": 10,
+     "fast": {
+      "input": 10,
+      "output": 50
+     }
+    }
+   }
+  },
+  "metadata": {
+   "lifecycle": "active",
+   "line": "opus",
+   "created": "2026-05-28",
+   "batch": true,
+   "citations": true,
+   "webSearch": true,
+   "codeExecution": true
+  }
+ },
+ {
+  "id": "claude-opus-5",
+  "provider": "anthropic",
+  "name": "Claude Opus 5",
+  "contextWindow": 1000000,
+  "maxOutputTokens": 128000,
+  "tier": "legacy",
+  "tokenizer": "Claude",
+  "capabilities": [
+   "chat",
+   "streaming",
+   "tools",
+   "json",
+   "vision",
+   "files",
+   "structured",
+   "toolsStrict",
+   "reasoning"
+  ],
+  "supportedParameters": [
+   "maxTokens",
+   "stop",
+   "tools",
+   "toolChoice",
+   "toolsStrict",
+   "responseFormat",
+   "structuredOutput",
+   "reason",
+   "serviceTier"
+  ],
+  "pricing": {
+   "text": {
+    "input": 5,
+    "output": 25,
+    "cached": 0.5,
+    "cacheWrite": 6.25
+   },
+   "tools": {
+    "web_search": 0.01,
+    "web_fetch": 0
+   }
+  },
+  "reasoningEfforts": [
+   "low",
+   "medium",
+   "high",
+   "xhigh",
+   "max"
+  ],
+  "providerOptions": {
+   "anthropic": {
+    "thinking": "default",
+    "thinkingOff": "disabled",
+    "sampling": false,
+    "forcedToolChoice": true,
+    "midConversationSystem": true,
+    "fastMode": "beta",
+    "pricing": {
+     "cacheWrite1h": 10,
+     "fast": {
+      "input": 10,
+      "output": 50
+     }
+    }
+   }
+  },
+  "metadata": {
+   "lifecycle": "active",
+   "line": "opus",
+   "created": "2026-07-24",
+   "batch": true,
+   "citations": true,
+   "webSearch": true,
+   "codeExecution": true
+  }
+ },
+ {
+  "id": "claude-opus-5-5",
+  "provider": "anthropic",
+  "name": "Claude Opus 5.5",
+  "contextWindow": 1000000,
+  "maxOutputTokens": 128000,
+  "tier": "flagship",
+  "tokenizer": "Claude",
+  "capabilities": [
+   "chat",
+   "streaming",
+   "tools",
+   "json",
+   "vision",
+   "files",
+   "structured",
+   "toolsStrict",
+   "reasoning"
+  ],
+  "supportedParameters": [
+   "maxTokens",
+   "stop",
+   "tools",
+   "toolChoice",
+   "toolsStrict",
+   "responseFormat",
+   "structuredOutput",
+   "reason",
+   "serviceTier"
+  ],
+  "pricing": {
+   "text": {
+    "input": 4,
+    "output": 20,
+    "cached": 0.2,
+    "cacheWrite": 5
+   },
+   "tools": {
+    "web_search": 0.01,
+    "web_fetch": 0
+   }
+  },
+  "reasoningEfforts": [
+   "low",
+   "medium",
+   "high",
+   "xhigh",
+   "max"
+  ],
+  "providerOptions": {
+   "anthropic": {
+    "thinking": "always",
+    "sampling": false,
+    "forcedToolChoice": false,
+    "midConversationSystem": true,
+    "fastMode": "ga",
+    "pricing": {
+     "cacheWrite1h": 8,
+     "fast": {
+      "input": 8,
+      "output": 40
+     }
+    }
+   }
+  },
+  "metadata": {
+   "lifecycle": "active",
+   "line": "opus",
+   "created": "2026-09-21",
+   "batch": true,
+   "citations": true,
+   "webSearch": true,
+   "codeExecution": true
+  }
+ },
+ {
+  "id": "claude-sonnet-4-5-20250929",
+  "provider": "anthropic",
+  "name": "Claude Sonnet 4.5",
+  "contextWindow": 200000,
+  "maxOutputTokens": 64000,
+  "tier": "legacy",
+  "tokenizer": "Claude",
+  "capabilities": [
+   "chat",
+   "streaming",
+   "tools",
+   "json",
+   "vision",
+   "files",
+   "structured",
+   "toolsStrict",
+   "reasoning"
+  ],
+  "supportedParameters": [
+   "maxTokens",
+   "stop",
+   "tools",
+   "toolChoice",
+   "toolsStrict",
+   "responseFormat",
+   "structuredOutput",
+   "reason",
+   "serviceTier"
+  ],
+  "pricing": {
+   "text": {
+    "input": 3,
+    "output": 15,
+    "cached": 0.3,
+    "cacheWrite": 3.75
+   },
+   "tools": {
+    "web_search": 0.01,
+    "web_fetch": 0
+   }
+  },
+  "retiresAt": "2026-11-30",
+  "providerOptions": {
+   "anthropic": {
+    "thinking": "budget",
+    "thinkingOff": "disabled",
+    "forcedToolChoice": true,
+    "midConversationSystem": false,
+    "pricing": {
+     "cacheWrite1h": 6
+    }
+   }
+  },
+  "metadata": {
+   "lifecycle": "deprecated",
+   "line": "sonnet",
+   "created": "2025-09-29",
+   "batch": true,
+   "citations": true,
+   "webSearch": true,
+   "codeExecution": true
+  }
+ },
+ {
+  "id": "claude-sonnet-4-6",
+  "provider": "anthropic",
+  "name": "Claude Sonnet 4.6",
+  "contextWindow": 1000000,
+  "maxOutputTokens": 128000,
+  "tier": "legacy",
+  "tokenizer": "Claude",
+  "capabilities": [
+   "chat",
+   "streaming",
+   "tools",
+   "json",
+   "vision",
+   "files",
+   "structured",
+   "toolsStrict",
+   "reasoning"
+  ],
+  "supportedParameters": [
+   "maxTokens",
+   "stop",
+   "tools",
+   "toolChoice",
+   "toolsStrict",
+   "responseFormat",
+   "structuredOutput",
+   "reason",
+   "serviceTier"
+  ],
+  "pricing": {
+   "text": {
+    "input": 3,
+    "output": 15,
+    "cached": 0.3,
+    "cacheWrite": 3.75
+   },
+   "tools": {
+    "web_search": 0.01,
+    "web_fetch": 0
+   }
+  },
+  "reasoningEfforts": [
+   "low",
+   "medium",
+   "high",
+   "max"
+  ],
+  "providerOptions": {
+   "anthropic": {
+    "thinking": "adaptive",
+    "thinkingOff": "disabled",
+    "forcedToolChoice": true,
+    "midConversationSystem": false,
+    "pricing": {
+     "cacheWrite1h": 6
+    }
+   }
+  },
+  "metadata": {
+   "lifecycle": "active",
+   "line": "sonnet",
+   "created": "2026-02-17",
+   "batch": true,
+   "citations": true,
+   "webSearch": true,
+   "codeExecution": true
+  }
+ },
+ {
+  "id": "claude-sonnet-5",
+  "provider": "anthropic",
+  "name": "Claude Sonnet 5",
+  "contextWindow": 1000000,
+  "maxOutputTokens": 128000,
+  "tier": "legacy",
+  "tokenizer": "Claude",
+  "capabilities": [
+   "chat",
+   "streaming",
+   "tools",
+   "json",
+   "vision",
+   "files",
+   "structured",
+   "toolsStrict",
+   "reasoning"
+  ],
+  "supportedParameters": [
+   "maxTokens",
+   "stop",
+   "tools",
+   "toolChoice",
+   "toolsStrict",
+   "responseFormat",
+   "structuredOutput",
+   "reason",
+   "serviceTier"
+  ],
+  "pricing": {
+   "text": {
+    "input": 2,
+    "output": 10,
+    "cached": 0.2,
+    "cacheWrite": 2.5
+   },
+   "tools": {
+    "web_search": 0.01,
+    "web_fetch": 0
+   }
+  },
+  "reasoningEfforts": [
+   "low",
+   "medium",
+   "high",
+   "xhigh",
+   "max"
+  ],
+  "providerOptions": {
+   "anthropic": {
+    "thinking": "default",
+    "thinkingOff": "disabled",
+    "sampling": false,
+    "forcedToolChoice": true,
+    "midConversationSystem": false,
+    "pricing": {
+     "cacheWrite1h": 4
+    }
+   }
+  },
+  "metadata": {
+   "lifecycle": "active",
+   "line": "sonnet",
+   "created": "2026-06-29",
+   "batch": true,
+   "citations": true,
+   "webSearch": true,
+   "codeExecution": true
+  }
+ },
+ {
+  "id": "claude-sonnet-5-5",
+  "provider": "anthropic",
+  "name": "Claude Sonnet 5.5",
+  "contextWindow": 1000000,
+  "maxOutputTokens": 128000,
+  "tier": "flagship",
+  "tokenizer": "Claude",
+  "capabilities": [
+   "chat",
+   "streaming",
+   "tools",
+   "json",
+   "vision",
+   "files",
+   "structured",
+   "toolsStrict",
+   "reasoning"
+  ],
+  "supportedParameters": [
+   "maxTokens",
+   "stop",
+   "tools",
+   "toolChoice",
+   "toolsStrict",
+   "responseFormat",
+   "structuredOutput",
+   "reason",
+   "serviceTier"
+  ],
+  "pricing": {
+   "text": {
+    "input": 2,
+    "output": 10,
+    "cached": 0.1,
+    "cacheWrite": 2.5
+   },
+   "tools": {
+    "web_search": 0.01,
+    "web_fetch": 0
+   }
+  },
+  "reasoningEfforts": [
+   "low",
+   "medium",
+   "high",
+   "xhigh",
+   "max"
+  ],
+  "providerOptions": {
+   "anthropic": {
+    "thinking": "default",
+    "thinkingOff": "between_tools",
+    "sampling": false,
+    "forcedToolChoice": false,
+    "midConversationSystem": true,
+    "pricing": {
+     "cacheWrite1h": 4
+    }
+   }
+  },
+  "metadata": {
+   "lifecycle": "active",
+   "line": "sonnet",
+   "created": "2026-09-28",
+   "batch": true,
+   "citations": true,
+   "webSearch": true,
+   "codeExecution": true
+  }
+ }
+]

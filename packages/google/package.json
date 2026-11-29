@@ -27,7 +27,8 @@
     "test:watch": "jest --watch",
     "clean": "rimraf dist tsconfig.tsbuildinfo",
     "typecheck": "tsc --noEmit",
-    "matrix": "tsx scripts/matrix.ts",
+    "matrix": "tsx scripts/matrix.ts && npm run matrix:models",
+    "matrix:models": "npm run models:measured -w @aeye/models -- google",
     "matrix:report": "tsx scripts/matrix-report.ts",
     "smoke": "tsx scripts/smoke.ts"
   },

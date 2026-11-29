@@ -85,7 +85,7 @@ const res = await executor(
 | `organization` | `string` | Org ID |
 | `project` | `string` | Project ID |
 | `store` | `boolean` | Allow OpenAI to store call contents. Defaults to `false` |
-| `api` | `'auto' \| 'chat' \| 'responses'` | Which API chat uses. `auto` (default) picks Responses for Responses-only models (registry `metadata.responsesOnly`, else by id: codex, pre-5.6 pro, deep-research, computer-use), `hostedTools`, a tool with `format`/`defer`/`async`, `reason.mode`/`summary`/`context`, or tools with a reasoning `effort` other than `none` |
+| `api` | `'auto' \| 'chat' \| 'responses'` | Which API chat uses. `auto` (default) picks Responses for Responses-only models (`providerOptions.openai.responsesOnly` on the model's data; a model without data is not Responses-only), `hostedTools`, a tool with `format`/`defer`/`async`, `reason.mode`/`summary`/`context`, or tools with a reasoning `effort` other than `none` |
 | `retry` | `RetryConfig` | Per-provider retry (maxRetries, initialDelay, retryableStatuses, etc.) |
 | `retryEvents` | `RetryEvents` | Retry lifecycle callbacks (e.g. `onRetry`) |
 | `hooks` | `OpenAIHooks` | Per-operation `beforeRequest` / `afterRequest` / `onError` |
@@ -122,7 +122,18 @@ Other wire details: `toolsOneAtATime` sends `parallel_tool_calls: false`, and Ch
 
 ### Strict / structured output
 
-The provider only emits OpenAI-shaped strict schemas (`supportedStrictFamilies = {'openai'}`). Strict mode for a tool or structured output engages only when the resolved model's strict format is `openai` **and** the model declares the `toolsStrict` / `structured` capability; otherwise it silently falls back to the family's non-strict descriptor. When selection supplies only a model id (no `ModelInfo`), the family is still resolved from the id, so the family's non-strict dialect is kept; strict needs the `ModelInfo` capabilities. A shared `SchemaBudget` is used so tools and the response format cooperate on per-request limits. A non-strict `json_schema` response format is sent to the Responses API with an explicit `strict: false`, because Responses treats an unflagged one as strict.
+The provider only emits OpenAI-shaped strict schemas (`supportedStrictFamilies = {'openai'}`). The dialect is the model's data: its `schema` rules (`ModelInfo.schema`, which `@aeye/models` fills), else `OPENAI_SCHEMA_DEFAULTS` (`{ base: 'openai' }`), the provider's declared default; nothing is read from the model id. Strict mode for a tool or structured output engages only when the model declares the `toolsStrict` / `structured` capability (or its rules say `strict`); otherwise it silently falls back to the dialect's non-strict profile. A fine-tune `listModels` reports (owned by your account) gets `schema: { base: 'openai-finetuned' }` from the API's `owned_by`. A shared `SchemaBudget` is used so tools and the response format cooperate on per-request limits. A non-strict `json_schema` response format is sent to the Responses API with an explicit `strict: false`, because Responses treats an unflagged one as strict.
+
+### Where per-model behaviour lives
+
+Everything the provider decides per model is read from `ModelInfo`, never from the id:
+
+- `supportedParameters`: an optional setting the model doesn't list (`temperature`, `topP`, penalties, `logitBias`, `logProbabilities`, `seed`, `stop`, `reason`, `verbosity`, `serviceTier`) is never sent, also when the provider is called directly (`supportedRequest` from `@aeye/ai`);
+- `providerOptions.openai` (`OpenAIModelOptions`): `responsesOnly`. Without data: `OPENAI_MODEL_DEFAULTS` (`{ responsesOnly: false }`);
+- `schema`: the schema rules (above);
+- `reasoningEfforts`: efforts are clamped to them.
+
+Override any of it per model with the AI config's `modelOverrides` (`providerOptions` and `schema` merge field by field).
 
 That default is correct for api.openai.com, which speaks exactly one dialect. **A subclass that fronts other providers' models must widen it** — `supportedStrictFamilies` is the gate on the whole family resolution, so leaving it at `{'openai'}` sends every other family's tool schemas out as LENIENT no matter what the model declares. `OpenRouterProvider` sets `{'openai', 'anthropic', 'google', 'xai'}` for this reason; `AWSProvider` sets `{'openai', 'anthropic', 'google'}`.
 

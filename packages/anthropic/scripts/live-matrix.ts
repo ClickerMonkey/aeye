@@ -18,7 +18,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { claudeCost } from '../src/convert';
-import { curatedModel } from '../src/models';
+import { findModel } from '../src/models';
+import { anthropicModels } from '../../models/src/models/anthropic';
 import { runFeatures } from './live-features';
 import { runSchemas } from './live-schemas';
 import { DIALECT_CASES, type DialectCase, type DialectMode } from './live-dialect';
@@ -38,7 +39,7 @@ export const legacyClient = new Anthropic({ maxRetries: 6, defaultHeaders: { 'an
 export const spend = { total: 0, calls: 0 };
 
 export function charge(model: string, usage: Anthropic.Messages.Usage | undefined, batch = false): number {
-  const cost = claudeCost(usage, curatedModel(model) ?? curatedModel('claude-opus-5-5'), batch) ?? 0;
+  const cost = claudeCost(usage, findModel(anthropicModels, model) ?? findModel(anthropicModels, 'claude-opus-5-5'), batch) ?? 0;
   spend.total += cost;
   spend.calls++;
   return cost;

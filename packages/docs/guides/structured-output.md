@@ -63,7 +63,7 @@ const strictPrompt = ai.prompt({
 
 A schema the model can't express, or one a provider rejects, falls back on its own; see [Schema Delivery and Fallbacks](#schema-delivery-and-fallbacks).
 
-`@aeye` reconciles each provider's strict-mode dialect (OpenAI / Anthropic / Google / xAI) so the same Zod schema works everywhere — see the [Strict Mode guide](./strict-mode.md) for format families, per-request budgets, the curated `strictSupport` overrides, and how to register a custom dialect.
+`@aeye` reconciles each provider's strict-mode dialect (OpenAI / Anthropic / Google / xAI) so the same Zod schema works everywhere — see the [Strict Mode guide](./strict-mode.md) for format families, per-request budgets, where each model's dialect and limits come from (`ModelInfo.schema`), and how to register a custom dialect.
 
 ## Schema Delivery and Fallbacks
 

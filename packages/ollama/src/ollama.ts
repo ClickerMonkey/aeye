@@ -9,10 +9,17 @@
 
 import type { AIContextAny, DecisionResponse, ModelCapability, ModelInfo, Provider } from '@aeye/ai';
 import { checkDecisionLimits } from '@aeye/ai';
-import type { Request } from '@aeye/core';
+import type { ModelSchema, Request } from '@aeye/core';
 import { type DefaultModels, fromSystemOneAnswers, type OpenAIConfig, OpenAIProvider, ProviderError, type SystemOneDecision, systemOneTextBytes, toSystemOneParams } from '@aeye/openai';
 import OpenAI from 'openai';
 import { OLLAMA_BASE_URL, OllamaApi, type OllamaShow, reasons, servedWindow, takesTools, unsetWindow } from './api';
+
+/**
+ * The schema rules of an Ollama model: llama.cpp grammars through Ollama's
+ * `format` (the `ollama` base, never strict). Models `listModels` reports
+ * carry it; it is also the default for a model with no data.
+ */
+export const OLLAMA_SCHEMA_DEFAULTS: ModelSchema = Object.freeze({ base: 'ollama' });
 
 /**
  * The limits of Ollama's `/v1/systemone`: questions per call, and bytes of
@@ -50,7 +57,7 @@ export type OllamaOptions = Omit<OllamaConfig, 'apiKey'> & { apiKey?: string };
 
 /**
  * What a model can do: from the capabilities `/api/show` lists, else (older
- * servers) from its template and name, with decisions from `decisionModels`.
+ * servers) from its template, with decisions from `decisionModels`.
  *
  * @param model The model's name
  * @param show What `/api/show` says about it
@@ -83,7 +90,7 @@ export function capabilitiesOf(model: string, show: OllamaShow, decisionModels: 
     if (takesTools(show)) {
       capabilities.add('tools');
     }
-    if (reasons(model, show)) {
+    if (reasons(show)) {
       capabilities.add('reasoning');
     }
   }
@@ -110,6 +117,12 @@ export class OllamaProvider extends OpenAIProvider<OllamaConfig> implements Prov
 
   // Ollama serves whatever models it has pulled: no model is assumed
   protected override readonly defaults: DefaultModels = {};
+
+  /** The schema rules of a model with none: Ollama's (see `OLLAMA_SCHEMA_DEFAULTS`). */
+  protected override schemaDefaults: ModelSchema = OLLAMA_SCHEMA_DEFAULTS;
+
+  /** Ollama sends its own dialect (non-strict llama.cpp grammars), not OpenAI's strict one. */
+  protected override supportedStrictFamilies: ReadonlySet<string> = new Set<string>(['ollama']);
 
   constructor(options: OllamaOptions = {}) {
     super({ api: 'chat', ...options, apiKey: options.apiKey ?? 'ollama', baseURL: (options.baseURL ?? OLLAMA_BASE_URL).replace(/\/+$/, '') });
@@ -169,6 +182,7 @@ export class OllamaProvider extends OpenAIProvider<OllamaConfig> implements Prov
           tier: 'efficient',
           pricing: { text: { input: 0, output: 0 } },
           contextWindow: servedWindow(show, unset),
+          schema: OLLAMA_SCHEMA_DEFAULTS,
           ...(capabilities.has('decision') ? OLLAMA_SYSTEM_ONE_LIMITS : {}),
           metadata: { family: show.details?.family, size: show.details?.parameter_size },
         } satisfies ModelInfo;

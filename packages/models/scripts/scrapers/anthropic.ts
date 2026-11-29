@@ -7,16 +7,20 @@
  * choice, mid-conversation system messages, which thinking mode runs by
  * default, fast mode), come from the official docs pages as Markdown.
  *
- * The request traits go in `metadata` in the shape `@aeye/anthropic` reads
- * (`ClaudeModelTraits`), so the provider sends each model only what it takes.
- * Measured against the live API on 2026-11-29 (`packages/anthropic/live`).
+ * What each model takes goes in `providerOptions.anthropic`, the shape
+ * `@aeye/anthropic` reads (`AnthropicModelOptions`), so the provider sends
+ * each model only what it takes. Only what the docs and the API say is
+ * written here, to `scraped/anthropic.json`; family defaults, corrections and
+ * what the live matrix measured (`packages/anthropic/live`) are in
+ * `overrides/anthropic.ts`, merged by `npm run models:merge`.
  */
 
 import * as path from 'path';
 import { fileURLToPath } from 'url';
 import type { ModelCapability, ModelInfo, ModelParameter, ModelTier } from '@aeye/ai';
 import type { ReasoningEffort } from '@aeye/core';
-import { writeModelJSON, writeModelTS } from '../codegen';
+import { writeModelJSON } from '../codegen';
+import { writeScraped } from '../scraped';
 import { fetchMarkdown, section, tableRecords } from './docs';
 import * as fs from 'fs/promises';
 
@@ -81,12 +85,6 @@ function price(cell: string | undefined): number | undefined {
   return match ? Number(match[1].replace(/,/g, '')) : undefined;
 }
 
-/** The version a model id carries: claude-opus-4-5-20251101 is 4.5, claude-fable-5 is 5. */
-function versionOf(id: string): number {
-  const match = /-(\d+)(?:-(\d))?(?:-\d{8})?$/.exec(id);
-  return match ? Number(`${match[1]}.${match[2] ?? 0}`) : 0;
-}
-
 /** Prices by model name, from the pricing page. */
 interface Prices { input: number; output: number; cacheWrite: number; cacheWrite1h: number; cached: number }
 
@@ -140,15 +138,6 @@ function paragraphNames(markdown: string, heading: string, pattern: RegExp): Set
   return new Set(match ? namesIn(match[1]) : []);
 }
 
-/**
- * Where the live API differs from the docs (packages/anthropic/live, measured
- * 2026-11-29): Claude Sonnet 5 takes mid-conversation system messages,
- * although the mid-conversation system messages page leaves it out.
- */
-const MEASURED: Record<string, Record<string, unknown>> = {
-  'claude-sonnet-5': { midConversationSystem: true },
-};
-
 const BASE_PARAMETERS: ModelParameter[] = ['maxTokens', 'stop', 'tools', 'toolChoice', 'toolsStrict', 'responseFormat', 'structuredOutput', 'reason', 'serviceTier'];
 
 /**
@@ -185,18 +174,17 @@ export async function scrapeAnthropic(outputDir: string): Promise<void> {
     .filter(row => /Claude API/.test(row.get('Cloud platforms') ?? ''))
     .flatMap(row => namesIn(row.get('Models') ?? '')));
 
-  // The newest model of each line is its flagship (Haiku: efficient); the rest are legacy
-  const newest = new Map<string, string>();
+  // The newest model of each line (by the API's created_at) is its flagship (Haiku: efficient); the rest are legacy
+  const newest = new Map<string, ApiModel>();
   for (const model of api) {
-    const line = model.line ?? model.id.split('-')[1];
+    const line = model.line ?? model.id;
     const current = newest.get(line);
-    if (!current || versionOf(model.id) > versionOf(current)) newest.set(line, model.id);
+    if (!current || model.created_at > current.created_at) newest.set(line, model);
   }
 
   const models: ModelInfo[] = api.map((model): ModelInfo => {
     const name = model.display_name;
     const caps = model.capabilities;
-    const version = versionOf(model.id);
     const price = prices.get(name);
     const long = longContext.get(name);
     const modes = thinking.get(name);
@@ -206,7 +194,6 @@ export async function scrapeAnthropic(outputDir: string): Promise<void> {
       : !types.disabled?.supported && !types.between_tools?.supported ? 'always'
       : /^Adaptive/.test(modes?.none ?? '') ? 'default'
       : 'adaptive';
-    const sampling = !noSampling.has(name) && version > 0 && version < 4.7;
 
     const capabilities = new Set<ModelCapability>(['chat', 'streaming', 'tools', 'json']);
     const add = (when: boolean | undefined, capability: ModelCapability) => { if (when) capabilities.add(capability); };
@@ -216,8 +203,8 @@ export async function scrapeAnthropic(outputDir: string): Promise<void> {
     add(caps?.structured_outputs?.supported, 'toolsStrict');
     add(caps?.thinking?.supported, 'reasoning');
 
-    const line = model.line ?? model.id.split('-')[1];
-    const tier: ModelTier = newest.get(line) !== model.id ? 'legacy' : line === 'haiku' ? 'efficient' : 'flagship';
+    const line = model.line ?? model.id;
+    const tier: ModelTier = newest.get(line) !== model ? 'legacy' : line === 'haiku' ? 'efficient' : 'flagship';
     const fastPrice = fast.get(name);
 
     return {
@@ -236,23 +223,23 @@ export async function scrapeAnthropic(outputDir: string): Promise<void> {
       } : {},
       reasoningEfforts: efforts.length ? efforts : undefined,
       retiresAt: model.retires_at?.slice(0, 10),
-      strictFormat: 'anthropic',
-      metadata: {
-        // ClaudeModelTraits (@aeye/anthropic)
-        thinking: thinkingMode,
-        thinkingOff: types?.between_tools?.supported ? 'between_tools' : types?.disabled?.supported ? 'disabled' : undefined,
-        sampling,
-        forcedToolChoice: !noForced.has(name),
-        midConversationSystem: midSystem.has(name),
-        dynamicWebTools: !!caps?.code_execution?.supported && version >= 4.6,
-        inferenceGeo: version >= 4.6,
-        prefill: version > 0 && version < 4.6,
-        pricing: {
-          cacheWrite1h: price?.cacheWrite1h,
-          longContext: long && { threshold: long.threshold, input: long.input, output: long.output, cached: long.cached, cacheWrite: long.cacheWrite, cacheWrite1h: long.cacheWrite1h },
-          fast: fastPrice,
-          fastBeta: fastPrice ? beta.has(name) : undefined,
+      providerOptions: {
+        anthropic: {
+          thinking: thinkingMode,
+          thinkingOff: types?.between_tools?.supported ? 'between_tools' : types?.disabled?.supported ? 'disabled' : undefined,
+          // The thinking page lists the models that refuse sampling ("non-default temperature, top_p, or top_k values return a 400")
+          ...(noSampling.has(name) ? { sampling: false } : {}),
+          forcedToolChoice: !noForced.has(name),
+          midConversationSystem: midSystem.has(name),
+          ...(fastPrice ? { fastMode: beta.has(name) ? 'beta' : 'ga' } : {}),
+          pricing: {
+            cacheWrite1h: price?.cacheWrite1h,
+            longContext: long && { threshold: long.threshold, input: long.input, output: long.output, cached: long.cached, cacheWrite: long.cacheWrite, cacheWrite1h: long.cacheWrite1h },
+            fast: fastPrice,
+          },
         },
+      },
+      metadata: {
         lifecycle: model.lifecycle,
         line: model.line,
         created: model.created_at.slice(0, 10),
@@ -260,7 +247,6 @@ export async function scrapeAnthropic(outputDir: string): Promise<void> {
         citations: caps?.citations?.supported,
         webSearch: caps?.server_tools?.web_search?.supported,
         codeExecution: caps?.server_tools?.code_execution?.supported,
-        ...MEASURED[model.id],
       },
     };
   });
@@ -269,8 +255,7 @@ export async function scrapeAnthropic(outputDir: string): Promise<void> {
   console.log(`✓ Parsed ${models.length} models${unpriced.length ? `, no prices for: ${unpriced.join(', ')}` : ''}`);
 
   await writeModelJSON(models, path.join(outputDir, 'anthropic-modelinfo.json'));
-  await writeModelTS(models, 'anthropicModels', path.join(__dirname, '../../src/models/anthropic.ts'));
-  console.log('✓ Generated TypeScript file: src/models/anthropic.ts\n');
+  await writeScraped('anthropic', models);
 }
 
 // CLI execution

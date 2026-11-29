@@ -120,19 +120,21 @@ and [ConverseStream](https://docs.aws.amazon.com/bedrock/latest/APIReference/API
 
 ### Reasoning
 
-| Models | `reason` maps to |
+How a model reasons is its data, `providerOptions.aws.reasoning` (`@aeye/models` sets it for each Bedrock model; nothing is read from the id). A model without it sends `reasoning_effort` when it lists `reasoningEfforts`, and nothing otherwise.
+
+| `reasoning` (models) | `reason` maps to |
 |--------|------------------|
-| Claude 4.6 and later | `thinking: { type: 'adaptive', display: 'summarized' }` (`'omitted'` with `exclude`) and `outputConfig.effort` |
-| Earlier Claude (3.7 – 4.5) | `thinking: { type: 'enabled', budget_tokens }`, from `maxTokens` or the effort (`low` 2048 … `max` 65536), kept under the output limit |
-| Amazon Nova 2 | `reasoningConfig: { type: 'enabled', maxReasoningEffort }` |
-| gpt-oss and models with `reasoningEfforts` | `reasoning_effort` |
+| `claude-adaptive` (Claude 4.6 and later) | `thinking: { type: 'adaptive', display: 'summarized' }` (`'omitted'` with `exclude`) and `outputConfig.effort` |
+| `claude-budget` (Claude 3.7 – 4.5) | `thinking: { type: 'enabled', budget_tokens }`, from `maxTokens` or the effort (`low` 2048 … `max` 65536), kept under the output limit |
+| `nova` (Amazon Nova 2) | `reasoningConfig: { type: 'enabled', maxReasoningEffort }` |
+| `effort` (gpt-oss, OpenAI models, models with `reasoningEfforts`) | `reasoning_effort` |
 
 `effort: 'none'` turns Claude and Nova thinking off. Claude thinking clears
 `temperature` and `topP`, and Nova's `high` effort also clears `maxTokens`,
-since those models reject them together. Efforts are clamped to what the model
-accepts: Claude 4.6 rejects `xhigh` (added with Opus 4.7), so it gets `high`.
+since those models reject them together. Efforts are clamped to the model's
+`reasoningEfforts`: Claude 4.6's list has no `xhigh` (added with Opus 4.7), so it gets `high`.
 Claude can't think on a turn that forces a tool, so that turn is sent with
-thinking disabled. Claude that always thinks (Opus 5.5, Sonnet 5.5, Fable) rejects both
+thinking disabled. Claude that always thinks (`thinkingOff: false` and, for most, `forcedToolChoice: false` in its data: Opus 5.5, Sonnet 5.5, Fable) rejects both
 thinking disabled and a forced tool choice, so it is never sent `disabled`, and a
 forced turn offers it only the forced tools with an automatic choice.
 

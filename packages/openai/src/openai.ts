@@ -32,14 +32,15 @@ import type {
   TranscriptionResponse,
   TranscriptionSegment
 } from '@aeye/ai';
-import { clampReasoningEffort, detectTier, embeddingInputs, embeddingTexts, type EmbeddingInput, isEmbeddingImage, isModelInfo } from '@aeye/ai';
-import { type AudioFormat, BaseRequest, type Chunk, describeTool, type Executor, type GeneratedImage, getModel, getResponseFromChunks, type MessageContent, type Model, type ModelLike, ModelInput, planRequest, prepareRequest, type Request, type Response, type SchemaRejectedError, schemaRejection, sentOutput, sentTools, type Streamer, toBase64, toFile, type ToolCall, toText, toURL } from '@aeye/core';
+import { clampReasoningEffort, detectTier, supportedRequest, embeddingInputs, embeddingTexts, type EmbeddingInput, isEmbeddingImage, isModelInfo } from '@aeye/ai';
+import { type AudioFormat, BaseRequest, type Chunk, describeTool, type Executor, type GeneratedImage, getModel, getResponseFromChunks, type MessageContent, type Model, type ModelLike, type ModelSchema, ModelInput, type PlanOptions, planRequest, prepareRequest, type Request, type Response, type SchemaRejectedError, schemaRejection, sentOutput, sentTools, type Streamer, toBase64, toFile, type ToolCall, toText, toURL } from '@aeye/core';
 import OpenAI from 'openai';
 import { chatUsage, MODERATION_MODEL, responsesUsage, toChatAudioFormat, toCitation, toModeration, toServiceTier, transcriptionUsage } from './convert';
 import { type OpenAIDecision, type OpenAIDecisionParams, toDecisionAnswer, toDecisionQuestion } from './decisions';
 import type { SystemOneDecisionParams } from './systemone';
 import { imageParams, imageUsage, partialImages } from './images';
-import { isResponsesOnly, outputItemChunk, responseChunks, responseEndChunk, textInput, toHostedTool, toInputContent, toReasoningItems } from './responses';
+import { OPENAI_SCHEMA_DEFAULTS, openaiModelOptions } from './models';
+import { outputItemChunk, responseChunks, responseEndChunk, textInput, toHostedTool, toInputContent, toReasoningItems } from './responses';
 import { isContextWindowError, parseContextWindowError, type RetryConfig, RetryContext, type RetryEvents, withRetry } from './retry';
 import { ContextWindowError, ProviderError } from './types';
 
@@ -429,6 +430,8 @@ export class OpenAIProvider<TConfig extends OpenAIConfig = OpenAIConfig> impleme
    * @returns Standardized ModelInfo object
    */
   protected convertModel(model: OpenAI.Model): ModelInfo {
+    // A model the account owns (a fine-tune) reads the fine-tune dialect; OpenAI's own are 'system' / 'openai*'
+    const owned = !!model.owned_by && model.owned_by !== 'system' && !model.owned_by.startsWith('openai');
     return {
       provider: this.name,
       id: model.id,
@@ -438,6 +441,7 @@ export class OpenAIProvider<TConfig extends OpenAIConfig = OpenAIConfig> impleme
       pricing: {},
       contextWindow: 0, // Will be enriched by model sources
       maxOutputTokens: undefined,
+      ...(owned && this.name === 'openai' ? { schema: { base: 'openai-finetuned' } } : {}),
       metadata: {
         ownedBy: model.owned_by,
         created: model.created,
@@ -889,9 +893,30 @@ export class OpenAIProvider<TConfig extends OpenAIConfig = OpenAIConfig> impleme
    */
   protected supportedStrictFamilies: ReadonlySet<string> = new Set<string>(['openai']);
 
+  /**
+   * The schema rules of a model that has none (`ModelInfo.schema` unset):
+   * OpenAI's dialect, strict where the model's capabilities say so.
+   */
+  protected schemaDefaults: ModelSchema = OPENAI_SCHEMA_DEFAULTS;
+
   /** The model a call's schemas are planned for: the selected one, or its id alone. */
   protected schemaModel(run: OperationRun<TConfig>): ModelLike {
     return run.modelInfo ?? { id: run.model.id, provider: this.name };
+  }
+
+  /** How requests are planned: the families this provider sends and its default rules. */
+  protected planOptions(): PlanOptions {
+    return { speaks: this.supportedStrictFamilies, defaults: this.schemaDefaults };
+  }
+
+  /**
+   * The request as the call's model takes it: the optional settings its
+   * `supportedParameters` doesn't list are left out (`supportedRequest`), so
+   * nothing a model doesn't take goes on the wire even when the provider is
+   * called directly.
+   */
+  protected forWire<R extends Request>(request: R, run: OperationRun<TConfig>): R {
+    return supportedRequest(request, run.modelInfo).request;
   }
 
   /**
@@ -899,7 +924,8 @@ export class OpenAIProvider<TConfig extends OpenAIConfig = OpenAIConfig> impleme
    * by `prepareRequest`, or planned now (a request built directly).
    */
   protected planned(request: Request, run: OperationRun<TConfig>): Request {
-    return request.plan ? request : { ...request, plan: planRequest(request, this.schemaModel(run), { speaks: this.supportedStrictFamilies }) };
+    request = this.forWire(request, run);
+    return request.plan ? request : { ...request, plan: planRequest(request, this.schemaModel(run), this.planOptions()) };
   }
 
   /**
@@ -1160,15 +1186,15 @@ export class OpenAIProvider<TConfig extends OpenAIConfig = OpenAIConfig> impleme
    * @param request - The request
    * @param modelId - The model it targets
    * @param config - Provider configuration
-   * @param model - The full model, whose registry entry says whether it is
-   *   Responses-only; the model id decides otherwise
+   * @param model - The full model, whose `providerOptions` say whether it is
+   *   Responses-only (`OPENAI_MODEL_DEFAULTS` when it has no data)
    */
   protected usesResponses(request: Request, modelId: string, config: TConfig, model?: ModelInfo): boolean {
     const api = config.api ?? 'auto';
     if (api !== 'auto') {
       return api === 'responses';
     }
-    const responsesOnly = model?.metadata?.responsesOnly ?? isResponsesOnly(modelId);
+    const { responsesOnly } = openaiModelOptions(model, this.name);
     const { effort, mode, summary, context } = request.reason ?? {};
     const responsesTools = request.tools?.some(tool => tool.format || tool.defer || tool.async);
     // Only Responses carries reasoning across tool calls, and newer models
@@ -1472,7 +1498,7 @@ export class OpenAIProvider<TConfig extends OpenAIConfig = OpenAIConfig> impleme
   createExecutor(config?: TConfig): Executor<AIContextAny, AIMetadataAny> {
     return async (request, ctx, metadata, signal) => {
       const run = this.prepare('chat', request, ctx, metadata, config, signal, 'chat');
-      const sent = await prepareRequest(request, this.schemaModel(run), { speaks: this.supportedStrictFamilies });
+      const sent = await prepareRequest(this.forWire(request, run), this.schemaModel(run), this.planOptions());
       return this.usesResponses(sent, run.model.id, run.config, run.modelInfo)
         ? this.respond(sent, run)
         : this.complete(sent, run);
@@ -1490,7 +1516,7 @@ export class OpenAIProvider<TConfig extends OpenAIConfig = OpenAIConfig> impleme
     const provider = this;
     return async function* (request, ctx, metadata, signal) {
       const run = provider.prepare('streaming chat', request, ctx, metadata, config, signal, 'chat');
-      const sent = await prepareRequest(request, provider.schemaModel(run), { speaks: provider.supportedStrictFamilies });
+      const sent = await prepareRequest(provider.forWire(request, run), provider.schemaModel(run), provider.planOptions());
       return yield* provider.usesResponses(sent, run.model.id, run.config, run.modelInfo)
         ? provider.respondStream(sent, run)
         : provider.completeStream(sent, run);
@@ -1868,7 +1894,8 @@ export class OpenAIProvider<TConfig extends OpenAIConfig = OpenAIConfig> impleme
     }
     const run = this.prepare('submit batch', first, ctx, undefined, config, undefined, 'chat');
     const responses = requests.some(request => this.usesResponses(request, run.model.id, run.config, run.modelInfo));
-    const lines = await Promise.all(requests.map(async (request, index) => {
+    const lines = await Promise.all(requests.map(async (asked, index) => {
+      const request = this.forWire(asked, run);
       if (responses) {
         return { custom_id: String(index), body: await this.buildResponsesParams(request, run) };
       }

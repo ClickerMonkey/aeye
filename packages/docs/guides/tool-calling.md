@@ -201,7 +201,7 @@ const critical = ai.tool({
 });
 ```
 
-`@aeye` reconciles each provider's strict-mode dialect (OpenAI / Anthropic / Google) and handles per-request budgets so a request with many strict tools degrades gracefully. See the [Strict Mode guide](./strict-mode.md) for the full picture, including the curated `strictSupport` overrides you'll want to wire into your `AI` config.
+`@aeye` reconciles each provider's strict-mode dialect (OpenAI / Anthropic / Google) and handles per-request budgets so a request with many strict tools degrades gracefully. See the [Strict Mode guide](./strict-mode.md) for the full picture, including where each model's dialect and limits come from (`ModelInfo.schema`, filled by `@aeye/models`).
 
 ## Free-Text and Grammar Tools
 

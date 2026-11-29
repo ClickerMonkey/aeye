@@ -5,7 +5,8 @@
  * Provider order ensures deterministic model resolution: first provider to return a model ID wins.
  */
 
-import { familyProfile, getModel, hasStrictFamily, LENIENT, type Profile, type ProfileFamily } from '@aeye/core';
+import { getModel, LENIENT, rulesFamily, rulesFor, sideProfiles, type Profile, type ProfileFamily } from '@aeye/core';
+import { applyModelOverride, mergeData } from './common';
 import { detectTier } from './modelDetection';
 import type {
   AIBaseMetadata,
@@ -26,40 +27,21 @@ import type {
 // ============================================================================
 
 /**
- * Resolve a model's strict-mode JSON-Schema dialect via three-step fallback:
- *
- * 1. Explicit `model.strictFormat` if it's a registered family
- *    (`'openai'` / `'anthropic'` / `'google'` ship by default; custom
- *    families registered via `registerDescriptor` in `@aeye/core` work
- *    here too). A literal `'none'` overrides the fallback chain and
- *    returns `undefined`.
- * 2. `model.provider` if it matches a registered family (covers direct
- *    provider setups: `provider: 'openai'` → `'openai'`).
- * 3. The `[family]/...` prefix of `model.id` (covers OpenRouter and
- *    similar routing layers: `id: 'openai/gpt-4o'` → `'openai'`).
- *
- * Returns `undefined` when none of the above apply — provider falls back
- * to LENIENT silently. Used by registry `applyOverrides` to auto-derive
- * the `'toolsStrict'` capability and by providers to pick a descriptor at
- * request build time.
+ * The strict schema family a model's data names, or `undefined` when it has
+ * none: its `schema` rules (their base chain), else `strictFormat`
+ * (`'none'` → none). Read from the model's data only, never from its
+ * provider name or id.
  */
 export function resolveStrictFormat(model: {
   id: string;
   provider: string;
   strictFormat?: ProfileFamily | 'none';
+  schema?: ModelInfo['schema'];
 }): ProfileFamily | undefined {
-  if (model.strictFormat === 'none') return undefined;
-  if (model.strictFormat) return model.strictFormat;
-  if (hasStrictFamily(model.provider)) return model.provider;
-  const slashIdx = model.id.indexOf('/');
-  if (slashIdx > 0) {
-    // OpenRouter marks floating "-latest" aliases with a leading `~`
-    // (e.g. `~anthropic/claude-sonnet-latest`). Strip it so the family
-    // prefix still resolves to the right descriptor.
-    const prefix = model.id.slice(0, slashIdx).replace(/^~/, '');
-    if (hasStrictFamily(prefix)) return prefix;
-  }
-  return undefined;
+  if (!model.schema && (!model.strictFormat || model.strictFormat === 'none')) return undefined;
+  const rules = rulesFor(model);
+  const family = rulesFamily(rules);
+  return family === LENIENT.family ? undefined : family;
 }
 
 // ============================================================================
@@ -770,9 +752,8 @@ export class ModelRegistry<
     requested: boolean,
   ): Profile {
     if (!requested) return LENIENT;
-    const family = resolveStrictFormat(model);
-    if (!family) return LENIENT;
-    return familyProfile(family, true);
+    if (!resolveStrictFormat(model)) return LENIENT;
+    return sideProfiles(rulesFor(model), 'tools').strict;
   }
 
   /**
@@ -1092,15 +1073,8 @@ export class ModelRegistry<
         continue;
       }
 
-      // Apply overrides
-      result = {
-        ...result,
-        ...override.overrides,
-        // Merge nested objects
-        pricing: { ...result.pricing, ...override.overrides.pricing },
-        metrics: { ...result.metrics, ...override.overrides.metrics },
-        metadata: { ...result.metadata, ...override.overrides.metadata },
-      };
+      // Apply overrides: pricing, metrics, metadata, schema and providerOptions merge deeply
+      result = applyModelOverride(result, override.overrides);
     }
 
     // Capability is opt-IN, driven by the explicit `strictFormat` field —
@@ -1158,6 +1132,9 @@ export class ModelRegistry<
       supportedParameters: source.supportedParameters ?? base.supportedParameters,
       tokenizer: source.tokenizer ?? base.tokenizer,
       strictFormat: source.strictFormat ?? base.strictFormat,
+      // The source's (e.g. @aeye/models) schema rules and provider options over what the provider listed
+      schema: source.schema || base.schema ? mergeData(base.schema ?? {}, source.schema) : undefined,
+      providerOptions: source.providerOptions || base.providerOptions ? mergeData(base.providerOptions ?? {}, source.providerOptions) : undefined,
       reasoningEfforts: source.reasoningEfforts ?? base.reasoningEfforts,
       retiresAt: source.retiresAt ?? base.retiresAt,
     };

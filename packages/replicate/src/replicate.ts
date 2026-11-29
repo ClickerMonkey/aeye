@@ -27,6 +27,7 @@ import type {
   TranscriptionRequest,
   TranscriptionResponse,
 } from '@aeye/ai';
+import { isModelInfo, supportedRequest } from '@aeye/ai';
 import { BaseChunk, BaseRequest, BaseResponse, deliverSchema, getModel, type Executor, type Request, type Streamer, type Response, getResponseFromChunks } from '@aeye/core';
 import Replicate from 'replicate';
 
@@ -191,6 +192,15 @@ export interface ReplicateModel {
 // Helper Functions
 // ============================================================================
 
+/**
+ * A chat request without the optional settings the model's data says it
+ * doesn't take (`supportedRequest`), when a full ModelInfo names the model.
+ */
+function supportedFor(request: Request, ctx: AIContextAny, metadata?: AIMetadataAny): Request {
+  const info = [request.model, metadata?.model, ctx.metadata?.model].find(m => !!m && typeof m === 'object' && isModelInfo(m));
+  return supportedRequest(request, info as ModelInfo | undefined).request;
+}
+
 function createClient(config: ReplicateConfig): Replicate {
   return new Replicate({
     auth: config.apiKey,
@@ -199,58 +209,29 @@ function createClient(config: ReplicateConfig): Replicate {
 }
 
 /**
- * Convert Replicate model to ModelInfo
+ * What each Replicate collection `listModels` reads says its models do.
+ * This is the collection the API lists a model under, not its name.
  */
-export function convertReplicateModel(model: ReplicateModel): ModelInfo {
+export const COLLECTION_CAPABILITIES: Readonly<Record<string, readonly ModelCapability[]>> = {
+  'text-to-image': ['image'],
+  'image-to-text': ['chat', 'vision'],
+  'text-to-speech': ['audio'],
+  'speech-to-text': ['hearing'],
+};
+
+/**
+ * Convert a Replicate model to ModelInfo. Its capabilities come from the
+ * collection the API listed it under (`COLLECTION_CAPABILITIES`), never from
+ * its name; what a listing doesn't say (embeddings, chat, inputs and
+ * outputs) comes from `@aeye/models`' Replicate data, merged over it by the
+ * registry.
+ *
+ * @param model - The API's model.
+ * @param collection - The collection slug it was listed under.
+ */
+export function convertReplicateModel(model: ReplicateModel, collection?: string): ModelInfo {
   const modelId = `${model.owner}/${model.name}`;
-
-  // Try to detect capabilities from schema
-  const capabilities = new Set<ModelCapability>();
-
-  // Check if it's likely an image model based on name/description
-  const lowerName = model.name.toLowerCase();
-  const lowerDesc = (model.description || '').toLowerCase();
-
-  if (lowerName.includes('stable-diffusion') ||
-      lowerName.includes('sdxl') ||
-      lowerName.includes('flux') ||
-      lowerName.includes('imagen') ||
-      lowerDesc.includes('image generation') ||
-      lowerDesc.includes('text-to-image')) {
-    capabilities.add('image');
-  }
-
-  if (lowerName.includes('whisper') ||
-      lowerName.includes('transcribe') ||
-      lowerDesc.includes('speech-to-text') ||
-      lowerDesc.includes('transcription')) {
-    capabilities.add('hearing');
-  }
-
-  if (lowerName.includes('tts') ||
-      lowerName.includes('speech') ||
-      lowerDesc.includes('text-to-speech')) {
-    capabilities.add('audio');
-  }
-
-  if (lowerName.includes('embed') ||
-      lowerDesc.includes('embedding')) {
-    capabilities.add('embedding');
-    // An embedding model that reads images (CLIP and the like) embeds them
-    // in the space of its texts
-    if (lowerName.includes('clip') || capabilities.has('vision')) {
-      capabilities.add('imageEmbedding');
-      capabilities.add('crossModalEmbedding');
-    }
-  }
-
-  if (lowerName.includes('llm') ||
-      lowerName.includes('chat') ||
-      lowerName.includes('gpt') ||
-      lowerName.includes('llama') ||
-      lowerDesc.includes('language model')) {
-    capabilities.add('chat');
-  }
+  const capabilities = new Set<ModelCapability>(collection ? COLLECTION_CAPABILITIES[collection] ?? [] : []);
 
   // Determine tier based on popularity
   let tier: ModelTier = 'experimental';
@@ -322,7 +303,7 @@ export class ReplicateProvider implements Provider<ReplicateConfig> {
           if (modelsIterator.models) {
             for (const model of modelsIterator.models) {
               try {
-                allModels.push(convertReplicateModel(model as ReplicateModel));
+                allModels.push(convertReplicateModel(model as ReplicateModel, collection));
               } catch (error) {
                 console.warn(`Failed to convert Replicate model ${model.name}:`, error);
               }
@@ -547,7 +528,7 @@ export class ReplicateProvider implements Provider<ReplicateConfig> {
 
     return async (request: Request, ctx, metadata, signal) => {
       // Replicate models take no response format, so a schema goes in the prompt
-      return this.doRequest(repConfig, deliverSchema(request, 'prompt'), ctx, metadata, signal, (transformer) => transformer.chat || {}, 'chat');
+      return this.doRequest(repConfig, deliverSchema(supportedFor(request, ctx, metadata), 'prompt'), ctx, metadata, signal, (transformer) => transformer.chat || {}, 'chat');
     };
   }
 
@@ -558,7 +539,7 @@ export class ReplicateProvider implements Provider<ReplicateConfig> {
     const provider = this;
 
     return async function* (request: Request, ctx: AIContextAny, metadata?: AIMetadataAny, signal?: AbortSignal) {
-      const stream = provider.doStream(config, deliverSchema(request, 'prompt'), ctx, metadata, signal, (transformer) => transformer.chat || {}, 'chat');
+      const stream = provider.doStream(config, deliverSchema(supportedFor(request, ctx, metadata), 'prompt'), ctx, metadata, signal, (transformer) => transformer.chat || {}, 'chat');
       const chunks: Chunk[] = [];
       for await (const chunk of stream) {
         chunks.push(chunk);

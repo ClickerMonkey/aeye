@@ -180,19 +180,24 @@ profileFor(model: ModelLike, opts?: { speaks?: ReadonlySet<string> }): ModelProf
 // ModelProfile { tool: Profile; output: Profile; outputDelivery: 'structured' | 'prompt'; request(items) }
 ```
 
-`ModelLike` is `{ id, provider, strictFormat?, capabilities? }` — `@aeye/ai`'s `ModelInfo` fits
-as it is.
+`ModelLike` is `{ id, provider, schema?, strictFormat?, capabilities? }` — `@aeye/ai`'s `ModelInfo` fits
+as it is. Everything comes from data on the model; nothing is matched on its id or provider name.
 
-- The family comes from `strictFormat` (pinned by `@aeye/models`' `strictSupport`; `'none'` opts
-  out), else the provider (`openai`, `anthropic`, `google`, `xai`, `ollama`; Bedrock Claude ids
-  → `anthropic`), else the `vendor/` id prefix — routers like OpenRouter pass the schema through
-  to the upstream family. Open-weight models under a vendor prefix (`openai/gpt-oss-*`,
-  `google/gemma-*`) are served by other hosts and stay lenient.
-- Tools are strict with the `'toolsStrict'` capability; xAI tools always are.
-- Output is strict with `'structured'`. Without it, the output is delivered as prompt text when
-  the family has no non-strict structured output (Anthropic, Bedrock) or the model has no `'json'`.
-- OpenAI fine-tunes (`ft:` ids) get `OPENAI_FINETUNED_STRICT`.
-- `speaks`: families the provider can send; anything else is `LENIENT`.
+- The rules are `model.schema` (`ModelSchema`, `rules.ts`): a named base (`registerSchemaBase`:
+  `lenient`, `openai`, `openai-finetuned`, `anthropic`, `google`, `google-openapi`, `xai`,
+  `ollama`) overridden field by field — `tools` / `output` (`strict`, `dialect`, `loose`, `limits`,
+  `constraints`, `formats`), `delivery`, and request-wide `limits` (`requestProperties`, …).
+  `@aeye/models` fills it per model, with each model's measured limits
+  (`{ base: 'anthropic', limits: { requestProperties: 66 }, tools: { limits: { objectProperties: 38 } } }`).
+- No `schema`: `strictFormat` (a base name; `'none'` is `lenient`), else `opts.defaults` (the
+  provider's declared default), else `lenient`.
+- Tools are strict when `tools.strict` says so, else with the `'toolsStrict'` capability (the
+  `xai` base sets `strict: true`).
+- Output is strict when `output.strict`, else with `'structured'`. Otherwise it's delivered as
+  `delivery` says, else as prompt text when the strict output is always compiled (Anthropic), the
+  provider has no non-strict output (`opts.nonStrictOutput: false`, Bedrock) or the model has no `'json'`.
+- `speaks`: families the provider can send; anything else is `lenient`.
+- `applySchemaRules(profile, side, limits)` gives the derived profile (memoized by what was applied).
 
 Custom dialects: `registerProfile(profile)` (lookup by id with `getProfile`, by family with
 `familyProfile(family, strict)`).

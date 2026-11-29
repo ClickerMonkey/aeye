@@ -44,9 +44,9 @@ const sampleOf = (i: number): unknown => (i % KINDS.length === 2 ? { tree: { lab
 const capped = (p: Profile, maxStrictTools = 2): Profile => Object.freeze({ ...p, id: `${p.id}+caps${maxStrictTools}`, request: { maxTools: 5, maxStrictTools, ...(p.request?.totals ? { totals: p.request.totals } : {}) } });
 
 const TARGETS: Record<string, ModelProfile> = {
-  'gpt (toolsStrict)': profileFor({ id: 'gpt-5.4', provider: 'openai', capabilities: ['toolsStrict', 'structured', 'json'] }),
+  'gpt (toolsStrict)': profileFor({ id: 'gpt-5.4', provider: 'openai', schema: { base: 'openai' }, capabilities: ['toolsStrict', 'structured', 'json'] }),
   'claude (strict)': ModelProfile.of(ANTHROPIC_STRICT),
-  'claude-3 (no structured)': profileFor({ id: 'claude-3-haiku', provider: 'anthropic', capabilities: ['tools'] }),
+  'claude-3 (no structured)': profileFor({ id: 'claude-3-haiku', provider: 'anthropic', schema: { base: 'anthropic' }, capabilities: ['tools'] }),
   gemini: ModelProfile.of(GOOGLE_STRICT),
   'gemini openapi': ModelProfile.of(GOOGLE_OPENAPI),
   grok: ModelProfile.of(XAI_STRICT),

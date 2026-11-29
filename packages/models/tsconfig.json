@@ -2,16 +2,39 @@
   "extends": "../../tsconfig.base.json",
   "compilerOptions": {
     "outDir": "./dist",
-    "rootDirs": ["./src", "./scripts"]
+    "rootDirs": [
+      "./src",
+      "./scripts",
+      "./overrides"
+    ]
   },
-  "include": ["src/**/*", "scripts/**/*"],
-  "exclude": ["node_modules", "dist"],
+  "include": [
+    "src/**/*",
+    "scripts/**/*",
+    "overrides/**/*"
+  ],
+  "exclude": [
+    "node_modules",
+    "dist"
+  ],
   "references": [
-    { "path": "../ai" },
-    { "path": "../core" },
-    { "path": "../openrouter" },
-    { "path": "../aws" },
-    { "path": "../google" },
-    { "path": "../replicate" }
+    {
+      "path": "../ai"
+    },
+    {
+      "path": "../core"
+    },
+    {
+      "path": "../openrouter"
+    },
+    {
+      "path": "../aws"
+    },
+    {
+      "path": "../google"
+    },
+    {
+      "path": "../replicate"
+    }
   ]
 }

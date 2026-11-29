@@ -6,8 +6,10 @@
 import { AI, type AIContextAny, ImageEmbeddingError } from '@aeye/ai';
 import { FoundationModelSummary } from '@aws-sdk/client-bedrock';
 import { AWSBedrockProvider } from '../aws';
-import { convertAWSModel, detectAWSCapabilities } from '../common';
-import { awsEmbeddingCalls, awsEmbeddingFamily, COHERE_EMBED_BATCH, parseAWSEmbeddings } from '../embeddings';
+import type { ModelInfo } from '@aeye/ai';
+import { detectAWSCapabilities } from '../common';
+import { awsEmbeddingCalls, awsEmbeddingCapabilities, awsEmbeddingFamily, COHERE_EMBED_BATCH, parseAWSEmbeddings } from '../embeddings';
+import type { AWSEmbeddingFamily } from '../models';
 
 const PNG = new Uint8Array([1, 2, 3]);
 const PNG_BASE64 = Buffer.from(PNG).toString('base64');
@@ -21,50 +23,50 @@ const summary = (modelId: string, inputModalities: string[] = ['TEXT']): Foundat
   outputModalities: ['EMBEDDING'],
 });
 
+/** An embedding model as @aeye/models describes it: its family is data (providerOptions.aws.embedding). */
+const embedModel = (id: string, embedding: AWSEmbeddingFamily): ModelInfo => ({
+  id, provider: 'aws', name: id, tier: 'efficient', capabilities: new Set(['embedding']), pricing: {}, contextWindow: 8000,
+  providerOptions: { aws: { embedding } },
+});
+
 describe('Bedrock embedding families and capabilities', () => {
-  it('names each family', () => {
-    expect(awsEmbeddingFamily('amazon.titan-embed-text-v2:0')).toBe('titan-text');
-    expect(awsEmbeddingFamily('amazon.titan-embed-image-v1')).toBe('titan-multimodal');
-    expect(awsEmbeddingFamily('amazon.nova-2-multimodal-embeddings-v1:0')).toBe('nova-multimodal');
-    expect(awsEmbeddingFamily('us.cohere.embed-v4:0')).toBe('cohere');
-    expect(awsEmbeddingFamily('anthropic.claude-3-haiku-20240307-v1:0')).toBeUndefined();
+  it('reads each family from the model data, Titan Text without it', () => {
+    expect(awsEmbeddingFamily(embedModel('anything', 'cohere'))).toBe('cohere');
+    expect(awsEmbeddingFamily(embedModel('amazon.titan-embed-image-v1', 'titan-multimodal'))).toBe('titan-multimodal');
+    expect(awsEmbeddingFamily(undefined)).toBe('titan-text');
+    expect(awsEmbeddingCapabilities('titan-text')).toEqual(['embedding']);
+    expect(awsEmbeddingCapabilities('cohere')).toEqual(['embedding', 'imageEmbedding', 'crossModalEmbedding']);
   });
 
-  it('flags image embedding, in the text space, on multimodal models only', () => {
+  it('flags image embedding, in the text space, on models that list image input', () => {
     const caps = (id: string, modalities?: string[]) => [...detectAWSCapabilities(summary(id, modalities))].sort();
     expect(caps('amazon.titan-embed-text-v2:0')).toEqual(['embedding']);
     expect(caps('amazon.titan-embed-image-v1', ['TEXT', 'IMAGE'])).toEqual(['crossModalEmbedding', 'embedding', 'imageEmbedding']);
-    expect(caps('amazon.nova-2-multimodal-embeddings-v1:0')).toEqual(['crossModalEmbedding', 'embedding', 'imageEmbedding']);
-    expect(caps('cohere.embed-english-v3')).toEqual(['crossModalEmbedding', 'embedding', 'imageEmbedding']);
-    expect(caps('cohere.embed-v4:0')).toEqual(['crossModalEmbedding', 'embedding', 'imageEmbedding']);
-  });
-
-  it('prices Titan Multimodal images per image', () => {
-    expect(convertAWSModel(summary('amazon.titan-embed-image-v1', ['TEXT', 'IMAGE']))?.pricing.embeddings).toEqual({ cost: 0.8, perImage: 0.00006 });
+    expect(caps('amazon.nova-2-multimodal-embeddings-v1:0', ['TEXT', 'IMAGE'])).toEqual(['crossModalEmbedding', 'embedding', 'imageEmbedding']);
   });
 });
 
 describe('awsEmbeddingCalls', () => {
   it('Titan Text: one text per call, with dimensions', async () => {
-    expect(await awsEmbeddingCalls('amazon.titan-embed-text-v2:0', ['a', 'b'], { dimensions: 256 })).toEqual([
+    expect(await awsEmbeddingCalls('titan-text', ['a', 'b'], { dimensions: 256 })).toEqual([
       { indices: [0], body: { inputText: 'a', dimensions: 256 } },
       { indices: [1], body: { inputText: 'b', dimensions: 256 } },
     ]);
   });
 
   it('Titan Text refuses images', async () => {
-    await expect(awsEmbeddingCalls('amazon.titan-embed-text-v2:0', ['a', { image: PNG }])).rejects.toThrow(ImageEmbeddingError);
+    await expect(awsEmbeddingCalls('titan-text', ['a', { image: PNG }])).rejects.toThrow(ImageEmbeddingError);
   });
 
   it('Titan Multimodal: text or base64 image per call, with the output length', async () => {
-    expect(await awsEmbeddingCalls('amazon.titan-embed-image-v1', ['a', { image: PNG }], { dimensions: 384 })).toEqual([
+    expect(await awsEmbeddingCalls('titan-multimodal', ['a', { image: PNG }], { dimensions: 384 })).toEqual([
       { indices: [0], body: { inputText: 'a', embeddingConfig: { outputEmbeddingLength: 384 } } },
       { indices: [1], body: { inputImage: PNG_BASE64, embeddingConfig: { outputEmbeddingLength: 384 } } },
     ]);
   });
 
   it('Nova Multimodal: single embeddings of text or image, extra merging into the params', async () => {
-    const calls = await awsEmbeddingCalls('amazon.nova-2-multimodal-embeddings-v1:0', ['a', { image: 'data:image/jpeg;base64,AAAA' }], { dimensions: 1024, extra: { embeddingPurpose: 'GENERIC_RETRIEVAL' } });
+    const calls = await awsEmbeddingCalls('nova-multimodal', ['a', { image: 'data:image/jpeg;base64,AAAA' }], { dimensions: 1024, extra: { embeddingPurpose: 'GENERIC_RETRIEVAL' } });
     expect(calls).toEqual([
       { indices: [0], body: { taskType: 'SINGLE_EMBEDDING', singleEmbeddingParams: { embeddingPurpose: 'GENERIC_RETRIEVAL', embeddingDimension: 1024, text: { truncationMode: 'END', value: 'a' } } } },
       { indices: [1], body: { taskType: 'SINGLE_EMBEDDING', singleEmbeddingParams: { embeddingPurpose: 'GENERIC_RETRIEVAL', embeddingDimension: 1024, image: { format: 'jpeg', source: { bytes: 'AAAA' } } } } },
@@ -72,7 +74,7 @@ describe('awsEmbeddingCalls', () => {
   });
 
   it('Cohere: runs of texts batched, one call per image as a data URL', async () => {
-    const calls = await awsEmbeddingCalls('cohere.embed-v4:0', ['a', 'b', { image: PNG }, 'c'], { dimensions: 512 });
+    const calls = await awsEmbeddingCalls('cohere', ['a', 'b', { image: PNG }, 'c'], { dimensions: 512 });
     expect(calls).toEqual([
       { indices: [0, 1], body: { texts: ['a', 'b'], input_type: 'search_document', output_dimension: 512 } },
       { indices: [2], body: { images: [`data:image/png;base64,${PNG_BASE64}`], input_type: 'image', output_dimension: 512 } },
@@ -82,7 +84,7 @@ describe('awsEmbeddingCalls', () => {
 
   it('Cohere: splits long runs of texts and keeps images as images under extra', async () => {
     const texts = Array.from({ length: COHERE_EMBED_BATCH + 1 }, (_, i) => `t${i}`);
-    const calls = await awsEmbeddingCalls('cohere.embed-english-v3', [...texts, { image: PNG }], { extra: { input_type: 'search_query' } });
+    const calls = await awsEmbeddingCalls('cohere', [...texts, { image: PNG }], { extra: { input_type: 'search_query' } });
     expect(calls.map(c => c.indices.length)).toEqual([COHERE_EMBED_BATCH, 1, 1]);
     expect(calls[0].body.input_type).toBe('search_query');
     expect(calls[2].body.input_type).toBe('image');
@@ -91,7 +93,7 @@ describe('awsEmbeddingCalls', () => {
   it('Cohere: fetches an http(s) image into a data URL, since Bedrock takes no image URLs', async () => {
     const fetchSpy = jest.spyOn(globalThis, 'fetch').mockResolvedValue(new Response(new Blob([PNG], { type: 'image/jpeg' })));
     try {
-      const calls = await awsEmbeddingCalls('cohere.embed-v4:0', [{ image: 'https://example.com/bike.jpg' }]);
+      const calls = await awsEmbeddingCalls('cohere', [{ image: 'https://example.com/bike.jpg' }]);
       expect(fetchSpy).toHaveBeenCalled();
       expect(calls[0].body.images).toEqual([`data:image/jpeg;base64,${PNG_BASE64}`]);
     } finally {
@@ -102,10 +104,10 @@ describe('awsEmbeddingCalls', () => {
 
 describe('parseAWSEmbeddings', () => {
   it('reads each family', () => {
-    expect(parseAWSEmbeddings('amazon.titan-embed-image-v1', { embedding: [1, 2], inputTextTokenCount: 3 })).toEqual({ vectors: [[1, 2]], tokens: 3 });
-    expect(parseAWSEmbeddings('amazon.nova-2-multimodal-embeddings-v1:0', { embeddings: [{ embeddingType: 'IMAGE', embedding: [4] }] })).toEqual({ vectors: [[4]] });
-    expect(parseAWSEmbeddings('cohere.embed-english-v3', { embeddings: [[1], [2]], response_type: 'embeddings_floats' })).toEqual({ vectors: [[1], [2]] });
-    expect(parseAWSEmbeddings('cohere.embed-v4:0', { embeddings: { float: [[5]] }, response_type: 'embeddings_by_type' })).toEqual({ vectors: [[5]] });
+    expect(parseAWSEmbeddings('titan-multimodal', { embedding: [1, 2], inputTextTokenCount: 3 })).toEqual({ vectors: [[1, 2]], tokens: 3 });
+    expect(parseAWSEmbeddings('nova-multimodal', { embeddings: [{ embeddingType: 'IMAGE', embedding: [4] }] })).toEqual({ vectors: [[4]] });
+    expect(parseAWSEmbeddings('cohere', { embeddings: [[1], [2]], response_type: 'embeddings_floats' })).toEqual({ vectors: [[1], [2]] });
+    expect(parseAWSEmbeddings('cohere', { embeddings: { float: [[5]] }, response_type: 'embeddings_by_type' })).toEqual({ vectors: [[5]] });
   });
 });
 
@@ -119,7 +121,7 @@ describe('AWSBedrockProvider.embed', () => {
 
   it('embeds texts and images in input order with the selected model, counting images', async () => {
     const { p, send } = provider(body => body.inputImage ? { embedding: [9] } : { embedding: [body.inputText.length], inputTextTokenCount: 2 });
-    const response = await p.embed!({ inputs: ['abc', { image: PNG }, 'a'] }, { ...ctx, metadata: { model: 'amazon.titan-embed-image-v1' } }, {} as any);
+    const response = await p.embed!({ inputs: ['abc', { image: PNG }, 'a'] }, { ...ctx, metadata: { model: embedModel('amazon.titan-embed-image-v1', 'titan-multimodal') } }, {} as any);
 
     expect(send).toHaveBeenCalledTimes(3);
     expect(send.mock.calls[0][0].input.modelId).toBe('us.amazon.titan-embed-image-v1');
@@ -129,7 +131,7 @@ describe('AWSBedrockProvider.embed', () => {
 
   it('keeps text-only requests working', async () => {
     const { p } = provider(body => ({ embeddings: body.texts.map((t: string) => [t.length]) }));
-    const response = await p.embed!({ texts: ['ab', 'abcd'], model: 'cohere.embed-english-v3' }, ctx, {} as any);
+    const response = await p.embed!({ texts: ['ab', 'abcd'], model: embedModel('cohere.embed-english-v3', 'cohere') }, ctx, {} as any);
     expect(response.embeddings).toEqual([{ embedding: [2], index: 0 }, { embedding: [4], index: 1 }]);
     expect(response.usage).toEqual({ embeddings: { count: 2 } });
   });

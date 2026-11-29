@@ -105,7 +105,7 @@ Limits [ANT-SO]. All of these count across every strict schema in the request:
 - 24 optional parameters in total.
 - 16 parameters with union types (`anyOf` or type arrays) in total.
 - An internal grammar size limit returns 400 "Schema is too complex for compilation".
-- Measured 2026-11-29 (`docs/plans/anthropic-measured-2026-11.md`): "The compiled grammar is too large" past about 66 properties across the whole request (strict tools and the output together) on Opus 4.8 and the 5.x models, about 56 on Opus 4.7 and the 4.6 and 4.5 models; "Schema is too complex" past 38 properties in one object of a strict tool (35 on those older models), and past 13 optional properties in one object of structured output. The `anthropic-strict` profile keeps a request total of 54 and 34 per tool object, and `anthropic-strict-output` (picked by `profileFor` for output) 12 optional per object.
+- Measured 2026-11-29 (`docs/plans/anthropic-measured-2026-11.md`): "The compiled grammar is too large" past about 66 properties across the whole request (strict tools and the output together) on Opus 4.8 and the 5.x models, about 56 on Opus 4.7 and the 4.6 and 4.5 models; "Schema is too complex" past 38 properties in one object of a strict tool (35 on those older models), and past 13 optional properties in one object of structured output. The `anthropic-strict` profile keeps a request total of 54 and 34 per tool object, and `anthropic-strict-output` 12 optional per object, as the conservative base for a Claude model with no measurements; each measured model carries its own exact numbers in `ModelInfo.schema` (e.g. Opus 4.8 `{ base: 'anthropic', limits: { requestProperties: 66 }, tools: { limits: { objectProperties: 38 } } }`), generated into `@aeye/models` from `packages/models/overrides/anthropic.ts` (see "Where the rules live" below).
 - Compilation times out after 180 seconds.
 
 Unsupported features return 400 with details. Non-strict tools: any JSON Schema, not grammar-enforced.
@@ -282,3 +282,18 @@ Tools: "the `strict` flag is implicitly always `true`", so tool args always conf
 Also found by the offline audit (`schema-resolution.test.ts`): `openai/gpt-oss-*` and `google/gemma-*` resolved to the OpenAI / Gemini strict dialects by id prefix (now `strictFormat: 'none'`); `~openai/gpt-*-latest` aliases had no strict support; and a model with strict output but no strict tools was sent `strict: true` tools (SchemaBudget now keeps a descriptor per kind). Separately, `z.nullable()` emitted no `null` at all under every dialect but OpenAI strict.
 
 Not adopted from the recommendations above: the per-host families (Cerebras, Groq, DeepSeek beta, Qwen). OpenRouter picks the host per request, so the library can't know which one applies; LENIENT plus the fixes above passed on every open-weight model tested (DeepSeek, Qwen, Mistral, Llama, gpt-oss, Kimi, GLM).
+
+## Where the rules live (2026-11-29)
+
+Since `docs/plans/model-driven-2026-11-29.md`, nothing picks a dialect by a model's id or provider name. The dialects themselves (the `Profile`s above: `openai-strict`, `anthropic-strict`, `anthropic-strict-output`, `google-strict`, `google-openapi`, `xai-strict`, …) stay in `packages/schema/src/profile.ts`, and named **bases** in `packages/schema/src/rules.ts` pair them up (`lenient`, `openai`, `openai-finetuned`, `anthropic`, `google`, `google-openapi`, `xai`, `ollama`; `registerSchemaBase` adds more). What a given model reads is data on the model, `ModelInfo.schema`:
+
+```ts
+schema: {
+  base: 'anthropic',                                  // the dialects and the conservative limits
+  limits: { requestProperties: 66 },                  // this model's grammar, measured
+  tools: { limits: { objectProperties: 38 } },        // per tool object
+  output: { limits: { objectOptionals: 13 } },        // per output object
+}
+```
+
+Fields: `tools` / `output` each with `strict` (else the `'toolsStrict'` / `'structured'` capability), `dialect` and `loose` (profile ids), `limits` (`properties`, `objectProperties`, `objectOptionals`, `optionals`, `unions`, `depth`, `enumSize`, `enumValues`, `stringChars`, `largeEnumValues`, `largeEnumChars`), `constraints` (which keywords are enforced) and `formats`; `delivery` of non-strict output; request-wide `limits` (`tools`, `strictTools`, `requestProperties`, `requestOptionals`, `requestUnions`). `profileFor(model)` builds the profiles from that alone; a model with no `schema` uses its `strictFormat` (a base name), else the default its provider declares (`PlanOptions.defaults`: `anthropic` for `@aeye/anthropic`, `google` for `@aeye/google`, `openai` for `@aeye/openai`, `ollama` for `@aeye/ollama`, `lenient` for OpenRouter and Bedrock), else `lenient`. `@aeye/models` generates `schema` for every model from `packages/models/overrides/<provider>.ts` (family defaults, the few OpenRouter/Bedrock pattern rules that replaced `strictSupport`, and the measured block the live matrices write).

@@ -204,7 +204,7 @@ describe('separate tool and output profiles (core:schema-budget.test.ts:251-276)
     expect(req.get('output').strict).toBe(false);
   });
   it('profileFor builds both from capabilities (gpt-audio: strict output, no strict tools)', () => {
-    const m = profileFor({ id: 'gpt-audio', provider: 'openai', capabilities: ['structured', 'json'] });
+    const m = profileFor({ id: 'gpt-audio', provider: 'openai', schema: { base: 'openai' }, capabilities: ['structured', 'json'] });
     expect(m.tool).toBe(OPENAI_NON_STRICT);
     expect(m.output).toBe(OPENAI_STRICT);
   });

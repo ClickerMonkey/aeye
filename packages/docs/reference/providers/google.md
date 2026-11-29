@@ -37,13 +37,13 @@ class GoogleProvider<TConfig extends GoogleConfig = GoogleConfig> implements Pro
 | `safetySettings` | `SafetySetting[]` | Sent with every request |
 | `uploadThreshold` | `number` | Files API above this many bytes (default 20 MB) |
 | `explicitCaching` | `boolean \| { ttl }` | Cache `cacheBreakpoint` prefixes explicitly |
-| `modelInfo` | `ModelInfo[]` | Merged into `listModels` |
+| `modelInfo` | `ModelInfo[]` | The models' data (`googleModels`): read per call, merged into `listModels` |
 | `defaultModels` | object | Models per operation |
 
 ## Errors
 
 `GoogleError`, `GoogleAuthError`, `GoogleRateLimitError`, `GoogleQuotaError`, `GoogleContextWindowError`, `GoogleSafetyError`.
 
-## Model rules
+## Model data
 
-`modelKind`, `modelCapabilities`, `modelParameters`, `modelReasoningEfforts`, `thinkingStyle`, `acceptsSampling`, `acceptsPenalties`, `toModelInfo` and `isUsableModel` describe Gemini models from their ids and the models.list API; `@aeye/models` builds its Google catalog on them.
+`GoogleModelOptions` is what the provider reads about a model (`ModelInfo.providerOptions.google`: `kind`, `thinking`, `explicitCaching`, `partMediaResolution`, `functionResponseParts`, `thoughtSignatures`, `serverToolInvocations`, `toolsWithOutput`, `image`, `speech`, `embedding`, `aliasOf`); `googleOptions(model)` reads it. `defaultGoogleModel(id)` is the documented, conservative default for a model with no data; `toModelInfo` and `isUsableModel` read a models.list entry from the API's own fields only. The data for every listed model is `@aeye/models` `googleModels` (scraped, with `packages/models/overrides/google.ts` merged in).

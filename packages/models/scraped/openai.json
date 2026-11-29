@@ -1,0 +1,3758 @@
+[
+ {
+  "provider": "openai",
+  "id": "chat-latest",
+  "name": "Chat Latest",
+  "capabilities": [
+   "chat",
+   "streaming",
+   "tools",
+   "structured",
+   "json",
+   "vision"
+  ],
+  "supportedParameters": [
+   "maxTokens",
+   "serviceTier",
+   "tools",
+   "toolChoice",
+   "responseFormat",
+   "structuredOutput",
+   "temperature",
+   "topP",
+   "frequencyPenalty",
+   "presencePenalty",
+   "stop",
+   "seed",
+   "logitBias",
+   "logProbabilities"
+  ],
+  "tier": "flagship",
+  "contextWindow": 400000,
+  "maxOutputTokens": 128000,
+  "pricing": {
+   "text": {
+    "input": 5,
+    "output": 30,
+    "cached": 0.5
+   }
+  },
+  "metadata": {
+   "knowledgeCutoff": "Apr 20, 2026"
+  },
+  "providerOptions": {
+   "openai": {
+    "responsesOnly": false
+   }
+  }
+ },
+ {
+  "provider": "openai",
+  "id": "chatgpt-image-latest",
+  "name": "chatgpt-image-latest",
+  "capabilities": [
+   "image"
+  ],
+  "supportedParameters": [
+   "imageBackground",
+   "imageMultiple",
+   "imageFormat",
+   "imageStream"
+  ],
+  "tier": "flagship",
+  "contextWindow": 0,
+  "pricing": {
+   "text": {
+    "input": 5,
+    "output": 10,
+    "cached": 1.25
+   },
+   "image": {
+    "input": 8,
+    "tokens": 32
+   }
+  },
+  "retiresAt": "2026-12-01",
+  "metadata": {},
+  "providerOptions": {
+   "openai": {
+    "responsesOnly": false
+   }
+  }
+ },
+ {
+  "provider": "openai",
+  "id": "gpt-4.1",
+  "name": "GPT-4.1",
+  "capabilities": [
+   "chat",
+   "streaming",
+   "tools",
+   "structured",
+   "json",
+   "vision",
+   "files"
+  ],
+  "supportedParameters": [
+   "maxTokens",
+   "serviceTier",
+   "tools",
+   "toolChoice",
+   "responseFormat",
+   "structuredOutput",
+   "temperature",
+   "topP",
+   "frequencyPenalty",
+   "presencePenalty",
+   "stop",
+   "seed",
+   "logitBias",
+   "logProbabilities"
+  ],
+  "tier": "flagship",
+  "contextWindow": 1047576,
+  "maxOutputTokens": 32768,
+  "pricing": {
+   "text": {
+    "input": 2,
+    "output": 8,
+    "cached": 0.5
+   }
+  },
+  "retiresAt": "2027-01-14",
+  "metadata": {
+   "knowledgeCutoff": "Jun 01, 2024"
+  },
+  "providerOptions": {
+   "openai": {
+    "responsesOnly": false
+   }
+  }
+ },
+ {
+  "provider": "openai",
+  "id": "gpt-4.1-2025-04-14",
+  "name": "GPT-4.1",
+  "capabilities": [
+   "chat",
+   "streaming",
+   "tools",
+   "structured",
+   "json",
+   "vision",
+   "files"
+  ],
+  "supportedParameters": [
+   "maxTokens",
+   "serviceTier",
+   "tools",
+   "toolChoice",
+   "responseFormat",
+   "structuredOutput",
+   "temperature",
+   "topP",
+   "frequencyPenalty",
+   "presencePenalty",
+   "stop",
+   "seed",
+   "logitBias",
+   "logProbabilities"
+  ],
+  "tier": "flagship",
+  "contextWindow": 1047576,
+  "maxOutputTokens": 32768,
+  "pricing": {
+   "text": {
+    "input": 2,
+    "output": 8,
+    "cached": 0.5
+   }
+  },
+  "retiresAt": "2027-01-14",
+  "metadata": {
+   "knowledgeCutoff": "Jun 01, 2024"
+  },
+  "providerOptions": {
+   "openai": {
+    "responsesOnly": false
+   }
+  }
+ },
+ {
+  "provider": "openai",
+  "id": "gpt-4.1-mini",
+  "name": "GPT-4.1 mini",
+  "capabilities": [
+   "chat",
+   "streaming",
+   "tools",
+   "structured",
+   "json",
+   "vision",
+   "files"
+  ],
+  "supportedParameters": [
+   "maxTokens",
+   "serviceTier",
+   "tools",
+   "toolChoice",
+   "responseFormat",
+   "structuredOutput",
+   "temperature",
+   "topP",
+   "frequencyPenalty",
+   "presencePenalty",
+   "stop",
+   "seed",
+   "logitBias",
+   "logProbabilities"
+  ],
+  "tier": "efficient",
+  "contextWindow": 1047576,
+  "maxOutputTokens": 32768,
+  "pricing": {
+   "text": {
+    "input": 0.4,
+    "output": 1.6,
+    "cached": 0.1
+   }
+  },
+  "retiresAt": "2027-01-14",
+  "metadata": {
+   "knowledgeCutoff": "Jun 01, 2024"
+  },
+  "providerOptions": {
+   "openai": {
+    "responsesOnly": false
+   }
+  }
+ },
+ {
+  "provider": "openai",
+  "id": "gpt-4.1-mini-2025-04-14",
+  "name": "GPT-4.1 mini",
+  "capabilities": [
+   "chat",
+   "streaming",
+   "tools",
+   "structured",
+   "json",
+   "vision",
+   "files"
+  ],
+  "supportedParameters": [
+   "maxTokens",
+   "serviceTier",
+   "tools",
+   "toolChoice",
+   "responseFormat",
+   "structuredOutput",
+   "temperature",
+   "topP",
+   "frequencyPenalty",
+   "presencePenalty",
+   "stop",
+   "seed",
+   "logitBias",
+   "logProbabilities"
+  ],
+  "tier": "efficient",
+  "contextWindow": 1047576,
+  "maxOutputTokens": 32768,
+  "pricing": {
+   "text": {
+    "input": 0.4,
+    "output": 1.6,
+    "cached": 0.1
+   }
+  },
+  "retiresAt": "2027-01-14",
+  "metadata": {
+   "knowledgeCutoff": "Jun 01, 2024"
+  },
+  "providerOptions": {
+   "openai": {
+    "responsesOnly": false
+   }
+  }
+ },
+ {
+  "provider": "openai",
+  "id": "gpt-4o",
+  "name": "GPT-4o",
+  "capabilities": [
+   "chat",
+   "streaming",
+   "tools",
+   "structured",
+   "json",
+   "vision",
+   "files"
+  ],
+  "supportedParameters": [
+   "maxTokens",
+   "serviceTier",
+   "tools",
+   "toolChoice",
+   "responseFormat",
+   "structuredOutput",
+   "temperature",
+   "topP",
+   "frequencyPenalty",
+   "presencePenalty",
+   "stop",
+   "seed",
+   "logitBias",
+   "logProbabilities"
+  ],
+  "tier": "flagship",
+  "contextWindow": 128000,
+  "maxOutputTokens": 16384,
+  "pricing": {
+   "text": {
+    "input": 2.5,
+    "output": 10,
+    "cached": 1.25
+   }
+  },
+  "retiresAt": "2027-01-14",
+  "metadata": {
+   "knowledgeCutoff": "Oct 01, 2023"
+  },
+  "providerOptions": {
+   "openai": {
+    "responsesOnly": false
+   }
+  }
+ },
+ {
+  "provider": "openai",
+  "id": "gpt-4o-2024-08-06",
+  "name": "GPT-4o",
+  "capabilities": [
+   "chat",
+   "streaming",
+   "tools",
+   "structured",
+   "json",
+   "vision",
+   "files"
+  ],
+  "supportedParameters": [
+   "maxTokens",
+   "serviceTier",
+   "tools",
+   "toolChoice",
+   "responseFormat",
+   "structuredOutput",
+   "temperature",
+   "topP",
+   "frequencyPenalty",
+   "presencePenalty",
+   "stop",
+   "seed",
+   "logitBias",
+   "logProbabilities"
+  ],
+  "tier": "flagship",
+  "contextWindow": 128000,
+  "maxOutputTokens": 16384,
+  "pricing": {
+   "text": {
+    "input": 2.5,
+    "output": 10,
+    "cached": 1.25
+   }
+  },
+  "retiresAt": "2027-01-14",
+  "metadata": {
+   "knowledgeCutoff": "Oct 01, 2023"
+  },
+  "providerOptions": {
+   "openai": {
+    "responsesOnly": false
+   }
+  }
+ },
+ {
+  "provider": "openai",
+  "id": "gpt-4o-2024-11-20",
+  "name": "GPT-4o",
+  "capabilities": [
+   "chat",
+   "streaming",
+   "tools",
+   "structured",
+   "json",
+   "vision",
+   "files"
+  ],
+  "supportedParameters": [
+   "maxTokens",
+   "serviceTier",
+   "tools",
+   "toolChoice",
+   "responseFormat",
+   "structuredOutput",
+   "temperature",
+   "topP",
+   "frequencyPenalty",
+   "presencePenalty",
+   "stop",
+   "seed",
+   "logitBias",
+   "logProbabilities"
+  ],
+  "tier": "flagship",
+  "contextWindow": 128000,
+  "maxOutputTokens": 16384,
+  "pricing": {
+   "text": {
+    "input": 2.5,
+    "output": 10,
+    "cached": 1.25
+   }
+  },
+  "retiresAt": "2027-01-14",
+  "metadata": {
+   "knowledgeCutoff": "Oct 01, 2023"
+  },
+  "providerOptions": {
+   "openai": {
+    "responsesOnly": false
+   }
+  }
+ },
+ {
+  "provider": "openai",
+  "id": "gpt-4o-mini",
+  "name": "GPT-4o mini",
+  "capabilities": [
+   "chat",
+   "streaming",
+   "tools",
+   "structured",
+   "json",
+   "vision",
+   "files"
+  ],
+  "supportedParameters": [
+   "maxTokens",
+   "serviceTier",
+   "tools",
+   "toolChoice",
+   "responseFormat",
+   "structuredOutput",
+   "temperature",
+   "topP",
+   "frequencyPenalty",
+   "presencePenalty",
+   "stop",
+   "seed",
+   "logitBias",
+   "logProbabilities"
+  ],
+  "tier": "efficient",
+  "contextWindow": 128000,
+  "maxOutputTokens": 16384,
+  "pricing": {
+   "text": {
+    "input": 0.15,
+    "output": 0.6,
+    "cached": 0.075
+   }
+  },
+  "retiresAt": "2027-01-14",
+  "metadata": {
+   "knowledgeCutoff": "Oct 01, 2023"
+  },
+  "providerOptions": {
+   "openai": {
+    "responsesOnly": false
+   }
+  }
+ },
+ {
+  "provider": "openai",
+  "id": "gpt-4o-mini-2024-07-18",
+  "name": "GPT-4o mini",
+  "capabilities": [
+   "chat",
+   "streaming",
+   "tools",
+   "structured",
+   "json",
+   "vision",
+   "files"
+  ],
+  "supportedParameters": [
+   "maxTokens",
+   "serviceTier",
+   "tools",
+   "toolChoice",
+   "responseFormat",
+   "structuredOutput",
+   "temperature",
+   "topP",
+   "frequencyPenalty",
+   "presencePenalty",
+   "stop",
+   "seed",
+   "logitBias",
+   "logProbabilities"
+  ],
+  "tier": "efficient",
+  "contextWindow": 128000,
+  "maxOutputTokens": 16384,
+  "pricing": {
+   "text": {
+    "input": 0.15,
+    "output": 0.6,
+    "cached": 0.075
+   }
+  },
+  "retiresAt": "2027-01-14",
+  "metadata": {
+   "knowledgeCutoff": "Oct 01, 2023"
+  },
+  "providerOptions": {
+   "openai": {
+    "responsesOnly": false
+   }
+  }
+ },
+ {
+  "provider": "openai",
+  "id": "gpt-4o-mini-transcribe",
+  "name": "GPT-4o Mini Transcribe",
+  "capabilities": [
+   "hearing"
+  ],
+  "supportedParameters": [
+   "transcribeStream",
+   "transcribePrompt"
+  ],
+  "tier": "efficient",
+  "contextWindow": 16000,
+  "maxOutputTokens": 2000,
+  "pricing": {
+   "audio": {
+    "input": 1.25,
+    "output": 5
+   }
+  },
+  "retiresAt": "2027-02-26",
+  "metadata": {
+   "knowledgeCutoff": "Jun 01, 2024"
+  },
+  "providerOptions": {
+   "openai": {
+    "responsesOnly": false
+   }
+  }
+ },
+ {
+  "provider": "openai",
+  "id": "gpt-4o-mini-transcribe-2025-03-20",
+  "name": "GPT-4o Mini Transcribe",
+  "capabilities": [
+   "hearing"
+  ],
+  "supportedParameters": [
+   "transcribeStream",
+   "transcribePrompt"
+  ],
+  "tier": "efficient",
+  "contextWindow": 16000,
+  "maxOutputTokens": 2000,
+  "pricing": {
+   "audio": {
+    "input": 1.25,
+    "output": 5
+   }
+  },
+  "retiresAt": "2027-01-20",
+  "metadata": {
+   "knowledgeCutoff": "Jun 01, 2024"
+  },
+  "providerOptions": {
+   "openai": {
+    "responsesOnly": false
+   }
+  }
+ },
+ {
+  "provider": "openai",
+  "id": "gpt-4o-mini-transcribe-2025-12-15",
+  "name": "GPT-4o Mini Transcribe",
+  "capabilities": [
+   "hearing"
+  ],
+  "supportedParameters": [
+   "transcribeStream",
+   "transcribePrompt"
+  ],
+  "tier": "efficient",
+  "contextWindow": 16000,
+  "maxOutputTokens": 2000,
+  "pricing": {
+   "audio": {
+    "input": 1.25,
+    "output": 5
+   }
+  },
+  "retiresAt": "2027-02-26",
+  "metadata": {
+   "knowledgeCutoff": "Jun 01, 2024"
+  },
+  "providerOptions": {
+   "openai": {
+    "responsesOnly": false
+   }
+  }
+ },
+ {
+  "provider": "openai",
+  "id": "gpt-4o-mini-tts",
+  "name": "GPT-4o mini TTS",
+  "capabilities": [
+   "audio"
+  ],
+  "supportedParameters": [
+   "speechInstructions"
+  ],
+  "tier": "efficient",
+  "contextWindow": 0,
+  "pricing": {
+   "text": {
+    "input": 0.6
+   },
+   "audio": {
+    "output": 12
+   }
+  },
+  "retiresAt": "2027-01-06",
+  "metadata": {},
+  "providerOptions": {
+   "openai": {
+    "responsesOnly": false
+   }
+  }
+ },
+ {
+  "provider": "openai",
+  "id": "gpt-4o-mini-tts-2025-03-20",
+  "name": "GPT-4o mini TTS",
+  "capabilities": [
+   "audio"
+  ],
+  "supportedParameters": [
+   "speechInstructions"
+  ],
+  "tier": "efficient",
+  "contextWindow": 0,
+  "pricing": {
+   "text": {
+    "input": 0.6
+   },
+   "audio": {
+    "output": 12
+   }
+  },
+  "retiresAt": "2027-01-06",
+  "metadata": {},
+  "providerOptions": {
+   "openai": {
+    "responsesOnly": false
+   }
+  }
+ },
+ {
+  "provider": "openai",
+  "id": "gpt-4o-mini-tts-2025-12-15",
+  "name": "GPT-4o mini TTS",
+  "capabilities": [
+   "audio"
+  ],
+  "supportedParameters": [
+   "speechInstructions"
+  ],
+  "tier": "efficient",
+  "contextWindow": 0,
+  "pricing": {
+   "text": {
+    "input": 0.6
+   },
+   "audio": {
+    "output": 12
+   }
+  },
+  "retiresAt": "2027-01-06",
+  "metadata": {},
+  "providerOptions": {
+   "openai": {
+    "responsesOnly": false
+   }
+  }
+ },
+ {
+  "provider": "openai",
+  "id": "gpt-4o-transcribe",
+  "name": "GPT-4o Transcribe",
+  "capabilities": [
+   "hearing"
+  ],
+  "supportedParameters": [
+   "transcribeStream",
+   "transcribePrompt"
+  ],
+  "tier": "flagship",
+  "contextWindow": 16000,
+  "maxOutputTokens": 2000,
+  "pricing": {
+   "audio": {
+    "input": 2.5,
+    "output": 10
+   }
+  },
+  "retiresAt": "2027-02-26",
+  "metadata": {
+   "knowledgeCutoff": "Jun 01, 2024"
+  },
+  "providerOptions": {
+   "openai": {
+    "responsesOnly": false
+   }
+  }
+ },
+ {
+  "provider": "openai",
+  "id": "gpt-4o-transcribe-diarize",
+  "name": "GPT-4o Transcribe Diarize",
+  "capabilities": [
+   "hearing"
+  ],
+  "supportedParameters": [
+   "transcribeStream",
+   "transcribePrompt"
+  ],
+  "tier": "flagship",
+  "contextWindow": 16000,
+  "maxOutputTokens": 2000,
+  "pricing": {
+   "audio": {
+    "input": 2.5,
+    "output": 10
+   }
+  },
+  "retiresAt": "2027-02-26",
+  "metadata": {
+   "knowledgeCutoff": "Jun 01, 2024"
+  },
+  "providerOptions": {
+   "openai": {
+    "responsesOnly": false
+   }
+  }
+ },
+ {
+  "provider": "openai",
+  "id": "gpt-5",
+  "name": "GPT-5",
+  "capabilities": [
+   "chat",
+   "streaming",
+   "tools",
+   "structured",
+   "json",
+   "vision",
+   "files",
+   "reasoning"
+  ],
+  "supportedParameters": [
+   "maxTokens",
+   "serviceTier",
+   "tools",
+   "toolChoice",
+   "responseFormat",
+   "structuredOutput",
+   "reason",
+   "verbosity"
+  ],
+  "tier": "flagship",
+  "contextWindow": 400000,
+  "maxOutputTokens": 128000,
+  "pricing": {
+   "text": {
+    "input": 1.25,
+    "output": 10,
+    "cached": 0.125
+   }
+  },
+  "reasoningEfforts": [
+   "minimal",
+   "low",
+   "medium",
+   "high"
+  ],
+  "retiresAt": "2026-12-11",
+  "metadata": {
+   "knowledgeCutoff": "Sep 30, 2024"
+  },
+  "providerOptions": {
+   "openai": {
+    "responsesOnly": false
+   }
+  }
+ },
+ {
+  "provider": "openai",
+  "id": "gpt-5-2025-08-07",
+  "name": "GPT-5",
+  "capabilities": [
+   "chat",
+   "streaming",
+   "tools",
+   "structured",
+   "json",
+   "vision",
+   "files",
+   "reasoning"
+  ],
+  "supportedParameters": [
+   "maxTokens",
+   "serviceTier",
+   "tools",
+   "toolChoice",
+   "responseFormat",
+   "structuredOutput",
+   "reason",
+   "verbosity"
+  ],
+  "tier": "flagship",
+  "contextWindow": 400000,
+  "maxOutputTokens": 128000,
+  "pricing": {
+   "text": {
+    "input": 1.25,
+    "output": 10,
+    "cached": 0.125
+   }
+  },
+  "reasoningEfforts": [
+   "minimal",
+   "low",
+   "medium",
+   "high"
+  ],
+  "retiresAt": "2026-12-11",
+  "metadata": {
+   "knowledgeCutoff": "Sep 30, 2024"
+  },
+  "providerOptions": {
+   "openai": {
+    "responsesOnly": false
+   }
+  }
+ },
+ {
+  "provider": "openai",
+  "id": "gpt-5-mini",
+  "name": "GPT-5 mini",
+  "capabilities": [
+   "chat",
+   "streaming",
+   "tools",
+   "structured",
+   "json",
+   "vision",
+   "files",
+   "reasoning"
+  ],
+  "supportedParameters": [
+   "maxTokens",
+   "serviceTier",
+   "tools",
+   "toolChoice",
+   "responseFormat",
+   "structuredOutput",
+   "reason",
+   "verbosity"
+  ],
+  "tier": "efficient",
+  "contextWindow": 400000,
+  "maxOutputTokens": 128000,
+  "pricing": {
+   "text": {
+    "input": 0.25,
+    "output": 2,
+    "cached": 0.025
+   }
+  },
+  "reasoningEfforts": [
+   "minimal",
+   "low",
+   "medium",
+   "high"
+  ],
+  "retiresAt": "2026-12-11",
+  "metadata": {
+   "knowledgeCutoff": "May 31, 2024"
+  },
+  "providerOptions": {
+   "openai": {
+    "responsesOnly": false
+   }
+  }
+ },
+ {
+  "provider": "openai",
+  "id": "gpt-5-mini-2025-08-07",
+  "name": "GPT-5 mini",
+  "capabilities": [
+   "chat",
+   "streaming",
+   "tools",
+   "structured",
+   "json",
+   "vision",
+   "files",
+   "reasoning"
+  ],
+  "supportedParameters": [
+   "maxTokens",
+   "serviceTier",
+   "tools",
+   "toolChoice",
+   "responseFormat",
+   "structuredOutput",
+   "reason",
+   "verbosity"
+  ],
+  "tier": "efficient",
+  "contextWindow": 400000,
+  "maxOutputTokens": 128000,
+  "pricing": {
+   "text": {
+    "input": 0.25,
+    "output": 2,
+    "cached": 0.025
+   }
+  },
+  "reasoningEfforts": [
+   "minimal",
+   "low",
+   "medium",
+   "high"
+  ],
+  "retiresAt": "2026-12-11",
+  "metadata": {
+   "knowledgeCutoff": "May 31, 2024"
+  },
+  "providerOptions": {
+   "openai": {
+    "responsesOnly": false
+   }
+  }
+ },
+ {
+  "provider": "openai",
+  "id": "gpt-5-nano",
+  "name": "GPT-5 nano",
+  "capabilities": [
+   "chat",
+   "streaming",
+   "tools",
+   "structured",
+   "json",
+   "vision",
+   "files",
+   "reasoning"
+  ],
+  "supportedParameters": [
+   "maxTokens",
+   "serviceTier",
+   "tools",
+   "toolChoice",
+   "responseFormat",
+   "structuredOutput",
+   "reason",
+   "verbosity"
+  ],
+  "tier": "flagship",
+  "contextWindow": 400000,
+  "maxOutputTokens": 128000,
+  "pricing": {
+   "text": {
+    "input": 0.05,
+    "output": 0.4,
+    "cached": 0.005
+   }
+  },
+  "reasoningEfforts": [
+   "minimal",
+   "low",
+   "medium",
+   "high"
+  ],
+  "retiresAt": "2026-12-11",
+  "metadata": {
+   "knowledgeCutoff": "May 31, 2024"
+  },
+  "providerOptions": {
+   "openai": {
+    "responsesOnly": false
+   }
+  }
+ },
+ {
+  "provider": "openai",
+  "id": "gpt-5-nano-2025-08-07",
+  "name": "GPT-5 nano",
+  "capabilities": [
+   "chat",
+   "streaming",
+   "tools",
+   "structured",
+   "json",
+   "vision",
+   "files",
+   "reasoning"
+  ],
+  "supportedParameters": [
+   "maxTokens",
+   "serviceTier",
+   "tools",
+   "toolChoice",
+   "responseFormat",
+   "structuredOutput",
+   "reason",
+   "verbosity"
+  ],
+  "tier": "flagship",
+  "contextWindow": 400000,
+  "maxOutputTokens": 128000,
+  "pricing": {
+   "text": {
+    "input": 0.05,
+    "output": 0.4,
+    "cached": 0.005
+   }
+  },
+  "reasoningEfforts": [
+   "minimal",
+   "low",
+   "medium",
+   "high"
+  ],
+  "retiresAt": "2026-12-11",
+  "metadata": {
+   "knowledgeCutoff": "May 31, 2024"
+  },
+  "providerOptions": {
+   "openai": {
+    "responsesOnly": false
+   }
+  }
+ },
+ {
+  "provider": "openai",
+  "id": "gpt-5-pro",
+  "name": "GPT-5 pro",
+  "capabilities": [
+   "chat",
+   "streaming",
+   "tools",
+   "structured",
+   "json",
+   "vision",
+   "files",
+   "reasoning"
+  ],
+  "supportedParameters": [
+   "maxTokens",
+   "serviceTier",
+   "tools",
+   "toolChoice",
+   "responseFormat",
+   "structuredOutput",
+   "reason",
+   "verbosity"
+  ],
+  "tier": "flagship",
+  "contextWindow": 400000,
+  "maxOutputTokens": 272000,
+  "pricing": {
+   "text": {
+    "input": 15,
+    "output": 120
+   }
+  },
+  "retiresAt": "2026-12-11",
+  "metadata": {
+   "knowledgeCutoff": "Sep 30, 2024"
+  },
+  "providerOptions": {
+   "openai": {
+    "responsesOnly": true
+   }
+  }
+ },
+ {
+  "provider": "openai",
+  "id": "gpt-5-pro-2025-10-06",
+  "name": "GPT-5 pro",
+  "capabilities": [
+   "chat",
+   "streaming",
+   "tools",
+   "structured",
+   "json",
+   "vision",
+   "files",
+   "reasoning"
+  ],
+  "supportedParameters": [
+   "maxTokens",
+   "serviceTier",
+   "tools",
+   "toolChoice",
+   "responseFormat",
+   "structuredOutput",
+   "reason",
+   "verbosity"
+  ],
+  "tier": "flagship",
+  "contextWindow": 400000,
+  "maxOutputTokens": 272000,
+  "pricing": {
+   "text": {
+    "input": 15,
+    "output": 120
+   }
+  },
+  "retiresAt": "2026-12-11",
+  "metadata": {
+   "knowledgeCutoff": "Sep 30, 2024"
+  },
+  "providerOptions": {
+   "openai": {
+    "responsesOnly": true
+   }
+  }
+ },
+ {
+  "provider": "openai",
+  "id": "gpt-5.1",
+  "name": "GPT-5.1",
+  "capabilities": [
+   "chat",
+   "streaming",
+   "tools",
+   "structured",
+   "json",
+   "vision",
+   "files",
+   "reasoning"
+  ],
+  "supportedParameters": [
+   "maxTokens",
+   "serviceTier",
+   "tools",
+   "toolChoice",
+   "responseFormat",
+   "structuredOutput",
+   "reason",
+   "verbosity"
+  ],
+  "tier": "flagship",
+  "contextWindow": 400000,
+  "maxOutputTokens": 128000,
+  "pricing": {
+   "text": {
+    "input": 1.25,
+    "output": 10,
+    "cached": 0.125
+   }
+  },
+  "reasoningEfforts": [
+   "none",
+   "low",
+   "medium",
+   "high"
+  ],
+  "retiresAt": "2027-04-01",
+  "metadata": {
+   "knowledgeCutoff": "Sep 30, 2024"
+  },
+  "providerOptions": {
+   "openai": {
+    "responsesOnly": false
+   }
+  }
+ },
+ {
+  "provider": "openai",
+  "id": "gpt-5.1-2025-11-13",
+  "name": "GPT-5.1",
+  "capabilities": [
+   "chat",
+   "streaming",
+   "tools",
+   "structured",
+   "json",
+   "vision",
+   "files",
+   "reasoning"
+  ],
+  "supportedParameters": [
+   "maxTokens",
+   "serviceTier",
+   "tools",
+   "toolChoice",
+   "responseFormat",
+   "structuredOutput",
+   "reason",
+   "verbosity"
+  ],
+  "tier": "flagship",
+  "contextWindow": 400000,
+  "maxOutputTokens": 128000,
+  "pricing": {
+   "text": {
+    "input": 1.25,
+    "output": 10,
+    "cached": 0.125
+   }
+  },
+  "reasoningEfforts": [
+   "none",
+   "low",
+   "medium",
+   "high"
+  ],
+  "retiresAt": "2027-04-01",
+  "metadata": {
+   "knowledgeCutoff": "Sep 30, 2024"
+  },
+  "providerOptions": {
+   "openai": {
+    "responsesOnly": false
+   }
+  }
+ },
+ {
+  "provider": "openai",
+  "id": "gpt-5.2",
+  "name": "GPT-5.2",
+  "capabilities": [
+   "chat",
+   "streaming",
+   "tools",
+   "structured",
+   "json",
+   "vision",
+   "files",
+   "reasoning"
+  ],
+  "supportedParameters": [
+   "maxTokens",
+   "serviceTier",
+   "tools",
+   "toolChoice",
+   "responseFormat",
+   "structuredOutput",
+   "reason",
+   "verbosity"
+  ],
+  "tier": "flagship",
+  "contextWindow": 400000,
+  "maxOutputTokens": 128000,
+  "pricing": {
+   "text": {
+    "input": 1.75,
+    "output": 14,
+    "cached": 0.175
+   }
+  },
+  "reasoningEfforts": [
+   "none",
+   "low",
+   "medium",
+   "high",
+   "xhigh"
+  ],
+  "metadata": {
+   "knowledgeCutoff": "Aug 31, 2025"
+  },
+  "providerOptions": {
+   "openai": {
+    "responsesOnly": false
+   }
+  }
+ },
+ {
+  "provider": "openai",
+  "id": "gpt-5.2-2025-12-11",
+  "name": "GPT-5.2",
+  "capabilities": [
+   "chat",
+   "streaming",
+   "tools",
+   "structured",
+   "json",
+   "vision",
+   "files",
+   "reasoning"
+  ],
+  "supportedParameters": [
+   "maxTokens",
+   "serviceTier",
+   "tools",
+   "toolChoice",
+   "responseFormat",
+   "structuredOutput",
+   "reason",
+   "verbosity"
+  ],
+  "tier": "flagship",
+  "contextWindow": 400000,
+  "maxOutputTokens": 128000,
+  "pricing": {
+   "text": {
+    "input": 1.75,
+    "output": 14,
+    "cached": 0.175
+   }
+  },
+  "reasoningEfforts": [
+   "none",
+   "low",
+   "medium",
+   "high",
+   "xhigh"
+  ],
+  "metadata": {
+   "knowledgeCutoff": "Aug 31, 2025"
+  },
+  "providerOptions": {
+   "openai": {
+    "responsesOnly": false
+   }
+  }
+ },
+ {
+  "provider": "openai",
+  "id": "gpt-5.2-pro",
+  "name": "GPT-5.2 Pro",
+  "capabilities": [
+   "chat",
+   "streaming",
+   "tools",
+   "vision",
+   "reasoning"
+  ],
+  "supportedParameters": [
+   "maxTokens",
+   "serviceTier",
+   "tools",
+   "toolChoice",
+   "reason",
+   "verbosity"
+  ],
+  "tier": "flagship",
+  "contextWindow": 400000,
+  "maxOutputTokens": 128000,
+  "pricing": {
+   "text": {
+    "input": 21,
+    "output": 168
+   }
+  },
+  "metadata": {
+   "knowledgeCutoff": "Aug 31, 2025"
+  },
+  "providerOptions": {
+   "openai": {
+    "responsesOnly": true
+   }
+  }
+ },
+ {
+  "provider": "openai",
+  "id": "gpt-5.2-pro-2025-12-11",
+  "name": "GPT-5.2 Pro",
+  "capabilities": [
+   "chat",
+   "streaming",
+   "tools",
+   "vision",
+   "reasoning"
+  ],
+  "supportedParameters": [
+   "maxTokens",
+   "serviceTier",
+   "tools",
+   "toolChoice",
+   "reason",
+   "verbosity"
+  ],
+  "tier": "flagship",
+  "contextWindow": 400000,
+  "maxOutputTokens": 128000,
+  "pricing": {
+   "text": {
+    "input": 21,
+    "output": 168
+   }
+  },
+  "metadata": {
+   "knowledgeCutoff": "Aug 31, 2025"
+  },
+  "providerOptions": {
+   "openai": {
+    "responsesOnly": true
+   }
+  }
+ },
+ {
+  "provider": "openai",
+  "id": "gpt-5.3-codex",
+  "name": "GPT-5.3-Codex",
+  "capabilities": [
+   "chat",
+   "streaming",
+   "tools",
+   "structured",
+   "json",
+   "vision",
+   "reasoning"
+  ],
+  "supportedParameters": [
+   "maxTokens",
+   "serviceTier",
+   "tools",
+   "toolChoice",
+   "responseFormat",
+   "structuredOutput",
+   "reason",
+   "verbosity"
+  ],
+  "tier": "flagship",
+  "contextWindow": 400000,
+  "maxOutputTokens": 128000,
+  "pricing": {
+   "text": {
+    "input": 1.75,
+    "output": 14,
+    "cached": 0.175
+   }
+  },
+  "retiresAt": "2027-04-01",
+  "metadata": {
+   "knowledgeCutoff": "Aug 31, 2025"
+  },
+  "providerOptions": {
+   "openai": {
+    "responsesOnly": true
+   }
+  }
+ },
+ {
+  "provider": "openai",
+  "id": "gpt-5.4",
+  "name": "GPT-5.4",
+  "capabilities": [
+   "chat",
+   "streaming",
+   "tools",
+   "structured",
+   "json",
+   "vision",
+   "files",
+   "reasoning"
+  ],
+  "supportedParameters": [
+   "maxTokens",
+   "serviceTier",
+   "tools",
+   "toolChoice",
+   "responseFormat",
+   "structuredOutput",
+   "reason",
+   "verbosity"
+  ],
+  "tier": "flagship",
+  "contextWindow": 1050000,
+  "maxOutputTokens": 128000,
+  "pricing": {
+   "text": {
+    "input": 2.5,
+    "output": 15,
+    "cached": 0.25
+   }
+  },
+  "reasoningEfforts": [
+   "none",
+   "low",
+   "medium",
+   "high",
+   "xhigh"
+  ],
+  "metadata": {
+   "knowledgeCutoff": "Aug 31, 2025"
+  },
+  "providerOptions": {
+   "openai": {
+    "responsesOnly": false
+   }
+  }
+ },
+ {
+  "provider": "openai",
+  "id": "gpt-5.4-2026-03-05",
+  "name": "GPT-5.4",
+  "capabilities": [
+   "chat",
+   "streaming",
+   "tools",
+   "structured",
+   "json",
+   "vision",
+   "files",
+   "reasoning"
+  ],
+  "supportedParameters": [
+   "maxTokens",
+   "serviceTier",
+   "tools",
+   "toolChoice",
+   "responseFormat",
+   "structuredOutput",
+   "reason",
+   "verbosity"
+  ],
+  "tier": "flagship",
+  "contextWindow": 1050000,
+  "maxOutputTokens": 128000,
+  "pricing": {
+   "text": {
+    "input": 2.5,
+    "output": 15,
+    "cached": 0.25
+   }
+  },
+  "reasoningEfforts": [
+   "none",
+   "low",
+   "medium",
+   "high",
+   "xhigh"
+  ],
+  "metadata": {
+   "knowledgeCutoff": "Aug 31, 2025"
+  },
+  "providerOptions": {
+   "openai": {
+    "responsesOnly": false
+   }
+  }
+ },
+ {
+  "provider": "openai",
+  "id": "gpt-5.4-mini",
+  "name": "GPT-5.4 mini",
+  "capabilities": [
+   "chat",
+   "streaming",
+   "tools",
+   "structured",
+   "json",
+   "vision",
+   "files",
+   "reasoning"
+  ],
+  "supportedParameters": [
+   "maxTokens",
+   "serviceTier",
+   "tools",
+   "toolChoice",
+   "responseFormat",
+   "structuredOutput",
+   "reason",
+   "verbosity"
+  ],
+  "tier": "efficient",
+  "contextWindow": 400000,
+  "maxOutputTokens": 128000,
+  "pricing": {
+   "text": {
+    "input": 0.75,
+    "output": 4.5,
+    "cached": 0.075
+   }
+  },
+  "reasoningEfforts": [
+   "none",
+   "low",
+   "medium",
+   "high",
+   "xhigh"
+  ],
+  "metadata": {
+   "knowledgeCutoff": "Aug 31, 2025"
+  },
+  "providerOptions": {
+   "openai": {
+    "responsesOnly": false
+   }
+  }
+ },
+ {
+  "provider": "openai",
+  "id": "gpt-5.4-mini-2026-03-17",
+  "name": "GPT-5.4 mini",
+  "capabilities": [
+   "chat",
+   "streaming",
+   "tools",
+   "structured",
+   "json",
+   "vision",
+   "files",
+   "reasoning"
+  ],
+  "supportedParameters": [
+   "maxTokens",
+   "serviceTier",
+   "tools",
+   "toolChoice",
+   "responseFormat",
+   "structuredOutput",
+   "reason",
+   "verbosity"
+  ],
+  "tier": "efficient",
+  "contextWindow": 400000,
+  "maxOutputTokens": 128000,
+  "pricing": {
+   "text": {
+    "input": 0.75,
+    "output": 4.5,
+    "cached": 0.075
+   }
+  },
+  "reasoningEfforts": [
+   "none",
+   "low",
+   "medium",
+   "high",
+   "xhigh"
+  ],
+  "metadata": {
+   "knowledgeCutoff": "Aug 31, 2025"
+  },
+  "providerOptions": {
+   "openai": {
+    "responsesOnly": false
+   }
+  }
+ },
+ {
+  "provider": "openai",
+  "id": "gpt-5.4-nano",
+  "name": "GPT-5.4 nano",
+  "capabilities": [
+   "chat",
+   "streaming",
+   "tools",
+   "structured",
+   "json",
+   "vision",
+   "files",
+   "reasoning"
+  ],
+  "supportedParameters": [
+   "maxTokens",
+   "serviceTier",
+   "tools",
+   "toolChoice",
+   "responseFormat",
+   "structuredOutput",
+   "reason",
+   "verbosity"
+  ],
+  "tier": "flagship",
+  "contextWindow": 400000,
+  "maxOutputTokens": 128000,
+  "pricing": {
+   "text": {
+    "input": 0.2,
+    "output": 1.25,
+    "cached": 0.02
+   }
+  },
+  "reasoningEfforts": [
+   "none",
+   "low",
+   "medium",
+   "high",
+   "xhigh"
+  ],
+  "retiresAt": "2027-04-01",
+  "metadata": {
+   "knowledgeCutoff": "Aug 31, 2025"
+  },
+  "providerOptions": {
+   "openai": {
+    "responsesOnly": false
+   }
+  }
+ },
+ {
+  "provider": "openai",
+  "id": "gpt-5.4-nano-2026-03-17",
+  "name": "GPT-5.4 nano",
+  "capabilities": [
+   "chat",
+   "streaming",
+   "tools",
+   "structured",
+   "json",
+   "vision",
+   "files",
+   "reasoning"
+  ],
+  "supportedParameters": [
+   "maxTokens",
+   "serviceTier",
+   "tools",
+   "toolChoice",
+   "responseFormat",
+   "structuredOutput",
+   "reason",
+   "verbosity"
+  ],
+  "tier": "flagship",
+  "contextWindow": 400000,
+  "maxOutputTokens": 128000,
+  "pricing": {
+   "text": {
+    "input": 0.2,
+    "output": 1.25,
+    "cached": 0.02
+   }
+  },
+  "reasoningEfforts": [
+   "none",
+   "low",
+   "medium",
+   "high",
+   "xhigh"
+  ],
+  "retiresAt": "2027-04-01",
+  "metadata": {
+   "knowledgeCutoff": "Aug 31, 2025"
+  },
+  "providerOptions": {
+   "openai": {
+    "responsesOnly": false
+   }
+  }
+ },
+ {
+  "provider": "openai",
+  "id": "gpt-5.4-pro",
+  "name": "GPT-5.4 Pro",
+  "capabilities": [
+   "chat",
+   "streaming",
+   "tools",
+   "vision",
+   "reasoning"
+  ],
+  "supportedParameters": [
+   "maxTokens",
+   "serviceTier",
+   "tools",
+   "toolChoice",
+   "reason",
+   "verbosity"
+  ],
+  "tier": "flagship",
+  "contextWindow": 1050000,
+  "maxOutputTokens": 128000,
+  "pricing": {
+   "text": {
+    "input": 30,
+    "output": 180
+   }
+  },
+  "reasoningEfforts": [
+   "medium",
+   "high",
+   "xhigh"
+  ],
+  "metadata": {
+   "knowledgeCutoff": "Aug 31, 2025"
+  },
+  "providerOptions": {
+   "openai": {
+    "responsesOnly": true
+   }
+  }
+ },
+ {
+  "provider": "openai",
+  "id": "gpt-5.4-pro-2026-03-05",
+  "name": "GPT-5.4 Pro",
+  "capabilities": [
+   "chat",
+   "streaming",
+   "tools",
+   "vision",
+   "reasoning"
+  ],
+  "supportedParameters": [
+   "maxTokens",
+   "serviceTier",
+   "tools",
+   "toolChoice",
+   "reason",
+   "verbosity"
+  ],
+  "tier": "flagship",
+  "contextWindow": 1050000,
+  "maxOutputTokens": 128000,
+  "pricing": {
+   "text": {
+    "input": 30,
+    "output": 180
+   }
+  },
+  "reasoningEfforts": [
+   "medium",
+   "high",
+   "xhigh"
+  ],
+  "metadata": {
+   "knowledgeCutoff": "Aug 31, 2025"
+  },
+  "providerOptions": {
+   "openai": {
+    "responsesOnly": true
+   }
+  }
+ },
+ {
+  "provider": "openai",
+  "id": "gpt-5.5",
+  "name": "GPT-5.5",
+  "capabilities": [
+   "chat",
+   "streaming",
+   "tools",
+   "structured",
+   "json",
+   "vision",
+   "files",
+   "reasoning"
+  ],
+  "supportedParameters": [
+   "maxTokens",
+   "serviceTier",
+   "tools",
+   "toolChoice",
+   "responseFormat",
+   "structuredOutput",
+   "reason",
+   "verbosity"
+  ],
+  "tier": "flagship",
+  "contextWindow": 1050000,
+  "maxOutputTokens": 128000,
+  "pricing": {
+   "text": {
+    "input": 5,
+    "output": 30,
+    "cached": 0.5
+   }
+  },
+  "reasoningEfforts": [
+   "none",
+   "low",
+   "medium",
+   "high",
+   "xhigh"
+  ],
+  "metadata": {
+   "knowledgeCutoff": "Dec 01, 2025"
+  },
+  "providerOptions": {
+   "openai": {
+    "responsesOnly": false
+   }
+  }
+ },
+ {
+  "provider": "openai",
+  "id": "gpt-5.5-2026-04-23",
+  "name": "GPT-5.5",
+  "capabilities": [
+   "chat",
+   "streaming",
+   "tools",
+   "structured",
+   "json",
+   "vision",
+   "files",
+   "reasoning"
+  ],
+  "supportedParameters": [
+   "maxTokens",
+   "serviceTier",
+   "tools",
+   "toolChoice",
+   "responseFormat",
+   "structuredOutput",
+   "reason",
+   "verbosity"
+  ],
+  "tier": "flagship",
+  "contextWindow": 1050000,
+  "maxOutputTokens": 128000,
+  "pricing": {
+   "text": {
+    "input": 5,
+    "output": 30,
+    "cached": 0.5
+   }
+  },
+  "reasoningEfforts": [
+   "none",
+   "low",
+   "medium",
+   "high",
+   "xhigh"
+  ],
+  "metadata": {
+   "knowledgeCutoff": "Dec 01, 2025"
+  },
+  "providerOptions": {
+   "openai": {
+    "responsesOnly": false
+   }
+  }
+ },
+ {
+  "provider": "openai",
+  "id": "gpt-5.5-pro",
+  "name": "GPT-5.5 Pro",
+  "capabilities": [
+   "chat",
+   "tools",
+   "structured",
+   "json",
+   "vision",
+   "reasoning"
+  ],
+  "supportedParameters": [
+   "maxTokens",
+   "serviceTier",
+   "tools",
+   "toolChoice",
+   "responseFormat",
+   "structuredOutput",
+   "reason",
+   "verbosity"
+  ],
+  "tier": "flagship",
+  "contextWindow": 1050000,
+  "maxOutputTokens": 128000,
+  "pricing": {
+   "text": {
+    "input": 30,
+    "output": 180
+   }
+  },
+  "reasoningEfforts": [
+   "medium",
+   "high",
+   "xhigh"
+  ],
+  "metadata": {
+   "knowledgeCutoff": "Dec 01, 2025"
+  },
+  "providerOptions": {
+   "openai": {
+    "responsesOnly": true
+   }
+  }
+ },
+ {
+  "provider": "openai",
+  "id": "gpt-5.5-pro-2026-04-23",
+  "name": "GPT-5.5 Pro",
+  "capabilities": [
+   "chat",
+   "tools",
+   "structured",
+   "json",
+   "vision",
+   "reasoning"
+  ],
+  "supportedParameters": [
+   "maxTokens",
+   "serviceTier",
+   "tools",
+   "toolChoice",
+   "responseFormat",
+   "structuredOutput",
+   "reason",
+   "verbosity"
+  ],
+  "tier": "flagship",
+  "contextWindow": 1050000,
+  "maxOutputTokens": 128000,
+  "pricing": {
+   "text": {
+    "input": 30,
+    "output": 180
+   }
+  },
+  "reasoningEfforts": [
+   "medium",
+   "high",
+   "xhigh"
+  ],
+  "metadata": {
+   "knowledgeCutoff": "Dec 01, 2025"
+  },
+  "providerOptions": {
+   "openai": {
+    "responsesOnly": true
+   }
+  }
+ },
+ {
+  "provider": "openai",
+  "id": "gpt-5.6-luna",
+  "name": "GPT-5.6 Luna",
+  "capabilities": [
+   "chat",
+   "streaming",
+   "tools",
+   "structured",
+   "json",
+   "vision",
+   "reasoning"
+  ],
+  "supportedParameters": [
+   "maxTokens",
+   "serviceTier",
+   "tools",
+   "toolChoice",
+   "responseFormat",
+   "structuredOutput",
+   "reason",
+   "verbosity"
+  ],
+  "tier": "flagship",
+  "contextWindow": 1050000,
+  "maxOutputTokens": 128000,
+  "pricing": {
+   "text": {
+    "input": 0.2,
+    "output": 1.2,
+    "cached": 0.02
+   }
+  },
+  "reasoningEfforts": [
+   "none",
+   "low",
+   "medium",
+   "high",
+   "xhigh",
+   "max"
+  ],
+  "metadata": {
+   "knowledgeCutoff": "Feb 16, 2026"
+  },
+  "providerOptions": {
+   "openai": {
+    "responsesOnly": false
+   }
+  }
+ },
+ {
+  "provider": "openai",
+  "id": "gpt-5.6-sol",
+  "name": "GPT-5.6 Sol",
+  "capabilities": [
+   "chat",
+   "streaming",
+   "tools",
+   "structured",
+   "json",
+   "vision",
+   "reasoning"
+  ],
+  "supportedParameters": [
+   "maxTokens",
+   "serviceTier",
+   "tools",
+   "toolChoice",
+   "responseFormat",
+   "structuredOutput",
+   "reason",
+   "verbosity"
+  ],
+  "tier": "flagship",
+  "contextWindow": 1050000,
+  "maxOutputTokens": 128000,
+  "pricing": {
+   "text": {
+    "input": 4,
+    "output": 20,
+    "cached": 0.4
+   }
+  },
+  "reasoningEfforts": [
+   "none",
+   "low",
+   "medium",
+   "high",
+   "xhigh",
+   "max"
+  ],
+  "metadata": {
+   "knowledgeCutoff": "Feb 16, 2026"
+  },
+  "providerOptions": {
+   "openai": {
+    "responsesOnly": false
+   }
+  }
+ },
+ {
+  "provider": "openai",
+  "id": "gpt-5.6-terra",
+  "name": "GPT-5.6 Terra",
+  "capabilities": [
+   "chat",
+   "streaming",
+   "tools",
+   "structured",
+   "json",
+   "vision",
+   "reasoning"
+  ],
+  "supportedParameters": [
+   "maxTokens",
+   "serviceTier",
+   "tools",
+   "toolChoice",
+   "responseFormat",
+   "structuredOutput",
+   "reason",
+   "verbosity"
+  ],
+  "tier": "flagship",
+  "contextWindow": 1050000,
+  "maxOutputTokens": 128000,
+  "pricing": {
+   "text": {
+    "input": 2,
+    "output": 12,
+    "cached": 0.2
+   }
+  },
+  "reasoningEfforts": [
+   "none",
+   "low",
+   "medium",
+   "high",
+   "xhigh",
+   "max"
+  ],
+  "metadata": {
+   "knowledgeCutoff": "Feb 16, 2026"
+  },
+  "providerOptions": {
+   "openai": {
+    "responsesOnly": false
+   }
+  }
+ },
+ {
+  "provider": "openai",
+  "id": "gpt-6-astra",
+  "name": "GPT-6 Astra",
+  "capabilities": [
+   "chat",
+   "streaming",
+   "tools",
+   "structured",
+   "json",
+   "vision",
+   "reasoning"
+  ],
+  "supportedParameters": [
+   "maxTokens",
+   "serviceTier",
+   "tools",
+   "toolChoice",
+   "responseFormat",
+   "structuredOutput",
+   "reason",
+   "verbosity"
+  ],
+  "tier": "flagship",
+  "contextWindow": 1050000,
+  "maxOutputTokens": 128000,
+  "pricing": {
+   "text": {
+    "input": 10,
+    "output": 50,
+    "cached": 1,
+    "cacheWrite": 12.5
+   }
+  },
+  "metadata": {
+   "knowledgeCutoff": "Apr 30, 2026"
+  },
+  "providerOptions": {
+   "openai": {
+    "responsesOnly": false
+   }
+  }
+ },
+ {
+  "provider": "openai",
+  "id": "gpt-6-luna",
+  "name": "GPT-6 Luna",
+  "capabilities": [
+   "chat",
+   "streaming",
+   "tools",
+   "structured",
+   "json",
+   "vision",
+   "reasoning",
+   "decision"
+  ],
+  "supportedParameters": [
+   "maxTokens",
+   "serviceTier",
+   "tools",
+   "toolChoice",
+   "responseFormat",
+   "structuredOutput",
+   "reason",
+   "verbosity"
+  ],
+  "tier": "flagship",
+  "contextWindow": 1050000,
+  "maxOutputTokens": 128000,
+  "pricing": {
+   "text": {
+    "input": 0.1,
+    "output": 0.5,
+    "cached": 0.01,
+    "cacheWrite": 0.125
+   }
+  },
+  "metadata": {
+   "knowledgeCutoff": "May 18, 2026"
+  },
+  "providerOptions": {
+   "openai": {
+    "responsesOnly": false
+   }
+  }
+ },
+ {
+  "provider": "openai",
+  "id": "gpt-6-sol",
+  "name": "GPT-6 Sol",
+  "capabilities": [
+   "chat",
+   "streaming",
+   "tools",
+   "structured",
+   "json",
+   "vision",
+   "reasoning"
+  ],
+  "supportedParameters": [
+   "maxTokens",
+   "serviceTier",
+   "tools",
+   "toolChoice",
+   "responseFormat",
+   "structuredOutput",
+   "reason",
+   "verbosity"
+  ],
+  "tier": "flagship",
+  "contextWindow": 1050000,
+  "maxOutputTokens": 128000,
+  "pricing": {
+   "text": {
+    "input": 2,
+    "output": 10,
+    "cached": 0.2,
+    "cacheWrite": 2.5
+   }
+  },
+  "metadata": {
+   "knowledgeCutoff": "Apr 20, 2026"
+  },
+  "providerOptions": {
+   "openai": {
+    "responsesOnly": false
+   }
+  }
+ },
+ {
+  "provider": "openai",
+  "id": "gpt-6.1-sol",
+  "name": "GPT-6.1 Sol",
+  "capabilities": [
+   "chat",
+   "streaming",
+   "tools",
+   "structured",
+   "json",
+   "vision",
+   "reasoning"
+  ],
+  "supportedParameters": [
+   "maxTokens",
+   "serviceTier",
+   "tools",
+   "toolChoice",
+   "responseFormat",
+   "structuredOutput",
+   "reason",
+   "verbosity"
+  ],
+  "tier": "flagship",
+  "contextWindow": 1050000,
+  "maxOutputTokens": 128000,
+  "pricing": {
+   "text": {
+    "input": 2,
+    "output": 10,
+    "cached": 0.1,
+    "cacheWrite": 2.5
+   }
+  },
+  "metadata": {
+   "knowledgeCutoff": "Apr 30, 2026"
+  },
+  "providerOptions": {
+   "openai": {
+    "responsesOnly": false
+   }
+  }
+ },
+ {
+  "provider": "openai",
+  "id": "gpt-6.1-terra",
+  "name": "GPT-6.1 Terra",
+  "capabilities": [
+   "chat",
+   "streaming",
+   "tools",
+   "structured",
+   "json",
+   "vision",
+   "reasoning"
+  ],
+  "supportedParameters": [
+   "maxTokens",
+   "serviceTier",
+   "tools",
+   "toolChoice",
+   "responseFormat",
+   "structuredOutput",
+   "reason",
+   "verbosity"
+  ],
+  "tier": "flagship",
+  "contextWindow": 1050000,
+  "maxOutputTokens": 128000,
+  "pricing": {
+   "text": {
+    "input": 1,
+    "output": 5,
+    "cached": 0.05,
+    "cacheWrite": 1.25
+   }
+  },
+  "metadata": {
+   "knowledgeCutoff": "Jun 01, 2026"
+  },
+  "providerOptions": {
+   "openai": {
+    "responsesOnly": false
+   }
+  }
+ },
+ {
+  "provider": "openai",
+  "id": "gpt-6.2-astra",
+  "name": "GPT-6.2 Astra",
+  "capabilities": [
+   "chat",
+   "streaming",
+   "tools",
+   "structured",
+   "json",
+   "vision",
+   "reasoning"
+  ],
+  "supportedParameters": [
+   "maxTokens",
+   "serviceTier",
+   "tools",
+   "toolChoice",
+   "responseFormat",
+   "structuredOutput",
+   "reason",
+   "verbosity"
+  ],
+  "tier": "flagship",
+  "contextWindow": 1050000,
+  "maxOutputTokens": 128000,
+  "pricing": {
+   "text": {
+    "input": 8,
+    "output": 40,
+    "cached": 0.4,
+    "cacheWrite": 10
+   }
+  },
+  "metadata": {
+   "knowledgeCutoff": "May 18, 2026"
+  },
+  "providerOptions": {
+   "openai": {
+    "responsesOnly": false
+   }
+  }
+ },
+ {
+  "provider": "openai",
+  "id": "gpt-6.2-sol",
+  "name": "GPT-6.2 Sol",
+  "capabilities": [
+   "chat",
+   "streaming",
+   "tools",
+   "structured",
+   "json",
+   "vision",
+   "reasoning"
+  ],
+  "supportedParameters": [
+   "maxTokens",
+   "serviceTier",
+   "tools",
+   "toolChoice",
+   "responseFormat",
+   "structuredOutput",
+   "reason",
+   "verbosity"
+  ],
+  "tier": "flagship",
+  "contextWindow": 1050000,
+  "maxOutputTokens": 128000,
+  "pricing": {
+   "text": {
+    "input": 2,
+    "output": 10,
+    "cached": 0.1,
+    "cacheWrite": 2.5
+   }
+  },
+  "metadata": {
+   "knowledgeCutoff": "Jun 01, 2026"
+  },
+  "providerOptions": {
+   "openai": {
+    "responsesOnly": false
+   }
+  }
+ },
+ {
+  "provider": "openai",
+  "id": "gpt-audio",
+  "name": "GPT-Audio",
+  "capabilities": [
+   "chat",
+   "streaming",
+   "tools",
+   "hearing",
+   "audio"
+  ],
+  "supportedParameters": [
+   "maxTokens",
+   "serviceTier",
+   "tools",
+   "toolChoice",
+   "temperature",
+   "topP",
+   "frequencyPenalty",
+   "presencePenalty",
+   "stop",
+   "seed",
+   "logitBias",
+   "logProbabilities"
+  ],
+  "tier": "flagship",
+  "contextWindow": 128000,
+  "maxOutputTokens": 16384,
+  "pricing": {
+   "text": {
+    "input": 2.5,
+    "output": 10
+   },
+   "audio": {
+    "input": 32,
+    "output": 64
+   }
+  },
+  "retiresAt": "2027-01-20",
+  "metadata": {
+   "knowledgeCutoff": "Oct 01, 2023"
+  },
+  "providerOptions": {
+   "openai": {
+    "responsesOnly": false
+   }
+  }
+ },
+ {
+  "provider": "openai",
+  "id": "gpt-audio-1.5",
+  "name": "GPT-Audio-1.5",
+  "capabilities": [
+   "chat",
+   "streaming",
+   "tools",
+   "hearing",
+   "audio"
+  ],
+  "supportedParameters": [
+   "maxTokens",
+   "serviceTier",
+   "tools",
+   "toolChoice",
+   "temperature",
+   "topP",
+   "frequencyPenalty",
+   "presencePenalty",
+   "stop",
+   "seed",
+   "logitBias",
+   "logProbabilities"
+  ],
+  "tier": "flagship",
+  "contextWindow": 128000,
+  "maxOutputTokens": 16384,
+  "pricing": {
+   "text": {
+    "input": 2.5,
+    "output": 10
+   },
+   "audio": {
+    "input": 32,
+    "output": 64
+   }
+  },
+  "metadata": {
+   "knowledgeCutoff": "Sep 30, 2024"
+  },
+  "providerOptions": {
+   "openai": {
+    "responsesOnly": false
+   }
+  }
+ },
+ {
+  "provider": "openai",
+  "id": "gpt-audio-2025-08-28",
+  "name": "GPT-Audio",
+  "capabilities": [
+   "chat",
+   "streaming",
+   "tools",
+   "hearing",
+   "audio"
+  ],
+  "supportedParameters": [
+   "maxTokens",
+   "serviceTier",
+   "tools",
+   "toolChoice",
+   "temperature",
+   "topP",
+   "frequencyPenalty",
+   "presencePenalty",
+   "stop",
+   "seed",
+   "logitBias",
+   "logProbabilities"
+  ],
+  "tier": "flagship",
+  "contextWindow": 128000,
+  "maxOutputTokens": 16384,
+  "pricing": {
+   "text": {
+    "input": 2.5,
+    "output": 10
+   },
+   "audio": {
+    "input": 32,
+    "output": 64
+   }
+  },
+  "retiresAt": "2027-01-20",
+  "metadata": {
+   "knowledgeCutoff": "Oct 01, 2023"
+  },
+  "providerOptions": {
+   "openai": {
+    "responsesOnly": false
+   }
+  }
+ },
+ {
+  "provider": "openai",
+  "id": "gpt-audio-mini",
+  "name": "GPT-Audio mini",
+  "capabilities": [
+   "chat",
+   "tools",
+   "hearing",
+   "audio"
+  ],
+  "supportedParameters": [
+   "maxTokens",
+   "serviceTier",
+   "tools",
+   "toolChoice",
+   "temperature",
+   "topP",
+   "frequencyPenalty",
+   "presencePenalty",
+   "stop",
+   "seed",
+   "logitBias",
+   "logProbabilities"
+  ],
+  "tier": "efficient",
+  "contextWindow": 128000,
+  "maxOutputTokens": 16384,
+  "pricing": {
+   "text": {
+    "input": 0.6,
+    "output": 2.4
+   }
+  },
+  "retiresAt": "2027-01-20",
+  "metadata": {
+   "knowledgeCutoff": "Oct 01, 2023"
+  },
+  "providerOptions": {
+   "openai": {
+    "responsesOnly": false
+   }
+  }
+ },
+ {
+  "provider": "openai",
+  "id": "gpt-audio-mini-2025-12-15",
+  "name": "GPT-Audio mini",
+  "capabilities": [
+   "chat",
+   "tools",
+   "hearing",
+   "audio"
+  ],
+  "supportedParameters": [
+   "maxTokens",
+   "serviceTier",
+   "tools",
+   "toolChoice",
+   "temperature",
+   "topP",
+   "frequencyPenalty",
+   "presencePenalty",
+   "stop",
+   "seed",
+   "logitBias",
+   "logProbabilities"
+  ],
+  "tier": "efficient",
+  "contextWindow": 128000,
+  "maxOutputTokens": 16384,
+  "pricing": {
+   "text": {
+    "input": 0.6,
+    "output": 2.4
+   }
+  },
+  "retiresAt": "2027-01-20",
+  "metadata": {
+   "knowledgeCutoff": "Oct 01, 2023"
+  },
+  "providerOptions": {
+   "openai": {
+    "responsesOnly": false
+   }
+  }
+ },
+ {
+  "provider": "openai",
+  "id": "gpt-image-1-mini",
+  "name": "GPT Image 1 mini",
+  "capabilities": [
+   "image"
+  ],
+  "supportedParameters": [
+   "imageBackground",
+   "imageMultiple",
+   "imageFormat",
+   "imageStream"
+  ],
+  "tier": "efficient",
+  "contextWindow": 0,
+  "pricing": {
+   "text": {
+    "input": 2,
+    "cached": 0.2
+   },
+   "image": {
+    "input": 2.5,
+    "tokens": 8
+   }
+  },
+  "retiresAt": "2026-12-01",
+  "metadata": {},
+  "providerOptions": {
+   "openai": {
+    "responsesOnly": false
+   }
+  }
+ },
+ {
+  "provider": "openai",
+  "id": "gpt-image-1.5",
+  "name": "GPT Image 1.5",
+  "capabilities": [
+   "image"
+  ],
+  "supportedParameters": [
+   "imageBackground",
+   "imageMultiple",
+   "imageFormat",
+   "imageStream"
+  ],
+  "tier": "flagship",
+  "contextWindow": 0,
+  "pricing": {
+   "text": {
+    "input": 5,
+    "output": 10,
+    "cached": 1.25
+   },
+   "image": {
+    "input": 8,
+    "tokens": 32
+   }
+  },
+  "retiresAt": "2026-12-01",
+  "metadata": {},
+  "providerOptions": {
+   "openai": {
+    "responsesOnly": false
+   }
+  }
+ },
+ {
+  "provider": "openai",
+  "id": "gpt-image-2",
+  "name": "GPT-Image-2",
+  "capabilities": [
+   "image"
+  ],
+  "supportedParameters": [
+   "imageBackground",
+   "imageMultiple",
+   "imageFormat",
+   "imageStream"
+  ],
+  "tier": "flagship",
+  "contextWindow": 0,
+  "pricing": {},
+  "retiresAt": "2027-02-10",
+  "metadata": {},
+  "providerOptions": {
+   "openai": {
+    "responsesOnly": false
+   }
+  }
+ },
+ {
+  "provider": "openai",
+  "id": "gpt-image-2-2026-04-21",
+  "name": "GPT-Image-2",
+  "capabilities": [
+   "image"
+  ],
+  "supportedParameters": [
+   "imageBackground",
+   "imageMultiple",
+   "imageFormat",
+   "imageStream"
+  ],
+  "tier": "flagship",
+  "contextWindow": 0,
+  "pricing": {},
+  "retiresAt": "2027-02-10",
+  "metadata": {},
+  "providerOptions": {
+   "openai": {
+    "responsesOnly": false
+   }
+  }
+ },
+ {
+  "provider": "openai",
+  "id": "gpt-image-2.5-flare",
+  "name": "GPT-Image-2.5 Flare",
+  "capabilities": [
+   "image"
+  ],
+  "supportedParameters": [
+   "imageBackground",
+   "imageMultiple",
+   "imageFormat",
+   "imageStream"
+  ],
+  "tier": "flagship",
+  "contextWindow": 0,
+  "pricing": {
+   "text": {
+    "input": 5,
+    "cached": 1.25
+   },
+   "image": {
+    "input": 8,
+    "tokens": 30
+   }
+  },
+  "metadata": {},
+  "providerOptions": {
+   "openai": {
+    "responsesOnly": false
+   }
+  }
+ },
+ {
+  "provider": "openai",
+  "id": "gpt-image-2.5-flare-2026-09-08",
+  "name": "GPT-Image-2.5 Flare",
+  "capabilities": [
+   "image"
+  ],
+  "supportedParameters": [
+   "imageBackground",
+   "imageMultiple",
+   "imageFormat",
+   "imageStream"
+  ],
+  "tier": "flagship",
+  "contextWindow": 0,
+  "pricing": {
+   "text": {
+    "input": 5,
+    "cached": 1.25
+   },
+   "image": {
+    "input": 8,
+    "tokens": 30
+   }
+  },
+  "metadata": {},
+  "providerOptions": {
+   "openai": {
+    "responsesOnly": false
+   }
+  }
+ },
+ {
+  "provider": "openai",
+  "id": "gpt-image-2.5-sunburst",
+  "name": "GPT-Image-2.5 Sunburst",
+  "capabilities": [
+   "image"
+  ],
+  "supportedParameters": [
+   "imageBackground",
+   "imageMultiple",
+   "imageFormat",
+   "imageStream"
+  ],
+  "tier": "flagship",
+  "contextWindow": 0,
+  "pricing": {
+   "text": {
+    "input": 5,
+    "cached": 1.25
+   },
+   "image": {
+    "input": 8,
+    "tokens": 30
+   }
+  },
+  "metadata": {},
+  "providerOptions": {
+   "openai": {
+    "responsesOnly": false
+   }
+  }
+ },
+ {
+  "provider": "openai",
+  "id": "gpt-image-2.5-sunburst-2026-09-08",
+  "name": "GPT-Image-2.5 Sunburst",
+  "capabilities": [
+   "image"
+  ],
+  "supportedParameters": [
+   "imageBackground",
+   "imageMultiple",
+   "imageFormat",
+   "imageStream"
+  ],
+  "tier": "flagship",
+  "contextWindow": 0,
+  "pricing": {
+   "text": {
+    "input": 5,
+    "cached": 1.25
+   },
+   "image": {
+    "input": 8,
+    "tokens": 30
+   }
+  },
+  "metadata": {},
+  "providerOptions": {
+   "openai": {
+    "responsesOnly": false
+   }
+  }
+ },
+ {
+  "provider": "openai",
+  "id": "gpt-image-2.6-flare",
+  "name": "GPT-Image-2.6 Flare",
+  "capabilities": [
+   "image"
+  ],
+  "supportedParameters": [
+   "imageBackground",
+   "imageMultiple",
+   "imageFormat",
+   "imageStream"
+  ],
+  "tier": "flagship",
+  "contextWindow": 0,
+  "pricing": {
+   "text": {
+    "input": 5,
+    "cached": 1.25
+   },
+   "image": {
+    "input": 8,
+    "tokens": 30
+   }
+  },
+  "metadata": {},
+  "providerOptions": {
+   "openai": {
+    "responsesOnly": false
+   }
+  }
+ },
+ {
+  "provider": "openai",
+  "id": "gpt-image-2.6-sunburst",
+  "name": "GPT-Image-2.6 Sunburst",
+  "capabilities": [
+   "image"
+  ],
+  "supportedParameters": [
+   "imageBackground",
+   "imageMultiple",
+   "imageFormat",
+   "imageStream"
+  ],
+  "tier": "flagship",
+  "contextWindow": 0,
+  "pricing": {
+   "text": {
+    "input": 5,
+    "cached": 1.25
+   },
+   "image": {
+    "input": 8,
+    "tokens": 30
+   }
+  },
+  "metadata": {},
+  "providerOptions": {
+   "openai": {
+    "responsesOnly": false
+   }
+  }
+ },
+ {
+  "provider": "openai",
+  "id": "gpt-live-1",
+  "name": "GPT-Live-1",
+  "capabilities": [],
+  "supportedParameters": [],
+  "tier": "flagship",
+  "contextWindow": 0,
+  "pricing": {},
+  "metadata": {
+   "knowledgeCutoff": "Jul 31, 2025"
+  },
+  "providerOptions": {
+   "openai": {
+    "responsesOnly": false
+   }
+  }
+ },
+ {
+  "provider": "openai",
+  "id": "gpt-live-1.1",
+  "name": "GPT-Live-1.1",
+  "capabilities": [],
+  "supportedParameters": [],
+  "tier": "flagship",
+  "contextWindow": 0,
+  "pricing": {},
+  "metadata": {},
+  "providerOptions": {
+   "openai": {
+    "responsesOnly": false
+   }
+  }
+ },
+ {
+  "provider": "openai",
+  "id": "gpt-live-transcribe",
+  "name": "GPT-Live-Transcribe",
+  "capabilities": [],
+  "supportedParameters": [],
+  "tier": "flagship",
+  "contextWindow": 0,
+  "pricing": {},
+  "metadata": {},
+  "providerOptions": {
+   "openai": {
+    "responsesOnly": false
+   }
+  }
+ },
+ {
+  "provider": "openai",
+  "id": "gpt-realtime",
+  "name": "GPT-Realtime",
+  "capabilities": [],
+  "supportedParameters": [],
+  "tier": "flagship",
+  "contextWindow": 32000,
+  "maxOutputTokens": 4096,
+  "pricing": {
+   "text": {
+    "input": 4,
+    "output": 16,
+    "cached": 0.4
+   },
+   "audio": {
+    "input": 32,
+    "output": 64
+   },
+   "image": {
+    "input": 5
+   }
+  },
+  "retiresAt": "2027-01-20",
+  "metadata": {
+   "knowledgeCutoff": "Oct 01, 2023"
+  },
+  "providerOptions": {
+   "openai": {
+    "responsesOnly": false
+   }
+  }
+ },
+ {
+  "provider": "openai",
+  "id": "gpt-realtime-1.5",
+  "name": "GPT-Realtime-1.5",
+  "capabilities": [],
+  "supportedParameters": [],
+  "tier": "flagship",
+  "contextWindow": 32000,
+  "maxOutputTokens": 4096,
+  "pricing": {
+   "text": {
+    "input": 4,
+    "output": 16,
+    "cached": 0.4
+   },
+   "audio": {
+    "input": 32,
+    "output": 64
+   },
+   "image": {
+    "input": 5
+   }
+  },
+  "metadata": {
+   "knowledgeCutoff": "Sep 30, 2024"
+  },
+  "providerOptions": {
+   "openai": {
+    "responsesOnly": false
+   }
+  }
+ },
+ {
+  "provider": "openai",
+  "id": "gpt-realtime-2",
+  "name": "GPT-Realtime-2",
+  "capabilities": [],
+  "supportedParameters": [],
+  "tier": "flagship",
+  "contextWindow": 128000,
+  "maxOutputTokens": 32000,
+  "pricing": {
+   "text": {
+    "input": 4,
+    "output": 24,
+    "cached": 0.4
+   },
+   "audio": {
+    "input": 32,
+    "output": 64
+   },
+   "image": {
+    "input": 5
+   }
+  },
+  "metadata": {
+   "knowledgeCutoff": "Sep 30, 2024"
+  },
+  "providerOptions": {
+   "openai": {
+    "responsesOnly": false
+   }
+  }
+ },
+ {
+  "provider": "openai",
+  "id": "gpt-realtime-2.1",
+  "name": "GPT-Realtime-2.1",
+  "capabilities": [],
+  "supportedParameters": [],
+  "tier": "flagship",
+  "contextWindow": 128000,
+  "maxOutputTokens": 32000,
+  "pricing": {
+   "text": {
+    "input": 4,
+    "output": 24,
+    "cached": 0.4
+   },
+   "audio": {
+    "input": 32,
+    "output": 64
+   },
+   "image": {
+    "input": 5
+   }
+  },
+  "metadata": {
+   "knowledgeCutoff": "Sep 30, 2024"
+  },
+  "providerOptions": {
+   "openai": {
+    "responsesOnly": false
+   }
+  }
+ },
+ {
+  "provider": "openai",
+  "id": "gpt-realtime-2.1-mini",
+  "name": "GPT-Realtime-2.1 mini",
+  "capabilities": [],
+  "supportedParameters": [],
+  "tier": "efficient",
+  "contextWindow": 128000,
+  "maxOutputTokens": 32000,
+  "pricing": {
+   "text": {
+    "input": 0.6,
+    "output": 2.4,
+    "cached": 0.06
+   },
+   "audio": {
+    "input": 10,
+    "output": 20
+   },
+   "image": {
+    "input": 0.8
+   }
+  },
+  "metadata": {
+   "knowledgeCutoff": "Sep 30, 2024"
+  },
+  "providerOptions": {
+   "openai": {
+    "responsesOnly": false
+   }
+  }
+ },
+ {
+  "provider": "openai",
+  "id": "gpt-realtime-2025-08-28",
+  "name": "GPT-Realtime",
+  "capabilities": [],
+  "supportedParameters": [],
+  "tier": "flagship",
+  "contextWindow": 32000,
+  "maxOutputTokens": 4096,
+  "pricing": {
+   "text": {
+    "input": 4,
+    "output": 16,
+    "cached": 0.4
+   },
+   "audio": {
+    "input": 32,
+    "output": 64
+   },
+   "image": {
+    "input": 5
+   }
+  },
+  "retiresAt": "2027-01-20",
+  "metadata": {
+   "knowledgeCutoff": "Oct 01, 2023"
+  },
+  "providerOptions": {
+   "openai": {
+    "responsesOnly": false
+   }
+  }
+ },
+ {
+  "provider": "openai",
+  "id": "gpt-realtime-mini",
+  "name": "GPT-Realtime mini",
+  "capabilities": [],
+  "supportedParameters": [],
+  "tier": "efficient",
+  "contextWindow": 32000,
+  "maxOutputTokens": 4096,
+  "pricing": {
+   "text": {
+    "input": 0.6,
+    "output": 2.4,
+    "cached": 0.06
+   }
+  },
+  "retiresAt": "2027-01-20",
+  "metadata": {
+   "knowledgeCutoff": "Oct 01, 2023"
+  },
+  "providerOptions": {
+   "openai": {
+    "responsesOnly": false
+   }
+  }
+ },
+ {
+  "provider": "openai",
+  "id": "gpt-realtime-mini-2025-12-15",
+  "name": "GPT-Realtime mini",
+  "capabilities": [],
+  "supportedParameters": [],
+  "tier": "efficient",
+  "contextWindow": 32000,
+  "maxOutputTokens": 4096,
+  "pricing": {
+   "text": {
+    "input": 0.6,
+    "output": 2.4,
+    "cached": 0.06
+   }
+  },
+  "retiresAt": "2027-01-20",
+  "metadata": {
+   "knowledgeCutoff": "Oct 01, 2023"
+  },
+  "providerOptions": {
+   "openai": {
+    "responsesOnly": false
+   }
+  }
+ },
+ {
+  "provider": "openai",
+  "id": "gpt-realtime-translate",
+  "name": "GPT-Realtime-Translate",
+  "capabilities": [],
+  "supportedParameters": [],
+  "tier": "flagship",
+  "contextWindow": 16000,
+  "maxOutputTokens": 2000,
+  "pricing": {},
+  "metadata": {
+   "knowledgeCutoff": "Sep 30, 2024"
+  },
+  "providerOptions": {
+   "openai": {
+    "responsesOnly": false
+   }
+  }
+ },
+ {
+  "provider": "openai",
+  "id": "gpt-realtime-whisper",
+  "name": "GPT-Realtime-Whisper",
+  "capabilities": [],
+  "supportedParameters": [],
+  "tier": "flagship",
+  "contextWindow": 16000,
+  "maxOutputTokens": 2000,
+  "pricing": {},
+  "metadata": {
+   "knowledgeCutoff": "Sep 30, 2024"
+  },
+  "providerOptions": {
+   "openai": {
+    "responsesOnly": false
+   }
+  }
+ },
+ {
+  "provider": "openai",
+  "id": "gpt-transcribe",
+  "name": "GPT-Transcribe",
+  "capabilities": [
+   "hearing"
+  ],
+  "supportedParameters": [
+   "transcribeStream",
+   "transcribePrompt"
+  ],
+  "tier": "flagship",
+  "contextWindow": 0,
+  "pricing": {
+   "audio": {
+    "perSecond": 0.000075
+   }
+  },
+  "metadata": {},
+  "providerOptions": {
+   "openai": {
+    "responsesOnly": false
+   }
+  }
+ },
+ {
+  "provider": "openai",
+  "id": "o3",
+  "name": "o3",
+  "capabilities": [
+   "chat",
+   "streaming",
+   "tools",
+   "structured",
+   "json",
+   "vision",
+   "files",
+   "reasoning"
+  ],
+  "supportedParameters": [
+   "maxTokens",
+   "serviceTier",
+   "tools",
+   "toolChoice",
+   "responseFormat",
+   "structuredOutput",
+   "reason",
+   "verbosity"
+  ],
+  "tier": "flagship",
+  "contextWindow": 200000,
+  "maxOutputTokens": 100000,
+  "pricing": {
+   "text": {
+    "input": 1,
+    "output": 4,
+    "cached": 0.25
+   }
+  },
+  "reasoningEfforts": [
+   "low",
+   "medium",
+   "high"
+  ],
+  "retiresAt": "2026-12-11",
+  "metadata": {
+   "knowledgeCutoff": "Jun 01, 2024"
+  },
+  "providerOptions": {
+   "openai": {
+    "responsesOnly": false
+   }
+  }
+ },
+ {
+  "provider": "openai",
+  "id": "o3-2025-04-16",
+  "name": "o3",
+  "capabilities": [
+   "chat",
+   "streaming",
+   "tools",
+   "structured",
+   "json",
+   "vision",
+   "files",
+   "reasoning"
+  ],
+  "supportedParameters": [
+   "maxTokens",
+   "serviceTier",
+   "tools",
+   "toolChoice",
+   "responseFormat",
+   "structuredOutput",
+   "reason",
+   "verbosity"
+  ],
+  "tier": "flagship",
+  "contextWindow": 200000,
+  "maxOutputTokens": 100000,
+  "pricing": {
+   "text": {
+    "input": 1,
+    "output": 4,
+    "cached": 0.25
+   }
+  },
+  "reasoningEfforts": [
+   "low",
+   "medium",
+   "high"
+  ],
+  "retiresAt": "2026-12-11",
+  "metadata": {
+   "knowledgeCutoff": "Jun 01, 2024"
+  },
+  "providerOptions": {
+   "openai": {
+    "responsesOnly": false
+   }
+  }
+ },
+ {
+  "provider": "openai",
+  "id": "o3-pro",
+  "name": "o3-pro",
+  "capabilities": [
+   "chat",
+   "tools",
+   "structured",
+   "json",
+   "vision",
+   "reasoning"
+  ],
+  "supportedParameters": [
+   "maxTokens",
+   "serviceTier",
+   "tools",
+   "toolChoice",
+   "responseFormat",
+   "structuredOutput",
+   "reason",
+   "verbosity"
+  ],
+  "tier": "flagship",
+  "contextWindow": 200000,
+  "maxOutputTokens": 100000,
+  "pricing": {
+   "text": {
+    "input": 20,
+    "output": 80
+   }
+  },
+  "retiresAt": "2026-12-11",
+  "metadata": {
+   "knowledgeCutoff": "Jun 01, 2024"
+  },
+  "providerOptions": {
+   "openai": {
+    "responsesOnly": true
+   }
+  }
+ },
+ {
+  "provider": "openai",
+  "id": "o3-pro-2025-06-10",
+  "name": "o3-pro",
+  "capabilities": [
+   "chat",
+   "tools",
+   "structured",
+   "json",
+   "vision",
+   "reasoning"
+  ],
+  "supportedParameters": [
+   "maxTokens",
+   "serviceTier",
+   "tools",
+   "toolChoice",
+   "responseFormat",
+   "structuredOutput",
+   "reason",
+   "verbosity"
+  ],
+  "tier": "flagship",
+  "contextWindow": 200000,
+  "maxOutputTokens": 100000,
+  "pricing": {
+   "text": {
+    "input": 20,
+    "output": 80
+   }
+  },
+  "retiresAt": "2026-12-11",
+  "metadata": {
+   "knowledgeCutoff": "Jun 01, 2024"
+  },
+  "providerOptions": {
+   "openai": {
+    "responsesOnly": true
+   }
+  }
+ },
+ {
+  "provider": "openai",
+  "id": "omni-moderation-latest",
+  "name": "omni-moderation",
+  "capabilities": [],
+  "supportedParameters": [],
+  "tier": "flagship",
+  "contextWindow": 0,
+  "pricing": {},
+  "metadata": {},
+  "providerOptions": {
+   "openai": {
+    "responsesOnly": false
+   }
+  }
+ },
+ {
+  "provider": "openai",
+  "id": "text-embedding-3-large",
+  "name": "text-embedding-3-large",
+  "capabilities": [
+   "embedding"
+  ],
+  "supportedParameters": [
+   "embeddingDimensions"
+  ],
+  "tier": "flagship",
+  "contextWindow": 0,
+  "pricing": {
+   "embeddings": {
+    "cost": 0.13
+   }
+  },
+  "metadata": {},
+  "providerOptions": {
+   "openai": {
+    "responsesOnly": false
+   }
+  }
+ },
+ {
+  "provider": "openai",
+  "id": "text-embedding-3-small",
+  "name": "text-embedding-3-small",
+  "capabilities": [
+   "embedding"
+  ],
+  "supportedParameters": [
+   "embeddingDimensions"
+  ],
+  "tier": "efficient",
+  "contextWindow": 0,
+  "pricing": {
+   "embeddings": {
+    "cost": 0.02
+   }
+  },
+  "metadata": {},
+  "providerOptions": {
+   "openai": {
+    "responsesOnly": false
+   }
+  }
+ },
+ {
+  "provider": "openai",
+  "id": "text-embedding-ada-002",
+  "name": "text-embedding-ada-002",
+  "capabilities": [
+   "embedding"
+  ],
+  "supportedParameters": [
+   "embeddingDimensions"
+  ],
+  "tier": "flagship",
+  "contextWindow": 0,
+  "pricing": {
+   "embeddings": {
+    "cost": 0.1
+   }
+  },
+  "metadata": {},
+  "providerOptions": {
+   "openai": {
+    "responsesOnly": false
+   }
+  }
+ },
+ {
+  "provider": "openai",
+  "id": "tts-1",
+  "name": "TTS-1",
+  "capabilities": [
+   "audio"
+  ],
+  "supportedParameters": [
+   "speechInstructions"
+  ],
+  "tier": "flagship",
+  "contextWindow": 0,
+  "pricing": {},
+  "retiresAt": "2027-01-06",
+  "metadata": {},
+  "providerOptions": {
+   "openai": {
+    "responsesOnly": false
+   }
+  }
+ },
+ {
+  "provider": "openai",
+  "id": "tts-1-1106",
+  "name": "TTS-1",
+  "capabilities": [
+   "audio"
+  ],
+  "supportedParameters": [
+   "speechInstructions"
+  ],
+  "tier": "flagship",
+  "contextWindow": 0,
+  "pricing": {},
+  "retiresAt": "2027-01-06",
+  "metadata": {},
+  "providerOptions": {
+   "openai": {
+    "responsesOnly": false
+   }
+  }
+ },
+ {
+  "provider": "openai",
+  "id": "tts-1-hd",
+  "name": "TTS-1 HD",
+  "capabilities": [
+   "audio"
+  ],
+  "supportedParameters": [
+   "speechInstructions"
+  ],
+  "tier": "flagship",
+  "contextWindow": 0,
+  "pricing": {},
+  "retiresAt": "2027-01-06",
+  "metadata": {},
+  "providerOptions": {
+   "openai": {
+    "responsesOnly": false
+   }
+  }
+ },
+ {
+  "provider": "openai",
+  "id": "tts-1-hd-1106",
+  "name": "TTS-1 HD",
+  "capabilities": [
+   "audio"
+  ],
+  "supportedParameters": [
+   "speechInstructions"
+  ],
+  "tier": "flagship",
+  "contextWindow": 0,
+  "pricing": {},
+  "retiresAt": "2027-01-06",
+  "metadata": {},
+  "providerOptions": {
+   "openai": {
+    "responsesOnly": false
+   }
+  }
+ },
+ {
+  "provider": "openai",
+  "id": "whisper-1",
+  "name": "Whisper",
+  "capabilities": [
+   "hearing"
+  ],
+  "supportedParameters": [
+   "transcribeStream",
+   "transcribePrompt"
+  ],
+  "tier": "flagship",
+  "contextWindow": 0,
+  "pricing": {},
+  "retiresAt": "2027-02-26",
+  "metadata": {},
+  "providerOptions": {
+   "openai": {
+    "responsesOnly": false
+   }
+  }
+ }
+]

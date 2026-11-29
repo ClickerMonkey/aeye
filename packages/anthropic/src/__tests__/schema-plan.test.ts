@@ -8,10 +8,11 @@
 import type { ModelInfo, Request } from '@aeye/ai';
 import { SchemaRejectedError, type ToolDefinition } from '@aeye/core';
 import { a } from '@aeye/schema';
-import { curatedModel } from '../models';
+import { anthropicModels as catalog } from '../../../models/src/models/anthropic';
+import { findModel } from '../models';
 import { ctx, fakeProvider, message } from './fake';
 
-const haiku: ModelInfo = curatedModel('claude-haiku-5-5')!;
+const haiku: ModelInfo = findModel(catalog, 'claude-haiku-5-5')!;
 
 interface Catalog { fields: string[]; version: number }
 const Filter = a
@@ -93,6 +94,35 @@ describe('Anthropic schema plan', () => {
     expect(strict).toHaveLength(20);
     expect(strict).not.toContain('tool_20');
     expect(strict).not.toContain('tool_21');
+  });
+
+  it('fits the request to the model\'s own measured grammar limits (its schema data)', async () => {
+    // Six strict tools of ten properties: 60 in all. Haiku 5.5 measured 64 across the
+    // request, Opus 4.6 54, so on Opus 4.6 the sixth goes non-strict.
+    const tools = (): ToolDefinition[] => Array.from({ length: 6 }, (_, i) => ({
+      name: `tool_${i}`, description: `Tool ${i}`, strict: 1,
+      parameters: a.object(Object.fromEntries(Array.from({ length: 10 }, (_, j) => [`f${j}`, a.string()]))).bind(),
+    }));
+    const strictCount = async (info: ModelInfo) => {
+      const { api, provider } = fakeProvider();
+      api.reply(done());
+      await provider.createExecutor()({ messages: [{ role: 'user', content: 'Go' }], tools: tools() }, ctx, { model: info });
+      return api.last.tools.filter((tool: { strict?: boolean }) => tool.strict).length;
+    };
+    expect(haiku.schema?.limits?.requestProperties).toBe(64);
+    expect(await strictCount(haiku)).toBe(6);
+    expect(await strictCount(findModel(catalog, 'claude-opus-4-6')!)).toBe(5);
+    // An app's override of the data is what's planned
+    expect(await strictCount({ ...haiku, schema: { base: 'anthropic', limits: { requestProperties: 30 } } })).toBe(3);
+  });
+
+  it('plans a model it has no data for with the anthropic dialect, nothing strict', async () => {
+    const { api, provider } = fakeProvider();
+    api.reply(done());
+    await provider.createExecutor()(request({ fields: ['a'], version: 20 }), ctx, { model: 'claude-new-9' });
+    expect(api.last.tools[0].strict).toBeUndefined();
+    expect(api.last.output_config?.format).toBeUndefined();
+    expect(JSON.stringify(api.last.system)).toContain('JSON');
   });
 
   it('sends a json-delivered schema in the prompt, not as structured output', async () => {

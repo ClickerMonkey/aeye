@@ -7,6 +7,7 @@
 
 export { AWSBedrockProvider, type AWSBedrockConfig } from './aws';
 export * from './common'
+export * from './models'
 export * from './embeddings'
 export {
   AWSError,

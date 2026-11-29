@@ -36,7 +36,7 @@
  */
 
 import { getChunksFromResponse, getResponseFromChunks, structuredOutput, type Executor, type MessageContentType, type ResponseFormat, type Streamer, type Usage } from '@aeye/core';
-import { INPUT_CAPABILITIES, OUTPUT_CAPABILITIES } from '../common';
+import { INPUT_CAPABILITIES, OUTPUT_CAPABILITIES, supportedRequest } from '../common';
 import type { AI } from '../ai';
 import type {
   AIBaseTypes,
@@ -271,25 +271,13 @@ export class ChatAPI<T extends AIBaseTypes> extends BaseAPI<
   }
 
   /**
-   * The request without the sampling settings the chosen model doesn't accept. A model's `supportedParameters`
-   * (from its provider's model list) says which it takes; one that refuses `temperature` (some reasoning models)
-   * would otherwise fail the whole request, and providers that require every parameter refuse it outright. A model
-   * whose parameters aren't known gets the request unchanged.
+   * The request without the optional settings the chosen model doesn't take (`supportedRequest`): sampling,
+   * penalties, logit bias, seed, stop sequences, log probabilities, reasoning, verbosity and service tier that its
+   * `supportedParameters` doesn't list are left out. A model that refuses, say, `temperature` (some reasoning models)
+   * would otherwise fail the whole request. A model whose parameters aren't known gets the request unchanged.
    */
   protected forModel(request: Request, selected: SelectedModelFor<T>): Request {
-    const supported = selected.model.supportedParameters;
-    if (supported === undefined || supported.size === 0) {
-      return request;
-    }
-    const dropped = SAMPLING.filter(([param, field]) => request[field] !== undefined && !supported.has(param));
-    if (dropped.length === 0) {
-      return request;
-    }
-    const sent: Request = { ...request };
-    for (const [, field] of dropped) {
-      delete sent[field];
-    }
-    return sent;
+    return supportedRequest(request, selected.model).request;
   }
 
   protected estimateRequestUsage(request: Request, selected: SelectedModelFor<T>): Usage {

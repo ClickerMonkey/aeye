@@ -18,11 +18,6 @@ import { ProviderError } from './types';
 export const RESPONSES_REASONING_FORMAT = 'openai-responses-v1';
 
 /**
- * Models served only by the Responses API.
- */
-const RESPONSES_ONLY_MODELS = /codex|deep-research|computer-use|^o[13]-pro|^gpt-5(\.[1-5])?-pro/;
-
-/**
  * A free-text tool call's input as tool call arguments: the text as `input`,
  * matching the tool's `{ input: string }` schema.
  */
@@ -36,13 +31,6 @@ export function textArguments(input: string): string {
 export function textInput(args: string): string {
   const parsed: { input?: string } = JSON.parse(args);
   return parsed.input ?? '';
-}
-
-/**
- * Whether a model can only be reached through the Responses API.
- */
-export function isResponsesOnly(modelId: string): boolean {
-  return RESPONSES_ONLY_MODELS.test(modelId);
 }
 
 /**

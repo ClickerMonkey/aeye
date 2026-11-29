@@ -828,7 +828,7 @@ describe('Tool.parse under OpenAI strict', () => {
     });
     const ctx = {} as Context<{}, {}>;
     const definition = (await tool.definition(ctx))!;
-    const plan = planRequest({ tools: [definition] }, { id: 'gpt-4o', provider: 'openai', capabilities: ['toolsStrict', 'structured'] });
+    const plan = planRequest({ tools: [definition] }, { id: 'gpt-4o', provider: 'openai', schema: { base: 'openai' }, capabilities: ['toolsStrict', 'structured'] });
     expect(plan.get('sig').strict).toBe(true);
     const parsed = await tool.parse(ctx, JSON.stringify({ a: 1, b: null, inner: { c: null, d: 'x' }, tags: [{ key: 'k', value: 2 }] }), plan) as Record<string, unknown>;
     expect(parsed).toEqual({ a: 1, inner: { d: 'x' }, tags: { k: 2 } });

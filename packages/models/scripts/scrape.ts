@@ -13,7 +13,7 @@ import { scrapeReplicate } from './scrapers/replicate';
 import { scrapeAWS } from './scrapers/aws';
 import { scrapeGoogle } from './scrapers/google';
 import { scrapeAnthropic } from './scrapers/anthropic';
-import { generateModelsIndexTS, generateMainIndexTS } from './codegen';
+import { generate } from './generate';
 
 type Source = 'openai' | 'openrouter' | 'replicate' | 'aws' | 'anthropic' | 'google';
 
@@ -33,7 +33,7 @@ interface ScraperOptions {
 /**
  * Run all model scrapers
  */
-export async function scrapeAllModels(options: ScraperOptions = {}): Promise<void> {
+export async function scrapeAllModels(options: ScraperOptions = {}): Promise<string[]> {
   const outputDir = options.outputDir || path.join(__dirname, '../data');
   const cacheDir = options.cacheDir || path.join(__dirname, '../cache');
   const sources = options.sources || SOURCES;
@@ -154,30 +154,15 @@ export async function scrapeAllModels(options: ScraperOptions = {}): Promise<voi
     process.exitCode = 1;
   }
 
-  // Generate index files
-  if (successCount > 0) {
-    console.log('Generating index files...');
-
-    const srcDir = path.join(__dirname, '../src');
-
-    // Generate src/models/index.ts
-    await fs.writeFile(
-      path.join(srcDir, 'models/index.ts'),
-      generateModelsIndexTS(),
-      'utf-8'
-    );
-    console.log('✓ Generated src/models/index.ts');
-
-    // Generate src/index.ts
-    await fs.writeFile(
-      path.join(srcDir, 'index.ts'),
-      generateMainIndexTS(),
-      'utf-8'
-    );
-    console.log('✓ Generated src/index.ts');
-
-    console.log('\n✓ All files generated successfully\n');
+  // Merge the new snapshots with their overrides and regenerate src/models, with a diff summary
+  const succeeded = Object.entries(results).filter(([, r]) => r.success).map(([name]) => name);
+  if (succeeded.length > 0) {
+    console.log('========================================');
+    console.log('Merging overrides (models:merge)');
+    console.log('========================================\n');
+    await generate(succeeded);
   }
+  return succeeded;
 }
 
 // CLI execution
@@ -187,7 +172,8 @@ if (process.argv[1].endsWith('scrape.ts')) {
   // Parse command line arguments
   const outputDir = args.find((arg) => arg.startsWith('--output='))?.split('=')[1];
   const cacheDir = args.find((arg) => arg.startsWith('--cache='))?.split('=')[1];
-  const sourcesArg = args.find((arg) => arg.startsWith('--sources='))?.split('=')[1];
+  // The last --sources= wins, so `npm run models:refresh -- --sources=anthropic` narrows the script's default
+  const sourcesArg = args.filter((arg) => arg.startsWith('--sources=')).pop()?.split('=')[1];
   const sources = sourcesArg
     ? sourcesArg.split(',').flatMap((name) => SOURCES.filter((source) => source === name))
     : undefined;

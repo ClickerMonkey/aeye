@@ -393,7 +393,7 @@ describe('requests', () => {
   });
 
   it('every README tool + prompt output in one Claude request: all strict, parse/encode through the entry', () => {
-    const claude = profileFor({ id: 'claude-sonnet-4-5', provider: 'anthropic', capabilities: ['toolsStrict', 'structured', 'json'] });
+    const claude = profileFor({ id: 'claude-sonnet-4-5', provider: 'anthropic', schema: { base: 'anthropic' }, capabilities: ['toolsStrict', 'structured', 'json'] });
     const req = claude.request([
       { kind: 'tool', name: 'getWeather', schema: C.GetWeatherArgs },
       { kind: 'tool', name: 'manageData', schema: C.ManageDataArgs.bind({ userRole: 'admin', isAuthenticated: true }) },

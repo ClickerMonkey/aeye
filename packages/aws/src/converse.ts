@@ -7,6 +7,7 @@
  */
 
 import { clampReasoningEffort } from '@aeye/ai';
+import type { AWSModelOptions } from './models';
 import {
   type Chunk,
   type Citation,
@@ -282,26 +283,9 @@ export function withoutCachePoints<T extends { cachePoint?: CachePointBlock }>(b
 // ============================================================================
 
 /**
- * Claude models that think adaptively, steered by effort rather than a
- * token budget: Claude 4.6 and later.
- */
-const ADAPTIVE_CLAUDE = /claude-(?:[a-z]+-)?(?:4-[6-9]|[5-9])/;
-
-/**
- * Claude models that always think: they reject `thinking: disabled` and a
- * forced tool choice (per Anthropic's model docs).
- */
-export const ALWAYS_THINKING_CLAUDE = /claude-(?:opus-5-5|sonnet-5-5|fable)/;
-
-/**
- * Efforts Claude accepts with adaptive thinking.
+ * Efforts Claude accepts with adaptive thinking, when the model lists none.
  */
 const CLAUDE_EFFORTS: ReasoningEffort[] = ['low', 'medium', 'high', 'xhigh', 'max'];
-
-/**
- * Claude 4.6, which rejects `xhigh` (added with Opus 4.7).
- */
-const CLAUDE_4_6 = /claude-[a-z]+-4-6/;
 
 /**
  * Efforts Nova accepts.
@@ -339,60 +323,68 @@ export interface ReasoningRequest {
 }
 
 /**
- * Map `Request.reason` to Converse for the model:
+ * Map `Request.reason` to Converse for the model, as its data says
+ * (`providerOptions.aws`, see `AWSModelOptions`):
  *
- * - Claude 4.6+ thinks adaptively, with `effort` and a summarized display
- *   (omitted with `exclude`); older Claude takes a thinking token budget,
- *   from `maxTokens` or the effort, kept under the output limit. Claude
- *   can't think on a turn that forces a tool, so that turn goes without;
- *   Claude that always thinks is never sent `disabled` (and is never forced).
- * - Nova takes `reasoningConfig`; its high effort rejects sampling and
- *   output limits.
- * - Other models with efforts (gpt-oss and open-weight models) take an
- *   OpenAI-style `reasoning_effort`.
+ * - `claude-adaptive`: adaptive thinking with `effort` (clamped to the
+ *   model's `reasoningEfforts`) and a summarized display (omitted with
+ *   `exclude`);
+ * - `claude-budget`: a thinking token budget, from `maxTokens` or the
+ *   effort, kept under the output limit;
+ * - Claude can't think on a turn that forces a tool, so that turn goes
+ *   without; a model that can't turn thinking off (`thinkingOff: false`) is
+ *   never sent `disabled`;
+ * - `nova`: `reasoningConfig`; its high effort rejects sampling and output
+ *   limits;
+ * - `effort`: an OpenAI-style `reasoning_effort` (gpt-oss and other
+ *   open-weight models);
+ * - `none`: nothing.
  *
- * @param modelId - The model id, with or without an inference profile prefix.
+ * @param options - The model's options (`awsModelOptions(info)`).
  * @param reason - The reasoning asked for.
  * @param accepted - The efforts the model accepts, when known.
  * @param maxTokens - The output limit, which a thinking budget must stay under.
  * @param forcedTool - Whether the tool choice forces a tool call.
  */
-export function toReasoningRequest(modelId: string, reason: Reason | undefined, accepted: ReasoningEffort[] | undefined, maxTokens: number | undefined, forcedTool: boolean): ReasoningRequest {
+export function toReasoningRequest(options: Required<Pick<AWSModelOptions, 'reasoning' | 'thinkingOff'>>, reason: Reason | undefined, accepted: ReasoningEffort[] | undefined, maxTokens: number | undefined, forcedTool: boolean): ReasoningRequest {
   if (!reason) {
     return {};
   }
   const off = reason.effort === 'none';
-  if (modelId.includes('anthropic.claude')) {
-    if (off || forcedTool) {
-      return ALWAYS_THINKING_CLAUDE.test(modelId) ? {} : { fields: { thinking: { type: 'disabled' } } };
-    }
-    if (ADAPTIVE_CLAUDE.test(modelId)) {
+  switch (options.reasoning) {
+    case 'claude-adaptive':
+    case 'claude-budget': {
+      if (off || forcedTool) {
+        return options.thinkingOff ? { fields: { thinking: { type: 'disabled' } } } : {};
+      }
+      if (options.reasoning === 'claude-adaptive') {
+        return {
+          fields: { thinking: { type: 'adaptive', display: reason.exclude ? 'omitted' : 'summarized' } },
+          effort: reason.effort && clampReasoningEffort(reason.effort, accepted ?? CLAUDE_EFFORTS),
+          cleared: NO_SAMPLING,
+        };
+      }
+      const budget = reason.maxTokens ?? THINKING_BUDGETS[reason.effort ?? 'medium'];
       return {
-        fields: { thinking: { type: 'adaptive', display: reason.exclude ? 'omitted' : 'summarized' } },
-        effort: reason.effort && clampReasoningEffort(reason.effort, accepted ?? CLAUDE_EFFORTS.filter(e => e !== 'xhigh' || !CLAUDE_4_6.test(modelId))),
+        fields: { thinking: { type: 'enabled', budget_tokens: maxTokens ? Math.min(budget, maxTokens - 1) : budget } },
         cleared: NO_SAMPLING,
       };
     }
-    const budget = reason.maxTokens ?? THINKING_BUDGETS[reason.effort ?? 'medium'];
-    return {
-      fields: { thinking: { type: 'enabled', budget_tokens: maxTokens ? Math.min(budget, maxTokens - 1) : budget } },
-      cleared: NO_SAMPLING,
-    };
-  }
-  if (modelId.includes('amazon.nova')) {
-    if (off) {
-      return { fields: { reasoningConfig: { type: 'disabled' } } };
+    case 'nova': {
+      if (off) {
+        return { fields: { reasoningConfig: { type: 'disabled' } } };
+      }
+      const effort = clampReasoningEffort(reason.effort ?? 'medium', accepted ?? NOVA_EFFORTS);
+      return {
+        fields: { reasoningConfig: { type: 'enabled', maxReasoningEffort: effort } },
+        cleared: effort === 'high' ? { ...NO_SAMPLING, maxTokens: undefined } : undefined,
+      };
     }
-    const effort = clampReasoningEffort(reason.effort ?? 'medium', accepted ?? NOVA_EFFORTS);
-    return {
-      fields: { reasoningConfig: { type: 'enabled', maxReasoningEffort: effort } },
-      cleared: effort === 'high' ? { ...NO_SAMPLING, maxTokens: undefined } : undefined,
-    };
+    case 'effort':
+      return reason.effort ? { fields: { reasoning_effort: clampReasoningEffort(reason.effort, accepted) } } : {};
+    default:
+      return {};
   }
-  const openWeight = accepted?.length || modelId.includes('openai.');
-  return reason.effort && openWeight
-    ? { fields: { reasoning_effort: clampReasoningEffort(reason.effort, accepted) } }
-    : {};
 }
 
 /**

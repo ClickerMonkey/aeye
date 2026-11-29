@@ -87,7 +87,7 @@ describe('aws.test.ts:402 — a recursive tool on Bedrock Claude', () => {
   });
 
   it('no toolsStrict: the family\'s non-strict profile, which keeps the recursive $ref', () => {
-    const claude = profileFor({ id: 'anthropic.claude-sonnet-4-5', provider: 'aws', capabilities: ['tools'] });
+    const claude = profileFor({ id: 'anthropic.claude-sonnet-4-5', provider: 'aws', schema: { base: 'anthropic' }, capabilities: ['tools'] });
     const e = claude.request([{ kind: 'tool', name: 'walkTree', schema: P.WalkTree, strict: true }]).get('walkTree');
     expect(e.strict).toBe(false);
     expect(JSON.stringify(e.jsonSchema)).toContain('"$ref":"#/$defs/Node"');
@@ -130,7 +130,7 @@ describe('aws converse.test.ts:233 — structured output with an optional array'
 
 describe('openai.test.ts:713 — weather tool in a request, encoded into instructions', () => {
   it('strict on GPT; the instructions show an example in the wire shape', () => {
-    const req = profileFor({ id: 'gpt-5.4', provider: 'openai', capabilities: ['toolsStrict', 'structured', 'json'] }).request([
+    const req = profileFor({ id: 'gpt-5.4', provider: 'openai', schema: { base: 'openai' }, capabilities: ['toolsStrict', 'structured', 'json'] }).request([
       { kind: 'tool', name: 'get_weather', schema: P.WeatherArgs },
       { kind: 'tool', name: 'lookup', schema: P.QArgs },
       { kind: 'output', schema: P.ResultOutput },

@@ -137,53 +137,58 @@ A model's strict-mode JSON Schema dialect is one of four families. Each provider
 
 `@aeye/core` ships nine `FormatDescriptor` constants encoding all this: `OPENAI_STRICT`, `ANTHROPIC_STRICT`, `GOOGLE_STRICT`, `XAI_STRICT`, `LENIENT`, plus four non-strict family aliases. See the [`@aeye/core` README](https://github.com/ClickerMonkey/aeye/blob/main/packages/core/README.md#strict-mode) for the full descriptor table and how to register a custom one.
 
-## Wiring up the curated table
+## Where a model's dialect comes from
 
-`@aeye/models` ships `strictSupport` — a hand-maintained `ModelOverride[]` listing the model families known to support strict (gpt-4o+, claude 4.5+, gemini 2+, grok 4+). Splat it into your `AI` config:
+Every model's schema rules are data on the model, `ModelInfo.schema`, and `@aeye/models` fills
+them for every model it ships (from `packages/models/overrides/<provider>.ts`, which replaced the old
+`strictSupport` pattern table):
 
 ```typescript
-import { models, strictSupport } from '@aeye/models';
+import { models } from '@aeye/models';
 
 const ai = AI.with()
   .providers({ openai, anthropic, google })
-  .create({
-    models,
-    modelOverrides: [...strictSupport],
-  });
+  .create({ models });
 ```
 
-Without it, models default to lenient even when their underlying API supports strict. With it:
+With it:
 
-- `gpt-4o`, `gpt-4.1`, `gpt-5` and later (`gpt-5.x`, `gpt-6.x`), `chat-latest`, the o-series, and `gpt-realtime` get the OpenAI dialect.
-- AWS Bedrock + Claude 4.5 and later (including the 5.x families) get the Anthropic dialect. Sonnet 4 / Opus 4 / 4.1 have no strict mode and are not matched.
-- OpenRouter `openai/*` (including floating aliases such as `~openai/gpt-luna-latest`), `anthropic/` Claude 4.5+, `google/gemini-2+` (and the flash/pro `-latest` aliases), and `x-ai/grok-4+` get their respective dialects, for **tool** schemas as well as `response_format`. (Before 0.4.x only `response_format` was family-aware on OpenRouter; tool schemas silently fell back to LENIENT for every non-OpenAI model, which is how Gemini ended up receiving a recursive `$defs/Any` it answers `400 INVALID_ARGUMENT` to whenever a tool call is forced.)
-- OpenRouter `openai/gpt-oss-*` and `google/gemma-*` get `strictFormat: 'none'`. They're open-weight models served by third-party hosts (Groq, Cerebras, DeepInfra, …) whose `json_schema` support is their own, so the OpenAI / Gemini dialect their id prefix suggests doesn't apply.
+- OpenAI's models get the OpenAI dialect (`schema: { base: 'openai' }`); the ones that have strict
+  mode (gpt-4o, gpt-4.1, gpt-5 and later, `chat-latest`, the o-series, `gpt-realtime`) also have
+  the `'toolsStrict'` capability, so legacy ones stay non-strict.
+- Claude 4.5 and later, direct and on Bedrock, get the Anthropic dialect with each model's own
+  measured grammar limits (Opus 4.8: 66 properties per request and 38 per tool object; Haiku,
+  Opus and Sonnet 5.5 and Fable 5.2: 64 and 38; the 4.5 to 4.7 models 54 and 35; unmeasured models
+  keep the conservative 54 and 34). Sonnet 4 / Opus 4 / 4.1 have no strict mode.
+- OpenRouter `openai/*`, `anthropic/` Claude 4.5+, `google/gemini-2+` and `x-ai/grok-4+` get their
+  upstream dialects, for tool schemas as well as `response_format`; `openai/gpt-oss-*` and
+  `google/gemma-*` get `lenient`: they're open-weight models served by third-party hosts (Groq,
+  Cerebras, DeepInfra, …) whose `json_schema` support is their own.
 
-You can mix it with your own overrides:
+A model with no `schema` uses its `strictFormat` (a base name, `'none'` = lenient), else the default
+its provider declares (`anthropic`, `google`, `openai`, `ollama`; `lenient` for OpenRouter and
+Bedrock), else `lenient`. Nothing is inferred from a model's id or provider name any more.
+
+To change a model's rules, override them (deep-merged, so you change one field and keep the rest):
 
 ```typescript
 modelOverrides: [
-  ...strictSupport,
-  // Your overrides:
-  { modelPattern: /gpt-5\.5/, overrides: { tier: 'flagship' } },
-  // Mark a custom model as strict-capable:
-  { provider: 'my-provider', modelId: 'flagship', overrides: { strictFormat: 'openai' } },
+  // A tighter request budget for one Claude model
+  { provider: 'anthropic', modelId: 'claude-opus-4-8', overrides: { schema: { limits: { requestProperties: 50 } } } },
+  // A custom model that speaks OpenAI's strict dialect
+  { provider: 'my-provider', modelId: 'flagship', overrides: { schema: { base: 'openai' }, capabilities: new Set(['chat', 'tools', 'toolsStrict']) } },
 ],
 ```
 
-## Auto-resolution and `strictFormat`
+`schema` fields: `base`; `tools` and `output`, each with `strict` (else the `'toolsStrict'` /
+`'structured'` capability), `dialect` and `loose` (profile ids), `limits` (`properties`,
+`objectProperties`, `objectOptionals`, `optionals`, `unions`, `depth`, `enumSize`, `enumValues`,
+`stringChars`, `largeEnumValues`, `largeEnumChars`), `constraints` and `formats`; `delivery` of
+non-strict output (`'structured'` or `'prompt'`); and request-wide `limits` (`tools`,
+`strictTools`, `requestProperties`, `requestOptionals`, `requestUnions`).
 
-Each `ModelInfo` has a `strictFormat?: 'openai' | 'anthropic' | 'google' | 'xai' | 'none'` field (or any registered family):
-
-- Set to a family name → opts the model into strict (auto-derives the `'toolsStrict'` capability) and pins the dialect.
-- Set to `'none'` → explicitly opts out, even if some upstream source had marked the model strict-capable.
-- Unset → the dialect is auto-resolved at request-build time via `resolveStrictFormat(model)`:
-  1. `model.provider` if it matches a family name (covers direct `openai` / `anthropic` / `google` providers).
-  2. The `[family]/...` prefix of `model.id` (covers `openai/gpt-5.4-mini` on OpenRouter). OpenRouter's xAI prefix is `x-ai`, which resolves to no family, so Grok there relies on `strictSupport`.
-
-When the OpenAI provider (or an OpenAI-compatible subclass such as OpenRouter) is handed only a model id rather than a `ModelInfo`, it still resolves the family from the id and uses that family's non-strict descriptor, so a Gemini model keeps Google's `z.any()` encoding. Strict itself still needs the capabilities a `ModelInfo` carries.
-
-The fallback resolves the *dialect* but does **not** auto-add the `'toolsStrict'` capability. The capability comes from explicit `strictFormat` (or from a scraper that sets it directly). This avoids the failure mode where every legacy gpt-3.5-turbo silently gets treated as strict-capable and crashes against a real strict request.
+`strictFormat: '<family>'` still works as a shorthand for `schema: { base: '<family>' }`; setting it
+also adds the `'toolsStrict'` capability, and `'none'` removes it.
 
 ## Validation roundtrip
 

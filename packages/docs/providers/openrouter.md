@@ -184,6 +184,10 @@ await ai.models.refresh();
 
 The source lists every output modality (chat, image, speech, transcription, embedding, rerank, and decision models; the `rerank` and `decisions` modalities map to the `rerank` and `decision` capabilities), reads capabilities from each modality (`files`, `videoInput`, `audio`, `hearing`, ...), cache read/write, audio, image-token, and web-search pricing, accepted reasoning efforts, and `expiration_date` as `retiresAt`.
 
+## Schema dialects
+
+OpenRouter passes tool and response schemas through to the upstream provider, so a model reads its upstream family's dialect. That dialect is the model's data (`ModelInfo.schema`, which `@aeye/models`' `openrouterModels` carry for OpenAI, Anthropic, Gemini and Grok models, with `toolsStrict` where the upstream takes strict tools), never the vendor prefix of its id. A model without data is lenient (`OPENROUTER_SCHEMA_DEFAULTS`); give your own models data with `modelOverrides`, e.g. `{ modelId: 'acme/model-x', overrides: { schema: { base: 'openai' } } }`. Optional settings a model's `supportedParameters` don't list are never sent.
+
 ## Capabilities
 
 All capabilities are available depending on the underlying model:

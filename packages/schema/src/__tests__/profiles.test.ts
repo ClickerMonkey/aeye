@@ -185,39 +185,65 @@ describe('profileFor: from the model\'s capabilities', () => {
   const caps = (...c: string[]) => new Set(c);
 
   it.each([
-    [{ id: 'gpt-5.4', provider: 'openai', capabilities: caps('tools', 'toolsStrict', 'structured', 'json') }, 'openai-strict', 'openai-strict', 'structured'],
-    [{ id: 'gpt-4-turbo', provider: 'openai', capabilities: caps('tools', 'json') }, 'openai', 'openai', 'structured'],
-    [{ id: 'ft:gpt-4.1-mini:acme::x', provider: 'openai', capabilities: caps('toolsStrict', 'structured') }, 'openai-finetuned-strict', 'openai-finetuned-strict', 'structured'],
-    [{ id: 'claude-opus-5-5', provider: 'anthropic', capabilities: caps('toolsStrict', 'structured') }, 'anthropic-strict', 'anthropic-strict-output', 'structured'],
-    [{ id: 'claude-3-5-haiku', provider: 'anthropic', capabilities: caps('tools') }, 'anthropic', 'anthropic', 'prompt'],
+    [{ id: 'gpt-5.4', provider: 'openai', schema: { base: 'openai' }, capabilities: caps('tools', 'toolsStrict', 'structured', 'json') }, 'openai-strict', 'openai-strict', 'structured'],
+    [{ id: 'gpt-4-turbo', provider: 'openai', schema: { base: 'openai' }, capabilities: caps('tools', 'json') }, 'openai', 'openai', 'structured'],
+    [{ id: 'ft:gpt-4.1-mini:acme::x', provider: 'openai', schema: { base: 'openai-finetuned' }, capabilities: caps('toolsStrict', 'structured') }, 'openai-finetuned-strict', 'openai-finetuned-strict', 'structured'],
+    [{ id: 'claude-opus-5-5', provider: 'anthropic', schema: { base: 'anthropic' }, capabilities: caps('toolsStrict', 'structured') }, 'anthropic-strict', 'anthropic-strict-output', 'structured'],
+    [{ id: 'claude-3-5-haiku', provider: 'anthropic', schema: { base: 'anthropic' }, capabilities: caps('tools') }, 'anthropic', 'anthropic', 'prompt'],
     [{ id: 'anthropic/claude-sonnet-5', provider: 'openrouter', strictFormat: 'anthropic', capabilities: caps('toolsStrict', 'structured') }, 'anthropic-strict', 'anthropic-strict-output', 'structured'],
-    [{ id: '~anthropic/claude-sonnet-latest', provider: 'openrouter', capabilities: caps('toolsStrict', 'structured') }, 'anthropic-strict', 'anthropic-strict-output', 'structured'],
-    [{ id: 'google/gemini-3-flash-preview', provider: 'openrouter', capabilities: caps('toolsStrict', 'structured') }, 'google-strict', 'google-strict', 'structured'],
-    [{ id: 'x-ai/grok-4.3', provider: 'openrouter', capabilities: caps('tools', 'json') }, 'xai-strict', 'xai', 'structured'],
+    [{ id: '~anthropic/claude-sonnet-latest', provider: 'openrouter', schema: { base: 'anthropic' }, capabilities: caps('toolsStrict', 'structured') }, 'anthropic-strict', 'anthropic-strict-output', 'structured'],
+    [{ id: 'google/gemini-3-flash-preview', provider: 'openrouter', schema: { base: 'google' }, capabilities: caps('toolsStrict', 'structured') }, 'google-strict', 'google-strict', 'structured'],
+    [{ id: 'x-ai/grok-4.3', provider: 'openrouter', schema: { base: 'xai' }, capabilities: caps('tools', 'json') }, 'xai-strict', 'xai', 'structured'],
     [{ id: 'openai/gpt-oss-120b', provider: 'openrouter', capabilities: caps('tools', 'structured') }, 'lenient', 'lenient', 'structured'],
     [{ id: 'meta-llama/llama-4-scout', provider: 'openrouter', capabilities: caps('tools', 'json') }, 'lenient', 'lenient', 'structured'],
-    [{ id: 'us.anthropic.claude-sonnet-4-5-20250929-v1:0', provider: 'aws', capabilities: caps('toolsStrict', 'structured') }, 'anthropic-strict', 'anthropic-strict-output', 'structured'],
+    [{ id: 'us.anthropic.claude-sonnet-4-5-20250929-v1:0', provider: 'aws', schema: { base: 'anthropic' }, capabilities: caps('toolsStrict', 'structured') }, 'anthropic-strict', 'anthropic-strict-output', 'structured'],
     [{ id: 'meta.llama3-70b-instruct-v1:0', provider: 'aws', capabilities: caps('tools') }, 'lenient', 'lenient', 'prompt'],
-    [{ id: 'llama3.2', provider: 'ollama', capabilities: caps('tools', 'json') }, 'ollama', 'ollama', 'structured'],
+    [{ id: 'llama3.2', provider: 'ollama', schema: { base: 'ollama' }, capabilities: caps('tools', 'json') }, 'ollama', 'ollama', 'structured'],
     [{ id: 'gpt-5.4', provider: 'openai', strictFormat: 'none', capabilities: caps('toolsStrict', 'structured', 'json') }, 'lenient', 'lenient', 'structured'],
   ])('%o → tools %s, output %s (%s)', (model, tool, output, delivery) => {
     const p = profileFor(model);
     expect([p.tool.id, p.output.id, p.outputDelivery]).toEqual([tool, output, delivery]);
   });
 
-  it('families: strictFormat, then provider, then the vendor/ prefix', () => {
+  it('families come from data only: schema, then strictFormat, then the provider defaults, never the id or provider name', () => {
+    expect(familyOf({ id: 'whatever', provider: 'openrouter', schema: { base: 'google' } })).toBe('google');
     expect(familyOf({ id: 'whatever', provider: 'openrouter', strictFormat: 'google' })).toBe('google');
-    expect(familyOf({ id: 'gemini-3-pro', provider: 'google' })).toBe('google');
-    expect(familyOf({ id: 'google/gemma-3', provider: 'openrouter' })).toBe('lenient');
+    expect(familyOf({ id: 'gemini-3-pro', provider: 'google' })).toBe('lenient');
+    expect(familyOf({ id: 'gemini-3-pro', provider: 'google' }, { defaults: { base: 'google' } })).toBe('google');
+    expect(familyOf({ id: 'anthropic/claude-sonnet-5', provider: 'openrouter' })).toBe('lenient');
+  });
+
+  it('a model\'s own limits and keywords are applied over its base, field by field', () => {
+    const model = {
+      id: 'claude-opus-4-8', provider: 'anthropic', capabilities: ['toolsStrict', 'structured', 'json'],
+      schema: { base: 'anthropic', limits: { requestProperties: 66 }, tools: { limits: { objectProperties: 38 } }, output: { limits: { objectOptionals: 13 } } },
+    };
+    const p = profileFor(model);
+    expect(p.tool.request?.totals).toEqual({ maxOptional: 24, maxUnions: 16, maxProperties: 66 });
+    expect(p.tool.limits?.maxObjectProperties).toBe(38);
+    expect(p.output.request?.totals?.maxProperties).toBe(66);
+    expect(p.output.limits?.maxObjectOptional).toBe(13);
+    // The same rules give the same profiles (rendering memos stay stable)
+    expect(profileFor({ ...model }).tool).toBe(p.tool);
+    // Constraint keywords and formats are data too
+    const loose = profileFor({ ...model, schema: { base: 'anthropic', tools: { constraints: { length: true }, formats: ['date'] } } }).tool;
+    expect(loose.constraints.length).toBe(true);
+    expect([...(loose.formats as Set<string>)]).toEqual(['date']);
+    // An explicit strictness wins over the capability
+    expect(profileFor({ ...model, schema: { base: 'anthropic', tools: { strict: false } } }).tool).toBe(ANTHROPIC_NON_STRICT);
+  });
+
+  it('an unknown base is an error, not a silent lenient', () => {
+    expect(() => profileFor({ id: 'm', provider: 'x', schema: { base: 'nope' } })).toThrow(/Unknown schema base "nope"/);
   });
 
   it('speaks: a provider that cannot send a family gets LENIENT', () => {
-    const p = profileFor({ id: 'anthropic/claude-sonnet-5', provider: 'openrouter', capabilities: ['toolsStrict', 'structured'] }, { speaks: new Set(['openai']) });
+    const p = profileFor({ id: 'anthropic/claude-sonnet-5', provider: 'openrouter', schema: { base: 'anthropic' }, capabilities: ['toolsStrict', 'structured'] }, { speaks: new Set(['openai']) });
     expect(p.tool).toBe(LENIENT);
   });
 
   it('accepts capability arrays as well as sets', () => {
-    expect(profileFor({ id: 'gpt-5', provider: 'openai', capabilities: ['toolsStrict'] }).tool).toBe(OPENAI_STRICT);
+    expect(profileFor({ id: 'gpt-5', provider: 'openai', schema: { base: 'openai' }, capabilities: ['toolsStrict'] }).tool).toBe(OPENAI_STRICT);
   });
 });
 

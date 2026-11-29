@@ -141,7 +141,18 @@ Without a prefix, a model the registry marks `metadata.inRegion: false` is calle
 
 There is **no** transcription or speech support in this provider.
 
-Strict-schema families supported: `openai`, `anthropic`, `google`. Strict mode engages only when the resolved model's family is supported and the model declares `toolsStrict` / `structured`; otherwise it silently degrades to lenient schemas under a shared `SchemaBudget` (which respects Anthropic-style per-request limits).
+Strict-schema families supported: `openai`, `anthropic`, `google`. The dialect is the model's data (`ModelInfo.schema`; `@aeye/models` gives Claude `{ base: 'anthropic' }`), else `AWS_SCHEMA_DEFAULTS` (`{ base: 'lenient' }`); strict mode engages only when the model declares `toolsStrict` / `structured`, otherwise it silently degrades to lenient schemas under a shared `SchemaBudget` (which respects Anthropic-style per-request limits). Converse takes no structured output without strict, so the provider plans with `nonStrictOutput: false`: a non-strict output schema goes in the prompt.
+
+### Where per-model behaviour lives
+
+Nothing is read from the model id. `listModels` reports what ListFoundationModels states (modalities, streaming, lifecycle); everything else is `ModelInfo` data, which `@aeye/models` fills from Bedrock's model cards and `overrides/aws.ts`:
+
+- `providerOptions.aws` (`AWSModelOptions`): `reasoning` (`claude-adaptive` | `claude-budget` | `nova` | `effort` | `none`), `thinkingOff` (Claude takes `thinking: disabled`), `forcedToolChoice`, and `embedding` (`titan-text` | `titan-multimodal` | `nova-multimodal` | `cohere`). Without data: `AWS_MODEL_DEFAULTS` (reasoning as `reasoning_effort` only when the model lists `reasoningEfforts`, else none; `thinkingOff` and `forcedToolChoice` true; Titan Text embeddings);
+- `reasoningEfforts`: efforts are clamped to them (Claude 4.6's list has no `xhigh`);
+- `supportedParameters`: settings a model doesn't list are never sent;
+- `schema` and capabilities: as above.
+
+Override per model with the AI config's `modelOverrides`, e.g. `{ modelId: 'my.custom-claude', overrides: { providerOptions: { aws: { reasoning: 'claude-adaptive' } }, schema: { base: 'anthropic' } } }`.
 
 ## Usage examples
 
@@ -187,8 +198,8 @@ import {
 
 ## Gotchas
 
-- **Claude thinking and forced tools don't mix.** A turn that forces a tool is sent with thinking disabled. Claude that always thinks (Opus 5.5, Sonnet 5.5, Fable) rejects both, so it is never sent `disabled`; a forced turn offers it only the forced tools with an automatic choice.
-- Efforts are clamped to what the model accepts (Claude 4.6 gets `high` for `xhigh`); Claude thinking clears `temperature`/`topP`, and Nova's `high` effort clears `maxTokens`.
+- **Claude thinking and forced tools don't mix.** A turn that forces a tool is sent with thinking disabled. Claude that always thinks (`thinkingOff: false` in its data: Opus 5.5, Sonnet 5.5, Fable) is never sent `disabled`, and a model that rejects a forced tool choice (`forcedToolChoice: false`) is offered only the forced tools with an automatic choice.
+- Efforts are clamped to the model's `reasoningEfforts` (Claude 4.6 gets `high` for `xhigh`); Claude thinking clears `temperature`/`topP`, and Nova's `high` effort clears `maxTokens`.
 - **Embeddings make one InvokeModel call per input** (Cohere batches up to 96 texts, and one image per call); `embed` hooks run around each call. `extra` merges into every body (Nova: into `singleEmbeddingParams`, e.g. `embeddingPurpose`; Cohere: e.g. `input_type: 'search_query'`, though images always go as `image`). Titan Text refuses images with `ImageEmbeddingError`. Cohere and Nova report no token counts, so usage falls back to the estimate.
 - **Model is always required** (no implicit default unless you set `defaultModels`); missing model throws `AWSError`.
 - Consecutive same-role messages are merged automatically (Converse requirement); an empty conversation gets a synthetic user message (`Perform the requested operation.`).

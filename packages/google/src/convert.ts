@@ -32,7 +32,7 @@ import type {
   ThinkingConfig,
   Tool,
 } from '@google/genai';
-import { bareModelId, thinkingBudgetRange, thinkingStyle } from './models';
+import type { GoogleModelOptions } from './models';
 import { GoogleError } from './types';
 
 /**
@@ -153,15 +153,14 @@ function budgetLevel(tokens: number): ReasoningEffort {
  *
  * Without `reason` nothing is sent and the model thinks by its default.
  *
- * @param modelId - The model
+ * @param thinking - How the model thinks (`providerOptions.google.thinking`; none: it doesn't)
  * @param reason - The reasoning asked for
  * @param accepted - The efforts the model accepts, when known
  * @param maxTokens - The output limit, which a budget stays under
  */
-export function toThinkingConfig(modelId: string, reason: Reason | undefined, accepted: ReasoningEffort[] | undefined, maxTokens?: number): ThinkingConfig | undefined {
+export function toThinkingConfig(thinking: GoogleModelOptions['thinking'], reason: Reason | undefined, accepted: ReasoningEffort[] | undefined, maxTokens?: number): ThinkingConfig | undefined {
   if (!reason) return undefined;
-  const id = bareModelId(modelId);
-  const style = thinkingStyle(id);
+  const style = thinking?.style ?? 'none';
   if (style === 'none') return undefined;
   const includeThoughts = reason.exclude ? undefined : true;
 
@@ -174,7 +173,8 @@ export function toThinkingConfig(modelId: string, reason: Reason | undefined, ac
     return { thinkingLevel: (effort ?? 'high').toUpperCase() as ThinkingConfig['thinkingLevel'], includeThoughts };
   }
 
-  const range = thinkingBudgetRange(id);
+  // A budget model whose range isn't known: Gemini's documented common range, never turned off
+  const range = thinking?.budget ?? { min: 1, max: 24576, off: false };
   const off = reason.effort === 'none' || reason.maxTokens === 0;
   let budget = off ? (range.off ? 0 : range.min) : reason.maxTokens ?? EFFORT_BUDGETS[reason.effort ?? 'medium'];
   if (budget > 0) {

@@ -12,9 +12,10 @@
  * short keys, e.g. [OAI-SO], are the URLs in `docs/plans/schema-dialects-2026.md`,
  * read 2026-11-04) and from what aeye's providers measured live
  * (`packages/core/src/schema/dialects/*`, `packages/test-integration`
- * live-schema run 2026-11-04/05). Pick one with `profileFor(model)`, which
- * reads the model's `@aeye/models` capabilities; never hard-code a profile
- * at a call site.
+ * live-schema run 2026-11-04/05). The numbers here are each dialect's
+ * conservative defaults; a model's own measured limits are data on the
+ * model (`ModelInfo.schema`, see `rules.ts`), applied over these by
+ * `profileFor(model)`. Never hard-code a profile at a call site.
  *
  * "Strict models see pairs" is NOT a rule of strictness. A record is written
  * as `[{key, value}]` only where the dialect forbids a schema-valued

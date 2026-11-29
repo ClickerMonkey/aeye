@@ -16,8 +16,8 @@ jest.mock('openai', () => {
   return jest.fn().mockImplementation(() => mockOpenAI);
 });
 
-// A ModelInfo whose id resolves to the 'openai' strict family (via the slash
-// prefix) and that advertises `structured` capability, so the parent provider
+// A ModelInfo whose data names the 'openai' strict dialect (as @aeye/models'
+// overrides/openrouter.ts gives it) and that advertises `structured` capability, so the parent provider
 // actually emits a strict json_schema response_format for our detection to see.
 const gpt4o: ModelInfo = {
   provider: 'openrouter',
@@ -27,6 +27,7 @@ const gpt4o: ModelInfo = {
   tier: 'flagship',
   pricing: {},
   contextWindow: 128000,
+  schema: { base: 'openai' },
   metadata: {},
 };
 
@@ -139,7 +140,7 @@ describe('OpenRouterProvider strict structured output enforcement', () => {
   });
 
   it('sends the Anthropic structured-outputs flag only with a strict tool', async () => {
-    const haiku: ModelInfo = { ...gpt4o, id: 'anthropic/claude-haiku-4.5', capabilities: new Set(['chat', 'tools', 'toolsStrict']) };
+    const haiku: ModelInfo = { ...gpt4o, id: 'anthropic/claude-haiku-4.5', capabilities: new Set(['chat', 'tools', 'toolsStrict']), schema: { base: 'anthropic' } };
     const executor = new OpenRouterProvider({ apiKey: 'test-key' }).createExecutor();
     const tool = (strict: boolean): Request => ({
       messages: [{ role: 'user', content: 'Call it' }],
@@ -171,8 +172,8 @@ describe('OpenRouterProvider strict structured output enforcement', () => {
  * Per-family TOOL schema dialects.
  *
  * OpenRouter is a router: the wire dialect that matters is the UPSTREAM
- * model's, which `resolveStrictFormat` derives from the `[family]/…` id
- * prefix. The inherited `supportedStrictFamilies` was `['openai']` — correct
+ * model's, which is the model's data (`ModelInfo.schema`, from @aeye/models'
+ * overrides/openrouter.ts), never its id prefix. The inherited `supportedStrictFamilies` was `['openai']` — correct
  * for api.openai.com, wrong here — so every non-OpenAI model's tool schemas
  * were compiled with LENIENT no matter what the curated `strictSupport` table
  * said. Structured output looked family-aware only because the ai layer's
@@ -302,10 +303,10 @@ describe('OpenRouterProvider tool schema dialects', () => {
     expect(parameters.properties.signature.properties.name.type).toBe('string');
   });
 
-  it('REGRESSION: a bare google/* model id still gets the google dialect', async () => {
-    // Without a full ModelInfo there is no strict capability to go on, but the
-    // dialect still applies: LENIENT's recursive $defs/Any is a ref loop
-    // through required values, which Gemini rejects with a 400.
+  it('a bare google/* model id with no data is lenient, and lenient writes any-values without a recursive $defs/Any', async () => {
+    // The dialect is the model's data, never its id prefix. Without data the
+    // model is planned with OpenRouter's default (lenient), whose "any" is the
+    // empty schema: no ref loop for Gemini's grammar compiler to reject.
     const request: Request = {
       messages: [{ role: 'user', content: 'Declare it' }],
       tools: [{ ...signatureTool }],
@@ -316,7 +317,7 @@ describe('OpenRouterProvider tool schema dialects', () => {
     const calls = mockOpenAI.chat.completions.create.mock.calls;
     const parameters = calls[calls.length - 1][0].tools[0].function.parameters;
 
-    expect(profileOf(request)).toEqual({ family: 'google', strict: false });
+    expect(profileOf(request)).toEqual({ family: 'lenient', strict: false });
     expect(keywordsIn(parameters).has('$defs')).toBe(false);
   });
 

@@ -57,13 +57,17 @@ Hooks exist for `chat`, `responses`, `imageGenerate`, `imageEdit`, `transcribe`,
 
 With `api: 'auto'` (the default), chat requests use Chat Completions unless they need the Responses API:
 
-- the model is Responses-only (its registry entry's `metadata.responsesOnly`, or by id: codex, pre-5.6 pro models, deep-research, computer-use),
+- the model is Responses-only (`providerOptions.openai.responsesOnly` in its data, which `@aeye/models` sets from each model's docs page; a model without data isn't),
 - the request has `hostedTools`,
 - a tool sets `format`, `defer`, or `async` (see [Tool Features](#tool-features)),
 - `reason` sets `mode`, `summary`, or `context`, or
 - the request has tools and a reasoning `effort` other than `none` (Chat Completions drops reasoning between tool calls, and gpt-5.4 and later reject function tools with reasoning there).
 
 `'chat'` or `'responses'` forces one API. Through Responses, reasoning comes back encrypted (unless `store` is on) and is replayed on later turns, so multi-turn reasoning works without stored responses. Only reasoning OpenAI produced (`reasoning.provider` `'openai'`, or unset) is replayed: reasoning relayed by OpenRouter or made on Bedrock is left out, since OpenAI can't decrypt it.
+
+### Per-model data
+
+The provider reads what each model takes from its `ModelInfo`, never from its id: `supportedParameters` (an optional setting the model doesn't list is never sent, also when the provider is called directly), `providerOptions.openai` (`responsesOnly`; default `OPENAI_MODEL_DEFAULTS`), `schema` (the schema rules; default `OPENAI_SCHEMA_DEFAULTS`, OpenAI's dialect, strict where the model has `toolsStrict` / `structured`) and `reasoningEfforts`. Register `openaiModels` from `@aeye/models` for the data, and change any of it per model with `modelOverrides`.
 
 ## Capabilities
 

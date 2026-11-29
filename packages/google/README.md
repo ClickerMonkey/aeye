@@ -26,7 +26,7 @@ const response = await ai.chat.get(
 );
 ```
 
-`googleModels` (from `@aeye/models`) carries prices, capabilities, thinking levels and the parameters each model accepts. Pass it as `modelInfo` too, and `listModels()` merges it into the live model list:
+`googleModels` (from `@aeye/models`) carries prices, capabilities, thinking levels, the parameters each model accepts and what the provider reads about it (`providerOptions.google`). Pass it as `modelInfo` too: the provider reads each model from it, and `listModels()` merges it into the live model list (offering only the models it has data for):
 
 ```typescript
 const google = new GoogleProvider({ modelInfo: googleModels });
@@ -77,10 +77,28 @@ Rerank isn't offered by Gemini, so the provider has no `rerank`.
 | `safetySettings` | Sent with every request |
 | `uploadThreshold` | Bytes above which a part goes through the Files API (default 20 MB) |
 | `explicitCaching` | `true` or `{ ttl }` to cache breakpoint prefixes explicitly |
-| `modelInfo` | Model info merged into `listModels` |
+| `modelInfo` | The models' data (`googleModels`): what the provider reads per model, merged into `listModels` |
 | `defaultModels` | Models per operation |
 
 Anything in `request.extra` goes into the request's `GenerateContentConfig` (for example `topK`, `mediaResolution`, `safetySettings`, `cachedContent`, `speechConfig`).
+
+## Where the model rules live
+
+The provider keeps no per-model rules, tables or id patterns. Everything it decides per model it reads from the model's `ModelInfo`:
+
+- `supportedParameters`: sampling, penalties, seed, stop sequences, thinking (`reason`) and `serviceTier` are sent only when listed (`supportedRequest` from `@aeye/ai`, applied on the wire as well as by the ai layer);
+- `reasoningEfforts`: the thinking levels a level model takes;
+- `providerOptions.google` (`GoogleModelOptions`): `kind` (chat, image, imagen, tts, transcribe, embedding, decision), `thinking` (`level`, `budget` with its range and whether 0 turns it off, or `none`), `explicitCaching`, the Gemini 3 request features (`partMediaResolution`, `functionResponseParts`, `thoughtSignatures`, `serverToolInvocations`, `toolsWithOutput`), `image` (aspect ratios and sizes), `speech` (voices and style), `embedding` (sizes, multimodal) and `aliasOf`;
+- `schema`: the schema rules (`{ base: 'google' }`).
+
+That data is `@aeye/models`' `googleModels`: what models.list and the docs pages say (`packages/models/scraped/google.json`) with `packages/models/overrides/google.ts` merged in (family defaults, a few documented per-generation rules, corrections, and the live matrix's results in its `measured` block). Give it to the provider as `modelInfo`. A model the provider has no data for gets `defaultGoogleModel`: a current Gemini chat model that thinks by level and is sent nothing it isn't known to take (no sampling, penalties, service tier, explicit caching or Gemini 3 request features). To change one model, override its data (`modelOverrides`, or your own `modelInfo`):
+
+```typescript
+const ai = AI.with().providers({ google }).create({
+  models: googleModels,
+  modelOverrides: [{ provider: 'google', modelId: 'gemini-3.8-flash', overrides: { providerOptions: { google: { explicitCaching: false } } } }],
+});
+```
 
 ## Errors
 

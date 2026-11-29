@@ -10,11 +10,25 @@
 import * as path from 'path';
 import { fileURLToPath } from 'url';
 import type { ModelCapability, ModelInfo, ModelPricing } from '@aeye/ai';
-import { detectAWSFamily, detectAWSTier } from '@aeye/aws';
-import { writeModelJSON, writeModelTS } from '../codegen';
+import { writeModelJSON } from '../codegen';
+import { writeScraped } from '../scraped';
 import { amount, bullets, fetchMarkdown, isoDate, reasoningEfforts, section, tableRecords } from './docs';
 
 const DOCS = 'https://docs.aws.amazon.com/bedrock/latest/userguide';
+
+/**
+ * A tier for a model card that doesn't say one (the cards only say Legacy),
+ * guessed from the vendor and size words of its id. Scrape-time only: the
+ * provider never reads the id.
+ */
+function guessTier(id: string): ModelInfo['tier'] {
+  const vendor = id.split('.')[0];
+  if (vendor === 'anthropic' && id.includes('opus')) return 'flagship';
+  if (vendor === 'meta' && (id.includes('405b') || id.includes('90b'))) return 'flagship';
+  if (vendor === 'mistral' && id.includes('large')) return 'flagship';
+  if (vendor === 'cohere' && id.includes('plus')) return 'flagship';
+  return 'efficient';
+}
 const OFFERS = 'https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws';
 
 /**
@@ -211,7 +225,7 @@ function parseCard(card: string, offers: Map<string, TextPricing>): ModelInfo | 
     id,
     name,
     capabilities,
-    tier: detail('Model lifecycle') === 'Legacy' ? 'legacy' : detectAWSTier(detectAWSFamily(id), id),
+    tier: detail('Model lifecycle') === 'Legacy' ? 'legacy' : guessTier(id),
     contextWindow: tokens(detail('Context window')) ?? 0,
     maxOutputTokens: tokens(detail('Max output tokens')),
     pricing,
@@ -259,7 +273,7 @@ export async function scrapeAWS(
   console.log(`✓ Parsed ${models.length} bedrock-runtime models${unpriced.length ? `, no prices for: ${unpriced.join(', ')}` : ''}`);
 
   await writeModelJSON(models, path.join(outputDir, 'aws-modelinfo.json'));
-  await writeModelTS(models, 'awsModels', path.join(__dirname, '../../src/models/aws.ts'));
+  await writeScraped('aws', models);
   console.log('✓ Generated TypeScript file: src/models/aws.ts\n');
 }
 

@@ -727,27 +727,26 @@ const ai = AI.with()
 
 Tool and Prompt schemas can ride the LLM's grammar-constrained strict mode for guaranteed type-safe output. Mechanics — descriptors, dialects, schema rewriting — live in [`@aeye/core`](../core/README.md#strict-mode). What `@aeye/ai` adds: model selection respects the `strict` flag (selection filters to strict-capable models when `strict: true`, scores them higher when `strict: <number>`).
 
-Splat the curated `strictSupport` overrides from `@aeye/models` so model selection knows which models actually support strict — without it, every model defaults to lenient even when the underlying API supports strict:
+Which models have strict mode, and the exact dialect and limits of each, is data on the model: the `'toolsStrict'` / `'structured'` capabilities and `ModelInfo.schema`, which `@aeye/models` fills for every model it ships. Register its catalog and selection knows which models truly support strict:
 
 ```typescript
-import { models, strictSupport } from '@aeye/models';
+import { models } from '@aeye/models';
 
 const ai = AI.with()
   .providers({ openai })
-  .create({
-    models,
-    modelOverrides: [...strictSupport],
-  });
+  .create({ models });
 ```
 
-`strictSupport` is a `ModelOverride[]` you can combine with your own overrides:
+Change one model's rules with `modelOverrides`; `schema`, `providerOptions`, `pricing` and `metadata` merge deeply, so you change one field and keep the rest:
 
 ```typescript
 modelOverrides: [
-  ...strictSupport,
+  { provider: 'anthropic', modelId: 'claude-opus-4-8', overrides: { schema: { limits: { requestProperties: 50 } } } },
   { modelPattern: /gpt-4/, overrides: { tier: 'flagship' } },
 ],
 ```
+
+The chat API sends each model only the optional settings its `supportedParameters` lists (`supportedRequest`): sampling, penalties, logit bias, seed, stop sequences, log probabilities, reasoning, verbosity and service tier are left out for a model that doesn't take them. (`strictSupport` from `@aeye/models` is now an empty, deprecated array.)
 
 ### Custom Providers
 

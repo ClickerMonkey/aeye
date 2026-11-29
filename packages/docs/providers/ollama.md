@@ -38,7 +38,9 @@ No model is assumed: name one per request, or let `ai` pick from `listModels()`.
 | `decision` | `decision`, with `maxQuestions: 64` and `maxRequestBytes: 65536` |
 | `vision` | `vision` |
 
-Servers that list no capabilities get `chat` for every model, and `decision` for the models named in `decisionModels`.
+Servers that list no capabilities get `chat` for every model, and `decision` for the models named in `decisionModels`; `reasoning` then comes from a `<think>` in the model's template, never from its name.
+
+Every listed model carries `schema: { base: 'ollama' }` (`OLLAMA_SCHEMA_DEFAULTS`, also the default for a model with no data). Optional settings a model's `supportedParameters` don't list are never sent.
 
 `contextWindow` is the window the model is served with: its Modelfile's `num_ctx`, else the configured `contextWindow`, else Ollama's own default for the server's version (2048 before 0.6, 4096 after), never more than the model was trained to. Ollama cuts the front of a longer prompt without a word, so this is the window to plan prompts for.
 

@@ -6,7 +6,7 @@
 
 import { AI, type AIContextAny, type ModelInfo } from '@aeye/ai';
 import { GoogleProvider, type GoogleConfig } from '../google';
-import { toModelInfo } from '../models';
+import { googleModels } from '../../../models/src/models/google';
 
 export interface Sent {
   url: string;
@@ -69,15 +69,19 @@ export class FakeFetch {
 
 /** A provider over a fake fetch, with no retry delays. */
 export function provider(fake: FakeFetch, config: Partial<GoogleConfig> = {}): GoogleProvider {
-  return new GoogleProvider({ apiKey: 'test-key', fetch: fake.fetch as typeof fetch, retry: { maxRetries: 0, initialDelay: 1, maxDelay: 5 }, ...config });
+  return new GoogleProvider({ apiKey: 'test-key', fetch: fake.fetch as typeof fetch, retry: { maxRetries: 0, initialDelay: 1, maxDelay: 5 }, modelInfo: googleModels, ...config });
 }
 
 export const ctx: AIContextAny = { ai: AI.with().providers({}).create({}), metadata: {} };
 
 /** Model info as the rules give it, for a model id. */
 export function info(id: string, overrides: Partial<ModelInfo> = {}): ModelInfo {
-  return { ...toModelInfo({ name: `models/${id}`, inputTokenLimit: 1048576, outputTokenLimit: 65536, thinking: true }), ...overrides };
+  const found = googleModels.find(m => m.id === id);
+  if (!found) throw new Error(`@aeye/models has no google model ${id}`);
+  return { ...found, ...overrides };
 }
+
+export { googleModels };
 
 /** A generateContent response with these parts. */
 export function content(parts: unknown[], extra: Record<string, unknown> = {}, usage: Record<string, unknown> = { promptTokenCount: 10, candidatesTokenCount: 5, totalTokenCount: 15 }) {

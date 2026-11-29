@@ -42,7 +42,7 @@ interface AnthropicConfig {
 
 | Method | Description |
 |---|---|
-| `listModels(config?)` | The Models API, merged with curated prices and traits |
+| `listModels(config?)` | The Models API (what it reports), with `config.models` data over it |
 | `checkHealth(config?)` | Whether the API answers |
 | `createExecutor(config?)` / `createStreamer(config?)` | Chat |
 | `countTokens(request, ctx?, config?)` | Input tokens for a request |
@@ -54,10 +54,14 @@ interface AnthropicConfig {
 
 | Export | Description |
 |---|---|
-| `anthropicModels(apiVersion?)` | Curated `ModelInfo[]` |
-| `curatedModel(id, apiVersion?)` | One curated model (dated ids resolve to their alias) |
-| `traitsFor(id, info?)` | What a model takes (`ClaudeModelTraits`): thinking mode, sampling, forced tool choice, mid-conversation system, server tool versions, inference geo, prefill |
-| `claudeParameters(traits, apiVersion?)` | The `supportedParameters` for those traits |
+| `AnthropicModelOptions` | `ModelInfo.providerOptions.anthropic`: `thinking` (`always` / `default` / `adaptive` / `budget`), `thinkingOff`, `sampling`, `forcedToolChoice`, `midConversationSystem`, `dynamicWebTools`, `inferenceGeo`, `prefill`, `fastMode` (`ga` / `beta`), `pricing` (`cacheWrite1h`, `longContext`, `fast`), `aliases` |
+| `ANTHROPIC_MODEL_DEFAULTS` | What a model with no data is assumed to take: nothing unproven |
+| `ANTHROPIC_SCHEMA_DEFAULTS` | The schema rules of a model with no `schema` (`{ base: 'anthropic' }`) |
+| `traitsOf(info?)` | A model's options with the defaults filled in |
+| `findModel(models, id)` | A model by id or `providerOptions.anthropic.aliases` |
+| `claudeParameters(traits, apiVersion?)` | The `supportedParameters` for those options on an API version |
+
+The model data itself is `anthropicModels` in `@aeye/models` (no table in this package).
 
 ### Errors
 

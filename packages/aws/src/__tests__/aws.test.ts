@@ -10,7 +10,7 @@ import { prepareRequest, type Chunk, type Request, type ToolDefinition } from '@
 import type { ModelInfo } from '@aeye/ai';
 import { AWSBedrockProvider, type AWSBedrockConfig } from '../aws';
 import { AWSError, AWSAuthError, AWSRateLimitError } from '../types';
-import { detectAWSCapabilities, detectAWSFamily, detectAWSTier } from '../common';
+import { convertAWSModel, detectAWSCapabilities } from '../common';
 import { FoundationModelSummary } from '@aws-sdk/client-bedrock';
 
 describe('AWSBedrockProvider Types', () => {
@@ -83,103 +83,37 @@ describe('AWSBedrockProvider', () => {
   });
 });
 
-describe('detectAWSFamily', () => {
-  it('should detect anthropic family', () => {
-    expect(detectAWSFamily('anthropic.claude-3-sonnet-20240229-v1:0')).toBe('anthropic');
-  });
-
-  it('should detect meta family', () => {
-    expect(detectAWSFamily('meta.llama3-8b-instruct-v1:0')).toBe('meta');
-  });
-
-  it('should detect mistral family', () => {
-    expect(detectAWSFamily('mistral.mistral-7b-instruct-v0:2')).toBe('mistral');
-  });
-
-  it('should detect cohere family', () => {
-    expect(detectAWSFamily('cohere.command-r-v1:0')).toBe('cohere');
-  });
-
-  it('should detect amazon family', () => {
-    expect(detectAWSFamily('amazon.titan-embed-text-v2:0')).toBe('amazon');
-  });
-
-  it('should return unknown for unrecognized models', () => {
-    expect(detectAWSFamily('unknown.model-v1:0')).toBe('unknown');
-  });
-});
-
-describe('detectAWSCapabilities', () => {
+describe('detectAWSCapabilities: from the listing\'s modalities, never the id', () => {
   const makeModel = (modelId: string, overrides: Partial<FoundationModelSummary> = {}): FoundationModelSummary => ({
     modelId,
     modelName: modelId,
-    providerName: modelId.split('.')[0],
+    providerName: 'Some Vendor',
     inputModalities: ['TEXT'],
     outputModalities: ['TEXT'],
     responseStreamingSupported: true,
     ...overrides,
   });
 
-  it('should detect chat and streaming for Claude', () => {
-    const caps = detectAWSCapabilities(makeModel('anthropic.claude-3-sonnet-20240229-v1:0'));
-    expect(caps.has('chat')).toBe(true);
-    expect(caps.has('streaming')).toBe(true);
+  it('text in, text out is chat; streaming when the listing says so', () => {
+    expect([...detectAWSCapabilities(makeModel('x.any-v1'))].sort()).toEqual(['chat', 'streaming']);
+    expect(detectAWSCapabilities(makeModel('x.any-v1', { responseStreamingSupported: false })).has('streaming')).toBe(false);
   });
 
-  it('should detect tools for Claude', () => {
-    const caps = detectAWSCapabilities(makeModel('anthropic.claude-3-sonnet-20240229-v1:0'));
-    expect(caps.has('tools')).toBe(true);
+  it('the same id with other modalities gets other capabilities', () => {
+    const id = 'anthropic.claude-3-sonnet-20240229-v1:0';
+    expect(detectAWSCapabilities(makeModel(id, { inputModalities: ['TEXT', 'IMAGE'] })).has('vision')).toBe(true);
+    expect([...detectAWSCapabilities(makeModel(id, { outputModalities: ['EMBEDDING'] }))]).toEqual(['embedding']);
+    expect([...detectAWSCapabilities(makeModel(id, { inputModalities: ['TEXT', 'IMAGE'], outputModalities: ['EMBEDDING'] }))].sort())
+      .toEqual(['crossModalEmbedding', 'embedding', 'imageEmbedding']);
+    expect(detectAWSCapabilities(makeModel(id, { outputModalities: ['IMAGE'] })).has('image')).toBe(true);
   });
 
-  it('should detect tools for Llama 3.1', () => {
-    const caps = detectAWSCapabilities(makeModel('meta.llama3-1-70b-instruct-v1:0'));
-    expect(caps.has('tools')).toBe(true);
+  it('tools are not guessed: they come from the model data (@aeye/models)', () => {
+    expect(detectAWSCapabilities(makeModel('anthropic.claude-3-sonnet-20240229-v1:0')).has('tools')).toBe(false);
   });
 
-  it('should detect tools for Llama 3.2', () => {
-    const caps = detectAWSCapabilities(makeModel('meta.llama3-2-11b-instruct-v1:0'));
-    expect(caps.has('tools')).toBe(true);
-  });
-
-  it('should detect tools for Mistral Large', () => {
-    const caps = detectAWSCapabilities(makeModel('mistral.mistral-large-2407-v1:0'));
-    expect(caps.has('tools')).toBe(true);
-  });
-
-  it('should detect tools for Cohere Command R', () => {
-    const caps = detectAWSCapabilities(makeModel('cohere.command-r-v1:0'));
-    expect(caps.has('tools')).toBe(true);
-  });
-
-  it('should detect embedding for Amazon Titan', () => {
-    const caps = detectAWSCapabilities(makeModel('amazon.titan-embed-text-v2:0'));
-    expect(caps.has('embedding')).toBe(true);
-  });
-
-  it('should detect vision for multimodal models', () => {
-    const caps = detectAWSCapabilities(makeModel('anthropic.claude-3-sonnet-20240229-v1:0', {
-      inputModalities: ['TEXT', 'IMAGE'],
-      outputModalities: ['TEXT'],
-    }));
-    expect(caps.has('vision')).toBe(true);
-  });
-});
-
-describe('detectAWSTier', () => {
-  it('should return flagship for Claude Opus', () => {
-    expect(detectAWSTier('anthropic', 'anthropic.claude-3-opus-20240229-v1:0')).toBe('flagship');
-  });
-
-  it('should return efficient for Claude Sonnet', () => {
-    expect(detectAWSTier('anthropic', 'anthropic.claude-3-sonnet-20240229-v1:0')).toBe('efficient');
-  });
-
-  it('should return flagship for Mistral Large', () => {
-    expect(detectAWSTier('mistral', 'mistral.mistral-large-2402-v1:0')).toBe('flagship');
-  });
-
-  it('should return flagship for Cohere Command R Plus', () => {
-    expect(detectAWSTier('cohere', 'cohere.command-r-plus-v1:0')).toBe('flagship');
+  it('a legacy listing is legacy', () => {
+    expect(convertAWSModel(makeModel('x.y', { modelLifecycle: { status: 'LEGACY' } }))?.tier).toBe('legacy');
   });
 });
 
@@ -368,6 +302,8 @@ describe('AWSBedrockProvider — tool schema emission', () => {
       capabilities: new Set(toolsStrict ? ['chat', 'tools', 'toolsStrict'] : ['chat', 'tools']),
       pricing: {},
       contextWindow: 200_000,
+      // The dialect comes from the model's data (@aeye/models overrides/aws.ts), not its id
+      schema: { base: 'anthropic' },
       metadata: {},
     };
   }

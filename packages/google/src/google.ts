@@ -32,7 +32,7 @@ import type {
   TranscriptionResponse,
   TranscriptionSegment,
 } from '@aeye/ai';
-import { embeddingInputs, embeddingTexts, isEmbeddingImage, isModelInfo, type EmbeddingInput } from '@aeye/ai';
+import { embeddingInputs, embeddingTexts, isEmbeddingImage, isModelInfo, supportedRequest, type EmbeddingInput } from '@aeye/ai';
 import {
   type BaseRequest,
   type Chunk,
@@ -98,7 +98,7 @@ import {
 } from './convert';
 import { decisionUsage, type GeminiDecision, type GeminiDecisionInput, type GeminiDecisionParams, toDecisionAnswer, toDecisionQuestion } from './decisions';
 import { bytesStream, captions, imageSize, isWav, nearestAspectRatio, pcmToWav, pixelSize, sampleRate, seconds, wavToPcm } from './media';
-import { bareModelId, geminiVersion, isGemini3Plus, isUsableModel, modelKind, supportsExplicitCaching, toModelInfo } from './models';
+import { bareModelId, defaultGoogleModel, googleOptions, isUsableModel, toModelInfo } from './models';
 import { errorDetails, isContextWindowError, type RetryConfig, type RetryContext, type RetryEvents, toGoogleError, withRetry } from './retry';
 import { GoogleContextWindowError, GoogleError, GoogleSafetyError } from './types';
 
@@ -387,18 +387,35 @@ export class GoogleProvider<TConfig extends GoogleConfig = GoogleConfig> impleme
    */
   protected supportedStrictFamilies: ReadonlySet<string> = new Set<string>(['google']);
 
-  /** The model a call's schemas are planned for. */
+  /**
+   * The schema rules of a model whose data has none: Gemini's JSON Schema
+   * dialect (`@aeye/schema` base `google`).
+   */
+  protected schemaDefaults = { base: 'google' } as const;
+
+  /** The options schemas are planned with: the families sent, and the default rules. */
+  protected planOptions() {
+    return { speaks: this.supportedStrictFamilies, defaults: this.schemaDefaults };
+  }
+
+  /** The model a call's schemas are planned for: its data. */
   protected schemaModel(run: OperationRun<TConfig>): ModelLike {
-    return run.modelInfo ?? { id: run.model.id, provider: this.name, capabilities: [...this.modelInfoFor(run.model.id).capabilities] };
+    return this.infoOf(run);
   }
 
   /**
-   * Model info for an id: the configured model info, else what the rules
-   * say from the id alone.
+   * Model info for an id: the configured model info (`config.modelInfo`,
+   * e.g. `@aeye/models` `googleModels`), else the documented default
+   * (`defaultGoogleModel`). No rules are applied to the id.
    */
-  protected modelInfoFor(id: string): ModelInfo {
+  protected modelInfoFor(id: string, config: GoogleConfig = this.config): ModelInfo {
     const bare = bareModelId(id);
-    return this.config.modelInfo?.find(m => m.id === bare) ?? toModelInfo({ name: bare }, this.name);
+    return config.modelInfo?.find(m => m.id === bare) ?? defaultGoogleModel(bare, this.name);
+  }
+
+  /** The data of a call's model. */
+  protected infoOf(run: OperationRun<TConfig>): ModelInfo {
+    return run.modelInfo ?? this.modelInfoFor(run.model.id, run.config);
   }
 
   // ==========================================================================
@@ -419,7 +436,11 @@ export class GoogleProvider<TConfig extends GoogleConfig = GoogleConfig> impleme
       for await (const model of pager) {
         models.push(model);
       }
-      return models.filter(m => isUsableModel(m)).map(m => this.convertModel(m, effective));
+      // With a catalog configured, a model it has no data for isn't offered (nothing says what it is)
+      return models
+        .filter(m => isUsableModel(m))
+        .filter(m => !effective.modelInfo || effective.modelInfo.some(k => k.id === bareModelId(m.name ?? '')))
+        .map(m => this.convertModel(m, effective));
     } catch (error) {
       throw toGoogleError(error);
     }
@@ -440,6 +461,7 @@ export class GoogleProvider<TConfig extends GoogleConfig = GoogleConfig> impleme
       maxOutputTokens: info.maxOutputTokens ?? known.maxOutputTokens,
       capabilities: new Set([...known.capabilities]),
       metadata: { ...info.metadata, ...known.metadata },
+      providerOptions: { ...info.providerOptions, ...known.providerOptions, google: { ...googleOptions(info), ...googleOptions(known) } },
     };
   }
 
@@ -651,7 +673,7 @@ export class GoogleProvider<TConfig extends GoogleConfig = GoogleConfig> impleme
       : content.detail === 'high' ? 'MEDIA_RESOLUTION_HIGH'
       : content.detail === 'original' ? 'MEDIA_RESOLUTION_ULTRA_HIGH'
       : undefined;
-    return level && isGemini3Plus(run.model.id) ? { ...part, mediaResolution: { level: level as any } } : part;
+    return level && googleOptions(this.infoOf(run)).partMediaResolution ? { ...part, mediaResolution: { level: level as any } } : part;
   }
 
   /**
@@ -695,7 +717,8 @@ export class GoogleProvider<TConfig extends GoogleConfig = GoogleConfig> impleme
     for (const message of request.messages) {
       for (const call of message.toolCalls ?? []) callNames.set(call.id, call.name);
     }
-    const gemini3 = isGemini3Plus(run.model.id);
+    const options = googleOptions(this.infoOf(run));
+    const mediaInResponse = !!options.functionResponseParts;
     const replayed = new Set<Reasoning>();
     const system: Part[] = [];
     const raw: Content[] = [];
@@ -709,7 +732,7 @@ export class GoogleProvider<TConfig extends GoogleConfig = GoogleConfig> impleme
           raw.push({ role: 'user', parts: await this.convertContent(message.content, message.name || 'user', run) });
           break;
         case 'assistant':
-          raw.push({ role: 'model', parts: await this.convertAssistant(message, replayed, gemini3, run) });
+          raw.push({ role: 'model', parts: await this.convertAssistant(message, replayed, !!options.thoughtSignatures, run) });
           break;
         case 'tool': {
           const parts = await this.convertContent(message.content, message.name || 'tool', run);
@@ -722,10 +745,10 @@ export class GoogleProvider<TConfig extends GoogleConfig = GoogleConfig> impleme
               id,
               name,
               response: toolResponse(text, !!message.failure),
-              ...(gemini3 && media.length ? { parts: media.map(p => ({ inlineData: p.inlineData, fileData: p.fileData })) as any } : {}),
+              ...(mediaInResponse && media.length ? { parts: media.map(p => ({ inlineData: p.inlineData, fileData: p.fileData })) as any } : {}),
             },
           };
-          raw.push({ role: 'user', parts: [response, ...(!gemini3 ? media : [])] });
+          raw.push({ role: 'user', parts: [response, ...(!mediaInResponse ? media : [])] });
           break;
         }
       }
@@ -754,7 +777,7 @@ export class GoogleProvider<TConfig extends GoogleConfig = GoogleConfig> impleme
   /**
    * An assistant message as model parts.
    */
-  private async convertAssistant(message: Message, replayed: Set<Reasoning>, gemini3: boolean, run: OperationRun<TConfig>): Promise<Part[]> {
+  private async convertAssistant(message: Message, replayed: Set<Reasoning>, signed: boolean, run: OperationRun<TConfig>): Promise<Part[]> {
     const reasoning = message.reasoning && !replayed.has(message.reasoning) && replaysTo(message.reasoning, GOOGLE_PROVIDER) ? message.reasoning : undefined;
     if (message.reasoning) replayed.add(message.reasoning);
     const replay = replayReasoning(reasoning?.details);
@@ -769,7 +792,7 @@ export class GoogleProvider<TConfig extends GoogleConfig = GoogleConfig> impleme
       const signature = replay.calls.get(call.id);
       return { functionCall: { id: call.id, name: call.name, args: toArgs(call.arguments) }, ...(signature ? { thoughtSignature: signature } : {}) };
     });
-    if (gemini3 && calls.length && !calls[0].thoughtSignature) {
+    if (signed && calls.length && !calls[0].thoughtSignature) {
       calls[0] = { ...calls[0], thoughtSignature: SKIP_SIGNATURE };
     }
     return [...replay.serverParts, ...text, ...media, ...calls];
@@ -822,10 +845,12 @@ export class GoogleProvider<TConfig extends GoogleConfig = GoogleConfig> impleme
    */
   protected async buildChatParams(request: Request, run: OperationRun<TConfig>): Promise<GenerateContentParameters> {
     const modelId = run.model.id;
-    const info = run.modelInfo ?? this.modelInfoFor(modelId);
-    // Gemini before 3 can't combine function calling with a response schema
-    let sent = request.plan ? request : { ...request, plan: planRequest(request, this.schemaModel(run), { speaks: this.supportedStrictFamilies }) };
-    if ((geminiVersion(modelId) ?? 3) < 3 && sent.tools?.length && sentOutput(sent)) {
+    const info = this.infoOf(run);
+    const options = googleOptions(info);
+    // Only what the model's data says it takes goes on the wire
+    let sent = supportedRequest(request.plan ? request : { ...request, plan: planRequest(request, this.schemaModel(run), this.planOptions()) }, info).request;
+    // A model that can't combine function calling with a response schema gets the schema as prompt text
+    if (!options.toolsWithOutput && sent.tools?.length && sentOutput(sent)) {
       sent = deliverSchema(sent, 'prompt');
     }
     const { contents, systemInstruction } = await this.convertMessages(sent, run);
@@ -833,8 +858,9 @@ export class GoogleProvider<TConfig extends GoogleConfig = GoogleConfig> impleme
     const hasFunctions = !!tools?.some(t => t.functionDeclarations?.length);
     const functionCallingConfig = this.convertToolChoice(sent, strict, hasFunctions);
     const serverTools = !!sent.hostedTools?.length;
-    const toolConfig: ToolConfig | undefined = functionCallingConfig || (serverTools && hasFunctions && isGemini3Plus(modelId))
-      ? { functionCallingConfig, ...(serverTools && hasFunctions && isGemini3Plus(modelId) ? { includeServerSideToolInvocations: true } : {}) }
+    const invocations = serverTools && hasFunctions && !!options.serverToolInvocations;
+    const toolConfig: ToolConfig | undefined = functionCallingConfig || invocations
+      ? { functionCallingConfig, ...(invocations ? { includeServerSideToolInvocations: true } : {}) }
       : undefined;
 
     const format = sent.responseFormat;
@@ -860,9 +886,9 @@ export class GoogleProvider<TConfig extends GoogleConfig = GoogleConfig> impleme
       frequencyPenalty: sent.frequencyPenalty,
       responseMimeType: json ? 'application/json' : undefined,
       responseJsonSchema: output?.schema,
-      thinkingConfig: toThinkingConfig(modelId, sent.reason, info.reasoningEfforts, sent.maxTokens),
+      thinkingConfig: toThinkingConfig(options.thinking, sent.reason, info.reasoningEfforts, sent.maxTokens),
       responseModalities: audio ? ['AUDIO'] : image ? ['TEXT', 'IMAGE'] : undefined,
-      speechConfig: audio && sent.audio?.voice ? this.voiceConfig(modelId, sent.audio.voice) : undefined,
+      speechConfig: audio && sent.audio?.voice ? this.voiceConfig(info, sent.audio.voice) : undefined,
       serviceTier: tier as GenerateContentConfig['serviceTier'],
       labels: run.config.vertexai ? toLabels(sent.metadata) : undefined,
       safetySettings: run.config.safetySettings,
@@ -891,7 +917,7 @@ export class GoogleProvider<TConfig extends GoogleConfig = GoogleConfig> impleme
   private async withExplicitCache(params: GenerateContentParameters, request: Request, run: OperationRun<TConfig>): Promise<GenerateContentParameters> {
     const setting = run.config.explicitCaching;
     const config = params.config ?? {};
-    if (!setting || config.cachedContent || !supportsExplicitCaching(run.model.id, run.modelInfo?.metadata?.methods as string[] | undefined)) {
+    if (!setting || config.cachedContent || !googleOptions(this.infoOf(run)).explicitCaching) {
       return params;
     }
     const nonSystem = request.messages.filter(m => m.role !== 'system');
@@ -935,7 +961,7 @@ export class GoogleProvider<TConfig extends GoogleConfig = GoogleConfig> impleme
    */
   async createCache(request: Request, options: { model?: ModelInput; ttl?: string; displayName?: string } = {}, config?: TConfig): Promise<CachedContent> {
     const run = this.prepare('create cache', { model: options.model ?? request.model }, {}, undefined, config, undefined, 'chat');
-    const sent = await prepareRequest(request, this.schemaModel(run), { speaks: this.supportedStrictFamilies });
+    const sent = await prepareRequest(request, this.schemaModel(run), this.planOptions());
     const { contents, systemInstruction } = await this.convertMessages(sent, run);
     const { tools } = this.convertTools(sent);
     try {
@@ -971,7 +997,7 @@ export class GoogleProvider<TConfig extends GoogleConfig = GoogleConfig> impleme
    */
   async countTokens(request: Request, config?: TConfig): Promise<{ totalTokens: number; cachedContentTokenCount?: number }> {
     const run = this.prepare('count tokens', request, {}, undefined, config, undefined, 'chat');
-    const sent = await prepareRequest(request, this.schemaModel(run), { speaks: this.supportedStrictFamilies });
+    const sent = await prepareRequest(request, this.schemaModel(run), this.planOptions());
     const params = await this.buildChatParams(sent, run);
     const { systemInstruction, tools, toolConfig } = params.config ?? {};
     try {
@@ -996,12 +1022,13 @@ export class GoogleProvider<TConfig extends GoogleConfig = GoogleConfig> impleme
   }
 
   /**
-   * The speech config for a voice: Gemini 3.8 TTS takes any voice id as
-   * `voice` (prebuilt, designed `voice_...`, replicated `voicekey_...`);
-   * earlier models take prebuilt voice names.
+   * The speech config for a voice: a model whose data says it takes any
+   * voice id (`speech.voices: 'any'`, Gemini 3.8 TTS) gets it as `voice`
+   * (prebuilt, designed `voice_...`, replicated `voicekey_...`); others
+   * take prebuilt voice names, unless the voice is a designed or replicated one.
    */
-  protected voiceConfig(modelId: string, voice: string): GenerateContentConfig['speechConfig'] {
-    const modern = (geminiVersion(modelId) ?? 0) >= 3.8 || /^voice(key)?_/.test(voice);
+  protected voiceConfig(info: ModelInfo, voice: string): GenerateContentConfig['speechConfig'] {
+    const modern = googleOptions(info).speech?.voices === 'any' || /^voice(key)?_/.test(voice);
     return { voiceConfig: modern ? { voice } : { prebuiltVoiceConfig: { voiceName: voice } } };
   }
 
@@ -1061,7 +1088,7 @@ export class GoogleProvider<TConfig extends GoogleConfig = GoogleConfig> impleme
   createExecutor(config?: TConfig): Executor<AIContextAny, AIMetadataAny> {
     return async (request, ctx, metadata, signal) => {
       const run = this.prepare('chat', request, ctx, metadata, config, signal, 'chat');
-      const sent = await prepareRequest(request, this.schemaModel(run), { speaks: this.supportedStrictFamilies });
+      const sent = await prepareRequest(request, this.schemaModel(run), this.planOptions());
       return this.complete(sent, run);
     };
   }
@@ -1088,8 +1115,9 @@ export class GoogleProvider<TConfig extends GoogleConfig = GoogleConfig> impleme
    * and an aspect ratio and size from the requested size and quality.
    */
   private imageParams(request: ImageGenerationRequest | ImageEditRequest, run: OperationRun<TConfig>, images: Part[]): GenerateContentParameters {
-    const aspectRatio = request.size && request.size !== 'auto' ? nearestAspectRatio(request.size, run.model.id) : undefined;
-    const size = imageSize(request, run.model.id);
+    const image = googleOptions(this.infoOf(run)).image;
+    const aspectRatio = request.size && request.size !== 'auto' ? nearestAspectRatio(request.size, image?.aspectRatios) : undefined;
+    const size = imageSize(request, image?.sizes);
     const outputMimeType = request.outputFormat ? `image/${request.outputFormat}` : undefined;
     const imageConfig = aspectRatio || size || (outputMimeType && run.config.vertexai)
       ? { aspectRatio, imageSize: size, ...(run.config.vertexai ? { outputMimeType, outputCompressionQuality: request.outputCompression } : {}) }
@@ -1113,7 +1141,8 @@ export class GoogleProvider<TConfig extends GoogleConfig = GoogleConfig> impleme
    * (each makes one image), or one Imagen call.
    */
   private async makeImages<K extends 'imageGenerate' | 'imageEdit'>(op: K, request: GoogleOperations[K]['request'], run: OperationRun<TConfig>, images: Part[]): Promise<ImageGenerationResponse> {
-    if (modelKind(run.model.id) === 'imagen') {
+    const image = googleOptions(this.infoOf(run)).image;
+    if (googleOptions(this.infoOf(run)).kind === 'imagen') {
       if (!run.config.vertexai) {
         throw new GoogleError('Imagen is served on Vertex AI only (it was shut down on the Gemini API); use a Gemini image model such as gemini-nano-banana-2.1');
       }
@@ -1125,8 +1154,8 @@ export class GoogleProvider<TConfig extends GoogleConfig = GoogleConfig> impleme
         prompt: request.prompt,
         config: {
           numberOfImages: request.n ?? 1,
-          aspectRatio: request.size && request.size !== 'auto' ? nearestAspectRatio(request.size, run.model.id) : undefined,
-          imageSize: imageSize(request, 'imagen'),
+          aspectRatio: request.size && request.size !== 'auto' ? nearestAspectRatio(request.size, image?.aspectRatios) : undefined,
+          imageSize: imageSize(request, image?.sizes),
           outputMimeType: request.outputFormat ? `image/${request.outputFormat}` : undefined,
           outputCompressionQuality: request.outputCompression,
           seed: request.seed,
@@ -1215,7 +1244,7 @@ export class GoogleProvider<TConfig extends GoogleConfig = GoogleConfig> impleme
    * Stream one image call, with draft images as progress.
    */
   private async *imageStream<K extends 'imageGenerate' | 'imageEdit'>(op: K, request: GoogleOperations[K]['request'], run: OperationRun<TConfig>, images: Part[]): AsyncGenerator<ImageGenerationChunk> {
-    if (modelKind(run.model.id) === 'imagen') {
+    if (googleOptions(this.infoOf(run)).kind === 'imagen') {
       const result = await this.makeImages(op, request, run, images);
       for (const image of result.images) yield { image, done: true, progress: 1, model: run.model, usage: result.usage };
       return;
@@ -1260,7 +1289,8 @@ export class GoogleProvider<TConfig extends GoogleConfig = GoogleConfig> impleme
    */
   speech: Provider['speech'] = async (request, ctx, config?: TConfig) => {
     const run = this.prepare('speech', request, ctx, undefined, config, undefined, 'speech');
-    const modern = (geminiVersion(run.model.id) ?? 0) >= 3.8;
+    const info = this.infoOf(run);
+    const modern = googleOptions(info).speech?.style === 'metadata';
     const pace = request.speed === undefined || Math.abs(request.speed - 1) < 0.1 ? undefined
       : request.speed < 1 ? `speaking slowly (${request.speed}x)` : `speaking quickly (${request.speed}x)`;
     const style = [request.instructions, pace].filter(Boolean).join(', ') || undefined;
@@ -1271,7 +1301,7 @@ export class GoogleProvider<TConfig extends GoogleConfig = GoogleConfig> impleme
     const params: GenerateContentParameters = {
       model: run.model.id,
       contents: [{ role: 'user', parts: [part] }],
-      config: { responseModalities: ['AUDIO'], speechConfig: this.voiceConfig(run.model.id, request.voice ?? 'Kore'), ...extra },
+      config: { responseModalities: ['AUDIO'], speechConfig: this.voiceConfig(info, request.voice ?? 'Kore'), ...extra },
     };
     const result = await this.send('speech', run, request, params, (signal) => run.client.models.generateContent({ ...params, config: { ...params.config, abortSignal: signal } }));
     const inline = candidateParts(result).find(p => p.inlineData?.data)?.inlineData;
@@ -1298,7 +1328,7 @@ export class GoogleProvider<TConfig extends GoogleConfig = GoogleConfig> impleme
   private async transcriptionParams(request: TranscriptionRequest, run: OperationRun<TConfig>): Promise<GenerateContentParameters> {
     const audio = await this.convertMedia({ type: 'audio', content: request.audio }, run);
     const extra = Object.fromEntries(Object.entries(request.extra ?? {}).filter(([key]) => !PROVIDER_EXTRA.has(key)));
-    if (modelKind(run.model.id) === 'transcribe') {
+    if (googleOptions(this.infoOf(run)).kind === 'transcribe') {
       const format = request.responseFormat;
       const diarization = format === 'diarized_json' || undefined;
       const wordTimestamp = format === 'srt' || format === 'vtt' || (format === 'verbose_json' && !!request.timestampGranularities?.length) || diarization || undefined;
@@ -1429,7 +1459,7 @@ export class GoogleProvider<TConfig extends GoogleConfig = GoogleConfig> impleme
   embed: Provider['embed'] = async (request, ctx, config?: TConfig) => {
     const run = this.prepare('embed', request, ctx, undefined, config, undefined, 'embedding');
     const inputs: EmbeddingInput[] = embeddingInputs(request);
-    const multimodal = !/embedding-0/.test(run.model.id);
+    const multimodal = !!googleOptions(this.infoOf(run)).embedding?.multimodal;
     if (!multimodal) embeddingTexts(request, run.model.id);
     const { taskType, title, ...extra } = Object.fromEntries(Object.entries(request.extra ?? {}).filter(([key]) => !PROVIDER_EXTRA.has(key))) as Record<string, any>;
     const prefix = multimodal && typeof taskType === 'string' ? GoogleProvider.TASK_PREFIXES[taskType] : undefined;
@@ -1526,7 +1556,7 @@ export class GoogleProvider<TConfig extends GoogleConfig = GoogleConfig> impleme
     if (!first) throw new GoogleError('A batch needs at least one request');
     const run = this.prepare('submit batch', first, ctx, undefined, { ...config, explicitCaching: false } as TConfig, undefined, 'chat');
     const inlined = await Promise.all(requests.map(async (request) => {
-      const sent = await prepareRequest(request, this.schemaModel(run), { speaks: this.supportedStrictFamilies });
+      const sent = await prepareRequest(request, this.schemaModel(run), this.planOptions());
       const params = await this.buildChatParams(sent, run);
       return { contents: params.contents, config: params.config };
     }));
