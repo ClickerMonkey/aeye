@@ -3,12 +3,29 @@
  * SDK sends, and the response the provider makes of the reply.
  */
 
+import { AI } from '@aeye/ai';
 import { a } from '@aeye/schema';
 import type { Request } from '@aeye/core';
 import { GEMINI_REASONING_FORMAT, SKIP_SIGNATURE } from '../convert';
 import { content, ctx, FakeFetch, info, provider } from './fake';
 
 const hello: Request = { messages: [{ role: 'user', content: 'Hello' }] };
+
+describe('parameters per model through the ai layer', () => {
+  it('sends only the sampling settings each model takes (measured 2026-11-29)', async () => {
+    const fake = new FakeFetch();
+    fake.fallback = content([{ text: 'ok' }]);
+    const google = provider(fake);
+    const ai = AI.with().providers({ google }).create({ models: [info('gemini-3.8-flash'), info('gemini-3.1-flash-lite'), info('gemini-2.5-flash')] });
+    const request: Request = { messages: [{ role: 'user', content: 'hi' }], temperature: 0.5, topP: 0.9, seed: 1, frequencyPenalty: 0.2, presencePenalty: 0.1 };
+    await ai.chat.get(request, { metadata: { model: 'gemini-3.8-flash' } } as any);
+    await ai.chat.get(request, { metadata: { model: 'gemini-3.1-flash-lite' } } as any);
+    await ai.chat.get(request, { metadata: { model: 'gemini-2.5-flash' } } as any);
+    expect(fake.body(0).generationConfig).toEqual({ seed: 1 });
+    expect(fake.body(1).generationConfig).toEqual({ temperature: 0.5, topP: 0.9, seed: 1 });
+    expect(fake.body(2).generationConfig).toEqual({ temperature: 0.5, topP: 0.9, seed: 1, frequencyPenalty: 0.2, presencePenalty: 0.1 });
+  });
+});
 
 describe('chat requests', () => {
   it('sends contents, the system instruction and generation settings to generateContent', async () => {

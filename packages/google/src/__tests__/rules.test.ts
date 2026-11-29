@@ -26,7 +26,8 @@ describe('model rules', () => {
   it('knows how each model thinks', () => {
     expect(thinkingStyle('gemini-2.5-pro')).toBe('budget');
     expect(thinkingStyle('gemini-3.8-flash')).toBe('level');
-    expect(thinkingStyle('gemma-4-31b-it')).toBe('none');
+    expect(thinkingStyle('gemma-4-31b-it')).toBe('level');
+    expect(thinkingStyle('gemma-3-27b-it')).toBe('none');
     expect(modelReasoningEfforts('gemini-4-neon')).toEqual(['low', 'medium', 'high', 'xhigh']);
     expect(modelReasoningEfforts('gemini-3.8-flash')).toEqual(['low', 'medium', 'high']);
     expect(modelReasoningEfforts('gemini-3.6-flash')).toEqual(['minimal', 'low', 'medium', 'high']);
@@ -56,7 +57,8 @@ describe('thinking config', () => {
     expect(toThinkingConfig('gemini-3.8-flash', { summary: 'auto' }, undefined)).toEqual({ includeThoughts: true });
     expect(toThinkingConfig('gemini-2.5-flash', { effort: 'high' }, undefined, 4000)).toEqual({ thinkingBudget: 3999, includeThoughts: true });
     expect(toThinkingConfig('gemini-2.5-flash-lite', { effort: 'minimal' }, undefined)).toEqual({ thinkingBudget: 512, includeThoughts: true });
-    expect(toThinkingConfig('gemma-4-31b-it', { effort: 'high' }, undefined)).toBeUndefined();
+    expect(toThinkingConfig('gemma-3-27b-it', { effort: 'high' }, undefined)).toBeUndefined();
+    expect(toThinkingConfig('gemma-4-31b-it', { effort: 'low' }, ['minimal', 'high'])).toEqual({ thinkingLevel: 'MINIMAL', includeThoughts: true });
     expect(toThinkingConfig('gemini-3.8-flash', undefined, undefined)).toBeUndefined();
   });
 });

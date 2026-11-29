@@ -15,11 +15,11 @@ const file = process.argv[2] ?? path.join(dir, fs.readdirSync(dir).filter(f => /
 const report = JSON.parse(fs.readFileSync(file, 'utf8'));
 const models = Object.entries<any>(report.models);
 const live = models.filter(([, m]) => m.available === true);
-const mark = (v: unknown) => v === 'accepted' ? '✓' : v === undefined ? '' : '✗';
+const mark = (v: unknown) => v === 'accepted' ? '✓' : v === undefined ? '' : /^(5\d\d|429) /.test(String(v)) ? '?' : '✗';
 const lines: string[] = [];
 
 lines.push(`# Gemini API measured support (${report.date})`, '');
-lines.push(`Measured live with \`npm run matrix\` (packages/google/scripts/matrix.ts) on ${report.date}: ${report.calls} calls, about $${report.spend.toFixed(2)} at list prices. ✓ accepted, ✗ refused with 400 (the reason is in the JSON next to this file). "Accepted" doesn't mean honored: the API documents temperature, topP and topK as silently ignored on Gemini 3.6 Flash and newer (https://aistudio.google.com/api-reference/generate-content).`, '');
+lines.push(`Measured live with \`npm run matrix\` (packages/google/scripts/matrix.ts) on ${report.date}: ${report.calls} calls, about $${report.spend.toFixed(2)} at list prices. ✓ accepted, ✗ refused with 400 (the reason is in the JSON next to this file), ? unanswered (the model was overloaded, 503, or rate limited, 429). "Accepted" doesn't mean honored: the API documents temperature, topP and topK as silently ignored on Gemini 3.6 Flash and newer (https://aistudio.google.com/api-reference/generate-content).`, '');
 
 const unavailable = models.filter(([, m]) => m.available !== true);
 if (unavailable.length) {
@@ -52,6 +52,18 @@ for (const [id, m] of live) {
   lines.push(`| \`${id}\` | ${caching} | ${m.countTokens} |`);
 }
 lines.push('');
+
+const media = models.filter(([, m]) => m.media);
+if (media.length) {
+  lines.push('## Image, speech and embedding models', '');
+  lines.push('One small call each: a 1K image, "Hello there." spoken in Kore, a text (and image) embedding at 256 dimensions.', '');
+  lines.push('| Model | Result |', '| --- | --- |');
+  for (const [id, m] of media) {
+    const { accepted, ...rest } = m.media;
+    lines.push(`| \`${id}\` | ${accepted === true ? `✓ ${Object.entries(rest).map(([k, v]) => `${k}: ${typeof v === 'object' ? JSON.stringify(v) : v}`).join(', ')}` : `✗ ${accepted}`} |`);
+  }
+  lines.push('', 'An image model answering with no image finished with `IMAGE_RECITATION` ("Unable to show the generated image"), which the provider reports as a `GoogleSafetyError` with the API\'s message.', '');
+}
 
 const cases = [...new Set(live.flatMap(([, m]) => Object.keys(m.schemas?.json?.output ?? {})))];
 if (cases.length) {

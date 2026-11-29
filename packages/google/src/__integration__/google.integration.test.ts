@@ -1,4 +1,7 @@
 /**
+ * @jest-environment ./src/__integration__/environment.cjs
+ */
+/**
  * Google Provider Integration Tests
  *
  * REAL calls to the Gemini API, kept short (small prompts, low output limits,

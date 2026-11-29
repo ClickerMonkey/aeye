@@ -22,7 +22,7 @@
     "build": "tsc",
     "test": "jest",
     "test:unit": "jest --testPathIgnorePatterns=__integration__",
-    "test:integration": "jest --testPathPattern=__integration__",
+    "test:integration": "jest --testPathPatterns=__integration__",
     "test:coverage": "jest --coverage --testPathIgnorePatterns=__integration__",
     "test:watch": "jest --watch",
     "clean": "rimraf dist tsconfig.tsbuildinfo",

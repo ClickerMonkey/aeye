@@ -10,38 +10,6 @@
 import type { ModelInfo } from '@aeye/ai';
 
 export const googleModels: ModelInfo[] = [{
-  id: 'gemini-2.5-computer-use-preview-10-2025',
-  provider: 'google',
-  name: 'Gemini 2.5 Computer Use Preview 10-2025',
-  contextWindow: 131072,
-  maxOutputTokens: 65536,
-  tier: 'experimental',
-  tokenizer: 'Gemini',
-  capabilities: new Set(['chat', 'streaming', 'vision', 'json', 'tools', 'toolsStrict', 'structured', 'files', 'videoInput', 'hearing', 'reasoning']),
-  supportedParameters: new Set(['maxTokens', 'stop', 'seed', 'responseFormat', 'temperature', 'topP', 'reason', 'structuredOutput', 'tools', 'toolChoice', 'toolsStrict']),
-  pricing: {},
-  reasoningEfforts: ['none', 'minimal', 'low', 'medium', 'high', 'max'],
-  retiresAt: '2026-07-28',
-  metadata: {
-    kind: "chat",
-    version: "Gemini 2.5 Computer Use Preview 10-2025",
-    description: "Gemini 2.5 Computer Use Preview 10-2025",
-    methods: [
-      "generateContent",
-      "countTokens"
-    ],
-    thinking: true,
-    thinkingStyle: "budget",
-    explicitCaching: false,
-    defaults: {
-      temperature: 1,
-      topP: 0.95,
-      topK: 64,
-      maxTemperature: 2
-    },
-    docs: "https://aistudio.google.com/docs/models/gemini-2.5-computer-use-preview-10-2025"
-  }
-}, {
   id: 'gemini-2.5-flash',
   provider: 'google',
   name: 'Gemini 2.5 Flash',
@@ -2006,7 +1974,7 @@ export const googleModels: ModelInfo[] = [{
       web_search: 0.014
     }
   },
-  reasoningEfforts: ['minimal', 'low', 'medium', 'high'],
+  reasoningEfforts: ['low', 'medium', 'high'],
   metadata: {
     kind: "chat",
     version: "Gemini Flash Latest",
@@ -2256,9 +2224,10 @@ export const googleModels: ModelInfo[] = [{
   maxOutputTokens: 32768,
   tier: 'efficient',
   tokenizer: 'Gemma',
-  capabilities: new Set(['chat', 'streaming', 'vision', 'json']),
-  supportedParameters: new Set(['maxTokens', 'stop', 'seed', 'responseFormat', 'temperature', 'topP']),
+  capabilities: new Set(['chat', 'streaming', 'vision', 'json', 'tools', 'structured', 'reasoning']),
+  supportedParameters: new Set(['maxTokens', 'stop', 'seed', 'responseFormat', 'temperature', 'topP', 'reason', 'structuredOutput', 'tools', 'toolChoice']),
   pricing: {},
+  reasoningEfforts: ['minimal', 'high'],
   metadata: {
     kind: "chat",
     version: "001",
@@ -2268,7 +2237,7 @@ export const googleModels: ModelInfo[] = [{
       "countTokens"
     ],
     thinking: true,
-    thinkingStyle: "none",
+    thinkingStyle: "level",
     explicitCaching: false,
     defaults: {
       temperature: 1,
@@ -2285,9 +2254,10 @@ export const googleModels: ModelInfo[] = [{
   maxOutputTokens: 32768,
   tier: 'efficient',
   tokenizer: 'Gemma',
-  capabilities: new Set(['chat', 'streaming', 'vision', 'json']),
-  supportedParameters: new Set(['maxTokens', 'stop', 'seed', 'responseFormat', 'temperature', 'topP']),
+  capabilities: new Set(['chat', 'streaming', 'vision', 'json', 'tools', 'structured', 'reasoning']),
+  supportedParameters: new Set(['maxTokens', 'stop', 'seed', 'responseFormat', 'temperature', 'topP', 'reason', 'structuredOutput', 'tools', 'toolChoice']),
   pricing: {},
+  reasoningEfforts: ['minimal', 'high'],
   metadata: {
     kind: "chat",
     version: "001",
@@ -2297,7 +2267,7 @@ export const googleModels: ModelInfo[] = [{
       "countTokens"
     ],
     thinking: true,
-    thinkingStyle: "none",
+    thinkingStyle: "level",
     explicitCaching: false,
     defaults: {
       temperature: 1,

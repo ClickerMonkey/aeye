@@ -47,7 +47,8 @@ export function modelKind(id: string): GoogleModelKind {
   if (/-tts\b/.test(m)) return 'tts';
   if (/transcribe/.test(m)) return /live/.test(m) ? 'other' : 'transcribe';
   if (/-image\b|-image-|nano-banana/.test(m)) return 'image';
-  if (/live|native-audio|lyria|genie|veo|omni|antigravity|deep-research|^aqa|translate|streaming/.test(m)) return 'other';
+  // Live, music, video and agent models, and computer use ("This model requires the use of the Computer Use tool", measured 2026-11-29)
+  if (/live|native-audio|lyria|genie|veo|omni|antigravity|deep-research|^aqa|translate|streaming|computer-use/.test(m)) return 'other';
   if (/^(gemini|gemma|learnlm)/.test(m)) return 'chat';
   return 'other';
 }
@@ -85,7 +86,8 @@ export function thinkingStyle(id: string, thinks = true): ThinkingStyle {
   const m = bareModelId(id);
   const kind = modelKind(m);
   if (!thinks || (kind !== 'chat' && kind !== 'image')) return 'none';
-  if (/^gemma/.test(m)) return 'none';
+  // Gemma 4 takes MINIMAL and HIGH thinking levels (measured 2026-11-29)
+  if (/^gemma/.test(m)) return /^gemma-[4-9]/.test(m) ? 'level' : 'none';
   if (/robotics-er-1/.test(m)) return 'budget';
   if (/robotics-er-2/.test(m)) return 'level';
   const version = geminiVersion(m);
@@ -95,13 +97,15 @@ export function thinkingStyle(id: string, thinks = true): ThinkingStyle {
 
 /**
  * Thinking levels each model accepts, lowest first (/docs/thinking
- * "Thinking levels"), by id pattern; first match wins.
+ * "Thinking levels", and the levels each model refused live on 2026-11-29:
+ * `gemini-flash-latest` refuses MINIMAL like 3.8 Flash), by id pattern;
+ * first match wins.
  */
 const THINKING_LEVELS: Array<[RegExp, ReasoningEffort[]]> = [
   [/gemini-4-(neon|hydrogen)/, ['low', 'medium', 'high', 'xhigh']],
   [/gemini-4-/, ['low', 'medium', 'high']],
-  [/gemini-3\.[78]-flash/, ['low', 'medium', 'high']],
-  [/gemini-3\.1-flash-lite-image|gemini-3\.1-flash-image|nano-banana/, ['minimal', 'high']],
+  [/gemini-3\.[78]-flash|gemini-flash-latest/, ['low', 'medium', 'high']],
+  [/gemini-3\.1-flash-lite-image|gemini-3\.1-flash-image|nano-banana|^gemma/, ['minimal', 'high']],
   [/gemini-3-pro-image/, ['high']],
   [/gemini-3(\.\d)?-pro/, ['low', 'medium', 'high']],
   [/gemini-3[.\d]*-flash|robotics-er-2|flash(-lite)?-latest/, ['minimal', 'low', 'medium', 'high']],
@@ -199,6 +203,9 @@ export function modelCapabilities(id: string, thinks = true): Set<ModelCapabilit
     case 'chat': {
       caps.add('chat').add('streaming').add('vision').add('json');
       if (/^gemma/.test(m)) {
+        // Gemma takes function declarations and response schemas (measured 2026-11-29), without VALIDATED-grade adherence
+        caps.add('tools').add('structured');
+        if (thinkingStyle(m, thinks) !== 'none') caps.add('reasoning');
         break;
       }
       caps.add('tools').add('toolsStrict').add('structured').add('files').add('videoInput').add('hearing');
@@ -242,7 +249,8 @@ export function modelParameters(id: string, thinks = true): Set<ModelParameter> 
     if (acceptsSampling(m)) params.add('temperature').add('topP');
     if (acceptsPenalties(m)) params.add('frequencyPenalty').add('presencePenalty');
     if (thinkingStyle(m, thinks) !== 'none') params.add('reason');
-    if (kind === 'chat' && !/^gemma/.test(m)) params.add('structuredOutput').add('tools').add('toolChoice').add('toolsStrict');
+    if (kind === 'chat') params.add('structuredOutput').add('tools').add('toolChoice');
+    if (kind === 'chat' && !/^gemma/.test(m)) params.add('toolsStrict');
     if (kind === 'image') params.add('structuredOutput').add('imageMultiple');
     if (acceptsServiceTier(m)) params.add('serviceTier');
   } else if (kind === 'embedding') {

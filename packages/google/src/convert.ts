@@ -398,6 +398,8 @@ export class ResponseState {
   grounding?: Candidate;
   /** Finish reason, when one came */
   finish?: string;
+  /** Why it finished, in words, when the API said */
+  finishMessage?: string;
   /** Whether a tool was called */
   calledTools = false;
   /** Blocked prompt, when it was */
@@ -457,6 +459,7 @@ export function responseChunks(response: GenerateContentResponse, state: Respons
   const candidate = response.candidates?.[0];
   if (!candidate) return chunks;
   if (candidate.finishReason) state.finish = candidate.finishReason;
+  if (candidate.finishMessage) state.finishMessage = candidate.finishMessage;
   if (candidate.groundingMetadata || candidate.urlContextMetadata) state.grounding = candidate;
 
   const parts = candidate.content?.parts ?? [];
@@ -519,7 +522,7 @@ export function endChunk(state: ResponseState, parts: Part[] = []): Chunk {
   const finishReason = toFinishReason(state.finish, state.calledTools);
   return {
     finishReason,
-    refusal: finishReason === 'content_filter' ? `The response was blocked (${state.finish})` : undefined,
+    refusal: finishReason === 'content_filter' ? `The response was blocked (${state.finish})${state.finishMessage ? `: ${state.finishMessage}` : ''}` : undefined,
     usage: merged,
     citations: toCitations(state.grounding?.groundingMetadata, state.text),
     serviceTier: state.serviceTier,

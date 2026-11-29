@@ -28,7 +28,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const args = Object.fromEntries(process.argv.slice(2).map(arg => arg.replace(/^--/, '').split('=')) as [string, string][]);
 const key = process.env.GEMINI_API_KEY ?? process.env.GOOGLE_API_KEY;
 const budget = Number(args.budget ?? 5);
-const phases = new Set((args.phases ?? 'params,thinking,tools,caching,schemas').split(','));
+const phases = new Set((args.phases ?? 'params,thinking,tools,caching,schemas,media').split(','));
 const outDir = path.resolve(args.out ?? path.join(__dirname, '../docs/measured'));
 const today = new Date().toISOString().slice(0, 10);
 
@@ -53,8 +53,11 @@ function cost(model: string, usage: any): number {
   const info = googleModels.find(m => m.id === model);
   const p = info?.pricing ?? {};
   const input = (usage?.promptTokenCount ?? 0) + (usage?.toolUsePromptTokenCount ?? 0);
-  const output = (usage?.candidatesTokenCount ?? 0) + (usage?.thoughtsTokenCount ?? 0);
-  return (input * (p.text?.input ?? 2) + output * (p.text?.output ?? 15)) / 1e6;
+  const of = (name: string) => (usage?.candidatesTokensDetails ?? []).filter((d: any) => d.modality === name).reduce((s: number, d: any) => s + (d.tokenCount ?? 0), 0);
+  const image = of('IMAGE');
+  const audio = of('AUDIO');
+  const output = (usage?.candidatesTokenCount ?? 0) - image - audio + (usage?.thoughtsTokenCount ?? 0);
+  return (input * (p.text?.input ?? p.embeddings?.cost ?? 2) + output * (p.text?.output ?? 15) + image * (p.image?.tokens ?? 120) + audio * (p.audio?.output ?? 20)) / 1e6;
 }
 
 /**
@@ -139,7 +142,8 @@ async function culprits(model: string, units: Unit[], found: Map<string, string>
   if (!units.length) return;
   const result = await post(model, 'generateContent', combine(units));
   if (result.status === 200) return;
-  if (result.status !== 400) {
+  // A 503 that outlasts the retries may come from one setting (Flex sheds load first), so it's bisected too
+  if (result.status !== 400 && (result.status !== 503 || units.length === 1)) {
     for (const unit of units) found.set(unit.name, `${result.status} ${short(result.message)}`);
     return;
   }
@@ -344,10 +348,57 @@ async function listChatModels(): Promise<string[]> {
     .map(m => bareModelId(m.name));
 }
 
+/**
+ * The image, speech and embedding models the API lists.
+ */
+async function listMediaModels(): Promise<string[]> {
+  const response = await fetch(`${API}/models?pageSize=1000`, { headers: { 'x-goog-api-key': key! } });
+  const json = await response.json() as { models: any[] };
+  return json.models.filter(m => isUsableModel(m) && ['image', 'tts', 'embedding'].includes(modelKind(m.name))).map(m => bareModelId(m.name));
+}
+
+/**
+ * One small call per media model: a 1K image, a two-word utterance, or a
+ * short embedding at a reduced size, recording what came back.
+ */
+async function mediaProbe(model: string): Promise<Record<string, unknown>> {
+  const kind = modelKind(model);
+  if (kind === 'image') {
+    const imageConfig = /gemini-2/.test(model) ? { aspectRatio: '1:1' } : { aspectRatio: '1:1', imageSize: '1K' };
+    const result = await post(model, 'generateContent', { ...say('A flat blue circle icon on white.'), generationConfig: { responseModalities: ['IMAGE'], imageConfig } });
+    if (result.status !== 200) return { accepted: `${result.status} ${short(result.message)}` };
+    const parts = result.body.candidates?.[0]?.content?.parts ?? [];
+    const image = parts.find((p: any) => p.inlineData && !p.thought)?.inlineData;
+    return { accepted: true, imageConfig, mimeType: image?.mimeType, imageTokens: result.body.usageMetadata?.candidatesTokensDetails?.find((d: any) => d.modality === 'IMAGE')?.tokenCount, thoughtImages: parts.filter((p: any) => p.inlineData && p.thought).length };
+  }
+  if (kind === 'tts') {
+    const modern = /3\.8/.test(model);
+    const result = await post(model, 'generateContent', {
+      contents: [{ role: 'user', parts: [{ text: 'Hello there.', ...(modern ? { speechMetadata: { style: 'cheerful' } } : {}) }] }],
+      generationConfig: { responseModalities: ['AUDIO'], speechConfig: { voiceConfig: modern ? { voice: 'Kore' } : { prebuiltVoiceConfig: { voiceName: 'Kore' } } } },
+    });
+    if (result.status !== 200) return { accepted: `${result.status} ${short(result.message)}` };
+    const audio = result.body.candidates?.[0]?.content?.parts?.find((p: any) => p.inlineData)?.inlineData;
+    return { accepted: true, speechMetadata: modern, mimeType: audio?.mimeType, bytes: audio?.data ? Math.floor(audio.data.length * 3 / 4) : 0 };
+  }
+  const multimodal = !/embedding-0/.test(model);
+  const result = await post(model, 'batchEmbedContents', {
+    requests: [
+      { model: `models/${model}`, content: { parts: [{ text: 'hello world' }] }, outputDimensionality: 256, ...(multimodal ? {} : { taskType: 'SEMANTIC_SIMILARITY' }) },
+      ...(multimodal ? [{ model: `models/${model}`, content: { parts: [{ inlineData: { mimeType: 'image/png', data: TINY_PNG } }] }, outputDimensionality: 256 }] : []),
+    ],
+  });
+  if (result.status !== 200) return { accepted: `${result.status} ${short(result.message)}` };
+  return { accepted: true, vectors: result.body.embeddings?.length, dimensions: result.body.embeddings?.[0]?.values?.length, image: multimodal };
+}
+
 async function main() {
   if (!key) throw new Error('GEMINI_API_KEY (or GOOGLE_API_KEY) is required');
   const listed = await listChatModels();
-  const models = args.models ? args.models.split(',') : listed.filter(m => modelKind(m) === 'chat');
+  const chosen = args.models?.split(',');
+  const chatPhases = ['params', 'thinking', 'tools', 'caching', 'schemas'].some(p => phases.has(p));
+  const models = chatPhases ? (chosen ?? listed).filter(m => modelKind(m) === 'chat') : [];
+  const media = phases.has('media') ? chosen?.filter(m => ['image', 'tts', 'embedding'].includes(modelKind(m))) ?? await listMediaModels() : [];
   const file = path.join(outDir, `gemini-${today}.json`);
   // A run over some models adds to the day's report, and its spend counts toward the budget
   const previous = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : undefined;
@@ -361,6 +412,7 @@ async function main() {
 
   for (const model of models) {
     const entry: Record<string, any> = (report.models[model] = { ...report.models[model] });
+    delete entry.error;
     console.log(`\n== ${model}`);
     try {
       const base = await post(model, 'generateContent', combine([]));
@@ -426,6 +478,19 @@ async function main() {
       if (/Budget/.test(entry.error)) break;
     } finally {
       console.log(`  spend so far $${spend.toFixed(4)} in ${calls} calls`);
+      save();
+    }
+  }
+  for (const model of media) {
+    console.log(`\n== ${model}`);
+    try {
+      report.models[model] = { ...report.models[model], available: true, media: await mediaProbe(model) };
+      console.log('  media:', JSON.stringify(report.models[model].media));
+    } catch (e) {
+      report.models[model] = { ...report.models[model], error: (e as Error).message };
+      console.log('  error:', (e as Error).message);
+      if (/Budget/.test((e as Error).message)) break;
+    } finally {
       save();
     }
   }
