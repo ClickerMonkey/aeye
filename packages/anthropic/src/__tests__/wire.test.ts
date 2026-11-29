@@ -8,9 +8,9 @@
 
 import type { ModelInfo, Request } from '@aeye/ai';
 import { a } from '@aeye/schema';
-import { anthropicModels } from '../../../models/src/models/anthropic';
-import { ANTHROPIC_MODEL_DEFAULTS, type AnthropicApiVersion, traitsOf } from '../models';
-import { ctx, fakeProvider, message } from './fake';
+import { anthropicModels } from '../../../models/src/models/anthropic.js';
+import { ANTHROPIC_MODEL_DEFAULTS, type AnthropicApiVersion, traitsOf } from '../models.js';
+import { ctx, fakeProvider, message } from './fake.js';
 
 const tools = [
   { name: 'record', description: 'Records a word.', parameters: a.object({ word: a.string() }).bind() },

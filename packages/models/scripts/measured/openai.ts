@@ -40,8 +40,8 @@ import * as path from 'path';
 import { fileURLToPath } from 'url';
 import type { ModelCapability, ModelParameter } from '@aeye/ai';
 import type { ReasoningEffort, ServiceTier } from '@aeye/core';
-import type { ModelPatch } from '../../overrides/types';
-import type { Measurement } from '../measured';
+import type { ModelPatch } from '../../overrides/types.js';
+import type { Measurement } from '../measured.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const LIVE = path.join(__dirname, '../../../openai/live');

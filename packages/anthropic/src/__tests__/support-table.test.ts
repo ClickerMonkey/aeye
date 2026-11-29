@@ -12,9 +12,9 @@ import type { ModelInfo, Request } from '@aeye/ai';
 import { a } from '@aeye/schema';
 import fs from 'node:fs';
 import path from 'node:path';
-import { anthropicModels } from '../../../models/src/models/anthropic';
-import { findModel, type AnthropicApiVersion } from '../models';
-import { ctx, fakeProvider, message } from './fake';
+import { anthropicModels } from '../../../models/src/models/anthropic.js';
+import { findModel, type AnthropicApiVersion } from '../models.js';
+import { ctx, fakeProvider, message } from './fake.js';
 
 interface Probe { model: string; probe: string; ok: boolean; status?: number }
 const table = JSON.parse(fs.readFileSync(path.join(__dirname, '../../live/params.json'), 'utf8')) as { models: string[]; results: Probe[] };

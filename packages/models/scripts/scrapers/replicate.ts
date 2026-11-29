@@ -14,7 +14,7 @@ import Replicate from 'replicate';
 import ts from 'typescript';
 import * as url from 'url';
 import { a } from '@aeye/core';
-import { writeScraped } from '../scraped';
+import { writeScraped } from '../scraped.js';
 import { exec, spawn } from 'child_process';
 
 const __filename = url.fileURLToPath(import.meta.url);

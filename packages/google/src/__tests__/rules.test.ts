@@ -2,11 +2,11 @@
  * The model data (from @aeye/models), conversions and helpers on their own.
  */
 
-import { charIndex, toFinishReason, toThinkingConfig, toUsage } from '../convert';
-import { captions, imageSize, nearestAspectRatio, pcmToWav, wavToPcm } from '../media';
-import { defaultGoogleModel, googleOptions, toModelInfo } from '../models';
-import { calculateBackoff, errorDetails, isRetryableError, retryDelaySeconds, toGoogleError } from '../retry';
-import { googleModels, info } from './fake';
+import { charIndex, toFinishReason, toThinkingConfig, toUsage } from '../convert.js';
+import { captions, imageSize, nearestAspectRatio, pcmToWav, wavToPcm } from '../media.js';
+import { defaultGoogleModel, googleOptions, toModelInfo } from '../models.js';
+import { calculateBackoff, errorDetails, isRetryableError, retryDelaySeconds, toGoogleError } from '../retry.js';
+import { googleModels, info } from './fake.js';
 
 const kind = (id: string) => googleOptions(info(id)).kind;
 const params = (id: string) => [...info(id).supportedParameters!];

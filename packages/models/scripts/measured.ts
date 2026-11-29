@@ -15,9 +15,9 @@
 import * as fs from 'fs/promises';
 import * as path from 'path';
 import { fileURLToPath, pathToFileURL } from 'url';
-import { stringify } from './codegen';
-import { generate } from './generate';
-import type { ModelPatch } from '../overrides/types';
+import { stringify } from './codegen.js';
+import { generate } from './generate.js';
+import type { ModelPatch } from '../overrides/types.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 

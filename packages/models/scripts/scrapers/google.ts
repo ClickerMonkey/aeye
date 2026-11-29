@@ -27,9 +27,9 @@ import { fileURLToPath } from 'url';
 import type { ModelCapability, ModelInfo, ModelParameter, ModelPricing } from '@aeye/ai';
 import type { ReasoningEffort } from '@aeye/core';
 import type { GoogleModelKind, GoogleModelOptions } from '@aeye/google';
-import { amount, fetchMarkdown, isoDate, reasoningEfforts } from './docs';
-import { writeScraped } from '../scraped';
-import { overrides as googleOverrides } from '../../overrides/google';
+import { amount, fetchMarkdown, isoDate, reasoningEfforts } from './docs.js';
+import { writeScraped } from '../scraped.js';
+import { overrides as googleOverrides } from '../../overrides/google.js';
 import * as fs from 'fs/promises';
 
 const API = 'https://generativelanguage.googleapis.com/v1beta';

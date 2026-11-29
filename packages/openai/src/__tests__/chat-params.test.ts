@@ -3,7 +3,7 @@
  */
 
 import { AI, type AIContextAny, type Request } from '@aeye/ai';
-import { OpenAIProvider } from '../openai';
+import { OpenAIProvider } from '../openai.js';
 
 const mockCreate = jest.fn();
 jest.mock('openai', () => jest.fn().mockImplementation(() => ({

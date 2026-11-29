@@ -27,8 +27,8 @@ import type {
   ModelParameter,
   ModelHandlerFor,
   SelectedModelFor
-} from '../types';
-import { GetAPI } from './get';
+} from '../types.js';
+import { GetAPI } from './get.js';
 
 /**
  * Images sent to a model that embeds text only.

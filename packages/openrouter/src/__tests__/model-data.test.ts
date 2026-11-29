@@ -12,7 +12,7 @@ import type { ToolDefinition } from '@aeye/core';
 
 // Loaded at run time so the package build doesn't compile @aeye/models' sources
 const { openrouterModels } = require('../../../models/src/models/openrouter') as { openrouterModels: ModelInfo[] };
-import { OpenRouterProvider } from '../openrouter';
+import { OpenRouterProvider } from '../openrouter.js';
 
 let mockOpenAI: any;
 jest.mock('openai', () => jest.fn().mockImplementation(() => mockOpenAI));

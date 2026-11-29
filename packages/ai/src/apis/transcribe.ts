@@ -5,7 +5,7 @@
  */
 
 import { ModelInput } from '@aeye/core';
-import type { AI } from '../ai';
+import type { AI } from '../ai.js';
 import type {
   AIBaseTypes,
   AIContext,
@@ -17,8 +17,8 @@ import type {
   TranscriptionRequest,
   TranscriptionResponse,
   Usage
-} from '../types';
-import { BaseAPI } from './base';
+} from '../types.js';
+import { BaseAPI } from './base.js';
 
 export class TranscribeAPI<T extends AIBaseTypes> extends BaseAPI<
   T,

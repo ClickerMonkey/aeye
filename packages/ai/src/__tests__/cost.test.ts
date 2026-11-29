@@ -5,9 +5,9 @@
  * reasoning tokens, per-call hosted tools, and per-image outputs.
  */
 
-import { AI } from '../ai';
-import type { ModelInfo } from '../types';
-import { createMockProvider } from './mocks/provider.mock';
+import { AI } from '../ai.js';
+import type { ModelInfo } from '../types.js';
+import { createMockProvider } from './mocks/provider.mock.js';
 
 const ai = AI.with().providers({ mock: createMockProvider() }).create({});
 

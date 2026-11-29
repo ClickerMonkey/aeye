@@ -6,9 +6,9 @@
  */
 
 import { getModel } from '@aeye/core';
-import { OpenAIProvider } from '../openai';
+import { OpenAIProvider } from '../openai.js';
 import type { Request, ImageGenerationRequest, TranscriptionRequest, SpeechRequest, EmbeddingRequest } from '@aeye/ai';
-import { getAPIKey, skipIfNoAPIKey } from './setup';
+import { getAPIKey, skipIfNoAPIKey } from './setup.js';
 
 const describeIntegration = skipIfNoAPIKey();
 

@@ -17,9 +17,9 @@ import {
   type ModelCapability,
   type ModelInfo,
 } from '@aeye/ai';
-import { awsModelOptions, type AWSEmbeddingFamily } from './models';
+import { awsModelOptions, type AWSEmbeddingFamily } from './models.js';
 
-export type { AWSEmbeddingFamily } from './models';
+export type { AWSEmbeddingFamily } from './models.js';
 
 /**
  * Most texts one Cohere Embed call takes.

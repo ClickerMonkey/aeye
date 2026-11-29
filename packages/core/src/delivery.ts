@@ -1,6 +1,6 @@
-import { SchemaRejectedError } from './errors';
-import { outputInstructions, planRequest, requestPlan, withSystemText } from './schema';
-import type { Message, Request, ResponseFormat, SchemaDelivery, SchemaFallback, SchemaTarget } from './types';
+import { SchemaRejectedError } from './errors.js';
+import { outputInstructions, planRequest, requestPlan, withSystemText } from './schema.js';
+import type { Message, Request, ResponseFormat, SchemaDelivery, SchemaFallback, SchemaTarget } from './types.js';
 
 /**
  * The output schema when it goes on the wire as structured output, rather

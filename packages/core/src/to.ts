@@ -3,7 +3,7 @@ import fs from 'fs';
 import path from 'path';
 import { Readable } from 'stream';
 import url from 'url';
-import { Resource } from './types';
+import { Resource } from './types.js';
 
 
 function hasUrl(x: any): x is { url(): string } {

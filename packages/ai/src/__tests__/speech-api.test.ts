@@ -5,9 +5,9 @@
  */
 
 import { models } from '@aeye/models';
-import { AI } from '../ai';
-import { createMockProvider } from './mocks/provider.mock';
-import type { SpeechRequest, TranscriptionRequest } from '../types';
+import { AI } from '../ai.js';
+import { createMockProvider } from './mocks/provider.mock.js';
+import type { SpeechRequest, TranscriptionRequest } from '../types.js';
 
 describe('Speech API', () => {
   describe('Text-to-Speech', () => {

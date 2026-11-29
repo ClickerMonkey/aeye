@@ -5,7 +5,7 @@
  */
 
 import { AI, type AIContextAny } from '@aeye/ai';
-import { AnthropicProvider, type AnthropicConfig } from '../anthropic';
+import { AnthropicProvider, type AnthropicConfig } from '../anthropic.js';
 
 export interface SentRequest {
   url: string;

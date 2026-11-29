@@ -8,14 +8,10 @@
   "exports": {
     ".": {
       "browser": {
-        "import": "./dist/browser.js",
-        "types": "./dist/browser.d.ts"
+        "types": "./dist/browser.d.ts",
+        "default": "./dist/browser.js"
       },
       "import": {
-        "types": "./dist/index.d.ts",
-        "default": "./dist/index.js"
-      },
-      "require": {
         "types": "./dist/index.d.ts",
         "default": "./dist/index.js"
       },

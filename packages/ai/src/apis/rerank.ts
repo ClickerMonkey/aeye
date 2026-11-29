@@ -19,8 +19,8 @@ import type {
   RerankRequest,
   RerankResponse,
   SelectedModelFor
-} from '../types';
-import { GetAPI } from './get';
+} from '../types.js';
+import { GetAPI } from './get.js';
 
 export class RerankAPI<T extends AIBaseTypes> extends GetAPI<T, RerankRequest, RerankResponse> {
   protected getRequiredCapabilities(provided: ModelCapability[]): ModelCapability[] {

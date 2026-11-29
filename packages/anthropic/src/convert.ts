@@ -30,8 +30,8 @@ import {
   type Usage,
 } from '@aeye/core';
 import type Anthropic from '@anthropic-ai/sdk';
-import type { AnthropicExtraPricing, ClaudeModelTraits } from './models';
-import { ProviderError } from './types';
+import type { AnthropicExtraPricing, ClaudeModelTraits } from './models.js';
+import { ProviderError } from './types.js';
 
 type ContentBlockParam = Anthropic.Messages.ContentBlockParam;
 type TextBlockParam = Anthropic.Messages.TextBlockParam;

@@ -5,9 +5,9 @@
  */
 
 import { a } from '@aeye/schema';
-import { describeTool, forcesTool, Tool, withAllowedTools } from '../tool';
-import { planRequest, TEXT_TOOL_SCHEMA } from '../schema';
-import type { Context, Request, ToolTextFormat } from '../types';
+import { describeTool, forcesTool, Tool, withAllowedTools } from '../tool.js';
+import { planRequest, TEXT_TOOL_SCHEMA } from '../schema.js';
+import type { Context, Request, ToolTextFormat } from '../types.js';
 
 // ---- Type-level assertion helpers -----------------------------------------
 type Equal<A, B> =

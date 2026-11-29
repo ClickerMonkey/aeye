@@ -8,9 +8,9 @@
  */
 import { expectTypeOf } from 'expect-type';
 import { a } from '@aeye/schema';
-import { Prompt } from '../prompt';
-import { Tool } from '../tool';
-import type { Context } from '../types';
+import { Prompt } from '../prompt.js';
+import { Tool } from '../tool.js';
+import type { Context } from '../types.js';
 
 type Ctx = { tenant: string; categories: string[] };
 

@@ -5,9 +5,9 @@
  * (packages/schema/src/__tests__/corpus/core-tools.ts).
  */
 import { a, type SchemaOf } from '@aeye/schema';
-import { Prompt } from '../prompt';
-import type { Context } from '../types';
-import { MODELS, plannedExecutor, type PlannedTurn, type Sent } from './mocks/planned';
+import { Prompt } from '../prompt.js';
+import type { Context } from '../types.js';
+import { MODELS, plannedExecutor, type PlannedTurn, type Sent } from './mocks/planned.js';
 
 // corpus: core:README.md:56 — the summarizer's output.
 const SummaryOutput = a.object({
@@ -216,7 +216,7 @@ describe('{{encode}} in the prompt content writes the output in the model shape'
   });
 
   it('{{encode x tool="name"}} picks a tool of the request', async () => {
-    const { Tool } = await import('../tool');
+    const { Tool } = await import('../tool.js');
     const search = new Tool({ name: 'search', description: 's', schema: a.object({ filters: a.record(a.string()) }), call: () => 'ok' });
     const p = new Prompt({ name: 'p', description: 'p', content: 'Search like {{encode q tool="search"}}', input: () => ({ q: { filters: { lang: 'en' } } }), tools: [search] });
     const { sent } = await run(p, MODELS.gpt, [{ content: 'done' }]);

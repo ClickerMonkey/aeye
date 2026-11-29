@@ -3,7 +3,7 @@
  * A fake HTTP handler records each request and answers with a recorded Converse response, so no AWS call is made.
  */
 import { Readable } from 'node:stream';
-import { AWSBedrockProvider, type AWSBedrockConfig } from '../aws';
+import { AWSBedrockProvider, type AWSBedrockConfig } from '../aws.js';
 
 /** A recorded Converse response. */
 const CONVERSE_REPLY = {

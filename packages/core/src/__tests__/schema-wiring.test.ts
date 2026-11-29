@@ -15,10 +15,10 @@
  */
 
 import { a } from '@aeye/schema';
-import { planRequest, prepareRequest, sentOutput, sentTools } from '../schema';
-import { Tool } from '../tool';
-import { Prompt } from '../prompt';
-import type { Chunk, Context, Request, Response } from '../types';
+import { planRequest, prepareRequest, sentOutput, sentTools } from '../schema.js';
+import { Tool } from '../tool.js';
+import { Prompt } from '../prompt.js';
+import type { Chunk, Context, Request, Response } from '../types.js';
 
 const OPENAI_STRICT_MODEL = { id: 'gpt-4o', provider: 'openai', schema: { base: 'openai' }, capabilities: ['toolsStrict', 'structured'] };
 

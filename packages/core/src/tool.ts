@@ -1,9 +1,9 @@
 import Handlebars from 'handlebars';
 import { SchemaParseError, type DecodedCall, type Encoder, type ErrorFormatInput, type RequestEntry } from '@aeye/schema';
-import { NO_CLAIMS, ToolClaims } from './claims';
-import { Fn, resolveFn } from './common';
-import { planRequest, renderTemplate, schemaSource, trackedEncoder, type RequestPlan, type TemplateTrack, type ToolSchema } from './schema';
-import { Component, ComponentCompatible, Context, OptionalParams, Request, SchemaDelivery, ToolChoice, ToolDefinition, ToolTextFormat, Tuple } from './types';
+import { NO_CLAIMS, ToolClaims } from './claims.js';
+import { Fn, resolveFn } from './common.js';
+import { planRequest, renderTemplate, schemaSource, trackedEncoder, type RequestPlan, type TemplateTrack, type ToolSchema } from './schema.js';
+import { Component, ComponentCompatible, Context, OptionalParams, Request, SchemaDelivery, ToolChoice, ToolDefinition, ToolTextFormat, Tuple } from './types.js';
     
 /**
  * A tool's description for providers that send a free-text tool as an

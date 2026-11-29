@@ -17,9 +17,9 @@ import {
   OPENAI_STRICT,
   registerProfile,
 } from '@aeye/schema';
-import { ModelRegistry, resolveStrictFormat } from '../registry';
-import type { ModelInfo, ModelOverride } from '../types';
-import { createMockProvider } from './mocks/provider.mock';
+import { ModelRegistry, resolveStrictFormat } from '../registry.js';
+import type { ModelInfo, ModelOverride } from '../types.js';
+import { createMockProvider } from './mocks/provider.mock.js';
 
 function makeMockModel(provider: string, id: string, overrides: Partial<ModelInfo> = {}): ModelInfo {
   return {

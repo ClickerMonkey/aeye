@@ -7,9 +7,9 @@
 
 import type { Request } from '@aeye/ai';
 import { a } from '@aeye/schema';
-import { openaiModels } from '../../../models/src/models/openai';
-import { OpenAIProvider } from '../openai';
-import { getAPIKey, skipIfNoAPIKey } from './setup';
+import { openaiModels } from '../../../models/src/models/openai.js';
+import { OpenAIProvider } from '../openai.js';
+import { getAPIKey, skipIfNoAPIKey } from './setup.js';
 
 const describeLive = skipIfNoAPIKey();
 const info = (id: string) => openaiModels.find(m => m.id === id)!;

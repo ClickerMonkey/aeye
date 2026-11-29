@@ -9,9 +9,9 @@ import type { ModelInfo } from '@aeye/ai';
 import type { Request } from '@aeye/core';
 import { BedrockRuntimeClient, ConverseCommand } from '@aws-sdk/client-bedrock-runtime';
 import { a } from '@aeye/schema';
-import { awsModels } from '../../../models/src/models/aws';
-import { AWSBedrockProvider } from '../aws';
-import { awsModelOptions } from '../models';
+import { awsModels } from '../../../models/src/models/aws.js';
+import { AWSBedrockProvider } from '../aws.js';
+import { awsModelOptions } from '../models.js';
 
 const provider = () => new AWSBedrockProvider({ region: 'us-east-1', credentials: { accessKeyId: 'k', secretAccessKey: 's' } });
 

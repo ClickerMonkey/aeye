@@ -13,7 +13,7 @@
  *   packages/anthropic/live; don't edit by hand.
  */
 
-import type { ProviderOverrides } from './types';
+import type { ProviderOverrides } from './types.js';
 
 export const overrides: ProviderOverrides = {
   provider: 'anthropic',

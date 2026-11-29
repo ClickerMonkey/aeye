@@ -5,7 +5,7 @@
  */
 
 import type { Usage } from '@aeye/core';
-import type { AI } from '../ai';
+import type { AI } from '../ai.js';
 import type {
   AIBaseTypes,
   AIContext,
@@ -15,8 +15,8 @@ import type {
   SelectedModelFor,
   SpeechRequest,
   SpeechResponse
-} from '../types';
-import { BaseAPI } from './base';
+} from '../types.js';
+import { BaseAPI } from './base.js';
 
 export class SpeechAPI<T extends AIBaseTypes> extends BaseAPI<
   T,

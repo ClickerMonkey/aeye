@@ -6,9 +6,9 @@
  */
 
 import { models } from '@aeye/models';
-import { AI } from '../ai';
-import { createMockProvider } from './mocks/provider.mock';
-import type { ModelInfo } from '../types';
+import { AI } from '../ai.js';
+import { createMockProvider } from './mocks/provider.mock.js';
+import type { ModelInfo } from '../types.js';
 
 describe('AI Class', () => {
   describe('Initialization', () => {

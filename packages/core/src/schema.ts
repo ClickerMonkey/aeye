@@ -46,7 +46,7 @@ import {
   type RequestItem,
   type RequestOptions,
 } from '@aeye/schema';
-import type { Message, Request, ResponseFormat, ToolDefinition } from './types';
+import type { Message, Request, ResponseFormat, ToolDefinition } from './types.js';
 
 export {
   a,

@@ -18,7 +18,7 @@
  *   strict schema limits (docs/plans/openai-measured-2026-11.md).
  */
 
-import type { ProviderOverrides } from './types';
+import type { ProviderOverrides } from './types.js';
 
 const strictTools = { capabilities: { add: ['toolsStrict' as const] } };
 

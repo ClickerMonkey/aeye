@@ -1,11 +1,14 @@
 {
   "extends": "../../tsconfig.base.json",
   "compilerOptions": {
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
     "outDir": "./dist",
     "rootDir": "./src",
     "types": ["node", "jest"]
   },
   "include": ["src/**/*"],
+  "exclude": ["src/**/__tests__", "src/**/*.test.ts", "src/**/__integration__"],
   "references": [
     { "path": "../ai" },
     { "path": "../openai" }

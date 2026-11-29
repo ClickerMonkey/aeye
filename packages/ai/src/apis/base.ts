@@ -6,8 +6,8 @@
  */
 
 import { accumulateUsage, BaseChunk, BaseRequest, BaseResponse, getModel } from '@aeye/core';
-import type { AI } from '../ai';
-import { isModelInfo } from '../common';
+import type { AI } from '../ai.js';
+import { isModelInfo } from '../common.js';
 import type {
   AIBaseTypes,
   AIContext,
@@ -20,7 +20,7 @@ import type {
   OptionalParams,
   SelectedModelFor,
   Usage
-} from '../types';
+} from '../types.js';
 
 /**
  * Abstract base class for all API implementations

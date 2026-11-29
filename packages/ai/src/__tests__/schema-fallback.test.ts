@@ -14,7 +14,7 @@
 import { a } from '@aeye/schema';
 import type { Bound, Message, Request, ResponseFormat, SchemaDelivery } from '@aeye/core';
 import { prepareRequest, sentOutput } from '@aeye/core';
-import type { ModelCapability, ModelInfo } from '../types';
+import type { ModelCapability, ModelInfo } from '../types.js';
 
 function makeModel(provider: string, id: string, capabilities: ModelCapability[] = ['chat', 'streaming', 'structured']): ModelInfo {
   return {

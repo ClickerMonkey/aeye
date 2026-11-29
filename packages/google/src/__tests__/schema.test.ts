@@ -9,7 +9,7 @@
 import { AI, type AIContextAny, type ModelInfo } from '@aeye/ai';
 import { SchemaRejectedError, type Request } from '@aeye/core';
 import { a } from '@aeye/schema';
-import { content, FakeFetch, info, provider } from './fake';
+import { content, FakeFetch, info, provider } from './fake.js';
 
 /** A tool whose field enum comes from the call's ctx, with a record and a recursive filter. */
 interface Catalog { fields: string[]; version: number }

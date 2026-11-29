@@ -4,11 +4,11 @@
  */
 
 import { a } from '@aeye/schema';
-import { deliverSchema, SCHEMA_FALLBACKS, schemaRejection } from '../delivery';
-import { SchemaRejectedError } from '../errors';
-import { Prompt, PromptEvent } from '../prompt';
-import { Tool } from '../tool';
-import type { Context, Request, Response, SchemaDelivery, SchemaFallback, SchemaTarget } from '../types';
+import { deliverSchema, SCHEMA_FALLBACKS, schemaRejection } from '../delivery.js';
+import { SchemaRejectedError } from '../errors.js';
+import { Prompt, PromptEvent } from '../prompt.js';
+import { Tool } from '../tool.js';
+import type { Context, Request, Response, SchemaDelivery, SchemaFallback, SchemaTarget } from '../types.js';
 
 /** What the provider saw on each call: the output's strict and delivery, and each tool's strict. */
 interface Sent {

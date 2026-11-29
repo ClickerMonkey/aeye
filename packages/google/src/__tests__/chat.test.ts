@@ -6,8 +6,8 @@
 import { AI } from '@aeye/ai';
 import { a } from '@aeye/schema';
 import type { Request } from '@aeye/core';
-import { GEMINI_REASONING_FORMAT, SKIP_SIGNATURE } from '../convert';
-import { content, ctx, FakeFetch, info, provider } from './fake';
+import { GEMINI_REASONING_FORMAT, SKIP_SIGNATURE } from '../convert.js';
+import { content, ctx, FakeFetch, info, provider } from './fake.js';
 
 const hello: Request = { messages: [{ role: 'user', content: 'Hello' }] };
 

@@ -12,8 +12,8 @@
 import { AI, type ModelInfo } from '@aeye/ai';
 import { a } from '@aeye/schema';
 import { googleModels } from '@aeye/models';
-import { GoogleProvider } from '../google';
-import { MODELS, skipIfNoAPIKey } from './setup';
+import { GoogleProvider } from '../google.js';
+import { MODELS, skipIfNoAPIKey } from './setup.js';
 
 const describeIntegration = skipIfNoAPIKey();
 jest.setTimeout(180_000);

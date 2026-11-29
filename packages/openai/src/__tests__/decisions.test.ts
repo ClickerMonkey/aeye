@@ -3,7 +3,7 @@
  */
 
 import { AI, type AIContextAny, type DecisionQuestion } from '@aeye/ai';
-import { OpenAIProvider } from '../openai';
+import { OpenAIProvider } from '../openai.js';
 
 const mockPost = jest.fn();
 jest.mock('openai', () => jest.fn().mockImplementation(() => ({ post: mockPost })));

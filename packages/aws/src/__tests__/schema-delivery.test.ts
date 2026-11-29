@@ -4,7 +4,7 @@
 
 import { a } from '@aeye/schema';
 import { SchemaRejectedError, type Request } from '@aeye/core';
-import { AWSBedrockProvider } from '../aws';
+import { AWSBedrockProvider } from '../aws.js';
 
 const model = 'anthropic.claude-3-haiku-20240307-v1:0';
 

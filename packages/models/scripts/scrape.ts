@@ -7,13 +7,13 @@
 import * as fs from 'fs/promises';
 import * as path from 'path';
 import { fileURLToPath } from 'url';
-import { scrapeOpenAI } from './scrapers/openai';
-import { scrapeOpenRouter } from './scrapers/openrouter';
-import { scrapeReplicate } from './scrapers/replicate';
-import { scrapeAWS } from './scrapers/aws';
-import { scrapeGoogle } from './scrapers/google';
-import { scrapeAnthropic } from './scrapers/anthropic';
-import { generate } from './generate';
+import { scrapeOpenAI } from './scrapers/openai.js';
+import { scrapeOpenRouter } from './scrapers/openrouter.js';
+import { scrapeReplicate } from './scrapers/replicate.js';
+import { scrapeAWS } from './scrapers/aws.js';
+import { scrapeGoogle } from './scrapers/google.js';
+import { scrapeAnthropic } from './scrapers/anthropic.js';
+import { generate } from './generate.js';
 
 type Source = 'openai' | 'openrouter' | 'replicate' | 'aws' | 'anthropic' | 'google';
 

@@ -18,12 +18,12 @@
  */
 
 import { a } from '@aeye/schema';
-import { Fn } from '../common';
-import { Prompt, PromptEvent } from '../prompt';
-import { AnyTool, Tool } from '../tool';
-import { ToolClaims } from '../claims';
-import { Chunk, Context, Message, Response, Streamer, ToolCall } from '../types';
-import { createMockExecutor } from './mocks/executor.mock';
+import { Fn } from '../common.js';
+import { Prompt, PromptEvent } from '../prompt.js';
+import { AnyTool, Tool } from '../tool.js';
+import { ToolClaims } from '../claims.js';
+import { Chunk, Context, Message, Response, Streamer, ToolCall } from '../types.js';
+import { createMockExecutor } from './mocks/executor.mock.js';
 
 type Ev = PromptEvent<any, [AnyTool]>;
 type Ctx = Context<{ workspace?: string }, {}>;

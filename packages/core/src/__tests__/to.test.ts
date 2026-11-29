@@ -2,7 +2,7 @@
  * Resource Conversion Tests
  */
 
-import { toFile } from '../to';
+import { toFile } from '../to.js';
 
 describe('toFile', () => {
   it('decodes a data URL with its mime type', async () => {

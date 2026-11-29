@@ -3,7 +3,7 @@
  */
 
 import { AI, type AIContextAny } from '@aeye/ai';
-import { OpenRouterProvider } from '../openrouter';
+import { OpenRouterProvider } from '../openrouter.js';
 
 const mockPost = jest.fn();
 jest.mock('openai', () => jest.fn().mockImplementation(() => ({ post: mockPost, baseURL: 'https://openrouter.ai/api/v1' })));

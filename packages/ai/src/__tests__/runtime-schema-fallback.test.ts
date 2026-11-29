@@ -18,7 +18,7 @@
 import { a } from '@aeye/schema';
 import { prepareRequest, Prompt } from '@aeye/core';
 import type { Context, Request, Response } from '@aeye/core';
-import type { ModelInfo } from '../types';
+import type { ModelInfo } from '../types.js';
 
 function makeModel(provider: string, id: string): ModelInfo {
   return {

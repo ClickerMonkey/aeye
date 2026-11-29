@@ -7,7 +7,7 @@
 
 import { AI, type AIContextAny, type ModelCapability, type ModelInfo, type Request } from '@aeye/ai';
 import { a } from '@aeye/schema';
-import { OpenRouterProvider } from '../openrouter';
+import { OpenRouterProvider } from '../openrouter.js';
 
 let mockOpenAI: any;
 jest.mock('openai', () => jest.fn().mockImplementation(() => mockOpenAI));

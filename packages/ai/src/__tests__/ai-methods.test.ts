@@ -5,9 +5,9 @@
  * selectModel, estimateUsage, etc.
  */
 
-import { AI } from '../ai';
-import { createMockProvider } from './mocks/provider.mock';
-import type { ModelHandler, Request } from '../types';
+import { AI } from '../ai.js';
+import { createMockProvider } from './mocks/provider.mock.js';
+import type { ModelHandler, Request } from '../types.js';
 
 describe('AI Class Methods', () => {
   describe('buildContext', () => {

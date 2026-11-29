@@ -5,8 +5,8 @@
  */
 
 import type { BaseRequest, BaseResponse } from '@aeye/core';
-import type { AIBaseTypes, ModelParameter } from '../types';
-import { BaseAPI } from './base';
+import type { AIBaseTypes, ModelParameter } from '../types.js';
+import { BaseAPI } from './base.js';
 
 export abstract class GetAPI<
   T extends AIBaseTypes,

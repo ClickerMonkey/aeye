@@ -6,8 +6,8 @@
  */
 
 import { getModel, LENIENT, rulesFamily, rulesFor, sideProfiles, type Profile, type ProfileFamily } from '@aeye/core';
-import { applyModelOverride, mergeData } from './common';
-import { detectTier } from './modelDetection';
+import { applyModelOverride, mergeData } from './common.js';
+import { detectTier } from './modelDetection.js';
 import type {
   AIBaseMetadata,
   ModelCapability,
@@ -20,7 +20,7 @@ import type {
   Providers,
   ScoredModel,
   SelectedModel
-} from './types';
+} from './types.js';
 
 // ============================================================================
 // Strict-format resolution

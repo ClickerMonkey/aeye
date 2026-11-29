@@ -5,9 +5,9 @@
  */
 
 import { models } from '@aeye/models';
-import { AI } from '../ai';
-import { createMockProvider } from './mocks/provider.mock';
-import type { ImageGenerationRequest, ImageEditRequest } from '../types';
+import { AI } from '../ai.js';
+import { createMockProvider } from './mocks/provider.mock.js';
+import type { ImageGenerationRequest, ImageEditRequest } from '../types.js';
 
 describe('Image API', () => {
   describe('Image Generation', () => {

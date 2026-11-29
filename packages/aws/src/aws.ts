@@ -56,9 +56,9 @@ import {
   Tool as BedrockTool,
   ToolChoice as BedrockToolChoice,
 } from '@aws-sdk/client-bedrock-runtime';
-import { convertAWSModel } from './common';
-import { awsEmbeddingCalls, awsEmbeddingFamily, parseAWSEmbeddings } from './embeddings';
-import { AWS_SCHEMA_DEFAULTS, awsModelOptions } from './models';
+import { convertAWSModel } from './common.js';
+import { awsEmbeddingCalls, awsEmbeddingFamily, parseAWSEmbeddings } from './embeddings.js';
+import { AWS_SCHEMA_DEFAULTS, awsModelOptions } from './models.js';
 import {
   BEDROCK_PROVIDER,
   contentBlockChunk,
@@ -72,8 +72,8 @@ import {
   toSystemBlocks,
   toToolResultBlocks,
   withoutCachePoints,
-} from './converse';
-import { AWSAuthError, AWSContextWindowError, AWSError, AWSQuotaError, AWSRateLimitError, type ModelFamilyConfig } from './types';
+} from './converse.js';
+import { AWSAuthError, AWSContextWindowError, AWSError, AWSQuotaError, AWSRateLimitError, type ModelFamilyConfig } from './types.js';
 
 // ============================================================================
 // AWS Bedrock Provider Configuration

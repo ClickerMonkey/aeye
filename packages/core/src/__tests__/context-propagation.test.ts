@@ -6,11 +6,11 @@
  */
 
 import { a } from '@aeye/schema';
-import { Agent } from '../agent';
-import { Tool } from '../tool';
-import { Prompt } from '../prompt';
-import { Context } from '../types';
-import { createMockExecutor } from './mocks/executor.mock';
+import { Agent } from '../agent.js';
+import { Tool } from '../tool.js';
+import { Prompt } from '../prompt.js';
+import { Context } from '../types.js';
+import { createMockExecutor } from './mocks/executor.mock.js';
 
 describe('Context Propagation', () => {
   describe('Tool Context Access', () => {

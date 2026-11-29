@@ -1,6 +1,6 @@
 import type { Bound, ErrorFormatInput, RenderedRequest } from "@aeye/schema";
-import { Resolved } from "./common";
-import { AnyPrompt, PromptEvent } from "./prompt";
+import { Resolved } from "./common.js";
+import { AnyPrompt, PromptEvent } from "./prompt.js";
 
 /**
  * Utility type for representing tuples (arrays with at least zero elements).

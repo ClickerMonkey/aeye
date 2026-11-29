@@ -22,7 +22,7 @@
     }
   },
   "scripts": {
-    "build": "tsup src/index.ts --format esm --dts && tsx scripts/check-dist.mjs",
+    "build": "tsup src/index.ts --format esm --dts && node scripts/check-dist.mjs",
     "test": "vitest run",
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",

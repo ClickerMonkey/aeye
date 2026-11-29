@@ -4,8 +4,8 @@
  * Provides mock executor implementations for testing without real API calls.
  */
 
-import { accumulateUsage } from '../../common';
-import type { Chunk, Executor, Request, Response, Streamer, Usage } from '../../types';
+import { accumulateUsage } from '../../common.js';
+import type { Chunk, Executor, Request, Response, Streamer, Usage } from '../../types.js';
 
 export interface MockExecutorOptions {
   response?: Partial<Response>;

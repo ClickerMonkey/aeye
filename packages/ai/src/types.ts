@@ -38,7 +38,7 @@ import type {
   ToolInput,
   Usage,
 } from '@aeye/core';
-import { AI } from './ai';
+import { AI } from './ai.js';
 
 // ============================================================================
 // Re-export Core Types

@@ -5,8 +5,8 @@
  * No real API calls are made in these tests.
  */
 
-import { OpenRouterProvider } from '../openrouter';
-import type { OpenRouterConfig } from '../openrouter';
+import { OpenRouterProvider } from '../openrouter.js';
+import type { OpenRouterConfig } from '../openrouter.js';
 import { type Request, type AIContextAny, type ModelInfo, AI } from '@aeye/ai';
 import { a } from '@aeye/schema';
 

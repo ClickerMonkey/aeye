@@ -4,10 +4,10 @@
 
 import { AI, type ModelInfo, type Request } from '@aeye/ai';
 import { a } from '@aeye/schema';
-import { anthropicModels as catalog } from '../../../models/src/models/anthropic';
-import { ANTHROPIC_MODEL_DEFAULTS, claudeParameters, findModel, traitsOf } from '../models';
-import { ContextWindowError, ProviderAuthError, ProviderError, ProviderQuotaError, RateLimitError } from '../types';
-import { ctx, fakeProvider, message, streamEvents } from './fake';
+import { anthropicModels as catalog } from '../../../models/src/models/anthropic.js';
+import { ANTHROPIC_MODEL_DEFAULTS, claudeParameters, findModel, traitsOf } from '../models.js';
+import { ContextWindowError, ProviderAuthError, ProviderError, ProviderQuotaError, RateLimitError } from '../types.js';
+import { ctx, fakeProvider, message, streamEvents } from './fake.js';
 
 const hi: Request = { messages: [{ role: 'user', content: 'Hi' }] };
 // Every model comes from @aeye/models (scraped data with the measured overrides)

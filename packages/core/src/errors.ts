@@ -1,4 +1,4 @@
-import type { ErrorKind, SchemaTarget } from './types';
+import type { ErrorKind, SchemaTarget } from './types.js';
 
 /**
  * A prompt failure, with who caused it: the `model` (an invalid tool call or

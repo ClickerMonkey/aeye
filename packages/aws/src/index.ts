@@ -5,10 +5,10 @@
  * Supports Claude, Llama, Mistral, Cohere, Stability AI, and Amazon Titan models.
  */
 
-export { AWSBedrockProvider, type AWSBedrockConfig } from './aws';
-export * from './common'
-export * from './models'
-export * from './embeddings'
+export { AWSBedrockProvider, type AWSBedrockConfig } from './aws.js';
+export * from './common.js'
+export * from './models.js'
+export * from './embeddings.js'
 export {
   AWSError,
   AWSAuthError,
@@ -17,4 +17,4 @@ export {
   AWSContextWindowError,
   type BedrockModelFamily,
   type ModelFamilyConfig,
-} from './types';
+} from './types.js';

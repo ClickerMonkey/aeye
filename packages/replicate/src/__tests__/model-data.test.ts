@@ -7,7 +7,7 @@
 
 import { AI, type AIContextAny, type ModelInfo, type Request } from '@aeye/ai';
 import { replicateModels } from '@aeye/models';
-import { ReplicateProvider } from '../replicate';
+import { ReplicateProvider } from '../replicate.js';
 
 const mockRun = jest.fn();
 jest.mock('replicate', () => jest.fn().mockImplementation(() => ({ run: mockRun })));

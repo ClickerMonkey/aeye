@@ -1,13 +1,13 @@
 import Handlebars from "handlebars";
 import { LENIENT, mergeErrorFormats, SchemaParseError, type Bound, type Encoder, type ErrorFormatInput } from '@aeye/schema';
 
-import { ALL_CLAIMS, claimsConflict, NO_CLAIMS, ToolClaims } from './claims';
-import { accumulateReasoning, accumulateUsage, extractJSONObject, Fn, getChunksFromResponse, getInputTokens, getModel, getOutputTokens, getTotalTokens, resolve, Resolved, resolveFn, yieldAll } from "./common";
-import { AnyTool, forcesTool, Tool, ToolCompatible, ToolInterrupt, PromptSuspend } from "./tool";
-import { Citation, Component, Context, Events, Executor, FinishReason, GeneratedAudio, GeneratedImage, Message, Moderation, Names, OptionalParams, Reasoning, Request, RequiredKeys, ResponseFormat, SchemaDelivery, SchemaFallback, SchemaTarget, Streamer, ToolCall, ToolDefinition, Tuple, Usage } from "./types";
-import { isTextOutput, planRequest, renderTemplate, requestPlan, schemaSource, trackedEncoder, type OutputSchema, type RequestPlan, type TemplateTrack } from "./schema";
-import { OutputValidationError, PromptError, ReviewRejectedError, SchemaRejectedError, ToolExecutionError, ToolFailure, ToolInputError } from "./errors";
-import { SCHEMA_FALLBACKS, structuredOutput } from "./delivery";
+import { ALL_CLAIMS, claimsConflict, NO_CLAIMS, ToolClaims } from './claims.js';
+import { accumulateReasoning, accumulateUsage, extractJSONObject, Fn, getChunksFromResponse, getInputTokens, getModel, getOutputTokens, getTotalTokens, resolve, Resolved, resolveFn, yieldAll } from "./common.js";
+import { AnyTool, forcesTool, Tool, ToolCompatible, ToolInterrupt, PromptSuspend } from "./tool.js";
+import { Citation, Component, Context, Events, Executor, FinishReason, GeneratedAudio, GeneratedImage, Message, Moderation, Names, OptionalParams, Reasoning, Request, RequiredKeys, ResponseFormat, SchemaDelivery, SchemaFallback, SchemaTarget, Streamer, ToolCall, ToolDefinition, Tuple, Usage } from "./types.js";
+import { isTextOutput, planRequest, renderTemplate, requestPlan, schemaSource, trackedEncoder, type OutputSchema, type RequestPlan, type TemplateTrack } from "./schema.js";
+import { OutputValidationError, PromptError, ReviewRejectedError, SchemaRejectedError, ToolExecutionError, ToolFailure, ToolInputError } from "./errors.js";
+import { SCHEMA_FALLBACKS, structuredOutput } from "./delivery.js";
 
 /** Default cap (chars) for validation error messages surfaced back to the
  *  LLM. Read by `Prompt.truncateValidationError`; subclasses may override

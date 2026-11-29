@@ -5,7 +5,7 @@
 
 import { AI, type AIContextAny, type EmbeddingRequest } from '@aeye/ai';
 import { replicateModels, replicateTransformers } from '@aeye/models';
-import { convertReplicateModel, ReplicateProvider, type ReplicateModel } from '../replicate';
+import { convertReplicateModel, ReplicateProvider, type ReplicateModel } from '../replicate.js';
 
 const mockRun = jest.fn();
 jest.mock('replicate', () => jest.fn().mockImplementation(() => ({ run: mockRun })));

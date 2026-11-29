@@ -3,7 +3,7 @@
  * `AWS_BEARER_TOKEN_BEDROCK`, or `AWS_ACCESS_KEY_ID` + `AWS_SECRET_ACCESS_KEY`). Skipped without either.
  * `AWS_REGION` picks the region (default us-east-1); `AWS_BEDROCK_LIVE_MODEL` the model.
  */
-import { AWSBedrockProvider, type AWSBedrockConfig } from '../aws';
+import { AWSBedrockProvider, type AWSBedrockConfig } from '../aws.js';
 
 const env = process.env;
 const apiKey = env['AWS_BEARER_TOKEN_BEDROCK'];

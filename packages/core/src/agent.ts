@@ -1,5 +1,5 @@
-import { resolveFn } from "./common";
-import { AnyComponent, Component, ComponentCompatible, Context, OptionalParams, Tuple } from "./types";
+import { resolveFn } from "./common.js";
+import { AnyComponent, Component, ComponentCompatible, Context, OptionalParams, Tuple } from "./types.js";
 
 /**
  * Configuration for creating an Agent component.

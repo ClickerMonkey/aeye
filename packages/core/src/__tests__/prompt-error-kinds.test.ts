@@ -4,11 +4,11 @@
  */
 
 import { a } from '@aeye/schema';
-import { OutputValidationError, PromptError, ToolExecutionError, ToolInputError } from '../errors';
-import { Prompt, PromptEvent } from '../prompt';
-import { AnyTool, Tool } from '../tool';
-import type { Message, Response } from '../types';
-import { createMockExecutor } from './mocks/executor.mock';
+import { OutputValidationError, PromptError, ToolExecutionError, ToolInputError } from '../errors.js';
+import { Prompt, PromptEvent } from '../prompt.js';
+import { AnyTool, Tool } from '../tool.js';
+import type { Message, Response } from '../types.js';
+import { createMockExecutor } from './mocks/executor.mock.js';
 
 type Ev = PromptEvent<string, [AnyTool]>;
 

@@ -1,4 +1,4 @@
-import { Chunk, ComponentOutput, Events, GeneratedAudio, Instance, Model, ModelInput, Reasoning, Resource, Response, Runner, Usage } from "./types";
+import { Chunk, ComponentOutput, Events, GeneratedAudio, Instance, Model, ModelInput, Reasoning, Resource, Response, Runner, Usage } from "./types.js";
 
 /**
  * A flexible function type that can be:

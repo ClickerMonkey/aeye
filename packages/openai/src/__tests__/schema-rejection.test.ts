@@ -5,7 +5,7 @@
 import { a } from '@aeye/schema';
 import { AI, type AIContextAny, type ModelInfo } from '@aeye/ai';
 import { SchemaRejectedError, type Request } from '@aeye/core';
-import { OpenAIProvider } from '../openai';
+import { OpenAIProvider } from '../openai.js';
 
 const mockCreate = jest.fn();
 jest.mock('openai', () => jest.fn().mockImplementation(() => ({ chat: { completions: { create: mockCreate } } })));

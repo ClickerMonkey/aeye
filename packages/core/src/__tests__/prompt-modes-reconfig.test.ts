@@ -9,10 +9,10 @@
  */
 
 import { a } from '@aeye/schema';
-import { Prompt } from '../prompt';
-import { Tool } from '../tool';
-import { Context } from '../types';
-import { createMockExecutor, createMockStreamer } from './mocks/executor.mock';
+import { Prompt } from '../prompt.js';
+import { Tool } from '../tool.js';
+import { Context } from '../types.js';
+import { createMockExecutor, createMockStreamer } from './mocks/executor.mock.js';
 
 describe('Prompt Advanced Features', () => {
   describe('Get Modes', () => {

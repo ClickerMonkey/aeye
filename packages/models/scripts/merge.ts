@@ -4,7 +4,7 @@
 
 import type { ModelInfo } from '@aeye/ai';
 import { mergeData } from '@aeye/ai';
-import type { ModelPatch, PatternRule, ProviderOverrides, SetPatch } from '../overrides/types';
+import type { ModelPatch, PatternRule, ProviderOverrides, SetPatch } from '../overrides/types.js';
 
 /** What a merge did that someone should look at. */
 export interface MergeReport {

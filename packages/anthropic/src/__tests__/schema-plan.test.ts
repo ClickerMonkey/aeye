@@ -8,9 +8,9 @@
 import type { ModelInfo, Request } from '@aeye/ai';
 import { SchemaRejectedError, type ToolDefinition } from '@aeye/core';
 import { a } from '@aeye/schema';
-import { anthropicModels as catalog } from '../../../models/src/models/anthropic';
-import { findModel } from '../models';
-import { ctx, fakeProvider, message } from './fake';
+import { anthropicModels as catalog } from '../../../models/src/models/anthropic.js';
+import { findModel } from '../models.js';
+import { ctx, fakeProvider, message } from './fake.js';
 
 const haiku: ModelInfo = findModel(catalog, 'claude-haiku-5-5')!;
 

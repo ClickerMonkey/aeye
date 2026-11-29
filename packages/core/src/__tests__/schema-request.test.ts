@@ -6,11 +6,11 @@
  * request-degrade cases (packages/schema/src/__tests__/request-degrade.test.ts).
  */
 import { a } from '@aeye/schema';
-import { Prompt } from '../prompt';
-import { Tool } from '../tool';
-import { planRequest, prepareRequest } from '../schema';
-import type { Request, ToolDefinition } from '../types';
-import { MODELS, plannedExecutor, type PlannedTurn, type Sent } from './mocks/planned';
+import { Prompt } from '../prompt.js';
+import { Tool } from '../tool.js';
+import { planRequest, prepareRequest } from '../schema.js';
+import type { Request, ToolDefinition } from '../types.js';
+import { MODELS, plannedExecutor, type PlannedTurn, type Sent } from './mocks/planned.js';
 
 /** `n` tools `t0..t{n-1}`, each recording its calls; every 3rd has a record arg, every 5th a recursive one. */
 function makeTools(n: number, strict: (i: number) => boolean | number = () => 1) {

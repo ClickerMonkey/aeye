@@ -5,7 +5,7 @@
  * No real API calls are made in these tests.
  */
 
-import { OpenAIProvider } from '../openai';
+import { OpenAIProvider } from '../openai.js';
 import { type Request, type ImageGenerationRequest, type TranscriptionRequest, type SpeechRequest, type EmbeddingRequest, type AIContextAny, type ModelInfo, AI } from '@aeye/ai';
 import { a } from '@aeye/schema';
 

@@ -5,11 +5,11 @@
 
 import { AI, type AIContextAny, ImageEmbeddingError } from '@aeye/ai';
 import { FoundationModelSummary } from '@aws-sdk/client-bedrock';
-import { AWSBedrockProvider } from '../aws';
+import { AWSBedrockProvider } from '../aws.js';
 import type { ModelInfo } from '@aeye/ai';
-import { detectAWSCapabilities } from '../common';
-import { awsEmbeddingCalls, awsEmbeddingCapabilities, awsEmbeddingFamily, COHERE_EMBED_BATCH, parseAWSEmbeddings } from '../embeddings';
-import type { AWSEmbeddingFamily } from '../models';
+import { detectAWSCapabilities } from '../common.js';
+import { awsEmbeddingCalls, awsEmbeddingCapabilities, awsEmbeddingFamily, COHERE_EMBED_BATCH, parseAWSEmbeddings } from '../embeddings.js';
+import type { AWSEmbeddingFamily } from '../models.js';
 
 const PNG = new Uint8Array([1, 2, 3]);
 const PNG_BASE64 = Buffer.from(PNG).toString('base64');

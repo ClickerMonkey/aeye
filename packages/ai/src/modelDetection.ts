@@ -6,7 +6,7 @@
  * interchangeably (e.g., using OpenAI models through OpenRouter).
  */
 
-import type { ModelCapability, ModelTier } from './types';
+import type { ModelCapability, ModelTier } from './types.js';
 
 /**
  * Model metadata for capability detection

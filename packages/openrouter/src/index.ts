@@ -1,3 +1,3 @@
-export * from './openrouter';
-export * from './source';
-export * from './types';
+export * from './openrouter.js';
+export * from './source.js';
+export * from './types.js';

@@ -3,8 +3,8 @@
  * that follow it — so an assistant's `tool_calls` never lose their replies,
  * and it can trim an agent's tool loop after the last user message.
  */
-import { Prompt } from '../prompt';
-import { Context, Message, Request } from '../types';
+import { Prompt } from '../prompt.js';
+import { Context, Message, Request } from '../types.js';
 
 /** A prompt whose `forget` a test can call. */
 class Forgetful extends Prompt<{}, {}, 'forgetful', {}, string> {

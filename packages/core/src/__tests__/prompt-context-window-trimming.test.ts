@@ -5,8 +5,8 @@
  * Targets lines 934-993
  */
 
-import { Prompt } from '../prompt';
-import { Context, Message } from '../types';
+import { Prompt } from '../prompt.js';
+import { Context, Message } from '../types.js';
 
 describe('Prompt Forget Function Coverage', () => {
   it('should use estimateUsage to fill in missing token counts (line 934-940)', async () => {

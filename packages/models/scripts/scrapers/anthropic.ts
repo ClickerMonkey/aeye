@@ -19,9 +19,9 @@ import * as path from 'path';
 import { fileURLToPath } from 'url';
 import type { ModelCapability, ModelInfo, ModelParameter, ModelTier } from '@aeye/ai';
 import type { ReasoningEffort } from '@aeye/core';
-import { writeModelJSON } from '../codegen';
-import { writeScraped } from '../scraped';
-import { fetchMarkdown, section, tableRecords } from './docs';
+import { writeModelJSON } from '../codegen.js';
+import { writeScraped } from '../scraped.js';
+import { fetchMarkdown, section, tableRecords } from './docs.js';
 import * as fs from 'fs/promises';
 
 const DOCS = 'https://platform.claude.com/docs/en';

@@ -6,8 +6,8 @@
  */
 
 import type { ModelInfo, ModelSource } from '@aeye/ai';
-import { convertOpenRouterModel } from './openrouter';
-import type { OpenRouterEndpoint, OpenRouterMetrics, OpenRouterModel } from './types';
+import { convertOpenRouterModel } from './openrouter.js';
+import type { OpenRouterEndpoint, OpenRouterMetrics, OpenRouterModel } from './types.js';
 
 const API = 'https://openrouter.ai/api/v1';
 

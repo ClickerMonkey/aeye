@@ -4,7 +4,7 @@
 
 import { AI, type AIContextAny, type ImageEditRequest } from '@aeye/ai';
 import OpenAI from 'openai';
-import { OpenAIProvider } from '../openai';
+import { OpenAIProvider } from '../openai.js';
 
 const mockEdit = jest.fn();
 const mockGenerate = jest.fn();

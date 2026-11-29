@@ -5,7 +5,7 @@
  * and ZDR detection.
  */
 
-import { detectTier, detectCapabilitiesFromModality, detectZDRFromModeration } from '../modelDetection';
+import { detectTier, detectCapabilitiesFromModality, detectZDRFromModeration } from '../modelDetection.js';
 
 describe('Model Detection', () => {
   describe('detectTier', () => {

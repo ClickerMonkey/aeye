@@ -95,12 +95,12 @@ import {
   toHostedTool,
   toThinkingConfig,
   toUsage,
-} from './convert';
-import { decisionUsage, type GeminiDecision, type GeminiDecisionInput, type GeminiDecisionParams, toDecisionAnswer, toDecisionQuestion } from './decisions';
-import { bytesStream, captions, imageSize, isWav, nearestAspectRatio, pcmToWav, pixelSize, sampleRate, seconds, wavToPcm } from './media';
-import { bareModelId, defaultGoogleModel, googleOptions, isUsableModel, toModelInfo } from './models';
-import { errorDetails, isContextWindowError, type RetryConfig, type RetryContext, type RetryEvents, toGoogleError, withRetry } from './retry';
-import { GoogleContextWindowError, GoogleError, GoogleSafetyError } from './types';
+} from './convert.js';
+import { decisionUsage, type GeminiDecision, type GeminiDecisionInput, type GeminiDecisionParams, toDecisionAnswer, toDecisionQuestion } from './decisions.js';
+import { bytesStream, captions, imageSize, isWav, nearestAspectRatio, pcmToWav, pixelSize, sampleRate, seconds, wavToPcm } from './media.js';
+import { bareModelId, defaultGoogleModel, googleOptions, isUsableModel, toModelInfo } from './models.js';
+import { errorDetails, isContextWindowError, type RetryConfig, type RetryContext, type RetryEvents, toGoogleError, withRetry } from './retry.js';
+import { GoogleContextWindowError, GoogleError, GoogleSafetyError } from './types.js';
 
 // ============================================================================
 // Configuration

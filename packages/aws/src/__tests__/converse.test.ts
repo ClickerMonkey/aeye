@@ -16,10 +16,10 @@ import {
   ValidationException,
 } from '@aws-sdk/client-bedrock-runtime';
 import { a } from '@aeye/schema';
-import { AWSBedrockProvider, type AWSBedrockConfig } from '../aws';
-import { BEDROCK_REASONING_FORMAT } from '../converse';
-import { AWSContextWindowError, AWSRateLimitError } from '../types';
-import { awsModels } from '../../../models/src/models/aws';
+import { AWSBedrockProvider, type AWSBedrockConfig } from '../aws.js';
+import { BEDROCK_REASONING_FORMAT } from '../converse.js';
+import { AWSContextWindowError, AWSRateLimitError } from '../types.js';
+import { awsModels } from '../../../models/src/models/aws.js';
 
 const config: AWSBedrockConfig = {
   region: 'us-east-1',

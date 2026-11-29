@@ -4,8 +4,8 @@
  * leaving just "[google] ".
  */
 
-import { toGoogleError } from '../retry';
-import { GoogleError } from '../types';
+import { toGoogleError } from '../retry.js';
+import { GoogleError } from '../types.js';
 
 describe('google errors are never empty', () => {
   it.each([

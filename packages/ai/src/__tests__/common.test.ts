@@ -2,8 +2,8 @@
  * AI Common Helper Tests
  */
 
-import { applyModelOverride, clampReasoningEffort, mergeData, OPTIONAL_REQUEST_PARAMETERS, supportedRequest } from '../common';
-import type { ModelInfo } from '../types';
+import { applyModelOverride, clampReasoningEffort, mergeData, OPTIONAL_REQUEST_PARAMETERS, supportedRequest } from '../common.js';
+import type { ModelInfo } from '../types.js';
 
 describe('clampReasoningEffort', () => {
   it('keeps an accepted effort', () => {

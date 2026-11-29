@@ -12,7 +12,7 @@ import { checkDecisionLimits } from '@aeye/ai';
 import type { ModelSchema, Request } from '@aeye/core';
 import { type DefaultModels, fromSystemOneAnswers, type OpenAIConfig, OpenAIProvider, ProviderError, type SystemOneDecision, systemOneTextBytes, toSystemOneParams } from '@aeye/openai';
 import OpenAI from 'openai';
-import { OLLAMA_BASE_URL, OllamaApi, type OllamaShow, reasons, servedWindow, takesTools, unsetWindow } from './api';
+import { OLLAMA_BASE_URL, OllamaApi, type OllamaShow, reasons, servedWindow, takesTools, unsetWindow } from './api.js';
 
 /**
  * The schema rules of an Ollama model: llama.cpp grammars through Ollama's

@@ -10,10 +10,10 @@
  */
 
 import { a } from '@aeye/schema';
-import { AI } from '../ai';
-import { ChatAPI } from '../apis/chat';
-import type { ModelCapability, ModelParameter, Request } from '../types';
-import { createMockProvider } from './mocks/provider.mock';
+import { AI } from '../ai.js';
+import { ChatAPI } from '../apis/chat.js';
+import type { ModelCapability, ModelParameter, Request } from '../types.js';
+import { createMockProvider } from './mocks/provider.mock.js';
 
 // Subclass to expose protected methods for direct testing.
 class TestChatAPI extends ChatAPI<any> {

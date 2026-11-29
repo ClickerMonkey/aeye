@@ -26,14 +26,14 @@
  * ```
  */
 
-import type { ModelRegistry } from '../registry';
+import type { ModelRegistry } from '../registry.js';
 import type {
   AIBaseMetadata,
   ModelInfo,
   Providers,
   ScoredModel,
   SelectedModel,
-} from '../types';
+} from '../types.js';
 
 /**
  * ModelsAPI provides methods for browsing and searching AI models.

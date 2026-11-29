@@ -34,6 +34,7 @@
     "typecheck": "npm run typecheck --workspaces --if-present",
     "version:set": "node scripts/update-versions.js",
     "release": "node scripts/release.js",
+    "check:esm": "node scripts/check-esm.mjs",
     "test:types": "tsc -p tsconfig.typetest.json",
     "models:refresh": "npm run models:refresh -w @aeye/models --",
     "models:merge": "npm run models:merge -w @aeye/models --",

@@ -4,9 +4,9 @@
  */
 
 import { a } from '@aeye/schema';
-import { ALL_CLAIMS, claimsConflict, claimWaits, NO_CLAIMS } from '../claims';
-import { Tool } from '../tool';
-import { Context } from '../types';
+import { ALL_CLAIMS, claimsConflict, claimWaits, NO_CLAIMS } from '../claims.js';
+import { Tool } from '../tool.js';
+import { Context } from '../types.js';
 
 describe('claimsConflict', () => {
   it('conflicts when the claims share a string', () => {

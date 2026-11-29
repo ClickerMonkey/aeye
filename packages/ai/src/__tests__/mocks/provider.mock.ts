@@ -14,8 +14,8 @@ import type {
   Provider,
   Response,
   Streamer
-} from '../../types';
-import { embeddingInputs } from '../../apis/embed';
+} from '../../types.js';
+import { embeddingInputs } from '../../apis/embed.js';
 
 export interface MockProviderOptions {
   name?: string;

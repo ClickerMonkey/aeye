@@ -8,7 +8,7 @@
 import { AI, type AIContextAny, type ModelInfo, type Request } from '@aeye/ai';
 import type { ToolDefinition } from '@aeye/core';
 import { a } from '@aeye/schema';
-import { OpenAIProvider } from '../openai';
+import { OpenAIProvider } from '../openai.js';
 
 const mockChatCreate = jest.fn();
 const mockResponsesCreate = jest.fn();

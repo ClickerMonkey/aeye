@@ -5,7 +5,7 @@
  * endpoints read the format from the name).
  */
 
-import { mimeExtension, normalizeMimeType, sniffMimeType, toBase64, toFile } from '../to';
+import { mimeExtension, normalizeMimeType, sniffMimeType, toBase64, toFile } from '../to.js';
 
 const PNG = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0, 0, 0, 0]);
 const MP3 = Buffer.concat([Buffer.from('ID3'), Buffer.alloc(13)]);

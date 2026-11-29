@@ -36,14 +36,14 @@ import type {
 import { clampReasoningEffort, detectTier, OPTIONAL_REQUEST_PARAMETERS, supportedRequest, embeddingInputs, embeddingTexts, type EmbeddingInput, isEmbeddingImage, isModelInfo } from '@aeye/ai';
 import { type AudioFormat, BaseRequest, type Chunk, describeTool, type Executor, type GeneratedImage, getModel, getResponseFromChunks, type MessageContent, type Model, type ModelLike, type ModelSchema, ModelInput, type PlanOptions, planRequest, prepareRequest, type Request, type Response, type SchemaRejectedError, schemaRejection, sentOutput, sentTools, type Streamer, toBase64, toFile, type ToolCall, toText, toURL } from '@aeye/core';
 import OpenAI from 'openai';
-import { chatUsage, MODERATION_MODEL, responsesUsage, toChatAudioFormat, toCitation, toModeration, toServiceTier, transcriptionUsage } from './convert';
-import { type OpenAIDecision, type OpenAIDecisionParams, toDecisionAnswer, toDecisionQuestion } from './decisions';
-import type { SystemOneDecisionParams } from './systemone';
-import { imageParams, imageUsage, partialImages } from './images';
-import { OPENAI_SCHEMA_DEFAULTS, openaiModelOptions } from './models';
-import { outputItemChunk, responseChunks, responseEndChunk, textInput, toHostedTool, toInputContent, toReasoningItems } from './responses';
-import { isContextWindowError, parseContextWindowError, type RetryConfig, RetryContext, type RetryEvents, withRetry } from './retry';
-import { ContextWindowError, ProviderError } from './types';
+import { chatUsage, MODERATION_MODEL, responsesUsage, toChatAudioFormat, toCitation, toModeration, toServiceTier, transcriptionUsage } from './convert.js';
+import { type OpenAIDecision, type OpenAIDecisionParams, toDecisionAnswer, toDecisionQuestion } from './decisions.js';
+import type { SystemOneDecisionParams } from './systemone.js';
+import { imageParams, imageUsage, partialImages } from './images.js';
+import { OPENAI_SCHEMA_DEFAULTS, openaiModelOptions } from './models.js';
+import { outputItemChunk, responseChunks, responseEndChunk, textInput, toHostedTool, toInputContent, toReasoningItems } from './responses.js';
+import { isContextWindowError, parseContextWindowError, type RetryConfig, RetryContext, type RetryEvents, withRetry } from './retry.js';
+import { ContextWindowError, ProviderError } from './types.js';
 
 // ============================================================================
 // OpenAI Provider Configuration

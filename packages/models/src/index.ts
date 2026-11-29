@@ -7,7 +7,7 @@
  * To regenerate, run: npm run scrape
  */
 
-export { models, openaiModels, openrouterModels, replicateModels, awsModels, anthropicModels, googleModels } from './models';
-export { transformers } from './transformers';
-export { replicateTransformers } from './transformers/replicate';
-export { strictSupport } from './strict-support';
+export { models, openaiModels, openrouterModels, replicateModels, awsModels, anthropicModels, googleModels } from './models/index.js';
+export { transformers } from './transformers/index.js';
+export { replicateTransformers } from './transformers/replicate/index.js';
+export { strictSupport } from './strict-support.js';

@@ -5,7 +5,7 @@
  */
 
 import { a } from '@aeye/schema';
-import type { Message, Request, Response, Chunk, ToolCall } from '../../types';
+import type { Message, Request, Response, Chunk, ToolCall } from '../../types.js';
 
 // ============================================================================
 // Messages

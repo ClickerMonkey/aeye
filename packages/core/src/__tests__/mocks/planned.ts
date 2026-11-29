@@ -5,8 +5,8 @@
  * (`plan.encodeCall`: records as pairs on OpenAI strict, absent as `null`,
  * a dispatched tool through `run_tool`, ...).
  */
-import { prepareRequest, sentOutput, sentTools, type ModelLike, type SentTool } from '../../schema';
-import type { Executor, Request, Response, ToolCall } from '../../types';
+import { prepareRequest, sentOutput, sentTools, type ModelLike, type SentTool } from '../../schema.js';
+import type { Executor, Request, Response, ToolCall } from '../../types.js';
 
 /** One reply of the fake model. */
 export interface PlannedTurn {

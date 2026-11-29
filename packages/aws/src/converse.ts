@@ -7,7 +7,7 @@
  */
 
 import { clampReasoningEffort } from '@aeye/ai';
-import type { AWSModelOptions } from './models';
+import type { AWSModelOptions } from './models.js';
 import {
   type Chunk,
   type Citation,

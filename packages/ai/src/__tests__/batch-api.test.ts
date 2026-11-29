@@ -2,9 +2,9 @@
  * Batch API Tests
  */
 
-import { AI } from '../ai';
-import type { AIContextAny, BatchJob, BatchResult, Request, Usage } from '../types';
-import { createMockProvider } from './mocks/provider.mock';
+import { AI } from '../ai.js';
+import type { AIContextAny, BatchJob, BatchResult, Request, Usage } from '../types.js';
+import { createMockProvider } from './mocks/provider.mock.js';
 
 const results: BatchResult[] = [{ response: { content: 'ok', toolCalls: [], finishReason: 'stop', model: 'mock-chat-efficient', usage: { text: { input: 10, output: 2 } } } }];
 const ask = (content: string): Request => ({ messages: [{ role: 'user', content }] });

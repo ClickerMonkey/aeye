@@ -19,9 +19,8 @@
  * fine. Reading the map and importing the files it names measures what a
  * consumer installs.
  *
- * RUN UNDER `tsx`, NOT BARE `node`: the workspace-local `@aeye/core` build emits
- * extensionless relative imports (`./types`), which node's ESM resolver refuses,
- * so a bare `node` run dies in a SIBLING package before reaching anything here.
+ * RUN UNDER BARE `node`: no loader, so the bundle and the sibling builds it
+ * imports (`@aeye/core`, ...) must load exactly as a consumer's Node loads them.
  * Nothing in this file depends on TypeScript.
  */
 import { existsSync, readFileSync } from 'node:fs';

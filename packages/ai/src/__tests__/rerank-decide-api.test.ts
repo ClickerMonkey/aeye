@@ -2,10 +2,10 @@
  * Rerank and Decide API Tests
  */
 
-import { AI } from '../ai';
-import { checkDecisionLimits, DecisionLimitError } from '../apis/decide';
-import type { DecisionRequest, ModelInfo, RerankRequest } from '../types';
-import { createMockModels, createMockProvider } from './mocks/provider.mock';
+import { AI } from '../ai.js';
+import { checkDecisionLimits, DecisionLimitError } from '../apis/decide.js';
+import type { DecisionRequest, ModelInfo, RerankRequest } from '../types.js';
+import { createMockModels, createMockProvider } from './mocks/provider.mock.js';
 
 const model = (id: string, capability: 'rerank' | 'decision'): ModelInfo => ({
   id,

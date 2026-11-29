@@ -8,7 +8,7 @@ import * as fs from 'fs/promises';
 import * as path from 'path';
 import * as url from 'url';
 import { convertOpenRouterModel, fetchEndpointMetrics, fetchModels, fetchZDRModels, type OpenRouterMetrics } from '@aeye/openrouter';
-import { writeScraped } from '../scraped';
+import { writeScraped } from '../scraped.js';
 
 const __filename = url.fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);

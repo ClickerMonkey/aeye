@@ -8,9 +8,9 @@
 import { a } from '@aeye/schema';
 import { prepareRequest, type Chunk, type Request, type ToolDefinition } from '@aeye/core';
 import type { ModelInfo } from '@aeye/ai';
-import { AWSBedrockProvider, type AWSBedrockConfig } from '../aws';
-import { AWSError, AWSAuthError, AWSRateLimitError } from '../types';
-import { convertAWSModel, detectAWSCapabilities } from '../common';
+import { AWSBedrockProvider, type AWSBedrockConfig } from '../aws.js';
+import { AWSError, AWSAuthError, AWSRateLimitError } from '../types.js';
+import { convertAWSModel, detectAWSCapabilities } from '../common.js';
 import { FoundationModelSummary } from '@aws-sdk/client-bedrock';
 
 describe('AWSBedrockProvider Types', () => {

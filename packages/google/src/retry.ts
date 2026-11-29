@@ -14,7 +14,7 @@ import {
   type GoogleErrorBody,
   GoogleQuotaError,
   GoogleRateLimitError,
-} from './types';
+} from './types.js';
 
 /**
  * Configuration for retry behavior.

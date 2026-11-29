@@ -5,7 +5,7 @@
 
 import type { ImageOutputOptions, ModelInfo } from '@aeye/ai';
 import type { Usage } from '@aeye/core';
-import { openaiModelOptions } from './models';
+import { openaiModelOptions } from './models.js';
 
 interface Size {
   width: number;

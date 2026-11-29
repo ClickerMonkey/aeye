@@ -8,12 +8,12 @@
  */
 
 import type { ModelInfo } from '@aeye/ai';
-import { openaiModels } from './openai';
-import { openrouterModels } from './openrouter';
-import { replicateModels } from './replicate';
-import { awsModels } from './aws';
-import { googleModels } from './google';
-import { anthropicModels } from './anthropic';
+import { openaiModels } from './openai.js';
+import { openrouterModels } from './openrouter.js';
+import { replicateModels } from './replicate.js';
+import { awsModels } from './aws.js';
+import { googleModels } from './google.js';
+import { anthropicModels } from './anthropic.js';
 
 export { openaiModels, openrouterModels, replicateModels, awsModels, anthropicModels, googleModels };
 

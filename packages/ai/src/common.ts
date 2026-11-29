@@ -1,5 +1,5 @@
 import { MessageContentType, ModelInput, OutputModality, REASONING_EFFORTS, ReasoningEffort, Request } from "@aeye/core";
-import { ModelCapability, ModelInfo, ModelParameter, ModelProviderOptions } from "./types";
+import { ModelCapability, ModelInfo, ModelParameter, ModelProviderOptions } from "./types.js";
 
 /**
  * The capability a model needs to read each kind of message content.

@@ -8,11 +8,11 @@
  * to `a`), so core is tested on the shapes it documents.
  */
 import { a, deferEncode, hasDeferred, LENIENT } from '@aeye/schema';
-import { Prompt } from '../prompt';
-import { Tool } from '../tool';
-import { deferRequest, fillRequest, planRequest, prepareRequest, sentTools } from '../schema';
-import type { Context, Executor, Request } from '../types';
-import { MODELS, plannedExecutor } from './mocks/planned';
+import { Prompt } from '../prompt.js';
+import { Tool } from '../tool.js';
+import { deferRequest, fillRequest, planRequest, prepareRequest, sentTools } from '../schema.js';
+import type { Context, Executor, Request } from '../types.js';
+import { MODELS, plannedExecutor } from './mocks/planned.js';
 
 // corpus: core:README.md:512 — "same schema, different wire shapes".
 const TaggedArgs = a.object({ name: a.string(), tags: a.record(a.string()) });

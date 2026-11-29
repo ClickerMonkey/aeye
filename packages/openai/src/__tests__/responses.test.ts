@@ -5,8 +5,8 @@
 import { AI, type AIContextAny, type Request } from '@aeye/ai';
 import { getResponseFromChunks, TEXT_TOOL_SCHEMA, type Chunk } from '@aeye/core';
 import { a } from '@aeye/schema';
-import { OpenAIProvider } from '../openai';
-import { openaiModels } from '../../../models/src/models/openai';
+import { OpenAIProvider } from '../openai.js';
+import { openaiModels } from '../../../models/src/models/openai.js';
 
 const mockChatCreate = jest.fn();
 const mockResponsesCreate = jest.fn();

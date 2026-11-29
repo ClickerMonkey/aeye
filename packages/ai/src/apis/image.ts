@@ -5,7 +5,7 @@
  */
 
 import { getChunksFromResponse, getResponseFromChunks, ModelInput } from '@aeye/core';
-import type { AI } from '../ai';
+import type { AI } from '../ai.js';
 import type {
   AIBaseTypes,
   AIContext,
@@ -25,8 +25,8 @@ import type {
   Response,
   SelectedModelFor,
   Usage
-} from '../types';
-import { BaseAPI } from './base';
+} from '../types.js';
+import { BaseAPI } from './base.js';
 
 /**
  * Output tokens for one 1024×1024 image by quality, from OpenAI's published

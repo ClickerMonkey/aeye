@@ -6,16 +6,16 @@
  */
 
 import { accumulateUsage, Agent, Events, Extend, Fn, FnResolved, mapSchemaArgs, MessageContentType, Prompt, resolveFn, RetoolResult, Tool, ToolCompatible, Tuple } from '@aeye/core';
-import { BatchAPI } from './apis/batch';
-import { ChatAPI } from './apis/chat';
-import { EmbedAPI } from './apis/embed';
-import { RerankAPI } from './apis/rerank';
-import { DecideAPI } from './apis/decide';
-import { ImageAPI } from './apis/image';
-import { ModelsAPI } from './apis/models';
-import { SpeechAPI } from './apis/speech';
-import { TranscribeAPI } from './apis/transcribe';
-import { ModelRegistry } from './registry';
+import { BatchAPI } from './apis/batch.js';
+import { ChatAPI } from './apis/chat.js';
+import { EmbedAPI } from './apis/embed.js';
+import { RerankAPI } from './apis/rerank.js';
+import { DecideAPI } from './apis/decide.js';
+import { ImageAPI } from './apis/image.js';
+import { ModelsAPI } from './apis/models.js';
+import { SpeechAPI } from './apis/speech.js';
+import { TranscribeAPI } from './apis/transcribe.js';
+import { ModelRegistry } from './registry.js';
 import type {
   AgentInput,
   AIBaseMetadata,
@@ -49,7 +49,7 @@ import type {
   StrictPartial,
   ToolInput,
   Usage
-} from './types';
+} from './types.js';
 
 // Helper types for AI components
 

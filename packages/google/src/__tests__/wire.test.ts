@@ -9,8 +9,8 @@
 
 import type { ModelInfo, ModelParameter } from '@aeye/ai';
 import type { Request } from '@aeye/core';
-import { googleOptions } from '../models';
-import { content, ctx, FakeFetch, googleModels, info, provider } from './fake';
+import { googleOptions } from '../models.js';
+import { content, ctx, FakeFetch, googleModels, info, provider } from './fake.js';
 
 const PIXEL = 'data:image/png;base64,iVBORw0KGgo=';
 

@@ -11,9 +11,9 @@ import * as path from 'path';
 import { fileURLToPath } from 'url';
 import { detectTier, type ModelCapability, type ModelInfo, type ModelParameter, type ModelPricing } from '@aeye/ai';
 import type { ReasoningEffort } from '@aeye/core';
-import { writeModelJSON } from '../codegen';
-import { writeScraped } from '../scraped';
-import { amount, bullets, fetchMarkdown, isoDate, reasoningEfforts, section, subsections, tableRows } from './docs';
+import { writeModelJSON } from '../codegen.js';
+import { writeScraped } from '../scraped.js';
+import { amount, bullets, fetchMarkdown, isoDate, reasoningEfforts, section, subsections, tableRows } from './docs.js';
 
 const DOCS = 'https://developers.openai.com/api/docs';
 

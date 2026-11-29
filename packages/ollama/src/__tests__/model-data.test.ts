@@ -7,7 +7,7 @@
 
 import { AI, type AIContextAny, type ModelInfo, type Request } from '@aeye/ai';
 import { a } from '@aeye/schema';
-import { OllamaProvider } from '../ollama';
+import { OllamaProvider } from '../ollama.js';
 
 /** A fake Ollama `/v1/chat/completions` recording what it was sent. */
 function fake() {

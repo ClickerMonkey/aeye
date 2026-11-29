@@ -5,9 +5,9 @@
  */
 
 import { a } from '@aeye/schema';
-import { isWav, pcmToWav } from '../media';
-import { defaultGoogleModel, googleOptions } from '../models';
-import { content, ctx, FakeFetch, info, provider } from './fake';
+import { isWav, pcmToWav } from '../media.js';
+import { defaultGoogleModel, googleOptions } from '../models.js';
+import { content, ctx, FakeFetch, info, provider } from './fake.js';
 
 async function bytes(stream: ReadableStream<Uint8Array>): Promise<Buffer> {
   const chunks: Uint8Array[] = [];

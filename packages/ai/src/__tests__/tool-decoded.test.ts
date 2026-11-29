@@ -10,8 +10,8 @@
  */
 
 import { a } from '@aeye/schema';
-import { AI } from '../ai';
-import { createMockProvider } from './mocks/provider.mock';
+import { AI } from '../ai.js';
+import { createMockProvider } from './mocks/provider.mock.js';
 
 /** A domain class the codec builds from the wire params. */
 class Greeter {

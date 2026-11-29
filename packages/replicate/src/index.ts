@@ -1,1 +1,1 @@
-export * from './replicate';
+export * from './replicate.js';

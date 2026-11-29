@@ -10,9 +10,9 @@
 import * as path from 'path';
 import { fileURLToPath } from 'url';
 import type { ModelCapability, ModelInfo, ModelPricing } from '@aeye/ai';
-import { writeModelJSON } from '../codegen';
-import { writeScraped } from '../scraped';
-import { amount, bullets, fetchMarkdown, isoDate, reasoningEfforts, section, tableRecords } from './docs';
+import { writeModelJSON } from '../codegen.js';
+import { writeScraped } from '../scraped.js';
+import { amount, bullets, fetchMarkdown, isoDate, reasoningEfforts, section, tableRecords } from './docs.js';
 
 const DOCS = 'https://docs.aws.amazon.com/bedrock/latest/userguide';
 

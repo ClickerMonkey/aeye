@@ -11,10 +11,6 @@
         "types": "./dist/src/index.d.ts",
         "default": "./dist/src/index.js"
       },
-      "require": {
-        "types": "./dist/src/index.d.ts",
-        "default": "./dist/src/index.js"
-      },
       "default": "./dist/src/index.js"
     }
   },

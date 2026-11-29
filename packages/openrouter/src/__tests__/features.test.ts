@@ -4,8 +4,8 @@
 
 import { AI, type AIContextAny, type Request } from '@aeye/ai';
 import { accumulateReasoning, TEXT_TOOL_SCHEMA, type Reasoning } from '@aeye/core';
-import { convertOpenRouterModel, OpenRouterProvider } from '../openrouter';
-import type { OpenRouterModel } from '../types';
+import { convertOpenRouterModel, OpenRouterProvider } from '../openrouter.js';
+import type { OpenRouterModel } from '../types.js';
 
 const mockCreate = jest.fn();
 jest.mock('openai', () => jest.fn().mockImplementation(() => ({

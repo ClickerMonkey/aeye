@@ -6,9 +6,9 @@
 
 import { a } from '@aeye/schema';
 import type { Request, SchemaDelivery } from '@aeye/core';
-import { AI } from '../ai';
-import { ChatAPI } from '../apis/chat';
-import type { AIBaseTypes, ModelCapability } from '../types';
+import { AI } from '../ai.js';
+import { ChatAPI } from '../apis/chat.js';
+import type { AIBaseTypes, ModelCapability } from '../types.js';
 
 class Capabilities<T extends AIBaseTypes> extends ChatAPI<T> {
   of(request: Request) {

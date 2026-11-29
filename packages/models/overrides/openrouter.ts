@@ -17,7 +17,7 @@
  * and never strict (docs/plans/schema-dialects-2026.md § 6).
  */
 
-import type { ProviderOverrides } from './types';
+import type { ProviderOverrides } from './types.js';
 
 const strict = (base: string) => ({ schema: { base }, capabilities: { add: ['toolsStrict' as const] } });
 

@@ -5,10 +5,10 @@
  */
 
 import { a } from '@aeye/schema';
-import { Agent } from '../agent';
-import { Prompt } from '../prompt';
-import { Tool } from '../tool';
-import type { Context } from '../types';
+import { Agent } from '../agent.js';
+import { Prompt } from '../prompt.js';
+import { Tool } from '../tool.js';
+import type { Context } from '../types.js';
 
 interface TestMetadata {
   model?: string;

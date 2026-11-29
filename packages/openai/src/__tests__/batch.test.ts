@@ -3,7 +3,7 @@
  */
 
 import { AI, type AIContextAny, type Request } from '@aeye/ai';
-import { OpenAIProvider } from '../openai';
+import { OpenAIProvider } from '../openai.js';
 
 const mockFilesCreate = jest.fn();
 const mockFilesContent = jest.fn();

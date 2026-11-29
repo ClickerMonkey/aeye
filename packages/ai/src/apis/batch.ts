@@ -18,7 +18,7 @@
  */
 
 import { accumulateUsage } from '@aeye/core';
-import type { AI } from '../ai';
+import type { AI } from '../ai.js';
 import type {
   AIBaseTypes,
   AIContext,
@@ -28,7 +28,7 @@ import type {
   BatchStatus,
   Request,
   Usage,
-} from '../types';
+} from '../types.js';
 
 /**
  * Statuses a batch never leaves.

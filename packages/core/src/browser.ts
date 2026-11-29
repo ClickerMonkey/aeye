@@ -4,10 +4,10 @@
  * This entry point excludes Node.js-only utilities (to.ts) that depend on fs, path, and stream.
  */
 
-export * from './types';
-export * from './common';
-export * from './schema';
-export * from './claims';
-export * from './tool';
-export * from './prompt';
-export * from './agent';
+export * from './types.js';
+export * from './common.js';
+export * from './schema.js';
+export * from './claims.js';
+export * from './tool.js';
+export * from './prompt.js';
+export * from './agent.js';

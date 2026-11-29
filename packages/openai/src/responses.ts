@@ -8,8 +8,8 @@
 
 import { replaysTo, type Chunk, type HostedTool, type Reasoning, type ToolCall } from '@aeye/core';
 import OpenAI from 'openai';
-import { responsesUsage, toCitation, toModeration, toServiceTier } from './convert';
-import { ProviderError } from './types';
+import { responsesUsage, toCitation, toModeration, toServiceTier } from './convert.js';
+import { ProviderError } from './types.js';
 
 /**
  * The `ReasoningDetail.format` reasoning items round-trip through. OpenRouter

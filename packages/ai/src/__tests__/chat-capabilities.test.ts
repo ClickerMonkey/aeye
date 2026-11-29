@@ -4,10 +4,10 @@
  * The chat API derives selection criteria from the shape of a request.
  */
 
-import { ChatAPI } from '../apis/chat';
-import { AI } from '../ai';
-import type { AIBaseTypes, ModelCapability, ModelParameter, Request } from '../types';
-import { createMockProvider } from './mocks/provider.mock';
+import { ChatAPI } from '../apis/chat.js';
+import { AI } from '../ai.js';
+import type { AIBaseTypes, ModelCapability, ModelParameter, Request } from '../types.js';
+import { createMockProvider } from './mocks/provider.mock.js';
 
 class ProbeChatAPI<T extends AIBaseTypes> extends ChatAPI<T> {
   required(request: Request): ModelCapability[] {

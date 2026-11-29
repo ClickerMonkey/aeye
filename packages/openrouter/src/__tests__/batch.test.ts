@@ -3,7 +3,7 @@
  */
 
 import { AI, type AIContextAny } from '@aeye/ai';
-import { OpenRouterProvider } from '../openrouter';
+import { OpenRouterProvider } from '../openrouter.js';
 
 const mockPost = jest.fn();
 const mockGet = jest.fn();

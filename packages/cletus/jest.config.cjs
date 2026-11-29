@@ -19,6 +19,7 @@ module.exports = {
   ],
   moduleNameMapper: {
     '^@aeye/(.*)$': '<rootDir>/../$1/src',
+    '^(\\.{1,2}/.*)\\.js$': '$1',
     '^file-type$': '<rootDir>/src/__mocks__/file-type.ts'
   },
   collectCoverageFrom: [

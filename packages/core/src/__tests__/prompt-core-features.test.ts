@@ -10,11 +10,11 @@
  */
 
 import { a } from '@aeye/schema';
-import { DEFAULT_USER_TURN, Prompt } from '../prompt';
-import { Tool } from '../tool';
-import { Context } from '../types';
-import { createMockExecutor, createMockStreamer } from './mocks/executor.mock';
-import { mockMessages } from './mocks/fixtures';
+import { DEFAULT_USER_TURN, Prompt } from '../prompt.js';
+import { Tool } from '../tool.js';
+import { Context } from '../types.js';
+import { createMockExecutor, createMockStreamer } from './mocks/executor.mock.js';
+import { mockMessages } from './mocks/fixtures.js';
 
 describe('Prompt', () => {
   describe('Construction', () => {

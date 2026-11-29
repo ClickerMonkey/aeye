@@ -3,7 +3,7 @@
  * HTTP status when it has none (an empty body), never just "[openai] ".
  */
 
-import { ProviderError, providerErrorText } from '../types';
+import { ProviderError, providerErrorText } from '../types.js';
 
 describe('provider errors are never empty', () => {
   it('adds the cause message', () => {

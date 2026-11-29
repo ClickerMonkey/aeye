@@ -15,7 +15,7 @@
  * - `models`: every Claude, Nova and embedding model by exact id.
  */
 
-import type { ModelPatch, ProviderOverrides } from './types';
+import type { ModelPatch, ProviderOverrides } from './types.js';
 
 /** Claude that always thinks: `disabled` is a 400; most also reject a forced tool choice. */
 const alwaysThinks = (forcedToolChoice: boolean): ModelPatch => ({

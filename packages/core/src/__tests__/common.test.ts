@@ -19,8 +19,8 @@ import {
   getResponseFromChunks,
   getChunksFromResponse,
   withEvents,
-} from '../common';
-import { Usage, Chunk, Reasoning, Response, Component, Context, Events } from '../types';
+} from '../common.js';
+import { Usage, Chunk, Reasoning, Response, Component, Context, Events } from '../types.js';
 
 describe('Common Utilities', () => {
   describe('resolveFn', () => {

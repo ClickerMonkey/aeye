@@ -17,8 +17,8 @@
  */
 
 import { a } from '@aeye/schema';
-import { Prompt, PromptEvent } from '../prompt';
-import type { Context, Request, Response } from '../types';
+import { Prompt, PromptEvent } from '../prompt.js';
+import type { Context, Request, Response } from '../types.js';
 
 /** The schemaDelivery observed on each request (or `'dropped'` when the wire
  * schema is gone — never happens in pure-core, but kept for clarity). */

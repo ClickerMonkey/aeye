@@ -5,10 +5,10 @@
  */
 
 import { models } from '@aeye/models';
-import { AI } from '../ai';
-import { createMockModels, createMockProvider } from './mocks/provider.mock';
-import type { EmbeddingRequest, ModelInfo } from '../types';
-import { embeddingImageBase64, embeddingInputs, embeddingTexts, estimateEmbeddingUsage, ImageEmbeddingError, isEmbeddingImage } from '../apis/embed';
+import { AI } from '../ai.js';
+import { createMockModels, createMockProvider } from './mocks/provider.mock.js';
+import type { EmbeddingRequest, ModelInfo } from '../types.js';
+import { embeddingImageBase64, embeddingInputs, embeddingTexts, estimateEmbeddingUsage, ImageEmbeddingError, isEmbeddingImage } from '../apis/embed.js';
 
 describe('Embed API', () => {
   describe('Embedding Generation', () => {

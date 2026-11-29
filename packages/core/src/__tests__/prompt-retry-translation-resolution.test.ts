@@ -6,10 +6,10 @@
  */
 
 import { a } from '@aeye/schema';
-import { Prompt, PromptEvent } from '../prompt';
-import { AnyTool, Tool } from '../tool';
-import { Context } from '../types';
-import { createMockExecutor } from './mocks/executor.mock';
+import { Prompt, PromptEvent } from '../prompt.js';
+import { AnyTool, Tool } from '../tool.js';
+import { Context } from '../types.js';
+import { createMockExecutor } from './mocks/executor.mock.js';
 
 describe('Prompt Additional Coverage', () => {
   describe('Asynchronous Tool Argument Parsing', () => {

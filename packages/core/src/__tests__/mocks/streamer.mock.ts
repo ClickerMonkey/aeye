@@ -4,7 +4,7 @@
  * Provides mock streamer implementations for testing streaming without real API calls.
  */
 
-import type { Streamer, Chunk } from '../../types';
+import type { Streamer, Chunk } from '../../types.js';
 
 export interface MockStreamerOptions {
   chunks?: Partial<Chunk>[];

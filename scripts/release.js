@@ -8,7 +8,8 @@
  * and every internal package they build against, are built clean first
  * (dist and tsbuildinfo removed: a stale file such as an old dist/schema.js
  * would shadow a newer module), and nothing is published unless every build
- * succeeds. Versions already on npm are skipped, so it's safe to run again.
+ * succeeds and every built package loads under plain Node ESM (scripts/check-esm.mjs). Versions already on
+ * npm are skipped, so it's safe to run again.
  *
  * Every public package shares one version (set it with `npm run version:set`);
  * the release refuses to run when they differ. In GitHub Actions (the Release
@@ -115,6 +116,11 @@ for (const name of order.filter(name => needed.has(name))) {
   console.log(`\n=== build ${name}`);
   if (!run(`npm run build -w ${name}`)) fail(`Build failed: ${name}`);
 }
+
+// Every package to publish must load from its built dist under plain Node ESM (relative imports carry .js, every
+// exports entry imports and requires): tsx and the test runners forgive what a consumer's Node refuses.
+console.log('\n=== check plain Node ESM');
+if (!run(`node scripts/check-esm.mjs ${unpublished.join(' ')}`)) fail('A built package does not load under plain Node: nothing was published.');
 
 for (const name of unpublished) {
   console.log(`\n=== publish ${name}@${version(name)}`);

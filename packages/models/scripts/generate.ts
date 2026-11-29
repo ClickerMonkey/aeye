@@ -15,10 +15,10 @@ import * as fs from 'fs/promises';
 import * as path from 'path';
 import { fileURLToPath, pathToFileURL } from 'url';
 import type { ModelInfo } from '@aeye/ai';
-import { generateMainIndexTS, generateModelsIndexTS, generateModelTS } from './codegen';
-import { mergeOverrides, type MergeReport } from './merge';
-import { readScraped, toJSON } from './scraped';
-import type { ProviderOverrides } from '../overrides/types';
+import { generateMainIndexTS, generateModelsIndexTS, generateModelTS } from './codegen.js';
+import { mergeOverrides, type MergeReport } from './merge.js';
+import { readScraped, toJSON } from './scraped.js';
+import type { ProviderOverrides } from '../overrides/types.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const SRC = path.join(__dirname, '../src');

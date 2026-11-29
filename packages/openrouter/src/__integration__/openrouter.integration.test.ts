@@ -5,10 +5,10 @@
  * Requires OPENROUTER_API_KEY environment variable.
  */
 
-import { OpenRouterProvider } from '../openrouter';
+import { OpenRouterProvider } from '../openrouter.js';
 import type { Request } from '@aeye/ai';
 import { a } from '@aeye/schema';
-import { getAPIKey, skipIfNoAPIKey } from './setup';
+import { getAPIKey, skipIfNoAPIKey } from './setup.js';
 
 const describeIntegration = skipIfNoAPIKey();
 

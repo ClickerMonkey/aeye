@@ -4,8 +4,8 @@
  * Tests for type utilities and basic type operations.
  */
 
-import { accumulateUsage } from '../common';
-import type { Usage } from '../types';
+import { accumulateUsage } from '../common.js';
+import type { Usage } from '../types.js';
 
 describe('Type Utilities', () => {
   describe('accumulateUsage', () => {

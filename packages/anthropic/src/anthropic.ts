@@ -56,7 +56,7 @@ import {
   toThinking,
   toTools,
   toWireServiceTier,
-} from './convert';
+} from './convert.js';
 import {
   type AnthropicApiVersion,
   type AnthropicModelOptions,
@@ -66,9 +66,9 @@ import {
   ANTHROPIC_SCHEMA_DEFAULTS,
   findModel,
   traitsOf,
-} from './models';
-import { abortError, errorStatus, isSpendLimit, retryAfterMs, type RetryConfig, type RetryContext, type RetryEvents, withRetry } from './retry';
-import { ContextWindowError, ProviderAuthError, ProviderError, ProviderQuotaError, RateLimitError } from './types';
+} from './models.js';
+import { abortError, errorStatus, isSpendLimit, retryAfterMs, type RetryConfig, type RetryContext, type RetryEvents, withRetry } from './retry.js';
+import { ContextWindowError, ProviderAuthError, ProviderError, ProviderQuotaError, RateLimitError } from './types.js';
 
 type MessageCreateParams = Anthropic.Messages.MessageCreateParamsNonStreaming;
 type CountTokensParams = Anthropic.Messages.MessageCountTokensParams;

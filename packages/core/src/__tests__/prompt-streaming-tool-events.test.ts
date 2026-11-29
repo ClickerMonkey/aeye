@@ -6,10 +6,10 @@
  */
 
 import { a } from '@aeye/schema';
-import { Prompt, PromptEvent } from '../prompt';
-import { AnyTool, Tool } from '../tool';
-import { Context } from '../types';
-import { createMockExecutor, createMockStreamer } from './mocks/executor.mock';
+import { Prompt, PromptEvent } from '../prompt.js';
+import { AnyTool, Tool } from '../tool.js';
+import { Context } from '../types.js';
+import { createMockExecutor, createMockStreamer } from './mocks/executor.mock.js';
 
 describe('Prompt Streaming and Tool Events', () => {
   describe('Stream Controller Abort Handling', () => {

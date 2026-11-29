@@ -8,9 +8,9 @@
 import { AI, type ModelInfo, type Request } from '@aeye/ai';
 import type { Chunk, Response } from '@aeye/core';
 import { a } from '@aeye/schema';
-import { AnthropicProvider } from '../anthropic';
-import { anthropicModels } from '../../../models/src/models/anthropic';
-import { getAPIKey, skipIfNoAPIKey } from './setup';
+import { AnthropicProvider } from '../anthropic.js';
+import { anthropicModels } from '../../../models/src/models/anthropic.js';
+import { getAPIKey, skipIfNoAPIKey } from './setup.js';
 
 const describeIntegration = skipIfNoAPIKey();
 const MODELS = ['claude-haiku-5-5', 'claude-sonnet-5-5', 'claude-opus-5-5'];

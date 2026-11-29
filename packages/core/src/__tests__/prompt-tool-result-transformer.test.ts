@@ -24,10 +24,10 @@
  */
 
 import { a } from '@aeye/schema';
-import { Prompt, PromptEvent, ToolResultEvent } from '../prompt';
-import { AnyTool, Tool, PromptSuspend, ToolInterrupt } from '../tool';
-import { Context, Message } from '../types';
-import { createMockExecutor } from './mocks/executor.mock';
+import { Prompt, PromptEvent, ToolResultEvent } from '../prompt.js';
+import { AnyTool, Tool, PromptSuspend, ToolInterrupt } from '../tool.js';
+import { Context, Message } from '../types.js';
+import { createMockExecutor } from './mocks/executor.mock.js';
 
 type Ev = PromptEvent<any, [AnyTool]>;
 

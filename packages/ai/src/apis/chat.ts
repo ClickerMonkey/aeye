@@ -36,8 +36,8 @@
  */
 
 import { getChunksFromResponse, getResponseFromChunks, structuredOutput, type Executor, type MessageContentType, type ResponseFormat, type Streamer, type Usage } from '@aeye/core';
-import { INPUT_CAPABILITIES, OUTPUT_CAPABILITIES, supportedRequest } from '../common';
-import type { AI } from '../ai';
+import { INPUT_CAPABILITIES, OUTPUT_CAPABILITIES, supportedRequest } from '../common.js';
+import type { AI } from '../ai.js';
 import type {
   AIBaseTypes,
   AIContext,
@@ -50,8 +50,8 @@ import type {
   Request,
   Response,
   SelectedModelFor
-} from '../types';
-import { BaseAPI } from './base';
+} from '../types.js';
+import { BaseAPI } from './base.js';
 
 /**
  * Content whose capability is only preferred: most registries don't record

@@ -7,8 +7,8 @@
  * A model whose parameters aren't known gets the request unchanged.
  */
 
-import { AI } from '../ai';
-import type { AIContextAny, AIMetadataAny, Executor, ModelInfo, ModelParameter, Provider, Request, Response } from '../types';
+import { AI } from '../ai.js';
+import type { AIContextAny, AIMetadataAny, Executor, ModelInfo, ModelParameter, Provider, Request, Response } from '../types.js';
 
 /** A provider with the given models whose executor records each request it is sent. */
 function recordingProvider(models: ModelInfo[]): { provider: Provider; sent: Request[] } {

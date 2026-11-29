@@ -4,7 +4,7 @@
  * Tests for the provider hook functionality.
  */
 
-import { OpenAIProvider } from '../openai';
+import { OpenAIProvider } from '../openai.js';
 import type { Request, Response, ImageGenerationRequest, ImageGenerationResponse, AIContextAny } from '@aeye/ai';
 import { AI } from '@aeye/ai';
 

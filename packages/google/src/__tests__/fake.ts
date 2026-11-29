@@ -5,8 +5,8 @@
  */
 
 import { AI, type AIContextAny, type ModelInfo } from '@aeye/ai';
-import { GoogleProvider, type GoogleConfig } from '../google';
-import { googleModels } from '../../../models/src/models/google';
+import { GoogleProvider, type GoogleConfig } from '../google.js';
+import { googleModels } from '../../../models/src/models/google.js';
 
 export interface Sent {
   url: string;

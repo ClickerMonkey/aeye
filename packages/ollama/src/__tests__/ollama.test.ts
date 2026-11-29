@@ -4,8 +4,8 @@
  */
 
 import { AI, type AIContextAny, DecisionLimitError } from '@aeye/ai';
-import { capabilitiesOf, OLLAMA_SYSTEM_ONE_LIMITS, OllamaProvider } from '../ollama';
-import { numCtxOf, OllamaApi, type OllamaShow, reasons, servedDefault, servedWindow, takesTools, trainedLengthOf, unsetWindow } from '../api';
+import { capabilitiesOf, OLLAMA_SYSTEM_ONE_LIMITS, OllamaProvider } from '../ollama.js';
+import { numCtxOf, OllamaApi, type OllamaShow, reasons, servedDefault, servedWindow, takesTools, trainedLengthOf, unsetWindow } from '../api.js';
 
 const QWEN: OllamaShow = { parameters: 'num_ctx 8192\nstop "<|im_end|>"', template: '{{ if .Tools }}tools{{ end }}', model_info: { 'qwen2.context_length': 32_768 }, details: { family: 'qwen2', parameter_size: '3B' } };
 const R1: OllamaShow = { parameters: 'stop "<｜User｜>"', template: '<｜User｜>{{ .Content }}', model_info: { 'qwen2.context_length': 131_072 } };

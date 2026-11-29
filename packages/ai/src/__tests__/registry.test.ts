@@ -4,9 +4,9 @@
  * Tests for the ModelRegistry class including model listing, searching, and selection.
  */
 
-import { ModelRegistry } from '../registry';
-import { ModelHandler } from '../types';
-import { createMockProvider } from './mocks/provider.mock';
+import { ModelRegistry } from '../registry.js';
+import { ModelHandler } from '../types.js';
+import { createMockProvider } from './mocks/provider.mock.js';
 
 describe('ModelRegistry', () => {
   describe('Construction and Initialization', () => {

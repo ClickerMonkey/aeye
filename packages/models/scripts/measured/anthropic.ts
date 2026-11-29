@@ -14,8 +14,8 @@ import * as fs from 'fs/promises';
 import * as path from 'path';
 import { fileURLToPath } from 'url';
 import type { ReasoningEffort } from '@aeye/core';
-import type { ModelPatch } from '../../overrides/types';
-import type { Measurement } from '../measured';
+import type { ModelPatch } from '../../overrides/types.js';
+import type { Measurement } from '../measured.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const LIVE = path.join(__dirname, '../../../anthropic/live');

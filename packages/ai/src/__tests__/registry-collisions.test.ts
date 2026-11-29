@@ -6,9 +6,9 @@
  * and resolves an id the same whatever order the catalogs were registered in.
  */
 
-import { ModelRegistry } from '../registry';
-import type { ModelInfo } from '../types';
-import { createMockProvider } from './mocks/provider.mock';
+import { ModelRegistry } from '../registry.js';
+import type { ModelInfo } from '../types.js';
+import { createMockProvider } from './mocks/provider.mock.js';
 
 const model = (provider: string, id: string, extra: Partial<ModelInfo> = {}): ModelInfo => ({
   provider, id, name: id, capabilities: new Set(['chat']), tier: 'efficient', pricing: { text: { input: 1, output: 2 } }, contextWindow: 1000, ...extra,

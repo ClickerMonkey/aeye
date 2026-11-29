@@ -3,7 +3,7 @@
  */
 
 import type { DecisionRequest } from '@aeye/ai';
-import { fromSystemOneAnswer, fromSystemOneAnswers, type SystemOneAnswer, systemOneTextBytes, toSystemOneImages, toSystemOneParams, toSystemOneQuestions } from '../systemone';
+import { fromSystemOneAnswer, fromSystemOneAnswers, type SystemOneAnswer, systemOneTextBytes, toSystemOneImages, toSystemOneParams, toSystemOneQuestions } from '../systemone.js';
 
 const request: DecisionRequest = {
   input: 'Charged twice.',

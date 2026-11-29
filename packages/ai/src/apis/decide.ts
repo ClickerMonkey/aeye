@@ -33,8 +33,8 @@ import type {
   ModelHandlerFor,
   ModelInfo,
   SelectedModelFor
-} from '../types';
-import { GetAPI } from './get';
+} from '../types.js';
+import { GetAPI } from './get.js';
 
 /**
  * A decision call larger than its model takes (`ModelInfo.maxQuestions` or

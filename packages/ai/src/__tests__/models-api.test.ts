@@ -4,8 +4,8 @@
  * Tests for the Models API covering model listing and information retrieval.
  */
 
-import { AI } from '../ai';
-import { createMockProvider } from './mocks/provider.mock';
+import { AI } from '../ai.js';
+import { createMockProvider } from './mocks/provider.mock.js';
 
 describe('Models API', () => {
   describe('Model Listing', () => {

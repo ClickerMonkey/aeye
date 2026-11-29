@@ -4,19 +4,19 @@
  * Main export file for the class-based AI library.
  */
 
-export * from './types';
-export * from './common';
-export * from './modelDetection';
-export * from './ai';
-export * from './registry';
-export * from './apis/models';
-export * from './apis/base';
-export * from './apis/batch';
-export * from './apis/chat';
-export * from './apis/embed';
-export * from './apis/get';
-export * from './apis/rerank';
-export * from './apis/decide';
-export * from './apis/image';
-export * from './apis/speech';
-export * from './apis/transcribe';
+export * from './types.js';
+export * from './common.js';
+export * from './modelDetection.js';
+export * from './ai.js';
+export * from './registry.js';
+export * from './apis/models.js';
+export * from './apis/base.js';
+export * from './apis/batch.js';
+export * from './apis/chat.js';
+export * from './apis/embed.js';
+export * from './apis/get.js';
+export * from './apis/rerank.js';
+export * from './apis/decide.js';
+export * from './apis/image.js';
+export * from './apis/speech.js';
+export * from './apis/transcribe.js';

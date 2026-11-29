@@ -20,10 +20,10 @@
  */
 
 import { a } from '@aeye/schema';
-import { Prompt, PromptEvent } from '../prompt';
-import { AnyTool, Tool, PromptSuspend, ToolInterrupt } from '../tool';
-import { Context, Message } from '../types';
-import { createMockExecutor } from './mocks/executor.mock';
+import { Prompt, PromptEvent } from '../prompt.js';
+import { AnyTool, Tool, PromptSuspend, ToolInterrupt } from '../tool.js';
+import { Context, Message } from '../types.js';
+import { createMockExecutor } from './mocks/executor.mock.js';
 
 describe('Prompt tool_call ↔ tool result pairing', () => {
   describe('toolsComplete: true (default) — synthesis pass', () => {

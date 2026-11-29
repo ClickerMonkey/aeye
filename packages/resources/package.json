@@ -11,18 +11,10 @@
         "types": "./dist/index.d.ts",
         "default": "./dist/index.js"
       },
-      "require": {
-        "types": "./dist/index.d.ts",
-        "default": "./dist/index.js"
-      },
       "default": "./dist/index.js"
     },
     "./section-keys": {
       "import": {
-        "types": "./dist/section-keys.d.ts",
-        "default": "./dist/section-keys.js"
-      },
-      "require": {
         "types": "./dist/section-keys.d.ts",
         "default": "./dist/section-keys.js"
       },
@@ -33,18 +25,10 @@
         "types": "./dist/versions.d.ts",
         "default": "./dist/versions.js"
       },
-      "require": {
-        "types": "./dist/versions.d.ts",
-        "default": "./dist/versions.js"
-      },
       "default": "./dist/versions.js"
     },
     "./default": {
       "import": {
-        "types": "./dist/default.d.ts",
-        "default": "./dist/default.js"
-      },
-      "require": {
         "types": "./dist/default.d.ts",
         "default": "./dist/default.js"
       },

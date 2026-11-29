@@ -32,8 +32,8 @@ import type {
   ThinkingConfig,
   Tool,
 } from '@google/genai';
-import type { GoogleModelOptions } from './models';
-import { GoogleError } from './types';
+import type { GoogleModelOptions } from './models.js';
+import { GoogleError } from './types.js';
 
 /**
  * The provider name, which marks the reasoning (thought signatures) Gemini
