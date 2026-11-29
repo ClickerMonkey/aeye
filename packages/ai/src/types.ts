@@ -283,9 +283,12 @@ export interface ModelInfo<TProvider extends string = string> extends Model {
    * The schemas this model reads, as plain data (`@aeye/schema`
    * `ModelSchema`): a named base (`'anthropic'`, `'openai'`, `'google'`,
    * `'xai'`, `'ollama'`, `'lenient'`, …) overridden field by field with the
-   * tool-argument and structured-output dialects, their strictness, output
-   * delivery, the enforced constraint keywords and the model's exact limits
-   * (per schema and per request). `@aeye/models` fills it from the scrape
+   * tool-argument and structured-output dialects (the profile each extends,
+   * then every shape rule of the strict and the non-strict one: `rules`,
+   * `looseRules`), their strictness, output delivery, the enforced
+   * constraint keywords and formats, and the model's exact limits (per
+   * schema and per request). With no base it can say a whole dialect
+   * inline; every option is listed in `@aeye/schema` `rules.ts`. `@aeye/models` fills it from the scrape
    * and the measured overrides; `profileFor(model)` reads only this (then
    * `strictFormat`, then the provider's declared default).
    *

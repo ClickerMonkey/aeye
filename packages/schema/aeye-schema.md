@@ -185,10 +185,53 @@ as it is. Everything comes from data on the model; nothing is matched on its id 
 
 - The rules are `model.schema` (`ModelSchema`, `rules.ts`): a named base (`registerSchemaBase`:
   `lenient`, `openai`, `openai-finetuned`, `anthropic`, `google`, `google-openapi`, `xai`,
-  `ollama`) overridden field by field — `tools` / `output` (`strict`, `dialect`, `loose`, `limits`,
-  `constraints`, `formats`), `delivery`, and request-wide `limits` (`requestProperties`, …).
-  `@aeye/models` fills it per model, with each model's measured limits
+  `ollama`) overridden field by field — `tools` / `output` (`strict`, `dialect`, `loose`, `rules`,
+  `limits`, `constraints`, `formats`, `looseRules`), `delivery`, and request-wide `limits`
+  (`requestProperties`, …). `@aeye/models` fills it per model, with each model's measured limits
   (`{ base: 'anthropic', limits: { requestProperties: 66 }, tools: { limits: { objectProperties: 38 } } }`).
+- Every `Profile` field is data except `id`, `family` and `strict`, which come from the profile
+  `dialect` / `loose` names (provider wire code keys on the family). `rules` overrides the strict
+  dialect's shape, `looseRules` (`{ rules, limits, constraints, formats }`) the non-strict one's,
+  so a model with no base can say its whole dialect inline. Merging is field by field at every
+  level, so an override may change one rule. An unknown key or value throws when the rules are
+  resolved (`validateModelSchema`), and so do strict-side rules on a side whose `dialect` isn't strict.
+
+  ```ts
+  schema: {
+    base: 'openai',                           // optional
+    tools: {
+      strict: true, dialect: 'openai-strict', loose: 'openai',
+      rules: {
+        optional: 'null',                     // 'omit' | 'null'
+        closedObjects: true,
+        records: 'pairs',                     // 'open' | 'pairs'
+        tuples: 'object',                     // 'prefixItems' | 'object' | 'array'
+        unions: 'anyOf',                      // 'anyOf' | 'tagged'
+        nulls: 'anyOf',                       // 'type-array' | 'anyOf' | 'nullable'
+        allOf: false, conditionals: false, patternProperties: false, defs: true, refSiblings: false,
+        recursion: true,                      // true | 'guarded' | false
+        any: 'json-text',                     // 'empty' | 'flat' | 'json-text'
+        examples: 'description',              // 'keyword' | 'description' | 'none'
+        propertyOrdering: false, rootObject: true, alwaysStrictOutput: false,
+        jsonInstruction: 'Return only JSON.', audience: 'model',   // 'model' | 'people'
+      },
+      limits: {
+        properties: 5000, objectProperties: 100, objectOptionals: 50, optionals: 100, unions: 50,
+        depth: 10, enumSize: 40, enumValues: 1000, stringChars: 120000, largeEnumValues: 250, largeEnumChars: 15000,
+      },
+      constraints: { length: true, range: true, items: 'all', pattern: 'basic' },   // items: 'all' | 'min-0-1' | 'none'; pattern: 'full' | 'basic' | 'none'
+      formats: ['date', 'date-time', 'uuid'],                                       // or 'all'
+      looseRules: { rules: { rootObject: true }, limits: { enumSize: 90 }, constraints: { pattern: 'none' }, formats: 'all' },
+    },
+    output: { /* the same */ },
+    delivery: 'structured',                   // 'structured' | 'prompt'
+    limits: {
+      tools: 128, strictTools: 20, requestProperties: 66, requestOptionals: 24, requestUnions: 16,
+      requestDepth: 10, requestStringChars: 120000, requestEnumValues: 1000, requestLargeEnumValues: 250,
+      requestLargeEnumChars: 15000, requestObjectProperties: 38, requestObjectOptionals: 13,
+    },
+  }
+  ```
 - No `schema`: `strictFormat` (a base name; `'none'` is `lenient`), else `opts.defaults` (the
   provider's declared default), else `lenient`.
 - Tools are strict when `tools.strict` says so, else with the `'toolsStrict'` capability (the
@@ -197,7 +240,7 @@ as it is. Everything comes from data on the model; nothing is matched on its id 
   `delivery` says, else as prompt text when the strict output is always compiled (Anthropic), the
   provider has no non-strict output (`opts.nonStrictOutput: false`, Bedrock) or the model has no `'json'`.
 - `speaks`: families the provider can send; anything else is `lenient`.
-- `applySchemaRules(profile, side, limits)` gives the derived profile (memoized by what was applied).
+- `applySchemaRules(profile, dialect, requestLimits, loose?)` gives the derived profile (memoized by what was applied, in a fixed key order; a rule equal to the profile's own value is no change).
 
 Custom dialects: `registerProfile(profile)` (lookup by id with `getProfile`, by family with
 `familyProfile(family, strict)`).

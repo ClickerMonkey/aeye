@@ -117,8 +117,11 @@ matching ids:
 - **`schema`** (`ModelSchema` from `@aeye/schema`): a base rule set by name (`'openai'`,
   `'openai-finetuned'`, `'anthropic'`, `'google'`, `'google-openapi'`, `'xai'`, `'ollama'`,
   `'lenient'`) overridden field by field: `tools` and `output` (each `strict`, `dialect`, `loose`,
-  `limits`, `constraints`, `formats`), `delivery` of non-strict output, and request-wide `limits`
-  (`tools`, `strictTools`, `requestProperties`, `requestOptionals`, `requestUnions`). Claude
+  `rules` (every shape field of the profile), `limits`, `constraints`, `formats`, and `looseRules`
+  with the same four for the non-strict dialect), `delivery` of non-strict output, and request-wide
+  `limits` (`tools`, `strictTools`, `requestProperties`, `requestOptionals`, `requestUnions`, and
+  the other request totals). Every option is listed in `@aeye/schema`'s `rules.ts` header. The
+  merge carries any of them through: an override may set one rule of one dialect. Claude
   models carry their measured grammar ceilings here, e.g. Opus 4.8
   `{ base: 'anthropic', limits: { requestProperties: 66 }, tools: { limits: { objectProperties: 38 } } }`.
   `profileFor(model)` builds the request's profiles from it.
