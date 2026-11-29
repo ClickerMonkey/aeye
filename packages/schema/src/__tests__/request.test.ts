@@ -125,14 +125,14 @@ describe('Anthropic: the grammar ceilings measured live (2026-11-29, packages/an
     expect(claude.output.id).toBe('anthropic-strict-output');
   });
 
-  it('a strict tool takes 34 properties in one object; past it ("Schema is too complex" at 36 on Claude 4.6, 39 on 4.7+) it goes non-strict', () => {
+  it('a strict tool takes 34 properties in one object; past it ("Schema is too complex" at 36 on Opus 4.7 and earlier, 39 on Opus 4.8 and later) it goes non-strict', () => {
     expect(claude.request([tool('ok', strings(34))]).get('ok').strict).toBe(true);
     const big = claude.request([tool('big', strings(40))]).get('big');
     expect(big.strict).toBe(false);
     expect(big.reasons).toContain('"big": 40 properties in one object (limit 34)');
   });
 
-  it('a request takes 54 properties in all ("The compiled grammar is too large" at about 56 on Claude 4.6, 66 on 4.7+)', () => {
+  it('a request takes 54 properties in all ("The compiled grammar is too large" at about 56 on Opus 4.7 and earlier, 66 on Opus 4.8 and later)', () => {
     const nested = (n: number) => a.object(Object.fromEntries(Array.from({ length: n }, (_, i) => [`n${i}`, a.object({ a: a.string(), b: a.string(), c: a.string() })])));
     expect(claude.request([tool('ok', nested(13))]).get('ok').adjustments).toEqual([]);
     // Past it, the deeper levels go as JSON text and the tool stays strict

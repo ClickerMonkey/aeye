@@ -52,7 +52,7 @@ Sources the measurements were checked against: [Thinking](https://platform.claud
 - **inference_geo**: 400 on the 4.5 models; sent only from 4.6 on.
 - **Fast mode** [ANT-FM]: Opus 5.5 and Fable 5.2 without a header; Opus 5 and 4.8 need \`fast-mode-2026-02-01\` (and this account has no fast-mode rate limit for them: 429 "0 fast mode input tokens per minute"); Opus 4.6 accepts it with the header but runs at standard speed.
 - **\`max_tokens\`** over a model's limit is a 400; the provider caps it.
-- **Strict schemas** [ANT-SO, ANT-ST]: every model takes the same dialect (tables below). Beyond the documented limits (20 strict tools, 24 optional and 16 union parameters across the request), two undocumented ones, smaller on the older tokenizer (Claude 4.6 and earlier): "The compiled grammar is too large" past about 66 properties **across the whole request** on Claude 4.7+ (6 strict tools of 10 properties pass, 7 don't; no strict tool fits beside a 60-property output) and about 56 on 4.6 and earlier (5 pass, 6 don't), and "Schema is too complex" past 38 properties in one object of a strict tool (35 on 4.6 and earlier), or past 13 optional properties in one object of structured output. \`@aeye/schema\`'s Anthropic profiles now carry these, at the smaller numbers with a margin (request total 54 properties, 34 per tool object, 12 optional per output object, the output with its own profile \`anthropic-strict-output\`), so the planner sends what doesn't fit non-strict (tools) or as prompt text (output) instead of getting a 400.
+- **Strict schemas** [ANT-SO, ANT-ST]: every model takes the same dialect (tables below). Beyond the documented limits (20 strict tools, 24 optional and 16 union parameters across the request), two undocumented ones that differ by model: "The compiled grammar is too large" past about 66 properties **across the whole request** on Opus 4.8 and the 5.x models (6 strict tools of 10 properties pass, 7 don't; no strict tool fits beside a 60-property output) and about 56 on Opus 4.7 and the 4.6 and 4.5 models (5 pass, 6 don't), and "Schema is too complex" past 38 properties in one object of a strict tool (35 on those older models), or past 13 optional properties in one object of structured output. \`@aeye/schema\`'s Anthropic profiles now carry these, at the smaller numbers with a margin (request total 54 properties, 34 per tool object, 12 optional per output object, the output with its own profile \`anthropic-strict-output\`), so the planner sends what doesn't fit non-strict (tools) or as prompt text (output) instead of getting a 400.
 - **Also accepted, though the docs say otherwise**: \`minLength\`/\`maxLength\` and \`if\`/\`then\`/\`else\` in strict schemas (whether they are enforced wasn't measured, so the profile still states them in words), \`$ref: '#'\` self-recursion (only \`$defs\` cycles are rejected), and non-object roots for structured output. The profile keeps the documented, conservative choices.
 `;
 
@@ -80,7 +80,7 @@ if (dialect) {
       `\n\n### Rejections\n\n${errors(results, r => r.case)}`);
   }
 }
-const limitRuns = ['limits', 'limits-2'].map(read).filter(Boolean);
+const limitRuns = ['limits', 'limits-2', 'limits-3', 'limits-4'].map(read).filter(Boolean);
 const limits = limitRuns.length ? { measured: limitRuns[0].measured, results: limitRuns.flatMap(run => run.results) } : undefined;
 if (limits) {
   const models = [...new Set<string>(limits.results.map((r: { model: string }) => r.model))];

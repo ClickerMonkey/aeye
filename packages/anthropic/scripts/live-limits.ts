@@ -58,6 +58,7 @@ async function largest(model: string, mode: 'strict tool' | 'output', shape: (n:
 
 async function main() {
   const results: Record<string, unknown>[] = [];
+  const out = args.includes('--out') ? args[args.indexOf('--out') + 1] : 'limits';
   for (const model of MODELS) {
     for (const mode of ['strict tool', 'output'] as const) {
       for (const [name, shape] of Object.entries(shapes)) {
@@ -66,9 +67,9 @@ async function main() {
         console.log(model, mode, name, JSON.stringify(found));
       }
     }
+    // Saved as each model finishes, so a stopped run keeps what it measured
+    save(out, { measured: new Date().toISOString(), results });
   }
-  const out = args.includes('--out') ? args[args.indexOf('--out') + 1] : 'limits';
-  save(out, { measured: new Date().toISOString(), results });
   console.log(`spent $${spend.total.toFixed(4)}`);
 }
 

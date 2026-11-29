@@ -105,7 +105,7 @@ Limits [ANT-SO]. All of these count across every strict schema in the request:
 - 24 optional parameters in total.
 - 16 parameters with union types (`anyOf` or type arrays) in total.
 - An internal grammar size limit returns 400 "Schema is too complex for compilation".
-- Measured 2026-11-29 (`docs/plans/anthropic-measured-2026-11.md`): "The compiled grammar is too large" past about 66 properties across the whole request (strict tools and the output together) on Claude 4.7+, about 56 on 4.6 and earlier; "Schema is too complex" past 38 properties in one object of a strict tool (35 on 4.6 and earlier), and past 13 optional properties in one object of structured output. The `anthropic-strict` profile keeps a request total of 54 and 34 per tool object, and `anthropic-strict-output` (picked by `profileFor` for output) 12 optional per object.
+- Measured 2026-11-29 (`docs/plans/anthropic-measured-2026-11.md`): "The compiled grammar is too large" past about 66 properties across the whole request (strict tools and the output together) on Opus 4.8 and the 5.x models, about 56 on Opus 4.7 and the 4.6 and 4.5 models; "Schema is too complex" past 38 properties in one object of a strict tool (35 on those older models), and past 13 optional properties in one object of structured output. The `anthropic-strict` profile keeps a request total of 54 and 34 per tool object, and `anthropic-strict-output` (picked by `profileFor` for output) 12 optional per object.
 - Compilation times out after 180 seconds.
 
 Unsupported features return 400 with details. Non-strict tools: any JSON Schema, not grammar-enforced.

@@ -15,7 +15,7 @@ Sources the measurements were checked against: [Thinking](https://platform.claud
 - **inference_geo**: 400 on the 4.5 models; sent only from 4.6 on.
 - **Fast mode** [ANT-FM]: Opus 5.5 and Fable 5.2 without a header; Opus 5 and 4.8 need `fast-mode-2026-02-01` (and this account has no fast-mode rate limit for them: 429 "0 fast mode input tokens per minute"); Opus 4.6 accepts it with the header but runs at standard speed.
 - **`max_tokens`** over a model's limit is a 400; the provider caps it.
-- **Strict schemas** [ANT-SO, ANT-ST]: every model takes the same dialect (tables below). Beyond the documented limits (20 strict tools, 24 optional and 16 union parameters across the request), two undocumented ones: "The compiled grammar is too large" past about 66 properties **across the whole request** (6 strict tools of 10 properties pass, 7 don't; no strict tool fits beside a 60-property output), and "Schema is too complex" past 38 properties in one object of a strict tool, or past 13 optional properties in one object of structured output. `@aeye/schema`'s Anthropic profiles now carry these (request total 64 properties, 36 per tool object, 12 optional per output object, the output with its own profile `anthropic-strict-output`), so the planner sends what doesn't fit non-strict (tools) or as prompt text (output) instead of getting a 400.
+- **Strict schemas** [ANT-SO, ANT-ST]: every model takes the same dialect (tables below). Beyond the documented limits (20 strict tools, 24 optional and 16 union parameters across the request), two undocumented ones that differ by model: "The compiled grammar is too large" past about 66 properties **across the whole request** on Opus 4.8 and the 5.x models (6 strict tools of 10 properties pass, 7 don't; no strict tool fits beside a 60-property output) and about 56 on Opus 4.7 and the 4.6 and 4.5 models (5 pass, 6 don't), and "Schema is too complex" past 38 properties in one object of a strict tool (35 on those older models), or past 13 optional properties in one object of structured output. `@aeye/schema`'s Anthropic profiles now carry these, at the smaller numbers with a margin (request total 54 properties, 34 per tool object, 12 optional per output object, the output with its own profile `anthropic-strict-output`), so the planner sends what doesn't fit non-strict (tools) or as prompt text (output) instead of getting a 400.
 - **Also accepted, though the docs say otherwise**: `minLength`/`maxLength` and `if`/`then`/`else` in strict schemas (whether they are enforced wasn't measured, so the profile still states them in words), `$ref: '#'` self-recursion (only `$defs` cycles are rejected), and non-object roots for structured output. The profile keeps the documented, conservative choices.
 
 
@@ -379,29 +379,36 @@ Sources the measurements were checked against: [Thinking](https://platform.claud
 
 The largest n accepted (binary search, one schema per request), and the error past it.
 
-| | haiku-5-5 |
-|---|---|
-| strict tool: required strings | 38 |
-| strict tool: optional strings | 24 |
-| strict tool: union properties | 16 |
-| strict tool: enum properties (10 values) | 66 |
-| strict tool: nested objects (3 strings each) | 16 |
-| output: required strings | 72 |
-| output: optional strings | 13 |
-| output: union properties | 16 |
-| output: enum properties (10 values) | 72 |
-| output: nested objects (3 strings each) | 18 |
+| | haiku-5-5 | opus-5-5 | sonnet-4-6 | opus-4-6 | opus-4-7 | haiku-4-5 | fable-5-2 | sonnet-5-5 | opus-4-5 | sonnet-4-5 | opus-4-8 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| strict tool: required strings | 38 | 38 | 35 | 35 | 35 | 35 | 38 | 38 | 35 | 35 | 38 |
+| strict tool: optional strings | 24 | 24 | 24 | 24 | 24 | 24 |  |  |  |  |  |
+| strict tool: union properties | 16 | 16 | 16 | 16 | 16 |  |  |  |  |  |  |
+| strict tool: enum properties (10 values) | 66 | 66 | 57 | 57 | 57 |  |  |  |  |  |  |
+| strict tool: nested objects (3 strings each) | 16 | 16 | 14 | 14 | 14 |  |  |  |  |  |  |
+| strict tool: two objects of n required strings | 32 | 32 | 27 | 27 | 27 | 27 | 32 | 32 | 27 | 27 | 33 |
+| strict tool: n required + 6 optional strings | 32 | 32 | 29 | 29 | 29 | 29 |  |  |  |  |  |
+| strict tool: optional strings in nested objects (2 each) | 12 | 12 | 12 | 12 | 12 |  |  |  |  |  |  |
+| output: required strings | 72 | 72 | 73 | 73 | 73 | 73 | 72 | 72 | 73 | 73 | 73 |
+| output: optional strings | 13 | 13 | 13 | 13 |  | 13 |  |  |  |  |  |
+| output: union properties | 16 | 16 | 16 | 16 |  |  |  |  |  |  |  |
+| output: enum properties (10 values) | 72 | 72 | 73 | 73 |  |  |  |  |  |  |  |
+| output: nested objects (3 strings each) | 18 | 18 | 18 | 18 |  |  |  |  |  |  |  |
+| output: two objects of n required strings | 35 | 35 | 35 | 35 |  | 35 | 35 | 35 | 35 | 35 | 35 |
+| output: n required + 6 optional strings | 66 | 66 | 67 | 67 |  | 67 |  |  |  |  |  |
+| output: optional strings in nested objects (2 each) | 12 | 12 | 12 | 12 |  |  |  |  |  |  |  |
 
 - "Schema is too complex."
 - "Schemas contains too many optional parameters (25), which would make grammar compilation inefficient. Reduce the number of optional parameters in your tool schemas (limit: 24)."
 - "Schemas contains too many parameters with union types (17 parameters with type arrays or anyOf). This causes exponential compilation cost. Reduce the number of nullable or union-typed parameters (limit: 16 parameters with unions)."
 - "The compiled grammar is too large, which would cause performance issues. Simplify your tool schemas or reduce the number of strict tools."
+- "Schemas contains too many optional parameters (26), which would make grammar compilation inefficient. Reduce the number of optional parameters in your tool schemas (limit: 24)."
 
 ## @aeye/schema cases as strict tool (measured 2026-11-29)
 
 ✓ decoded and valid; `s` sent strict (tools) or as structured output (output), `p` the schema went in the prompt; `–` not called; ✗ rejected or failed to decode.
 
-| | fable-5-2 | haiku-5-5 | sonnet-5-5 | opus-5-5 | fable-5-1 | opus-5 | sonnet-5 | fable-5 | opus-4-8 | opus-4-7 | sonnet-4-6 | opus-4-6 | opus-4-5 | haiku-4-5 | sonnet-4-5 |
+| | fable-5-2 | sonnet-5-5 | opus-5-5 | fable-5-1 | opus-5 | sonnet-5 | fable-5 | opus-4-8 | opus-4-7 | haiku-5-5 | sonnet-4-6 | opus-4-6 | opus-4-5 | haiku-4-5 | sonnet-4-5 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | primitives | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s |
 | enum | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s |
@@ -436,7 +443,7 @@ None.
 
 ✓ decoded and valid; `s` sent strict (tools) or as structured output (output), `p` the schema went in the prompt; `–` not called; ✗ rejected or failed to decode.
 
-| | fable-5-2 | haiku-5-5 | sonnet-5-5 | opus-5-5 | fable-5-1 | opus-5 | sonnet-5 | fable-5 | opus-4-8 | opus-4-7 | sonnet-4-6 | opus-4-6 | opus-4-5 | haiku-4-5 | sonnet-4-5 |
+| | fable-5-2 | sonnet-5-5 | opus-5-5 | fable-5-1 | opus-5 | sonnet-5 | fable-5 | opus-4-8 | opus-4-7 | haiku-5-5 | sonnet-4-6 | opus-4-6 | opus-4-5 | haiku-4-5 | sonnet-4-5 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | primitives | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | enum | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
@@ -451,7 +458,7 @@ None.
 | enum-keyed record | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | recursive | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | refs reused | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| deep nesting (8) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✗ decode | ✓ | ✓ | ✓ | ✗ decode | ✓ | ✓ | ✗ decode | ✓ |
+| deep nesting (8) | ✓ | ✓ | ✓ | ✓ | ✓ | ✗ decode | ✓ | ✓ | ✓ | ✓ | ✗ decode | ✓ | ✓ | ✗ decode | ✓ |
 | long descriptions | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | constraints | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | defaults | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
@@ -467,13 +474,13 @@ None.
 
 - sonnet-5 / deep nesting (8): {"ok":false,"tool":"case_2_deep_nesting_8_","issues":[{"path":["next","next","next","next","next","next","next"],"codePath":["next","next","next","next","next","next","next"],"message":"Expected an object, got string."}],"message":"1 problem in the arguments of case_2_deep_nesting_8_:\n\nat next:\n{
 - sonnet-4-6 / deep nesting (8): {"ok":false,"tool":"case_2_deep_nesting_8_","issues":[{"path":["next","next","next","next","next","next","next","next"],"codePath":["next","next","next","next","next","next","next","next"],"message":"Expected a string, got an object."}],"message":"1 problem in the arguments of case_2_deep_nesting_8_
-- haiku-4-5 / deep nesting (8): {"ok":false,"tool":"case_2_deep_nesting_8_","issues":[{"path":["next"],"codePath":["next"],"message":"Expected an object, got a string of JSON text that doesn't parse (Expected ',' or '}' after property value in JSON at position 137 (line 1 column 138)); send the value itself, not as a string."}],"m
+- haiku-4-5 / deep nesting (8): {"ok":false,"tool":"case_2_deep_nesting_8_","issues":[{"path":["next"],"codePath":["next"],"message":"Expected an object, got a string of JSON text that doesn't parse (Expected ',' or '}' after property value in JSON at position 161 (line 1 column 162)); send the value itself, not as a string."}],"m
 
 ## @aeye/schema cases as output (measured 2026-11-29)
 
 ✓ decoded and valid; `s` sent strict (tools) or as structured output (output), `p` the schema went in the prompt; `–` not called; ✗ rejected or failed to decode.
 
-| | fable-5-2 | haiku-5-5 | sonnet-5-5 | opus-5-5 | fable-5-1 | opus-5 | sonnet-5 | fable-5 | opus-4-8 | opus-4-7 | sonnet-4-6 | opus-4-6 | opus-4-5 | haiku-4-5 | sonnet-4-5 |
+| | fable-5-2 | sonnet-5-5 | opus-5-5 | fable-5-1 | opus-5 | sonnet-5 | fable-5 | opus-4-8 | opus-4-7 | haiku-5-5 | sonnet-4-6 | opus-4-6 | opus-4-5 | haiku-4-5 | sonnet-4-5 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | primitives | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s |
 | enum | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s |
@@ -486,28 +493,26 @@ None.
 | tuple | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s |
 | record | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s |
 | enum-keyed record | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s |
-| recursive | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s |
+| recursive | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✗ s decode | ✓ s | ✓ s | ✓ s | ✗ s decode | ✓ s |
 | refs reused | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s |
 | deep nesting (8) | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s |
-| long descriptions | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✗ s decode |
-| constraints | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✗ s decode |
-| defaults | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✗ s decode |
-| array of unions | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✗ s decode |
+| long descriptions | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s |
+| constraints | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s |
+| defaults | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s |
+| array of unions | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s |
 | empty object | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s |
 | any and unknown | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s |
 | intersection | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s |
-| 60 properties | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s |
+| 60 properties | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ p | ✓ p | ✓ p | ✓ p | ✓ p | ✓ p |
 | 30 optional properties | ✓ p | ✓ p | ✓ p | ✓ p | ✓ p | ✓ p | ✓ p | ✓ p | ✓ p | ✓ p | ✓ p | ✓ p | ✓ p | ✓ p | ✓ p |
-| deep nesting (20) | ✓ s | ✓ s | ✓ s | ✓ s | ✗ s decode | ✓ s | ✓ s | ✗ s decode | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s |
+| deep nesting (20) | ✓ s | ✓ s | ✓ s | ✗ s decode | ✓ s | ✓ s | ✗ s decode | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s | ✓ s |
 
 ### Problems
 
 - fable-5-1 / deep nesting (20): refusal: {"ok":false,"issues":[{"path":[],"codePath":[],"message":"Not valid JSON: Unexpected end of JSON input"}],"message":"1 problem in your answer:\n\n- at (root): Not valid JSON: Unexpected end of JSON in | content: 
 - fable-5 / deep nesting (20): refusal: {"ok":false,"issues":[{"path":[],"codePath":[],"message":"Not valid JSON: Unexpected end of JSON input"}],"message":"1 problem in your answer:\n\n- at (root): Not valid JSON: Unexpected end of JSON in | content: 
-- sonnet-4-5 / long descriptions: length: {"ok":false,"issues":[{"path":[],"codePath":[],"message":"Not valid JSON: Unterminated string in JSON at position 47460 (line 1 column 47461)"}],"message":"1 problem in your answer:\n\n- at (root): No | content: {"case_0":{"note":"This is an extensive note containing detailed information about the subject matter at hand, including
-- sonnet-4-5 / constraints: length: {"ok":false,"issues":[{"path":[],"codePath":[],"message":"Not valid JSON: Unterminated string in JSON at position 47460 (line 1 column 47461)"}],"message":"1 problem in your answer:\n\n- at (root): No | content: {"case_0":{"note":"This is an extensive note containing detailed information about the subject matter at hand, including
-- sonnet-4-5 / defaults: length: {"ok":false,"issues":[{"path":[],"codePath":[],"message":"Not valid JSON: Unterminated string in JSON at position 47460 (line 1 column 47461)"}],"message":"1 problem in your answer:\n\n- at (root): No | content: {"case_0":{"note":"This is an extensive note containing detailed information about the subject matter at hand, including
-- sonnet-4-5 / array of unions: length: {"ok":false,"issues":[{"path":[],"codePath":[],"message":"Not valid JSON: Unterminated string in JSON at position 47460 (line 1 column 47461)"}],"message":"1 problem in your answer:\n\n- at (root): No | content: {"case_0":{"note":"This is an extensive note containing detailed information about the subject matter at hand, including
+- haiku-5-5 / recursive: stop: {"ok":false,"issues":[{"path":["children",0],"codePath":["children",0],"message":"Not valid JSON text: Unexpected non-whitespace character after JSON at position 173 (line 1 column 174)"}],"message":" | content: {"name": "root", "children": ["{\"name\": \"src\", \"children\": [\"{\\\"name\\\": \\\"index.ts\\\", \\\"children\\\": [
+- haiku-4-5 / recursive: stop: {"ok":false,"issues":[{"path":["children",0],"codePath":["children",0],"message":"Not valid JSON text: Bad control character in string literal in JSON at position 44 (line 4 column 7)"}],"message":"1  | content: {"name":"root","children":["{\n  \"name\": \"child1\",\n  \"children\": [\n    \"{\n      \\\"name\\\": \\\"grandchild1\
 
 ## Features (measured 2026-11-29)
 
@@ -565,5 +570,7 @@ None.
 - 2026-11-29T12:19 features: 40 metered calls, $0.3687
 - 2026-11-29T12:41 schemas: 255 metered calls, $5.027
 - 2026-11-29T12:44 features: 41 metered calls, $0.3693
+- 2026-11-29T12:59 schemas: 102 metered calls, $0.9769
+- 2026-11-29T13:30 limits (live-limits.ts, live-limits-request.ts), integration tests, MCP check: printed $0.61 plus two stopped runs, estimated up to: 0 metered calls, $1
 
-Total: **$16.4338** (from usage, at list prices).
+Total: **$18.4107** (from usage, at list prices).

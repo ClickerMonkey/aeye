@@ -338,12 +338,13 @@ export const ANTHROPIC_NON_STRICT: Profile = Object.freeze({
  * grammar also has undocumented size limits, which the documented ones
  * don't cover. The grammar of the whole request, every strict tool and the
  * output together, answers "The compiled grammar is too large" past about
- * 66 properties on Claude 4.7 and later (6 strict tools of 10 properties
- * pass, 7 don't; no tool fits beside a 60-property output) and about 56 on
- * Claude 4.6 and earlier (5 tools pass, 6 don't), so the request total is
- * 54. One object of a strict tool answers "Schema is too complex" past 38
- * properties (35 on 4.6 and earlier), so 34 are kept. Structured output has
- * other per-object limits ({@link ANTHROPIC_STRICT_OUTPUT}).
+ * 66 properties on Claude Opus 4.8 and the 5.x models (6 strict tools of 10
+ * properties pass, 7 don't; no tool fits beside a 60-property output) and
+ * about 56 on Opus 4.7 and the 4.6 and 4.5 models (5 tools pass, 6 don't),
+ * so the request total is 54. One object of a strict tool
+ * answers "Schema is too complex" past 38 properties (35 on those older
+ * models), so 34 are kept. Structured output has other per-object limits
+ * ({@link ANTHROPIC_STRICT_OUTPUT}).
  */
 const ANTHROPIC_STRICT_TOOLS: Profile = {
   id: 'anthropic-strict',

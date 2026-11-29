@@ -69,7 +69,20 @@
    "models": 1,
    "calls": 41,
    "dollars": 0.3693
+  },
+  {
+   "at": "2026-11-29T12:59:45.803Z",
+   "part": "schemas",
+   "models": 6,
+   "calls": 102,
+   "dollars": 0.9769
+  },
+  {
+   "at": "2026-11-29T13:30:00.000Z",
+   "part": "limits (live-limits.ts, live-limits-request.ts), integration tests, MCP check: printed $0.61 plus two stopped runs, estimated up to",
+   "calls": 0,
+   "dollars": 1
   }
  ],
- "total": 16.4338
+ "total": 18.4107
 }
