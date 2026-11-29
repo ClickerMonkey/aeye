@@ -157,8 +157,9 @@ export function takesTools(show: OllamaShow): boolean {
 
 /**
  * Whether a model thinks before it answers (its thinking counts against its
- * output).
+ * output): listed as an ability, or (older servers, which list none) its
+ * template renders a `<think>` block. Never guessed from the model's name.
  */
-export function reasons(model: string, show: OllamaShow): boolean {
-  return show.capabilities?.includes('thinking') ?? (/(^|[^a-z])(r1|qwq|think)/i.test(model) || (show.template?.includes('<think>') ?? false));
+export function reasons(show: OllamaShow): boolean {
+  return show.capabilities?.includes('thinking') ?? show.template?.includes('<think>') ?? false;
 }

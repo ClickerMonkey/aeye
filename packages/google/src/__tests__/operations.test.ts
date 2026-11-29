@@ -6,6 +6,7 @@
 
 import { a } from '@aeye/schema';
 import { isWav, pcmToWav } from '../media';
+import { defaultGoogleModel, googleOptions } from '../models';
 import { content, ctx, FakeFetch, info, provider } from './fake';
 
 async function bytes(stream: ReadableStream<Uint8Array>): Promise<Buffer> {
@@ -59,7 +60,9 @@ describe('image generation', () => {
 
   it('sends Imagen to Vertex AI only', async () => {
     const fake = new FakeFetch();
-    await expect(provider(fake).generateImage!({ prompt: 'x', model: 'imagen-4.0-generate-001' }, ctx)).rejects.toThrow(/Vertex AI only/);
+    // Imagen is no longer listed on the Gemini API: its data says what it is
+    const imagen = { ...defaultGoogleModel('imagen-4.0-generate-001'), providerOptions: { google: { kind: 'imagen' as const } } };
+    await expect(provider(fake, { modelInfo: [imagen] }).generateImage!({ prompt: 'x', model: 'imagen-4.0-generate-001' }, ctx)).rejects.toThrow(/Vertex AI only/);
     expect(fake.sent).toHaveLength(0);
   });
 });
@@ -276,21 +279,35 @@ describe('token counting and caching', () => {
 });
 
 describe('models', () => {
-  it('lists the models @aeye can call, with rules and configured info merged', async () => {
-    const fake = new FakeFetch().reply({ json: { models: [
-      { name: 'models/gemini-3.8-flash', displayName: 'Gemini 3.8 Flash', inputTokenLimit: 1048576, outputTokenLimit: 65536, supportedGenerationMethods: ['generateContent', 'countTokens', 'createCachedContent'], thinking: true },
-      { name: 'models/gemini-embedding-2', inputTokenLimit: 8192, outputTokenLimit: 1, supportedGenerationMethods: ['embedContent'] },
-      { name: 'models/gemini-3.8-live', supportedGenerationMethods: ['bidiGenerateContent'] },
-      { name: 'models/lyria-3.5', supportedGenerationMethods: ['generateContent'] },
-    ] } });
+  const listing = { json: { models: [
+    { name: 'models/gemini-3.8-flash', displayName: 'Gemini 3.8 Flash', inputTokenLimit: 1048576, outputTokenLimit: 65536, supportedGenerationMethods: ['generateContent', 'countTokens', 'createCachedContent'], thinking: true },
+    { name: 'models/gemini-embedding-2', inputTokenLimit: 8192, outputTokenLimit: 1, supportedGenerationMethods: ['embedContent'] },
+    { name: 'models/gemini-3.8-live', supportedGenerationMethods: ['bidiGenerateContent'] },
+    { name: 'models/lyria-3.5', supportedGenerationMethods: ['generateContent'] },
+  ] } };
+
+  it('lists the models @aeye can call: the API listing with the configured data merged over it', async () => {
+    const fake = new FakeFetch().reply(listing);
     const priced = info('gemini-3.8-flash', { pricing: { text: { input: 0.75, output: 3.75 } } });
-    const models = await provider(fake, { modelInfo: [priced] }).listModels();
+    const models = await provider(fake, { modelInfo: [priced, info('gemini-embedding-2')] }).listModels();
+    // The catalog has no data for lyria (a music model), so it isn't offered
     expect(models.map(m => m.id)).toEqual(['gemini-3.8-flash', 'gemini-embedding-2']);
     const flash = models[0];
     expect(flash.pricing).toEqual({ text: { input: 0.75, output: 3.75 } });
     expect([...flash.supportedParameters!]).not.toContain('temperature');
     expect(flash.reasoningEfforts).toEqual(['low', 'medium', 'high']);
     expect(models[1].capabilities.has('imageEmbedding')).toBe(true);
+  });
+
+  it('lists from the API alone, without a catalog: kinds by method, everything else the documented default', async () => {
+    const fake = new FakeFetch().reply(listing);
+    const models = await provider(fake, { modelInfo: undefined }).listModels();
+    expect(models.map(m => m.id)).toEqual(['gemini-3.8-flash', 'gemini-embedding-2', 'lyria-3.5']);
+    expect(googleOptions(models[0])).toMatchObject({ kind: 'chat', explicitCaching: true, thinking: { style: 'level' } });
+    expect(googleOptions(models[1]).kind).toBe('embedding');
+    // lyria doesn't say it thinks: no reasoning
+    expect(models[2].capabilities.has('reasoning')).toBe(false);
+    expect([...models[0].supportedParameters!]).toEqual(expect.not.arrayContaining(['temperature', 'serviceTier', 'frequencyPenalty']));
   });
 
   it('checks health', async () => {

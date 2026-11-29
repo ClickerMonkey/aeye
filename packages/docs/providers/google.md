@@ -17,7 +17,7 @@ import { googleModels } from '@aeye/models';
 
 const google = new GoogleProvider({
   apiKey: process.env.GEMINI_API_KEY,   // or GOOGLE_API_KEY, read when left out
-  modelInfo: googleModels,              // prices and capabilities merged into listModels
+  modelInfo: googleModels,              // what the provider reads per model; merged into listModels
   safetySettings: [{ category: 'HARM_CATEGORY_HARASSMENT', threshold: 'BLOCK_ONLY_HIGH' }],
   retry: { maxRetries: 3 },
 });
@@ -80,4 +80,4 @@ Gemini caches repeated prompt prefixes implicitly. With `explicitCaching: true` 
 
 ## Parameters per model
 
-Each model's `supportedParameters` (from `@aeye/models`) says what it takes, and the ai layer leaves the rest out. Gemini 3.5 Flash-Lite, 3.6 Flash and later, and Gemini 4 ignore `temperature`, `topP` and `topK`; Gemini 3 models refuse presence and frequency penalties. See the provider's measured support matrix in `packages/google/docs/measured/`.
+Each model's `supportedParameters` (from `@aeye/models`) says what it takes, and neither the ai layer nor the provider sends the rest; what only Google reads (thinking style and levels, explicit caching, image sizes, voices, the Gemini 3 request features) is the model's `providerOptions.google`. Nothing is decided from the model id: the data lives in `@aeye/models` (`scraped/google.json` merged with `overrides/google.ts`), and a model without data gets the conservative `defaultGoogleModel`. Override a model's data per model with `modelOverrides` (`{ providerOptions: { google: { … } } }`). Gemini 3.5 Flash-Lite, 3.6 Flash and later, and Gemini 4 ignore `temperature`, `topP` and `topK`; Gemini 3 models refuse presence and frequency penalties. See the provider's measured support matrix in `packages/google/docs/measured/`.

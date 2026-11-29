@@ -5,36 +5,14 @@
 
 import type { ImageOutputOptions } from '@aeye/ai';
 import type { TranscriptionSegment } from '@aeye/ai';
-import { bareModelId } from './models';
 
 /**
- * Aspect ratios Gemini image models take (/api-reference/generate-content
- * `imageConfig.aspectRatio`). The 1:4, 4:1, 1:8 and 8:1 ratios are Nano
- * Banana 2 and 2.1 only.
+ * The aspect ratio closest to a WIDTHxHEIGHT size, among those the model
+ * takes (its `providerOptions.google.image.aspectRatios`).
  */
-const ASPECT_RATIOS = ['1:1', '2:3', '3:2', '3:4', '4:3', '4:5', '5:4', '9:16', '16:9', '21:9'];
-const WIDE_RATIOS = ['1:4', '4:1', '1:8', '8:1'];
-
-/**
- * Models that take the extra-wide ratios and the 512 size.
- */
-const NANO_BANANA_2 = /gemini-3\.1-flash-image|nano-banana-2/;
-
-/**
- * Whether a model takes `imageSize` (Gemini 3 image models; Nano Banana 1
- * only takes an aspect ratio).
- */
-function takesImageSize(modelId: string): boolean {
-  return !/gemini-2/.test(bareModelId(modelId));
-}
-
-/**
- * The aspect ratio closest to a WIDTHxHEIGHT size.
- */
-export function nearestAspectRatio(size: string, modelId: string): string | undefined {
+export function nearestAspectRatio(size: string, ratios: readonly string[] | undefined): string | undefined {
   const [width, height] = size.split('x').map(Number);
-  if (!width || !height) return undefined;
-  const ratios = NANO_BANANA_2.test(bareModelId(modelId)) ? [...ASPECT_RATIOS, ...WIDE_RATIOS] : ASPECT_RATIOS;
+  if (!width || !height || !ratios?.length) return undefined;
   const value = (r: string) => {
     const [w, h] = r.split(':').map(Number);
     return w / h;
@@ -43,27 +21,25 @@ export function nearestAspectRatio(size: string, modelId: string): string | unde
   return ratios.reduce((best, r) => Math.abs(Math.log(value(r) / wanted)) < Math.abs(Math.log(value(best) / wanted)) ? r : best);
 }
 
+/** Image sizes by their larger side, smallest first. */
+const SIZES: Array<[string, number]> = [['512', 512], ['1K', 1400], ['2K', 2800], ['4K', Infinity]];
+
 /**
- * The `imageSize` for a request: from the larger side of its size (512, 1K,
- * 2K, 4K), else from its quality (high 2K, xhigh and max 4K), else the
- * model's default (1K). 512 is Nano Banana 2 only.
+ * The `imageSize` for a request, among those the model takes (its
+ * `providerOptions.google.image.sizes`; none: no `imageSize` at all): from
+ * the larger side of its size (the smallest size that holds it), else from
+ * its quality (high 2K, xhigh and max 4K), else the model's default.
  */
-export function imageSize(request: Pick<ImageOutputOptions, 'size' | 'quality'>, modelId: string): string | undefined {
-  if (!takesImageSize(modelId)) return undefined;
+export function imageSize(request: Pick<ImageOutputOptions, 'size' | 'quality'>, sizes: readonly string[] | undefined): string | undefined {
+  if (!sizes?.length) return undefined;
+  const taken = SIZES.filter(([name]) => sizes.includes(name));
   const [width, height] = (request.size ?? '').split('x').map(Number);
   const side = Math.max(width || 0, height || 0);
   if (side) {
-    if (side <= 512 && NANO_BANANA_2.test(bareModelId(modelId)) && !/nano-banana-2\.1/.test(modelId)) return '512';
-    if (side <= 1400) return '1K';
-    if (side <= 2800) return '2K';
-    return '4K';
+    return (taken.find(([, max]) => side <= max) ?? taken[taken.length - 1])?.[0];
   }
-  switch (request.quality) {
-    case 'high': return '2K';
-    case 'xhigh':
-    case 'max': return '4K';
-    default: return undefined;
-  }
+  const wanted = request.quality === 'high' ? '2K' : request.quality === 'xhigh' || request.quality === 'max' ? '4K' : undefined;
+  return wanted && sizes.includes(wanted) ? wanted : undefined;
 }
 
 /**

@@ -36,11 +36,12 @@ const anthropic = new AnthropicProvider({
 
 ```typescript
 import { AI } from '@aeye/ai';
-import { AnthropicProvider, anthropicModels } from '@aeye/anthropic';
+import { AnthropicProvider } from '@aeye/anthropic';
+import { anthropicModels } from '@aeye/models';
 
 const ai = AI.with()
   .providers({ anthropic: new AnthropicProvider() })
-  .create({ models: anthropicModels() });
+  .create({ models: anthropicModels });
 
 const response = await ai.chat.get(
   { messages: [{ role: 'user', content: 'Explain prompt caching in two sentences.' }], reason: { effort: 'low' } },
@@ -48,11 +49,29 @@ const response = await ai.chat.get(
 );
 ```
 
-`listModels()` reads the Models API (limits, efforts, thinking modes, input types) and adds curated prices and request traits; `@aeye/models` ships the same data as `anthropicModels`.
+Everything model-specific is data on each model's `ModelInfo`, and `@aeye/models` ships it as `anthropicModels`: prices, limits, `supportedParameters`, `reasoningEfforts`, `schema` (the strict dialect with the model's own measured grammar limits) and `providerOptions.anthropic` (thinking kind, sampling, forced tool choice, mid-conversation system messages, prefill, `inference_geo`, fast mode, extra prices, aliases). The provider keeps no model table: a model given without data (a bare id not in `config.models`) gets `ANTHROPIC_MODEL_DEFAULTS`, which sends nothing that isn't known to be taken. `listModels()` reads the Models API (limits, efforts, thinking types, input types); the registry merges `@aeye/models` over it.
+
+Change what one model is sent by overriding its data:
+
+```typescript
+const ai = AI.with()
+  .providers({ anthropic: new AnthropicProvider() })
+  .create({
+    models: anthropicModels,
+    modelOverrides: [{
+      provider: 'anthropic',
+      modelId: 'claude-opus-4-8',
+      overrides: {
+        providerOptions: { anthropic: { forcedToolChoice: false } },   // narrow tools instead of tool_choice: any
+        schema: { limits: { requestProperties: 60 } },                 // stay under a tighter grammar budget
+      },
+    }],
+  });
+```
 
 ## Only what each model takes
 
-Claude models differ in what a request may carry, and the API answers anything else with a 400. The provider sends each model only what it accepts, measured live against every model the Models API lists ([measured support](https://github.com/ClickerMonkey/aeye/blob/main/docs/plans/anthropic-measured-2026-11.md)):
+Claude models differ in what a request may carry, and the API answers anything else with a 400. The provider sends each model only what its data says it accepts, measured live against every model the Models API lists and recorded in `@aeye/models` ([measured support](https://github.com/ClickerMonkey/aeye/blob/main/docs/plans/anthropic-measured-2026-11.md)):
 
 - **Thinking**: adaptive with `effort` on Claude 4.6+, a `budget_tokens` on 4.5. `effort: 'none'` turns thinking off where allowed (`disabled`, or `between_tools` on Sonnet 5.5) and is the lowest effort on models that always think (Opus 5.5, Fable). Efforts are clamped to each model's levels.
 - **Sampling**: API version `2026-10-21` rejects `temperature`, `top_p` and `top_k` on every model, so they are never sent (and `supportedParameters` doesn't list them, so `ai.chat` drops them). On `2023-06-01`, Claude 4.6 and earlier take one of `temperature` and `top_p`.

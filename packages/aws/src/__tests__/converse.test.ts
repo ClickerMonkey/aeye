@@ -19,6 +19,7 @@ import { a } from '@aeye/schema';
 import { AWSBedrockProvider, type AWSBedrockConfig } from '../aws';
 import { BEDROCK_REASONING_FORMAT } from '../converse';
 import { AWSContextWindowError, AWSRateLimitError } from '../types';
+import { awsModels } from '../../../models/src/models/aws';
 
 const config: AWSBedrockConfig = {
   region: 'us-east-1',
@@ -38,6 +39,17 @@ function model(id: string, overrides: Partial<ModelInfo> = {}): ModelInfo {
     maxOutputTokens: 32_000,
     ...overrides,
   };
+}
+
+/**
+ * A Bedrock model as @aeye/models describes it (scraped cards with
+ * overrides/aws.ts merged in): how it reasons, whether it can turn thinking
+ * off or be forced to call a tool, all from its data.
+ */
+function data(id: string, overrides: Partial<ModelInfo> = {}): ModelInfo {
+  const found = awsModels.find(m => m.id === id);
+  if (!found) throw new Error(`${id} is not in @aeye/models`);
+  return { ...found, maxOutputTokens: 32_000, metadata: { ...found.metadata, inRegion: true }, ...overrides };
 }
 
 const CLAUDE = model('anthropic.claude-opus-4-7', {
@@ -283,32 +295,32 @@ describe('Converse request mapping', () => {
   });
 
   it.each<[string, ModelInfo, Reason, object]>([
-    ['adaptive Claude', model('anthropic.claude-opus-4-7'), { effort: 'high' }, {
+    ['adaptive Claude', data('anthropic.claude-opus-4-7'), { effort: 'high' }, {
       additionalModelRequestFields: { thinking: { type: 'adaptive', display: 'summarized' } },
       outputConfig: { effort: 'high' },
       inferenceConfig: { temperature: undefined },
     }],
-    ['adaptive Claude without visible reasoning', model('anthropic.claude-sonnet-5'), { effort: 'minimal', exclude: true }, {
+    ['adaptive Claude without visible reasoning', data('anthropic.claude-sonnet-5'), { effort: 'minimal', exclude: true }, {
       additionalModelRequestFields: { thinking: { type: 'adaptive', display: 'omitted' } },
       outputConfig: { effort: 'low' },
     }],
-    ['Claude 4.6, which has no xhigh', model('anthropic.claude-sonnet-4-6'), { effort: 'xhigh' }, {
+    ['Claude 4.6, which has no xhigh', data('anthropic.claude-sonnet-4-6'), { effort: 'xhigh' }, {
       outputConfig: { effort: 'high' },
     }],
-    ['budget Claude', model('anthropic.claude-sonnet-4-5-20250929-v1:0'), { effort: 'low' }, {
+    ['budget Claude', data('anthropic.claude-sonnet-4-5-20250929-v1:0'), { effort: 'low' }, {
       additionalModelRequestFields: { thinking: { type: 'enabled', budget_tokens: 2048 } },
     }],
-    ['budget Claude under the output limit', model('anthropic.claude-sonnet-4-5-20250929-v1:0', { maxOutputTokens: 4000 }), { maxTokens: 10_000 }, {
+    ['budget Claude under the output limit', data('anthropic.claude-sonnet-4-5-20250929-v1:0', { maxOutputTokens: 4000 }), { maxTokens: 10_000 }, {
       additionalModelRequestFields: { thinking: { type: 'enabled', budget_tokens: 3999 } },
     }],
-    ['Claude without thinking', model('anthropic.claude-opus-4-7'), { effort: 'none' }, {
+    ['Claude without thinking', data('anthropic.claude-opus-4-7'), { effort: 'none' }, {
       additionalModelRequestFields: { thinking: { type: 'disabled' } },
     }],
-    ['Nova at high effort', model('amazon.nova-2-lite-v1:0', { reasoningEfforts: ['low', 'medium', 'high'] }), { effort: 'max' }, {
+    ['Nova at high effort', data('amazon.nova-2-lite-v1:0'), { effort: 'max' }, {
       additionalModelRequestFields: { reasoningConfig: { type: 'enabled', maxReasoningEffort: 'high' } },
       inferenceConfig: { maxTokens: undefined, temperature: undefined },
     }],
-    ['gpt-oss', model('openai.gpt-oss-120b-1:0', { reasoningEfforts: ['low', 'medium', 'high'] }), { effort: 'xhigh' }, {
+    ['gpt-oss', data('openai.gpt-oss-120b-1:0'), { effort: 'xhigh' }, {
       additionalModelRequestFields: { reasoning_effort: 'high' },
     }],
   ])('maps reasoning for %s', async (_, info, reason, expected) => {
@@ -320,7 +332,7 @@ describe('Converse request mapping', () => {
   it('offers Claude that always thinks only the forced tool, without disabling thinking', async () => {
     const sent = fakeBedrock();
     await execute({
-      model: model('anthropic.claude-opus-5-5'),
+      model: data('anthropic.claude-opus-5-5'),
       messages: [{ role: 'user', content: 'Look it up' }],
       tools: [
         { name: 'lookup', description: 'Look up', parameters: a.object({ q: a.string() }).bind() },
@@ -338,7 +350,7 @@ describe('Converse request mapping', () => {
   it('turns Claude thinking off on a turn that forces a tool', async () => {
     const sent = fakeBedrock();
     await execute({
-      model: model('anthropic.claude-sonnet-4-5-20250929-v1:0'),
+      model: data('anthropic.claude-sonnet-4-5-20250929-v1:0'),
       messages: [{ role: 'user', content: 'Look it up' }],
       tools: [{ name: 'lookup', description: 'Look up', parameters: a.object({ q: a.string() }).bind() }],
       toolChoice: 'required',

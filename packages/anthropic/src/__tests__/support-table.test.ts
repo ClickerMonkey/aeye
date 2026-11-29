@@ -2,19 +2,21 @@
  * Replays the measured support table (live/params.json, from
  * `scripts/live-matrix.ts params` against the live API) against the request
  * builder: whatever the provider sends a model must be something that model
- * accepted live, both with the provider's own model table and with the
- * scraped `@aeye/models` data.
+ * accepted live. The provider keeps no model table: every model comes from
+ * `@aeye/models` (scraped data with overrides/anthropic.ts, whose measured
+ * block is written from these same results), so this checks the data and
+ * the provider's reading of it together.
  */
 
 import type { ModelInfo, Request } from '@aeye/ai';
 import { a } from '@aeye/schema';
 import fs from 'node:fs';
 import path from 'node:path';
-import { anthropicModels as scrapedModels } from '../../../models/src/models/anthropic';
-import { curatedModel, type AnthropicApiVersion } from '../models';
+import { anthropicModels } from '../../../models/src/models/anthropic';
+import { findModel, type AnthropicApiVersion } from '../models';
 import { ctx, fakeProvider, message } from './fake';
 
-interface Probe { model: string; probe: string; ok: boolean }
+interface Probe { model: string; probe: string; ok: boolean; status?: number }
 const table = JSON.parse(fs.readFileSync(path.join(__dirname, '../../live/params.json'), 'utf8')) as { models: string[]; results: Probe[] };
 
 const tool = { name: 'record', description: 'Records a word.', parameters: a.object({ word: a.string() }).bind() };
@@ -28,19 +30,15 @@ async function sent(request: Request, info: ModelInfo, apiVersion?: AnthropicApi
   return { body: api.last, headers: api.sent[0].headers };
 }
 
-const sources: Array<[string, (id: string, version?: AnthropicApiVersion) => ModelInfo | undefined]> = [
-  ['provider table', (id, version) => curatedModel(id, version)],
-  ['@aeye/models', (id) => scrapedModels.find(m => m.id === id)],
-];
-
-describe.each(sources)('measured support (%s)', (_, infoFor) => {
+describe('measured support (@aeye/models)', () => {
   describe.each(table.models)('%s', (id) => {
-    const accepted = (probe: string) => {
+    const result = (probe: string) => {
       const found = table.results.find(r => r.model === id && r.probe === probe);
       if (!found) throw new Error(`no probe ${probe} for ${id}`);
-      return found.ok;
+      return found;
     };
-    const info = infoFor(id)!;
+    const accepted = (probe: string) => result(probe).ok;
+    const info = findModel(anthropicModels, id)!;
 
     it('is known, with limits and prices', () => {
       expect(info).toBeDefined();
@@ -52,12 +50,10 @@ describe.each(sources)('measured support (%s)', (_, infoFor) => {
       const current = await sent({ messages: hi, temperature: 0.5, topP: 0.9 }, info);
       expect(current.body.temperature).toBeUndefined();
       expect(current.body.top_p).toBeUndefined();
-      const legacyInfo = infoFor(id, '2023-06-01')!;
-      const legacy = await sent({ messages: hi, temperature: 0.5, topP: 0.9 }, legacyInfo, '2023-06-01');
-      if (legacy.body.temperature !== undefined) expect(accepted('v2023 temperature=0.5')).toBe(true);
+      const legacy = await sent({ messages: hi, temperature: 0.5, topP: 0.9 }, info, '2023-06-01');
+      // Sent on 2023-06-01 exactly where it was taken, one of temperature and top_p
+      expect(legacy.body.temperature !== undefined).toBe(accepted('v2023 temperature=0.5'));
       expect(legacy.body.temperature !== undefined && legacy.body.top_p !== undefined).toBe(false);
-      // The provider's own table knows which models take it on 2023-06-01
-      if (_ === 'provider table') expect(legacy.body.temperature !== undefined).toBe(accepted('v2023 temperature=0.5'));
     });
 
     it('sends only thinking and effort the model takes', async () => {
@@ -85,16 +81,20 @@ describe.each(sources)('measured support (%s)', (_, infoFor) => {
 
     it('sends system messages mid-conversation only where taken', async () => {
       const { body } = await sent({ messages: [...hi, { role: 'system', content: 'Be terse.' }] }, info);
-      if (body.messages.some((m: { role: string }) => m.role === 'system')) expect(accepted('mid-conversation system message')).toBe(true);
+      expect(body.messages.some((m: { role: string }) => m.role === 'system')).toBe(accepted('mid-conversation system message'));
     });
 
     it('sends inference_geo, fast mode, and prefill only where taken', async () => {
       const geo = await sent({ messages: hi }, info, undefined, { inferenceGeo: 'us' });
-      if (geo.body.inference_geo) expect(accepted('inference_geo us')).toBe(true);
+      expect(!!geo.body.inference_geo).toBe(accepted('inference_geo us'));
       const fast = await sent({ messages: hi, serviceTier: 'fast' }, info);
-      if (fast.body.speed) expect(accepted(fast.headers.get('anthropic-beta')?.includes('fast-mode') ? 'speed fast (beta header)' : 'speed fast') || id === 'claude-opus-5' || id === 'claude-opus-4-8').toBe(true);
+      if (fast.body.speed) {
+        const probe = result(fast.headers.get('anthropic-beta')?.includes('fast-mode') ? 'speed fast (beta header)' : 'speed fast');
+        // A 429 is fast mode's own rate limit (this account has none for those models): the request itself was taken
+        expect(probe.ok || probe.status === 429).toBe(true);
+      }
       const prefill = await sent({ messages: [...hi, { role: 'assistant', content: 'Well,' }] }, info);
-      if (prefill.body.messages.at(-1).role === 'assistant') expect(accepted('assistant prefill')).toBe(true);
+      expect(prefill.body.messages.at(-1).role === 'assistant').toBe(accepted('assistant prefill'));
     });
 
     it('keeps max_tokens within the model limit', async () => {

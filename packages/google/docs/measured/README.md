@@ -1,5 +1,7 @@
 # Measured Gemini API support
 
+The results don't stay here: `npm run matrix` ends with `npm run models:measured -w @aeye/models -- google`, which reads the newest `gemini-<date>.json` (`packages/models/scripts/measured/google.ts`) and writes what each model accepted or refused into the `measured` block of `packages/models/overrides/google.ts`, then regenerates `@aeye/models`' `googleModels`. That data is what the provider reads; it keeps no model rules of its own. To measure a new model: `npm run models:refresh -- --sources=google` (so the catalog has it), then `npm run matrix -w @aeye/google -- --models=<id>`.
+
 `gemini-<date>.json` holds every probe of a run of `npm run matrix` (the raw API answers, including each refusal's message), and `gemini-<date>.md` is its tables (`npm run matrix:report`). Rerun both after model launches; a run over `--models=` adds to the day's file.
 
 ## What 2026-11-29 showed

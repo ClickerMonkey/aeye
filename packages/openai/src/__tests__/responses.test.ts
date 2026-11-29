@@ -6,6 +6,7 @@ import { AI, type AIContextAny, type Request } from '@aeye/ai';
 import { getResponseFromChunks, TEXT_TOOL_SCHEMA, type Chunk } from '@aeye/core';
 import { a } from '@aeye/schema';
 import { OpenAIProvider } from '../openai';
+import { openaiModels } from '../../../models/src/models/openai';
 
 const mockChatCreate = jest.fn();
 const mockResponsesCreate = jest.fn();
@@ -56,10 +57,16 @@ describe('routing', () => {
 
     await executor({ ...hi, hostedTools: [{ type: 'web_search' }] }, ctx, { model: 'gpt-5.4' });
     await executor({ ...hi, reason: { summary: 'concise' } }, ctx, { model: 'gpt-5.4' });
-    await executor(hi, ctx, { model: 'gpt-5.3-codex' });
+    // Responses-only is the model's data (providerOptions.openai.responsesOnly, from its docs page)
+    await executor(hi, ctx, { model: openaiModels.find(m => m.id === 'gpt-5.3-codex')! });
 
     expect(mockResponsesCreate).toHaveBeenCalledTimes(3);
     expect(mockChatCreate).not.toHaveBeenCalled();
+
+    // The id alone says nothing: without data it goes to Chat Completions
+    mockChatCreate.mockResolvedValue({ choices: [{ message: { content: 'ok' }, finish_reason: 'stop' }] });
+    await executor(hi, ctx, { model: 'gpt-5.3-codex' });
+    expect(mockChatCreate).toHaveBeenCalledTimes(1);
   });
 
   it('uses Responses for reasoning with function tools', async () => {

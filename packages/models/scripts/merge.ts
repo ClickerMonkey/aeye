@@ -62,13 +62,19 @@ function matches(rule: PatternRule, id: string): boolean {
  */
 export function mergeOverrides(scraped: readonly ModelInfo[], overrides: ProviderOverrides): { models: ModelInfo[]; report: MergeReport } {
   const used = new Set<PatternRule>();
-  const models = scraped.map(model => {
+  const excluded = (id: string) => (overrides.exclude ?? []).some(rule => new RegExp(rule.match).test(id));
+  const models = scraped.filter(model => !excluded(model.id)).map(model => {
     let out = { ...model, provider: overrides.provider } as ModelInfo;
+    // Rules are more specific than defaults: applied under the scrape last-first, so a later rule
+    // beats an earlier one and every rule beats the defaults (the scrape beats them all)
+    const matched = (overrides.rules ?? []).filter(rule => matches(rule, model.id));
+    for (const rule of matched) used.add(rule);
+    for (const rule of [...matched].reverse()) {
+      if (!rule.over) out = applyUnder(out, rule.set);
+    }
     if (overrides.defaults) out = applyUnder(out, overrides.defaults);
-    for (const rule of overrides.rules ?? []) {
-      if (!matches(rule, model.id)) continue;
-      used.add(rule);
-      out = rule.over ? applyPatch(out, rule.set) : applyUnder(out, rule.set);
+    for (const rule of matched) {
+      if (rule.over) out = applyPatch(out, rule.set);
     }
     const fix = overrides.models?.[model.id];
     if (fix) out = applyPatch(out, fix);

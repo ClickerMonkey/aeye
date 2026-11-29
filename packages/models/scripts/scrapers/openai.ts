@@ -179,7 +179,10 @@ function parseModel(id: string, markdown: string, retirements: Map<string, strin
     retiresAt,
     metadata: {
       knowledgeCutoff: detail(/^(.+) knowledge cutoff$/),
-      responsesOnly: endpoints.has('Responses') && !endpoints.has('Chat Completions'),
+    },
+    // OpenAIModelOptions (@aeye/openai): the model page's endpoints
+    providerOptions: {
+      openai: { responsesOnly: endpoints.has('Responses') && !endpoints.has('Chat Completions') },
     },
   };
 }

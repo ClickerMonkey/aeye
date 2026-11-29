@@ -2,8 +2,9 @@
 
 **Static, pre-scraped model catalog** for the `@aeye` AI stack. Ships ready-to-use arrays of
 `ModelInfo` records (ids, pricing, capabilities, context windows, metrics, metadata) scraped from
-**OpenAI**, **OpenRouter**, **Replicate**, **AWS Bedrock**, **Anthropic**, and **Google Gemini**, plus a hand-curated **strict-mode
-support** table and **Replicate request/response transformers** for models with non-standard APIs.
+**OpenAI**, **OpenRouter**, **Replicate**, **AWS Bedrock**, **Anthropic**, and **Google Gemini**, each with its **schema rules**
+(`schema`) and **provider options** (`providerOptions`), plus **Replicate request/response transformers** for models with
+non-standard APIs. Providers read only this data: nothing about a model is decided by matching its id.
 
 It contains **no runtime API calls** — everything is baked into TypeScript source at scrape time.
 Import it, splat the data into an `AI` instance, and model selection works offline.
@@ -30,7 +31,7 @@ import {
   awsModels,           // ModelInfo[]  — AWS Bedrock only
   anthropicModels,     // ModelInfo[]  — Anthropic (Claude, Messages API) only
   googleModels,        // ModelInfo[]  — Google Gemini API only
-  strictSupport,       // ModelOverride[] — curated strict-mode overrides
+  strictSupport,       // ModelOverride[] — deprecated, empty (the data is on the models now)
   transformers,        // Record<string, ModelTransformer> — generic registry (currently empty)
   replicateTransformers, // Record<string, ReplicateTransformer> — per-model Replicate adapters
 } from '@aeye/models';
@@ -65,14 +66,16 @@ interface ModelInfo {
   supportedParameters?: Set<ModelParameter>; // 'maxTokens' | 'temperature' | 'tools' | ...
   pricing: ModelPricing;              // see below
   metrics?: ModelMetrics;             // tokensPerSecond, timeToFirstToken, averageRequestDuration, ...
-  strictFormat?: 'openai' | 'anthropic' | 'google' | 'none' | string; // set via strictSupport, not in scraped data
+  schema?: ModelSchema;               // JSON Schema rules: base dialect, strictness, exact limits (see below)
+  providerOptions?: ModelProviderOptions; // what only the provider reads, e.g. providerOptions.anthropic.thinking
+  strictFormat?: string;              // legacy shorthand for schema: { base }; not in the generated data
   metadata?: Record<string, unknown>; // provider-specific extras (see per-provider notes)
 }
 ```
 
 **Capabilities** (`ModelCapability`): `chat`, `tools`, `vision`, `json`, `structured`,
 `streaming`, `reasoning`, `image`, `audio`, `hearing`, `embedding`, `zdr`, `toolsStrict`.
-(`toolsStrict` is *auto-derived* from `strictFormat`, not stored in the scraped files.)
+(`toolsStrict` is in the generated data, from the overrides where the scrape doesn't say.)
 
 **Pricing** (`ModelPricing`) — text/reasoning costs are **per 1M tokens**:
 
@@ -99,36 +102,52 @@ The `metadata` bag is provider-specific. Examples observed in the generated file
   audio `perSecond`
 - **AWS Bedrock**: `{ modelArn, providerName, responseStreamingSupported, customizationsSupported,
   inferenceTypesSupported, inputModalities, outputModalities }`
-- **Anthropic**: the request traits `@aeye/anthropic` reads (`thinking` mode, `thinkingOff`, `sampling`,
-  `forcedToolChoice`, `midConversationSystem`, `dynamicWebTools`, `inferenceGeo`, `prefill`), extra
-  prices in `metadata.pricing` (`cacheWrite1h`, `longContext`, `fast`, `fastBeta`), and `lifecycle`,
-  `line`, `created`, `batch`, `citations`, `webSearch`, `codeExecution` from the Models API
-- **Google**: `{ kind, methods, thinking, thinkingStyle, explicitCaching, googleSearch, codeExecution,
-  urlContext, fileSearch, batch, embeddingDimensions, longContextPricing, scheduledPricing,
-  batchPricing, flexPricing, priorityPricing, cacheStoragePerHour, aliasOf, docs }`
+- **Anthropic**: `{ lifecycle, line, created, batch, citations, webSearch, codeExecution }` from the Models
+  API. What `@aeye/anthropic` reads is in `providerOptions.anthropic` (below).
+- **Google**: `{ version, description, methods, thinking, defaults, googleSearch, codeExecution, urlContext,
+  fileSearch, googleMaps, computerUse, batch, cacheStoragePerHour, scheduledPricing, batchPricing,
+  flexPricing, priorityPricing, docs }`. What `@aeye/google` reads (kind, thinking style and budget,
+  caching, image and speech rules) is in `providerOptions.google`.
 
-### `strictSupport` — curated strict-mode table
+### `schema` and `providerOptions`: how each model is talked to
 
-`strictSupport: ModelOverride[]` is the **one hand-maintained file** in `src/` (everything else is
-generated). It is *not* scraped — strict-mode capability is a separate axis from the provider
-listings. Each entry matches by `provider` + `modelPattern` (regex) or `modelId` and sets
-`overrides.strictFormat` to a JSON-Schema dialect family:
+Every model carries two fields of plain data that its provider reads instead of keeping tables or
+matching ids:
 
-- `'openai'` — records→array-of-pairs, optional→nullable
-- `'anthropic'` — closed objects, all-required, per-request budgets
-- `'google'` — `prefixItems`, `$ref: '#'` recursion, `propertyOrdering`
-- `'xai'` — Grok 4+: `prefixItems`, open records, non-circular `$defs`
-- `'none'` — hard opt-out (forces lenient mode even if auto-resolution would mark it strict)
+- **`schema`** (`ModelSchema` from `@aeye/schema`): a base rule set by name (`'openai'`,
+  `'openai-finetuned'`, `'anthropic'`, `'google'`, `'google-openapi'`, `'xai'`, `'ollama'`,
+  `'lenient'`) overridden field by field: `tools` and `output` (each `strict`, `dialect`, `loose`,
+  `limits`, `constraints`, `formats`), `delivery` of non-strict output, and request-wide `limits`
+  (`tools`, `strictTools`, `requestProperties`, `requestOptionals`, `requestUnions`). Claude
+  models carry their measured grammar ceilings here, e.g. Opus 4.8
+  `{ base: 'anthropic', limits: { requestProperties: 66 }, tools: { limits: { objectProperties: 38 } } }`.
+  `profileFor(model)` builds the request's profiles from it.
+- **`providerOptions`** (`ModelProviderOptions` from `@aeye/ai`, typed per provider by augmentation):
+  `providerOptions.anthropic` (thinking kind and how it turns off, sampling on API 2023-06-01,
+  forced tool choice, mid-conversation system messages, prefill, `inference_geo`, fast mode, extra
+  prices, aliases), `providerOptions.google` (kind, thinking style and budget range, explicit
+  caching, generation features, image ratios and sizes, voices, embedding dimensions), and the
+  options `@aeye/aws`, `@aeye/openai`, `@aeye/openrouter` and `@aeye/ollama` read. Each provider
+  package documents its type.
 
-On OpenRouter, floating aliases (`~openai/gpt-luna-latest`, `openai/gpt-chat-latest`) get
-`'openai'`, while `openai/gpt-oss-*` and `google/gemma-*` get `'none'`: they're open-weight models
-served by third-party hosts, so the OpenAI / Gemini dialect their id prefix would resolve to
-doesn't apply.
+General request parameters stay in `supportedParameters`; the AI layer and the providers leave out
+whatever a model doesn't list.
 
-Setting `strictFormat` does two things at runtime: (1) auto-derives the `'toolsStrict'`
-capability for model selection, and (2) pins the JSON-Schema dialect the provider emits.
-Pass it via the `AI` config's `modelOverrides` (see below). Edit
-`src/strict-support.ts` by hand as new strict-capable models ship.
+This replaced the hand-maintained `strictSupport` table: its patterns are now rules in
+`overrides/openai.ts`, `overrides/openrouter.ts` and `overrides/aws.ts`, and every model's
+`schema` and `toolsStrict` capability are in the generated data. `strictSupport` is still exported
+as an empty, deprecated array so existing configs keep working.
+
+Override either per model with `modelOverrides` (merged deeply, so one field changes and the rest
+stays):
+
+```ts
+modelOverrides: [
+  { provider: 'anthropic', modelId: 'claude-opus-4-8', overrides: { schema: { limits: { requestProperties: 50 } } } },
+  { provider: 'anthropic', modelId: 'claude-sonnet-5', overrides: { providerOptions: { anthropic: { midConversationSystem: false } } } },
+],
+```
+
 
 ### Transformers
 
@@ -166,12 +185,12 @@ Example transformer (`black-forest-labs/flux-schnell`):
 
 ```ts
 import { AI } from '@aeye/ai';
-import { models, replicateTransformers, strictSupport } from '@aeye/models';
+import { models, replicateTransformers } from '@aeye/models';
 
 const ai = new AI({
   providers: { /* openai, openrouter, replicate, aws ... */ },
   models,                                  // the catalog to select from
-  modelOverrides: [...strictSupport],      // apply curated strict-mode dialects
+  modelOverrides: [/* your own, deep-merged */],
   transformers: replicateTransformers,     // adapt non-standard Replicate models
 });
 ```
@@ -179,7 +198,7 @@ const ai = new AI({
 This mirrors how `@aeye/cletus` (`packages/cletus/src/ai.ts`) and `@aeye/ginny`
 (`packages/ginny/src/ai.ts`) consume the package. Model selection scores across every entry in
 `models`; `modelOverrides` is applied on top, so you can append your own overrides after
-`...strictSupport`.
+the data, so you can change one field of a model's `schema` or `providerOptions` and keep the rest.
 
 ### Query the data directly
 
@@ -213,36 +232,63 @@ clone matched entries, and override `provider`.
 
 ## How the data is generated (and how to refresh it)
 
-All of `src/models/*.ts`, `src/models/index.ts`, and `src/index.ts` are **auto-generated** — the
-header comment "Do not edit manually" is literal. Scrapers live in `scripts/scrapers/` and codegen
-in `scripts/codegen.ts` (serializes `ModelInfo[]` back into TypeScript source, including
-`new Set([...])` for `capabilities`/`supportedParameters`).
+```
+scraped/<provider>.json     what the scrapers read from the provider's docs and APIs (committed)
+overrides/<provider>.ts     defaults, pattern rules, corrections, measured block (committed, hand + live matrices)
+        │  npm run models:merge   (scripts/generate.ts: scripts/merge.ts + scripts/codegen.ts)
+        ▼
+src/models/<provider>.ts    the generated catalog (committed; "Do not edit" is literal)
+```
 
-`scripts/scrape.ts` orchestrates all four sources, then regenerates the index files. NPM scripts:
+The scrapers (`scripts/scrapers/`) write only `scraped/<provider>.json` (`scripts/scraped.ts`),
+never the generated files. `npm run models:merge` merges each snapshot with its overrides file in
+four layers (`overrides/types.ts`): `defaults` for every model (under the scrape), `rules` (regex
+sources on the id, under the scrape unless `over: true`), `models` (exact ids, over the scrape) and
+`measured` (exact ids, over everything; written by `npm run models:measured -- <provider>` from a
+live matrix's committed results, between the `// <measured>` markers). It prints what changed
+against the files it replaces (models added and removed; per model `capabilities +x -y`,
+`supportedParameters +x -y`, `schema`, `providerOptions`, `pricing`, …) and warns about overrides
+for models the scrape no longer has and rules that match nothing.
+
+When new models come out or old ones go:
+
+```sh
+npm run models:refresh                          # scrape OpenRouter, OpenAI, AWS, Anthropic, Google, then merge + diff
+npm run models:refresh -- --sources=anthropic   # one source
+```
+
+Then check the new models (they get the scrape plus the provider's `defaults`), delete the stale
+overrides it lists, re-measure new models live where the provider has a matrix
+(`npm run live:matrix -w @aeye/anthropic -- params --models <id>`, `npm run matrix -w @aeye/google -- --models=<id>`;
+both end by running `models:measured`), and run the provider's tests (the support-table tests
+replay the measured results against this data). From a clean checkout, `npm run models:merge`
+regenerates everything offline; `npm run models:check` fails when `src/models` is out of date.
 
 | Script | What it does |
 |---|---|
-| `npm run scrape` | Scrape **all** sources and regenerate `src/index.ts` + `src/models/index.ts` |
-| `npm run scrape:auto` | The unattended set the weekly workflow runs: OpenRouter with metrics, OpenAI, AWS, Anthropic, Google |
+| `npm run models:refresh` | Scrape OpenRouter (with metrics), OpenAI, AWS, Anthropic, Google; merge; diff |
+| `npm run models:merge` | Regenerate `src/models/*.ts` from `scraped/` + `overrides/`; diff |
+| `npm run models:check` | Exit 1 when `src/models` is out of date |
+| `npm run models:measured -- <provider>` | Write a live matrix's results into `overrides/<provider>.ts`, then merge |
+| `npm run scrape` | Every scraper including Replicate, then merge |
+| `npm run scrape:auto` | The unattended set the weekly workflow runs |
 | `npm run scrape:openai` | OpenAI only (reads the Markdown versions of OpenAI's docs pages) |
-| `npm run scrape:openrouter` | OpenRouter only (API via `@aeye/openrouter`) |
-| `npm run scrape:openrouter:full` | OpenRouter + performance metrics (`--metrics`, slower) |
-| `npm run scrape:replicate` | Replicate models via the `replicate` npm SDK |
-| `npm run scrape:replicate:models` | Replicate model data only (skip transformer generation) |
-| `npm run scrape:replicate:chunk` | Regenerate transformers in chunks using an LLM (`gemini-3-pro-preview`) |
-| `npm run scrape:replicate:test` | Single-model transformer dry run |
-| `npm run scrape:replicate:patch` | `scripts/patch-modelinfo.ts` — patch existing model fields |
+| `npm run scrape:openrouter` | OpenRouter only (API via `@aeye/openrouter`); `:full` adds metrics |
+| `npm run scrape:replicate` | Replicate models via the `replicate` npm SDK (`:models`, `:chunk`, `:test`, `:patch` variants) |
 | `npm run scrape:aws` | AWS Bedrock from the user guide's model cards and the public price list (no credentials) |
 | `npm run scrape:anthropic` | Anthropic: the Models API (needs `ANTHROPIC_API_KEY`) and the pricing, thinking, fast mode and mid-conversation system message docs pages |
 | `npm run scrape:google` | Google Gemini API: models.list (needs `GEMINI_API_KEY`) plus each model's docs page and the pricing page |
 | `npm run build` / `typecheck` / `clean` | Standard `tsc` build / typecheck / clean |
+
+A single `scrape:<provider>` only writes the snapshot; run `npm run models:merge` after it.
 
 Source-specific notes:
 
 - **OpenAI**: lists models through the API, then reads each model's docs page as Markdown.
 - **OpenRouter metrics**: from the endpoints API (`--metrics`, one request per model).
 - **OpenRouter**: pulls from OpenRouter API endpoints via `@aeye/openrouter` (`fetchModels`,
-  `fetchZDRModels`, `convertOpenRouterModel`).
+  `fetchZDRModels`, `convertOpenRouterModel`). The upstream dialect of each model comes from the
+  rules in `overrides/openrouter.ts`.
 - **Replicate**: uses the `replicate` SDK + `openapi-typescript` to turn each model's OpenAPI schema
   into TS types, then generates a per-model transformer (LLM-assisted; the prompt template is
   `scripts/scrapers/extract.md`). Responses are cached under `cache/replicate/`.
@@ -255,24 +301,23 @@ Source-specific notes:
   `scrape:aws` accepts `--region=` for the price list region (default `us-east-1`).
 - **Anthropic**: lists models through the Models API (limits, effort levels, thinking types,
   image/PDF input, structured outputs, server tools, retirement), prices them from the pricing page
-  (base, 5-minute and 1-hour cache writes, cache hits, output; Haiku 5.5 long-prompt prices; web
-  search per call; fast mode), and reads from the thinking page which models think by default,
-  reject sampling parameters and reject forced tool use. Traits were checked against the live API
-  (`packages/anthropic/live`, `docs/plans/anthropic-measured-2026-11.md`); where they differ the
-  scraper's `MEASURED` table wins. No model takes `temperature`/`topP` on API version 2026-10-21, so
-  `supportedParameters` never lists them.
+  (base, 5-minute and 1-hour cache writes, cache hits, output; long-prompt prices; web search per
+  call; fast mode), and reads from the thinking and mid-conversation pages which models reject
+  sampling parameters and forced tool use and which take system messages mid-conversation. What
+  the live API showed (`packages/anthropic/live`, `docs/plans/anthropic-measured-2026-11.md`) is in
+  the measured block of `overrides/anthropic.ts` and wins over the docs.
 - **Google**: lists models through the Gemini API (`GEMINI_API_KEY` or `GOOGLE_API_KEY`; skipped
-  without one), keeps those `@aeye/google` can call, and applies `@aeye/google`'s model rules
-  (kind, capabilities, the parameters each model accepts, thinking levels or budgets). Each model's
-  Markdown docs page (`aistudio.google.com/docs/models/<id>.md`) corrects modalities, capability
-  badges, thinking levels and Flex/Priority support, and gives prices; models without a page are
-  priced from the pricing page or as the model they alias. Prices are the Standard tier in effect
-  on the scrape date (`--date=` to pick another day); the over-200K-token tier, scheduled price
-  changes and the Batch/Flex/Priority tiers go in `metadata`. Shutdown dates come from the
-  deprecations page.
+  without one) and reads each model's Markdown docs page (`aistudio.google.com/docs/models/<id>.md`)
+  for modalities, capability badges, thinking levels and Flex/Priority support, and prices; models
+  without a page are priced from the pricing page or as the model they alias. Prices are the
+  Standard tier in effect on the scrape date (`--date=` to pick another day); shutdown dates come
+  from the deprecations page. Family facts the docs state per generation are rules in
+  `overrides/google.ts`; the live matrix's results (`packages/google/docs/measured`) are its
+  measured block.
 
-After scraping, run `npm run build` to compile to `dist/` (the published `main`/`types` point at
+After merging, run `npm run build` to compile to `dist/` (the published `main`/`types` point at
 `dist/src/index.*`).
+
 
 ## Who consumes it
 
@@ -290,15 +335,15 @@ Dependencies it pulls in: `@aeye/ai` (types), `@aeye/aws`, `@aeye/google`, `@aey
   catalog, not a source of truth for live pricing/availability.
 - **`capabilities` and `supportedParameters` are `Set`s**, not arrays — use `.has(...)`, and remember
   `JSON.stringify` will not serialize them as arrays.
-- **`strictFormat` is not in the scraped files.** It only arrives via `strictSupport` →
-  `modelOverrides`. Without splatting `strictSupport`, strict-mode capability (`toolsStrict`) is
-  auto-resolved from provider/id heuristics at request time, not from this data.
+- **`schema` and `providerOptions` are generated.** Change them in `overrides/<provider>.ts` (then
+  `npm run models:merge`) or per app with `modelOverrides`; a model with neither gets its provider's
+  documented defaults.
 - **`contextWindow` is `0`** for non-text models (image, OCR, TTS, etc.) — don't treat `0` as
   "unknown"; it means "not token-based".
 - **`transformers` (generic) is empty** — use `replicateTransformers`. Don't expect cross-provider
   transformers here.
 - **Do not hand-edit** `src/models/*.ts` or the index files — re-scraping overwrites them. The only
-  hand-curated source is `src/strict-support.ts`.
+  hand-maintained sources are `overrides/*.ts` (and `scraped/*.json` is only ever written by the scrapers).
 - **Scrapers have external requirements**: an OpenAI key (model list), an OpenRouter key, a
   Replicate token + an LLM key for transformer generation, an Anthropic key (Models API), a Gemini API key. AWS needs none. They are dev-only
   (`devDependencies`) and not needed to *consume* the package.

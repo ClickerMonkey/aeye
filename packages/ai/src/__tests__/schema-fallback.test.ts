@@ -26,6 +26,8 @@ function makeModel(provider: string, id: string, capabilities: ModelCapability[]
     pricing: { text: { input: 1, output: 1 } },
     contextWindow: 8192,
     maxOutputTokens: 4096,
+    // The schema rules are data on the model (as @aeye/models generates them)
+    schema: { base: provider === 'openai' || provider === 'anthropic' ? provider : 'lenient' },
   };
 }
 

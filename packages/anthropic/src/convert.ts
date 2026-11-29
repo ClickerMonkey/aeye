@@ -30,7 +30,7 @@ import {
   type Usage,
 } from '@aeye/core';
 import type Anthropic from '@anthropic-ai/sdk';
-import type { ClaudeExtraPricing, ClaudeModelTraits } from './models';
+import type { AnthropicExtraPricing, ClaudeModelTraits } from './models';
 import { ProviderError } from './types';
 
 type ContentBlockParam = Anthropic.Messages.ContentBlockParam;
@@ -680,7 +680,7 @@ export function toUsage(usage: UsageCounts | undefined): Usage | undefined {
 export function claudeCost(usage: UsageCounts | undefined, info: ModelInfo | undefined, batch = false): number | undefined {
   const text = info?.pricing.text;
   if (!usage || !info || !text?.input || !text.output) return undefined;
-  const extra = (info.metadata?.pricing ?? {}) as ClaudeExtraPricing;
+  const extra: AnthropicExtraPricing = info.providerOptions?.anthropic?.pricing ?? {};
   const hour = usage.cache_creation?.ephemeral_1h_input_tokens ?? 0;
   const write = usage.cache_creation_input_tokens ?? 0;
   const read = usage.cache_read_input_tokens ?? 0;

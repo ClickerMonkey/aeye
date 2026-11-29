@@ -403,10 +403,10 @@ describe('errors for the model at each detail level', () => {
 // ============================================================================
 
 const MODELS = {
-  gpt: { id: 'gpt-4o', provider: 'openai', capabilities: ['toolsStrict', 'structured', 'json'] },
-  claude: { id: 'claude-sonnet-4-5', provider: 'anthropic', capabilities: ['toolsStrict', 'structured'] },
-  gemini: { id: 'gemini-2.5-pro', provider: 'google', capabilities: ['toolsStrict', 'structured', 'json'] },
-  ollama: { id: 'llama3.1', provider: 'ollama', capabilities: ['json'] },
+  gpt: { id: 'gpt-4o', provider: 'openai', schema: { base: 'openai' }, capabilities: ['toolsStrict', 'structured', 'json'] },
+  claude: { id: 'claude-sonnet-4-5', provider: 'anthropic', schema: { base: 'anthropic' }, capabilities: ['toolsStrict', 'structured'] },
+  gemini: { id: 'gemini-2.5-pro', provider: 'google', schema: { base: 'google' }, capabilities: ['toolsStrict', 'structured', 'json'] },
+  ollama: { id: 'llama3.1', provider: 'ollama', schema: { base: 'ollama' }, capabilities: ['json'] },
 } as const;
 
 describe('buildQueryTool end to end through a request plan', () => {

@@ -26,14 +26,14 @@ export interface Sent {
 }
 
 export const MODELS = {
-  gpt: { id: 'gpt-4o', provider: 'openai', capabilities: ['toolsStrict', 'structured', 'json'] },
-  gptLoose: { id: 'gpt-4o-mini', provider: 'openai', capabilities: ['json'] },
-  claude: { id: 'claude-sonnet-4-5', provider: 'anthropic', capabilities: ['toolsStrict', 'structured'] },
-  claudeOld: { id: 'claude-3-haiku', provider: 'anthropic', capabilities: [] },
-  gemini: { id: 'gemini-2.5-pro', provider: 'google', capabilities: ['toolsStrict', 'structured', 'json'] },
-  grok: { id: 'grok-4', provider: 'xai', capabilities: ['structured', 'json'] },
-  ollama: { id: 'llama3.1', provider: 'ollama', capabilities: ['json'] },
-  routedClaude: { id: 'anthropic/claude-sonnet-4.5', provider: 'openrouter', capabilities: ['toolsStrict', 'structured'] },
+  gpt: { id: 'gpt-4o', provider: 'openai', schema: { base: 'openai' }, capabilities: ['toolsStrict', 'structured', 'json'] },
+  gptLoose: { id: 'gpt-4o-mini', provider: 'openai', schema: { base: 'openai' }, capabilities: ['json'] },
+  claude: { id: 'claude-sonnet-4-5', provider: 'anthropic', schema: { base: 'anthropic' }, capabilities: ['toolsStrict', 'structured'] },
+  claudeOld: { id: 'claude-3-haiku', provider: 'anthropic', schema: { base: 'anthropic' }, capabilities: [] },
+  gemini: { id: 'gemini-2.5-pro', provider: 'google', schema: { base: 'google' }, capabilities: ['toolsStrict', 'structured', 'json'] },
+  grok: { id: 'grok-4', provider: 'xai', schema: { base: 'xai' }, capabilities: ['structured', 'json'] },
+  ollama: { id: 'llama3.1', provider: 'ollama', schema: { base: 'ollama' }, capabilities: ['json'] },
+  routedClaude: { id: 'anthropic/claude-sonnet-4.5', provider: 'openrouter', schema: { base: 'anthropic' }, capabilities: ['toolsStrict', 'structured'] },
 } satisfies Record<string, ModelLike>;
 
 /**

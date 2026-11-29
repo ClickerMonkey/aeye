@@ -64,6 +64,8 @@ async function currentModels(provider: string, exportName: string): Promise<Mode
 /** One model's fields as comparable JSON. */
 function fields(model: ModelInfo): Record<string, string> {
   const json = JSON.parse(toJSON([model]))[0] as Record<string, unknown>;
+  // An empty set isn't written to the generated file (it means "unknown", as no set does)
+  for (const key of SET_DIFF_FIELDS) if (Array.isArray(json[key]) && !(json[key] as unknown[]).length) delete json[key];
   return Object.fromEntries(Object.entries(json).map(([k, v]) => [k, JSON.stringify(v)]));
 }
 

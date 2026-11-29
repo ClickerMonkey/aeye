@@ -12,8 +12,8 @@ import { openaiModels } from './openai';
 import { openrouterModels } from './openrouter';
 import { replicateModels } from './replicate';
 import { awsModels } from './aws';
-import { anthropicModels } from './anthropic';
 import { googleModels } from './google';
+import { anthropicModels } from './anthropic';
 
 export { openaiModels, openrouterModels, replicateModels, awsModels, anthropicModels, googleModels };
 

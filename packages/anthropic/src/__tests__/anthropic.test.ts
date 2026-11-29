@@ -4,12 +4,14 @@
 
 import { AI, type ModelInfo, type Request } from '@aeye/ai';
 import { a } from '@aeye/schema';
-import { anthropicModels, curatedModel } from '../models';
+import { anthropicModels as catalog } from '../../../models/src/models/anthropic';
+import { ANTHROPIC_MODEL_DEFAULTS, claudeParameters, findModel, traitsOf } from '../models';
 import { ContextWindowError, ProviderAuthError, ProviderError, ProviderQuotaError, RateLimitError } from '../types';
 import { ctx, fakeProvider, message, streamEvents } from './fake';
 
 const hi: Request = { messages: [{ role: 'user', content: 'Hi' }] };
-const model = (id: string): ModelInfo => curatedModel(id)!;
+// Every model comes from @aeye/models (scraped data with the measured overrides)
+const model = (id: string): ModelInfo => findModel(catalog, id)!;
 const weather = { name: 'get_weather', description: 'Weather for a city', parameters: a.object({ city: a.string() }).bind() };
 const time = { name: 'get_time', description: 'Time in a city', parameters: a.object({ city: a.string() }).bind() };
 
@@ -112,24 +114,24 @@ describe('AnthropicProvider', () => {
     it('sends temperature on 2023-06-01 to models that take it, not to newer ones', async () => {
       const { api, provider } = fakeProvider({ apiVersion: '2023-06-01' });
       api.reply({ json: message([]) }, { json: message([]) });
-      await provider.createExecutor()({ ...hi, temperature: 0.2, topP: 0.9 }, ctx, { model: curatedModel('claude-haiku-4-5', '2023-06-01')! });
+      await provider.createExecutor()({ ...hi, temperature: 0.2, topP: 0.9 }, ctx, { model: model('claude-haiku-4-5') });
       expect(api.last.temperature).toBe(0.2);
       // Claude 4.5 takes one of temperature and top_p
       expect(api.last.top_p).toBeUndefined();
       expect(api.sent[0].headers.get('anthropic-version')).toBe('2023-06-01');
 
-      await provider.createExecutor()({ ...hi, temperature: 0.2 }, ctx, { model: curatedModel('claude-sonnet-5-5', '2023-06-01')! });
+      await provider.createExecutor()({ ...hi, temperature: 0.2 }, ctx, { model: model('claude-sonnet-5-5') });
       expect(api.last.temperature).toBeUndefined();
     });
 
     it('lists sampling parameters only where they are taken, so the AI drops them', async () => {
       expect(model('claude-opus-5-5').supportedParameters!.has('temperature')).toBe(false);
-      expect(curatedModel('claude-sonnet-4-6', '2023-06-01')!.supportedParameters!.has('temperature')).toBe(true);
-      expect(curatedModel('claude-sonnet-5', '2023-06-01')!.supportedParameters!.has('temperature')).toBe(false);
+      expect(claudeParameters(traitsOf(model('claude-sonnet-4-6')), '2023-06-01').has('temperature')).toBe(true);
+      expect(claudeParameters(traitsOf(model('claude-sonnet-5')), '2023-06-01').has('temperature')).toBe(false);
 
       const { api, provider } = fakeProvider();
       api.reply({ json: message([{ type: 'text', text: 'ok', citations: null }]) });
-      const ai = AI.with().providers({ anthropic: provider }).create({ models: anthropicModels() });
+      const ai = AI.with().providers({ anthropic: provider }).create({ models: catalog });
       const response = await ai.chat.get({ ...hi, temperature: 0.5, model: 'claude-opus-5-5' });
       expect(response.content).toBe('ok');
       expect(api.last.temperature).toBeUndefined();
@@ -551,8 +553,8 @@ describe('AnthropicProvider', () => {
   });
 
   describe('models', () => {
-    it('lists the Models API merged with prices and traits', async () => {
-      const { api, provider } = fakeProvider();
+    it('lists the Models API from what it reports, with config.models data over it', async () => {
+      const { api, provider } = fakeProvider({ models: catalog });
       const supported = (s: boolean) => ({ supported: s });
       const caps = (adaptive: boolean, disabled: boolean, between: boolean, enabled: boolean, efforts: boolean) => ({
         batch: supported(true), citations: supported(true), code_execution: supported(true), context_management: { supported: true },
@@ -568,12 +570,15 @@ describe('AnthropicProvider', () => {
       const models = await provider.listModels();
       expect(api.sent[0].url).toContain('/v1/models');
       const opus = models.find(m => m.id === 'claude-opus-5-5')!;
-      expect(opus).toMatchObject({ provider: 'anthropic', name: 'Claude Opus 5.5', contextWindow: 1000000, maxOutputTokens: 128000, strictFormat: 'anthropic', pricing: { text: { input: 4, output: 20, cached: 0.2, cacheWrite: 5 } } });
+      expect(opus).toMatchObject({ provider: 'anthropic', name: 'Claude Opus 5.5', contextWindow: 1000000, maxOutputTokens: 128000, schema: { base: 'anthropic' }, pricing: { text: { input: 4, output: 20, cached: 0.2, cacheWrite: 5 } } });
       expect(opus.reasoningEfforts).toEqual(['low', 'medium', 'high', 'xhigh', 'max']);
       expect(opus.supportedParameters!.has('temperature')).toBe(false);
       expect([...opus.capabilities]).toEqual(expect.arrayContaining(['chat', 'tools', 'vision', 'files', 'structured', 'reasoning']));
       const unknown = models.find(m => m.id === 'claude-sonnet-9')!;
-      expect(unknown).toMatchObject({ contextWindow: 2000000, maxOutputTokens: 256000, metadata: { thinkingOff: 'between_tools', forcedToolChoice: true } });
+      // A model no data knows: what the API reports, the conservative defaults for the rest
+      expect(unknown).toMatchObject({ contextWindow: 2000000, maxOutputTokens: 256000, schema: { base: 'anthropic' }, providerOptions: { anthropic: { thinking: 'adaptive', thinkingOff: 'between_tools' } } });
+      expect(traitsOf(unknown)).toMatchObject({ ...ANTHROPIC_MODEL_DEFAULTS, thinkingOff: 'between_tools' });
+      expect(unknown.pricing).toEqual({});
     });
 
     it('checks health with one model listing', async () => {
@@ -583,13 +588,13 @@ describe('AnthropicProvider', () => {
       expect(await provider.checkHealth()).toBe(false);
     });
 
-    it('curates every current model with prices and limits', () => {
-      for (const info of anthropicModels()) {
+    it('has every current model in @aeye/models with prices and limits', () => {
+      for (const info of catalog) {
         expect(info.pricing.text!.input).toBeGreaterThan(0);
         expect(info.pricing.text!.cached).toBeLessThan(info.pricing.text!.input!);
         expect(info.contextWindow).toBeGreaterThan(0);
       }
-      expect(curatedModel('claude-haiku-4-5-20251001')!.name).toBe('Claude Haiku 4.5');
+      expect(model('claude-haiku-4-5').name).toBe('Claude Haiku 4.5');
     });
   });
 

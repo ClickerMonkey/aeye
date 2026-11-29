@@ -19,8 +19,8 @@ import {
   type GoogleConfig,
   type GoogleHooks,
   GoogleError, GoogleAuthError, GoogleRateLimitError, GoogleQuotaError, GoogleContextWindowError, GoogleSafetyError,
-  // model rules, used by @aeye/models
-  modelKind, modelCapabilities, modelParameters, modelReasoningEfforts, thinkingStyle, toModelInfo,
+  // model data: what the provider reads (ModelInfo.providerOptions.google), and the default for a model with none
+  type GoogleModelOptions, googleOptions, defaultGoogleModel, toModelInfo, bareModelId,
 } from '@aeye/google';
 ```
 
@@ -54,7 +54,7 @@ await ai.chat.get({ messages: [{ role: 'user', content: 'Hi' }] }, { metadata: {
 | `safetySettings` | Sent with every request |
 | `uploadThreshold` | Parts above this many bytes go through the Files API (default 20 MB) |
 | `explicitCaching` | `true` or `{ ttl }`: cache the prefix the last `cacheBreakpoint` ends |
-| `modelInfo` | Model info merged into `listModels` by id |
+| `modelInfo` | The models' data by id (`googleModels`): read per call, merged into `listModels` |
 | `defaultModels` | Defaults: `gemini-nano-banana-2.1` (images), `gemini-3.5-flash-lite` (image analysis), `gemini-3.5-transcribe`, `gemini-3.8-flash-lite-tts`, `gemini-embedding-2`, `gemini-decision-1`; no chat default |
 
 `request.extra` is spread into the `GenerateContentConfig` (`topK`, `mediaResolution`, `safetySettings`, `cachedContent`, `speechConfig`, `thinkingConfig`, ...), except `retry` / `retryEvents`.
@@ -103,3 +103,21 @@ await ai.chat.get({ messages: [{ role: 'user', content: 'Hi' }] }, { metadata: {
 - Gemini 4 has no explicit caching; implicit caching applies from 4,096 tokens.
 - The 2.5 models answer 404 to new users; `gemini-2.5-pro`/`-flash` route to 3.8 Flash / 3.5 Flash-Lite from December 1, 2026.
 - Measured support: `docs/measured/` in this package (`npm run matrix` re-runs it).
+
+## Where the model rules live
+
+The provider keeps no per-model rules, tables or id patterns. Everything it decides per model it reads from the model's `ModelInfo`:
+
+- `supportedParameters`: sampling, penalties, seed, stop sequences, thinking (`reason`) and `serviceTier` are sent only when listed (`supportedRequest` from `@aeye/ai`, applied on the wire as well as by the ai layer);
+- `reasoningEfforts`: the thinking levels a level model takes;
+- `providerOptions.google` (`GoogleModelOptions`): `kind` (chat, image, imagen, tts, transcribe, embedding, decision), `thinking` (`level`, `budget` with its range and whether 0 turns it off, or `none`), `explicitCaching`, the Gemini 3 request features (`partMediaResolution`, `functionResponseParts`, `thoughtSignatures`, `serverToolInvocations`, `toolsWithOutput`), `image` (aspect ratios and sizes), `speech` (voices and style), `embedding` (sizes, multimodal) and `aliasOf`;
+- `schema`: the schema rules (`{ base: 'google' }`).
+
+That data is `@aeye/models`' `googleModels`: what models.list and the docs pages say (`packages/models/scraped/google.json`) with `packages/models/overrides/google.ts` merged in (family defaults, a few documented per-generation rules, corrections, and the live matrix's results in its `measured` block). Give it to the provider as `modelInfo`. A model the provider has no data for gets `defaultGoogleModel`: a current Gemini chat model that thinks by level and is sent nothing it isn't known to take (no sampling, penalties, service tier, explicit caching or Gemini 3 request features). To change one model, override its data (`modelOverrides`, or your own `modelInfo`):
+
+```typescript
+const ai = AI.with().providers({ google }).create({
+  models: googleModels,
+  modelOverrides: [{ provider: 'google', modelId: 'gemini-3.8-flash', overrides: { providerOptions: { google: { explicitCaching: false } } } }],
+});
+```

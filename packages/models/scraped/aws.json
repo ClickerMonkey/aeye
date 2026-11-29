@@ -1,16 +1,16 @@
 [
  {
-  "id": "ai21.jamba-1-5-large-v1:0",
   "provider": "aws",
+  "id": "ai21.jamba-1-5-large-v1:0",
   "name": "Jamba 1.5 Large",
-  "contextWindow": 256000,
-  "maxOutputTokens": 4000,
-  "tier": "legacy",
   "capabilities": [
    "chat",
    "tools",
    "streaming"
   ],
+  "tier": "legacy",
+  "contextWindow": 256000,
+  "maxOutputTokens": 4000,
   "pricing": {
    "text": {
     "output": 8,
@@ -25,16 +25,16 @@
   }
  },
  {
-  "id": "ai21.jamba-1-5-mini-v1:0",
   "provider": "aws",
+  "id": "ai21.jamba-1-5-mini-v1:0",
   "name": "Jamba 1.5 Mini",
-  "contextWindow": 256000,
-  "maxOutputTokens": 4000,
-  "tier": "legacy",
   "capabilities": [
    "chat",
    "tools"
   ],
+  "tier": "legacy",
+  "contextWindow": 256000,
+  "maxOutputTokens": 4000,
   "pricing": {
    "text": {
     "input": 0.2,
@@ -49,16 +49,16 @@
   }
  },
  {
-  "id": "amazon.nova-2-5-sonic",
   "provider": "aws",
+  "id": "amazon.nova-2-5-sonic",
   "name": "Nova 2.5 Sonic",
-  "contextWindow": 256000,
-  "maxOutputTokens": 64000,
-  "tier": "efficient",
   "capabilities": [
    "hearing",
    "audio"
   ],
+  "tier": "efficient",
+  "contextWindow": 256000,
+  "maxOutputTokens": 64000,
   "pricing": {
    "text": {
     "output": 2.75,
@@ -71,12 +71,9 @@
   }
  },
  {
-  "id": "amazon.nova-2-lite-v1:0",
   "provider": "aws",
+  "id": "amazon.nova-2-lite-v1:0",
   "name": "Nova 2 Lite",
-  "contextWindow": 1000000,
-  "maxOutputTokens": 64000,
-  "tier": "efficient",
   "capabilities": [
    "chat",
    "tools",
@@ -85,6 +82,9 @@
    "videoInput",
    "reasoning"
   ],
+  "tier": "efficient",
+  "contextWindow": 1000000,
+  "maxOutputTokens": 64000,
   "pricing": {
    "text": {
     "input": 0.3,
@@ -111,15 +111,15 @@
   }
  },
  {
-  "id": "amazon.nova-2-multimodal-embeddings-v1:0",
   "provider": "aws",
+  "id": "amazon.nova-2-multimodal-embeddings-v1:0",
   "name": "Amazon Nova Multimodal Embeddings",
-  "contextWindow": 0,
-  "tier": "efficient",
   "capabilities": [
    "hearing",
    "embedding"
   ],
+  "tier": "efficient",
+  "contextWindow": 0,
   "pricing": {},
   "metadata": {
    "providerName": "Amazon",
@@ -127,16 +127,16 @@
   }
  },
  {
-  "id": "amazon.nova-2-sonic-v1:0",
   "provider": "aws",
+  "id": "amazon.nova-2-sonic-v1:0",
   "name": "Nova 2 Sonic",
-  "contextWindow": 1000000,
-  "maxOutputTokens": 64000,
-  "tier": "efficient",
   "capabilities": [
    "hearing",
    "audio"
   ],
+  "tier": "efficient",
+  "contextWindow": 1000000,
+  "maxOutputTokens": 64000,
   "pricing": {},
   "metadata": {
    "providerName": "Amazon",
@@ -144,14 +144,14 @@
   }
  },
  {
-  "id": "amazon.nova-canvas-v1:0",
   "provider": "aws",
+  "id": "amazon.nova-canvas-v1:0",
   "name": "Nova Canvas",
-  "contextWindow": 0,
-  "tier": "efficient",
   "capabilities": [
    "image"
   ],
+  "tier": "efficient",
+  "contextWindow": 0,
   "pricing": {},
   "retiresAt": "2026-09-30",
   "metadata": {
@@ -160,12 +160,9 @@
   }
  },
  {
-  "id": "amazon.nova-lite-v1:0",
   "provider": "aws",
+  "id": "amazon.nova-lite-v1:0",
   "name": "Nova Lite",
-  "contextWindow": 300000,
-  "maxOutputTokens": 10000,
-  "tier": "efficient",
   "capabilities": [
    "chat",
    "tools",
@@ -173,6 +170,9 @@
    "vision",
    "videoInput"
   ],
+  "tier": "efficient",
+  "contextWindow": 300000,
+  "maxOutputTokens": 10000,
   "pricing": {
    "text": {
     "cacheWrite": 0,
@@ -194,17 +194,17 @@
   }
  },
  {
-  "id": "amazon.nova-micro-v1:0",
   "provider": "aws",
+  "id": "amazon.nova-micro-v1:0",
   "name": "Nova Micro",
-  "contextWindow": 128000,
-  "maxOutputTokens": 10000,
-  "tier": "efficient",
   "capabilities": [
    "chat",
    "tools",
    "streaming"
   ],
+  "tier": "efficient",
+  "contextWindow": 128000,
+  "maxOutputTokens": 10000,
   "pricing": {
    "text": {
     "cacheWrite": 0,
@@ -224,12 +224,9 @@
   }
  },
  {
-  "id": "amazon.nova-pro-v1:0",
   "provider": "aws",
+  "id": "amazon.nova-pro-v1:0",
   "name": "Nova Pro",
-  "contextWindow": 300000,
-  "maxOutputTokens": 10000,
-  "tier": "efficient",
   "capabilities": [
    "chat",
    "tools",
@@ -237,6 +234,9 @@
    "vision",
    "videoInput"
   ],
+  "tier": "efficient",
+  "contextWindow": 300000,
+  "maxOutputTokens": 10000,
   "pricing": {
    "text": {
     "output": 3.2,
@@ -257,14 +257,14 @@
   }
  },
  {
+  "provider": "aws",
   "id": "amazon.titan-embed-g1-text-02",
-  "provider": "aws",
   "name": "Titan Embeddings G1 - Text v2",
-  "contextWindow": 8000,
-  "tier": "efficient",
   "capabilities": [
    "embedding"
   ],
+  "tier": "efficient",
+  "contextWindow": 8000,
   "pricing": {},
   "metadata": {
    "providerName": "Amazon",
@@ -272,14 +272,14 @@
   }
  },
  {
+  "provider": "aws",
   "id": "amazon.titan-embed-image-v1",
-  "provider": "aws",
   "name": "Titan Multimodal Embeddings G1",
-  "contextWindow": 0,
-  "tier": "efficient",
   "capabilities": [
    "embedding"
   ],
+  "tier": "efficient",
+  "contextWindow": 0,
   "pricing": {},
   "metadata": {
    "providerName": "Amazon",
@@ -287,14 +287,14 @@
   }
  },
  {
-  "id": "amazon.titan-embed-text-v1",
   "provider": "aws",
+  "id": "amazon.titan-embed-text-v1",
   "name": "Titan Embeddings G1 - Text",
-  "contextWindow": 8000,
-  "tier": "efficient",
   "capabilities": [
    "embedding"
   ],
+  "tier": "efficient",
+  "contextWindow": 8000,
   "pricing": {
    "embeddings": {
     "cost": 0.1
@@ -306,14 +306,14 @@
   }
  },
  {
-  "id": "amazon.titan-embed-text-v2:0",
   "provider": "aws",
+  "id": "amazon.titan-embed-text-v2:0",
   "name": "Titan Text Embeddings V2",
-  "contextWindow": 8000,
-  "tier": "efficient",
   "capabilities": [
    "embedding"
   ],
+  "tier": "efficient",
+  "contextWindow": 8000,
   "pricing": {},
   "metadata": {
    "providerName": "Amazon",
@@ -321,17 +321,17 @@
   }
  },
  {
-  "id": "anthropic.claude-3-haiku-20240307-v1:0",
   "provider": "aws",
+  "id": "anthropic.claude-3-haiku-20240307-v1:0",
   "name": "Claude 3 Haiku",
-  "contextWindow": 200000,
-  "maxOutputTokens": 4000,
-  "tier": "efficient",
   "capabilities": [
    "chat",
    "tools",
    "vision"
   ],
+  "tier": "efficient",
+  "contextWindow": 200000,
+  "maxOutputTokens": 4000,
   "pricing": {
    "text": {
     "input": 0.25,
@@ -350,12 +350,9 @@
   }
  },
  {
-  "id": "anthropic.claude-fable-5",
   "provider": "aws",
+  "id": "anthropic.claude-fable-5",
   "name": "Claude Fable 5",
-  "contextWindow": 1000000,
-  "maxOutputTokens": 128000,
-  "tier": "efficient",
   "capabilities": [
    "chat",
    "tools",
@@ -365,6 +362,9 @@
    "vision",
    "reasoning"
   ],
+  "tier": "efficient",
+  "contextWindow": 1000000,
+  "maxOutputTokens": 128000,
   "pricing": {
    "text": {
     "cacheWrite": 12.5,
@@ -384,20 +384,21 @@
   }
  },
  {
-  "id": "anthropic.claude-fable-5-1",
   "provider": "aws",
+  "id": "anthropic.claude-fable-5-1",
   "name": "Claude Fable 5.1",
-  "contextWindow": 1000000,
-  "maxOutputTokens": 128000,
-  "tier": "efficient",
   "capabilities": [
    "chat",
    "tools",
+   "streaming",
    "structured",
    "json",
    "vision",
    "reasoning"
   ],
+  "tier": "efficient",
+  "contextWindow": 1000000,
+  "maxOutputTokens": 128000,
   "pricing": {
    "text": {
     "input": 10,
@@ -417,12 +418,9 @@
   }
  },
  {
-  "id": "anthropic.claude-haiku-4-5-20251001-v1:0",
   "provider": "aws",
-  "name": "Claude Haiku 4.5",
-  "contextWindow": 200000,
-  "maxOutputTokens": 64000,
-  "tier": "efficient",
+  "id": "anthropic.claude-fable-5-2",
+  "name": "Claude Fable 5.2",
   "capabilities": [
    "chat",
    "tools",
@@ -432,6 +430,43 @@
    "vision",
    "reasoning"
   ],
+  "tier": "efficient",
+  "contextWindow": 1000000,
+  "maxOutputTokens": 128000,
+  "pricing": {
+   "text": {
+    "cacheWrite": 10,
+    "cached": 0.2,
+    "input": 8,
+    "output": 40
+   }
+  },
+  "metadata": {
+   "providerName": "Anthropic",
+   "knowledgeCutoff": "June 2026",
+   "inRegion": false,
+   "inferenceIds": [
+    "us.anthropic.claude-fable-5-2",
+    "global.anthropic.claude-fable-5-2"
+   ]
+  }
+ },
+ {
+  "provider": "aws",
+  "id": "anthropic.claude-haiku-4-5-20251001-v1:0",
+  "name": "Claude Haiku 4.5",
+  "capabilities": [
+   "chat",
+   "tools",
+   "streaming",
+   "structured",
+   "json",
+   "vision",
+   "reasoning"
+  ],
+  "tier": "efficient",
+  "contextWindow": 200000,
+  "maxOutputTokens": 64000,
   "pricing": {
    "text": {
     "cacheWrite": 1.25,
@@ -455,12 +490,9 @@
   }
  },
  {
-  "id": "anthropic.claude-haiku-5-5",
   "provider": "aws",
+  "id": "anthropic.claude-haiku-5-5",
   "name": "Claude Haiku 5.5",
-  "contextWindow": 1000000,
-  "maxOutputTokens": 128000,
-  "tier": "efficient",
   "capabilities": [
    "chat",
    "tools",
@@ -470,6 +502,9 @@
    "vision",
    "reasoning"
   ],
+  "tier": "efficient",
+  "contextWindow": 1000000,
+  "maxOutputTokens": 128000,
   "pricing": {
    "text": {
     "cacheWrite": 0.125,
@@ -493,20 +528,21 @@
   }
  },
  {
-  "id": "anthropic.claude-mythos-5-1",
   "provider": "aws",
+  "id": "anthropic.claude-mythos-5-1",
   "name": "Claude Mythos 5.1",
-  "contextWindow": 1000000,
-  "maxOutputTokens": 128000,
-  "tier": "efficient",
   "capabilities": [
    "chat",
    "tools",
+   "streaming",
    "structured",
    "json",
    "vision",
    "reasoning"
   ],
+  "tier": "efficient",
+  "contextWindow": 1000000,
+  "maxOutputTokens": 128000,
   "pricing": {
    "text": {
     "input": 10,
@@ -526,12 +562,43 @@
   }
  },
  {
-  "id": "anthropic.claude-opus-4-1-20250805-v1:0",
   "provider": "aws",
+  "id": "anthropic.claude-mythos-5-2",
+  "name": "Claude Mythos 5.2",
+  "capabilities": [
+   "chat",
+   "tools",
+   "streaming",
+   "structured",
+   "json",
+   "vision",
+   "reasoning"
+  ],
+  "tier": "efficient",
+  "contextWindow": 1000000,
+  "maxOutputTokens": 128000,
+  "pricing": {
+   "text": {
+    "input": 8,
+    "cached": 0.2,
+    "output": 40,
+    "cacheWrite": 10
+   }
+  },
+  "metadata": {
+   "providerName": "Anthropic",
+   "knowledgeCutoff": "June 2026",
+   "inRegion": false,
+   "inferenceIds": [
+    "us.anthropic.claude-mythos-5-2",
+    "global.anthropic.claude-mythos-5-2"
+   ]
+  }
+ },
+ {
+  "provider": "aws",
+  "id": "anthropic.claude-opus-4-1-20250805-v1:0",
   "name": "Claude Opus 4.1",
-  "contextWindow": 200000,
-  "maxOutputTokens": 32000,
-  "tier": "legacy",
   "capabilities": [
    "chat",
    "tools",
@@ -539,6 +606,9 @@
    "vision",
    "reasoning"
   ],
+  "tier": "legacy",
+  "contextWindow": 200000,
+  "maxOutputTokens": 32000,
   "pricing": {
    "text": {
     "input": 15,
@@ -558,12 +628,9 @@
   }
  },
  {
-  "id": "anthropic.claude-opus-4-5-20251101-v1:0",
   "provider": "aws",
+  "id": "anthropic.claude-opus-4-5-20251101-v1:0",
   "name": "Claude Opus 4.5",
-  "contextWindow": 200000,
-  "maxOutputTokens": 64000,
-  "tier": "flagship",
   "capabilities": [
    "chat",
    "tools",
@@ -573,6 +640,9 @@
    "vision",
    "reasoning"
   ],
+  "tier": "legacy",
+  "contextWindow": 200000,
+  "maxOutputTokens": 64000,
   "pricing": {
    "text": {
     "output": 25,
@@ -581,6 +651,7 @@
     "cacheWrite": 6.25
    }
   },
+  "retiresAt": "2027-05-23",
   "metadata": {
    "providerName": "Anthropic",
    "knowledgeCutoff": "Mar 2025",
@@ -593,12 +664,9 @@
   }
  },
  {
-  "id": "anthropic.claude-opus-4-6-v1",
   "provider": "aws",
+  "id": "anthropic.claude-opus-4-6-v1",
   "name": "Claude Opus 4.6",
-  "contextWindow": 1000000,
-  "maxOutputTokens": 128000,
-  "tier": "flagship",
   "capabilities": [
    "chat",
    "tools",
@@ -608,6 +676,9 @@
    "vision",
    "reasoning"
   ],
+  "tier": "flagship",
+  "contextWindow": 1000000,
+  "maxOutputTokens": 128000,
   "pricing": {
    "text": {
     "input": 5,
@@ -629,12 +700,9 @@
   }
  },
  {
-  "id": "anthropic.claude-opus-4-7",
   "provider": "aws",
+  "id": "anthropic.claude-opus-4-7",
   "name": "Claude Opus 4.7",
-  "contextWindow": 1000000,
-  "maxOutputTokens": 128000,
-  "tier": "flagship",
   "capabilities": [
    "chat",
    "tools",
@@ -644,6 +712,9 @@
    "vision",
    "reasoning"
   ],
+  "tier": "flagship",
+  "contextWindow": 1000000,
+  "maxOutputTokens": 128000,
   "pricing": {
    "text": {
     "cacheWrite": 6.25,
@@ -666,12 +737,9 @@
   }
  },
  {
-  "id": "anthropic.claude-opus-4-8",
   "provider": "aws",
+  "id": "anthropic.claude-opus-4-8",
   "name": "Claude Opus 4.8",
-  "contextWindow": 1000000,
-  "maxOutputTokens": 128000,
-  "tier": "flagship",
   "capabilities": [
    "chat",
    "tools",
@@ -681,6 +749,9 @@
    "vision",
    "reasoning"
   ],
+  "tier": "flagship",
+  "contextWindow": 1000000,
+  "maxOutputTokens": 128000,
   "pricing": {
    "text": {
     "output": 25,
@@ -698,18 +769,14 @@
     "eu.anthropic.claude-opus-4-8",
     "jp.anthropic.claude-opus-4-8",
     "au.anthropic.claude-opus-4-8",
-    "us-gov.anthropic.claude-opus-4-8",
     "global.anthropic.claude-opus-4-8"
    ]
   }
  },
  {
-  "id": "anthropic.claude-opus-5",
   "provider": "aws",
+  "id": "anthropic.claude-opus-5",
   "name": "Claude Opus 5",
-  "contextWindow": 1000000,
-  "maxOutputTokens": 128000,
-  "tier": "flagship",
   "capabilities": [
    "chat",
    "tools",
@@ -719,6 +786,9 @@
    "vision",
    "reasoning"
   ],
+  "tier": "flagship",
+  "contextWindow": 1000000,
+  "maxOutputTokens": 128000,
   "pricing": {
    "text": {
     "cached": 0.5,
@@ -741,12 +811,9 @@
   }
  },
  {
-  "id": "anthropic.claude-opus-5-5",
   "provider": "aws",
+  "id": "anthropic.claude-opus-5-5",
   "name": "Claude Opus 5.5",
-  "contextWindow": 1000000,
-  "maxOutputTokens": 128000,
-  "tier": "flagship",
   "capabilities": [
    "chat",
    "tools",
@@ -756,6 +823,9 @@
    "vision",
    "reasoning"
   ],
+  "tier": "flagship",
+  "contextWindow": 1000000,
+  "maxOutputTokens": 128000,
   "pricing": {
    "text": {
     "input": 4,
@@ -778,12 +848,9 @@
   }
  },
  {
-  "id": "anthropic.claude-sonnet-4-20250514-v1:0",
   "provider": "aws",
+  "id": "anthropic.claude-sonnet-4-20250514-v1:0",
   "name": "Claude Sonnet 4",
-  "contextWindow": 200000,
-  "maxOutputTokens": 64000,
-  "tier": "efficient",
   "capabilities": [
    "chat",
    "tools",
@@ -791,6 +858,9 @@
    "vision",
    "reasoning"
   ],
+  "tier": "efficient",
+  "contextWindow": 200000,
+  "maxOutputTokens": 64000,
   "pricing": {
    "text": {
     "input": 3,
@@ -813,12 +883,9 @@
   }
  },
  {
-  "id": "anthropic.claude-sonnet-4-5-20250929-v1:0",
   "provider": "aws",
+  "id": "anthropic.claude-sonnet-4-5-20250929-v1:0",
   "name": "Claude Sonnet 4.5",
-  "contextWindow": 200000,
-  "maxOutputTokens": 64000,
-  "tier": "legacy",
   "capabilities": [
    "chat",
    "tools",
@@ -828,6 +895,9 @@
    "vision",
    "reasoning"
   ],
+  "tier": "legacy",
+  "contextWindow": 200000,
+  "maxOutputTokens": 64000,
   "pricing": {
    "text": {
     "cached": 0.3,
@@ -851,12 +921,9 @@
   }
  },
  {
-  "id": "anthropic.claude-sonnet-4-6",
   "provider": "aws",
+  "id": "anthropic.claude-sonnet-4-6",
   "name": "Claude Sonnet 4.6",
-  "contextWindow": 1000000,
-  "maxOutputTokens": 64000,
-  "tier": "efficient",
   "capabilities": [
    "chat",
    "tools",
@@ -866,6 +933,9 @@
    "vision",
    "reasoning"
   ],
+  "tier": "efficient",
+  "contextWindow": 1000000,
+  "maxOutputTokens": 64000,
   "pricing": {
    "text": {
     "cacheWrite": 3.75,
@@ -888,12 +958,9 @@
   }
  },
  {
-  "id": "anthropic.claude-sonnet-5",
   "provider": "aws",
+  "id": "anthropic.claude-sonnet-5",
   "name": "Claude Sonnet 5",
-  "contextWindow": 1000000,
-  "maxOutputTokens": 128000,
-  "tier": "efficient",
   "capabilities": [
    "chat",
    "tools",
@@ -903,6 +970,9 @@
    "vision",
    "reasoning"
   ],
+  "tier": "efficient",
+  "contextWindow": 1000000,
+  "maxOutputTokens": 128000,
   "pricing": {
    "text": {
     "cacheWrite": 2.5,
@@ -925,12 +995,9 @@
   }
  },
  {
-  "id": "anthropic.claude-sonnet-5-5",
   "provider": "aws",
+  "id": "anthropic.claude-sonnet-5-5",
   "name": "Claude Sonnet 5.5",
-  "contextWindow": 1000000,
-  "maxOutputTokens": 128000,
-  "tier": "efficient",
   "capabilities": [
    "chat",
    "tools",
@@ -940,6 +1007,9 @@
    "vision",
    "reasoning"
   ],
+  "tier": "efficient",
+  "contextWindow": 1000000,
+  "maxOutputTokens": 128000,
   "pricing": {
    "text": {
     "input": 2,
@@ -954,6 +1024,7 @@
    "inRegion": false,
    "inferenceIds": [
     "us.anthropic.claude-sonnet-5-5",
+    "ca.anthropic.claude-sonnet-5-5",
     "eu.anthropic.claude-sonnet-5-5",
     "au.anthropic.claude-sonnet-5-5",
     "global.anthropic.claude-sonnet-5-5"
@@ -961,17 +1032,17 @@
   }
  },
  {
-  "id": "cohere.command-r-plus-v1:0",
   "provider": "aws",
+  "id": "cohere.command-r-plus-v1:0",
   "name": "Command R+",
-  "contextWindow": 128000,
-  "maxOutputTokens": 4000,
-  "tier": "flagship",
   "capabilities": [
    "chat",
    "tools",
    "streaming"
   ],
+  "tier": "flagship",
+  "contextWindow": 128000,
+  "maxOutputTokens": 4000,
   "pricing": {
    "text": {
     "output": 15,
@@ -986,17 +1057,17 @@
   }
  },
  {
-  "id": "cohere.command-r-v1:0",
   "provider": "aws",
+  "id": "cohere.command-r-v1:0",
   "name": "Command R",
-  "contextWindow": 128000,
-  "maxOutputTokens": 4000,
-  "tier": "efficient",
   "capabilities": [
    "chat",
    "tools",
    "streaming"
   ],
+  "tier": "efficient",
+  "contextWindow": 128000,
+  "maxOutputTokens": 4000,
   "pricing": {
    "text": {
     "output": 1.5,
@@ -1011,14 +1082,14 @@
   }
  },
  {
+  "provider": "aws",
   "id": "cohere.embed-english-v3",
-  "provider": "aws",
   "name": "Embed English",
-  "contextWindow": 512,
-  "tier": "efficient",
   "capabilities": [
    "embedding"
   ],
+  "tier": "efficient",
+  "contextWindow": 512,
   "pricing": {
    "embeddings": {
     "cost": 0.1
@@ -1030,14 +1101,14 @@
   }
  },
  {
+  "provider": "aws",
   "id": "cohere.embed-multilingual-v3",
-  "provider": "aws",
   "name": "Embed Multilingual",
-  "contextWindow": 512,
-  "tier": "efficient",
   "capabilities": [
    "embedding"
   ],
+  "tier": "efficient",
+  "contextWindow": 512,
   "pricing": {
    "embeddings": {
     "cost": 0.1
@@ -1049,14 +1120,14 @@
   }
  },
  {
-  "id": "cohere.embed-v4:0",
   "provider": "aws",
+  "id": "cohere.embed-v4:0",
   "name": "Embed v4",
-  "contextWindow": 128000,
-  "tier": "efficient",
   "capabilities": [
    "embedding"
   ],
+  "tier": "efficient",
+  "contextWindow": 128000,
   "pricing": {
    "embeddings": {
     "cost": 0.12
@@ -1073,18 +1144,18 @@
   }
  },
  {
-  "id": "deepseek.r1-v1:0",
   "provider": "aws",
+  "id": "deepseek.r1-v1:0",
   "name": "DeepSeek-R1",
-  "contextWindow": 128000,
-  "maxOutputTokens": 8000,
-  "tier": "legacy",
   "capabilities": [
    "chat",
    "tools",
    "streaming",
    "reasoning"
   ],
+  "tier": "legacy",
+  "contextWindow": 128000,
+  "maxOutputTokens": 8000,
   "pricing": {
    "text": {
     "input": 1.35,
@@ -1102,12 +1173,9 @@
   }
  },
  {
-  "id": "deepseek.v3-v1:0",
   "provider": "aws",
+  "id": "deepseek.v3-v1:0",
   "name": "DeepSeek-V3.1",
-  "contextWindow": 128000,
-  "maxOutputTokens": 8000,
-  "tier": "legacy",
   "capabilities": [
    "chat",
    "tools",
@@ -1115,6 +1183,9 @@
    "structured",
    "json"
   ],
+  "tier": "legacy",
+  "contextWindow": 128000,
+  "maxOutputTokens": 8000,
   "pricing": {
    "text": {
     "input": 0.58,
@@ -1129,12 +1200,9 @@
   }
  },
  {
-  "id": "deepseek.v3.2",
   "provider": "aws",
+  "id": "deepseek.v3.2",
   "name": "DeepSeek V3.2",
-  "contextWindow": 164000,
-  "maxOutputTokens": 8000,
-  "tier": "efficient",
   "capabilities": [
    "chat",
    "tools",
@@ -1142,6 +1210,9 @@
    "structured",
    "json"
   ],
+  "tier": "efficient",
+  "contextWindow": 164000,
+  "maxOutputTokens": 8000,
   "pricing": {
    "text": {
     "input": 0.62,
@@ -1155,12 +1226,9 @@
   }
  },
  {
-  "id": "google.gemma-3-12b-it",
   "provider": "aws",
+  "id": "google.gemma-3-12b-it",
   "name": "Gemma 3 12B IT",
-  "contextWindow": 128000,
-  "maxOutputTokens": 8000,
-  "tier": "legacy",
   "capabilities": [
    "chat",
    "tools",
@@ -1169,6 +1237,9 @@
    "json",
    "vision"
   ],
+  "tier": "legacy",
+  "contextWindow": 128000,
+  "maxOutputTokens": 8000,
   "pricing": {
    "text": {
     "output": 0.29,
@@ -1182,12 +1253,9 @@
   }
  },
  {
-  "id": "google.gemma-3-27b-it",
   "provider": "aws",
+  "id": "google.gemma-3-27b-it",
   "name": "Gemma 3 27B PT",
-  "contextWindow": 128000,
-  "maxOutputTokens": 8000,
-  "tier": "legacy",
   "capabilities": [
    "chat",
    "tools",
@@ -1196,6 +1264,9 @@
    "json",
    "vision"
   ],
+  "tier": "legacy",
+  "contextWindow": 128000,
+  "maxOutputTokens": 8000,
   "pricing": {
    "text": {
     "output": 0.38,
@@ -1209,18 +1280,18 @@
   }
  },
  {
-  "id": "google.gemma-3-4b-it",
   "provider": "aws",
+  "id": "google.gemma-3-4b-it",
   "name": "Gemma 3 4B IT",
-  "contextWindow": 128000,
-  "maxOutputTokens": 8000,
-  "tier": "legacy",
   "capabilities": [
    "chat",
    "tools",
    "streaming",
    "vision"
   ],
+  "tier": "legacy",
+  "contextWindow": 128000,
+  "maxOutputTokens": 8000,
   "pricing": {
    "text": {
     "output": 0.08,
@@ -1234,17 +1305,17 @@
   }
  },
  {
-  "id": "meta.llama3-1-405b-instruct-v1:0",
   "provider": "aws",
+  "id": "meta.llama3-1-405b-instruct-v1:0",
   "name": "Llama 3.1 405B Instruct",
-  "contextWindow": 128000,
-  "maxOutputTokens": 4000,
-  "tier": "flagship",
   "capabilities": [
    "chat",
    "tools",
    "streaming"
   ],
+  "tier": "flagship",
+  "contextWindow": 128000,
+  "maxOutputTokens": 4000,
   "pricing": {},
   "retiresAt": "2026-07-07",
   "metadata": {
@@ -1257,17 +1328,17 @@
   }
  },
  {
-  "id": "meta.llama3-1-70b-instruct-v1:0",
   "provider": "aws",
+  "id": "meta.llama3-1-70b-instruct-v1:0",
   "name": "Llama 3.1 70B Instruct",
-  "contextWindow": 128000,
-  "maxOutputTokens": 4000,
-  "tier": "legacy",
   "capabilities": [
    "chat",
    "tools",
    "streaming"
   ],
+  "tier": "legacy",
+  "contextWindow": 128000,
+  "maxOutputTokens": 4000,
   "pricing": {
    "text": {
     "input": 0.72,
@@ -1285,17 +1356,17 @@
   }
  },
  {
-  "id": "meta.llama3-1-8b-instruct-v1:0",
   "provider": "aws",
+  "id": "meta.llama3-1-8b-instruct-v1:0",
   "name": "Llama 3.1 8B Instruct",
-  "contextWindow": 128000,
-  "maxOutputTokens": 4000,
-  "tier": "legacy",
   "capabilities": [
    "chat",
    "tools",
    "streaming"
   ],
+  "tier": "legacy",
+  "contextWindow": 128000,
+  "maxOutputTokens": 4000,
   "pricing": {
    "text": {
     "input": 0.22,
@@ -1313,18 +1384,18 @@
   }
  },
  {
-  "id": "meta.llama3-2-11b-instruct-v1:0",
   "provider": "aws",
+  "id": "meta.llama3-2-11b-instruct-v1:0",
   "name": "Llama 3.2 11B Instruct",
-  "contextWindow": 128000,
-  "maxOutputTokens": 4000,
-  "tier": "efficient",
   "capabilities": [
    "chat",
    "tools",
    "streaming",
    "vision"
   ],
+  "tier": "efficient",
+  "contextWindow": 128000,
+  "maxOutputTokens": 4000,
   "pricing": {
    "text": {
     "input": 0.16,
@@ -1342,17 +1413,17 @@
   }
  },
  {
-  "id": "meta.llama3-2-1b-instruct-v1:0",
   "provider": "aws",
+  "id": "meta.llama3-2-1b-instruct-v1:0",
   "name": "Llama 3.2 1B Instruct",
-  "contextWindow": 128000,
-  "maxOutputTokens": 4000,
-  "tier": "efficient",
   "capabilities": [
    "chat",
    "tools",
    "streaming"
   ],
+  "tier": "efficient",
+  "contextWindow": 128000,
+  "maxOutputTokens": 4000,
   "pricing": {
    "text": {
     "output": 0.1,
@@ -1371,17 +1442,17 @@
   }
  },
  {
-  "id": "meta.llama3-2-3b-instruct-v1:0",
   "provider": "aws",
+  "id": "meta.llama3-2-3b-instruct-v1:0",
   "name": "Llama 3.2 3B Instruct",
-  "contextWindow": 128000,
-  "maxOutputTokens": 4000,
-  "tier": "efficient",
   "capabilities": [
    "chat",
    "tools",
    "streaming"
   ],
+  "tier": "efficient",
+  "contextWindow": 128000,
+  "maxOutputTokens": 4000,
   "pricing": {
    "text": {
     "output": 0.15,
@@ -1400,18 +1471,18 @@
   }
  },
  {
-  "id": "meta.llama3-2-90b-instruct-v1:0",
   "provider": "aws",
+  "id": "meta.llama3-2-90b-instruct-v1:0",
   "name": "Llama 3.2 90B Instruct",
-  "contextWindow": 128000,
-  "maxOutputTokens": 4000,
-  "tier": "flagship",
   "capabilities": [
    "chat",
    "tools",
    "streaming",
    "vision"
   ],
+  "tier": "flagship",
+  "contextWindow": 128000,
+  "maxOutputTokens": 4000,
   "pricing": {
    "text": {
     "output": 0.72,
@@ -1429,17 +1500,17 @@
   }
  },
  {
-  "id": "meta.llama3-3-70b-instruct-v1:0",
   "provider": "aws",
+  "id": "meta.llama3-3-70b-instruct-v1:0",
   "name": "Llama 3.3 70B Instruct",
-  "contextWindow": 128000,
-  "maxOutputTokens": 4000,
-  "tier": "legacy",
   "capabilities": [
    "chat",
    "tools",
    "streaming"
   ],
+  "tier": "legacy",
+  "contextWindow": 128000,
+  "maxOutputTokens": 4000,
   "pricing": {
    "text": {
     "input": 0.72,
@@ -1457,17 +1528,17 @@
   }
  },
  {
-  "id": "meta.llama3-70b-instruct-v1:0",
   "provider": "aws",
+  "id": "meta.llama3-70b-instruct-v1:0",
   "name": "Llama 3 70B Instruct",
-  "contextWindow": 8000,
-  "maxOutputTokens": 8000,
-  "tier": "legacy",
   "capabilities": [
    "chat",
    "tools",
    "streaming"
   ],
+  "tier": "legacy",
+  "contextWindow": 8000,
+  "maxOutputTokens": 8000,
   "pricing": {
    "text": {
     "input": 2.65,
@@ -1482,17 +1553,17 @@
   }
  },
  {
-  "id": "meta.llama3-8b-instruct-v1:0",
   "provider": "aws",
+  "id": "meta.llama3-8b-instruct-v1:0",
   "name": "Llama 3 8B Instruct",
-  "contextWindow": 8000,
-  "maxOutputTokens": 8000,
-  "tier": "legacy",
   "capabilities": [
    "chat",
    "tools",
    "streaming"
   ],
+  "tier": "legacy",
+  "contextWindow": 8000,
+  "maxOutputTokens": 8000,
   "pricing": {
    "text": {
     "output": 0.6,
@@ -1507,18 +1578,18 @@
   }
  },
  {
-  "id": "meta.llama4-maverick-17b-instruct-v1:0",
   "provider": "aws",
+  "id": "meta.llama4-maverick-17b-instruct-v1:0",
   "name": "Llama 4 Maverick 17B Instruct",
-  "contextWindow": 1000000,
-  "maxOutputTokens": 8000,
-  "tier": "legacy",
   "capabilities": [
    "chat",
    "tools",
    "streaming",
    "vision"
   ],
+  "tier": "legacy",
+  "contextWindow": 1000000,
+  "maxOutputTokens": 8000,
   "pricing": {
    "text": {
     "input": 0.24,
@@ -1536,18 +1607,18 @@
   }
  },
  {
-  "id": "meta.llama4-scout-17b-instruct-v1:0",
   "provider": "aws",
+  "id": "meta.llama4-scout-17b-instruct-v1:0",
   "name": "Llama 4 Scout 17B Instruct",
-  "contextWindow": 10000000,
-  "maxOutputTokens": 8000,
-  "tier": "legacy",
   "capabilities": [
    "chat",
    "tools",
    "streaming",
    "vision"
   ],
+  "tier": "legacy",
+  "contextWindow": 10000000,
+  "maxOutputTokens": 8000,
   "pricing": {
    "text": {
     "output": 0.66,
@@ -1565,19 +1636,19 @@
   }
  },
  {
-  "id": "minimax.minimax-m2",
   "provider": "aws",
+  "id": "minimax.minimax-m2",
   "name": "MiniMax M2",
+  "capabilities": [
+   "chat",
+   "tools",
+   "streaming",
+   "structured",
+   "json"
+  ],
+  "tier": "legacy",
   "contextWindow": 1000000,
   "maxOutputTokens": 8000,
-  "tier": "legacy",
-  "capabilities": [
-   "chat",
-   "tools",
-   "streaming",
-   "structured",
-   "json"
-  ],
   "pricing": {
    "text": {
     "output": 1.2,
@@ -1591,12 +1662,9 @@
   }
  },
  {
+  "provider": "aws",
   "id": "minimax.minimax-m2.1",
-  "provider": "aws",
   "name": "MiniMax M2.1",
-  "contextWindow": 196000,
-  "maxOutputTokens": 8000,
-  "tier": "legacy",
   "capabilities": [
    "chat",
    "tools",
@@ -1604,6 +1672,9 @@
    "structured",
    "json"
   ],
+  "tier": "legacy",
+  "contextWindow": 196000,
+  "maxOutputTokens": 8000,
   "pricing": {
    "text": {
     "output": 1.2,
@@ -1617,12 +1688,9 @@
   }
  },
  {
-  "id": "minimax.minimax-m2.5",
   "provider": "aws",
+  "id": "minimax.minimax-m2.5",
   "name": "MiniMax M2.5",
-  "contextWindow": 196000,
-  "maxOutputTokens": 8000,
-  "tier": "efficient",
   "capabilities": [
    "chat",
    "tools",
@@ -1630,6 +1698,9 @@
    "structured",
    "json"
   ],
+  "tier": "efficient",
+  "contextWindow": 196000,
+  "maxOutputTokens": 8000,
   "pricing": {
    "text": {
     "output": 1.2,
@@ -1642,19 +1713,19 @@
   }
  },
  {
-  "id": "mistral.devstral-2-123b",
   "provider": "aws",
+  "id": "mistral.devstral-2-123b",
   "name": "Devstral 2 123B",
+  "capabilities": [
+   "chat",
+   "tools",
+   "streaming",
+   "structured",
+   "json"
+  ],
+  "tier": "legacy",
   "contextWindow": 256000,
   "maxOutputTokens": 32000,
-  "tier": "legacy",
-  "capabilities": [
-   "chat",
-   "tools",
-   "streaming",
-   "structured",
-   "json"
-  ],
   "pricing": {
    "text": {
     "output": 2,
@@ -1668,12 +1739,9 @@
   }
  },
  {
-  "id": "mistral.magistral-small-2509",
   "provider": "aws",
+  "id": "mistral.magistral-small-2509",
   "name": "Magistral Small 2509",
-  "contextWindow": 128000,
-  "maxOutputTokens": 40000,
-  "tier": "efficient",
   "capabilities": [
    "chat",
    "tools",
@@ -1683,6 +1751,9 @@
    "vision",
    "reasoning"
   ],
+  "tier": "efficient",
+  "contextWindow": 128000,
+  "maxOutputTokens": 40000,
   "pricing": {
    "text": {
     "input": 0.5,
@@ -1695,12 +1766,9 @@
   }
  },
  {
-  "id": "mistral.ministral-3-14b-instruct",
   "provider": "aws",
+  "id": "mistral.ministral-3-14b-instruct",
   "name": "Ministral 14B 3.0",
-  "contextWindow": 128000,
-  "maxOutputTokens": 8000,
-  "tier": "efficient",
   "capabilities": [
    "chat",
    "tools",
@@ -1709,6 +1777,9 @@
    "json",
    "vision"
   ],
+  "tier": "efficient",
+  "contextWindow": 128000,
+  "maxOutputTokens": 8000,
   "pricing": {
    "text": {
     "input": 0.2,
@@ -1721,12 +1792,9 @@
   }
  },
  {
-  "id": "mistral.ministral-3-3b-instruct",
   "provider": "aws",
+  "id": "mistral.ministral-3-3b-instruct",
   "name": "Ministral 3B",
-  "contextWindow": 128000,
-  "maxOutputTokens": 8000,
-  "tier": "efficient",
   "capabilities": [
    "chat",
    "tools",
@@ -1735,6 +1803,9 @@
    "json",
    "vision"
   ],
+  "tier": "efficient",
+  "contextWindow": 128000,
+  "maxOutputTokens": 8000,
   "pricing": {
    "text": {
     "output": 0.1,
@@ -1747,12 +1818,9 @@
   }
  },
  {
-  "id": "mistral.ministral-3-8b-instruct",
   "provider": "aws",
+  "id": "mistral.ministral-3-8b-instruct",
   "name": "Ministral 3 8B",
-  "contextWindow": 128000,
-  "maxOutputTokens": 8000,
-  "tier": "efficient",
   "capabilities": [
    "chat",
    "tools",
@@ -1761,6 +1829,9 @@
    "json",
    "vision"
   ],
+  "tier": "efficient",
+  "contextWindow": 128000,
+  "maxOutputTokens": 8000,
   "pricing": {
    "text": {
     "output": 0.15,
@@ -1773,17 +1844,17 @@
   }
  },
  {
-  "id": "mistral.mistral-7b-instruct-v0:2",
   "provider": "aws",
+  "id": "mistral.mistral-7b-instruct-v0:2",
   "name": "Mistral 7B Instruct",
-  "contextWindow": 32000,
-  "maxOutputTokens": 4000,
-  "tier": "legacy",
   "capabilities": [
    "chat",
    "tools",
    "streaming"
   ],
+  "tier": "legacy",
+  "contextWindow": 32000,
+  "maxOutputTokens": 4000,
   "pricing": {
    "text": {
     "input": 0.15,
@@ -1797,17 +1868,17 @@
   }
  },
  {
-  "id": "mistral.mistral-large-2402-v1:0",
   "provider": "aws",
+  "id": "mistral.mistral-large-2402-v1:0",
   "name": "Mistral Large",
-  "contextWindow": 32000,
-  "maxOutputTokens": 4000,
-  "tier": "flagship",
   "capabilities": [
    "chat",
    "tools",
    "streaming"
   ],
+  "tier": "flagship",
+  "contextWindow": 32000,
+  "maxOutputTokens": 4000,
   "pricing": {
    "text": {
     "input": 4,
@@ -1820,12 +1891,9 @@
   }
  },
  {
-  "id": "mistral.mistral-large-3-675b-instruct",
   "provider": "aws",
+  "id": "mistral.mistral-large-3-675b-instruct",
   "name": "Mistral Large 3",
-  "contextWindow": 256000,
-  "maxOutputTokens": 32000,
-  "tier": "flagship",
   "capabilities": [
    "chat",
    "tools",
@@ -1834,6 +1902,9 @@
    "json",
    "vision"
   ],
+  "tier": "flagship",
+  "contextWindow": 256000,
+  "maxOutputTokens": 32000,
   "pricing": {
    "text": {
     "input": 0.5,
@@ -1846,17 +1917,17 @@
   }
  },
  {
-  "id": "mistral.mistral-small-2402-v1:0",
   "provider": "aws",
+  "id": "mistral.mistral-small-2402-v1:0",
   "name": "Mistral Small",
-  "contextWindow": 32000,
-  "maxOutputTokens": 4000,
-  "tier": "efficient",
   "capabilities": [
    "chat",
    "tools",
    "streaming"
   ],
+  "tier": "efficient",
+  "contextWindow": 32000,
+  "maxOutputTokens": 4000,
   "pricing": {
    "text": {
     "input": 1,
@@ -1869,17 +1940,17 @@
   }
  },
  {
-  "id": "mistral.mixtral-8x7b-instruct-v0:1",
   "provider": "aws",
+  "id": "mistral.mixtral-8x7b-instruct-v0:1",
   "name": "Mixtral 8x7B Instruct",
-  "contextWindow": 32000,
-  "maxOutputTokens": 4000,
-  "tier": "legacy",
   "capabilities": [
    "chat",
    "tools",
    "streaming"
   ],
+  "tier": "legacy",
+  "contextWindow": 32000,
+  "maxOutputTokens": 4000,
   "pricing": {
    "text": {
     "output": 0.7,
@@ -1893,18 +1964,18 @@
   }
  },
  {
-  "id": "mistral.pixtral-large-2502-v1:0",
   "provider": "aws",
+  "id": "mistral.pixtral-large-2502-v1:0",
   "name": "Pixtral Large",
-  "contextWindow": 128000,
-  "maxOutputTokens": 16000,
-  "tier": "flagship",
   "capabilities": [
    "chat",
    "tools",
    "streaming",
    "vision"
   ],
+  "tier": "flagship",
+  "contextWindow": 128000,
+  "maxOutputTokens": 16000,
   "pricing": {},
   "metadata": {
    "providerName": "Mistral AI",
@@ -1916,11 +1987,9 @@
   }
  },
  {
-  "id": "mistral.voxtral-mini-3b-2507",
   "provider": "aws",
+  "id": "mistral.voxtral-mini-3b-2507",
   "name": "Voxtral Mini 3B 2507",
-  "contextWindow": 32000,
-  "tier": "legacy",
   "capabilities": [
    "chat",
    "tools",
@@ -1929,6 +1998,8 @@
    "json",
    "hearing"
   ],
+  "tier": "legacy",
+  "contextWindow": 32000,
   "pricing": {
    "text": {
     "output": 0.04,
@@ -1942,11 +2013,9 @@
   }
  },
  {
-  "id": "mistral.voxtral-small-24b-2507",
   "provider": "aws",
+  "id": "mistral.voxtral-small-24b-2507",
   "name": "Voxtral Small 24B 2507",
-  "contextWindow": 32000,
-  "tier": "legacy",
   "capabilities": [
    "chat",
    "tools",
@@ -1955,6 +2024,8 @@
    "json",
    "hearing"
   ],
+  "tier": "legacy",
+  "contextWindow": 32000,
   "pricing": {
    "text": {
     "input": 0.1,
@@ -1968,12 +2039,9 @@
   }
  },
  {
-  "id": "moonshot.kimi-k2-thinking",
   "provider": "aws",
+  "id": "moonshot.kimi-k2-thinking",
   "name": "Kimi K2 Thinking",
-  "contextWindow": 256000,
-  "maxOutputTokens": 16000,
-  "tier": "legacy",
   "capabilities": [
    "chat",
    "tools",
@@ -1982,6 +2050,9 @@
    "json",
    "reasoning"
   ],
+  "tier": "legacy",
+  "contextWindow": 256000,
+  "maxOutputTokens": 16000,
   "pricing": {
    "text": {
     "input": 0.6,
@@ -1995,12 +2066,9 @@
   }
  },
  {
-  "id": "moonshotai.kimi-k2.5",
   "provider": "aws",
+  "id": "moonshotai.kimi-k2.5",
   "name": "Kimi K2.5",
-  "contextWindow": 256000,
-  "maxOutputTokens": 16000,
-  "tier": "efficient",
   "capabilities": [
    "chat",
    "tools",
@@ -2009,6 +2077,9 @@
    "json",
    "vision"
   ],
+  "tier": "efficient",
+  "contextWindow": 256000,
+  "maxOutputTokens": 16000,
   "pricing": {
    "text": {
     "output": 3,
@@ -2021,11 +2092,9 @@
   }
  },
  {
-  "id": "moonshotai.kimi-k3",
   "provider": "aws",
+  "id": "moonshotai.kimi-k3",
   "name": "Kimi K3",
-  "contextWindow": 1000000,
-  "tier": "efficient",
   "capabilities": [
    "chat",
    "tools",
@@ -2034,6 +2103,8 @@
    "json",
    "vision"
   ],
+  "tier": "efficient",
+  "contextWindow": 1000000,
   "pricing": {
    "text": {
     "input": 3,
@@ -2051,12 +2122,9 @@
   }
  },
  {
-  "id": "nvidia.nemotron-nano-12b-v2",
   "provider": "aws",
-  "name": "NVIDIA Nemotron Nano 12B v2 VL BF16",
-  "contextWindow": 128000,
-  "maxOutputTokens": 8000,
-  "tier": "legacy",
+  "id": "moonshotai.kimi-k3.1",
+  "name": "Kimi K3.1 Pro - Highspeed",
   "capabilities": [
    "chat",
    "tools",
@@ -2065,6 +2133,39 @@
    "json",
    "vision"
   ],
+  "tier": "efficient",
+  "contextWindow": 1000000,
+  "pricing": {
+   "text": {
+    "input": 4,
+    "output": 20
+   }
+  },
+  "metadata": {
+   "providerName": "Moonshot AI",
+   "inRegion": true,
+   "inferenceIds": [
+    "us.moonshotai.kimi-k3.1",
+    "in.moonshotai.kimi-k3.1",
+    "global.moonshotai.kimi-k3.1"
+   ]
+  }
+ },
+ {
+  "provider": "aws",
+  "id": "nvidia.nemotron-nano-12b-v2",
+  "name": "NVIDIA Nemotron Nano 12B v2 VL BF16",
+  "capabilities": [
+   "chat",
+   "tools",
+   "streaming",
+   "structured",
+   "json",
+   "vision"
+  ],
+  "tier": "legacy",
+  "contextWindow": 128000,
+  "maxOutputTokens": 8000,
   "pricing": {
    "text": {
     "output": 0.6,
@@ -2081,12 +2182,9 @@
   }
  },
  {
-  "id": "nvidia.nemotron-nano-3-30b",
   "provider": "aws",
+  "id": "nvidia.nemotron-nano-3-30b",
   "name": "Nemotron Nano 3 30B",
-  "contextWindow": 256000,
-  "maxOutputTokens": 8000,
-  "tier": "efficient",
   "capabilities": [
    "chat",
    "tools",
@@ -2095,6 +2193,9 @@
    "json",
    "reasoning"
   ],
+  "tier": "efficient",
+  "contextWindow": 256000,
+  "maxOutputTokens": 8000,
   "pricing": {
    "text": {
     "input": 0.06,
@@ -2116,12 +2217,9 @@
   }
  },
  {
-  "id": "nvidia.nemotron-nano-9b-v2",
   "provider": "aws",
+  "id": "nvidia.nemotron-nano-9b-v2",
   "name": "NVIDIA Nemotron Nano 9B v2",
-  "contextWindow": 128000,
-  "maxOutputTokens": 8000,
-  "tier": "legacy",
   "capabilities": [
    "chat",
    "tools",
@@ -2129,6 +2227,9 @@
    "structured",
    "json"
   ],
+  "tier": "legacy",
+  "contextWindow": 128000,
+  "maxOutputTokens": 8000,
   "pricing": {
    "text": {
     "input": 0.06,
@@ -2145,12 +2246,9 @@
   }
  },
  {
-  "id": "nvidia.nemotron-super-3-120b",
   "provider": "aws",
+  "id": "nvidia.nemotron-super-3-120b",
   "name": "NVIDIA Nemotron 3 Super 120B",
-  "contextWindow": 256000,
-  "maxOutputTokens": 32000,
-  "tier": "efficient",
   "capabilities": [
    "chat",
    "tools",
@@ -2159,6 +2257,9 @@
    "json",
    "reasoning"
   ],
+  "tier": "efficient",
+  "contextWindow": 256000,
+  "maxOutputTokens": 32000,
   "pricing": {
    "text": {
     "output": 0.65,
@@ -2180,12 +2281,9 @@
   }
  },
  {
-  "id": "openai.gpt-5.4",
   "provider": "aws",
+  "id": "openai.gpt-5.4",
   "name": "GPT-5.4",
-  "contextWindow": 1050000,
-  "maxOutputTokens": 128000,
-  "tier": "efficient",
   "capabilities": [
    "chat",
    "tools",
@@ -2194,6 +2292,9 @@
    "json",
    "vision"
   ],
+  "tier": "efficient",
+  "contextWindow": 1050000,
+  "maxOutputTokens": 128000,
   "pricing": {
    "text": {
     "input": 2.75,
@@ -2206,17 +2307,15 @@
    "inRegion": false,
    "inferenceIds": [
     "us.openai.gpt-5.4",
+    "us-gov.openai.gpt-5.4",
     "global.openai.gpt-5.4"
    ]
   }
  },
  {
-  "id": "openai.gpt-5.5",
   "provider": "aws",
+  "id": "openai.gpt-5.5",
   "name": "GPT-5.5",
-  "contextWindow": 1050000,
-  "maxOutputTokens": 128000,
-  "tier": "efficient",
   "capabilities": [
    "chat",
    "tools",
@@ -2225,6 +2324,9 @@
    "json",
    "vision"
   ],
+  "tier": "efficient",
+  "contextWindow": 1050000,
+  "maxOutputTokens": 128000,
   "pricing": {
    "text": {
     "input": 5.5,
@@ -2242,12 +2344,9 @@
   }
  },
  {
-  "id": "openai.gpt-5.6-luna",
   "provider": "aws",
-  "name": "GPT-5.6 Luna",
-  "contextWindow": 1050000,
-  "maxOutputTokens": 128000,
-  "tier": "efficient",
+  "id": "openai.gpt-5.6-cyber",
+  "name": "Daybreak Red: GPT-5.6 Cyber",
   "capabilities": [
    "chat",
    "tools",
@@ -2256,6 +2355,41 @@
    "json",
    "vision"
   ],
+  "tier": "efficient",
+  "contextWindow": 1050000,
+  "pricing": {
+   "text": {
+    "input": 13.75,
+    "output": 82.5,
+    "cached": 1.375,
+    "cacheWrite": 17.1875
+   }
+  },
+  "metadata": {
+   "providerName": "OpenAI",
+   "inRegion": false,
+   "inferenceIds": [
+    "us.openai.gpt-5.6-cyber",
+    "us-gov.openai.gpt-5.6-cyber",
+    "global.openai.gpt-5.6-cyber"
+   ]
+  }
+ },
+ {
+  "provider": "aws",
+  "id": "openai.gpt-5.6-luna",
+  "name": "GPT-5.6 Luna",
+  "capabilities": [
+   "chat",
+   "tools",
+   "streaming",
+   "structured",
+   "json",
+   "vision"
+  ],
+  "tier": "efficient",
+  "contextWindow": 1050000,
+  "maxOutputTokens": 128000,
   "pricing": {
    "text": {
     "input": 0.2,
@@ -2270,17 +2404,15 @@
    "inferenceIds": [
     "us.openai.gpt-5.6-luna",
     "in.openai.gpt-5.6-luna",
+    "us-gov.openai.gpt-5.6-luna",
     "global.openai.gpt-5.6-luna"
    ]
   }
  },
  {
-  "id": "openai.gpt-5.6-sol",
   "provider": "aws",
+  "id": "openai.gpt-5.6-sol",
   "name": "GPT-5.6 Sol",
-  "contextWindow": 1050000,
-  "maxOutputTokens": 128000,
-  "tier": "efficient",
   "capabilities": [
    "chat",
    "tools",
@@ -2289,6 +2421,9 @@
    "json",
    "vision"
   ],
+  "tier": "efficient",
+  "contextWindow": 1050000,
+  "maxOutputTokens": 128000,
   "pricing": {
    "text": {
     "input": 4,
@@ -2307,12 +2442,9 @@
   }
  },
  {
-  "id": "openai.gpt-5.6-terra",
   "provider": "aws",
+  "id": "openai.gpt-5.6-terra",
   "name": "GPT-5.6 Terra",
-  "contextWindow": 1050000,
-  "maxOutputTokens": 128000,
-  "tier": "efficient",
   "capabilities": [
    "chat",
    "tools",
@@ -2321,6 +2453,9 @@
    "json",
    "vision"
   ],
+  "tier": "efficient",
+  "contextWindow": 1050000,
+  "maxOutputTokens": 128000,
   "pricing": {
    "text": {
     "input": 2,
@@ -2335,17 +2470,15 @@
    "inferenceIds": [
     "us.openai.gpt-5.6-terra",
     "in.openai.gpt-5.6-terra",
+    "us-gov.openai.gpt-5.6-terra",
     "global.openai.gpt-5.6-terra"
    ]
   }
  },
  {
-  "id": "openai.gpt-6-astra",
   "provider": "aws",
+  "id": "openai.gpt-6-astra",
   "name": "GPT-6 Astra",
-  "contextWindow": 1050000,
-  "maxOutputTokens": 128000,
-  "tier": "efficient",
   "capabilities": [
    "chat",
    "tools",
@@ -2354,6 +2487,9 @@
    "json",
    "vision"
   ],
+  "tier": "efficient",
+  "contextWindow": 1050000,
+  "maxOutputTokens": 128000,
   "pricing": {
    "text": {
     "input": 10,
@@ -2373,12 +2509,9 @@
   }
  },
  {
-  "id": "openai.gpt-6-luna",
   "provider": "aws",
+  "id": "openai.gpt-6-luna",
   "name": "GPT-6 Luna",
-  "contextWindow": 1050000,
-  "maxOutputTokens": 128000,
-  "tier": "efficient",
   "capabilities": [
    "chat",
    "tools",
@@ -2387,6 +2520,9 @@
    "json",
    "vision"
   ],
+  "tier": "efficient",
+  "contextWindow": 1050000,
+  "maxOutputTokens": 128000,
   "pricing": {
    "text": {
     "input": 0.1,
@@ -2406,12 +2542,9 @@
   }
  },
  {
-  "id": "openai.gpt-6-sol",
   "provider": "aws",
+  "id": "openai.gpt-6-sol",
   "name": "GPT-6 Sol",
-  "contextWindow": 1050000,
-  "maxOutputTokens": 128000,
-  "tier": "efficient",
   "capabilities": [
    "chat",
    "tools",
@@ -2420,6 +2553,9 @@
    "json",
    "vision"
   ],
+  "tier": "efficient",
+  "contextWindow": 1050000,
+  "maxOutputTokens": 128000,
   "pricing": {
    "text": {
     "input": 2,
@@ -2439,12 +2575,9 @@
   }
  },
  {
-  "id": "openai.gpt-6.1-sol",
   "provider": "aws",
+  "id": "openai.gpt-6.1-sol",
   "name": "GPT-6.1 Sol",
-  "contextWindow": 1000000,
-  "maxOutputTokens": 131072,
-  "tier": "efficient",
   "capabilities": [
    "chat",
    "tools",
@@ -2453,6 +2586,9 @@
    "json",
    "vision"
   ],
+  "tier": "efficient",
+  "contextWindow": 1000000,
+  "maxOutputTokens": 131072,
   "pricing": {
    "text": {
     "input": 2,
@@ -2471,12 +2607,9 @@
   }
  },
  {
-  "id": "openai.gpt-6.1-terra",
   "provider": "aws",
+  "id": "openai.gpt-6.1-terra",
   "name": "GPT-6.1 Terra",
-  "contextWindow": 1050000,
-  "maxOutputTokens": 128000,
-  "tier": "efficient",
   "capabilities": [
    "chat",
    "tools",
@@ -2485,6 +2618,9 @@
    "json",
    "vision"
   ],
+  "tier": "efficient",
+  "contextWindow": 1050000,
+  "maxOutputTokens": 128000,
   "pricing": {
    "text": {
     "input": 1,
@@ -2503,18 +2639,113 @@
   }
  },
  {
-  "id": "openai.gpt-oss-120b-1:0",
   "provider": "aws",
-  "name": "gpt-oss-120b",
-  "contextWindow": 128000,
-  "maxOutputTokens": 16000,
+  "id": "openai.gpt-6.2-astra",
+  "name": "GPT-6.2 Astra",
+  "capabilities": [
+   "chat",
+   "tools",
+   "streaming",
+   "structured",
+   "json",
+   "vision"
+  ],
   "tier": "efficient",
+  "contextWindow": 1050000,
+  "maxOutputTokens": 128000,
+  "pricing": {
+   "text": {
+    "input": 8,
+    "output": 40,
+    "cached": 0.4,
+    "cacheWrite": 10
+   }
+  },
+  "metadata": {
+   "providerName": "OpenAI",
+   "inRegion": false,
+   "inferenceIds": [
+    "us.openai.gpt-6.2-astra",
+    "global.openai.gpt-6.2-astra"
+   ]
+  }
+ },
+ {
+  "provider": "aws",
+  "id": "openai.gpt-6.2-sol",
+  "name": "GPT-6.2 Sol",
+  "capabilities": [
+   "chat",
+   "tools",
+   "streaming",
+   "structured",
+   "json",
+   "vision"
+  ],
+  "tier": "efficient",
+  "contextWindow": 1050000,
+  "maxOutputTokens": 128000,
+  "pricing": {
+   "text": {
+    "input": 2,
+    "output": 10,
+    "cached": 0.1,
+    "cacheWrite": 2.5
+   }
+  },
+  "metadata": {
+   "providerName": "OpenAI",
+   "inRegion": false,
+   "inferenceIds": [
+    "us.openai.gpt-6.2-sol",
+    "global.openai.gpt-6.2-sol"
+   ]
+  }
+ },
+ {
+  "provider": "aws",
+  "id": "openai.gpt-daybreak-blue-5.6-sol",
+  "name": "Daybreak Blue: GPT-5.6 Sol",
+  "capabilities": [
+   "chat",
+   "tools",
+   "streaming",
+   "structured",
+   "json",
+   "vision"
+  ],
+  "tier": "efficient",
+  "contextWindow": 1050000,
+  "pricing": {
+   "text": {
+    "input": 4.4,
+    "output": 22,
+    "cached": 0.44,
+    "cacheWrite": 5.5
+   }
+  },
+  "metadata": {
+   "providerName": "OpenAI",
+   "inRegion": false,
+   "inferenceIds": [
+    "us.openai.gpt-daybreak-blue-5.6-sol",
+    "global.openai.gpt-daybreak-blue-5.6-sol"
+   ]
+  }
+ },
+ {
+  "provider": "aws",
+  "id": "openai.gpt-oss-120b-1:0",
+  "name": "gpt-oss-120b",
   "capabilities": [
    "chat",
    "tools",
    "streaming",
    "reasoning"
   ],
+  "tier": "efficient",
+  "contextWindow": 128000,
+  "maxOutputTokens": 16000,
   "pricing": {
    "text": {
     "input": 0.15,
@@ -2535,12 +2766,9 @@
   }
  },
  {
-  "id": "openai.gpt-oss-20b-1:0",
   "provider": "aws",
+  "id": "openai.gpt-oss-20b-1:0",
   "name": "gpt-oss-20b",
-  "contextWindow": 128000,
-  "maxOutputTokens": 16000,
-  "tier": "efficient",
   "capabilities": [
    "chat",
    "tools",
@@ -2549,6 +2777,9 @@
    "json",
    "reasoning"
   ],
+  "tier": "efficient",
+  "contextWindow": 128000,
+  "maxOutputTokens": 16000,
   "pricing": {
    "text": {
     "output": 0.3,
@@ -2569,12 +2800,9 @@
   }
  },
  {
-  "id": "openai.gpt-oss-safeguard-120b",
   "provider": "aws",
+  "id": "openai.gpt-oss-safeguard-120b",
   "name": "GPT OSS Safeguard 120B",
-  "contextWindow": 128000,
-  "maxOutputTokens": 16000,
-  "tier": "efficient",
   "capabilities": [
    "chat",
    "tools",
@@ -2583,6 +2811,9 @@
    "json",
    "reasoning"
   ],
+  "tier": "efficient",
+  "contextWindow": 128000,
+  "maxOutputTokens": 16000,
   "pricing": {
    "text": {
     "input": 0.15,
@@ -2600,12 +2831,9 @@
   }
  },
  {
-  "id": "openai.gpt-oss-safeguard-20b",
   "provider": "aws",
+  "id": "openai.gpt-oss-safeguard-20b",
   "name": "GPT OSS Safeguard 20B",
-  "contextWindow": 128000,
-  "maxOutputTokens": 16000,
-  "tier": "efficient",
   "capabilities": [
    "chat",
    "tools",
@@ -2614,6 +2842,9 @@
    "json",
    "reasoning"
   ],
+  "tier": "efficient",
+  "contextWindow": 128000,
+  "maxOutputTokens": 16000,
   "pricing": {
    "text": {
     "input": 0.07,
@@ -2631,12 +2862,9 @@
   }
  },
  {
-  "id": "qwen.qwen3-235b-a22b-2507-v1:0",
   "provider": "aws",
+  "id": "qwen.qwen3-235b-a22b-2507-v1:0",
   "name": "Qwen3 235B A22B 2507",
-  "contextWindow": 256000,
-  "maxOutputTokens": 8000,
-  "tier": "efficient",
   "capabilities": [
    "chat",
    "tools",
@@ -2645,6 +2873,9 @@
    "json",
    "reasoning"
   ],
+  "tier": "efficient",
+  "contextWindow": 256000,
+  "maxOutputTokens": 8000,
   "pricing": {
    "text": {
     "output": 0.88,
@@ -2657,12 +2888,9 @@
   }
  },
  {
-  "id": "qwen.qwen3-32b-v1:0",
   "provider": "aws",
+  "id": "qwen.qwen3-32b-v1:0",
   "name": "Qwen3 32B",
-  "contextWindow": 32000,
-  "maxOutputTokens": 8000,
-  "tier": "efficient",
   "capabilities": [
    "chat",
    "tools",
@@ -2671,6 +2899,9 @@
    "json",
    "reasoning"
   ],
+  "tier": "efficient",
+  "contextWindow": 32000,
+  "maxOutputTokens": 8000,
   "pricing": {
    "text": {
     "input": 0.15,
@@ -2683,12 +2914,9 @@
   }
  },
  {
-  "id": "qwen.qwen3-coder-30b-a3b-v1:0",
   "provider": "aws",
+  "id": "qwen.qwen3-coder-30b-a3b-v1:0",
   "name": "Qwen3-Coder-30B-A3B-Instruct",
-  "contextWindow": 256000,
-  "maxOutputTokens": 16000,
-  "tier": "legacy",
   "capabilities": [
    "chat",
    "tools",
@@ -2696,6 +2924,9 @@
    "structured",
    "json"
   ],
+  "tier": "legacy",
+  "contextWindow": 256000,
+  "maxOutputTokens": 16000,
   "pricing": {
    "text": {
     "input": 0.15,
@@ -2709,12 +2940,9 @@
   }
  },
  {
-  "id": "qwen.qwen3-coder-480b-a35b-v1:0",
   "provider": "aws",
+  "id": "qwen.qwen3-coder-480b-a35b-v1:0",
   "name": "Qwen3 Coder 480B A35B Instruct",
-  "contextWindow": 256000,
-  "maxOutputTokens": 16000,
-  "tier": "legacy",
   "capabilities": [
    "chat",
    "tools",
@@ -2722,6 +2950,9 @@
    "structured",
    "json"
   ],
+  "tier": "legacy",
+  "contextWindow": 256000,
+  "maxOutputTokens": 16000,
   "pricing": {
    "text": {
     "input": 0.45,
@@ -2735,12 +2966,9 @@
   }
  },
  {
-  "id": "qwen.qwen3-coder-next",
   "provider": "aws",
+  "id": "qwen.qwen3-coder-next",
   "name": "Qwen3 Coder Next",
-  "contextWindow": 256000,
-  "maxOutputTokens": 16000,
-  "tier": "efficient",
   "capabilities": [
    "chat",
    "tools",
@@ -2748,6 +2976,9 @@
    "structured",
    "json"
   ],
+  "tier": "efficient",
+  "contextWindow": 256000,
+  "maxOutputTokens": 16000,
   "pricing": {
    "text": {
     "input": 0.5,
@@ -2760,12 +2991,9 @@
   }
  },
  {
-  "id": "qwen.qwen3-next-80b-a3b",
   "provider": "aws",
+  "id": "qwen.qwen3-next-80b-a3b",
   "name": "Qwen3 Next 80B A3B",
-  "contextWindow": 256000,
-  "maxOutputTokens": 8000,
-  "tier": "efficient",
   "capabilities": [
    "chat",
    "tools",
@@ -2774,6 +3002,9 @@
    "json",
    "reasoning"
   ],
+  "tier": "efficient",
+  "contextWindow": 256000,
+  "maxOutputTokens": 8000,
   "pricing": {
    "text": {
     "output": 1.2,
@@ -2786,18 +3017,18 @@
   }
  },
  {
-  "id": "qwen.qwen3-vl-235b-a22b",
   "provider": "aws",
+  "id": "qwen.qwen3-vl-235b-a22b",
   "name": "Qwen3 VL 235B A22B",
-  "contextWindow": 256000,
-  "maxOutputTokens": 8000,
-  "tier": "efficient",
   "capabilities": [
    "chat",
    "tools",
    "streaming",
    "vision"
   ],
+  "tier": "efficient",
+  "contextWindow": 256000,
+  "maxOutputTokens": 8000,
   "pricing": {
    "text": {
     "input": 0.53,
@@ -2810,14 +3041,14 @@
   }
  },
  {
-  "id": "stability.sd3-5-large-v1:0",
   "provider": "aws",
+  "id": "stability.sd3-5-large-v1:0",
   "name": "Stable Diffusion 3.5 Large",
-  "contextWindow": 0,
-  "tier": "efficient",
   "capabilities": [
    "image"
   ],
+  "tier": "efficient",
+  "contextWindow": 0,
   "pricing": {},
   "metadata": {
    "providerName": "Stability AI",
@@ -2825,14 +3056,14 @@
   }
  },
  {
-  "id": "stability.stable-conservative-upscale-v1:0",
   "provider": "aws",
+  "id": "stability.stable-conservative-upscale-v1:0",
   "name": "Stable Image Conservative Upscale",
-  "contextWindow": 0,
-  "tier": "efficient",
   "capabilities": [
    "image"
   ],
+  "tier": "efficient",
+  "contextWindow": 0,
   "pricing": {},
   "metadata": {
    "providerName": "Stability AI",
@@ -2843,14 +3074,14 @@
   }
  },
  {
-  "id": "stability.stable-creative-upscale-v1:0",
   "provider": "aws",
+  "id": "stability.stable-creative-upscale-v1:0",
   "name": "Stable Image Creative Upscale",
-  "contextWindow": 0,
-  "tier": "efficient",
   "capabilities": [
    "image"
   ],
+  "tier": "efficient",
+  "contextWindow": 0,
   "pricing": {},
   "metadata": {
    "providerName": "Stability AI",
@@ -2861,14 +3092,14 @@
   }
  },
  {
-  "id": "stability.stable-fast-upscale-v1:0",
   "provider": "aws",
+  "id": "stability.stable-fast-upscale-v1:0",
   "name": "Stable Image Fast Upscale",
-  "contextWindow": 0,
-  "tier": "efficient",
   "capabilities": [
    "image"
   ],
+  "tier": "efficient",
+  "contextWindow": 0,
   "pricing": {},
   "metadata": {
    "providerName": "Stability AI",
@@ -2879,14 +3110,14 @@
   }
  },
  {
-  "id": "stability.stable-image-control-sketch-v1:0",
   "provider": "aws",
+  "id": "stability.stable-image-control-sketch-v1:0",
   "name": "Stable Image Control Sketch",
-  "contextWindow": 0,
-  "tier": "efficient",
   "capabilities": [
    "image"
   ],
+  "tier": "efficient",
+  "contextWindow": 0,
   "pricing": {},
   "metadata": {
    "providerName": "Stability AI",
@@ -2897,14 +3128,14 @@
   }
  },
  {
-  "id": "stability.stable-image-control-structure-v1:0",
   "provider": "aws",
+  "id": "stability.stable-image-control-structure-v1:0",
   "name": "Stable Image Control Structure",
-  "contextWindow": 0,
-  "tier": "efficient",
   "capabilities": [
    "image"
   ],
+  "tier": "efficient",
+  "contextWindow": 0,
   "pricing": {},
   "metadata": {
    "providerName": "Stability AI",
@@ -2915,14 +3146,14 @@
   }
  },
  {
-  "id": "stability.stable-image-core-v1:1",
   "provider": "aws",
+  "id": "stability.stable-image-core-v1:1",
   "name": "Stable Image Core 1.0",
-  "contextWindow": 0,
-  "tier": "efficient",
   "capabilities": [
    "image"
   ],
+  "tier": "efficient",
+  "contextWindow": 0,
   "pricing": {},
   "metadata": {
    "providerName": "Stability AI",
@@ -2930,14 +3161,14 @@
   }
  },
  {
-  "id": "stability.stable-image-erase-object-v1:0",
   "provider": "aws",
+  "id": "stability.stable-image-erase-object-v1:0",
   "name": "Stable Image Erase Object",
-  "contextWindow": 0,
-  "tier": "efficient",
   "capabilities": [
    "image"
   ],
+  "tier": "efficient",
+  "contextWindow": 0,
   "pricing": {},
   "metadata": {
    "providerName": "Stability AI",
@@ -2948,14 +3179,14 @@
   }
  },
  {
-  "id": "stability.stable-image-inpaint-v1:0",
   "provider": "aws",
+  "id": "stability.stable-image-inpaint-v1:0",
   "name": "Stable Image Inpaint",
-  "contextWindow": 0,
-  "tier": "efficient",
   "capabilities": [
    "image"
   ],
+  "tier": "efficient",
+  "contextWindow": 0,
   "pricing": {},
   "metadata": {
    "providerName": "Stability AI",
@@ -2966,14 +3197,14 @@
   }
  },
  {
-  "id": "stability.stable-image-remove-background-v1:0",
   "provider": "aws",
+  "id": "stability.stable-image-remove-background-v1:0",
   "name": "Stable Image Remove Background",
-  "contextWindow": 0,
-  "tier": "efficient",
   "capabilities": [
    "image"
   ],
+  "tier": "efficient",
+  "contextWindow": 0,
   "pricing": {},
   "metadata": {
    "providerName": "Stability AI",
@@ -2984,14 +3215,14 @@
   }
  },
  {
-  "id": "stability.stable-image-search-recolor-v1:0",
   "provider": "aws",
+  "id": "stability.stable-image-search-recolor-v1:0",
   "name": "Stable Image Search and Recolor",
-  "contextWindow": 0,
-  "tier": "efficient",
   "capabilities": [
    "image"
   ],
+  "tier": "efficient",
+  "contextWindow": 0,
   "pricing": {},
   "metadata": {
    "providerName": "Stability AI",
@@ -3002,14 +3233,14 @@
   }
  },
  {
-  "id": "stability.stable-image-search-replace-v1:0",
   "provider": "aws",
+  "id": "stability.stable-image-search-replace-v1:0",
   "name": "Stable Image Search and Replace",
-  "contextWindow": 0,
-  "tier": "efficient",
   "capabilities": [
    "image"
   ],
+  "tier": "efficient",
+  "contextWindow": 0,
   "pricing": {},
   "metadata": {
    "providerName": "Stability AI",
@@ -3020,14 +3251,14 @@
   }
  },
  {
-  "id": "stability.stable-image-style-guide-v1:0",
   "provider": "aws",
+  "id": "stability.stable-image-style-guide-v1:0",
   "name": "Stable Image Style Guide",
-  "contextWindow": 0,
-  "tier": "efficient",
   "capabilities": [
    "image"
   ],
+  "tier": "efficient",
+  "contextWindow": 0,
   "pricing": {},
   "metadata": {
    "providerName": "Stability AI",
@@ -3038,14 +3269,14 @@
   }
  },
  {
-  "id": "stability.stable-image-ultra-v1:1",
   "provider": "aws",
+  "id": "stability.stable-image-ultra-v1:1",
   "name": "Stable Image Ultra 1.0",
-  "contextWindow": 0,
-  "tier": "efficient",
   "capabilities": [
    "image"
   ],
+  "tier": "efficient",
+  "contextWindow": 0,
   "pricing": {},
   "metadata": {
    "providerName": "Stability AI",
@@ -3053,14 +3284,14 @@
   }
  },
  {
-  "id": "stability.stable-outpaint-v1:0",
   "provider": "aws",
+  "id": "stability.stable-outpaint-v1:0",
   "name": "Stable Image Outpaint",
-  "contextWindow": 0,
-  "tier": "efficient",
   "capabilities": [
    "image"
   ],
+  "tier": "efficient",
+  "contextWindow": 0,
   "pricing": {},
   "metadata": {
    "providerName": "Stability AI",
@@ -3071,14 +3302,14 @@
   }
  },
  {
-  "id": "stability.stable-style-transfer-v1:0",
   "provider": "aws",
+  "id": "stability.stable-style-transfer-v1:0",
   "name": "Stable Image Style Transfer",
-  "contextWindow": 0,
-  "tier": "efficient",
   "capabilities": [
    "image"
   ],
+  "tier": "efficient",
+  "contextWindow": 0,
   "pricing": {},
   "metadata": {
    "providerName": "Stability AI",
@@ -3089,15 +3320,15 @@
   }
  },
  {
-  "id": "twelvelabs.marengo-embed-2-7-v1:0",
   "provider": "aws",
+  "id": "twelvelabs.marengo-embed-2-7-v1:0",
   "name": "Marengo Embed v2.7",
-  "contextWindow": 0,
-  "tier": "legacy",
   "capabilities": [
    "hearing",
    "embedding"
   ],
+  "tier": "legacy",
+  "contextWindow": 0,
   "pricing": {},
   "retiresAt": "2026-11-30",
   "metadata": {
@@ -3110,15 +3341,15 @@
   }
  },
  {
-  "id": "twelvelabs.marengo-embed-3-0-v1:0",
   "provider": "aws",
+  "id": "twelvelabs.marengo-embed-3-0-v1:0",
   "name": "Marengo Embed 3.0",
-  "contextWindow": 0,
-  "tier": "efficient",
   "capabilities": [
    "hearing",
    "embedding"
   ],
+  "tier": "efficient",
+  "contextWindow": 0,
   "pricing": {},
   "retiresAt": "2027-03-22",
   "metadata": {
@@ -3131,12 +3362,9 @@
   }
  },
  {
-  "id": "writer.palmyra-vision-7b",
   "provider": "aws",
+  "id": "writer.palmyra-vision-7b",
   "name": "Palmyra Vision 7B",
-  "contextWindow": 4000,
-  "maxOutputTokens": 4000,
-  "tier": "efficient",
   "capabilities": [
    "chat",
    "tools",
@@ -3145,6 +3373,9 @@
    "json",
    "vision"
   ],
+  "tier": "efficient",
+  "contextWindow": 4000,
+  "maxOutputTokens": 4000,
   "pricing": {
    "text": {
     "input": 0.15,
@@ -3157,17 +3388,17 @@
   }
  },
  {
-  "id": "writer.palmyra-x4-v1:0",
   "provider": "aws",
+  "id": "writer.palmyra-x4-v1:0",
   "name": "Palmyra X4",
-  "contextWindow": 128000,
-  "maxOutputTokens": 8000,
-  "tier": "legacy",
   "capabilities": [
    "chat",
    "tools",
    "streaming"
   ],
+  "tier": "legacy",
+  "contextWindow": 128000,
+  "maxOutputTokens": 8000,
   "pricing": {
    "text": {
     "output": 10,
@@ -3184,17 +3415,17 @@
   }
  },
  {
-  "id": "writer.palmyra-x5-v1:0",
   "provider": "aws",
+  "id": "writer.palmyra-x5-v1:0",
   "name": "Palmyra X5",
-  "contextWindow": 128000,
-  "maxOutputTokens": 8000,
-  "tier": "legacy",
   "capabilities": [
    "chat",
    "tools",
    "streaming"
   ],
+  "tier": "legacy",
+  "contextWindow": 128000,
+  "maxOutputTokens": 8000,
   "pricing": {
    "text": {
     "output": 6,
@@ -3211,11 +3442,9 @@
   }
  },
  {
-  "id": "xai.grok-4.6",
   "provider": "aws",
+  "id": "xai.grok-4.6",
   "name": "Grok 4.6",
-  "contextWindow": 500000,
-  "tier": "efficient",
   "capabilities": [
    "chat",
    "tools",
@@ -3223,6 +3452,8 @@
    "vision",
    "reasoning"
   ],
+  "tier": "efficient",
+  "contextWindow": 500000,
   "pricing": {
    "text": {
     "input": 2,
@@ -3239,12 +3470,9 @@
   }
  },
  {
-  "id": "xai.grok-4.7",
   "provider": "aws",
+  "id": "xai.grok-4.7",
   "name": "Grok 4.7",
-  "contextWindow": 524288,
-  "maxOutputTokens": 524288,
-  "tier": "efficient",
   "capabilities": [
    "chat",
    "tools",
@@ -3254,6 +3482,9 @@
    "vision",
    "reasoning"
   ],
+  "tier": "efficient",
+  "contextWindow": 524288,
+  "maxOutputTokens": 524288,
   "pricing": {
    "text": {
     "input": 2,
@@ -3270,12 +3501,9 @@
   }
  },
  {
-  "id": "zai.glm-4.7",
   "provider": "aws",
+  "id": "zai.glm-4.7",
   "name": "GLM 4.7",
-  "contextWindow": 203000,
-  "maxOutputTokens": 128000,
-  "tier": "legacy",
   "capabilities": [
    "chat",
    "tools",
@@ -3283,6 +3511,9 @@
    "structured",
    "json"
   ],
+  "tier": "legacy",
+  "contextWindow": 203000,
+  "maxOutputTokens": 128000,
   "pricing": {
    "text": {
     "output": 2.2,
@@ -3296,12 +3527,9 @@
   }
  },
  {
-  "id": "zai.glm-4.7-flash",
   "provider": "aws",
+  "id": "zai.glm-4.7-flash",
   "name": "GLM 4.7 Flash",
-  "contextWindow": 203000,
-  "maxOutputTokens": 128000,
-  "tier": "legacy",
   "capabilities": [
    "chat",
    "tools",
@@ -3309,6 +3537,9 @@
    "structured",
    "json"
   ],
+  "tier": "legacy",
+  "contextWindow": 203000,
+  "maxOutputTokens": 128000,
   "pricing": {
    "text": {
     "input": 0.07,
@@ -3322,12 +3553,9 @@
   }
  },
  {
-  "id": "zai.glm-5",
   "provider": "aws",
+  "id": "zai.glm-5",
   "name": "GLM 5",
-  "contextWindow": 200000,
-  "maxOutputTokens": 128000,
-  "tier": "efficient",
   "capabilities": [
    "chat",
    "tools",
@@ -3335,6 +3563,9 @@
    "structured",
    "json"
   ],
+  "tier": "efficient",
+  "contextWindow": 200000,
+  "maxOutputTokens": 128000,
   "pricing": {
    "text": {
     "input": 1,
@@ -3347,12 +3578,9 @@
   }
  },
  {
-  "id": "zai.glm-5.3",
   "provider": "aws",
+  "id": "zai.glm-5.3",
   "name": "GLM 5.3",
-  "contextWindow": 1000000,
-  "maxOutputTokens": 128000,
-  "tier": "efficient",
   "capabilities": [
    "chat",
    "tools",
@@ -3361,6 +3589,9 @@
    "json",
    "reasoning"
   ],
+  "tier": "efficient",
+  "contextWindow": 1000000,
+  "maxOutputTokens": 128000,
   "pricing": {},
   "reasoningEfforts": [
    "low",

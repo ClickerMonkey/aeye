@@ -9,6 +9,7 @@
  * cases as properties of one object.
  */
 
+import { anthropicModels } from '../../models/src/models/anthropic';
 import type { ModelInfo, Request } from '@aeye/ai';
 import { extractJSONObject, type ToolDefinition } from '@aeye/core';
 import { a } from '@aeye/schema';
@@ -142,7 +143,7 @@ function track(cost: number | undefined) {
 const chunk = <T>(items: T[], size: number) => Array.from({ length: Math.ceil(items.length / size) }, (_, i) => items.slice(i * size, i * size + size));
 
 export async function runSchemas(models: string[]): Promise<void> {
-  const provider = new AnthropicProvider({ retry: { maxRetries: 6 } });
+  const provider = new AnthropicProvider({ models: anthropicModels, retry: { maxRetries: 6 } });
   const listed = await provider.listModels();
   const infos = models.map(id => listed.find(m => m.id === id)!).filter(Boolean);
   const packed = SCHEMA_CASES.filter(c => !c.alone);

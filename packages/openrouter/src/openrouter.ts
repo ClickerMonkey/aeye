@@ -17,10 +17,17 @@
 
 import type { AIContextAny, BatchJob, EmbeddingInput, ImageEditRequest, ImageGenerationRequest, ImageGenerationResponse, ImageOutputOptions, Message, ModelCapability, ModelInfo, ModelParameter, ModelTokenizer, Provider } from '@aeye/ai';
 import { detectTier, embeddingImageURL, INPUT_CAPABILITIES, isEmbeddingImage, OUTPUT_CAPABILITIES } from '@aeye/ai';
-import { type Chunk, type GeneratedImage, type HostedTool, type MessageContent, type Reasoning, REASONING_EFFORTS, replaysTo, type Request, type Resource, type Response, type SchemaRejectedError, schemaRejection, type Usage, withAllowedTools } from '@aeye/core';
+import { type Chunk, type GeneratedImage, type HostedTool, type MessageContent, type Reasoning, type ModelSchema, REASONING_EFFORTS, replaysTo, type Request, type Resource, type Response, type SchemaRejectedError, schemaRejection, type Usage, withAllowedTools } from '@aeye/core';
 import { type BatchSubmission, type DefaultModels, OpenAIConfig, OpenAIProvider, type OperationRun, ProviderError, type RerankParams, fromSystemOneAnswers, toSystemOneParams } from '@aeye/openai';
 import OpenAI from 'openai';
 import { fetchModels, fetchZDRModels } from './source';
+
+/**
+ * The schema rules of an OpenRouter model with none: lenient (see
+ * `OpenRouterProvider.schemaDefaults`). `@aeye/models` gives each upstream
+ * family's models their dialect.
+ */
+export const OPENROUTER_SCHEMA_DEFAULTS: ModelSchema = Object.freeze({ base: 'lenient' });
 import type { OpenRouterBatch, OpenRouterChatChunk, OpenRouterDecision, OpenRouterEmbeddingInput, OpenRouterChatRequest, OpenRouterChatResponse, OpenRouterContentPart, OpenRouterImage, OpenRouterMetrics, OpenRouterModel, OpenRouterOutput, OpenRouterPlugin, OpenRouterProviderPreferences, OpenRouterRequestMessage, OpenRouterRerank, OpenRouterServerTool, OpenRouterUsage } from './types';
 
 /**
@@ -321,9 +328,9 @@ export class OpenRouterProvider extends OpenAIProvider<OpenRouterConfig> impleme
    * OpenRouter is a router, not a model host: it speaks an OpenAI-shaped API
    * but forwards each request to the upstream provider that actually serves
    * the model, translating the tool/response schemas on the way. So the wire
-   * dialect that matters is the UPSTREAM model's, which
-   * `resolveStrictFormat` already derives from the `[family]/...` id prefix
-   * (`google/gemini-3-flash-preview` → `'google'`).
+   * dialect that matters is the UPSTREAM model's, which is the model's data
+   * (`ModelInfo.schema`, set by `@aeye/models`' overrides/openrouter.ts for
+   * each upstream family); this set is the families OpenRouter can carry.
    *
    * The inherited default is `['openai']` — correct for api.openai.com, wrong
    * here, and it silently forced EVERY tool schema through LENIENT no matter
@@ -336,6 +343,13 @@ export class OpenRouterProvider extends OpenAIProvider<OpenRouterConfig> impleme
    */
   protected override supportedStrictFamilies: ReadonlySet<string> =
     new Set<string>(['openai', 'anthropic', 'google', 'xai']);
+
+  /**
+   * The schema rules of a model with none: lenient. OpenRouter's model list
+   * doesn't say an upstream model's dialect, so it comes only from the
+   * model's data (`@aeye/models`), never from the vendor prefix of its id.
+   */
+  protected override schemaDefaults: ModelSchema = OPENROUTER_SCHEMA_DEFAULTS;
 
   // Reasoning of each converted assistant message, re-attached when the
   // messages are assembled

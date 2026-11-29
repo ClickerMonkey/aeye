@@ -1,18 +1,19 @@
 /**
- * What the provider knows about Gemini API models from their ids and the
- * models.list API: kinds, capabilities, the parameters each accepts, and how
- * it thinks. `@aeye/models` builds its Google catalog on these rules and adds
- * prices and the capabilities the docs pages list.
+ * What the provider reads about a Gemini API model, as data on its
+ * `ModelInfo`: `providerOptions.google` ({@link GoogleModelOptions}),
+ * `supportedParameters`, `capabilities` and `reasoningEfforts`.
  *
- * Sources: https://aistudio.google.com/docs/models, /docs/thinking,
- * /api-reference/generate-content (sampling fields "no longer supported and
- * silently ignored on Gemini 3.6 Flash and newer models"), and live probes of
- * the API (2026-11-29: penalties, logprobs and `candidateCount` are refused
- * with 400 by every Gemini 3 model probed).
+ * The provider keeps no per-model rules or tables. `@aeye/models`
+ * (`googleModels`) carries the data for every model Google lists: what
+ * models.list and the docs pages say (`packages/models/scraped/google.json`),
+ * with the family defaults, corrections and live-measured results of
+ * `packages/models/overrides/google.ts` merged in. Pass it as
+ * `GoogleConfig.modelInfo` (or register it with the AI). A model the
+ * provider has no data for is treated as {@link defaultGoogleModel} says.
  */
 
-import type { ModelCapability, ModelInfo, ModelParameter, ModelTier } from '@aeye/ai';
-import type { ReasoningEffort } from '@aeye/core';
+import type { ModelCapability, ModelInfo, ModelParameter } from '@aeye/ai';
+import { providerOptionsOf } from '@aeye/ai';
 import type { Model as GeminiModel } from '@google/genai';
 
 /**
@@ -30,306 +31,172 @@ import type { Model as GeminiModel } from '@google/genai';
 export type GoogleModelKind = 'chat' | 'image' | 'imagen' | 'tts' | 'transcribe' | 'embedding' | 'decision' | 'other';
 
 /**
+ * How a model's thinking is controlled: a token budget (Gemini 2.5), a
+ * level (Gemini 3 and later, Gemma 4), or not at all.
+ */
+export type ThinkingStyle = 'budget' | 'level' | 'none';
+
+/**
+ * What `@aeye/google` reads about one model (`ModelInfo.providerOptions.google`).
+ * Every field is plain data; unset fields mean "no", so a model is never
+ * sent a feature its data doesn't claim.
+ */
+export interface GoogleModelOptions {
+  /** The endpoint the model is called on. */
+  kind?: GoogleModelKind;
+  /** How thinking is controlled; accepted levels are `ModelInfo.reasoningEfforts`. */
+  thinking?: {
+    style: ThinkingStyle;
+    /** Budget range of a budget model, and whether a budget of 0 (off) is taken. */
+    budget?: { min: number; max: number; off: boolean };
+  };
+  /** Explicit context caches (`cachedContents`) work (not Gemini 4, image or speech models). */
+  explicitCaching?: boolean;
+  /** Takes a media resolution per part (Gemini 3 and later; earlier take only the request-wide one). */
+  partMediaResolution?: boolean;
+  /** Takes images and files inside a function response (Gemini 3 and later); otherwise they follow it as user parts. */
+  functionResponseParts?: boolean;
+  /** Function calls replayed without a thought signature need the validator-skip signature (Gemini 3 and later). */
+  thoughtSignatures?: boolean;
+  /** Takes `includeServerSideToolInvocations` when hosted and function tools are combined (Gemini 3 and later). */
+  serverToolInvocations?: boolean;
+  /** Takes function declarations and a response schema in one call (Gemini 3 and later); otherwise the schema goes as prompt text. */
+  toolsWithOutput?: boolean;
+  /** Image output: the aspect ratios and `imageSize` values the model takes (no sizes: it takes none). */
+  image?: { aspectRatios: string[]; sizes: string[] };
+  /**
+   * Speech: `voices` — any voice id as `voice` (`any`: prebuilt, designed and
+   * replicated voices) or prebuilt voice names only; `style` — the speaking
+   * style as `speechMetadata.style` or as a spoken direction in the text.
+   */
+  speech?: { voices?: 'any' | 'prebuilt'; style?: 'metadata' | 'prompt' };
+  /** Embeddings: output sizes, and whether images (and task prefixes) are taken. */
+  embedding?: { dimensions?: { default: number; recommended: number[] }; multimodal: boolean };
+  /** The model this id serves as (aliases and routed deprecated models). */
+  aliasOf?: string;
+}
+
+declare module '@aeye/ai' {
+  interface ModelProviderOptions {
+    google?: GoogleModelOptions;
+  }
+}
+
+/**
  * A model id without the `models/` (or `publishers/google/models/`) prefix.
+ * (This parses a resource name; it says nothing about the model.)
  */
 export function bareModelId(id: string): string {
   return id.replace(/^(projects\/[^/]+\/locations\/[^/]+\/)?(publishers\/google\/)?models\//, '');
 }
 
 /**
- * The kind of a model by its id.
+ * A model's Google options (empty when it has none).
  */
-export function modelKind(id: string): GoogleModelKind {
-  const m = bareModelId(id);
-  if (/embedding/.test(m)) return 'embedding';
-  if (/^imagen/.test(m)) return 'imagen';
-  if (/decision/.test(m)) return 'decision';
-  if (/-tts\b/.test(m)) return 'tts';
-  if (/transcribe/.test(m)) return /live/.test(m) ? 'other' : 'transcribe';
-  if (/-image\b|-image-|nano-banana/.test(m)) return 'image';
-  // Live, music, video and agent models, and computer use ("This model requires the use of the Computer Use tool", measured 2026-11-29)
-  if (/live|native-audio|lyria|genie|veo|omni|antigravity|deep-research|^aqa|translate|streaming|computer-use/.test(m)) return 'other';
-  if (/^(gemini|gemma|learnlm)/.test(m)) return 'chat';
-  return 'other';
+export function googleOptions(model: Pick<ModelInfo, 'providerOptions'> | undefined): GoogleModelOptions {
+  return providerOptionsOf(model, 'google') ?? {};
 }
 
 /**
- * The generation of a Gemini model, e.g. 2.5, 3, 3.1, 4; undefined for
- * aliases (`gemini-flash-latest`) and non-Gemini models.
+ * The chat parameters the default model takes: no sampling, penalties,
+ * log probabilities or service tier, since current Gemini models ignore or
+ * refuse them.
  */
-export function geminiVersion(id: string): number | undefined {
-  const match = /^gemini-(\d+(?:\.\d+)?)/.exec(bareModelId(id));
-  return match ? parseFloat(match[1]) : undefined;
+const DEFAULT_PARAMETERS: ModelParameter[] = ['maxTokens', 'stop', 'seed', 'responseFormat', 'structuredOutput', 'tools', 'toolChoice', 'toolsStrict', 'reason'];
+
+/**
+ * The model info of a model the provider has no data for: a current Gemini
+ * chat model (text, images, tools, structured output, thinking by level at
+ * low, medium and high). It is conservative: no sampling, penalties, log
+ * probabilities, service tier, explicit caching, per-part media resolution,
+ * media in function responses, server-side tool invocations or tools
+ * combined with a response schema, which it doesn't know the model takes.
+ * Function calls replayed from elsewhere get the skip signature current
+ * models require. Give the provider the model's data (`@aeye/models`
+ * `googleModels` as `GoogleConfig.modelInfo`) for anything else.
+ */
+export function defaultGoogleModel(id: string, provider = 'google'): ModelInfo {
+  return {
+    provider,
+    id: bareModelId(id),
+    name: bareModelId(id),
+    capabilities: new Set<ModelCapability>(['chat', 'streaming', 'vision', 'json', 'tools', 'toolsStrict', 'structured', 'reasoning']),
+    supportedParameters: new Set(DEFAULT_PARAMETERS),
+    tier: 'efficient',
+    pricing: {},
+    contextWindow: 0,
+    tokenizer: 'Gemini',
+    reasoningEfforts: ['low', 'medium', 'high'],
+    schema: { base: 'google' },
+    providerOptions: { google: { kind: 'chat', thinking: { style: 'level' }, thoughtSignatures: true } },
+  };
 }
 
 /**
- * Whether a model belongs to Gemini 3 or later, where thinking levels,
- * per-part media resolution, multimodal function responses and mandatory
- * function call thought signatures apply. Aliases point at current models.
+ * The kind a models.list entry's methods say it is: `embedContent`,
+ * `createDecision` and `predict` name their kinds; anything else that
+ * generates content is taken for chat (only data says it's an image, speech
+ * or transcription model).
  */
-export function isGemini3Plus(id: string): boolean {
-  const m = bareModelId(id);
-  const version = geminiVersion(m);
-  return version !== undefined ? version >= 3 : /-latest$/.test(m) || /nano-banana/.test(m);
+function kindByMethods(methods: readonly string[]): GoogleModelKind {
+  if (methods.includes('embedContent')) return 'embedding';
+  if (methods.includes('createDecision')) return 'decision';
+  if (methods.includes('predict')) return 'imagen';
+  return methods.includes('generateContent') ? 'chat' : 'other';
 }
 
 /**
- * How a model's thinking is controlled: a token budget (Gemini 2.5 and
- * Robotics-ER 1.x), a level (Gemini 3 and later), or not at all.
- */
-export type ThinkingStyle = 'budget' | 'level' | 'none';
-
-/**
- * The thinking control a model takes.
- */
-export function thinkingStyle(id: string, thinks = true): ThinkingStyle {
-  const m = bareModelId(id);
-  const kind = modelKind(m);
-  if (!thinks || (kind !== 'chat' && kind !== 'image')) return 'none';
-  // Gemma 4 takes MINIMAL and HIGH thinking levels (measured 2026-11-29)
-  if (/^gemma/.test(m)) return /^gemma-[4-9]/.test(m) ? 'level' : 'none';
-  if (/robotics-er-1/.test(m)) return 'budget';
-  if (/robotics-er-2/.test(m)) return 'level';
-  const version = geminiVersion(m);
-  if (version !== undefined) return version < 3 ? 'budget' : 'level';
-  return /-latest$/.test(m) || /nano-banana/.test(m) ? 'level' : 'none';
-}
-
-/**
- * Thinking levels each model accepts, lowest first (/docs/thinking
- * "Thinking levels", and the levels each model refused live on 2026-11-29:
- * `gemini-flash-latest` refuses MINIMAL like 3.8 Flash), by id pattern;
- * first match wins.
- */
-const THINKING_LEVELS: Array<[RegExp, ReasoningEffort[]]> = [
-  [/gemini-4-(neon|hydrogen)/, ['low', 'medium', 'high', 'xhigh']],
-  [/gemini-4-/, ['low', 'medium', 'high']],
-  [/gemini-3\.[78]-flash|gemini-flash-latest/, ['low', 'medium', 'high']],
-  [/gemini-3\.1-flash-lite-image|gemini-3\.1-flash-image|nano-banana|^gemma/, ['minimal', 'high']],
-  [/gemini-3-pro-image/, ['high']],
-  [/gemini-3(\.\d)?-pro/, ['low', 'medium', 'high']],
-  [/gemini-3[.\d]*-flash|robotics-er-2|flash(-lite)?-latest/, ['minimal', 'low', 'medium', 'high']],
-  [/gemini-pro-latest/, ['low', 'medium', 'high']],
-  [/gemini-\d/, ['low', 'medium', 'high']],
-];
-
-/**
- * Thinking budget ranges of budget models, and whether thinking can be
- * turned off (/docs/thinking "Thinking budgets").
- */
-const THINKING_BUDGETS: Array<[RegExp, { min: number; max: number; off: boolean }]> = [
-  [/gemini-2\.5-pro/, { min: 128, max: 32768, off: false }],
-  [/gemini-2\.5-flash-lite/, { min: 512, max: 24576, off: true }],
-  [/gemini-2\.5-flash-image/, { min: 0, max: 24576, off: true }],
-  [/./, { min: 1, max: 24576, off: true }],
-];
-
-/**
- * The thinking budget range of a budget model.
- */
-export function thinkingBudgetRange(id: string): { min: number; max: number; off: boolean } {
-  const m = bareModelId(id);
-  return THINKING_BUDGETS.find(([pattern]) => pattern.test(m))![1];
-}
-
-/**
- * The reasoning efforts a model accepts, lowest first, or undefined when it
- * doesn't think. Budget models take every effort, mapped to budgets, and
- * `none` when thinking can be turned off.
- */
-export function modelReasoningEfforts(id: string, thinks = true): ReasoningEffort[] | undefined {
-  const m = bareModelId(id);
-  const style = thinkingStyle(m, thinks);
-  if (style === 'none') return undefined;
-  if (style === 'budget') {
-    const efforts: ReasoningEffort[] = ['minimal', 'low', 'medium', 'high', 'max'];
-    return thinkingBudgetRange(m).off ? ['none', ...efforts] : efforts;
-  }
-  return THINKING_LEVELS.find(([pattern]) => pattern.test(m))?.[1];
-}
-
-/**
- * Whether the model still honors `temperature`, `topP` and `topK`: they are
- * silently ignored from Gemini 3.5 Flash-Lite and 3.6 Flash on, and by
- * Gemini 4 (whose migration guides say to remove them).
- */
-export function acceptsSampling(id: string): boolean {
-  const m = bareModelId(id);
-  if (/^gemma/.test(m)) return true;
-  if (/-latest$/.test(m)) return /lite/.test(m) ? false : !/flash-latest/.test(m);
-  const version = geminiVersion(m);
-  if (version === undefined) return true;
-  return version < 3.5;
-}
-
-/**
- * Whether the model takes presence and frequency penalties: Gemini 2.x Flash
- * models; every Gemini 3 model probed refuses them ("Penalty is not enabled
- * for this model").
- */
-export function acceptsPenalties(id: string): boolean {
-  const m = bareModelId(id);
-  return /^gemini-2(\.\d)?-flash/.test(m) && !/image|tts/.test(m);
-}
-
-/**
- * Whether the model takes `serviceTier` (Flex and Priority inference, Gemini 3
- * and later).
- */
-export function acceptsServiceTier(id: string): boolean {
-  return isGemini3Plus(id) && modelKind(id) === 'chat';
-}
-
-/**
- * Whether explicit context caching (`cachedContents`) works for the model:
- * not on Gemini 4 (implicit caching only), not on image or speech models.
- */
-export function supportsExplicitCaching(id: string, methods?: readonly string[]): boolean {
-  const m = bareModelId(id);
-  if (methods) return methods.includes('createCachedContent');
-  return modelKind(m) === 'chat' && !/^gemini-4/.test(m) && !/^gemma/.test(m);
-}
-
-/**
- * The capabilities of a model by its kind and id.
- *
- * @param id - The model id
- * @param thinks - Whether the model thinks (models.list `thinking`)
- */
-export function modelCapabilities(id: string, thinks = true): Set<ModelCapability> {
-  const m = bareModelId(id);
-  const caps = new Set<ModelCapability>();
-  switch (modelKind(m)) {
-    case 'chat': {
-      caps.add('chat').add('streaming').add('vision').add('json');
-      if (/^gemma/.test(m)) {
-        // Gemma takes function declarations and response schemas (measured 2026-11-29), without VALIDATED-grade adherence
-        caps.add('tools').add('structured');
-        if (thinkingStyle(m, thinks) !== 'none') caps.add('reasoning');
-        break;
-      }
-      caps.add('tools').add('toolsStrict').add('structured').add('files').add('videoInput').add('hearing');
-      if (thinkingStyle(m, thinks) !== 'none') caps.add('reasoning');
-      break;
-    }
-    case 'image':
-      caps.add('chat').add('streaming').add('vision').add('image').add('json').add('structured');
-      if (thinkingStyle(m, thinks) !== 'none') caps.add('reasoning');
-      break;
-    case 'imagen':
-      caps.add('image');
-      break;
-    case 'tts':
-      caps.add('audio');
-      break;
-    case 'transcribe':
-      caps.add('hearing');
-      break;
-    case 'embedding':
-      caps.add('embedding');
-      if (!/embedding-0/.test(m)) caps.add('imageEmbedding').add('crossModalEmbedding');
-      break;
-    case 'decision':
-      caps.add('decision').add('vision').add('hearing').add('videoInput').add('files');
-      break;
-  }
-  return caps;
-}
-
-/**
- * The request parameters a model accepts (`ModelInfo.supportedParameters`),
- * so the ai layer leaves out the ones it would ignore or refuse.
- */
-export function modelParameters(id: string, thinks = true): Set<ModelParameter> {
-  const m = bareModelId(id);
-  const params = new Set<ModelParameter>();
-  const kind = modelKind(m);
-  if (kind === 'chat' || kind === 'image') {
-    params.add('maxTokens').add('stop').add('seed').add('responseFormat');
-    if (acceptsSampling(m)) params.add('temperature').add('topP');
-    if (acceptsPenalties(m)) params.add('frequencyPenalty').add('presencePenalty');
-    if (thinkingStyle(m, thinks) !== 'none') params.add('reason');
-    if (kind === 'chat') params.add('structuredOutput').add('tools').add('toolChoice');
-    if (kind === 'chat' && !/^gemma/.test(m)) params.add('toolsStrict');
-    if (kind === 'image') params.add('structuredOutput').add('imageMultiple');
-    if (acceptsServiceTier(m)) params.add('serviceTier');
-  } else if (kind === 'embedding') {
-    params.add('embeddingDimensions');
-  } else if (kind === 'tts') {
-    params.add('speechInstructions');
-  } else if (kind === 'transcribe') {
-    params.add('transcribePrompt').add('transcribeStream');
-  } else if (kind === 'imagen') {
-    params.add('imageMultiple').add('imageFormat');
-  }
-  return params;
-}
-
-/**
- * The tier of a model by its id.
- */
-export function modelTier(id: string): ModelTier {
-  const m = bareModelId(id);
-  if (/preview|exp/.test(m)) return 'experimental';
-  const version = geminiVersion(m);
-  if (version !== undefined && version < 3) return 'legacy';
-  if (/pro|ultra|gemini-4-(carbon|neon)/.test(m)) return 'flagship';
-  return 'efficient';
-}
-
-/**
- * Output embedding sizes of embedding models: default (and largest), and the
- * sizes Google recommends (Matryoshka; any size up to the default works).
- */
-export function embeddingDimensions(id: string): { default: number; recommended: number[] } | undefined {
-  return modelKind(id) === 'embedding' ? { default: 3072, recommended: [768, 1536, 3072] } : undefined;
-}
-
-/**
- * Turn a models.list entry into ModelInfo: limits and thinking from the API,
- * everything else by the rules above. Pricing comes from `@aeye/models`.
+ * A models.list entry as ModelInfo, from the API's own data (limits,
+ * methods, the thinking flag) over {@link defaultGoogleModel}. Prices and
+ * everything the API doesn't say come from `@aeye/models`.
  *
  * @param model - The API's model
  * @param provider - The provider name to record
  */
 export function toModelInfo(model: GeminiModel & { supportedGenerationMethods?: string[] }, provider = 'google'): ModelInfo {
-  const id = bareModelId(model.name ?? '');
-  const thinks = model.thinking ?? true;
-  const methods = model.supportedActions ?? model.supportedGenerationMethods;
-  const efforts = modelReasoningEfforts(id, thinks);
+  const base = defaultGoogleModel(model.name ?? '', provider);
+  const methods = model.supportedActions ?? model.supportedGenerationMethods ?? [];
+  const kind = kindByMethods(methods);
+  const thinks = model.thinking === true;
+  const options: GoogleModelOptions = {
+    ...googleOptions(base),
+    kind,
+    thinking: thinks && kind === 'chat' ? { style: 'level' } : { style: 'none' },
+    explicitCaching: methods.includes('createCachedContent'),
+  };
+  const chat = kind === 'chat';
+  const capabilities = new Set<ModelCapability>(
+    chat ? [...base.capabilities].filter(c => thinks || c !== 'reasoning')
+      : kind === 'embedding' ? ['embedding']
+      : kind === 'decision' ? ['decision']
+      : kind === 'imagen' ? ['image']
+      : []
+  );
+  const parameters = new Set<ModelParameter>(
+    chat ? [...base.supportedParameters!].filter(p => thinks || p !== 'reason')
+      : kind === 'embedding' ? ['embeddingDimensions']
+      : kind === 'imagen' ? ['imageMultiple', 'imageFormat']
+      : []
+  );
   return {
-    provider,
-    id,
-    name: model.displayName || id,
-    capabilities: modelCapabilities(id, thinks),
-    supportedParameters: modelParameters(id, thinks),
-    tier: modelTier(id),
-    pricing: {},
+    ...base,
+    name: model.displayName || base.id,
+    capabilities,
+    supportedParameters: parameters,
     contextWindow: model.inputTokenLimit ?? 0,
     maxOutputTokens: model.outputTokenLimit,
-    tokenizer: /^gemma/.test(id) ? 'Gemma' : 'Gemini',
-    ...(efforts ? { reasoningEfforts: efforts } : {}),
-    ...(modelKind(id) === 'decision' ? { maxQuestions: 1000 } : {}),
-    metadata: {
-      kind: modelKind(id),
-      version: model.version,
-      description: model.description,
-      methods,
-      thinking: thinks,
-      thinkingStyle: thinkingStyle(id, thinks),
-      explicitCaching: supportsExplicitCaching(id, methods),
-      ...(embeddingDimensions(id) ? { embeddingDimensions: embeddingDimensions(id) } : {}),
-      defaults: { temperature: model.temperature, topP: model.topP, topK: model.topK, maxTemperature: model.maxTemperature },
-    },
+    reasoningEfforts: thinks && chat ? base.reasoningEfforts : undefined,
+    ...(kind === 'decision' ? { maxQuestions: 1000 } : {}),
+    providerOptions: { google: options },
+    metadata: { version: model.version, description: model.description, methods },
   };
 }
 
 /**
  * Whether a models.list entry is one @aeye can call: it generates content,
- * embeds, or decides, and isn't a live, music, video or agent model.
+ * embeds, predicts or decides (live-only and music-streaming models aren't).
  */
 export function isUsableModel(model: GeminiModel & { supportedGenerationMethods?: string[] }): boolean {
   const methods = model.supportedActions ?? model.supportedGenerationMethods ?? [];
-  const callable = methods.some(m => ['generateContent', 'embedContent', 'createDecision', 'predict'].includes(m));
-  return callable && modelKind(model.name ?? '') !== 'other';
+  return methods.some(m => ['generateContent', 'embedContent', 'createDecision', 'predict'].includes(m));
 }

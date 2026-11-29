@@ -1,28 +1,35 @@
 /**
  * Google Gemini API Model Scraper
  *
- * Builds model information for the Gemini API from:
- * - the models.list API (ids, token limits, generation methods, thinking),
- *   which needs GEMINI_API_KEY (or GOOGLE_API_KEY);
+ * Writes what Google's own sources say about each Gemini API model to
+ * `scraped/google.json`, and nothing else:
+ *
+ * - the models.list API (ids, names, token limits, generation methods, the
+ *   thinking flag, default sampling values), which needs GEMINI_API_KEY (or
+ *   GOOGLE_API_KEY);
  * - each model's docs page (/docs/models/<id>.md: input and output types,
  *   capability badges, thinking levels, consumption options, prices);
  * - the pricing page (/docs/pricing.md) for models without their own page,
  *   and the deprecations page for shutdown dates.
  *
- * Kinds, capabilities and the parameters each model accepts come from the
- * `@aeye/google` rules (which record what the API refuses or ignores), and
- * the docs pages correct them per model. Prices are those in effect on the
- * day of the scrape; later scheduled prices and the over-200K-token tier go
- * in metadata.
+ * The kind of a model (`providerOptions.google.kind`) comes from its API
+ * methods and its docs badges and data types; its capabilities and
+ * parameters from its kind and the docs badges. What neither source says
+ * (how a generation thinks, which models ignore sampling, image ratios,
+ * voices…) and what was measured live are in `overrides/google.ts`, which
+ * `npm run models:merge` merges over this to make `src/models/google.ts`.
+ * Prices are those in effect on the day of the scrape; later scheduled
+ * prices and the over-200K-token tier go in metadata.
  */
 
 import * as path from 'path';
 import { fileURLToPath } from 'url';
 import type { ModelCapability, ModelInfo, ModelParameter, ModelPricing } from '@aeye/ai';
 import type { ReasoningEffort } from '@aeye/core';
-import { bareModelId, isUsableModel, modelKind, thinkingStyle, toModelInfo } from '@aeye/google';
-import { writeModelJSON, writeModelTS } from '../codegen';
+import type { GoogleModelKind, GoogleModelOptions } from '@aeye/google';
 import { amount, fetchMarkdown, isoDate, reasoningEfforts } from './docs';
+import { writeScraped } from '../scraped';
+import { overrides as googleOverrides } from '../../overrides/google';
 import * as fs from 'fs/promises';
 
 const API = 'https://generativelanguage.googleapis.com/v1beta';
@@ -31,20 +38,22 @@ const DOCS = 'https://aistudio.google.com/docs';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 /**
- * Models served under another model's name, priced as it: deprecated models
- * the API routes on (/docs/deprecations), aliases and alternate endpoints.
- * The `-latest` aliases follow the newest model of their line
- * (/docs/models "Latest").
+ * Models served under another model's name, priced as it: the `aliasOf` the
+ * overrides give them (deprecated models the API routes on, aliases and
+ * alternate endpoints; /docs/deprecations, /docs/models "Latest").
  */
-const ALIASES: Record<string, string> = {
-  'gemini-3.5-flash': 'gemini-3.6-flash',
-  'gemini-3.7-flash': 'gemini-3.8-flash',
-  'gemini-3.1-pro-preview-customtools': 'gemini-3.1-pro-preview',
-  'nano-banana-pro-preview': 'gemini-3-pro-image',
-  'gemini-flash-latest': 'gemini-3.8-flash',
-  'gemini-flash-lite-latest': 'gemini-3.5-flash-lite',
-  'gemini-pro-latest': 'gemini-3.1-pro-preview',
-};
+function aliasOf(id: string): string | undefined {
+  return (googleOverrides.models?.[id]?.providerOptions?.google as GoogleModelOptions | undefined)?.aliasOf;
+}
+
+/**
+ * The kind the overrides give a model that has no docs page of its own (a
+ * preview endpoint or alias of a documented model), so its capabilities,
+ * parameters and prices are read as that kind's.
+ */
+function kindHint(id: string): GoogleModelKind | undefined {
+  return (googleOverrides.models?.[id]?.providerOptions?.google as GoogleModelOptions | undefined)?.kind;
+}
 
 /**
  * A models.list entry.
@@ -81,6 +90,9 @@ async function listModels(key: string): Promise<ApiModel[]> {
   } while (token);
   return models;
 }
+
+/** The methods a model is called through, which @aeye calls. */
+const CALLABLE = ['generateContent', 'embedContent', 'createDecision', 'predict'];
 
 // ============================================================================
 // Prices
@@ -334,18 +346,101 @@ function shutdownDates(markdown: string): Map<string, string> {
 }
 
 /**
+ * The kind a model is, from its API methods and its docs page: embedding,
+ * decision and Imagen models by their methods; image, speech and
+ * transcription models by their page's badges and output types; any other
+ * `generateContent` model is chat.
+ */
+function kindOf(methods: readonly string[], facts: PageFacts | undefined): GoogleModelKind {
+  if (methods.includes('embedContent')) return 'embedding';
+  if (methods.includes('createDecision') || facts?.badges.get('Calibrated decisions')?.supported) return 'decision';
+  if (methods.includes('predict')) return 'imagen';
+  if (!methods.includes('generateContent')) return 'other';
+  if (facts?.badges.get('Audio transcription')?.supported) return 'transcribe';
+  if (facts?.badges.get('Image generation')?.supported || facts?.outputs.some(o => o.includes('image'))) return 'image';
+  if (facts?.badges.get('Audio generation')?.supported || (facts?.outputs.length && facts.outputs.every(o => o.includes('audio')))) return 'tts';
+  return 'chat';
+}
+
+/** What each kind of model can do and takes, before its docs page corrects it. */
+const KIND_CAPABILITIES: Record<GoogleModelKind, ModelCapability[]> = {
+  chat: ['chat', 'streaming', 'vision', 'json', 'tools', 'toolsStrict', 'structured', 'files', 'videoInput', 'hearing'],
+  image: ['chat', 'streaming', 'vision', 'image', 'json', 'structured'],
+  imagen: ['image'],
+  tts: ['audio'],
+  transcribe: ['hearing'],
+  embedding: ['embedding'],
+  decision: ['decision', 'vision', 'hearing', 'videoInput', 'files'],
+  other: [],
+};
+
+const KIND_PARAMETERS: Record<GoogleModelKind, ModelParameter[]> = {
+  chat: ['maxTokens', 'stop', 'seed', 'responseFormat', 'structuredOutput', 'tools', 'toolChoice', 'toolsStrict'],
+  image: ['maxTokens', 'stop', 'seed', 'responseFormat', 'structuredOutput', 'imageMultiple'],
+  imagen: ['imageMultiple', 'imageFormat'],
+  tts: ['speechInstructions'],
+  transcribe: ['transcribePrompt', 'transcribeStream'],
+  embedding: ['embeddingDimensions'],
+  decision: [],
+  other: [],
+};
+
+/**
+ * A models.list entry and its page as model info: what the API and the
+ * page say, nothing inferred from the id.
+ */
+function toInfo(api: ApiModel, facts: PageFacts | undefined): ModelInfo {
+  const id = api.name.replace(/^models\//, '');
+  const methods = api.supportedGenerationMethods ?? [];
+  const kind = (!facts && kindHint(id)) || kindOf(methods, facts);
+  const thinks = api.thinking === true && (kind === 'chat' || kind === 'image');
+  const capabilities = new Set<ModelCapability>(KIND_CAPABILITIES[kind]);
+  const params = new Set<ModelParameter>(KIND_PARAMETERS[kind]);
+  if (thinks) {
+    capabilities.add('reasoning');
+    params.add('reason');
+  }
+  // A model that doesn't think says so (no efforts, no thinking control), so no default fills it in
+  const google: GoogleModelOptions = { kind, explicitCaching: methods.includes('createCachedContent'), ...(thinks ? {} : { thinking: { style: 'none' } }) };
+  return {
+    id,
+    provider: 'google',
+    name: api.displayName || id,
+    contextWindow: api.inputTokenLimit ?? 0,
+    maxOutputTokens: api.outputTokenLimit,
+    // The tier is the docs' only when a page says the model is in preview (overrides give the rest)
+    tier: undefined as unknown as ModelInfo['tier'],
+    tokenizer: 'Gemini',
+    capabilities,
+    // A model that takes no request parameters (decisions) has none listed
+    supportedParameters: params.size ? params : undefined,
+    pricing: {},
+    ...(kind === 'decision' ? { maxQuestions: 1000 } : {}),
+    providerOptions: { google },
+    metadata: {
+      version: api.version,
+      description: api.description,
+      methods,
+      thinking: api.thinking,
+      defaults: { temperature: api.temperature, topP: api.topP, topK: api.topK, maxTemperature: api.maxTemperature },
+    },
+  };
+}
+
+/**
  * Apply a page's facts to model info: modalities, capability badges,
- * thinking levels, and consumption options.
+ * thinking levels, consumption options, embedding sizes and preview status.
  */
 function applyFacts(info: ModelInfo, facts: PageFacts): void {
   const caps = info.capabilities;
   const params = info.supportedParameters ?? new Set<ModelParameter>();
+  const google = info.providerOptions!.google as GoogleModelOptions;
   const set = (on: boolean | undefined, cap: ModelCapability) => {
     if (on === undefined) return;
     if (on) caps.add(cap);
     else caps.delete(cap);
   };
-  const kind = modelKind(info.id);
+  const kind = google.kind;
   const chatty = kind === 'chat' || kind === 'image';
   if (facts.inputs.length && chatty) {
     set(facts.inputs.some(i => i.includes('image')), 'vision');
@@ -356,6 +451,11 @@ function applyFacts(info: ModelInfo, facts: PageFacts): void {
   if (facts.outputs.length) {
     if (facts.outputs.some(o => o.includes('image'))) caps.add('image');
     if (facts.outputs.some(o => o.includes('audio'))) caps.add('audio');
+  }
+  if (kind === 'embedding' && facts.inputs.length) {
+    const multimodal = facts.inputs.some(i => i.includes('image'));
+    if (multimodal) caps.add('imageEmbedding').add('crossModalEmbedding');
+    google.embedding = { ...google.embedding, multimodal };
   }
   const badge = (name: string) => facts.badges.get(name);
   if (chatty) {
@@ -382,13 +482,19 @@ function applyFacts(info: ModelInfo, facts: PageFacts): void {
       if (!thinking.supported) {
         params.delete('reason');
         delete info.reasoningEfforts;
-      } else if (thinking.label && thinkingStyle(info.id) === 'level') {
-        const levels = reasoningEfforts(thinking.label.toLowerCase());
-        if (levels.length) info.reasoningEfforts = levels as ReasoningEffort[];
+        google.thinking = { style: 'none' };
+      } else {
+        params.add('reason');
+        const levels = thinking.label ? reasoningEfforts(thinking.label.toLowerCase()) : [];
+        if (levels.length) {
+          info.reasoningEfforts = levels as ReasoningEffort[];
+          // A page that lists levels documents a level model
+          google.thinking = { style: 'level' };
+        }
       }
     }
     const caching = badge('Context caching');
-    if (caching) info.metadata = { ...info.metadata, explicitCaching: caching.supported };
+    if (caching) google.explicitCaching = caching.supported && google.explicitCaching !== false;
     for (const [name, key] of [['Grounding with Google Search', 'googleSearch'], ['Code execution', 'codeExecution'], ['URL context', 'urlContext'], ['File search', 'fileSearch'], ['Grounding with Google Maps', 'googleMaps'], ['Computer use', 'computerUse']] as const) {
       const b = badge(name);
       if (b) info.metadata = { ...info.metadata, [key]: b.supported };
@@ -402,14 +508,17 @@ function applyFacts(info: ModelInfo, facts: PageFacts): void {
   }
   if (facts.consumption.has('Batch API')) info.metadata = { ...info.metadata, batch: facts.consumption.get('Batch API') };
   if (facts.preview) info.tier = 'experimental';
-  if (facts.dimensions?.length) info.metadata = { ...info.metadata, embeddingDimensions: { default: Math.max(...facts.dimensions), recommended: facts.dimensions } };
-  info.supportedParameters = params;
+  if (facts.dimensions?.length) {
+    const dimensions = { default: Math.max(...facts.dimensions), recommended: facts.dimensions };
+    google.embedding = { multimodal: false, ...google.embedding, dimensions };
+  }
+  info.supportedParameters = params.size ? params : undefined;
 }
 
 /**
  * Main scraper function.
  *
- * @param outputDir - Where the JSON goes
+ * @param outputDir - Where the raw API listing goes (data/, not committed)
  * @param options - The API key (default GEMINI_API_KEY / GOOGLE_API_KEY), concurrency, and the day prices apply on
  */
 export async function scrapeGoogle(
@@ -428,8 +537,8 @@ export async function scrapeGoogle(
     fetchMarkdown(`${DOCS}/pricing.md`),
     fetchMarkdown(`${DOCS}/deprecations.md`),
   ]);
-  const usable = listed.filter(m => isUsableModel(m as any));
-  console.log(`✓ ${listed.length} models listed, ${usable.length} @aeye can call`);
+  const usable = listed.filter(m => (m.supportedGenerationMethods ?? []).some(method => CALLABLE.includes(method)));
+  console.log(`✓ ${listed.length} models listed, ${usable.length} served on endpoints @aeye calls`);
   const sections = pricingSections(pricingPage ?? '');
   const retirements = shutdownDates(deprecations ?? '');
 
@@ -437,15 +546,17 @@ export async function scrapeGoogle(
   const missing: string[] = [];
   for (let i = 0; i < usable.length; i += concurrency) {
     await Promise.all(usable.slice(i, i + concurrency).map(async api => {
-      const info = toModelInfo(api as any, 'google');
-      const id = bareModelId(api.name);
+      const id = api.name.replace(/^models\//, '');
       const page = await fetchMarkdown(`${DOCS}/models/${id}.md`);
       // A page that exists has the model's id in its properties table
       const own = page && page.includes(`\`${id}\``) ? page : undefined;
-      if (own) applyFacts(info, parsePage(own));
+      const facts = own ? parsePage(own) : undefined;
+      const info = toInfo(api, facts);
+      if (facts) applyFacts(info, facts);
+      const kind = (info.providerOptions!.google as GoogleModelOptions).kind!;
       const section = (own && pagePricing(own)) || sections.get(id) || sections.get(id.replace(/-preview.*$/, '')) || '';
       if (section) {
-        const { pricing, extra } = parsePricing(section, modelKind(id), today);
+        const { pricing, extra } = parsePricing(section, kind, today);
         info.pricing = pricing;
         if (Object.keys(extra).length) info.metadata = { ...info.metadata, ...extra };
       } else {
@@ -459,11 +570,10 @@ export async function scrapeGoogle(
   }
   // Aliases and models the API routes to another are priced as their target
   for (const model of models) {
-    const target = ALIASES[model.id];
+    const target = aliasOf(model.id);
     const priced = target && models.find(m => m.id === target);
     if (priced && !Object.keys(model.pricing).length) {
       model.pricing = priced.pricing;
-      model.metadata = { ...model.metadata, aliasOf: target };
       missing.splice(missing.indexOf(model.id), 1);
     }
   }
@@ -472,9 +582,7 @@ export async function scrapeGoogle(
 
   await fs.mkdir(outputDir, { recursive: true });
   await fs.writeFile(path.join(outputDir, 'google-models.json'), JSON.stringify(listed, null, 2));
-  await writeModelJSON(models, path.join(outputDir, 'google-modelinfo.json'));
-  await writeModelTS(models, 'googleModels', path.join(__dirname, '../../src/models/google.ts'));
-  console.log('✓ Generated TypeScript file: src/models/google.ts\n');
+  await writeScraped('google', models);
 }
 
 // CLI execution

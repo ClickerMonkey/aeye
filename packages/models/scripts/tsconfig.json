@@ -6,11 +6,15 @@
     "noEmit": true,
     "baseUrl": "../../..",
     "paths": {
+      "@aeye/schema": ["./packages/schema/src"],
       "@aeye/core": ["./packages/core/src"],
       "@aeye/ai": ["./packages/ai/src"],
       "@aeye/openai": ["./packages/openai/src"],
       "@aeye/openrouter": ["./packages/openrouter/src"],
       "@aeye/replicate": ["./packages/replicate/src"],
+      "@aeye/google": ["./packages/google/src"],
+      "@aeye/aws": ["./packages/aws/src"],
+      "@aeye/anthropic": ["./packages/anthropic/src"],
       "@aeye/models": ["./packages/models/src"]
     }
   },

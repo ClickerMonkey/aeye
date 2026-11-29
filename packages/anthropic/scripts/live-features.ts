@@ -4,6 +4,7 @@
  * and streaming; a PDF and structured output; a cache write, then a read).
  */
 
+import { anthropicModels } from '../../models/src/models/anthropic';
 import { AI, type ModelInfo, type Request, type Response } from '@aeye/ai';
 import type { Chunk } from '@aeye/core';
 import { a } from '@aeye/schema';
@@ -99,9 +100,9 @@ async function drain(stream: AsyncGenerator<Chunk, Response>): Promise<{ chunks:
 const recordColor = { name: 'record_color', description: 'Records the main color of the image.', parameters: a.object({ color: a.enum(['red', 'green', 'blue', 'other']), confidence: a.number() }).bind(), strict: true };
 
 export async function runFeatures(only?: string[]): Promise<void> {
-  const provider = new AnthropicProvider({ retry: { maxRetries: 6 } });
+  const provider = new AnthropicProvider({ models: anthropicModels, retry: { maxRetries: 6 } });
   const listed = await provider.listModels();
-  await check('-', 'listModels (Models API merged with curated info)', async () => {
+  await check('-', 'listModels (Models API entries with config.models data)', async () => {
     assert(listed.length > 0, 'no models');
     return listed.map(m => ({ id: m.id, priced: !!m.pricing.text?.input, efforts: m.reasoningEfforts?.join('/'), temperature: m.supportedParameters?.has('temperature') }));
   });
@@ -256,7 +257,7 @@ export async function runFeatures(only?: string[]): Promise<void> {
     });
   }
 
-  const legacy = new AnthropicProvider({ apiVersion: '2023-06-01', retry: { maxRetries: 6 } });
+  const legacy = new AnthropicProvider({ models: anthropicModels, apiVersion: '2023-06-01', retry: { maxRetries: 6 } });
   const sonnet46 = (await legacy.listModels()).find(m => m.id === 'claude-sonnet-4-6');
   if (sonnet46) {
     await check(sonnet46.id, 'API version 2023-06-01: temperature sent and accepted', async () => {

@@ -1,0 +1,84 @@
+/**
+ * AWS Bedrock overrides, merged over `scraped/aws.json` by
+ * `npm run models:merge` (see overrides/types.ts for the layers).
+ *
+ * What `@aeye/aws` reads per model (`AWSModelOptions`) isn't in Bedrock's
+ * model cards: how reasoning is sent, whether Claude can turn thinking off
+ * or be forced to call a tool, and how an embedding model is called. Claude
+ * on Bedrock behaves as Claude does on Anthropic's API
+ * (docs/plans/anthropic-measured-2026-11.md), and its strict dialect is
+ * Anthropic's through Converse.
+ *
+ * - `rules`: one family rule per vendor whose new models arrive often and
+ *   behave like the newest of their line (Claude, OpenAI); justified in
+ *   docs/plans/model-driven-2026-11-29.md § Pattern rules.
+ * - `models`: every Claude, Nova and embedding model by exact id.
+ */
+
+import type { ModelPatch, ProviderOverrides } from './types';
+
+/** Claude that always thinks: `disabled` is a 400; most also reject a forced tool choice. */
+const alwaysThinks = (forcedToolChoice: boolean): ModelPatch => ({
+  providerOptions: { aws: { reasoning: 'claude-adaptive', thinkingOff: false, forcedToolChoice } },
+});
+
+/** Claude before 4.6: a thinking token budget, no adaptive thinking. */
+const budget: ModelPatch = { providerOptions: { aws: { reasoning: 'claude-budget' } } };
+
+/** Claude before 4.5: no strict tools or structured output. */
+const notStrict: ModelPatch = { capabilities: { remove: ['toolsStrict'] } };
+
+export const overrides: ProviderOverrides = {
+  provider: 'aws',
+  rules: [
+    {
+      match: '^anthropic\\.claude-',
+      why: 'Claude on Bedrock: the Anthropic strict dialect through Converse, strict tools (4.5 and later), adaptive thinking (4.6 and later); older models are corrected by id below',
+      over: true,
+      set: {
+        schema: { base: 'anthropic' },
+        capabilities: { add: ['toolsStrict'] },
+        providerOptions: { aws: { reasoning: 'claude-adaptive' } },
+      },
+    },
+    {
+      match: '^openai\\.',
+      why: 'OpenAI models on Bedrock take an OpenAI-style reasoning_effort; their cards list no efforts',
+      set: { providerOptions: { aws: { reasoning: 'effort' } } },
+    },
+  ],
+  models: {
+    // Claude that always thinks (Anthropic measured 2026-11-29: `disabled` 400s; forced tool choice 400s except on Fable 5)
+    'anthropic.claude-opus-5-5': alwaysThinks(false),
+    'anthropic.claude-sonnet-5-5': alwaysThinks(false),
+    'anthropic.claude-fable-5': alwaysThinks(true),
+    'anthropic.claude-fable-5-1': alwaysThinks(false),
+    'anthropic.claude-mythos-5-1': alwaysThinks(false),
+    // New in the 2026-11-29 scrape; as on the Claude API (measured there): always thinks, no forced tools
+    'anthropic.claude-fable-5-2': alwaysThinks(false),
+    'anthropic.claude-mythos-5-2': alwaysThinks(false),
+    // Claude 4.6 takes every effort but xhigh (added with Opus 4.7)
+    'anthropic.claude-opus-4-6-v1': { reasoningEfforts: ['low', 'medium', 'high', 'max'] },
+    'anthropic.claude-sonnet-4-6': { reasoningEfforts: ['low', 'medium', 'high', 'max'] },
+    // Claude 4.5: budgets, strict
+    'anthropic.claude-opus-4-5-20251101-v1:0': budget,
+    'anthropic.claude-sonnet-4-5-20250929-v1:0': budget,
+    'anthropic.claude-haiku-4-5-20251001-v1:0': budget,
+    // Claude 4 and 4.1: budgets, not strict
+    'anthropic.claude-opus-4-1-20250805-v1:0': { ...budget, ...notStrict },
+    'anthropic.claude-sonnet-4-20250514-v1:0': { ...budget, ...notStrict },
+    // Claude 3 Haiku: no thinking, not strict
+    'anthropic.claude-3-haiku-20240307-v1:0': { ...notStrict, providerOptions: { aws: { reasoning: 'none' } } },
+    // Nova 2 Lite reasons through reasoningConfig
+    'amazon.nova-2-lite-v1:0': { providerOptions: { aws: { reasoning: 'nova' } } },
+    // How each embedding model is called
+    'amazon.titan-embed-text-v1': { providerOptions: { aws: { embedding: 'titan-text' } } },
+    'amazon.titan-embed-text-v2:0': { providerOptions: { aws: { embedding: 'titan-text' } } },
+    'amazon.titan-embed-g1-text-02': { providerOptions: { aws: { embedding: 'titan-text' } } },
+    'amazon.titan-embed-image-v1': { capabilities: { add: ['imageEmbedding', 'crossModalEmbedding'] }, providerOptions: { aws: { embedding: 'titan-multimodal' } } },
+    'amazon.nova-2-multimodal-embeddings-v1:0': { capabilities: { add: ['imageEmbedding', 'crossModalEmbedding'] }, providerOptions: { aws: { embedding: 'nova-multimodal' } } },
+    'cohere.embed-english-v3': { capabilities: { add: ['imageEmbedding', 'crossModalEmbedding'] }, providerOptions: { aws: { embedding: 'cohere' } } },
+    'cohere.embed-multilingual-v3': { capabilities: { add: ['imageEmbedding', 'crossModalEmbedding'] }, providerOptions: { aws: { embedding: 'cohere' } } },
+    'cohere.embed-v4:0': { capabilities: { add: ['imageEmbedding', 'crossModalEmbedding'] }, providerOptions: { aws: { embedding: 'cohere' } } },
+  },
+};

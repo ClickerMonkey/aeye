@@ -240,7 +240,7 @@ function profileById(id: string): Profile {
 
 const DERIVED = new Map<string, Profile>();
 
-function definedEntries<T extends object>(o: T): Partial<T> | undefined {
+function definedEntries<T extends object>(o: { [K in keyof T]?: T[K] | undefined }): Partial<T> | undefined {
   const out: Record<string, unknown> = {};
   for (const [k, v] of Object.entries(o)) if (v !== undefined) out[k] = v;
   return Object.keys(out).length ? (out as Partial<T>) : undefined;

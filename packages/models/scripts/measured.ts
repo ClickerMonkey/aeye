@@ -59,7 +59,8 @@ export async function writeMeasured(provider: string, measurement: Measurement, 
   }
   const lineStart = text.lastIndexOf('\n', start) + 1;
   const indent = text.slice(lineStart, start);
-  const body = (stringify(merged, 2) ?? '{}').replace(/\n/g, `\n${indent}`);
+  // stringify indents nested lines for a model file; here they follow the block's own indent
+  const body = (stringify(merged, 2) ?? '{}').replace(/\n {2}/g, '\n').replace(/\n/g, `\n${indent}`);
   const block = `${START} written by \`npm run models:measured -- ${provider}\` from ${measurement.source}; don't edit by hand\n${indent}measured: ${body},\n${indent}`;
   await fs.writeFile(file, text.slice(0, start) + block + text.slice(end), 'utf-8');
   console.log(`✓ overrides/${provider}.ts: measured results for ${Object.keys(measurement.patches).length} models (${measurement.source})`);

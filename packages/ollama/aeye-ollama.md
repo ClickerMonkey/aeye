@@ -76,7 +76,8 @@ const { answers } = await ai.decide.get({
 
 `listModels()` reads `/api/tags`, then `/api/show` per model and `/api/version`:
 
-- Capabilities come from `/api/show`'s `capabilities` when listed: `completion` → `chat`, `streaming`, `json`; plus `embedding` (text only: Ollama's embed endpoints take no images, so no model gets `imageEmbedding` and an image input throws `ImageEmbeddingError`), `decision`, `vision`; `tools` and `reasoning` for chat models. A server that lists none: a model named in `decisionModels` (with or without `:latest`) is a decision model, every other one a chat model (tools from the template, reasoning from the template or name).
+- Capabilities come from `/api/show`'s `capabilities` when listed: `completion` → `chat`, `streaming`, `json`; plus `embedding` (text only: Ollama's embed endpoints take no images, so no model gets `imageEmbedding` and an image input throws `ImageEmbeddingError`), `decision`, `vision`; `tools` and `reasoning` for chat models. A server that lists none: a model named in `decisionModels` (with or without `:latest`) is a decision model, every other one a chat model (tools from the template, reasoning from a `<think>` in the template; never from the model's name).
+- Schemas: every listed model carries `schema: { base: 'ollama' }` (`OLLAMA_SCHEMA_DEFAULTS`, also the default for a model with no data): llama.cpp grammars through `format`, never strict. A `ModelInfo` with its own `schema` wins. Optional settings a model's `supportedParameters` don't list (temperature, penalties, seed, stop, reasoning…) are never sent.
 - `contextWindow` is the served window: the Modelfile's `num_ctx`, else `contextWindow`, else Ollama's default for the server's version (2048 before 0.6, 4096 after) held to `maxContextWindow`, never above the trained length.
 - Pricing is zero; tier is `efficient`.
 - Decision models carry `OLLAMA_SYSTEM_ONE_LIMITS`: `maxQuestions: 64` and `maxRequestBytes: 65536`.

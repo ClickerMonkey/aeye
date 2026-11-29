@@ -20,7 +20,7 @@ import { Tool } from '../tool';
 import { Prompt } from '../prompt';
 import type { Chunk, Context, Request, Response } from '../types';
 
-const OPENAI_STRICT_MODEL = { id: 'gpt-4o', provider: 'openai', capabilities: ['toolsStrict', 'structured'] };
+const OPENAI_STRICT_MODEL = { id: 'gpt-4o', provider: 'openai', schema: { base: 'openai' }, capabilities: ['toolsStrict', 'structured'] };
 
 type Args = { args: Record<string, string>; limit?: number };
 

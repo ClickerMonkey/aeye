@@ -1,4 +1,4 @@
-import { strictSupport } from '@aeye/models';
+import { models } from '@aeye/models';
 /**
  * Strict-mode support tests.
  *
@@ -44,27 +44,19 @@ describe('resolveStrictFormat', () => {
     expect(resolveStrictFormat({ id: 'gpt-3.5-turbo', provider: 'openai', strictFormat: 'none' })).toBeUndefined();
   });
 
-  it('falls back to provider name when it matches a family', () => {
-    expect(resolveStrictFormat({ id: 'gpt-4o', provider: 'openai' })).toBe('openai');
-    expect(resolveStrictFormat({ id: 'claude-opus-4', provider: 'anthropic' })).toBe('anthropic');
-    expect(resolveStrictFormat({ id: 'gemini-2.5-pro', provider: 'google' })).toBe('google');
+  it('reads the schema rules on the model', () => {
+    expect(resolveStrictFormat({ id: 'gpt-4o', provider: 'openai', schema: { base: 'openai' } })).toBe('openai');
+    expect(resolveStrictFormat({ id: 'anthropic/claude-opus-4.8', provider: 'openrouter', schema: { base: 'anthropic', limits: { requestProperties: 66 } } })).toBe('anthropic');
+    expect(resolveStrictFormat({ id: 'x', provider: 'p', schema: { tools: { dialect: 'google-strict', loose: 'google' } } })).toBe('google');
+    expect(resolveStrictFormat({ id: 'openai/gpt-oss-120b', provider: 'openrouter', schema: { base: 'lenient' } })).toBeUndefined();
   });
 
-  it('falls back to id prefix before / when provider does not match', () => {
-    expect(resolveStrictFormat({ id: 'openai/gpt-4o', provider: 'openrouter' })).toBe('openai');
-    expect(resolveStrictFormat({ id: 'anthropic/claude-opus-4', provider: 'openrouter' })).toBe('anthropic');
-    expect(resolveStrictFormat({ id: 'google/gemini-2.5', provider: 'openrouter' })).toBe('google');
-  });
-
-  it("strips a leading '~' from OpenRouter '-latest' alias ids before matching the prefix", () => {
-    expect(resolveStrictFormat({ id: '~anthropic/claude-sonnet-latest', provider: 'openrouter' })).toBe('anthropic');
-    expect(resolveStrictFormat({ id: '~google/gemini-flash-latest', provider: 'openrouter' })).toBe('google');
-    expect(resolveStrictFormat({ id: '~openai/gpt-latest', provider: 'openrouter' })).toBe('openai');
-  });
-
-  it('returns undefined when neither provider nor id prefix matches', () => {
+  it('never infers a family from the provider name or the id', () => {
+    expect(resolveStrictFormat({ id: 'gpt-4o', provider: 'openai' })).toBeUndefined();
+    expect(resolveStrictFormat({ id: 'claude-opus-4', provider: 'anthropic' })).toBeUndefined();
+    expect(resolveStrictFormat({ id: 'openai/gpt-4o', provider: 'openrouter' })).toBeUndefined();
+    expect(resolveStrictFormat({ id: '~anthropic/claude-sonnet-latest', provider: 'openrouter' })).toBeUndefined();
     expect(resolveStrictFormat({ id: 'anthropic.claude-opus-4', provider: 'aws' })).toBeUndefined();
-    expect(resolveStrictFormat({ id: 'gpt-4o', provider: 'replicate' })).toBeUndefined();
   });
 });
 
@@ -207,10 +199,11 @@ describe('Strict-mode capability handling', () => {
         family: 'cohere',
       });
 
-      // Direct provider name match.
-      expect(resolveStrictFormat({ id: 'command-r', provider: 'cohere' })).toBe('cohere');
-      // ID prefix match.
-      expect(resolveStrictFormat({ id: 'cohere/command-r', provider: 'openrouter' })).toBe('cohere');
+      // Named by the model's data, as a strictFormat or as its schema's dialects
+      expect(resolveStrictFormat({ id: 'command-r', provider: 'cohere', strictFormat: 'cohere' })).toBe('cohere');
+      expect(resolveStrictFormat({ id: 'cohere/command-r', provider: 'openrouter', schema: { tools: { dialect: 'cohere-strict' } } })).toBe('cohere');
+      // Never by its provider name or id prefix
+      expect(resolveStrictFormat({ id: 'cohere/command-r', provider: 'cohere' })).toBeUndefined();
     });
 
     it("auto-derives 'toolsStrict' from explicit custom strictFormat", async () => {
@@ -275,29 +268,31 @@ describe('Strict-mode capability handling', () => {
   });
 });
 
-describe('curated strictSupport table', () => {
-  const familyOf = (provider: string, id: string) =>
-    strictSupport.find(o => o.provider === provider && o.modelPattern?.test(id))?.overrides.strictFormat;
+describe('@aeye/models: strict support is data on each model', () => {
+  // What used to be the curated strictSupport table (modelPattern -> strictFormat) is now each model's own
+  // schema rules and 'toolsStrict' capability, generated from packages/models/overrides/*.ts.
+  const of = (provider: string, id: string) => {
+    const model = models.find(m => m.provider === provider && m.id === id);
+    if (!model) throw new Error(`${provider}/${id} is not in @aeye/models`);
+    return [resolveStrictFormat(model), model.capabilities.has('toolsStrict')];
+  };
 
   it.each([
-    ['openai', 'gpt-5.4-mini', 'openai'],
-    ['openai', 'gpt-6.1-sol', 'openai'],
-    ['openai', 'chat-latest', 'openai'],
-    ['openai', 'gpt-4.1-mini', 'openai'],
-    ['openai', 'gpt-3.5-turbo', undefined],
-    ['aws', 'us.anthropic.claude-sonnet-4-5-20250929-v1:0', 'anthropic'],
-    ['aws', 'anthropic.claude-opus-5-v1:0', 'anthropic'],
-    ['aws', 'anthropic.claude-opus-4-1-20250805-v1:0', undefined],
-    ['openrouter', 'anthropic/claude-opus-4.8', 'anthropic'],
-    ['openrouter', 'anthropic/claude-sonnet-5', 'anthropic'],
-    ['openrouter', '~anthropic/claude-sonnet-latest', 'anthropic'],
-    ['openrouter', 'anthropic/claude-sonnet-4', undefined],
-    ['openrouter', 'openai/gpt-6-luna', 'openai'],
-    ['openrouter', 'google/gemini-3.5-flash', 'google'],
-    ['openrouter', '~google/gemini-flash-latest', 'google'],
-    ['openrouter', 'x-ai/grok-4.3', 'xai'],
-    ['openrouter', 'meta-llama/llama-4-maverick', undefined],
-  ])('%s %s -> %s', (provider, id, family) => {
-    expect(familyOf(provider, id)).toBe(family);
+    ['openai', 'gpt-5.4-mini', 'openai', true],
+    ['openai', 'chat-latest', 'openai', true],
+    ['openai', 'gpt-4.1-mini', 'openai', true],
+    ['openai', 'gpt-audio', 'openai', false],
+    ['aws', 'anthropic.claude-sonnet-4-5-20250929-v1:0', 'anthropic', true],
+    ['aws', 'anthropic.claude-opus-5', 'anthropic', true],
+    ['aws', 'anthropic.claude-opus-4-1-20250805-v1:0', 'anthropic', false],
+    ['openrouter', 'anthropic/claude-opus-4.8', 'anthropic', true],
+    ['openrouter', '~anthropic/claude-sonnet-latest', 'anthropic', true],
+    ['openrouter', 'openai/gpt-5.4', 'openai', true],
+    ['openrouter', 'google/gemini-3.5-flash', 'google', true],
+    ['openrouter', 'x-ai/grok-4.3', 'xai', true],
+    ['openrouter', 'openai/gpt-oss-120b', undefined, false],
+    ['openrouter', 'meta-llama/llama-4-maverick', undefined, false],
+  ] as const)('%s %s -> %s (toolsStrict %s)', (provider, id, family, strict) => {
+    expect(of(provider, id)).toEqual([family, strict]);
   });
 });

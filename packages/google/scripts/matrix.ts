@@ -20,8 +20,13 @@ import { a, GOOGLE_OPENAPI, GOOGLE_STRICT, type Profile } from '@aeye/schema';
 import * as fs from 'fs';
 import * as path from 'path';
 import { fileURLToPath } from 'url';
-import { bareModelId, isUsableModel, modelKind } from '../src/models';
+import { bareModelId, googleOptions, isUsableModel } from '../src/models';
 import { googleModels } from '../../models/src/models/google';
+
+/** A model's data in @aeye/models (the catalog the probes are chosen and shaped by). */
+const infoOf = (id: string) => googleModels.find(m => m.id === bareModelId(id));
+/** A model's kind by its data (a model the catalog doesn't have is taken for chat). */
+const modelKind = (id: string) => googleOptions(infoOf(id)).kind ?? 'chat';
 
 const API = 'https://generativelanguage.googleapis.com/v1beta';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -333,7 +338,7 @@ function thinkingLow(model: string): Record<string, unknown> {
   const info = googleModels.find(m => m.id === model);
   const level = info?.reasoningEfforts?.find(e => e !== 'none');
   if (!info?.capabilities.has('reasoning') || !level) return {};
-  return /gemini-2/.test(model) ? { thinkingConfig: { thinkingBudget: 512 } } : { thinkingConfig: { thinkingLevel: level.toUpperCase() } };
+  return googleOptions(info).thinking?.style === 'budget' ? { thinkingConfig: { thinkingBudget: 512 } } : { thinkingConfig: { thinkingLevel: level.toUpperCase() } };
 }
 
 // ============================================================================
@@ -344,7 +349,7 @@ async function listChatModels(): Promise<string[]> {
   const response = await fetch(`${API}/models?pageSize=1000`, { headers: { 'x-goog-api-key': key! } });
   const json = await response.json() as { models: any[] };
   return json.models
-    .filter(m => isUsableModel(m) && ['chat', 'image'].includes(modelKind(m.name)) && (m.supportedGenerationMethods ?? []).includes('generateContent'))
+    .filter(m => isUsableModel(m) && !!infoOf(m.name) && ['chat', 'image'].includes(modelKind(m.name)) && (m.supportedGenerationMethods ?? []).includes('generateContent'))
     .map(m => bareModelId(m.name));
 }
 
@@ -354,7 +359,7 @@ async function listChatModels(): Promise<string[]> {
 async function listMediaModels(): Promise<string[]> {
   const response = await fetch(`${API}/models?pageSize=1000`, { headers: { 'x-goog-api-key': key! } });
   const json = await response.json() as { models: any[] };
-  return json.models.filter(m => isUsableModel(m) && ['image', 'tts', 'embedding'].includes(modelKind(m.name))).map(m => bareModelId(m.name));
+  return json.models.filter(m => isUsableModel(m) && !!infoOf(m.name) && ['image', 'tts', 'embedding'].includes(modelKind(m.name))).map(m => bareModelId(m.name));
 }
 
 /**
@@ -364,7 +369,7 @@ async function listMediaModels(): Promise<string[]> {
 async function mediaProbe(model: string): Promise<Record<string, unknown>> {
   const kind = modelKind(model);
   if (kind === 'image') {
-    const imageConfig = /gemini-2/.test(model) ? { aspectRatio: '1:1' } : { aspectRatio: '1:1', imageSize: '1K' };
+    const imageConfig = googleOptions(infoOf(model)).image?.sizes.includes('1K') ? { aspectRatio: '1:1', imageSize: '1K' } : { aspectRatio: '1:1' };
     const result = await post(model, 'generateContent', { ...say('A flat blue circle icon on white.'), generationConfig: { responseModalities: ['IMAGE'], imageConfig } });
     if (result.status !== 200) return { accepted: `${result.status} ${short(result.message)}` };
     const parts = result.body.candidates?.[0]?.content?.parts ?? [];
@@ -372,7 +377,7 @@ async function mediaProbe(model: string): Promise<Record<string, unknown>> {
     return { accepted: true, imageConfig, mimeType: image?.mimeType, imageTokens: result.body.usageMetadata?.candidatesTokensDetails?.find((d: any) => d.modality === 'IMAGE')?.tokenCount, thoughtImages: parts.filter((p: any) => p.inlineData && p.thought).length };
   }
   if (kind === 'tts') {
-    const modern = /3\.8/.test(model);
+    const modern = googleOptions(infoOf(model)).speech?.style === 'metadata';
     const result = await post(model, 'generateContent', {
       contents: [{ role: 'user', parts: [{ text: 'Hello there.', ...(modern ? { speechMetadata: { style: 'cheerful' } } : {}) }] }],
       generationConfig: { responseModalities: ['AUDIO'], speechConfig: { voiceConfig: modern ? { voice: 'Kore' } : { prebuiltVoiceConfig: { voiceName: 'Kore' } } } },
@@ -381,7 +386,7 @@ async function mediaProbe(model: string): Promise<Record<string, unknown>> {
     const audio = result.body.candidates?.[0]?.content?.parts?.find((p: any) => p.inlineData)?.inlineData;
     return { accepted: true, speechMetadata: modern, mimeType: audio?.mimeType, bytes: audio?.data ? Math.floor(audio.data.length * 3 / 4) : 0 };
   }
-  const multimodal = !/embedding-0/.test(model);
+  const multimodal = !!googleOptions(infoOf(model)).embedding?.multimodal;
   const result = await post(model, 'batchEmbedContents', {
     requests: [
       { model: `models/${model}`, content: { parts: [{ text: 'hello world' }] }, outputDimensionality: 256, ...(multimodal ? {} : { taskType: 'SEMANTIC_SIMILARITY' }) },

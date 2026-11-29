@@ -4,7 +4,7 @@
  */
 
 import { AI, type AIContextAny, type EmbeddingRequest } from '@aeye/ai';
-import { replicateTransformers } from '@aeye/models';
+import { replicateModels, replicateTransformers } from '@aeye/models';
 import { convertReplicateModel, ReplicateProvider, type ReplicateModel } from '../replicate';
 
 const mockRun = jest.fn();
@@ -30,10 +30,15 @@ describe('image embedding capabilities', () => {
     run_count: 10, cover_image_url: null, default_example: null, latest_version: null,
   });
 
-  it('flags CLIP-like embedders as embedding images in the text space', () => {
-    expect([...convertReplicateModel(model('clip-embeddings', 'CLIP embeddings')).capabilities])
-      .toEqual(expect.arrayContaining(['embedding', 'imageEmbedding', 'crossModalEmbedding']));
-    expect(convertReplicateModel(model('bge-embed', 'text embedding model')).capabilities.has('imageEmbedding')).toBe(false);
+  it('reads capabilities from the collection a model is listed under, never its name', () => {
+    expect([...convertReplicateModel(model('anything', 'x'), 'text-to-image').capabilities]).toEqual(['image']);
+    expect([...convertReplicateModel(model('whisper', 'x'), 'speech-to-text').capabilities]).toEqual(['hearing']);
+    expect([...convertReplicateModel(model('clip-embeddings', 'CLIP embeddings')).capabilities]).toEqual([]);
+  });
+
+  it('CLIP-like embedders embed images in the text space, by their @aeye/models data', () => {
+    const clip = replicateModels.find(m => m.id === 'krthr/clip-embeddings');
+    expect([...(clip?.capabilities ?? [])]).toEqual(expect.arrayContaining(['embedding', 'imageEmbedding', 'crossModalEmbedding']));
   });
 });
 

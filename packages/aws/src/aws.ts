@@ -16,7 +16,7 @@ import type {
   ModelInfo,
   Provider
 } from '@aeye/ai';
-import { embeddingInputs, isEmbeddingImage, isModelInfo } from '@aeye/ai';
+import { embeddingInputs, isEmbeddingImage, isModelInfo, supportedRequest } from '@aeye/ai';
 import {
   Chunk,
   deliverSchema,
@@ -57,9 +57,9 @@ import {
   ToolChoice as BedrockToolChoice,
 } from '@aws-sdk/client-bedrock-runtime';
 import { convertAWSModel } from './common';
-import { awsEmbeddingCalls, parseAWSEmbeddings } from './embeddings';
+import { awsEmbeddingCalls, awsEmbeddingFamily, parseAWSEmbeddings } from './embeddings';
+import { AWS_SCHEMA_DEFAULTS, awsModelOptions } from './models';
 import {
-  ALWAYS_THINKING_CLAUDE,
   BEDROCK_PROVIDER,
   contentBlockChunk,
   endChunk,
@@ -480,13 +480,17 @@ export class AWSBedrockProvider implements Provider<AWSBedrockConfig> {
     // The request's schemas, planned for the model as the OpenAI provider
     // plans them: strict slots, Anthropic's request totals, prompt text for
     // an output Converse can't take.
-    const planned = await prepareRequest(request, info ?? { id: model.id, provider: this.name }, { speaks: this.supportedStrictFamilies });
+    // Only what the model takes goes on the wire (its supportedParameters); a model without schema data is planned lenient,
+    // and Converse takes no structured output without strict, so non-strict output goes as prompt text.
+    const options = awsModelOptions(info);
+    request = supportedRequest(request, info).request;
+    const planned = await prepareRequest(request, info ?? { id: model.id, provider: this.name }, { speaks: this.supportedStrictFamilies, defaults: AWS_SCHEMA_DEFAULTS, nonStrictOutput: false });
     // Bedrock can't limit which tools a model calls, so only the allowed ones are sent
     const allowed = withAllowedTools(planned);
-    // Claude that always thinks can't be forced to call a tool, so it's
+    // A model that rejects a forced tool choice (Claude that always thinks) is
     // offered only the forced tools instead
     const choice = allowed.toolChoice;
-    const offered = ALWAYS_THINKING_CLAUDE.test(modelId) && forcesTool(choice)
+    const offered = !options.forcedToolChoice && forcesTool(choice)
       ? withAllowedTools({ ...allowed, toolChoice: { allowed: typeof choice === 'object' && 'tool' in choice ? [choice.tool] : (allowed.tools ?? []).map(tool => tool.name) } })
       : allowed;
     const toolConfig = this.convertToolsToConverse(offered);
@@ -494,7 +498,7 @@ export class AWSBedrockProvider implements Provider<AWSBedrockConfig> {
     // A schema Converse can't take natively (not strict) goes in the prompt
     const sent = typeof planned.responseFormat === 'object' && !textFormat ? deliverSchema(planned, 'prompt') : planned;
     const maxTokens = request.maxTokens ?? (info ?? model).maxOutputTokens;
-    const reasoning = toReasoningRequest(modelId, request.reason, info?.reasoningEfforts, maxTokens, forcesTool(offered.toolChoice));
+    const reasoning = toReasoningRequest(options, request.reason, info?.reasoningEfforts, maxTokens, forcesTool(offered.toolChoice));
     const fields = reasoning.fields || request.extra ? { ...reasoning.fields, ...request.extra } : undefined;
     const messages = await this.convertMessagesToConverse(sent);
     const system = await toSystemBlocks(sent.messages);
@@ -798,7 +802,9 @@ export class AWSBedrockProvider implements Provider<AWSBedrockConfig> {
     }
 
     const inputs = embeddingInputs(request);
-    const calls = await awsEmbeddingCalls(model.id, inputs, request);
+    // How the model embeds comes from its data (providerOptions.aws.embedding)
+    const family = awsEmbeddingFamily(pickAwsModelInfo(model, ctx));
+    const calls = await awsEmbeddingCalls(family, inputs, request, model.id);
 
     try {
       const embeddings: EmbeddingResponse['embeddings'] = [];
@@ -814,7 +820,7 @@ export class AWSBedrockProvider implements Provider<AWSBedrockConfig> {
         await effectiveConfig.hooks?.embed?.beforeRequest?.(request, command, ctx);
 
         const response = await this.bedrockRuntimeClient.send(command);
-        const parsed = parseAWSEmbeddings(model.id, JSON.parse(new TextDecoder().decode(response.body)));
+        const parsed = parseAWSEmbeddings(family, JSON.parse(new TextDecoder().decode(response.body)));
         if (parsed.vectors.length !== call.indices.length) {
           throw new AWSError(`Expected ${call.indices.length} embeddings from ${model.id}, got ${parsed.vectors.length}`);
         }

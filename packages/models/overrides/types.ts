@@ -53,6 +53,12 @@ export interface ProviderOverrides {
   /** The provider name the generated models carry (`ModelInfo.provider`). */
   readonly provider: string;
   readonly defaults?: ModelPatch;
+  /**
+   * Models the scrape lists that `@aeye` can't call (live, music, video and
+   * agent models served on the same endpoints): a regex source matched
+   * against the id, with why. They are left out of the generated catalog.
+   */
+  readonly exclude?: readonly { readonly match: string; readonly why: string }[];
   readonly rules?: readonly PatternRule[];
   readonly models?: Readonly<Record<string, ModelPatch>>;
   readonly measured?: Readonly<Record<string, ModelPatch>>;

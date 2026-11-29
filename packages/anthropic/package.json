@@ -27,9 +27,10 @@
     "test:watch": "jest --watch",
     "clean": "rimraf dist tsconfig.tsbuildinfo",
     "typecheck": "tsc --noEmit",
-    "live:matrix": "tsx scripts/live-matrix.ts",
+    "live:matrix": "tsx scripts/live-matrix.ts && npm run live:measured",
     "live:report": "tsx scripts/live-report.ts ../../docs/plans/anthropic-measured-2026-11.md",
-    "live:models": "tsx scripts/list-models.ts"
+    "live:models": "tsx scripts/list-models.ts",
+    "live:measured": "npm run models:measured -w @aeye/models -- anthropic"
   },
   "keywords": [
     "ai",

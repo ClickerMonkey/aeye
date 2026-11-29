@@ -60,8 +60,13 @@ describe('Ollama native API', () => {
     expect(servedWindow({ parameters: 'num_ctx 99999', model_info: { 'x.context_length': 4_000 } }, 2_048)).toBe(4_000);
     expect(takesTools(QWEN)).toBe(true);
     expect(takesTools(R1)).toBe(false);
-    expect(reasons('deepseek-r1:7b', R1)).toBe(true);
-    expect(reasons('qwen2.5:3b', QWEN)).toBe(false);
+    // R1's old server lists no abilities and its template has no <think>: its name doesn't make it a reasoner
+    expect(reasons(R1)).toBe(false);
+    expect(reasons({ ...R1, capabilities: ['completion', 'thinking'] })).toBe(true);
+    expect(reasons({ template: '<think>{{ .Thinking }}</think>' })).toBe(true);
+    expect(reasons(QWEN)).toBe(false);
+    // Never from the name: a server that lists no capabilities and no <think> template doesn't reason
+    expect(reasons({ template: '{{ .Prompt }}' })).toBe(false);
     expect(new OllamaApi('http://x:1/').baseURL).toBe('http://x:1');
   });
 
@@ -92,7 +97,10 @@ describe('OllamaProvider', () => {
     expect(byId['qwen2.5:3b']).toMatchObject({ provider: 'ollama', contextWindow: 8_192, metadata: { family: 'qwen2', size: '3B' } });
     expect([...byId['qwen2.5:3b']!.capabilities]).toEqual(['chat', 'streaming', 'json', 'tools']);
     expect(byId['deepseek-r1:7b']).toMatchObject({ contextWindow: 2_048 });
-    expect(byId['deepseek-r1:7b']!.capabilities.has('reasoning')).toBe(true);
+    // Its server lists no abilities and its template renders no <think>: the name alone says nothing
+    expect(byId['deepseek-r1:7b']!.capabilities.has('reasoning')).toBe(false);
+    // Every listed model carries Ollama's schema rules as data
+    expect(byId['qwen2.5:3b']!.schema).toEqual({ base: 'ollama' });
     expect(byId['nimble']).toMatchObject({ maxQuestions: 64, maxRequestBytes: 65_536, contextWindow: 2_048 });
     expect(byId['tev']).toMatchObject(OLLAMA_SYSTEM_ONE_LIMITS);
     expect(byId['qwen2.5:3b']).not.toHaveProperty('maxQuestions');

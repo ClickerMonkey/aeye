@@ -15,12 +15,11 @@ import {
   ImageEmbeddingError,
   isEmbeddingImage,
   type ModelCapability,
+  type ModelInfo,
 } from '@aeye/ai';
+import { awsModelOptions, type AWSEmbeddingFamily } from './models';
 
-/**
- * How a Bedrock embedding model is called.
- */
-export type AWSEmbeddingFamily = 'titan-text' | 'titan-multimodal' | 'nova-multimodal' | 'cohere';
+export type { AWSEmbeddingFamily } from './models';
 
 /**
  * Most texts one Cohere Embed call takes.
@@ -28,24 +27,18 @@ export type AWSEmbeddingFamily = 'titan-text' | 'titan-multimodal' | 'nova-multi
 export const COHERE_EMBED_BATCH = 96;
 
 /**
- * The embedding family of a Bedrock model id (with or without a region
- * prefix), or undefined for a model that does not embed.
+ * The embedding family of a model, from its data
+ * (`providerOptions.aws.embedding`; Titan Text when it has none).
  */
-export function awsEmbeddingFamily(modelId: string): AWSEmbeddingFamily | undefined {
-  if (modelId.includes('titan-embed-image')) return 'titan-multimodal';
-  if (modelId.includes('titan-embed')) return 'titan-text';
-  if (modelId.includes('nova') && modelId.includes('embed')) return 'nova-multimodal';
-  if (modelId.includes('cohere.embed')) return 'cohere';
-  return undefined;
+export function awsEmbeddingFamily(model: Pick<ModelInfo, 'providerOptions'> | undefined): AWSEmbeddingFamily {
+  return awsModelOptions(model).embedding;
 }
 
 /**
- * The embedding capabilities of a Bedrock model. Every Bedrock family that
- * embeds images puts them in the space of its texts.
+ * The embedding capabilities of a family. Every Bedrock family that embeds
+ * images puts them in the space of its texts.
  */
-export function awsEmbeddingCapabilities(modelId: string): ModelCapability[] {
-  const family = awsEmbeddingFamily(modelId);
-  if (!family) return [];
+export function awsEmbeddingCapabilities(family: AWSEmbeddingFamily): ModelCapability[] {
   return family === 'titan-text' ? ['embedding'] : ['embedding', 'imageEmbedding', 'crossModalEmbedding'];
 }
 
@@ -66,11 +59,11 @@ export interface AWSEmbeddingCall {
  * @throws {ImageEmbeddingError} When the model embeds text only and an input is an image
  */
 export async function awsEmbeddingCalls(
-  modelId: string,
+  family: AWSEmbeddingFamily,
   inputs: EmbeddingInput[],
   request: Pick<EmbeddingRequest, 'dimensions' | 'extra'> = {},
+  modelId: string = family,
 ): Promise<AWSEmbeddingCall[]> {
-  const family = awsEmbeddingFamily(modelId) ?? 'titan-text';
   const { dimensions, extra } = request;
 
   if (family === 'titan-text' && inputs.some(isEmbeddingImage)) {
@@ -139,8 +132,8 @@ async function cohereCalls(inputs: EmbeddingInput[], dimensions: number | undefi
  * The vectors of an InvokeModel embedding response, in the order of the
  * call's inputs, and the text tokens it reports.
  */
-export function parseAWSEmbeddings(modelId: string, body: any): { vectors: number[][]; tokens?: number } {
-  switch (awsEmbeddingFamily(modelId) ?? 'titan-text') {
+export function parseAWSEmbeddings(family: AWSEmbeddingFamily, body: any): { vectors: number[][]; tokens?: number } {
+  switch (family) {
     case 'cohere': {
       const embeddings = Array.isArray(body.embeddings) ? body.embeddings : body.embeddings?.float;
       return { vectors: embeddings ?? [] };

@@ -11,7 +11,7 @@ import { buildFieldsSchema, TypeNameModule, type TypesContext } from '../type';
 import { ChartConfigSchema } from '../artist';
 import type { TypeDefinition } from '../../schemas';
 
-const STRICT = { id: 'gpt-4o', provider: 'openai', capabilities: ['toolsStrict'] };
+const STRICT = { id: 'gpt-4o', provider: 'openai', schema: { base: 'openai' }, capabilities: ['toolsStrict'] };
 
 const types: TypeDefinition[] = [
   {

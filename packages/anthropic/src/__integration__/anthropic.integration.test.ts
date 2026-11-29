@@ -9,6 +9,7 @@ import { AI, type ModelInfo, type Request } from '@aeye/ai';
 import type { Chunk, Response } from '@aeye/core';
 import { a } from '@aeye/schema';
 import { AnthropicProvider } from '../anthropic';
+import { anthropicModels } from '../../../models/src/models/anthropic';
 import { getAPIKey, skipIfNoAPIKey } from './setup';
 
 const describeIntegration = skipIfNoAPIKey();
@@ -29,13 +30,14 @@ describeIntegration('Anthropic Integration', () => {
   const model = (id: string) => models.find(m => m.id === id)!;
 
   beforeAll(async () => {
-    provider = new AnthropicProvider({ apiKey: getAPIKey() });
+    // Prices and what each model takes come from @aeye/models
+    provider = new AnthropicProvider({ apiKey: getAPIKey(), models: anthropicModels });
     models = await provider.listModels();
   }, 30000);
 
   it('lists models with prices and limits', () => {
     for (const id of MODELS) {
-      expect(model(id)).toMatchObject({ provider: 'anthropic', strictFormat: 'anthropic' });
+      expect(model(id)).toMatchObject({ provider: 'anthropic', schema: { base: 'anthropic' } });
       expect(model(id).pricing.text?.input).toBeGreaterThan(0);
       expect(model(id).contextWindow).toBeGreaterThan(0);
     }
