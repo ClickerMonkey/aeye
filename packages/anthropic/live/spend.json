@@ -27,7 +27,49 @@
    "models": 1,
    "calls": 16,
    "dollars": 0.007
+  },
+  {
+   "at": "2026-11-29T12:05:04.579Z",
+   "part": "schemas",
+   "models": 15,
+   "calls": 240,
+   "dollars": 4.0991
+  },
+  {
+   "at": "2026-11-29T12:08:33.320Z",
+   "part": "schemas",
+   "models": 7,
+   "calls": 112,
+   "dollars": 1.85
+  },
+  {
+   "at": "2026-11-29T12:14:04.958Z",
+   "part": "features",
+   "models": 1,
+   "calls": 40,
+   "dollars": 0.3696
+  },
+  {
+   "at": "2026-11-29T12:19:56.811Z",
+   "part": "features",
+   "models": 1,
+   "calls": 40,
+   "dollars": 0.3687
+  },
+  {
+   "at": "2026-11-29T12:41:27.165Z",
+   "part": "schemas",
+   "models": 15,
+   "calls": 255,
+   "dollars": 5.027
+  },
+  {
+   "at": "2026-11-29T12:44:53.685Z",
+   "part": "features",
+   "models": 1,
+   "calls": 41,
+   "dollars": 0.3693
   }
  ],
- "total": 4.3501
+ "total": 16.4338
 }

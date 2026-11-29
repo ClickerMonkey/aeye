@@ -67,7 +67,8 @@ async function main() {
       }
     }
   }
-  save('limits', { measured: new Date().toISOString(), results });
+  const out = args.includes('--out') ? args[args.indexOf('--out') + 1] : 'limits';
+  save(out, { measured: new Date().toISOString(), results });
   console.log(`spent $${spend.total.toFixed(4)}`);
 }
 

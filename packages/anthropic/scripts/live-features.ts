@@ -290,6 +290,16 @@ export async function runFeatures(only?: string[]): Promise<void> {
   // Batches: two tiny requests, polled until done (up to 20 minutes)
   const haiku = listed.find(m => m.id === 'claude-haiku-5-5');
   if (haiku) {
+    await check(haiku.id, 'MCP server (DeepWiki, public) as a hosted tool', async () => {
+      const response = await provider.createExecutor()({
+        messages: [{ role: 'user', content: 'Use the DeepWiki tools to tell me, in one sentence, what the GitHub repository facebook/react is.' }],
+        hostedTools: [{ type: 'mcp', label: 'deepwiki', url: 'https://mcp.deepwiki.com/mcp' }],
+        maxTokens: 4000,
+      }, {}, { model: haiku });
+      track(response);
+      assert(/react/i.test(response.content), response.content);
+      return response.content.slice(0, 160);
+    });
     await check(haiku.id, 'message batch: submit, poll, results in order at half price', async () => {
       const job = await provider.submitBatch!([
         { messages: [{ role: 'user', content: 'Say ONE.' }], maxTokens: 300, model: haiku },

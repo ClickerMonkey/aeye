@@ -10,7 +10,7 @@ import { describe, expect, it } from 'vitest';
 import { createRegistry } from '../../../bench/legacy-gin';
 import {
   a, ANTHROPIC_STRICT, fromGin, ginNamedTypes, GOOGLE_OPENAPI, GOOGLE_STRICT, LENIENT, MINIMAL, ModelProfile, OPENAI_STRICT,
-  schemaHelpers, XAI_STRICT, type AnySchema, type GinRegistryLike, type GinTypeDef, type Rendered,
+  schemaHelpers, XAI_STRICT, type AnySchema, type Profile, type GinRegistryLike, type GinTypeDef, type Rendered,
 } from '../../index';
 import { clone, MODEL_PROFILES, profileProblems, validate, unexplained } from './_check';
 import {
@@ -324,7 +324,9 @@ describe('request budgets', () => {
 
   it('Anthropic strict: past 24 optionals the extra tools are written with nulls', () => {
     const many = Array.from({ length: 8 }, (_, i) => ({ kind: 'tool' as const, name: `fetch_${i}`, schema: FetchArgs }));
-    const req = ModelProfile.of(ANTHROPIC_STRICT).request([{ kind: 'tool', name: 'save_task', schema: Task }, ...many]);
+    // Without the request's grammar ceiling (54 properties), which 9 tools would pass before their optionals do
+    const optionalsOnly: Profile = { ...ANTHROPIC_STRICT, request: { ...ANTHROPIC_STRICT.request, totals: { maxOptional: 24, maxUnions: 16 } } };
+    const req = ModelProfile.of(optionalsOnly).request([{ kind: 'tool', name: 'save_task', schema: Task }, ...many]);
     const adjusted = req.entries.filter((e) => e.adjustments.some((x) => x.kind === 'optional-as-null'));
     expect(adjusted.length).toBeGreaterThan(0);
     expect(adjusted[0]!.reasons.join(' ')).toMatch(/optional/);

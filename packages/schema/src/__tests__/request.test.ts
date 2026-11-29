@@ -125,32 +125,32 @@ describe('Anthropic: the grammar ceilings measured live (2026-11-29, packages/an
     expect(claude.output.id).toBe('anthropic-strict-output');
   });
 
-  it('a strict tool takes 36 properties in one object; past it ("Schema is too complex" at 39) it goes non-strict', () => {
-    expect(claude.request([tool('ok', strings(36))]).get('ok').strict).toBe(true);
+  it('a strict tool takes 34 properties in one object; past it ("Schema is too complex" at 36 on Claude 4.6, 39 on 4.7+) it goes non-strict', () => {
+    expect(claude.request([tool('ok', strings(34))]).get('ok').strict).toBe(true);
     const big = claude.request([tool('big', strings(40))]).get('big');
     expect(big.strict).toBe(false);
-    expect(big.reasons).toContain('"big": 40 properties in one object (limit 36)');
+    expect(big.reasons).toContain('"big": 40 properties in one object (limit 34)');
   });
 
-  it('a strict tool takes 64 properties in all ("The compiled grammar is too large" at about 66)', () => {
+  it('a request takes 54 properties in all ("The compiled grammar is too large" at about 56 on Claude 4.6, 66 on 4.7+)', () => {
     const nested = (n: number) => a.object(Object.fromEntries(Array.from({ length: n }, (_, i) => [`n${i}`, a.object({ a: a.string(), b: a.string(), c: a.string() })])));
-    expect(claude.request([tool('ok', nested(16))]).get('ok').strict).toBe(true);
+    expect(claude.request([tool('ok', nested(13))]).get('ok').adjustments).toEqual([]);
     // Past it, the deeper levels go as JSON text and the tool stays strict
-    const big = claude.request([tool('big', nested(17))]).get('big');
+    const big = claude.request([tool('big', nested(14))]).get('big');
     expect(big.strict).toBe(true);
     expect(big.adjustments).toEqual([{ kind: 'depth-limited', maxDepth: 1 }]);
-    expect(big.measure.properties).toBeLessThanOrEqual(64);
+    expect(big.measure.properties).toBeLessThanOrEqual(54);
   });
 
-  it('the grammar is the whole request\'s: 6 strict tools of 10 properties fit, a 7th goes non-strict', () => {
-    const req = claude.request(Array.from({ length: 7 }, (_, i) => tool(`t${i}`, strings(10), i === 6 ? 1 : 2)));
-    expect(req.entries.filter((e) => e.strict).map((e) => e.name)).toEqual(['t0', 't1', 't2', 't3', 't4', 't5']);
-    expect(req.get('t6').strict).toBe(false);
+  it('the grammar is the whole request\'s: 5 strict tools of 10 properties fit, a 6th goes non-strict', () => {
+    const req = claude.request(Array.from({ length: 6 }, (_, i) => tool(`t${i}`, strings(10), i === 5 ? 1 : 2)));
+    expect(req.entries.filter((e) => e.strict).map((e) => e.name)).toEqual(['t0', 't1', 't2', 't3', 't4']);
+    expect(req.get('t5').strict).toBe(false);
   });
 
-  it('structured output takes one object of 60 properties, but only 12 optional ones in an object', () => {
-    expect(claude.request([{ kind: 'output', schema: strings(60) }]).get('output').delivery).toBe('structured');
-    expect(claude.request([{ kind: 'output', schema: strings(72) }]).get('output').delivery).toBe('prompt');
+  it('structured output takes one object of 54 properties, but only 12 optional ones in an object', () => {
+    expect(claude.request([{ kind: 'output', schema: strings(54) }]).get('output').delivery).toBe('structured');
+    expect(claude.request([{ kind: 'output', schema: strings(60) }]).get('output').delivery).toBe('prompt');
     expect(claude.request([{ kind: 'output', schema: optionals(12) }]).get('output').delivery).toBe('structured');
     const over = claude.request([{ kind: 'output', schema: optionals(13) }]).get('output');
     expect(over.strict).toBe(true);

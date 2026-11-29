@@ -1,0 +1,613 @@
+{
+ "measured": "2026-11-29T12:44:53.684Z",
+ "results": [
+  {
+   "model": "-",
+   "feature": "listModels (Models API merged with curated info)",
+   "ok": true,
+   "detail": [
+    {
+     "id": "claude-fable-5-2",
+     "priced": true,
+     "efforts": "low/medium/high/xhigh/max",
+     "temperature": false
+    },
+    {
+     "id": "claude-haiku-5-5",
+     "priced": true,
+     "efforts": "low/medium/high/xhigh/max",
+     "temperature": false
+    },
+    {
+     "id": "claude-sonnet-5-5",
+     "priced": true,
+     "efforts": "low/medium/high/xhigh/max",
+     "temperature": false
+    },
+    {
+     "id": "claude-opus-5-5",
+     "priced": true,
+     "efforts": "low/medium/high/xhigh/max",
+     "temperature": false
+    },
+    {
+     "id": "claude-fable-5-1",
+     "priced": true,
+     "efforts": "low/medium/high/xhigh/max",
+     "temperature": false
+    },
+    {
+     "id": "claude-opus-5",
+     "priced": true,
+     "efforts": "low/medium/high/xhigh/max",
+     "temperature": false
+    },
+    {
+     "id": "claude-sonnet-5",
+     "priced": true,
+     "efforts": "low/medium/high/xhigh/max",
+     "temperature": false
+    },
+    {
+     "id": "claude-fable-5",
+     "priced": true,
+     "efforts": "low/medium/high/xhigh/max",
+     "temperature": false
+    },
+    {
+     "id": "claude-opus-4-8",
+     "priced": true,
+     "efforts": "low/medium/high/xhigh/max",
+     "temperature": false
+    },
+    {
+     "id": "claude-opus-4-7",
+     "priced": true,
+     "efforts": "low/medium/high/xhigh/max",
+     "temperature": false
+    },
+    {
+     "id": "claude-sonnet-4-6",
+     "priced": true,
+     "efforts": "low/medium/high/max",
+     "temperature": false
+    },
+    {
+     "id": "claude-opus-4-6",
+     "priced": true,
+     "efforts": "low/medium/high/max",
+     "temperature": false
+    },
+    {
+     "id": "claude-opus-4-5-20251101",
+     "priced": true,
+     "efforts": "low/medium/high",
+     "temperature": false
+    },
+    {
+     "id": "claude-haiku-4-5-20251001",
+     "priced": true,
+     "temperature": false
+    },
+    {
+     "id": "claude-sonnet-4-5-20250929",
+     "priced": true,
+     "temperature": false
+    }
+   ]
+  },
+  {
+   "model": "-",
+   "feature": "checkHealth",
+   "ok": true
+  },
+  {
+   "model": "claude-haiku-4-5-20251001",
+   "feature": "stream: vision + strict tool + thinking, then tool result with thinking replayed",
+   "ok": true,
+   "detail": {
+    "call": "{\"color\": \"red\", \"confidence\": 0.99}",
+    "streamedChunks": 45,
+    "thinking": true,
+    "usage": {
+     "text": {
+      "input": 651,
+      "output": 75
+     },
+     "reasoning": {
+      "output": 94
+     },
+     "cost": 0.001496
+    },
+    "followUp": "The main color of this image is **red**. I've recorded it with a confidence leve",
+    "followUpFinish": "stop"
+   }
+  },
+  {
+   "model": "claude-haiku-4-5-20251001",
+   "feature": "PDF document + structured output (+ token count)",
+   "ok": true,
+   "detail": {
+    "counted": 1774,
+    "output": {
+     "code": "4417",
+     "pages": 1
+    },
+    "input": 1774
+   }
+  },
+  {
+   "model": "claude-haiku-4-5-20251001",
+   "feature": "prompt caching: write then read (cache_control on a breakpoint)",
+   "ok": true,
+   "detail": {
+    "first": {
+     "text": {
+      "input": 23,
+      "output": 5,
+      "cacheWrite": 14264
+     },
+     "cost": 0.017878
+    },
+    "second": {
+     "text": {
+      "input": 23,
+      "output": 5,
+      "cached": 14264
+     },
+     "cost": 0.0014744
+    },
+    "answer": "84"
+   }
+  },
+  {
+   "model": "claude-haiku-4-5-20251001",
+   "feature": "AI chat: temperature dropped where unsupported, stop sequence, user key, system mid-conversation",
+   "ok": true,
+   "detail": {
+    "content": "1, 2, 3, ",
+    "temperatureListed": false
+   }
+  },
+  {
+   "model": "claude-haiku-4-5-20251001",
+   "feature": "abort a stream mid-way",
+   "ok": true,
+   "detail": {
+    "abortedAfter": 1,
+    "error": "AbortError"
+   }
+  },
+  {
+   "model": "claude-sonnet-4-6",
+   "feature": "stream: vision + strict tool + thinking, then tool result with thinking replayed",
+   "ok": true,
+   "detail": {
+    "call": "{\"color\": \"red\", \"confidence\": 0.99}",
+    "streamedChunks": 22,
+    "thinking": true,
+    "usage": {
+     "text": {
+      "input": 622,
+      "output": 92
+     },
+     "reasoning": {
+      "output": 14
+     },
+     "cost": 0.003456
+    },
+    "followUp": "The main color of the image has been successfully recorded as **red** with a con",
+    "followUpFinish": "stop"
+   }
+  },
+  {
+   "model": "claude-sonnet-4-6",
+   "feature": "PDF document + structured output (+ token count)",
+   "ok": true,
+   "detail": {
+    "counted": 1776,
+    "output": {
+     "code": "4417",
+     "pages": 1
+    },
+    "input": 1776
+   }
+  },
+  {
+   "model": "claude-sonnet-4-6",
+   "feature": "prompt caching: write then read (cache_control on a breakpoint)",
+   "ok": true,
+   "detail": {
+    "first": {
+     "text": {
+      "input": 23,
+      "output": 5,
+      "cacheWrite": 14265
+     },
+     "cost": 0.05363775
+    },
+    "second": {
+     "text": {
+      "input": 23,
+      "output": 5,
+      "cached": 14265
+     },
+     "cost": 0.0044235
+    },
+    "answer": "84"
+   }
+  },
+  {
+   "model": "claude-sonnet-4-6",
+   "feature": "AI chat: temperature dropped where unsupported, stop sequence, user key, system mid-conversation",
+   "ok": true,
+   "detail": {
+    "content": "1, 2, 3, ",
+    "temperatureListed": false
+   }
+  },
+  {
+   "model": "claude-sonnet-4-6",
+   "feature": "abort a stream mid-way",
+   "ok": true,
+   "detail": {
+    "abortedAfter": 1,
+    "error": "AbortError"
+   }
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "feature": "stream: vision + strict tool + thinking, then tool result with thinking replayed",
+   "ok": true,
+   "detail": {
+    "call": "{\"color\": \"red\", \"confidence\": 0.98}",
+    "streamedChunks": 11,
+    "thinking": false,
+    "usage": {
+     "text": {
+      "input": 441,
+      "output": 72
+     },
+     "cost": 0.0000801
+    },
+    "followUp": "The main color of the image is red, and I've recorded it with the tool.",
+    "followUpFinish": "stop"
+   }
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "feature": "PDF document + structured output (+ token count)",
+   "ok": true,
+   "detail": {
+    "counted": 1831,
+    "output": {
+     "code": "4417",
+     "pages": 1
+    },
+    "input": 1831
+   }
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "feature": "prompt caching: write then read (cache_control on a breakpoint)",
+   "ok": true,
+   "detail": {
+    "first": {
+     "text": {
+      "input": 28,
+      "output": 3,
+      "cacheWrite": 17270
+     },
+     "cost": 0.00216305
+    },
+    "second": {
+     "text": {
+      "input": 28,
+      "output": 3,
+      "cached": 17270
+     },
+     "cost": 0.00017700000000000002
+    },
+    "answer": "84"
+   }
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "feature": "AI chat: temperature dropped where unsupported, stop sequence, user key, system mid-conversation",
+   "ok": true,
+   "detail": {
+    "content": "1, 2, 3, ",
+    "temperatureListed": false
+   }
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "feature": "abort a stream mid-way",
+   "ok": true,
+   "detail": {
+    "abortedAfter": 1,
+    "error": "AbortError"
+   }
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "feature": "stream: vision + strict tool + thinking, then tool result with thinking replayed",
+   "ok": true,
+   "detail": {
+    "call": "{\"color\": \"red\", \"confidence\": 0.97}",
+    "streamedChunks": 11,
+    "thinking": false,
+    "usage": {
+     "text": {
+      "input": 441,
+      "output": 72
+     },
+     "cost": 0.001602
+    },
+    "followUp": "I recorded the main color of the image as red, with a confidence of 0.97.",
+    "followUpFinish": "stop"
+   }
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "feature": "PDF document + structured output (+ token count)",
+   "ok": true,
+   "detail": {
+    "counted": 1831,
+    "output": {
+     "code": "4417",
+     "pages": 1
+    },
+    "input": 1831
+   }
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "feature": "prompt caching: write then read (cache_control on a breakpoint)",
+   "ok": true,
+   "detail": {
+    "first": {
+     "text": {
+      "input": 28,
+      "output": 3,
+      "cacheWrite": 17270
+     },
+     "cost": 0.043261
+    },
+    "second": {
+     "text": {
+      "input": 28,
+      "output": 3,
+      "cached": 17270
+     },
+     "cost": 0.001813
+    },
+    "answer": "84"
+   }
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "feature": "AI chat: temperature dropped where unsupported, stop sequence, user key, system mid-conversation",
+   "ok": true,
+   "detail": {
+    "content": "1, 2, 3, ",
+    "temperatureListed": false
+   }
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "feature": "abort a stream mid-way",
+   "ok": true,
+   "detail": {
+    "abortedAfter": 1,
+    "error": "AbortError"
+   }
+  },
+  {
+   "model": "claude-opus-5-5",
+   "feature": "stream: vision + strict tool + thinking, then tool result with thinking replayed",
+   "ok": true,
+   "detail": {
+    "call": "{\"color\": \"red\", \"confidence\": 0.98}",
+    "streamedChunks": 11,
+    "thinking": false,
+    "usage": {
+     "text": {
+      "input": 441,
+      "output": 72
+     },
+     "cost": 0.003204
+    },
+    "followUp": "The main color of the image is red. I recorded it with the tool at 98% confidenc",
+    "followUpFinish": "stop"
+   }
+  },
+  {
+   "model": "claude-opus-5-5",
+   "feature": "PDF document + structured output (+ token count)",
+   "ok": true,
+   "detail": {
+    "counted": 1831,
+    "output": {
+     "code": "4417",
+     "pages": 1
+    },
+    "input": 1831
+   }
+  },
+  {
+   "model": "claude-opus-5-5",
+   "feature": "prompt caching: write then read (cache_control on a breakpoint)",
+   "ok": true,
+   "detail": {
+    "first": {
+     "text": {
+      "input": 28,
+      "output": 3,
+      "cacheWrite": 17270
+     },
+     "reasoning": {
+      "output": 19
+     },
+     "cost": 0.086902
+    },
+    "second": {
+     "text": {
+      "input": 28,
+      "output": 3,
+      "cached": 17270
+     },
+     "reasoning": {
+      "output": 19
+     },
+     "cost": 0.004006
+    },
+    "answer": "84"
+   }
+  },
+  {
+   "model": "claude-opus-5-5",
+   "feature": "AI chat: temperature dropped where unsupported, stop sequence, user key, system mid-conversation",
+   "ok": true,
+   "detail": {
+    "content": "1, 2, 3, ",
+    "temperatureListed": false
+   }
+  },
+  {
+   "model": "claude-opus-5-5",
+   "feature": "abort a stream mid-way",
+   "ok": true,
+   "detail": {
+    "abortedAfter": 1,
+    "error": "AbortError"
+   }
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "feature": "web search + web fetch: citations and search counts",
+   "ok": true,
+   "detail": {
+    "tools": {
+     "web_search": 1
+    },
+    "content": "According to HeroDevs' Node.js release tracker (updated November 2026), the latest stable release is Node.js 26.13.1, from the November 11, 2026 security release (<https://www.herodevs.com/blog-posts/"
+   }
+  },
+  {
+   "model": "claude-haiku-4-5-20251001",
+   "feature": "web search + web fetch: citations and search counts",
+   "ok": true,
+   "detail": {
+    "citations": [
+     {
+      "url": "https://latestat.com/nodejs",
+      "title": "Node.js latest version (2026): 26.13.1 LTS & end-of-life dates",
+      "start": 0,
+      "end": 79
+     }
+    ],
+    "tools": {
+     "web_search": 1
+    },
+    "content": "The latest stable version of Node.js is 26.13.1, released on November 11, 2026."
+   }
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "feature": "web search + web fetch: citations and search counts",
+   "ok": true,
+   "detail": {
+    "tools": {
+     "web_search": 1
+    },
+    "content": "The latest stable Node.js release is 26.13.1, which versionlog.com lists as the \"Latest Stable\" version, released 10 Nov 2026 (https://versionlog.com/nodejs/)."
+   }
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "feature": "code execution",
+   "ok": true,
+   "detail": "832040"
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "feature": "deferred tools through tool search",
+   "ok": true,
+   "detail": [
+    {
+     "id": "toolu_01Lti194uJzPiUGnj6c5ZuvY",
+     "name": "lookup_tide",
+     "arguments": "{\"query\":\"high tide Boston today\"}"
+    }
+   ]
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "feature": "Files API: upload, use in a request, delete",
+   "ok": true,
+   "detail": {
+    "id": "file_019keHLTky3nVzgn1pQ9vwyW",
+    "answer": "42"
+   }
+  },
+  {
+   "model": "claude-opus-5-5",
+   "feature": "fast mode (serviceTier fast)",
+   "ok": true,
+   "detail": {
+    "tier": "fast",
+    "usage": {
+     "text": {
+      "input": 13,
+      "output": 5
+     },
+     "cost": 0.000304
+    }
+   }
+  },
+  {
+   "model": "claude-sonnet-4-6",
+   "feature": "API version 2023-06-01: temperature sent and accepted",
+   "ok": true,
+   "detail": "OK."
+  },
+  {
+   "model": "claude-haiku-4-5-20251001",
+   "feature": "context window overflow ends as length",
+   "ok": true,
+   "detail": {
+    "text": {
+     "input": 200000
+    }
+   }
+  },
+  {
+   "model": "claude-nope-9",
+   "feature": "unknown model is an error, not retried",
+   "ok": true,
+   "detail": {
+    "error": {
+     "status": 404,
+     "error": "model: claude-nope-9"
+    },
+    "ms": 82
+   }
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "feature": "MCP server (DeepWiki, public) as a hosted tool",
+   "ok": true,
+   "detail": "The facebook/react repository is the open-source codebase for React, a JavaScript library for building user interfaces, including its core packages, renderers, "
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "feature": "message batch: submit, poll, results in order at half price",
+   "ok": true,
+   "detail": [
+    "One.",
+    "TWO"
+   ]
+  }
+ ]
+}

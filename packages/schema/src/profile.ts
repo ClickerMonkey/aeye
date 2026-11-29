@@ -333,15 +333,17 @@ export const ANTHROPIC_NON_STRICT: Profile = Object.freeze({
  * adds the beta header for every `json_schema` bound for Claude), so an
  * output that doesn't fit goes as prompt text.
  *
- * Measured against every model the Models API listed on 2026-11-29 (Claude
- * 4.5 through Fable 5.2, all alike; packages/anthropic/live): the grammar
- * also has undocumented size limits, which the documented ones don't cover.
- * The grammar of the whole request, every strict tool and the output
- * together, answers "The compiled grammar is too large" past about 66
- * properties (6 strict tools of 10 properties pass, 7 don't; no tool fits
- * beside a 60-property output), so the request total is 64. One object of a
- * strict tool answers "Schema is too complex" past 38 properties (36 kept).
- * Structured output has other per-object limits ({@link ANTHROPIC_STRICT_OUTPUT}).
+ * Measured against the models the Models API listed on 2026-11-29 (Claude
+ * 4.5 through Fable 5.2; docs/plans/anthropic-measured-2026-11.md): the
+ * grammar also has undocumented size limits, which the documented ones
+ * don't cover. The grammar of the whole request, every strict tool and the
+ * output together, answers "The compiled grammar is too large" past about
+ * 66 properties on Claude 4.7 and later (6 strict tools of 10 properties
+ * pass, 7 don't; no tool fits beside a 60-property output) and about 56 on
+ * Claude 4.6 and earlier (5 tools pass, 6 don't), so the request total is
+ * 54. One object of a strict tool answers "Schema is too complex" past 38
+ * properties (35 on 4.6 and earlier), so 34 are kept. Structured output has
+ * other per-object limits ({@link ANTHROPIC_STRICT_OUTPUT}).
  */
 const ANTHROPIC_STRICT_TOOLS: Profile = {
   id: 'anthropic-strict',
@@ -364,19 +366,19 @@ const ANTHROPIC_STRICT_TOOLS: Profile = {
   examples: 'description',
   propertyOrdering: false,
   rootObject: true,
-  limits: Object.freeze({ maxObjectProperties: 36 }),
-  request: Object.freeze({ maxStrictTools: 20, totals: Object.freeze({ maxOptional: 24, maxUnions: 16, maxProperties: 64 }) }),
+  limits: Object.freeze({ maxObjectProperties: 34 }),
+  request: Object.freeze({ maxStrictTools: 20, totals: Object.freeze({ maxOptional: 24, maxUnions: 16, maxProperties: 54 }) }),
   loose: ANTHROPIC_NON_STRICT,
   alwaysStrictOutput: true,
 };
 
 /**
  * Anthropic strict structured output (`output_config.format`): the strict
- * tool dialect with the output grammar's measured limits (2026-11-29, every
- * listed model alike): "Schema is too complex" past 13 optional properties
- * in one object (a tool takes 24), so 12 are kept; one object may have more
- * properties than a tool's (72 required strings pass alone, past the
- * request total of 64 the tools share with it).
+ * tool dialect with the output grammar's measured limits (2026-11-29):
+ * "Schema is too complex" past 13 optional properties in one object (a tool
+ * takes 24), so 12 are kept; one object may have more properties than a
+ * tool's (72 required strings pass alone, past the request total of 54 the
+ * tools share with it).
  */
 export const ANTHROPIC_STRICT_OUTPUT: Profile = Object.freeze({
   ...ANTHROPIC_STRICT_TOOLS,
