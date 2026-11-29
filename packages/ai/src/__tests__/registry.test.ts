@@ -44,15 +44,15 @@ describe('ModelRegistry', () => {
 
       const models = registry.listModels();
 
-      // Each provider has 4 models
-      expect(models.length).toBe(16);
+      // Each provider has 4 models, each listed once (under its own provider/id key)
+      expect(models.length).toBe(8);
 
       // Check both providers are represented
       const provider1Models = models.filter(m => m.provider === 'provider1');
       const provider2Models = models.filter(m => m.provider === 'provider2');
 
-      expect(provider1Models.length).toBe(8);
-      expect(provider2Models.length).toBe(8);
+      expect(provider1Models.length).toBe(4);
+      expect(provider2Models.length).toBe(4);
     });
 
     it('should return empty list before refresh', () => {

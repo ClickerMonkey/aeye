@@ -3,6 +3,21 @@
  */
 
 /**
+ * The text of a provider error: what failed, then what the cause says. A
+ * cause with no message of its own (an HTTP error with an empty body) still
+ * gives its status, so the error is never just the provider's name.
+ */
+export function providerErrorText(message: string, cause?: Error): string {
+  const what = message.trim();
+  const detail = cause?.message?.trim();
+  const status = (cause as { status?: unknown } | undefined)?.status;
+  const parts = [what || (detail ? '' : 'Request failed')].filter(Boolean);
+  if (detail && !what.includes(detail)) parts.push(detail);
+  else if (!detail && typeof status === 'number' && !what.includes(String(status))) parts.push(`HTTP ${status} with no error message`);
+  return parts.join(': ');
+}
+
+/**
  * Base error for the Anthropic provider, with the underlying error as its
  * cause.
  *
@@ -19,7 +34,7 @@ export class ProviderError extends Error {
     // Original error that caused this provider error
     public cause?: Error
   ) {
-    super(`[${provider}] ${message}`);
+    super(`[${provider}] ${providerErrorText(message, cause)}`);
     this.name = 'ProviderError';
   }
 }

@@ -399,7 +399,10 @@ export class ModelRegistry<
   TProvider extends TProviders[TProviderKey] = TProviders[TProviderKey]
 > {
 
-  private models: Map<string, ModelInfo<TProviderKey>> = new Map(); // key: "provider/model"
+  // Each model under its own provider-qualified key, "provider/model" (never another provider's)
+  private models: Map<string, ModelInfo<TProviderKey>> = new Map();
+  // The qualified keys of the models with each bare id
+  private byId: Map<string, Set<string>> = new Map();
   private modelHandlers: Map<string, ModelHandler> = new Map();
   private providers: Map<TProviderKey, TProvider> = new Map();
   private providerCapabilities: Map<TProviderKey, Set<ModelCapability>> = new Map();
@@ -442,33 +445,21 @@ export class ModelRegistry<
   }
 
   /**
-   * Register a model in the registry
-   *
-   * Always registers under two keys:
-   * - model.id (e.g., "gpt-4" or "openai/gpt-4")
-   * - provider/model.id (e.g., "openai/gpt-4" or "openrouter/openai/gpt-4")
-   *
-   * On collision, models are merged
+   * Register a model in the registry, under its own provider-qualified key
+   * (`provider/model.id`, e.g. "openai/gpt-4" or "openrouter/openai/gpt-4").
+   * The same model registered again (same provider and id) is merged.
+   * Models of different providers are never merged, even when one's id
+   * reads like the other's qualified key (OpenRouter's "google/gemini-x"
+   * and the Google provider's "gemini-x").
    */
   registerModel(model: ModelInfo<TProviderKey>): void {
     const processedModel = this.applyOverrides(model);
-
-    // Register under both keys
-    const keys = [
-      model.id,                              // "gpt-4" or "openai/gpt-4"
-      `${model.provider}/${model.id}`,       // "openai/gpt-4" or "openrouter/openai/gpt-4"
-    ];
-
-    for (const key of keys) {
-      if (this.models.has(key)) {
-        // Merge with existing
-        const existing = this.models.get(key)!;
-        const merged = this.mergeModelInfo(existing, processedModel);
-        this.models.set(key, merged);
-      } else {
-        this.models.set(key, processedModel);
-      }
-    }
+    const key = `${model.provider}/${model.id}`;
+    const existing = this.models.get(key);
+    this.models.set(key, existing ? this.mergeModelInfo(existing, processedModel) : processedModel);
+    const keys = this.byId.get(model.id) ?? new Set<string>();
+    keys.add(key);
+    this.byId.set(model.id, keys);
   }
 
   /**
@@ -481,29 +472,29 @@ export class ModelRegistry<
   }
 
   /**
-   * Get a model by ID (checks all providers in order)
+   * Get a model by id: a provider-qualified key ("google/gemini-x" is the
+   * Google provider's "gemini-x") or a model's own id ("gemini-x", or
+   * OpenRouter's "google/gemini-x"). Of the models it can name, one whose
+   * provider is registered wins, by provider priority, then the model the
+   * key qualifies, then provider order. The order catalogs were registered
+   * in never matters.
    */
   getModel(id: string): ModelInfo<TProviderKey> | undefined {
-    // Try with provider prefix first
-    if (id.includes('/')) {
-      return this.models.get(id);
+    const candidates = [...(this.models.has(id) ? [id] : []), ...[...this.byId.get(id) ?? []].filter(key => key !== id)];
+    if (candidates.length <= 1) {
+      return candidates.length ? this.models.get(candidates[0]) : undefined;
     }
-
-    let priorityProvider = 10;
-    let priorityModel: ModelInfo<TProviderKey> | undefined = undefined;
-
-    // Try each provider in order
-    for (const [providerName, provider] of this.providers.entries()) {
-      const key = `${providerName as string}/${id}`;
-      const priority = provider.priority ?? 10;
-      const model = this.models.get(key);
-      if (model && (!priorityModel || priority < priorityProvider)) {
-        priorityModel = model;
-        priorityProvider = priority;
-      }
-    }
-
-    return priorityModel;
+    const order = [...this.providers.keys()] as string[];
+    const rank = (key: string): [number, number, number, string] => {
+      const model = this.models.get(key)!;
+      const provider = this.providers.get(model.provider);
+      const index = order.indexOf(model.provider);
+      return [provider ? provider.priority ?? 10 : Infinity, key === id ? 0 : 1, index < 0 ? Infinity : index, key];
+    };
+    const ranked = candidates.map(key => ({ key, rank: rank(key) })).sort((a, b) =>
+      a.rank[0] - b.rank[0] || a.rank[1] - b.rank[1] || a.rank[2] - b.rank[2] || (a.key < b.key ? -1 : a.key > b.key ? 1 : 0)
+    );
+    return this.models.get(ranked[0].key);
   }
 
   /**
@@ -1145,6 +1136,7 @@ export class ModelRegistry<
    */
   async refresh(): Promise<void> {
     this.models.clear();
+    this.byId.clear();
 
     // Step 1: Fetch from model sources (e.g., OpenRouter)
     const sourceModels = new Map<string, ModelInfo<TProviderKey>>();

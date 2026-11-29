@@ -96,7 +96,10 @@ export function errorDetails(error: unknown): { status: number; body?: GoogleErr
     body = undefined;
   }
   const status = typeof e?.status === 'number' ? e.status : typeof body?.code === 'number' ? body.code : 0;
-  return { status, body, message: body?.message ?? raw };
+  // An answer with an empty body (a 404 for a model the API doesn't serve) still says what happened
+  const own = body?.message ?? (body && typeof body === 'object' && !Object.keys(body).length ? '' : raw);
+  const message = String(own).trim() ||`${status ? `HTTP ${status}` : 'The request failed'}${body?.status ? ` ${body.status}` : ''} with no error message`;
+  return { status, body, message };
 }
 
 /**

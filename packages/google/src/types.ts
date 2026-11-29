@@ -28,7 +28,9 @@ export class GoogleError extends Error {
     public status?: number,
     public body?: GoogleErrorBody,
   ) {
-    super(`[google] ${message}`);
+    // Never just "[google] ": an empty message says so, and an HTTP status is always named
+    const text = message.trim() || 'The request failed with no error message';
+    super(`[google] ${text}${status && !text.includes(String(status)) ? ` (HTTP ${status})` : ''}`);
     this.name = 'GoogleError';
   }
 }
