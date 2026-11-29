@@ -65,6 +65,10 @@ export interface ClaudeModelTraits {
   midConversationSystem: boolean;
   /** Takes the `_20260209` web search and web fetch tools (dynamic filtering) */
   dynamicWebTools: boolean;
+  /** Takes `inference_geo` (Claude 4.6 and later; measured 2026-11-29) */
+  inferenceGeo?: boolean;
+  /** Takes a conversation that ends with an assistant turn (prefill; Claude 4.5 only, measured 2026-11-29) */
+  prefill?: boolean;
   /** Extra prices */
   pricing?: ClaudeExtraPricing;
 }
@@ -109,13 +113,13 @@ const SPECS: ClaudeModelSpec[] = [
   { id: 'claude-opus-4-8', name: 'Claude Opus 4.8', tier: 'legacy', contextWindow: 1_000_000, maxOutputTokens: 128_000, input: 5, output: 25, cached: 0.5, efforts: ALL_EFFORTS, thinking: 'adaptive', ...FRONTIER, forcedToolChoice: true, pricing: { cacheWrite1h: 10 } },
   { id: 'claude-opus-4-7', name: 'Claude Opus 4.7', tier: 'legacy', contextWindow: 1_000_000, maxOutputTokens: 128_000, input: 5, output: 25, cached: 0.5, efforts: ALL_EFFORTS, thinking: 'adaptive', ...FRONTIER, forcedToolChoice: true, midConversationSystem: false, pricing: { cacheWrite1h: 10 } },
   { id: 'claude-opus-4-6', name: 'Claude Opus 4.6', tier: 'legacy', contextWindow: 1_000_000, maxOutputTokens: 128_000, input: 5, output: 25, cached: 0.5, efforts: EFFORTS_4_6, thinking: 'adaptive', sampling: true, forcedToolChoice: true, midConversationSystem: false, dynamicWebTools: true, pricing: { cacheWrite1h: 10 } },
-  { id: 'claude-opus-4-5', name: 'Claude Opus 4.5', tier: 'legacy', contextWindow: 200_000, maxOutputTokens: 64_000, input: 5, output: 25, cached: 0.5, efforts: EFFORTS_4_5, thinking: 'budget', sampling: true, forcedToolChoice: true, midConversationSystem: false, dynamicWebTools: false, pricing: { cacheWrite1h: 10 }, aliases: ['claude-opus-4-5-20251101'] },
+  { id: 'claude-opus-4-5', name: 'Claude Opus 4.5', tier: 'legacy', contextWindow: 200_000, maxOutputTokens: 64_000, input: 5, output: 25, cached: 0.5, efforts: EFFORTS_4_5, thinking: 'budget', sampling: true, forcedToolChoice: true, midConversationSystem: false, dynamicWebTools: false, inferenceGeo: false, prefill: true, pricing: { cacheWrite1h: 10 }, retiresAt: '2027-01-22', aliases: ['claude-opus-4-5-20251101'] },
   { id: 'claude-sonnet-5-5', name: 'Claude Sonnet 5.5', tier: 'flagship', contextWindow: 1_000_000, maxOutputTokens: 128_000, input: 2, output: 10, cached: 0.1, efforts: ALL_EFFORTS, thinking: 'default', thinkingOff: 'between_tools', ...FRONTIER, pricing: { cacheWrite1h: 4 } },
-  { id: 'claude-sonnet-5', name: 'Claude Sonnet 5', tier: 'legacy', contextWindow: 1_000_000, maxOutputTokens: 128_000, input: 2, output: 10, cached: 0.2, efforts: ALL_EFFORTS, thinking: 'default', thinkingOff: 'disabled', ...FRONTIER, forcedToolChoice: true, midConversationSystem: false, pricing: { cacheWrite1h: 4 } },
+  { id: 'claude-sonnet-5', name: 'Claude Sonnet 5', tier: 'legacy', contextWindow: 1_000_000, maxOutputTokens: 128_000, input: 2, output: 10, cached: 0.2, efforts: ALL_EFFORTS, thinking: 'default', thinkingOff: 'disabled', ...FRONTIER, forcedToolChoice: true, pricing: { cacheWrite1h: 4 } },
   { id: 'claude-sonnet-4-6', name: 'Claude Sonnet 4.6', tier: 'legacy', contextWindow: 1_000_000, maxOutputTokens: 128_000, input: 3, output: 15, cached: 0.3, efforts: EFFORTS_4_6, thinking: 'adaptive', sampling: true, forcedToolChoice: true, midConversationSystem: false, dynamicWebTools: true, pricing: { cacheWrite1h: 6 } },
-  { id: 'claude-sonnet-4-5', name: 'Claude Sonnet 4.5', tier: 'legacy', contextWindow: 200_000, maxOutputTokens: 64_000, input: 3, output: 15, cached: 0.3, thinking: 'budget', sampling: true, forcedToolChoice: true, midConversationSystem: false, dynamicWebTools: false, pricing: { cacheWrite1h: 6 }, retiresAt: '2026-11-30', aliases: ['claude-sonnet-4-5-20250929'] },
+  { id: 'claude-sonnet-4-5', name: 'Claude Sonnet 4.5', tier: 'legacy', contextWindow: 200_000, maxOutputTokens: 64_000, input: 3, output: 15, cached: 0.3, thinking: 'budget', sampling: true, forcedToolChoice: true, midConversationSystem: false, dynamicWebTools: false, inferenceGeo: false, prefill: true, pricing: { cacheWrite1h: 6 }, retiresAt: '2026-11-30', aliases: ['claude-sonnet-4-5-20250929'] },
   { id: 'claude-haiku-5-5', name: 'Claude Haiku 5.5', tier: 'efficient', contextWindow: 1_000_000, maxOutputTokens: 128_000, input: 0.1, output: 0.5, cached: 0.01, efforts: ALL_EFFORTS, thinking: 'default', thinkingOff: 'disabled', sampling: false, forcedToolChoice: true, midConversationSystem: true, dynamicWebTools: true, pricing: { cacheWrite1h: 0.2, longContext: { threshold: 100_000, input: 0.5, output: 2.5, cached: 0.05, cacheWrite: 0.625, cacheWrite1h: 1 } } },
-  { id: 'claude-haiku-4-5', name: 'Claude Haiku 4.5', tier: 'legacy', contextWindow: 200_000, maxOutputTokens: 64_000, input: 1, output: 5, cached: 0.1, thinking: 'budget', sampling: true, forcedToolChoice: true, midConversationSystem: false, dynamicWebTools: false, pricing: { cacheWrite1h: 2 }, aliases: ['claude-haiku-4-5-20251001'] },
+  { id: 'claude-haiku-4-5', name: 'Claude Haiku 4.5', tier: 'legacy', contextWindow: 200_000, maxOutputTokens: 64_000, input: 1, output: 5, cached: 0.1, thinking: 'budget', sampling: true, forcedToolChoice: true, midConversationSystem: false, dynamicWebTools: false, inferenceGeo: false, prefill: true, pricing: { cacheWrite1h: 2 }, aliases: ['claude-haiku-4-5-20251001'] },
 ];
 
 /**
@@ -147,8 +151,8 @@ function specCapabilities(spec: ClaudeModelSpec): Set<ModelCapability> {
  * The traits stored in `ModelInfo.metadata`.
  */
 function traitsOf(spec: ClaudeModelSpec): ClaudeModelTraits {
-  const { thinking, thinkingOff, sampling, forcedToolChoice, midConversationSystem, dynamicWebTools, pricing } = spec;
-  return { thinking, thinkingOff, sampling, forcedToolChoice, midConversationSystem, dynamicWebTools, pricing };
+  const { thinking, thinkingOff, sampling, forcedToolChoice, midConversationSystem, dynamicWebTools, inferenceGeo = true, prefill = false, pricing } = spec;
+  return { thinking, thinkingOff, sampling, forcedToolChoice, midConversationSystem, dynamicWebTools, inferenceGeo, prefill, pricing };
 }
 
 /**
@@ -251,5 +255,7 @@ export function traitsFor(id: string, info?: ModelInfo): ClaudeModelTraits {
     forcedToolChoice: !NO_FORCED_TOOLS.test(id),
     midConversationSystem: false,
     dynamicWebTools: !legacy,
+    inferenceGeo: !legacy,
+    prefill: legacy,
   };
 }

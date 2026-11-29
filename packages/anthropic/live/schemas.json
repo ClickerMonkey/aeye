@@ -1,0 +1,630 @@
+{
+ "measured": "2026-11-29T11:59:56.964Z",
+ "models": [
+  "claude-haiku-5-5"
+ ],
+ "cases": [
+  "primitives",
+  "enum",
+  "literals",
+  "nullable and optional",
+  "union",
+  "discriminated union",
+  "nested objects",
+  "arrays",
+  "tuple",
+  "record",
+  "enum-keyed record",
+  "recursive",
+  "refs reused",
+  "deep nesting (8)",
+  "long descriptions",
+  "constraints",
+  "defaults",
+  "array of unions",
+  "empty object",
+  "any and unknown",
+  "intersection",
+  "60 properties",
+  "30 optional properties",
+  "deep nesting (20)"
+ ],
+ "results": [
+  {
+   "model": "claude-haiku-5-5",
+   "mode": "tool",
+   "case": "primitives",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "mode": "tool",
+   "case": "enum",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "mode": "tool",
+   "case": "literals",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "mode": "tool",
+   "case": "nullable and optional",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "mode": "tool",
+   "case": "union",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "mode": "tool",
+   "case": "discriminated union",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "mode": "tool",
+   "case": "nested objects",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "mode": "tool",
+   "case": "arrays",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "mode": "tool",
+   "case": "tuple",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "mode": "tool",
+   "case": "record",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "mode": "tool",
+   "case": "enum-keyed record",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "mode": "tool",
+   "case": "recursive",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "mode": "tool",
+   "case": "refs reused",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "mode": "tool",
+   "case": "deep nesting (8)",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "mode": "tool",
+   "case": "long descriptions",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "mode": "tool",
+   "case": "constraints",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "mode": "tool",
+   "case": "defaults",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "mode": "tool",
+   "case": "array of unions",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "mode": "tool",
+   "case": "empty object",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "mode": "tool",
+   "case": "any and unknown",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "mode": "tool",
+   "case": "intersection",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "mode": "strict tool",
+   "case": "30 optional properties",
+   "accepted": true,
+   "strict": false,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "mode": "output",
+   "case": "30 optional properties",
+   "accepted": true,
+   "delivered": "prompt",
+   "decoded": true
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "mode": "output",
+   "case": "60 properties",
+   "accepted": true,
+   "delivered": "structured",
+   "decoded": true
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "mode": "strict tool",
+   "case": "primitives",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "mode": "strict tool",
+   "case": "enum",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "mode": "strict tool",
+   "case": "literals",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "mode": "strict tool",
+   "case": "nullable and optional",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "mode": "strict tool",
+   "case": "union",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "mode": "strict tool",
+   "case": "discriminated union",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "mode": "strict tool",
+   "case": "nested objects",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "mode": "strict tool",
+   "case": "arrays",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "mode": "strict tool",
+   "case": "tuple",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "mode": "strict tool",
+   "case": "record",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "mode": "strict tool",
+   "case": "enum-keyed record",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "mode": "output",
+   "case": "union",
+   "accepted": true,
+   "delivered": "structured",
+   "decoded": true
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "mode": "output",
+   "case": "discriminated union",
+   "accepted": true,
+   "delivered": "structured",
+   "decoded": true
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "mode": "output",
+   "case": "nested objects",
+   "accepted": true,
+   "delivered": "structured",
+   "decoded": true
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "mode": "output",
+   "case": "arrays",
+   "accepted": true,
+   "delivered": "structured",
+   "decoded": true
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "mode": "strict tool",
+   "case": "recursive",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "mode": "strict tool",
+   "case": "refs reused",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "mode": "strict tool",
+   "case": "deep nesting (8)",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "mode": "strict tool",
+   "case": "long descriptions",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "mode": "strict tool",
+   "case": "constraints",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "mode": "strict tool",
+   "case": "defaults",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "mode": "strict tool",
+   "case": "array of unions",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "mode": "strict tool",
+   "case": "empty object",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "mode": "strict tool",
+   "case": "any and unknown",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "mode": "strict tool",
+   "case": "intersection",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "mode": "output",
+   "case": "primitives",
+   "accepted": true,
+   "delivered": "structured",
+   "decoded": true
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "mode": "output",
+   "case": "enum",
+   "accepted": true,
+   "delivered": "structured",
+   "decoded": true
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "mode": "output",
+   "case": "literals",
+   "accepted": true,
+   "delivered": "structured",
+   "decoded": true
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "mode": "output",
+   "case": "nullable and optional",
+   "accepted": true,
+   "delivered": "structured",
+   "decoded": true
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "mode": "strict tool",
+   "case": "deep nesting (20)",
+   "accepted": true,
+   "strict": true,
+   "called": true,
+   "decoded": true
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "mode": "output",
+   "case": "empty object",
+   "accepted": true,
+   "delivered": "structured",
+   "decoded": true
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "mode": "output",
+   "case": "any and unknown",
+   "accepted": true,
+   "delivered": "structured",
+   "decoded": true
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "mode": "output",
+   "case": "intersection",
+   "accepted": true,
+   "delivered": "structured",
+   "decoded": true
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "mode": "output",
+   "case": "tuple",
+   "accepted": true,
+   "delivered": "structured",
+   "decoded": true
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "mode": "output",
+   "case": "record",
+   "accepted": true,
+   "delivered": "structured",
+   "decoded": true
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "mode": "output",
+   "case": "enum-keyed record",
+   "accepted": true,
+   "delivered": "structured",
+   "decoded": true
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "mode": "output",
+   "case": "deep nesting (8)",
+   "accepted": true,
+   "delivered": "structured",
+   "decoded": true
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "mode": "output",
+   "case": "long descriptions",
+   "accepted": true,
+   "delivered": "structured",
+   "decoded": true
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "mode": "output",
+   "case": "constraints",
+   "accepted": true,
+   "delivered": "structured",
+   "decoded": true
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "mode": "output",
+   "case": "defaults",
+   "accepted": true,
+   "delivered": "structured",
+   "decoded": true
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "mode": "output",
+   "case": "array of unions",
+   "accepted": true,
+   "delivered": "structured",
+   "decoded": true
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "mode": "output",
+   "case": "recursive",
+   "accepted": true,
+   "delivered": "structured",
+   "decoded": false,
+   "issue": "{\"ok\":false,\"issues\":[{\"path\":[\"children\",0],\"codePath\":[\"children\",0],\"message\":\"Not valid JSON text: Unexpected non-whitespace character after JSON at position 173 (line 1 column 174)\"}],\"message\":\"1 problem in your answer:\\n\\n{\\n  \\\"name\\\": \\\"root\\\",\\n  \\\"children\\\": [\\n    \\\"{\\\\\\\"name\\\\\\\": \\\\\\\"s"
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "mode": "output",
+   "case": "refs reused",
+   "accepted": true,
+   "delivered": "structured",
+   "decoded": true
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "mode": "output",
+   "case": "deep nesting (20)",
+   "accepted": true,
+   "delivered": "structured",
+   "decoded": true
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "mode": "strict tool",
+   "case": "60 properties",
+   "accepted": false,
+   "error": "Schema is too complex."
+  }
+ ]
+}

@@ -1,0 +1,33 @@
+{
+ "runs": [
+  {
+   "at": "2026-11-29T11:45:06.145Z",
+   "part": "params",
+   "models": 1,
+   "calls": 23,
+   "dollars": 0.008
+  },
+  {
+   "at": "2026-11-29T11:46:25.030Z",
+   "part": "params",
+   "models": 15,
+   "calls": 393,
+   "dollars": 0.5913
+  },
+  {
+   "at": "2026-11-29T11:54:21.214Z",
+   "part": "dialect",
+   "models": 15,
+   "calls": 840,
+   "dollars": 3.7438
+  },
+  {
+   "at": "2026-11-29T11:59:56.966Z",
+   "part": "schemas",
+   "models": 1,
+   "calls": 16,
+   "dollars": 0.007
+  }
+ ],
+ "total": 4.3501
+}

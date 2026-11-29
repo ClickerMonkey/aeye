@@ -513,10 +513,15 @@ export class AnthropicProvider implements Provider<AnthropicConfig> {
       sent = { ...sent, messages: withSystemText(sent.messages, JSON_INSTRUCTION) };
     }
     const { system, messages } = await toMessages(sent.messages, traits, cache);
+    // Claude 4.6 and later reject a conversation that ends with the assistant (prefill)
+    if (!traits.prefill && messages[messages.length - 1]?.role === 'assistant') {
+      messages.push({ role: 'user', content: [{ type: 'text', text: 'Continue.' }] });
+    }
 
     const limit = modelInfo?.maxOutputTokens || undefined;
     const fallback = config.maxTokens ?? (streaming ? DEFAULT_MAX_TOKENS.stream : DEFAULT_MAX_TOKENS.get);
-    const maxTokens = request.maxTokens ?? (limit ? Math.min(fallback, limit) : fallback);
+    // A max_tokens over the model's limit is a 400, so it's capped
+    const maxTokens = Math.min(request.maxTokens ?? fallback, limit ?? Number.MAX_SAFE_INTEGER);
     const thinking = toThinking(traits, request.reason, modelInfo?.reasoningEfforts, maxTokens, tools.forced, limit);
     const thinkingOn = thinking.thinking?.type === 'adaptive' || thinking.thinking?.type === 'enabled' || (!thinking.thinking && traits.thinking !== 'adaptive' && traits.thinking !== 'budget');
 
@@ -549,7 +554,7 @@ export class AnthropicProvider implements Provider<AnthropicConfig> {
       ...(request.userKey ? { metadata: { user_id: request.userKey } } : {}),
       ...(toWireServiceTier(request.serviceTier) ? { service_tier: toWireServiceTier(request.serviceTier) } : {}),
       ...(fast ? { speed: 'fast' } : {}),
-      ...(config.inferenceGeo ? { inference_geo: config.inferenceGeo } : {}),
+      ...(config.inferenceGeo && traits.inferenceGeo !== false ? { inference_geo: config.inferenceGeo } : {}),
       ...(config.cache?.automatic ? { cache_control: cache } : {}),
       ...extra,
     } as MessageCreateParams;

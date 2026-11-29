@@ -26,7 +26,10 @@
     "test:coverage": "jest --coverage --testPathIgnorePatterns=__integration__",
     "test:watch": "jest --watch",
     "clean": "rimraf dist tsconfig.tsbuildinfo",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "live:matrix": "tsx scripts/live-matrix.ts",
+    "live:report": "tsx scripts/live-report.ts ../../docs/plans/anthropic-measured-2026-11.md",
+    "live:models": "tsx scripts/list-models.ts"
   },
   "keywords": [
     "ai",

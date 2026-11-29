@@ -1,0 +1,7325 @@
+{
+ "measured": "2026-11-29T11:46:25.027Z",
+ "models": [
+  "claude-fable-5-2",
+  "claude-haiku-5-5",
+  "claude-sonnet-5-5",
+  "claude-opus-5-5",
+  "claude-fable-5-1",
+  "claude-opus-5",
+  "claude-sonnet-5",
+  "claude-fable-5",
+  "claude-opus-4-8",
+  "claude-opus-4-7",
+  "claude-sonnet-4-6",
+  "claude-opus-4-6",
+  "claude-opus-4-5-20251101",
+  "claude-haiku-4-5-20251001",
+  "claude-sonnet-4-5-20250929"
+ ],
+ "results": [
+  {
+   "model": "claude-fable-5-2",
+   "probe": "baseline",
+   "ok": true,
+   "stop": "end_turn",
+   "thinking": [
+    0
+   ],
+   "text": "OK",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.00096
+  },
+  {
+   "model": "claude-fable-5-2",
+   "probe": "temperature=1",
+   "ok": false,
+   "status": 400,
+   "error": "temperature: Extra inputs are not permitted"
+  },
+  {
+   "model": "claude-fable-5-2",
+   "probe": "temperature=0.5",
+   "ok": false,
+   "status": 400,
+   "error": "temperature: Extra inputs are not permitted"
+  },
+  {
+   "model": "claude-fable-5-2",
+   "probe": "top_p=0.9",
+   "ok": false,
+   "status": 400,
+   "error": "top_p: Extra inputs are not permitted"
+  },
+  {
+   "model": "claude-fable-5-2",
+   "probe": "top_k=5",
+   "ok": false,
+   "status": 400,
+   "error": "top_k: Extra inputs are not permitted"
+  },
+  {
+   "model": "claude-fable-5-2",
+   "probe": "v2023 baseline",
+   "ok": true,
+   "stop": "end_turn",
+   "thinking": [
+    0
+   ],
+   "text": "OK",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.00108
+  },
+  {
+   "model": "claude-fable-5-2",
+   "probe": "v2023 temperature=0.5",
+   "ok": false,
+   "status": 400,
+   "error": "`temperature` is deprecated for this model."
+  },
+  {
+   "model": "claude-fable-5-2",
+   "probe": "v2023 temperature=1",
+   "ok": true,
+   "stop": "end_turn",
+   "thinking": [
+    0
+   ],
+   "text": "OK",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.0008
+  },
+  {
+   "model": "claude-fable-5-2",
+   "probe": "v2023 top_p=0.9",
+   "ok": false,
+   "status": 400,
+   "error": "`top_p` is deprecated for this model."
+  },
+  {
+   "model": "claude-fable-5-2",
+   "probe": "v2023 top_k=5",
+   "ok": false,
+   "status": 400,
+   "error": "`top_k` is deprecated for this model."
+  },
+  {
+   "model": "claude-fable-5-2",
+   "probe": "v2023 temperature+top_p",
+   "ok": false,
+   "status": 400,
+   "error": "`temperature` is deprecated for this model."
+  },
+  {
+   "model": "claude-fable-5-2",
+   "probe": "v2023 temperature+adaptive thinking",
+   "ok": false,
+   "status": 400,
+   "error": "`temperature` may only be set to 1 when thinking is enabled or in adaptive mode. Please consult our documentation at https://platform.claude.com/docs/en/build-with-claude/extended-thinking"
+  },
+  {
+   "model": "claude-fable-5-2",
+   "probe": "v2023 top_p=0.95+adaptive thinking",
+   "ok": false,
+   "status": 400,
+   "error": "`top_p` is deprecated for this model."
+  },
+  {
+   "model": "claude-fable-5-2",
+   "probe": "stop_sequences",
+   "ok": true,
+   "stop": "stop_sequence",
+   "thinking": [
+    0
+   ],
+   "text": "1, 2, 3, ",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.001832
+  },
+  {
+   "model": "claude-fable-5-2",
+   "probe": "max_tokens=model max",
+   "ok": true,
+   "stop": "end_turn",
+   "thinking": [
+    0
+   ],
+   "text": "OK.",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.00116
+  },
+  {
+   "model": "claude-fable-5-2",
+   "probe": "max_tokens=model max+1",
+   "ok": false,
+   "status": 400,
+   "error": "max_tokens: 128001 > 128000, which is the maximum allowed number of output tokens for claude-fable-5-2"
+  },
+  {
+   "model": "claude-fable-5-2",
+   "probe": "thinking adaptive",
+   "ok": true,
+   "stop": "end_turn",
+   "thinking": [
+    0
+   ],
+   "text": "**17 × 23 = 391**\n\nWorking: 17 × 20 = 340, and 17 × 3 = 51, so 340 + 51 = 391.",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.002632
+  },
+  {
+   "model": "claude-fable-5-2",
+   "probe": "thinking adaptive summarized",
+   "ok": true,
+   "stop": "end_turn",
+   "thinking": [
+    117
+   ],
+   "text": "Breaking it down:\n\n- 17 × 20 = 340\n- 17 × 3 = 51\n- 340 + 51 = 391\n\n**17 × 23 = 3",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.003552
+  },
+  {
+   "model": "claude-fable-5-2",
+   "probe": "thinking adaptive omitted",
+   "ok": true,
+   "stop": "end_turn",
+   "thinking": [
+    0
+   ],
+   "text": "**17 × 23 = 391**\n\nWorking: 17 × 20 = 340, and 17 × 3 = 51, so 340 + 51 = 391.",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.002632
+  },
+  {
+   "model": "claude-fable-5-2",
+   "probe": "thinking enabled budget=1024",
+   "ok": false,
+   "status": 400,
+   "error": "\"thinking.type.enabled\" is not supported for this model. Use \"thinking.type.adaptive\" and \"output_config.effort\" to control thinking behavior."
+  },
+  {
+   "model": "claude-fable-5-2",
+   "probe": "thinking disabled",
+   "ok": false,
+   "status": 400,
+   "error": "\"thinking.type.disabled\" is not supported for this model. Use \"thinking.type.adaptive\" and \"output_config.effort\" to control thinking behavior."
+  },
+  {
+   "model": "claude-fable-5-2",
+   "probe": "thinking between_tools",
+   "ok": false,
+   "status": 400,
+   "error": "\"thinking.type.between_tools\" is not supported for this model."
+  },
+  {
+   "model": "claude-fable-5-2",
+   "probe": "no thinking field (does it think?)",
+   "ok": true,
+   "stop": "end_turn",
+   "thinking": [
+    0
+   ],
+   "text": "17 × 23 = **391**\n\nWorking: 17 × 20 = 340, and 17 × 3 = 51, so 340 + 51 = 391.",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.002592
+  },
+  {
+   "model": "claude-fable-5-2",
+   "probe": "effort=low",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK.",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.00032
+  },
+  {
+   "model": "claude-fable-5-2",
+   "probe": "effort=medium",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK.",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.00032
+  },
+  {
+   "model": "claude-fable-5-2",
+   "probe": "effort=high",
+   "ok": true,
+   "stop": "end_turn",
+   "thinking": [
+    0
+   ],
+   "text": "OK",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.00108
+  },
+  {
+   "model": "claude-fable-5-2",
+   "probe": "effort=xhigh",
+   "ok": true,
+   "stop": "end_turn",
+   "thinking": [
+    0
+   ],
+   "text": "OK",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.00112
+  },
+  {
+   "model": "claude-fable-5-2",
+   "probe": "effort=max",
+   "ok": true,
+   "stop": "end_turn",
+   "thinking": [
+    0
+   ],
+   "text": "OK",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.0012
+  },
+  {
+   "model": "claude-fable-5-2",
+   "probe": "thinking disabled+effort=xhigh",
+   "ok": false,
+   "status": 400,
+   "error": "\"thinking.type.disabled\" is not supported for this model. Use \"thinking.type.adaptive\" and \"output_config.effort\" to control thinking behavior."
+  },
+  {
+   "model": "claude-fable-5-2",
+   "probe": "thinking disabled+effort=high",
+   "ok": false,
+   "status": 400,
+   "error": "\"thinking.type.disabled\" is not supported for this model. Use \"thinking.type.adaptive\" and \"output_config.effort\" to control thinking behavior."
+  },
+  {
+   "model": "claude-fable-5-2",
+   "probe": "tool_choice auto",
+   "ok": true,
+   "stop": "tool_use",
+   "tools": 2,
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.007264
+  },
+  {
+   "model": "claude-fable-5-2",
+   "probe": "tool_choice any",
+   "ok": false,
+   "status": 400,
+   "error": "tool_choice: type \"tool\" and \"any\" are not supported for this model."
+  },
+  {
+   "model": "claude-fable-5-2",
+   "probe": "tool_choice tool",
+   "ok": false,
+   "status": 400,
+   "error": "tool_choice: type \"tool\" and \"any\" are not supported for this model."
+  },
+  {
+   "model": "claude-fable-5-2",
+   "probe": "tool_choice none",
+   "ok": true,
+   "stop": "end_turn",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.003784
+  },
+  {
+   "model": "claude-fable-5-2",
+   "probe": "parallel tools (default)",
+   "ok": true,
+   "stop": "tool_use",
+   "tools": 2,
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.007264
+  },
+  {
+   "model": "claude-fable-5-2",
+   "probe": "disable_parallel_tool_use",
+   "ok": true,
+   "stop": "tool_use",
+   "tools": 1,
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.005504
+  },
+  {
+   "model": "claude-fable-5-2",
+   "probe": "strict tool",
+   "ok": true,
+   "stop": "tool_use",
+   "tools": 1,
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.004888
+  },
+  {
+   "model": "claude-fable-5-2",
+   "probe": "thinking enabled+tool_choice any",
+   "ok": false,
+   "status": 400,
+   "error": "Thinking may not be enabled when tool_choice forces tool use."
+  },
+  {
+   "model": "claude-fable-5-2",
+   "probe": "output_config.format",
+   "ok": true,
+   "stop": "end_turn",
+   "thinking": [
+    0
+   ],
+   "text": "{\"ok\":true}",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.003344
+  },
+  {
+   "model": "claude-fable-5-2",
+   "probe": "system blocks + cache_control 1h",
+   "ok": true,
+   "stop": "end_turn",
+   "thinking": [
+    0
+   ],
+   "text": "OK",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "us",
+   "cost": 0.001336,
+   "packed": 5
+  },
+  {
+   "model": "claude-fable-5-2",
+   "probe": "top-level cache_control",
+   "ok": true,
+   "stop": "end_turn",
+   "thinking": [
+    0
+   ],
+   "text": "OK",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "us",
+   "cost": 0.001336,
+   "packed": 5
+  },
+  {
+   "model": "claude-fable-5-2",
+   "probe": "metadata.user_id",
+   "ok": true,
+   "stop": "end_turn",
+   "thinking": [
+    0
+   ],
+   "text": "OK",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "us",
+   "cost": 0.001336,
+   "packed": 5
+  },
+  {
+   "model": "claude-fable-5-2",
+   "probe": "service_tier auto",
+   "ok": true,
+   "stop": "end_turn",
+   "thinking": [
+    0
+   ],
+   "text": "OK",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "us",
+   "cost": 0.001336,
+   "packed": 5
+  },
+  {
+   "model": "claude-fable-5-2",
+   "probe": "inference_geo us",
+   "ok": true,
+   "stop": "end_turn",
+   "thinking": [
+    0
+   ],
+   "text": "OK",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "us",
+   "cost": 0.001336,
+   "packed": 5
+  },
+  {
+   "model": "claude-fable-5-2",
+   "probe": "service_tier standard_only",
+   "ok": true,
+   "stop": "end_turn",
+   "thinking": [
+    0
+   ],
+   "text": "OK",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.00112
+  },
+  {
+   "model": "claude-fable-5-2",
+   "probe": "speed fast",
+   "ok": true,
+   "stop": "end_turn",
+   "thinking": [
+    0
+   ],
+   "text": "OK",
+   "tier": "standard",
+   "speed": "fast",
+   "geo": "global",
+   "cost": 0.00216
+  },
+  {
+   "model": "claude-fable-5-2",
+   "probe": "speed fast (beta header)",
+   "ok": true,
+   "stop": "end_turn",
+   "thinking": [
+    0
+   ],
+   "text": "OK",
+   "tier": "standard",
+   "speed": "fast",
+   "geo": "global",
+   "cost": 0.0016
+  },
+  {
+   "model": "claude-fable-5-2",
+   "probe": "mid-conversation system message",
+   "ok": true,
+   "stop": "max_tokens",
+   "thinking": [
+    0
+   ],
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.001464
+  },
+  {
+   "model": "claude-fable-5-2",
+   "probe": "assistant prefill",
+   "ok": false,
+   "status": 400,
+   "error": "This model does not support assistant message prefill. The conversation must end with a user message."
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "probe": "baseline",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.0000035
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "probe": "temperature=1",
+   "ok": false,
+   "status": 400,
+   "error": "temperature: Extra inputs are not permitted"
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "probe": "temperature=0.5",
+   "ok": false,
+   "status": 400,
+   "error": "temperature: Extra inputs are not permitted"
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "probe": "top_p=0.9",
+   "ok": false,
+   "status": 400,
+   "error": "top_p: Extra inputs are not permitted"
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "probe": "top_k=5",
+   "ok": false,
+   "status": 400,
+   "error": "top_k: Extra inputs are not permitted"
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "probe": "v2023 baseline",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.0000035
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "probe": "v2023 temperature=0.5",
+   "ok": false,
+   "status": 400,
+   "error": "`temperature` is deprecated for this model."
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "probe": "v2023 temperature=1",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.0000035
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "probe": "v2023 top_p=0.9",
+   "ok": false,
+   "status": 400,
+   "error": "`top_p` is deprecated for this model."
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "probe": "v2023 top_k=5",
+   "ok": false,
+   "status": 400,
+   "error": "`top_k` is deprecated for this model."
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "probe": "v2023 temperature+top_p",
+   "ok": false,
+   "status": 400,
+   "error": "`temperature` is deprecated for this model."
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "probe": "v2023 temperature+adaptive thinking",
+   "ok": false,
+   "status": 400,
+   "error": "`temperature` may only be set to 1 when thinking is enabled or in adaptive mode. Please consult our documentation at https://platform.claude.com/docs/en/build-with-claude/extended-thinking"
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "probe": "v2023 top_p=0.95+adaptive thinking",
+   "ok": false,
+   "status": 400,
+   "error": "`top_p` is deprecated for this model."
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "probe": "stop_sequences",
+   "ok": true,
+   "stop": "stop_sequence",
+   "text": "1, 2, 3, ",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.0000074
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "probe": "max_tokens=model max",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.0000035
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "probe": "max_tokens=model max+1",
+   "ok": false,
+   "status": 400,
+   "error": "max_tokens: 128001 > 128000, which is the maximum allowed number of output tokens for claude-haiku-5-5"
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "probe": "thinking adaptive",
+   "ok": true,
+   "stop": "end_turn",
+   "thinking": [
+    0
+   ],
+   "text": "**17 × 23 = 391**\n\nI split 23 into 20 + 3. Then 17 × 20 = 340 and 17 × 3 = 51, s",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.000048899999999999996
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "probe": "thinking adaptive summarized",
+   "ok": true,
+   "stop": "end_turn",
+   "thinking": [
+    105
+   ],
+   "text": "**17 × 23 = 391**\n\nI split 23 into 20 + 3. Then 17 × 20 = 340 and 17 × 3 = 51, a",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.000048899999999999996
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "probe": "thinking adaptive omitted",
+   "ok": true,
+   "stop": "end_turn",
+   "thinking": [
+    0
+   ],
+   "text": "**17 × 23 = 391**\n\nI split 23 into 20 + 3. Then 17 × 20 = 340 and 17 × 3 = 51, a",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.000048899999999999996
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "probe": "thinking enabled budget=1024",
+   "ok": false,
+   "status": 400,
+   "error": "\"thinking.type.enabled\" is not supported for this model. Use \"thinking.type.adaptive\" and \"output_config.effort\" to control thinking behavior."
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "probe": "thinking disabled",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.0000032999999999999997
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "probe": "thinking between_tools",
+   "ok": false,
+   "status": 400,
+   "error": "\"thinking.type.between_tools\" is not supported for this model."
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "probe": "no thinking field (does it think?)",
+   "ok": true,
+   "stop": "end_turn",
+   "thinking": [
+    0
+   ],
+   "text": "**17 × 23 = 391**\n\nI split 23 into 20 + 3:\n- 17 × 20 = 340\n- 17 × 3 = 51\n- 340 +",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.0000624
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "probe": "effort=low",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.0000035
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "probe": "effort=medium",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.0000035
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "probe": "effort=high",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.0000035
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "probe": "effort=xhigh",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.0000035
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "probe": "effort=max",
+   "ok": true,
+   "stop": "end_turn",
+   "thinking": [
+    0
+   ],
+   "text": "OK",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.000016
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "probe": "thinking disabled+effort=xhigh",
+   "ok": false,
+   "status": 400,
+   "error": "output_config.effort 'xhigh' is not supported when thinking is disabled on this model. Use effort 'high' or below, or enable thinking."
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "probe": "thinking disabled+effort=high",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.0000032999999999999997
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "probe": "tool_choice auto",
+   "ok": true,
+   "stop": "tool_use",
+   "tools": 2,
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.00009080000000000001
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "probe": "tool_choice any",
+   "ok": true,
+   "stop": "tool_use",
+   "tools": 2,
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.0000978
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "probe": "tool_choice tool",
+   "ok": true,
+   "stop": "tool_use",
+   "tools": 2,
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.00009659999999999999
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "probe": "tool_choice none",
+   "ok": true,
+   "stop": "end_turn",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.000047300000000000005
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "probe": "parallel tools (default)",
+   "ok": true,
+   "stop": "tool_use",
+   "tools": 2,
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.00009080000000000001
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "probe": "disable_parallel_tool_use",
+   "ok": true,
+   "stop": "tool_use",
+   "tools": 1,
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.0000688
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "probe": "strict tool",
+   "ok": true,
+   "stop": "tool_use",
+   "tools": 1,
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.00006110000000000001
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "probe": "thinking enabled+tool_choice any",
+   "ok": false,
+   "status": 400,
+   "error": "Thinking may not be enabled when tool_choice forces tool use."
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "probe": "output_config.format",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "{\"ok\": true}",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.0000248
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "probe": "system blocks + cache_control 1h",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "us",
+   "cost": 0.0000047,
+   "packed": 5
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "probe": "top-level cache_control",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "us",
+   "cost": 0.0000047,
+   "packed": 5
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "probe": "metadata.user_id",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "us",
+   "cost": 0.0000047,
+   "packed": 5
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "probe": "service_tier auto",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "us",
+   "cost": 0.0000047,
+   "packed": 5
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "probe": "inference_geo us",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "us",
+   "cost": 0.0000047,
+   "packed": 5
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "probe": "service_tier standard_only",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.0000035
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "probe": "speed fast",
+   "ok": false,
+   "status": 400,
+   "error": "'claude-haiku-5-5' does not support the `speed` parameter. This feature is only available on supported models."
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "probe": "speed fast (beta header)",
+   "ok": false,
+   "status": 400,
+   "error": "'claude-haiku-5-5' does not support the `speed` parameter. This feature is only available on supported models."
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "probe": "mid-conversation system message",
+   "ok": true,
+   "stop": "max_tokens",
+   "thinking": [
+    0
+   ],
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.0000183
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "probe": "assistant prefill",
+   "ok": false,
+   "status": 400,
+   "error": "This model does not support assistant message prefill. The conversation must end with a user message."
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "probe": "baseline",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK.",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.00008
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "probe": "temperature=1",
+   "ok": false,
+   "status": 400,
+   "error": "temperature: Extra inputs are not permitted"
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "probe": "temperature=0.5",
+   "ok": false,
+   "status": 400,
+   "error": "temperature: Extra inputs are not permitted"
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "probe": "top_p=0.9",
+   "ok": false,
+   "status": 400,
+   "error": "top_p: Extra inputs are not permitted"
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "probe": "top_k=5",
+   "ok": false,
+   "status": 400,
+   "error": "top_k: Extra inputs are not permitted"
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "probe": "v2023 baseline",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK.",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.00008
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "probe": "v2023 temperature=0.5",
+   "ok": false,
+   "status": 400,
+   "error": "`temperature` is deprecated for this model."
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "probe": "v2023 temperature=1",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK.",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.00008
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "probe": "v2023 top_p=0.9",
+   "ok": false,
+   "status": 400,
+   "error": "`top_p` is deprecated for this model."
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "probe": "v2023 top_k=5",
+   "ok": false,
+   "status": 400,
+   "error": "`top_k` is deprecated for this model."
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "probe": "v2023 temperature+top_p",
+   "ok": false,
+   "status": 400,
+   "error": "`temperature` is deprecated for this model."
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "probe": "v2023 temperature+adaptive thinking",
+   "ok": false,
+   "status": 400,
+   "error": "`temperature` may only be set to 1 when thinking is enabled or in adaptive mode. Please consult our documentation at https://platform.claude.com/docs/en/build-with-claude/extended-thinking"
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "probe": "v2023 top_p=0.95+adaptive thinking",
+   "ok": false,
+   "status": 400,
+   "error": "`top_p` is deprecated for this model."
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "probe": "stop_sequences",
+   "ok": true,
+   "stop": "stop_sequence",
+   "text": "1, 2, 3, ",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.000208
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "probe": "max_tokens=model max",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK.",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.00008
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "probe": "max_tokens=model max+1",
+   "ok": false,
+   "status": 400,
+   "error": "max_tokens: 128001 > 128000, which is the maximum allowed number of output tokens for claude-sonnet-5-5"
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "probe": "thinking adaptive",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "17 × 23 can be split into two easier products:\n\n- 17 × 20 = 340\n- 17 × 3 = 51\n\nA",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.000728
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "probe": "thinking adaptive summarized",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "17 × 23 can be split into 17 × 20 and 17 × 3.\n\n- 17 × 20 = 340\n- 17 × 3 = 51\n- 3",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.000788
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "probe": "thinking adaptive omitted",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "17 × 23 can be split as 17 × 20 + 17 × 3.\n\n- 17 × 20 = 340\n- 17 × 3 = 51\n- 340 +",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.000788
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "probe": "thinking enabled budget=1024",
+   "ok": false,
+   "status": 400,
+   "error": "\"thinking.type.enabled\" is not supported for this model. Use \"thinking.type.adaptive\" and \"output_config.effort\" to control thinking behavior."
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "probe": "thinking disabled",
+   "ok": false,
+   "status": 400,
+   "error": "To turn thinking off on this model, send \"thinking\": {\"type\": \"between_tools\"} instead of {\"type\": \"disabled\"}. The model does not think before responding. The short updates it writes between tool calls come back as thinking blocks."
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "probe": "thinking between_tools",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.000066
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "probe": "no thinking field (does it think?)",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "17 × 23: 17 × 20 = 340, and 17 × 3 = 51. Adding them gives 340 + 51 = 391.\n\n**17",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.000638
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "probe": "effort=low",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK.",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.00008
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "probe": "effort=medium",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK.",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.00008
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "probe": "effort=high",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK.",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.00008
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "probe": "effort=xhigh",
+   "ok": true,
+   "stop": "end_turn",
+   "thinking": [
+    0
+   ],
+   "text": "OK.",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.00031
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "probe": "effort=max",
+   "ok": true,
+   "stop": "end_turn",
+   "thinking": [
+    0
+   ],
+   "text": "OK.",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.00031
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "probe": "thinking disabled+effort=xhigh",
+   "ok": false,
+   "status": 400,
+   "error": "To turn thinking off on this model, send \"thinking\": {\"type\": \"between_tools\"} instead of {\"type\": \"disabled\"}. The model does not think before responding. The short updates it writes between tool calls come back as thinking blocks."
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "probe": "thinking disabled+effort=high",
+   "ok": false,
+   "status": 400,
+   "error": "To turn thinking off on this model, send \"thinking\": {\"type\": \"between_tools\"} instead of {\"type\": \"disabled\"}. The model does not think before responding. The short updates it writes between tool calls come back as thinking blocks."
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "probe": "tool_choice auto",
+   "ok": true,
+   "stop": "tool_use",
+   "tools": 2,
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.001816
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "probe": "tool_choice any",
+   "ok": false,
+   "status": 400,
+   "error": "tool_choice: type \"tool\" and \"any\" are not supported for this model."
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "probe": "tool_choice tool",
+   "ok": false,
+   "status": 400,
+   "error": "tool_choice: type \"tool\" and \"any\" are not supported for this model."
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "probe": "tool_choice none",
+   "ok": true,
+   "stop": "end_turn",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.000946
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "probe": "parallel tools (default)",
+   "ok": true,
+   "stop": "tool_use",
+   "tools": 2,
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.001816
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "probe": "disable_parallel_tool_use",
+   "ok": true,
+   "stop": "tool_use",
+   "tools": 1,
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.001376
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "probe": "strict tool",
+   "ok": true,
+   "stop": "tool_use",
+   "tools": 1,
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.001222
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "probe": "thinking enabled+tool_choice any",
+   "ok": false,
+   "status": 400,
+   "error": "Thinking may not be enabled when tool_choice forces tool use."
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "probe": "output_config.format",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "{\"ok\":true}",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.000496
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "probe": "system blocks + cache_control 1h",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK.",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "us",
+   "cost": 0.000104,
+   "packed": 5
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "probe": "top-level cache_control",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK.",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "us",
+   "cost": 0.000104,
+   "packed": 5
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "probe": "metadata.user_id",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK.",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "us",
+   "cost": 0.000104,
+   "packed": 5
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "probe": "service_tier auto",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK.",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "us",
+   "cost": 0.000104,
+   "packed": 5
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "probe": "inference_geo us",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK.",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "us",
+   "cost": 0.000104,
+   "packed": 5
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "probe": "service_tier standard_only",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK.",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.00008
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "probe": "speed fast",
+   "ok": false,
+   "status": 400,
+   "error": "'claude-sonnet-5-5' does not support the `speed` parameter. This feature is only available on supported models."
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "probe": "speed fast (beta header)",
+   "ok": false,
+   "status": 400,
+   "error": "'claude-sonnet-5-5' does not support the `speed` parameter. This feature is only available on supported models."
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "probe": "mid-conversation system message",
+   "ok": true,
+   "stop": "max_tokens",
+   "thinking": [
+    0
+   ],
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.000366
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "probe": "assistant prefill",
+   "ok": false,
+   "status": 400,
+   "error": "This model does not support assistant message prefill. The conversation must end with a user message."
+  },
+  {
+   "model": "claude-opus-5-5",
+   "probe": "baseline",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.00014
+  },
+  {
+   "model": "claude-opus-5-5",
+   "probe": "temperature=1",
+   "ok": false,
+   "status": 400,
+   "error": "temperature: Extra inputs are not permitted"
+  },
+  {
+   "model": "claude-opus-5-5",
+   "probe": "temperature=0.5",
+   "ok": false,
+   "status": 400,
+   "error": "temperature: Extra inputs are not permitted"
+  },
+  {
+   "model": "claude-opus-5-5",
+   "probe": "top_p=0.9",
+   "ok": false,
+   "status": 400,
+   "error": "top_p: Extra inputs are not permitted"
+  },
+  {
+   "model": "claude-opus-5-5",
+   "probe": "top_k=5",
+   "ok": false,
+   "status": 400,
+   "error": "top_k: Extra inputs are not permitted"
+  },
+  {
+   "model": "claude-opus-5-5",
+   "probe": "v2023 baseline",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.00014
+  },
+  {
+   "model": "claude-opus-5-5",
+   "probe": "v2023 temperature=0.5",
+   "ok": false,
+   "status": 400,
+   "error": "`temperature` is deprecated for this model."
+  },
+  {
+   "model": "claude-opus-5-5",
+   "probe": "v2023 temperature=1",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.00014
+  },
+  {
+   "model": "claude-opus-5-5",
+   "probe": "v2023 top_p=0.9",
+   "ok": false,
+   "status": 400,
+   "error": "`top_p` is deprecated for this model."
+  },
+  {
+   "model": "claude-opus-5-5",
+   "probe": "v2023 top_k=5",
+   "ok": false,
+   "status": 400,
+   "error": "`top_k` is deprecated for this model."
+  },
+  {
+   "model": "claude-opus-5-5",
+   "probe": "v2023 temperature+top_p",
+   "ok": false,
+   "status": 400,
+   "error": "`temperature` is deprecated for this model."
+  },
+  {
+   "model": "claude-opus-5-5",
+   "probe": "v2023 temperature+adaptive thinking",
+   "ok": false,
+   "status": 400,
+   "error": "`temperature` may only be set to 1 when thinking is enabled or in adaptive mode. Please consult our documentation at https://platform.claude.com/docs/en/build-with-claude/extended-thinking"
+  },
+  {
+   "model": "claude-opus-5-5",
+   "probe": "v2023 top_p=0.95+adaptive thinking",
+   "ok": false,
+   "status": 400,
+   "error": "`top_p` is deprecated for this model."
+  },
+  {
+   "model": "claude-opus-5-5",
+   "probe": "stop_sequences",
+   "ok": true,
+   "stop": "stop_sequence",
+   "text": "1, 2, 3, ",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.000456
+  },
+  {
+   "model": "claude-opus-5-5",
+   "probe": "max_tokens=model max",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.00014
+  },
+  {
+   "model": "claude-opus-5-5",
+   "probe": "max_tokens=model max+1",
+   "ok": false,
+   "status": 400,
+   "error": "max_tokens: 128001 > 128000, which is the maximum allowed number of output tokens for claude-opus-5-5"
+  },
+  {
+   "model": "claude-opus-5-5",
+   "probe": "thinking adaptive",
+   "ok": true,
+   "stop": "end_turn",
+   "thinking": [
+    0
+   ],
+   "text": "**17 × 23 = 391**\n\nOne way to see it: 17 × 23 = (20 − 3)(20 + 3) = 400 − 9 = 391",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.001356
+  },
+  {
+   "model": "claude-opus-5-5",
+   "probe": "thinking adaptive summarized",
+   "ok": true,
+   "stop": "end_turn",
+   "thinking": [
+    57
+   ],
+   "text": "**17 × 23 = 391**\n\nOne way to check: 17 × 23 = (20 − 3)(20 + 3) = 400 − 9 = 391.",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.001336
+  },
+  {
+   "model": "claude-opus-5-5",
+   "probe": "thinking adaptive omitted",
+   "ok": true,
+   "stop": "end_turn",
+   "thinking": [
+    0
+   ],
+   "text": "**17 × 23 = 391**\n\nUsing the difference of squares, since both numbers are 3 awa",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.002716
+  },
+  {
+   "model": "claude-opus-5-5",
+   "probe": "thinking enabled budget=1024",
+   "ok": false,
+   "status": 400,
+   "error": "\"thinking.type.enabled\" is not supported for this model. Use \"thinking.type.adaptive\" and \"output_config.effort\" to control thinking behavior."
+  },
+  {
+   "model": "claude-opus-5-5",
+   "probe": "thinking disabled",
+   "ok": false,
+   "status": 400,
+   "error": "\"thinking.type.disabled\" is not supported for this model. Use \"thinking.type.adaptive\" and \"output_config.effort\" to control thinking behavior."
+  },
+  {
+   "model": "claude-opus-5-5",
+   "probe": "thinking between_tools",
+   "ok": false,
+   "status": 400,
+   "error": "\"thinking.type.between_tools\" is not supported for this model."
+  },
+  {
+   "model": "claude-opus-5-5",
+   "probe": "no thinking field (does it think?)",
+   "ok": true,
+   "stop": "end_turn",
+   "thinking": [
+    0
+   ],
+   "text": "**17 × 23 = 391**\n\nOne quick way to see it is the difference of squares, since 1",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.001916
+  },
+  {
+   "model": "claude-opus-5-5",
+   "probe": "effort=low",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.00014
+  },
+  {
+   "model": "claude-opus-5-5",
+   "probe": "effort=medium",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.00014
+  },
+  {
+   "model": "claude-opus-5-5",
+   "probe": "effort=high",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.00014
+  },
+  {
+   "model": "claude-opus-5-5",
+   "probe": "effort=xhigh",
+   "ok": true,
+   "stop": "end_turn",
+   "thinking": [
+    0
+   ],
+   "text": "OK",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.0005
+  },
+  {
+   "model": "claude-opus-5-5",
+   "probe": "effort=max",
+   "ok": true,
+   "stop": "end_turn",
+   "thinking": [
+    0
+   ],
+   "text": "OK",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.0007
+  },
+  {
+   "model": "claude-opus-5-5",
+   "probe": "thinking disabled+effort=xhigh",
+   "ok": false,
+   "status": 400,
+   "error": "\"thinking.type.disabled\" is not supported for this model. Use \"thinking.type.adaptive\" and \"output_config.effort\" to control thinking behavior."
+  },
+  {
+   "model": "claude-opus-5-5",
+   "probe": "thinking disabled+effort=high",
+   "ok": false,
+   "status": 400,
+   "error": "\"thinking.type.disabled\" is not supported for this model. Use \"thinking.type.adaptive\" and \"output_config.effort\" to control thinking behavior."
+  },
+  {
+   "model": "claude-opus-5-5",
+   "probe": "tool_choice auto",
+   "ok": true,
+   "stop": "tool_use",
+   "tools": 2,
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.003632
+  },
+  {
+   "model": "claude-opus-5-5",
+   "probe": "tool_choice any",
+   "ok": false,
+   "status": 400,
+   "error": "tool_choice: type \"tool\" and \"any\" are not supported for this model."
+  },
+  {
+   "model": "claude-opus-5-5",
+   "probe": "tool_choice tool",
+   "ok": false,
+   "status": 400,
+   "error": "tool_choice: type \"tool\" and \"any\" are not supported for this model."
+  },
+  {
+   "model": "claude-opus-5-5",
+   "probe": "tool_choice none",
+   "ok": true,
+   "stop": "end_turn",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.001892
+  },
+  {
+   "model": "claude-opus-5-5",
+   "probe": "parallel tools (default)",
+   "ok": true,
+   "stop": "tool_use",
+   "tools": 2,
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.003632
+  },
+  {
+   "model": "claude-opus-5-5",
+   "probe": "disable_parallel_tool_use",
+   "ok": true,
+   "stop": "tool_use",
+   "tools": 1,
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.002752
+  },
+  {
+   "model": "claude-opus-5-5",
+   "probe": "strict tool",
+   "ok": true,
+   "stop": "tool_use",
+   "tools": 1,
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.002444
+  },
+  {
+   "model": "claude-opus-5-5",
+   "probe": "thinking enabled+tool_choice any",
+   "ok": false,
+   "status": 400,
+   "error": "Thinking may not be enabled when tool_choice forces tool use."
+  },
+  {
+   "model": "claude-opus-5-5",
+   "probe": "output_config.format",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "{\"ok\":true}",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.000992
+  },
+  {
+   "model": "claude-opus-5-5",
+   "probe": "system blocks + cache_control 1h",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "us",
+   "cost": 0.000188,
+   "packed": 5
+  },
+  {
+   "model": "claude-opus-5-5",
+   "probe": "top-level cache_control",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "us",
+   "cost": 0.000188,
+   "packed": 5
+  },
+  {
+   "model": "claude-opus-5-5",
+   "probe": "metadata.user_id",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "us",
+   "cost": 0.000188,
+   "packed": 5
+  },
+  {
+   "model": "claude-opus-5-5",
+   "probe": "service_tier auto",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "us",
+   "cost": 0.000188,
+   "packed": 5
+  },
+  {
+   "model": "claude-opus-5-5",
+   "probe": "inference_geo us",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "us",
+   "cost": 0.000188,
+   "packed": 5
+  },
+  {
+   "model": "claude-opus-5-5",
+   "probe": "service_tier standard_only",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.00014
+  },
+  {
+   "model": "claude-opus-5-5",
+   "probe": "speed fast",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK",
+   "tier": "standard",
+   "speed": "fast",
+   "geo": "global",
+   "cost": 0.00028
+  },
+  {
+   "model": "claude-opus-5-5",
+   "probe": "speed fast (beta header)",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK",
+   "tier": "standard",
+   "speed": "fast",
+   "geo": "global",
+   "cost": 0.00028
+  },
+  {
+   "model": "claude-opus-5-5",
+   "probe": "mid-conversation system message",
+   "ok": true,
+   "stop": "max_tokens",
+   "thinking": [
+    0
+   ],
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.000732
+  },
+  {
+   "model": "claude-opus-5-5",
+   "probe": "assistant prefill",
+   "ok": false,
+   "status": 400,
+   "error": "This model does not support assistant message prefill. The conversation must end with a user message."
+  },
+  {
+   "model": "claude-fable-5-1",
+   "probe": "baseline",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK.",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.0004
+  },
+  {
+   "model": "claude-fable-5-1",
+   "probe": "temperature=1",
+   "ok": false,
+   "status": 400,
+   "error": "temperature: Extra inputs are not permitted"
+  },
+  {
+   "model": "claude-fable-5-1",
+   "probe": "temperature=0.5",
+   "ok": false,
+   "status": 400,
+   "error": "temperature: Extra inputs are not permitted"
+  },
+  {
+   "model": "claude-fable-5-1",
+   "probe": "top_p=0.9",
+   "ok": false,
+   "status": 400,
+   "error": "top_p: Extra inputs are not permitted"
+  },
+  {
+   "model": "claude-fable-5-1",
+   "probe": "top_k=5",
+   "ok": false,
+   "status": 400,
+   "error": "top_k: Extra inputs are not permitted"
+  },
+  {
+   "model": "claude-fable-5-1",
+   "probe": "v2023 baseline",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK.",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.0004
+  },
+  {
+   "model": "claude-fable-5-1",
+   "probe": "v2023 temperature=0.5",
+   "ok": false,
+   "status": 400,
+   "error": "`temperature` is deprecated for this model."
+  },
+  {
+   "model": "claude-fable-5-1",
+   "probe": "v2023 temperature=1",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK.",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.0004
+  },
+  {
+   "model": "claude-fable-5-1",
+   "probe": "v2023 top_p=0.9",
+   "ok": false,
+   "status": 400,
+   "error": "`top_p` is deprecated for this model."
+  },
+  {
+   "model": "claude-fable-5-1",
+   "probe": "v2023 top_k=5",
+   "ok": false,
+   "status": 400,
+   "error": "`top_k` is deprecated for this model."
+  },
+  {
+   "model": "claude-fable-5-1",
+   "probe": "v2023 temperature+top_p",
+   "ok": false,
+   "status": 400,
+   "error": "`temperature` is deprecated for this model."
+  },
+  {
+   "model": "claude-fable-5-1",
+   "probe": "v2023 temperature+adaptive thinking",
+   "ok": false,
+   "status": 400,
+   "error": "`temperature` may only be set to 1 when thinking is enabled or in adaptive mode. Please consult our documentation at https://platform.claude.com/docs/en/build-with-claude/extended-thinking"
+  },
+  {
+   "model": "claude-fable-5-1",
+   "probe": "v2023 top_p=0.95+adaptive thinking",
+   "ok": false,
+   "status": 400,
+   "error": "`top_p` is deprecated for this model."
+  },
+  {
+   "model": "claude-fable-5-1",
+   "probe": "stop_sequences",
+   "ok": true,
+   "stop": "stop_sequence",
+   "text": "1, 2, 3, ",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.00114
+  },
+  {
+   "model": "claude-fable-5-1",
+   "probe": "max_tokens=model max",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK.",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.0004
+  },
+  {
+   "model": "claude-fable-5-1",
+   "probe": "max_tokens=model max+1",
+   "ok": false,
+   "status": 400,
+   "error": "max_tokens: 128001 > 128000, which is the maximum allowed number of output tokens for claude-fable-5-1"
+  },
+  {
+   "model": "claude-fable-5-1",
+   "probe": "thinking adaptive",
+   "ok": true,
+   "stop": "end_turn",
+   "thinking": [
+    0
+   ],
+   "text": "17 × 23 = 17 × 20 + 17 × 3 = 340 + 51 = **391**",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.00349
+  },
+  {
+   "model": "claude-fable-5-1",
+   "probe": "thinking adaptive summarized",
+   "ok": true,
+   "stop": "end_turn",
+   "thinking": [
+    101
+   ],
+   "text": "17 × 23 = 17 × 20 + 17 × 3 = 340 + 51 = **391**",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.00349
+  },
+  {
+   "model": "claude-fable-5-1",
+   "probe": "thinking adaptive omitted",
+   "ok": true,
+   "stop": "end_turn",
+   "thinking": [
+    0
+   ],
+   "text": "17 × 23 = 17 × 20 + 17 × 3 = 340 + 51 = **391**.",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.00354
+  },
+  {
+   "model": "claude-fable-5-1",
+   "probe": "thinking enabled budget=1024",
+   "ok": false,
+   "status": 400,
+   "error": "\"thinking.type.enabled\" is not supported for this model. Use \"thinking.type.adaptive\" and \"output_config.effort\" to control thinking behavior."
+  },
+  {
+   "model": "claude-fable-5-1",
+   "probe": "thinking disabled",
+   "ok": false,
+   "status": 400,
+   "error": "\"thinking.type.disabled\" is not supported for this model. Use \"thinking.type.adaptive\" and \"output_config.effort\" to control thinking behavior."
+  },
+  {
+   "model": "claude-fable-5-1",
+   "probe": "thinking between_tools",
+   "ok": false,
+   "status": 400,
+   "error": "\"thinking.type.between_tools\" is not supported for this model."
+  },
+  {
+   "model": "claude-fable-5-1",
+   "probe": "no thinking field (does it think?)",
+   "ok": true,
+   "stop": "end_turn",
+   "thinking": [
+    0
+   ],
+   "text": "17 × 23 = 17 × 20 + 17 × 3 = 340 + 51 = **391**",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.00349
+  },
+  {
+   "model": "claude-fable-5-1",
+   "probe": "effort=low",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.00035
+  },
+  {
+   "model": "claude-fable-5-1",
+   "probe": "effort=medium",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK.",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.0004
+  },
+  {
+   "model": "claude-fable-5-1",
+   "probe": "effort=high",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.00035
+  },
+  {
+   "model": "claude-fable-5-1",
+   "probe": "effort=xhigh",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK.",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.0004
+  },
+  {
+   "model": "claude-fable-5-1",
+   "probe": "effort=max",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK.",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.0004
+  },
+  {
+   "model": "claude-fable-5-1",
+   "probe": "thinking disabled+effort=xhigh",
+   "ok": false,
+   "status": 400,
+   "error": "\"thinking.type.disabled\" is not supported for this model. Use \"thinking.type.adaptive\" and \"output_config.effort\" to control thinking behavior."
+  },
+  {
+   "model": "claude-fable-5-1",
+   "probe": "thinking disabled+effort=high",
+   "ok": false,
+   "status": 400,
+   "error": "\"thinking.type.disabled\" is not supported for this model. Use \"thinking.type.adaptive\" and \"output_config.effort\" to control thinking behavior."
+  },
+  {
+   "model": "claude-fable-5-1",
+   "probe": "tool_choice auto",
+   "ok": true,
+   "stop": "tool_use",
+   "tools": 2,
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.00908
+  },
+  {
+   "model": "claude-fable-5-1",
+   "probe": "tool_choice any",
+   "ok": false,
+   "status": 400,
+   "error": "tool_choice: type \"tool\" and \"any\" are not supported for this model."
+  },
+  {
+   "model": "claude-fable-5-1",
+   "probe": "tool_choice tool",
+   "ok": false,
+   "status": 400,
+   "error": "tool_choice: type \"tool\" and \"any\" are not supported for this model."
+  },
+  {
+   "model": "claude-fable-5-1",
+   "probe": "tool_choice none",
+   "ok": true,
+   "stop": "end_turn",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.00473
+  },
+  {
+   "model": "claude-fable-5-1",
+   "probe": "parallel tools (default)",
+   "ok": true,
+   "stop": "tool_use",
+   "tools": 2,
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.00908
+  },
+  {
+   "model": "claude-fable-5-1",
+   "probe": "disable_parallel_tool_use",
+   "ok": true,
+   "stop": "tool_use",
+   "tools": 1,
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.00688
+  },
+  {
+   "model": "claude-fable-5-1",
+   "probe": "strict tool",
+   "ok": true,
+   "stop": "tool_use",
+   "tools": 1,
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.00611
+  },
+  {
+   "model": "claude-fable-5-1",
+   "probe": "thinking enabled+tool_choice any",
+   "ok": false,
+   "status": 400,
+   "error": "Thinking may not be enabled when tool_choice forces tool use."
+  },
+  {
+   "model": "claude-fable-5-1",
+   "probe": "output_config.format",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "{\"ok\":true}",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.00248
+  },
+  {
+   "model": "claude-fable-5-1",
+   "probe": "system blocks + cache_control 1h",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "us",
+   "cost": 0.00047,
+   "packed": 5
+  },
+  {
+   "model": "claude-fable-5-1",
+   "probe": "top-level cache_control",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "us",
+   "cost": 0.00047,
+   "packed": 5
+  },
+  {
+   "model": "claude-fable-5-1",
+   "probe": "metadata.user_id",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "us",
+   "cost": 0.00047,
+   "packed": 5
+  },
+  {
+   "model": "claude-fable-5-1",
+   "probe": "service_tier auto",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "us",
+   "cost": 0.00047,
+   "packed": 5
+  },
+  {
+   "model": "claude-fable-5-1",
+   "probe": "inference_geo us",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "us",
+   "cost": 0.00047,
+   "packed": 5
+  },
+  {
+   "model": "claude-fable-5-1",
+   "probe": "service_tier standard_only",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK.",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.0004
+  },
+  {
+   "model": "claude-fable-5-1",
+   "probe": "speed fast",
+   "ok": false,
+   "status": 400,
+   "error": "'claude-fable-5-1' does not support the `speed` parameter. This feature is only available on supported models."
+  },
+  {
+   "model": "claude-fable-5-1",
+   "probe": "speed fast (beta header)",
+   "ok": false,
+   "status": 400,
+   "error": "'claude-fable-5-1' does not support the `speed` parameter. This feature is only available on supported models."
+  },
+  {
+   "model": "claude-fable-5-1",
+   "probe": "mid-conversation system message",
+   "ok": true,
+   "stop": "max_tokens",
+   "thinking": [
+    0
+   ],
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.00183
+  },
+  {
+   "model": "claude-fable-5-1",
+   "probe": "assistant prefill",
+   "ok": false,
+   "status": 400,
+   "error": "This model does not support assistant message prefill. The conversation must end with a user message."
+  },
+  {
+   "model": "claude-opus-5",
+   "probe": "baseline",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.000165
+  },
+  {
+   "model": "claude-opus-5",
+   "probe": "temperature=1",
+   "ok": false,
+   "status": 400,
+   "error": "temperature: Extra inputs are not permitted"
+  },
+  {
+   "model": "claude-opus-5",
+   "probe": "temperature=0.5",
+   "ok": false,
+   "status": 400,
+   "error": "temperature: Extra inputs are not permitted"
+  },
+  {
+   "model": "claude-opus-5",
+   "probe": "top_p=0.9",
+   "ok": false,
+   "status": 400,
+   "error": "top_p: Extra inputs are not permitted"
+  },
+  {
+   "model": "claude-opus-5",
+   "probe": "top_k=5",
+   "ok": false,
+   "status": 400,
+   "error": "top_k: Extra inputs are not permitted"
+  },
+  {
+   "model": "claude-opus-5",
+   "probe": "v2023 baseline",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.000165
+  },
+  {
+   "model": "claude-opus-5",
+   "probe": "v2023 temperature=0.5",
+   "ok": false,
+   "status": 400,
+   "error": "`temperature` is deprecated for this model."
+  },
+  {
+   "model": "claude-opus-5",
+   "probe": "v2023 temperature=1",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.000165
+  },
+  {
+   "model": "claude-opus-5",
+   "probe": "v2023 top_p=0.9",
+   "ok": false,
+   "status": 400,
+   "error": "`top_p` is deprecated for this model."
+  },
+  {
+   "model": "claude-opus-5",
+   "probe": "v2023 top_k=5",
+   "ok": false,
+   "status": 400,
+   "error": "`top_k` is deprecated for this model."
+  },
+  {
+   "model": "claude-opus-5",
+   "probe": "v2023 temperature+top_p",
+   "ok": false,
+   "status": 400,
+   "error": "`temperature` is deprecated for this model."
+  },
+  {
+   "model": "claude-opus-5",
+   "probe": "v2023 temperature+adaptive thinking",
+   "ok": false,
+   "status": 400,
+   "error": "`temperature` may only be set to 1 when thinking is enabled or in adaptive mode. Please consult our documentation at https://platform.claude.com/docs/en/build-with-claude/extended-thinking"
+  },
+  {
+   "model": "claude-opus-5",
+   "probe": "v2023 top_p=0.95+adaptive thinking",
+   "ok": false,
+   "status": 400,
+   "error": "`top_p` is deprecated for this model."
+  },
+  {
+   "model": "claude-opus-5",
+   "probe": "stop_sequences",
+   "ok": true,
+   "stop": "stop_sequence",
+   "text": "1, 2, 3, ",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.00036
+  },
+  {
+   "model": "claude-opus-5",
+   "probe": "max_tokens=model max",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.000165
+  },
+  {
+   "model": "claude-opus-5",
+   "probe": "max_tokens=model max+1",
+   "ok": false,
+   "status": 400,
+   "error": "max_tokens: 128001 > 128000, which is the maximum allowed number of output tokens for claude-opus-5"
+  },
+  {
+   "model": "claude-opus-5",
+   "probe": "thinking adaptive",
+   "ok": true,
+   "stop": "end_turn",
+   "thinking": [
+    0
+   ],
+   "text": "**17 × 23 = 391**\n\nHere's the reasoning:\n- 17 × 20 = 340\n- 17 × 3 = 51\n- 340 + 5",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.003535
+  },
+  {
+   "model": "claude-opus-5",
+   "probe": "thinking adaptive summarized",
+   "ok": true,
+   "stop": "end_turn",
+   "thinking": [
+    80
+   ],
+   "text": "**17 × 23 = 391**\n\nHere's the quick mental math:\n- 17 × 20 = 340\n- 17 × 3 = 51\n-",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.00241
+  },
+  {
+   "model": "claude-opus-5",
+   "probe": "thinking adaptive omitted",
+   "ok": true,
+   "stop": "end_turn",
+   "thinking": [
+    0
+   ],
+   "text": "**17 × 23 = 391**\n\nHere's the reasoning:\n- 17 × 20 = 340\n- 17 × 3 = 51\n- 340 + 5",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.003535
+  },
+  {
+   "model": "claude-opus-5",
+   "probe": "thinking enabled budget=1024",
+   "ok": false,
+   "status": 400,
+   "error": "\"thinking.type.enabled\" is not supported for this model. Use \"thinking.type.adaptive\" and \"output_config.effort\" to control thinking behavior."
+  },
+  {
+   "model": "claude-opus-5",
+   "probe": "thinking disabled",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.000165
+  },
+  {
+   "model": "claude-opus-5",
+   "probe": "thinking between_tools",
+   "ok": false,
+   "status": 400,
+   "error": "\"thinking.type.between_tools\" is not supported for this model."
+  },
+  {
+   "model": "claude-opus-5",
+   "probe": "no thinking field (does it think?)",
+   "ok": true,
+   "stop": "end_turn",
+   "thinking": [
+    0
+   ],
+   "text": "**391**\n\nHere's the quick mental math:\n- 17 × 20 = 340\n- 17 × 3 = 51\n- 340 + 51 ",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.00221
+  },
+  {
+   "model": "claude-opus-5",
+   "probe": "effort=low",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.000165
+  },
+  {
+   "model": "claude-opus-5",
+   "probe": "effort=medium",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.000165
+  },
+  {
+   "model": "claude-opus-5",
+   "probe": "effort=high",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.000165
+  },
+  {
+   "model": "claude-opus-5",
+   "probe": "effort=xhigh",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.000165
+  },
+  {
+   "model": "claude-opus-5",
+   "probe": "effort=max",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.000165
+  },
+  {
+   "model": "claude-opus-5",
+   "probe": "thinking disabled+effort=xhigh",
+   "ok": false,
+   "status": 400,
+   "error": "output_config.effort 'xhigh' is not supported when thinking is disabled on this model. Use effort 'high' or below, or enable thinking."
+  },
+  {
+   "model": "claude-opus-5",
+   "probe": "thinking disabled+effort=high",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.000165
+  },
+  {
+   "model": "claude-opus-5",
+   "probe": "tool_choice auto",
+   "ok": true,
+   "stop": "tool_use",
+   "tools": 2,
+   "text": "I'll do both at once.",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.004755
+  },
+  {
+   "model": "claude-opus-5",
+   "probe": "tool_choice any",
+   "ok": true,
+   "stop": "tool_use",
+   "tools": 2,
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.00488
+  },
+  {
+   "model": "claude-opus-5",
+   "probe": "tool_choice tool",
+   "ok": true,
+   "stop": "tool_use",
+   "tools": 2,
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.00482
+  },
+  {
+   "model": "claude-opus-5",
+   "probe": "tool_choice none",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "I'll make both calls at once.",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.00263
+  },
+  {
+   "model": "claude-opus-5",
+   "probe": "parallel tools (default)",
+   "ok": true,
+   "stop": "tool_use",
+   "tools": 2,
+   "text": "I'll make both calls at once.",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.004805
+  },
+  {
+   "model": "claude-opus-5",
+   "probe": "disable_parallel_tool_use",
+   "ok": true,
+   "stop": "tool_use",
+   "tools": 1,
+   "text": "I'll make both calls at once.",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.003705
+  },
+  {
+   "model": "claude-opus-5",
+   "probe": "strict tool",
+   "ok": true,
+   "stop": "tool_use",
+   "tools": 1,
+   "text": "I'll record that word for you.",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.003295
+  },
+  {
+   "model": "claude-opus-5",
+   "probe": "thinking enabled+tool_choice any",
+   "ok": false,
+   "status": 400,
+   "error": "Thinking may not be enabled when tool_choice forces tool use."
+  },
+  {
+   "model": "claude-opus-5",
+   "probe": "output_config.format",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "{\"ok\": true}",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.00123
+  },
+  {
+   "model": "claude-opus-5",
+   "probe": "system blocks + cache_control 1h",
+   "ok": true,
+   "stop": "end_turn",
+   "thinking": [
+    0
+   ],
+   "text": "OK",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "us",
+   "cost": 0.000575,
+   "packed": 5
+  },
+  {
+   "model": "claude-opus-5",
+   "probe": "top-level cache_control",
+   "ok": true,
+   "stop": "end_turn",
+   "thinking": [
+    0
+   ],
+   "text": "OK",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "us",
+   "cost": 0.000575,
+   "packed": 5
+  },
+  {
+   "model": "claude-opus-5",
+   "probe": "metadata.user_id",
+   "ok": true,
+   "stop": "end_turn",
+   "thinking": [
+    0
+   ],
+   "text": "OK",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "us",
+   "cost": 0.000575,
+   "packed": 5
+  },
+  {
+   "model": "claude-opus-5",
+   "probe": "service_tier auto",
+   "ok": true,
+   "stop": "end_turn",
+   "thinking": [
+    0
+   ],
+   "text": "OK",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "us",
+   "cost": 0.000575,
+   "packed": 5
+  },
+  {
+   "model": "claude-opus-5",
+   "probe": "inference_geo us",
+   "ok": true,
+   "stop": "end_turn",
+   "thinking": [
+    0
+   ],
+   "text": "OK",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "us",
+   "cost": 0.000575,
+   "packed": 5
+  },
+  {
+   "model": "claude-opus-5",
+   "probe": "service_tier standard_only",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.000165
+  },
+  {
+   "model": "claude-opus-5",
+   "probe": "speed fast",
+   "ok": false,
+   "status": 400,
+   "error": "To use the `speed` parameter with 'claude-opus-5', send the `anthropic-beta: fast-mode-2026-02-01` header."
+  },
+  {
+   "model": "claude-opus-5",
+   "probe": "speed fast (beta header)",
+   "ok": false,
+   "status": 429,
+   "error": "This request would exceed your rate limit of 0 fast mode input tokens per minute (org: 4a283996-b69e-428e-8a75-22ed755628f1, model: claude-opus-5). For details, refer to: https://docs.claude.com/en/api/rate-limits. You can see the response headers for current usage. Reduce the prompt length or the maximum tokens requested, or try again later. View your current limits at https://console.anthropic.c"
+  },
+  {
+   "model": "claude-opus-5",
+   "probe": "mid-conversation system message",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "YES",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.00021
+  },
+  {
+   "model": "claude-opus-5",
+   "probe": "assistant prefill",
+   "ok": false,
+   "status": 400,
+   "error": "This model does not support assistant message prefill. The conversation must end with a user message."
+  },
+  {
+   "model": "claude-sonnet-5",
+   "probe": "baseline",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK.",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.000076
+  },
+  {
+   "model": "claude-sonnet-5",
+   "probe": "temperature=1",
+   "ok": false,
+   "status": 400,
+   "error": "temperature: Extra inputs are not permitted"
+  },
+  {
+   "model": "claude-sonnet-5",
+   "probe": "temperature=0.5",
+   "ok": false,
+   "status": 400,
+   "error": "temperature: Extra inputs are not permitted"
+  },
+  {
+   "model": "claude-sonnet-5",
+   "probe": "top_p=0.9",
+   "ok": false,
+   "status": 400,
+   "error": "top_p: Extra inputs are not permitted"
+  },
+  {
+   "model": "claude-sonnet-5",
+   "probe": "top_k=5",
+   "ok": false,
+   "status": 400,
+   "error": "top_k: Extra inputs are not permitted"
+  },
+  {
+   "model": "claude-sonnet-5",
+   "probe": "v2023 baseline",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK.",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.000076
+  },
+  {
+   "model": "claude-sonnet-5",
+   "probe": "v2023 temperature=0.5",
+   "ok": false,
+   "status": 400,
+   "error": "`temperature` is deprecated for this model."
+  },
+  {
+   "model": "claude-sonnet-5",
+   "probe": "v2023 temperature=1",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.000066
+  },
+  {
+   "model": "claude-sonnet-5",
+   "probe": "v2023 top_p=0.9",
+   "ok": false,
+   "status": 400,
+   "error": "`top_p` is deprecated for this model."
+  },
+  {
+   "model": "claude-sonnet-5",
+   "probe": "v2023 top_k=5",
+   "ok": false,
+   "status": 400,
+   "error": "`top_k` is deprecated for this model."
+  },
+  {
+   "model": "claude-sonnet-5",
+   "probe": "v2023 temperature+top_p",
+   "ok": false,
+   "status": 400,
+   "error": "`temperature` is deprecated for this model."
+  },
+  {
+   "model": "claude-sonnet-5",
+   "probe": "v2023 temperature+adaptive thinking",
+   "ok": false,
+   "status": 400,
+   "error": "`temperature` may only be set to 1 when thinking is enabled or in adaptive mode. Please consult our documentation at https://platform.claude.com/docs/en/build-with-claude/extended-thinking"
+  },
+  {
+   "model": "claude-sonnet-5",
+   "probe": "v2023 top_p=0.95+adaptive thinking",
+   "ok": false,
+   "status": 400,
+   "error": "`top_p` is deprecated for this model."
+  },
+  {
+   "model": "claude-sonnet-5",
+   "probe": "stop_sequences",
+   "ok": true,
+   "stop": "stop_sequence",
+   "thinking": [
+    0
+   ],
+   "text": "1, 2, 3, ",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.000304
+  },
+  {
+   "model": "claude-sonnet-5",
+   "probe": "max_tokens=model max",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.000066
+  },
+  {
+   "model": "claude-sonnet-5",
+   "probe": "max_tokens=model max+1",
+   "ok": false,
+   "status": 400,
+   "error": "max_tokens: 128001 > 128000, which is the maximum allowed number of output tokens for claude-sonnet-5"
+  },
+  {
+   "model": "claude-sonnet-5",
+   "probe": "thinking adaptive",
+   "ok": true,
+   "stop": "end_turn",
+   "thinking": [
+    0
+   ],
+   "text": "# Calculating 17 × 23\n\nI'll break this down using the distributive property:\n\n**",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.001634
+  },
+  {
+   "model": "claude-sonnet-5",
+   "probe": "thinking adaptive summarized",
+   "ok": true,
+   "stop": "end_turn",
+   "thinking": [
+    107
+   ],
+   "text": "**17 × 23 = 391**\n\nHere's the breakdown:\n- 17 × 20 = 340\n- 17 × 3 = 51\n- 340 + 5",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.001104
+  },
+  {
+   "model": "claude-sonnet-5",
+   "probe": "thinking adaptive omitted",
+   "ok": true,
+   "stop": "end_turn",
+   "thinking": [
+    0
+   ],
+   "text": "# Calculating 17 × 23\n\nI'll break this down using the distributive property:\n\n**",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.001614
+  },
+  {
+   "model": "claude-sonnet-5",
+   "probe": "thinking enabled budget=1024",
+   "ok": false,
+   "status": 400,
+   "error": "\"thinking.type.enabled\" is not supported for this model. Use \"thinking.type.adaptive\" and \"output_config.effort\" to control thinking behavior."
+  },
+  {
+   "model": "claude-sonnet-5",
+   "probe": "thinking disabled",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK.",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.000076
+  },
+  {
+   "model": "claude-sonnet-5",
+   "probe": "thinking between_tools",
+   "ok": false,
+   "status": 400,
+   "error": "\"thinking.type.between_tools\" is not supported for this model."
+  },
+  {
+   "model": "claude-sonnet-5",
+   "probe": "no thinking field (does it think?)",
+   "ok": true,
+   "stop": "end_turn",
+   "thinking": [
+    0
+   ],
+   "text": "**17 × 23 = 391**\n\nWork:\n- 17 × 20 = 340\n- 17 × 3 = 51\n- 340 + 51 = **391**",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.000864
+  },
+  {
+   "model": "claude-sonnet-5",
+   "probe": "effort=low",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.000066
+  },
+  {
+   "model": "claude-sonnet-5",
+   "probe": "effort=medium",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.000066
+  },
+  {
+   "model": "claude-sonnet-5",
+   "probe": "effort=high",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.000066
+  },
+  {
+   "model": "claude-sonnet-5",
+   "probe": "effort=xhigh",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK.",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.000076
+  },
+  {
+   "model": "claude-sonnet-5",
+   "probe": "effort=max",
+   "ok": true,
+   "stop": "end_turn",
+   "thinking": [
+    0
+   ],
+   "text": "OK.",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.000606
+  },
+  {
+   "model": "claude-sonnet-5",
+   "probe": "thinking disabled+effort=xhigh",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK.",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.000076
+  },
+  {
+   "model": "claude-sonnet-5",
+   "probe": "thinking disabled+effort=high",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK.",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.000076
+  },
+  {
+   "model": "claude-sonnet-5",
+   "probe": "tool_choice auto",
+   "ok": true,
+   "stop": "tool_use",
+   "tools": 2,
+   "text": "I'll record the word and note the number simultaneously.",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.002118
+  },
+  {
+   "model": "claude-sonnet-5",
+   "probe": "tool_choice any",
+   "ok": true,
+   "stop": "tool_use",
+   "tools": 2,
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.002088
+  },
+  {
+   "model": "claude-sonnet-5",
+   "probe": "tool_choice tool",
+   "ok": true,
+   "stop": "tool_use",
+   "tools": 2,
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.002064
+  },
+  {
+   "model": "claude-sonnet-5",
+   "probe": "tool_choice none",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "I'll record the word and note the number simultaneously.",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.001248
+  },
+  {
+   "model": "claude-sonnet-5",
+   "probe": "parallel tools (default)",
+   "ok": true,
+   "stop": "tool_use",
+   "tools": 2,
+   "text": "I'll record the word and note the number simultaneously.",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.002118
+  },
+  {
+   "model": "claude-sonnet-5",
+   "probe": "disable_parallel_tool_use",
+   "ok": true,
+   "stop": "tool_use",
+   "tools": 1,
+   "text": "I'll record the word and note the number simultaneously.",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.001678
+  },
+  {
+   "model": "claude-sonnet-5",
+   "probe": "strict tool",
+   "ok": true,
+   "stop": "tool_use",
+   "thinking": [
+    0
+   ],
+   "tools": 1,
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.001584
+  },
+  {
+   "model": "claude-sonnet-5",
+   "probe": "thinking enabled+tool_choice any",
+   "ok": false,
+   "status": 400,
+   "error": "Thinking may not be enabled when tool_choice forces tool use."
+  },
+  {
+   "model": "claude-sonnet-5",
+   "probe": "output_config.format",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "{\"ok\": true}",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.000492
+  },
+  {
+   "model": "claude-sonnet-5",
+   "probe": "system blocks + cache_control 1h",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "us",
+   "cost": 0.00009,
+   "packed": 5
+  },
+  {
+   "model": "claude-sonnet-5",
+   "probe": "top-level cache_control",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "us",
+   "cost": 0.00009,
+   "packed": 5
+  },
+  {
+   "model": "claude-sonnet-5",
+   "probe": "metadata.user_id",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "us",
+   "cost": 0.00009,
+   "packed": 5
+  },
+  {
+   "model": "claude-sonnet-5",
+   "probe": "service_tier auto",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "us",
+   "cost": 0.00009,
+   "packed": 5
+  },
+  {
+   "model": "claude-sonnet-5",
+   "probe": "inference_geo us",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "us",
+   "cost": 0.00009,
+   "packed": 5
+  },
+  {
+   "model": "claude-sonnet-5",
+   "probe": "service_tier standard_only",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.000066
+  },
+  {
+   "model": "claude-sonnet-5",
+   "probe": "speed fast",
+   "ok": false,
+   "status": 400,
+   "error": "'claude-sonnet-5' does not support the `speed` parameter. This feature is only available on supported models."
+  },
+  {
+   "model": "claude-sonnet-5",
+   "probe": "speed fast (beta header)",
+   "ok": false,
+   "status": 400,
+   "error": "'claude-sonnet-5' does not support the `speed` parameter. This feature is only available on supported models."
+  },
+  {
+   "model": "claude-sonnet-5",
+   "probe": "mid-conversation system message",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "YES",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.000084
+  },
+  {
+   "model": "claude-sonnet-5",
+   "probe": "assistant prefill",
+   "ok": false,
+   "status": 400,
+   "error": "This model does not support assistant message prefill. The conversation must end with a user message."
+  },
+  {
+   "model": "claude-fable-5",
+   "probe": "baseline",
+   "ok": true,
+   "stop": "end_turn",
+   "thinking": [
+    0
+   ],
+   "text": "OK",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.00083
+  },
+  {
+   "model": "claude-fable-5",
+   "probe": "temperature=1",
+   "ok": false,
+   "status": 400,
+   "error": "temperature: Extra inputs are not permitted"
+  },
+  {
+   "model": "claude-fable-5",
+   "probe": "temperature=0.5",
+   "ok": false,
+   "status": 400,
+   "error": "temperature: Extra inputs are not permitted"
+  },
+  {
+   "model": "claude-fable-5",
+   "probe": "top_p=0.9",
+   "ok": false,
+   "status": 400,
+   "error": "top_p: Extra inputs are not permitted"
+  },
+  {
+   "model": "claude-fable-5",
+   "probe": "top_k=5",
+   "ok": false,
+   "status": 400,
+   "error": "top_k: Extra inputs are not permitted"
+  },
+  {
+   "model": "claude-fable-5",
+   "probe": "v2023 baseline",
+   "ok": true,
+   "stop": "end_turn",
+   "thinking": [
+    0
+   ],
+   "text": "OK",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.00078
+  },
+  {
+   "model": "claude-fable-5",
+   "probe": "v2023 temperature=0.5",
+   "ok": false,
+   "status": 400,
+   "error": "`temperature` is deprecated for this model."
+  },
+  {
+   "model": "claude-fable-5",
+   "probe": "v2023 temperature=1",
+   "ok": true,
+   "stop": "end_turn",
+   "thinking": [
+    0
+   ],
+   "text": "OK",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.00078
+  },
+  {
+   "model": "claude-fable-5",
+   "probe": "v2023 top_p=0.9",
+   "ok": false,
+   "status": 400,
+   "error": "`top_p` is deprecated for this model."
+  },
+  {
+   "model": "claude-fable-5",
+   "probe": "v2023 top_k=5",
+   "ok": false,
+   "status": 400,
+   "error": "`top_k` is deprecated for this model."
+  },
+  {
+   "model": "claude-fable-5",
+   "probe": "v2023 temperature+top_p",
+   "ok": false,
+   "status": 400,
+   "error": "`temperature` is deprecated for this model."
+  },
+  {
+   "model": "claude-fable-5",
+   "probe": "v2023 temperature+adaptive thinking",
+   "ok": false,
+   "status": 400,
+   "error": "`temperature` may only be set to 1 when thinking is enabled or in adaptive mode. Please consult our documentation at https://platform.claude.com/docs/en/build-with-claude/extended-thinking"
+  },
+  {
+   "model": "claude-fable-5",
+   "probe": "v2023 top_p=0.95+adaptive thinking",
+   "ok": false,
+   "status": 400,
+   "error": "`top_p` is deprecated for this model."
+  },
+  {
+   "model": "claude-fable-5",
+   "probe": "stop_sequences",
+   "ok": true,
+   "stop": "stop_sequence",
+   "text": "1, 2, 3, ",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.00112
+  },
+  {
+   "model": "claude-fable-5",
+   "probe": "max_tokens=model max",
+   "ok": true,
+   "stop": "end_turn",
+   "thinking": [
+    0
+   ],
+   "text": "OK",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.00063
+  },
+  {
+   "model": "claude-fable-5",
+   "probe": "max_tokens=model max+1",
+   "ok": false,
+   "status": 400,
+   "error": "max_tokens: 128001 > 128000, which is the maximum allowed number of output tokens for claude-fable-5"
+  },
+  {
+   "model": "claude-fable-5",
+   "probe": "thinking adaptive",
+   "ok": true,
+   "stop": "end_turn",
+   "thinking": [
+    0
+   ],
+   "text": "**Thinking it through:**\n\n17 × 23 can be broken down as:\n- 17 × 20 = 340\n- 17 × ",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.00637
+  },
+  {
+   "model": "claude-fable-5",
+   "probe": "thinking adaptive summarized",
+   "ok": true,
+   "stop": "end_turn",
+   "thinking": [
+    43
+   ],
+   "text": "**17 × 23 = 391**\n\nQuick way to see it: 17 × 23 = 17 × 20 + 17 × 3 = 340 + 51 = ",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.00612
+  },
+  {
+   "model": "claude-fable-5",
+   "probe": "thinking adaptive omitted",
+   "ok": true,
+   "stop": "end_turn",
+   "thinking": [
+    0
+   ],
+   "text": "**17 × 23 = 391**\n\nQuick way to see it: 17 × 23 = 17 × 20 + 17 × 3 = 340 + 51 = ",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.00642
+  },
+  {
+   "model": "claude-fable-5",
+   "probe": "thinking enabled budget=1024",
+   "ok": false,
+   "status": 400,
+   "error": "\"thinking.type.enabled\" is not supported for this model. Use \"thinking.type.adaptive\" and \"output_config.effort\" to control thinking behavior."
+  },
+  {
+   "model": "claude-fable-5",
+   "probe": "thinking disabled",
+   "ok": false,
+   "status": 400,
+   "error": "\"thinking.type.disabled\" is not supported for this model. Use \"thinking.type.adaptive\" and \"output_config.effort\" to control thinking behavior."
+  },
+  {
+   "model": "claude-fable-5",
+   "probe": "thinking between_tools",
+   "ok": false,
+   "status": 400,
+   "error": "\"thinking.type.between_tools\" is not supported for this model."
+  },
+  {
+   "model": "claude-fable-5",
+   "probe": "no thinking field (does it think?)",
+   "ok": true,
+   "stop": "end_turn",
+   "thinking": [
+    0
+   ],
+   "text": "**17 × 23 = 391**\n\nQuick way to see it: 17 × 23 = 17 × 20 + 17 × 3 = 340 + 51 = ",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.00702
+  },
+  {
+   "model": "claude-fable-5",
+   "probe": "effort=low",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.00033
+  },
+  {
+   "model": "claude-fable-5",
+   "probe": "effort=medium",
+   "ok": true,
+   "stop": "end_turn",
+   "thinking": [
+    0
+   ],
+   "text": "OK",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.00168
+  },
+  {
+   "model": "claude-fable-5",
+   "probe": "effort=high",
+   "ok": true,
+   "stop": "end_turn",
+   "thinking": [
+    0
+   ],
+   "text": "OK",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.00068
+  },
+  {
+   "model": "claude-fable-5",
+   "probe": "effort=xhigh",
+   "ok": true,
+   "stop": "end_turn",
+   "thinking": [
+    0
+   ],
+   "text": "OK",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.00078
+  },
+  {
+   "model": "claude-fable-5",
+   "probe": "effort=max",
+   "ok": true,
+   "stop": "end_turn",
+   "thinking": [
+    0
+   ],
+   "text": "OK",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.00413
+  },
+  {
+   "model": "claude-fable-5",
+   "probe": "thinking disabled+effort=xhigh",
+   "ok": false,
+   "status": 400,
+   "error": "\"thinking.type.disabled\" is not supported for this model. Use \"thinking.type.adaptive\" and \"output_config.effort\" to control thinking behavior."
+  },
+  {
+   "model": "claude-fable-5",
+   "probe": "thinking disabled+effort=high",
+   "ok": false,
+   "status": 400,
+   "error": "\"thinking.type.disabled\" is not supported for this model. Use \"thinking.type.adaptive\" and \"output_config.effort\" to control thinking behavior."
+  },
+  {
+   "model": "claude-fable-5",
+   "probe": "tool_choice auto",
+   "ok": true,
+   "stop": "tool_use",
+   "tools": 2,
+   "text": "I'll make both calls at once since they're independent:",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.0099
+  },
+  {
+   "model": "claude-fable-5",
+   "probe": "tool_choice any",
+   "ok": true,
+   "stop": "tool_use",
+   "tools": 2,
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.0098
+  },
+  {
+   "model": "claude-fable-5",
+   "probe": "tool_choice tool",
+   "ok": true,
+   "stop": "tool_use",
+   "tools": 2,
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.00968
+  },
+  {
+   "model": "claude-fable-5",
+   "probe": "tool_choice none",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "I'll make both calls at once since they're independent:",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.00555
+  },
+  {
+   "model": "claude-fable-5",
+   "probe": "parallel tools (default)",
+   "ok": true,
+   "stop": "tool_use",
+   "tools": 2,
+   "text": "I'll make both calls simultaneously since they're independent:",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.01005
+  },
+  {
+   "model": "claude-fable-5",
+   "probe": "disable_parallel_tool_use",
+   "ok": true,
+   "stop": "tool_use",
+   "tools": 1,
+   "text": "I'll make both independent calls at once:",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.00755
+  },
+  {
+   "model": "claude-fable-5",
+   "probe": "strict tool",
+   "ok": true,
+   "stop": "tool_use",
+   "tools": 1,
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.00613
+  },
+  {
+   "model": "claude-fable-5",
+   "probe": "thinking enabled+tool_choice any",
+   "ok": false,
+   "status": 400,
+   "error": "Thinking may not be enabled when tool_choice forces tool use."
+  },
+  {
+   "model": "claude-fable-5",
+   "probe": "output_config.format",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "{\"ok\": true}",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.00246
+  },
+  {
+   "model": "claude-fable-5",
+   "probe": "system blocks + cache_control 1h",
+   "ok": true,
+   "stop": "end_turn",
+   "thinking": [
+    0
+   ],
+   "text": "OK.",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "us",
+   "cost": 0.001,
+   "packed": 5
+  },
+  {
+   "model": "claude-fable-5",
+   "probe": "top-level cache_control",
+   "ok": true,
+   "stop": "end_turn",
+   "thinking": [
+    0
+   ],
+   "text": "OK.",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "us",
+   "cost": 0.001,
+   "packed": 5
+  },
+  {
+   "model": "claude-fable-5",
+   "probe": "metadata.user_id",
+   "ok": true,
+   "stop": "end_turn",
+   "thinking": [
+    0
+   ],
+   "text": "OK.",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "us",
+   "cost": 0.001,
+   "packed": 5
+  },
+  {
+   "model": "claude-fable-5",
+   "probe": "service_tier auto",
+   "ok": true,
+   "stop": "end_turn",
+   "thinking": [
+    0
+   ],
+   "text": "OK.",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "us",
+   "cost": 0.001,
+   "packed": 5
+  },
+  {
+   "model": "claude-fable-5",
+   "probe": "inference_geo us",
+   "ok": true,
+   "stop": "end_turn",
+   "thinking": [
+    0
+   ],
+   "text": "OK.",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "us",
+   "cost": 0.001,
+   "packed": 5
+  },
+  {
+   "model": "claude-fable-5",
+   "probe": "service_tier standard_only",
+   "ok": true,
+   "stop": "end_turn",
+   "thinking": [
+    0
+   ],
+   "text": "OK",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.00063
+  },
+  {
+   "model": "claude-fable-5",
+   "probe": "speed fast",
+   "ok": false,
+   "status": 400,
+   "error": "'claude-fable-5' does not support the `speed` parameter. This feature is only available on supported models."
+  },
+  {
+   "model": "claude-fable-5",
+   "probe": "speed fast (beta header)",
+   "ok": false,
+   "status": 400,
+   "error": "'claude-fable-5' does not support the `speed` parameter. This feature is only available on supported models."
+  },
+  {
+   "model": "claude-fable-5",
+   "probe": "mid-conversation system message",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "YES",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.00042
+  },
+  {
+   "model": "claude-fable-5",
+   "probe": "assistant prefill",
+   "ok": false,
+   "status": 400,
+   "error": "This model does not support assistant message prefill. The conversation must end with a user message."
+  },
+  {
+   "model": "claude-opus-4-8",
+   "probe": "baseline",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.000165
+  },
+  {
+   "model": "claude-opus-4-8",
+   "probe": "temperature=1",
+   "ok": false,
+   "status": 400,
+   "error": "temperature: Extra inputs are not permitted"
+  },
+  {
+   "model": "claude-opus-4-8",
+   "probe": "temperature=0.5",
+   "ok": false,
+   "status": 400,
+   "error": "temperature: Extra inputs are not permitted"
+  },
+  {
+   "model": "claude-opus-4-8",
+   "probe": "top_p=0.9",
+   "ok": false,
+   "status": 400,
+   "error": "top_p: Extra inputs are not permitted"
+  },
+  {
+   "model": "claude-opus-4-8",
+   "probe": "top_k=5",
+   "ok": false,
+   "status": 400,
+   "error": "top_k: Extra inputs are not permitted"
+  },
+  {
+   "model": "claude-opus-4-8",
+   "probe": "v2023 baseline",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.000165
+  },
+  {
+   "model": "claude-opus-4-8",
+   "probe": "v2023 temperature=0.5",
+   "ok": false,
+   "status": 400,
+   "error": "`temperature` is deprecated for this model."
+  },
+  {
+   "model": "claude-opus-4-8",
+   "probe": "v2023 temperature=1",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.000165
+  },
+  {
+   "model": "claude-opus-4-8",
+   "probe": "v2023 top_p=0.9",
+   "ok": false,
+   "status": 400,
+   "error": "`top_p` is deprecated for this model."
+  },
+  {
+   "model": "claude-opus-4-8",
+   "probe": "v2023 top_k=5",
+   "ok": false,
+   "status": 400,
+   "error": "`top_k` is deprecated for this model."
+  },
+  {
+   "model": "claude-opus-4-8",
+   "probe": "v2023 temperature+top_p",
+   "ok": false,
+   "status": 400,
+   "error": "`temperature` is deprecated for this model."
+  },
+  {
+   "model": "claude-opus-4-8",
+   "probe": "v2023 temperature+adaptive thinking",
+   "ok": false,
+   "status": 400,
+   "error": "`temperature` may only be set to 1 when thinking is enabled or in adaptive mode. Please consult our documentation at https://platform.claude.com/docs/en/build-with-claude/extended-thinking"
+  },
+  {
+   "model": "claude-opus-4-8",
+   "probe": "v2023 top_p=0.95+adaptive thinking",
+   "ok": false,
+   "status": 400,
+   "error": "`top_p` is deprecated for this model."
+  },
+  {
+   "model": "claude-opus-4-8",
+   "probe": "stop_sequences",
+   "ok": true,
+   "stop": "stop_sequence",
+   "text": "1, 2, 3, ",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.00036
+  },
+  {
+   "model": "claude-opus-4-8",
+   "probe": "max_tokens=model max",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.000165
+  },
+  {
+   "model": "claude-opus-4-8",
+   "probe": "max_tokens=model max+1",
+   "ok": false,
+   "status": 400,
+   "error": "max_tokens: 128001 > 128000, which is the maximum allowed number of output tokens for claude-opus-4-8"
+  },
+  {
+   "model": "claude-opus-4-8",
+   "probe": "thinking adaptive",
+   "ok": true,
+   "stop": "end_turn",
+   "thinking": [
+    0
+   ],
+   "text": "**17 × 23 = 391**\n\nHere's the quick breakdown:\n- 17 × 20 = 340\n- 17 × 3 = 51\n- 3",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.002535
+  },
+  {
+   "model": "claude-opus-4-8",
+   "probe": "thinking adaptive summarized",
+   "ok": true,
+   "stop": "end_turn",
+   "thinking": [
+    80
+   ],
+   "text": "**17 × 23 = 391**\n\nHere's the quick breakdown:\n- 17 × 20 = 340\n- 17 × 3 = 51\n- 3",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.002535
+  },
+  {
+   "model": "claude-opus-4-8",
+   "probe": "thinking adaptive omitted",
+   "ok": true,
+   "stop": "end_turn",
+   "thinking": [
+    0
+   ],
+   "text": "**17 × 23 = 391**\n\nHere's the quick breakdown:\n- 17 × 20 = 340\n- 17 × 3 = 51\n- 3",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.002535
+  },
+  {
+   "model": "claude-opus-4-8",
+   "probe": "thinking enabled budget=1024",
+   "ok": false,
+   "status": 400,
+   "error": "\"thinking.type.enabled\" is not supported for this model. Use \"thinking.type.adaptive\" and \"output_config.effort\" to control thinking behavior."
+  },
+  {
+   "model": "claude-opus-4-8",
+   "probe": "thinking disabled",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.000165
+  },
+  {
+   "model": "claude-opus-4-8",
+   "probe": "thinking between_tools",
+   "ok": false,
+   "status": 400,
+   "error": "\"thinking.type.between_tools\" is not supported for this model."
+  },
+  {
+   "model": "claude-opus-4-8",
+   "probe": "no thinking field (does it think?)",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "Let me work through this.\n\n17 × 23\n= 17 × 20 + 17 × 3\n= 340 + 51\n= 391\n\nSo 17 × ",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.00151
+  },
+  {
+   "model": "claude-opus-4-8",
+   "probe": "effort=low",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.000165
+  },
+  {
+   "model": "claude-opus-4-8",
+   "probe": "effort=medium",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.000165
+  },
+  {
+   "model": "claude-opus-4-8",
+   "probe": "effort=high",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.000165
+  },
+  {
+   "model": "claude-opus-4-8",
+   "probe": "effort=xhigh",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.000165
+  },
+  {
+   "model": "claude-opus-4-8",
+   "probe": "effort=max",
+   "ok": true,
+   "stop": "max_tokens",
+   "text": "I can see you've shared what appears to be a safety-related instruction. I notic",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.005055
+  },
+  {
+   "model": "claude-opus-4-8",
+   "probe": "thinking disabled+effort=xhigh",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.000165
+  },
+  {
+   "model": "claude-opus-4-8",
+   "probe": "thinking disabled+effort=high",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.000165
+  },
+  {
+   "model": "claude-opus-4-8",
+   "probe": "tool_choice auto",
+   "ok": true,
+   "stop": "tool_use",
+   "tools": 2,
+   "text": "I'll record the word and note the number for you, both at once.",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.005
+  },
+  {
+   "model": "claude-opus-4-8",
+   "probe": "tool_choice any",
+   "ok": true,
+   "stop": "tool_use",
+   "tools": 2,
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.0049
+  },
+  {
+   "model": "claude-opus-4-8",
+   "probe": "tool_choice tool",
+   "ok": true,
+   "stop": "tool_use",
+   "tools": 2,
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.00484
+  },
+  {
+   "model": "claude-opus-4-8",
+   "probe": "tool_choice none",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "I'll record the word and note the number for you.",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.002725
+  },
+  {
+   "model": "claude-opus-4-8",
+   "probe": "parallel tools (default)",
+   "ok": true,
+   "stop": "tool_use",
+   "tools": 2,
+   "text": "I'll record the word \"apple\" and note the number 7 for you.",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.005075
+  },
+  {
+   "model": "claude-opus-4-8",
+   "probe": "disable_parallel_tool_use",
+   "ok": true,
+   "stop": "tool_use",
+   "tools": 1,
+   "text": "I'll record the word \"apple\" and note the number 7 for you.",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.003975
+  },
+  {
+   "model": "claude-opus-4-8",
+   "probe": "strict tool",
+   "ok": true,
+   "stop": "tool_use",
+   "tools": 1,
+   "text": "I'll record the word \"pear\" for you.",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.003415
+  },
+  {
+   "model": "claude-opus-4-8",
+   "probe": "thinking enabled+tool_choice any",
+   "ok": false,
+   "status": 400,
+   "error": "Thinking may not be enabled when tool_choice forces tool use."
+  },
+  {
+   "model": "claude-opus-4-8",
+   "probe": "output_config.format",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "{\"ok\":true}",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.001205
+  },
+  {
+   "model": "claude-opus-4-8",
+   "probe": "system blocks + cache_control 1h",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "us",
+   "cost": 0.000225,
+   "packed": 5
+  },
+  {
+   "model": "claude-opus-4-8",
+   "probe": "top-level cache_control",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "us",
+   "cost": 0.000225,
+   "packed": 5
+  },
+  {
+   "model": "claude-opus-4-8",
+   "probe": "metadata.user_id",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "us",
+   "cost": 0.000225,
+   "packed": 5
+  },
+  {
+   "model": "claude-opus-4-8",
+   "probe": "service_tier auto",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "us",
+   "cost": 0.000225,
+   "packed": 5
+  },
+  {
+   "model": "claude-opus-4-8",
+   "probe": "inference_geo us",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "us",
+   "cost": 0.000225,
+   "packed": 5
+  },
+  {
+   "model": "claude-opus-4-8",
+   "probe": "service_tier standard_only",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.000165
+  },
+  {
+   "model": "claude-opus-4-8",
+   "probe": "speed fast",
+   "ok": false,
+   "status": 400,
+   "error": "To use the `speed` parameter with 'claude-opus-4-8', send the `anthropic-beta: fast-mode-2026-02-01` header."
+  },
+  {
+   "model": "claude-opus-4-8",
+   "probe": "speed fast (beta header)",
+   "ok": false,
+   "status": 429,
+   "error": "This request would exceed your rate limit of 0 fast mode input tokens per minute (org: 4a283996-b69e-428e-8a75-22ed755628f1, model: claude-opus-4-8). For details, refer to: https://docs.claude.com/en/api/rate-limits. You can see the response headers for current usage. Reduce the prompt length or the maximum tokens requested, or try again later. View your current limits at https://console.anthropic"
+  },
+  {
+   "model": "claude-opus-4-8",
+   "probe": "mid-conversation system message",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "YES",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.00021
+  },
+  {
+   "model": "claude-opus-4-8",
+   "probe": "assistant prefill",
+   "ok": false,
+   "status": 400,
+   "error": "This model does not support assistant message prefill. The conversation must end with a user message."
+  },
+  {
+   "model": "claude-opus-4-7",
+   "probe": "baseline",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.00024
+  },
+  {
+   "model": "claude-opus-4-7",
+   "probe": "temperature=1",
+   "ok": false,
+   "status": 400,
+   "error": "temperature: Extra inputs are not permitted"
+  },
+  {
+   "model": "claude-opus-4-7",
+   "probe": "temperature=0.5",
+   "ok": false,
+   "status": 400,
+   "error": "temperature: Extra inputs are not permitted"
+  },
+  {
+   "model": "claude-opus-4-7",
+   "probe": "top_p=0.9",
+   "ok": false,
+   "status": 400,
+   "error": "top_p: Extra inputs are not permitted"
+  },
+  {
+   "model": "claude-opus-4-7",
+   "probe": "top_k=5",
+   "ok": false,
+   "status": 400,
+   "error": "top_k: Extra inputs are not permitted"
+  },
+  {
+   "model": "claude-opus-4-7",
+   "probe": "v2023 baseline",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.00024
+  },
+  {
+   "model": "claude-opus-4-7",
+   "probe": "v2023 temperature=0.5",
+   "ok": false,
+   "status": 400,
+   "error": "`temperature` is deprecated for this model."
+  },
+  {
+   "model": "claude-opus-4-7",
+   "probe": "v2023 temperature=1",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.00024
+  },
+  {
+   "model": "claude-opus-4-7",
+   "probe": "v2023 top_p=0.9",
+   "ok": false,
+   "status": 400,
+   "error": "`top_p` is deprecated for this model."
+  },
+  {
+   "model": "claude-opus-4-7",
+   "probe": "v2023 top_k=5",
+   "ok": false,
+   "status": 400,
+   "error": "`top_k` is deprecated for this model."
+  },
+  {
+   "model": "claude-opus-4-7",
+   "probe": "v2023 temperature+top_p",
+   "ok": false,
+   "status": 400,
+   "error": "`temperature` is deprecated for this model."
+  },
+  {
+   "model": "claude-opus-4-7",
+   "probe": "v2023 temperature+adaptive thinking",
+   "ok": false,
+   "status": 400,
+   "error": "`temperature` may only be set to 1 when thinking is enabled or in adaptive mode. Please consult our documentation at https://platform.claude.com/docs/en/build-with-claude/extended-thinking"
+  },
+  {
+   "model": "claude-opus-4-7",
+   "probe": "v2023 top_p=0.95+adaptive thinking",
+   "ok": false,
+   "status": 400,
+   "error": "`top_p` is deprecated for this model."
+  },
+  {
+   "model": "claude-opus-4-7",
+   "probe": "stop_sequences",
+   "ok": true,
+   "stop": "stop_sequence",
+   "text": "1, 2, 3, ",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.00041
+  },
+  {
+   "model": "claude-opus-4-7",
+   "probe": "max_tokens=model max",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.00024
+  },
+  {
+   "model": "claude-opus-4-7",
+   "probe": "max_tokens=model max+1",
+   "ok": false,
+   "status": 400,
+   "error": "max_tokens: 128001 > 128000, which is the maximum allowed number of output tokens for claude-opus-4-7"
+  },
+  {
+   "model": "claude-opus-4-7",
+   "probe": "thinking adaptive",
+   "ok": true,
+   "stop": "end_turn",
+   "thinking": [
+    0
+   ],
+   "text": "Thinking through it:\n- 17 × 20 = 340\n- 17 × 3 = 51\n- 340 + 51 = 391\n\n**17 × 23 =",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.00276
+  },
+  {
+   "model": "claude-opus-4-7",
+   "probe": "thinking adaptive summarized",
+   "ok": true,
+   "stop": "end_turn",
+   "thinking": [
+    101
+   ],
+   "text": "Thinking through it:\n- 17 × 20 = 340\n- 17 × 3 = 51\n- 340 + 51 = 391\n\n**17 × 23 =",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.00276
+  },
+  {
+   "model": "claude-opus-4-7",
+   "probe": "thinking adaptive omitted",
+   "ok": true,
+   "stop": "end_turn",
+   "thinking": [
+    0
+   ],
+   "text": "Thinking through it:\n- 17 × 20 = 340\n- 17 × 3 = 51\n- 340 + 51 = 391\n\n**17 × 23 =",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.00276
+  },
+  {
+   "model": "claude-opus-4-7",
+   "probe": "thinking enabled budget=1024",
+   "ok": false,
+   "status": 400,
+   "error": "\"thinking.type.enabled\" is not supported for this model. Use \"thinking.type.adaptive\" and \"output_config.effort\" to control thinking behavior."
+  },
+  {
+   "model": "claude-opus-4-7",
+   "probe": "thinking disabled",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.00024
+  },
+  {
+   "model": "claude-opus-4-7",
+   "probe": "thinking between_tools",
+   "ok": false,
+   "status": 400,
+   "error": "\"thinking.type.between_tools\" is not supported for this model."
+  },
+  {
+   "model": "claude-opus-4-7",
+   "probe": "no thinking field (does it think?)",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "Let me think through this step by step.\n\n17 × 23\n= 17 × (20 + 3)\n= (17 × 20) + (",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.00196
+  },
+  {
+   "model": "claude-opus-4-7",
+   "probe": "effort=low",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.00024
+  },
+  {
+   "model": "claude-opus-4-7",
+   "probe": "effort=medium",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.00024
+  },
+  {
+   "model": "claude-opus-4-7",
+   "probe": "effort=high",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.00024
+  },
+  {
+   "model": "claude-opus-4-7",
+   "probe": "effort=xhigh",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.00024
+  },
+  {
+   "model": "claude-opus-4-7",
+   "probe": "effort=max",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.00024
+  },
+  {
+   "model": "claude-opus-4-7",
+   "probe": "thinking disabled+effort=xhigh",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.00024
+  },
+  {
+   "model": "claude-opus-4-7",
+   "probe": "thinking disabled+effort=high",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.00024
+  },
+  {
+   "model": "claude-opus-4-7",
+   "probe": "tool_choice auto",
+   "ok": true,
+   "stop": "tool_use",
+   "tools": 2,
+   "text": "I'll perform both actions in parallel for you.",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.0073
+  },
+  {
+   "model": "claude-opus-4-7",
+   "probe": "tool_choice any",
+   "ok": true,
+   "stop": "tool_use",
+   "tools": 2,
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.007095
+  },
+  {
+   "model": "claude-opus-4-7",
+   "probe": "tool_choice tool",
+   "ok": true,
+   "stop": "tool_use",
+   "tools": 2,
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.007035
+  },
+  {
+   "model": "claude-opus-4-7",
+   "probe": "tool_choice none",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "I'll call both tools in parallel for you.",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.0049
+  },
+  {
+   "model": "claude-opus-4-7",
+   "probe": "parallel tools (default)",
+   "ok": true,
+   "stop": "tool_use",
+   "tools": 2,
+   "text": "I'll call both tools in parallel for you.",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.007275
+  },
+  {
+   "model": "claude-opus-4-7",
+   "probe": "disable_parallel_tool_use",
+   "ok": true,
+   "stop": "tool_use",
+   "tools": 1,
+   "text": "I'll record the word and note the number in parallel.",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.004645
+  },
+  {
+   "model": "claude-opus-4-7",
+   "probe": "strict tool",
+   "ok": true,
+   "stop": "tool_use",
+   "tools": 1,
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.005415
+  },
+  {
+   "model": "claude-opus-4-7",
+   "probe": "thinking enabled+tool_choice any",
+   "ok": false,
+   "status": 400,
+   "error": "Thinking may not be enabled when tool_choice forces tool use."
+  },
+  {
+   "model": "claude-opus-4-7",
+   "probe": "output_config.format",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "{\"ok\":true}",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.001305
+  },
+  {
+   "model": "claude-opus-4-7",
+   "probe": "system blocks + cache_control 1h",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "us",
+   "cost": 0.0003,
+   "packed": 5
+  },
+  {
+   "model": "claude-opus-4-7",
+   "probe": "top-level cache_control",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "us",
+   "cost": 0.0003,
+   "packed": 5
+  },
+  {
+   "model": "claude-opus-4-7",
+   "probe": "metadata.user_id",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "us",
+   "cost": 0.0003,
+   "packed": 5
+  },
+  {
+   "model": "claude-opus-4-7",
+   "probe": "service_tier auto",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "us",
+   "cost": 0.0003,
+   "packed": 5
+  },
+  {
+   "model": "claude-opus-4-7",
+   "probe": "inference_geo us",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "us",
+   "cost": 0.0003,
+   "packed": 5
+  },
+  {
+   "model": "claude-opus-4-7",
+   "probe": "service_tier standard_only",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.00024
+  },
+  {
+   "model": "claude-opus-4-7",
+   "probe": "speed fast",
+   "ok": false,
+   "status": 400,
+   "error": "'claude-opus-4-7' does not support the `speed` parameter. This feature is only available on supported models."
+  },
+  {
+   "model": "claude-opus-4-7",
+   "probe": "speed fast (beta header)",
+   "ok": false,
+   "status": 400,
+   "error": "'claude-opus-4-7' does not support the `speed` parameter. This feature is only available on supported models."
+  },
+  {
+   "model": "claude-opus-4-7",
+   "probe": "mid-conversation system message",
+   "ok": false,
+   "status": 400,
+   "error": "role 'system' is not supported on this model"
+  },
+  {
+   "model": "claude-opus-4-7",
+   "probe": "assistant prefill",
+   "ok": false,
+   "status": 400,
+   "error": "This model does not support assistant message prefill. The conversation must end with a user message."
+  },
+  {
+   "model": "claude-sonnet-4-6",
+   "probe": "baseline",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK.",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.000108
+  },
+  {
+   "model": "claude-sonnet-4-6",
+   "probe": "temperature=1",
+   "ok": false,
+   "status": 400,
+   "error": "temperature: Extra inputs are not permitted"
+  },
+  {
+   "model": "claude-sonnet-4-6",
+   "probe": "temperature=0.5",
+   "ok": false,
+   "status": 400,
+   "error": "temperature: Extra inputs are not permitted"
+  },
+  {
+   "model": "claude-sonnet-4-6",
+   "probe": "top_p=0.9",
+   "ok": false,
+   "status": 400,
+   "error": "top_p: Extra inputs are not permitted"
+  },
+  {
+   "model": "claude-sonnet-4-6",
+   "probe": "top_k=5",
+   "ok": false,
+   "status": 400,
+   "error": "top_k: Extra inputs are not permitted"
+  },
+  {
+   "model": "claude-sonnet-4-6",
+   "probe": "v2023 baseline",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK.",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.000108
+  },
+  {
+   "model": "claude-sonnet-4-6",
+   "probe": "v2023 temperature=0.5",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK.",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.000108
+  },
+  {
+   "model": "claude-sonnet-4-6",
+   "probe": "v2023 temperature=1",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK.",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.000108
+  },
+  {
+   "model": "claude-sonnet-4-6",
+   "probe": "v2023 top_p=0.9",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK.",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.000108
+  },
+  {
+   "model": "claude-sonnet-4-6",
+   "probe": "v2023 top_k=5",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK.",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.000108
+  },
+  {
+   "model": "claude-sonnet-4-6",
+   "probe": "v2023 temperature+top_p",
+   "ok": false,
+   "status": 400,
+   "error": "`temperature` and `top_p` cannot both be specified for this model. Please use only one."
+  },
+  {
+   "model": "claude-sonnet-4-6",
+   "probe": "v2023 temperature+adaptive thinking",
+   "ok": false,
+   "status": 400,
+   "error": "`temperature` may only be set to 1 when thinking is enabled or in adaptive mode. Please consult our documentation at https://platform.claude.com/docs/en/build-with-claude/extended-thinking"
+  },
+  {
+   "model": "claude-sonnet-4-6",
+   "probe": "v2023 top_p=0.95+adaptive thinking",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK.",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.000108
+  },
+  {
+   "model": "claude-sonnet-4-6",
+   "probe": "stop_sequences",
+   "ok": true,
+   "stop": "stop_sequence",
+   "text": "1, 2, 3, ",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.000228
+  },
+  {
+   "model": "claude-sonnet-4-6",
+   "probe": "max_tokens=model max",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK.",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.000108
+  },
+  {
+   "model": "claude-sonnet-4-6",
+   "probe": "max_tokens=model max+1",
+   "ok": false,
+   "status": 400,
+   "error": "max_tokens: 128001 > 128000, which is the maximum allowed number of output tokens for claude-sonnet-4-6"
+  },
+  {
+   "model": "claude-sonnet-4-6",
+   "probe": "thinking adaptive",
+   "ok": true,
+   "stop": "end_turn",
+   "thinking": [
+    44
+   ],
+   "text": "## Working it out:\n\n17 × 23\n\n= 17 × 20 + 17 × 3\n\n= 340 + 51\n\n= **391**",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.001416
+  },
+  {
+   "model": "claude-sonnet-4-6",
+   "probe": "thinking adaptive summarized",
+   "ok": true,
+   "stop": "end_turn",
+   "thinking": [
+    44
+   ],
+   "text": "## Working it out\n\nI'll break this down:\n\n**17 × 23**\n= 17 × 20 + 17 × 3\n= 340 +",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.001536
+  },
+  {
+   "model": "claude-sonnet-4-6",
+   "probe": "thinking adaptive omitted",
+   "ok": true,
+   "stop": "end_turn",
+   "thinking": [
+    0
+   ],
+   "text": "## Working it out:\n\n**17 × 23**\n\nI'll break it apart:\n- 17 × 20 = 340\n- 17 × 3 =",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.001641
+  },
+  {
+   "model": "claude-sonnet-4-6",
+   "probe": "thinking enabled budget=1024",
+   "ok": true,
+   "stop": "end_turn",
+   "thinking": [
+    3
+   ],
+   "text": "17 × 23 = **391**\n\nHere's the breakdown:\n- 17 × 20 = 340\n- 17 × 3 = 51\n- 340 + 5",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.001104
+  },
+  {
+   "model": "claude-sonnet-4-6",
+   "probe": "thinking disabled",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK.",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.000108
+  },
+  {
+   "model": "claude-sonnet-4-6",
+   "probe": "thinking between_tools",
+   "ok": false,
+   "status": 400,
+   "error": "\"thinking.type.between_tools\" is not supported for this model."
+  },
+  {
+   "model": "claude-sonnet-4-6",
+   "probe": "no thinking field (does it think?)",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "Let me think through this step by step.\n\n17 × 23\n\nI can break this down:\n- 17 × ",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.000981
+  },
+  {
+   "model": "claude-sonnet-4-6",
+   "probe": "effort=low",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK.",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.000108
+  },
+  {
+   "model": "claude-sonnet-4-6",
+   "probe": "effort=medium",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK.",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.000108
+  },
+  {
+   "model": "claude-sonnet-4-6",
+   "probe": "effort=high",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK.",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.000108
+  },
+  {
+   "model": "claude-sonnet-4-6",
+   "probe": "effort=xhigh",
+   "ok": false,
+   "status": 400,
+   "error": "This model does not support effort level 'xhigh'. Supported levels: high, low, max, medium."
+  },
+  {
+   "model": "claude-sonnet-4-6",
+   "probe": "effort=max",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK.",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.000108
+  },
+  {
+   "model": "claude-sonnet-4-6",
+   "probe": "thinking disabled+effort=xhigh",
+   "ok": false,
+   "status": 400,
+   "error": "This model does not support effort level 'xhigh'. Supported levels: high, low, max, medium."
+  },
+  {
+   "model": "claude-sonnet-4-6",
+   "probe": "thinking disabled+effort=high",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK.",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.000108
+  },
+  {
+   "model": "claude-sonnet-4-6",
+   "probe": "tool_choice auto",
+   "ok": true,
+   "stop": "tool_use",
+   "tools": 2,
+   "text": "Sure! I'll record the word \"apple\" and note the number 7 simultaneously right aw",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.003516
+  },
+  {
+   "model": "claude-sonnet-4-6",
+   "probe": "tool_choice any",
+   "ok": true,
+   "stop": "tool_use",
+   "tools": 2,
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.003237
+  },
+  {
+   "model": "claude-sonnet-4-6",
+   "probe": "tool_choice tool",
+   "ok": true,
+   "stop": "tool_use",
+   "tools": 2,
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.003201
+  },
+  {
+   "model": "claude-sonnet-4-6",
+   "probe": "tool_choice none",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "Sure! I'll record the word \"apple\" and note the number 7 simultaneously right aw",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.002361
+  },
+  {
+   "model": "claude-sonnet-4-6",
+   "probe": "parallel tools (default)",
+   "ok": true,
+   "stop": "tool_use",
+   "tools": 2,
+   "text": "Sure! I'll record the word \"apple\" and note the number 7 simultaneously right aw",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.003516
+  },
+  {
+   "model": "claude-sonnet-4-6",
+   "probe": "disable_parallel_tool_use",
+   "ok": true,
+   "stop": "tool_use",
+   "tools": 1,
+   "text": "I'll take care of both actions simultaneously right away!",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.002097
+  },
+  {
+   "model": "claude-sonnet-4-6",
+   "probe": "strict tool",
+   "ok": true,
+   "stop": "tool_use",
+   "tools": 1,
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.002508
+  },
+  {
+   "model": "claude-sonnet-4-6",
+   "probe": "thinking enabled+tool_choice any",
+   "ok": false,
+   "status": 400,
+   "error": "Thinking may not be enabled when tool_choice forces tool use."
+  },
+  {
+   "model": "claude-sonnet-4-6",
+   "probe": "output_config.format",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "{\"ok\":true}",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.000576
+  },
+  {
+   "model": "claude-sonnet-4-6",
+   "probe": "system blocks + cache_control 1h",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK.",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "us",
+   "cost": 0.000138,
+   "packed": 5
+  },
+  {
+   "model": "claude-sonnet-4-6",
+   "probe": "top-level cache_control",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK.",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "us",
+   "cost": 0.000138,
+   "packed": 5
+  },
+  {
+   "model": "claude-sonnet-4-6",
+   "probe": "metadata.user_id",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK.",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "us",
+   "cost": 0.000138,
+   "packed": 5
+  },
+  {
+   "model": "claude-sonnet-4-6",
+   "probe": "service_tier auto",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK.",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "us",
+   "cost": 0.000138,
+   "packed": 5
+  },
+  {
+   "model": "claude-sonnet-4-6",
+   "probe": "inference_geo us",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK.",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "us",
+   "cost": 0.000138,
+   "packed": 5
+  },
+  {
+   "model": "claude-sonnet-4-6",
+   "probe": "service_tier standard_only",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK.",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.000108
+  },
+  {
+   "model": "claude-sonnet-4-6",
+   "probe": "speed fast",
+   "ok": false,
+   "status": 400,
+   "error": "'claude-sonnet-4-6' does not support the `speed` parameter. This feature is only available on supported models."
+  },
+  {
+   "model": "claude-sonnet-4-6",
+   "probe": "speed fast (beta header)",
+   "ok": false,
+   "status": 400,
+   "error": "'claude-sonnet-4-6' does not support the `speed` parameter. This feature is only available on supported models."
+  },
+  {
+   "model": "claude-sonnet-4-6",
+   "probe": "mid-conversation system message",
+   "ok": false,
+   "status": 400,
+   "error": "role 'system' is not supported on this model"
+  },
+  {
+   "model": "claude-sonnet-4-6",
+   "probe": "assistant prefill",
+   "ok": false,
+   "status": 400,
+   "error": "This model does not support assistant message prefill. The conversation must end with a user message."
+  },
+  {
+   "model": "claude-opus-4-6",
+   "probe": "baseline",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK.",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.00018
+  },
+  {
+   "model": "claude-opus-4-6",
+   "probe": "temperature=1",
+   "ok": false,
+   "status": 400,
+   "error": "temperature: Extra inputs are not permitted"
+  },
+  {
+   "model": "claude-opus-4-6",
+   "probe": "temperature=0.5",
+   "ok": false,
+   "status": 400,
+   "error": "temperature: Extra inputs are not permitted"
+  },
+  {
+   "model": "claude-opus-4-6",
+   "probe": "top_p=0.9",
+   "ok": false,
+   "status": 400,
+   "error": "top_p: Extra inputs are not permitted"
+  },
+  {
+   "model": "claude-opus-4-6",
+   "probe": "top_k=5",
+   "ok": false,
+   "status": 400,
+   "error": "top_k: Extra inputs are not permitted"
+  },
+  {
+   "model": "claude-opus-4-6",
+   "probe": "v2023 baseline",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK.",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.00018
+  },
+  {
+   "model": "claude-opus-4-6",
+   "probe": "v2023 temperature=0.5",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK.",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.00018
+  },
+  {
+   "model": "claude-opus-4-6",
+   "probe": "v2023 temperature=1",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK.",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.00018
+  },
+  {
+   "model": "claude-opus-4-6",
+   "probe": "v2023 top_p=0.9",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK.",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.00018
+  },
+  {
+   "model": "claude-opus-4-6",
+   "probe": "v2023 top_k=5",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK.",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.00018
+  },
+  {
+   "model": "claude-opus-4-6",
+   "probe": "v2023 temperature+top_p",
+   "ok": false,
+   "status": 400,
+   "error": "`temperature` and `top_p` cannot both be specified for this model. Please use only one."
+  },
+  {
+   "model": "claude-opus-4-6",
+   "probe": "v2023 temperature+adaptive thinking",
+   "ok": false,
+   "status": 400,
+   "error": "`temperature` may only be set to 1 when thinking is enabled or in adaptive mode. Please consult our documentation at https://platform.claude.com/docs/en/build-with-claude/extended-thinking"
+  },
+  {
+   "model": "claude-opus-4-6",
+   "probe": "v2023 top_p=0.95+adaptive thinking",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK.",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.00018
+  },
+  {
+   "model": "claude-opus-4-6",
+   "probe": "stop_sequences",
+   "ok": true,
+   "stop": "stop_sequence",
+   "text": "1, 2, 3, ",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.00038
+  },
+  {
+   "model": "claude-opus-4-6",
+   "probe": "max_tokens=model max",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK.",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.00018
+  },
+  {
+   "model": "claude-opus-4-6",
+   "probe": "max_tokens=model max+1",
+   "ok": false,
+   "status": 400,
+   "error": "max_tokens: 128001 > 128000, which is the maximum allowed number of output tokens for claude-opus-4-6"
+  },
+  {
+   "model": "claude-opus-4-6",
+   "probe": "thinking adaptive",
+   "ok": true,
+   "stop": "end_turn",
+   "thinking": [
+    43
+   ],
+   "text": "**Thinking:**\n\nI can break this down using the distributive property:\n\n17 × 23 =",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.00301
+  },
+  {
+   "model": "claude-opus-4-6",
+   "probe": "thinking adaptive summarized",
+   "ok": true,
+   "stop": "end_turn",
+   "thinking": [
+    43
+   ],
+   "text": "**Thinking:**\n\nI can break this down using the distributive property:\n\n17 × 23 =",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.00301
+  },
+  {
+   "model": "claude-opus-4-6",
+   "probe": "thinking adaptive omitted",
+   "ok": true,
+   "stop": "end_turn",
+   "thinking": [
+    0
+   ],
+   "text": "**Thinking:**\n\nI can break this down using the distributive property:\n\n17 × 23 =",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.00301
+  },
+  {
+   "model": "claude-opus-4-6",
+   "probe": "thinking enabled budget=1024",
+   "ok": true,
+   "stop": "end_turn",
+   "thinking": [
+    43
+   ],
+   "text": "17 × 23 = **391**",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.001565
+  },
+  {
+   "model": "claude-opus-4-6",
+   "probe": "thinking disabled",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK.",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.00018
+  },
+  {
+   "model": "claude-opus-4-6",
+   "probe": "thinking between_tools",
+   "ok": false,
+   "status": 400,
+   "error": "\"thinking.type.between_tools\" is not supported for this model."
+  },
+  {
+   "model": "claude-opus-4-6",
+   "probe": "no thinking field (does it think?)",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "## Thinking it through\n\nI need to calculate 17 × 23.\n\nI can break this down:\n- 1",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.002385
+  },
+  {
+   "model": "claude-opus-4-6",
+   "probe": "effort=low",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK.",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.00018
+  },
+  {
+   "model": "claude-opus-4-6",
+   "probe": "effort=medium",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK.",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.00018
+  },
+  {
+   "model": "claude-opus-4-6",
+   "probe": "effort=high",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK.",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.00018
+  },
+  {
+   "model": "claude-opus-4-6",
+   "probe": "effort=xhigh",
+   "ok": false,
+   "status": 400,
+   "error": "This model does not support effort level 'xhigh'. Supported levels: high, low, max, medium."
+  },
+  {
+   "model": "claude-opus-4-6",
+   "probe": "effort=max",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK.",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.00018
+  },
+  {
+   "model": "claude-opus-4-6",
+   "probe": "thinking disabled+effort=xhigh",
+   "ok": false,
+   "status": 400,
+   "error": "This model does not support effort level 'xhigh'. Supported levels: high, low, max, medium."
+  },
+  {
+   "model": "claude-opus-4-6",
+   "probe": "thinking disabled+effort=high",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK.",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.00018
+  },
+  {
+   "model": "claude-opus-4-6",
+   "probe": "tool_choice auto",
+   "ok": true,
+   "stop": "tool_use",
+   "tools": 2,
+   "text": "\n\nI'll record the word \"apple\" and note the number 7 simultaneously!",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.005785
+  },
+  {
+   "model": "claude-opus-4-6",
+   "probe": "tool_choice any",
+   "ok": true,
+   "stop": "tool_use",
+   "tools": 2,
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.005395
+  },
+  {
+   "model": "claude-opus-4-6",
+   "probe": "tool_choice tool",
+   "ok": true,
+   "stop": "tool_use",
+   "tools": 2,
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.005335
+  },
+  {
+   "model": "claude-opus-4-6",
+   "probe": "tool_choice none",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "\n\nI'll record the word \"apple\" and note the number 7 simultaneously!",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.00386
+  },
+  {
+   "model": "claude-opus-4-6",
+   "probe": "parallel tools (default)",
+   "ok": true,
+   "stop": "tool_use",
+   "tools": 2,
+   "text": "\n\nI'll record the word \"apple\" and note the number 7 simultaneously!",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.005785
+  },
+  {
+   "model": "claude-opus-4-6",
+   "probe": "disable_parallel_tool_use",
+   "ok": true,
+   "stop": "tool_use",
+   "tools": 1,
+   "text": "\n\nI'll record the word \"apple\" and note the number 7 simultaneously!",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.00367
+  },
+  {
+   "model": "claude-opus-4-6",
+   "probe": "strict tool",
+   "ok": true,
+   "stop": "tool_use",
+   "tools": 1,
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.00418
+  },
+  {
+   "model": "claude-opus-4-6",
+   "probe": "thinking enabled+tool_choice any",
+   "ok": false,
+   "status": 400,
+   "error": "Thinking may not be enabled when tool_choice forces tool use."
+  },
+  {
+   "model": "claude-opus-4-6",
+   "probe": "output_config.format",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "{\"ok\":true}",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.00096
+  },
+  {
+   "model": "claude-opus-4-6",
+   "probe": "system blocks + cache_control 1h",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "us",
+   "cost": 0.000205,
+   "packed": 5
+  },
+  {
+   "model": "claude-opus-4-6",
+   "probe": "top-level cache_control",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "us",
+   "cost": 0.000205,
+   "packed": 5
+  },
+  {
+   "model": "claude-opus-4-6",
+   "probe": "metadata.user_id",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "us",
+   "cost": 0.000205,
+   "packed": 5
+  },
+  {
+   "model": "claude-opus-4-6",
+   "probe": "service_tier auto",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "us",
+   "cost": 0.000205,
+   "packed": 5
+  },
+  {
+   "model": "claude-opus-4-6",
+   "probe": "inference_geo us",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "us",
+   "cost": 0.000205,
+   "packed": 5
+  },
+  {
+   "model": "claude-opus-4-6",
+   "probe": "service_tier standard_only",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK.",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.00018
+  },
+  {
+   "model": "claude-opus-4-6",
+   "probe": "speed fast",
+   "ok": false,
+   "status": 400,
+   "error": "To use the `speed` parameter with 'claude-opus-4-6', send the `anthropic-beta: fast-mode-2026-02-01` header."
+  },
+  {
+   "model": "claude-opus-4-6",
+   "probe": "speed fast (beta header)",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK.",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "global",
+   "cost": 0.00018
+  },
+  {
+   "model": "claude-opus-4-6",
+   "probe": "mid-conversation system message",
+   "ok": false,
+   "status": 400,
+   "error": "role 'system' is not supported on this model"
+  },
+  {
+   "model": "claude-opus-4-6",
+   "probe": "assistant prefill",
+   "ok": false,
+   "status": 400,
+   "error": "This model does not support assistant message prefill. The conversation must end with a user message."
+  },
+  {
+   "model": "claude-opus-4-5-20251101",
+   "probe": "baseline",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK.",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "not_available",
+   "cost": 0.00018
+  },
+  {
+   "model": "claude-opus-4-5-20251101",
+   "probe": "temperature=1",
+   "ok": false,
+   "status": 400,
+   "error": "temperature: Extra inputs are not permitted"
+  },
+  {
+   "model": "claude-opus-4-5-20251101",
+   "probe": "temperature=0.5",
+   "ok": false,
+   "status": 400,
+   "error": "temperature: Extra inputs are not permitted"
+  },
+  {
+   "model": "claude-opus-4-5-20251101",
+   "probe": "top_p=0.9",
+   "ok": false,
+   "status": 400,
+   "error": "top_p: Extra inputs are not permitted"
+  },
+  {
+   "model": "claude-opus-4-5-20251101",
+   "probe": "top_k=5",
+   "ok": false,
+   "status": 400,
+   "error": "top_k: Extra inputs are not permitted"
+  },
+  {
+   "model": "claude-opus-4-5-20251101",
+   "probe": "v2023 baseline",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "not_available",
+   "cost": 0.000155
+  },
+  {
+   "model": "claude-opus-4-5-20251101",
+   "probe": "v2023 temperature=0.5",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "not_available",
+   "cost": 0.000155
+  },
+  {
+   "model": "claude-opus-4-5-20251101",
+   "probe": "v2023 temperature=1",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "not_available",
+   "cost": 0.000155
+  },
+  {
+   "model": "claude-opus-4-5-20251101",
+   "probe": "v2023 top_p=0.9",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "not_available",
+   "cost": 0.000155
+  },
+  {
+   "model": "claude-opus-4-5-20251101",
+   "probe": "v2023 top_k=5",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "not_available",
+   "cost": 0.000155
+  },
+  {
+   "model": "claude-opus-4-5-20251101",
+   "probe": "v2023 temperature+top_p",
+   "ok": false,
+   "status": 400,
+   "error": "`temperature` and `top_p` cannot both be specified for this model. Please use only one."
+  },
+  {
+   "model": "claude-opus-4-5-20251101",
+   "probe": "v2023 temperature+adaptive thinking",
+   "ok": false,
+   "status": 400,
+   "error": "`temperature` may only be set to 1 when thinking is enabled or in adaptive mode. Please consult our documentation at https://platform.claude.com/docs/en/build-with-claude/extended-thinking"
+  },
+  {
+   "model": "claude-opus-4-5-20251101",
+   "probe": "v2023 top_p=0.95+adaptive thinking",
+   "ok": false,
+   "status": 400,
+   "error": "adaptive thinking is not supported on this model"
+  },
+  {
+   "model": "claude-opus-4-5-20251101",
+   "probe": "stop_sequences",
+   "ok": true,
+   "stop": "stop_sequence",
+   "text": "1, 2, 3, ",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "not_available",
+   "cost": 0.00038
+  },
+  {
+   "model": "claude-opus-4-5-20251101",
+   "probe": "max_tokens=model max",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "not_available",
+   "cost": 0.000155
+  },
+  {
+   "model": "claude-opus-4-5-20251101",
+   "probe": "max_tokens=model max+1",
+   "ok": false,
+   "status": 400,
+   "error": "max_tokens: 64001 > 64000, which is the maximum allowed number of output tokens for claude-opus-4-5-20251101"
+  },
+  {
+   "model": "claude-opus-4-5-20251101",
+   "probe": "thinking adaptive",
+   "ok": false,
+   "status": 400,
+   "error": "adaptive thinking is not supported on this model"
+  },
+  {
+   "model": "claude-opus-4-5-20251101",
+   "probe": "thinking adaptive summarized",
+   "ok": false,
+   "status": 400,
+   "error": "adaptive thinking is not supported on this model"
+  },
+  {
+   "model": "claude-opus-4-5-20251101",
+   "probe": "thinking adaptive omitted",
+   "ok": false,
+   "status": 400,
+   "error": "adaptive thinking is not supported on this model"
+  },
+  {
+   "model": "claude-opus-4-5-20251101",
+   "probe": "thinking enabled budget=1024",
+   "ok": true,
+   "stop": "end_turn",
+   "thinking": [
+    89
+   ],
+   "text": "17 × 23 = 391",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "not_available",
+   "cost": 0.00214
+  },
+  {
+   "model": "claude-opus-4-5-20251101",
+   "probe": "thinking disabled",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK.",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "not_available",
+   "cost": 0.00018
+  },
+  {
+   "model": "claude-opus-4-5-20251101",
+   "probe": "thinking between_tools",
+   "ok": false,
+   "status": 400,
+   "error": "\"thinking.type.between_tools\" is not supported for this model."
+  },
+  {
+   "model": "claude-opus-4-5-20251101",
+   "probe": "no thinking field (does it think?)",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "I need to calculate 17 × 23.\n\nLet me break this down:\n- 17 × 23 = 17 × (20 + 3)\n",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "not_available",
+   "cost": 0.00206
+  },
+  {
+   "model": "claude-opus-4-5-20251101",
+   "probe": "effort=low",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "not_available",
+   "cost": 0.00066
+  },
+  {
+   "model": "claude-opus-4-5-20251101",
+   "probe": "effort=medium",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "not_available",
+   "cost": 0.00066
+  },
+  {
+   "model": "claude-opus-4-5-20251101",
+   "probe": "effort=high",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "not_available",
+   "cost": 0.000155
+  },
+  {
+   "model": "claude-opus-4-5-20251101",
+   "probe": "effort=xhigh",
+   "ok": false,
+   "status": 400,
+   "error": "This model does not support effort level 'xhigh'. Supported levels: high, low, medium."
+  },
+  {
+   "model": "claude-opus-4-5-20251101",
+   "probe": "effort=max",
+   "ok": false,
+   "status": 400,
+   "error": "This model does not support effort level 'max'. Supported levels: high, low, medium."
+  },
+  {
+   "model": "claude-opus-4-5-20251101",
+   "probe": "thinking disabled+effort=xhigh",
+   "ok": false,
+   "status": 400,
+   "error": "This model does not support effort level 'xhigh'. Supported levels: high, low, medium."
+  },
+  {
+   "model": "claude-opus-4-5-20251101",
+   "probe": "thinking disabled+effort=high",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "not_available",
+   "cost": 0.000155
+  },
+  {
+   "model": "claude-opus-4-5-20251101",
+   "probe": "tool_choice auto",
+   "ok": true,
+   "stop": "tool_use",
+   "tools": 2,
+   "text": "I'll record the word \"apple\" and note the number 7 simultaneously.",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "not_available",
+   "cost": 0.005755
+  },
+  {
+   "model": "claude-opus-4-5-20251101",
+   "probe": "tool_choice any",
+   "ok": true,
+   "stop": "tool_use",
+   "tools": 2,
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "not_available",
+   "cost": 0.00539
+  },
+  {
+   "model": "claude-opus-4-5-20251101",
+   "probe": "tool_choice tool",
+   "ok": true,
+   "stop": "tool_use",
+   "tools": 2,
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "not_available",
+   "cost": 0.00533
+  },
+  {
+   "model": "claude-opus-4-5-20251101",
+   "probe": "tool_choice none",
+   "ok": true,
+   "stop": "end_turn",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "not_available",
+   "cost": 0.00338
+  },
+  {
+   "model": "claude-opus-4-5-20251101",
+   "probe": "parallel tools (default)",
+   "ok": true,
+   "stop": "tool_use",
+   "tools": 2,
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "not_available",
+   "cost": 0.005305
+  },
+  {
+   "model": "claude-opus-4-5-20251101",
+   "probe": "disable_parallel_tool_use",
+   "ok": true,
+   "stop": "tool_use",
+   "tools": 1,
+   "text": "I'll record the word \"apple\" and note the number 7 for you simultaneously.",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "not_available",
+   "cost": 0.00369
+  },
+  {
+   "model": "claude-opus-4-5-20251101",
+   "probe": "strict tool",
+   "ok": true,
+   "stop": "tool_use",
+   "tools": 1,
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "not_available",
+   "cost": 0.00415
+  },
+  {
+   "model": "claude-opus-4-5-20251101",
+   "probe": "thinking enabled+tool_choice any",
+   "ok": false,
+   "status": 400,
+   "error": "Thinking may not be enabled when tool_choice forces tool use."
+  },
+  {
+   "model": "claude-opus-4-5-20251101",
+   "probe": "output_config.format",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "{\"ok\":true}",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "not_available",
+   "cost": 0.000955
+  },
+  {
+   "model": "claude-opus-4-5-20251101",
+   "probe": "system blocks + cache_control 1h",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "not_available",
+   "cost": 0.0002,
+   "packed": 3
+  },
+  {
+   "model": "claude-opus-4-5-20251101",
+   "probe": "top-level cache_control",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "not_available",
+   "cost": 0.0002,
+   "packed": 3
+  },
+  {
+   "model": "claude-opus-4-5-20251101",
+   "probe": "metadata.user_id",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "not_available",
+   "cost": 0.0002,
+   "packed": 3
+  },
+  {
+   "model": "claude-opus-4-5-20251101",
+   "probe": "service_tier auto",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "not_available",
+   "cost": 0.000155,
+   "packed": 1
+  },
+  {
+   "model": "claude-opus-4-5-20251101",
+   "probe": "inference_geo us",
+   "ok": false,
+   "status": 400,
+   "error": "'claude-opus-4-5-20251101' does not support inference_geo.",
+   "packed": 1
+  },
+  {
+   "model": "claude-opus-4-5-20251101",
+   "probe": "service_tier standard_only",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "not_available",
+   "cost": 0.000155
+  },
+  {
+   "model": "claude-opus-4-5-20251101",
+   "probe": "speed fast",
+   "ok": false,
+   "status": 400,
+   "error": "'claude-opus-4-5-20251101' does not support the `speed` parameter. This feature is only available on supported models."
+  },
+  {
+   "model": "claude-opus-4-5-20251101",
+   "probe": "speed fast (beta header)",
+   "ok": false,
+   "status": 400,
+   "error": "'claude-opus-4-5-20251101' does not support the `speed` parameter. This feature is only available on supported models."
+  },
+  {
+   "model": "claude-opus-4-5-20251101",
+   "probe": "mid-conversation system message",
+   "ok": false,
+   "status": 400,
+   "error": "role 'system' is not supported on this model"
+  },
+  {
+   "model": "claude-opus-4-5-20251101",
+   "probe": "assistant prefill",
+   "ok": true,
+   "stop": "end_turn",
+   "text": " **apple**.",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "not_available",
+   "cost": 0.00022
+  },
+  {
+   "model": "claude-haiku-4-5-20251001",
+   "probe": "baseline",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK.",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "not_available",
+   "cost": 0.000036
+  },
+  {
+   "model": "claude-haiku-4-5-20251001",
+   "probe": "temperature=1",
+   "ok": false,
+   "status": 400,
+   "error": "temperature: Extra inputs are not permitted"
+  },
+  {
+   "model": "claude-haiku-4-5-20251001",
+   "probe": "temperature=0.5",
+   "ok": false,
+   "status": 400,
+   "error": "temperature: Extra inputs are not permitted"
+  },
+  {
+   "model": "claude-haiku-4-5-20251001",
+   "probe": "top_p=0.9",
+   "ok": false,
+   "status": 400,
+   "error": "top_p: Extra inputs are not permitted"
+  },
+  {
+   "model": "claude-haiku-4-5-20251001",
+   "probe": "top_k=5",
+   "ok": false,
+   "status": 400,
+   "error": "top_k: Extra inputs are not permitted"
+  },
+  {
+   "model": "claude-haiku-4-5-20251001",
+   "probe": "v2023 baseline",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK.",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "not_available",
+   "cost": 0.000036
+  },
+  {
+   "model": "claude-haiku-4-5-20251001",
+   "probe": "v2023 temperature=0.5",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK.",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "not_available",
+   "cost": 0.000036
+  },
+  {
+   "model": "claude-haiku-4-5-20251001",
+   "probe": "v2023 temperature=1",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK.",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "not_available",
+   "cost": 0.000036
+  },
+  {
+   "model": "claude-haiku-4-5-20251001",
+   "probe": "v2023 top_p=0.9",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK.",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "not_available",
+   "cost": 0.000036
+  },
+  {
+   "model": "claude-haiku-4-5-20251001",
+   "probe": "v2023 top_k=5",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK.",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "not_available",
+   "cost": 0.000036
+  },
+  {
+   "model": "claude-haiku-4-5-20251001",
+   "probe": "v2023 temperature+top_p",
+   "ok": false,
+   "status": 400,
+   "error": "`temperature` and `top_p` cannot both be specified for this model. Please use only one."
+  },
+  {
+   "model": "claude-haiku-4-5-20251001",
+   "probe": "v2023 temperature+adaptive thinking",
+   "ok": false,
+   "status": 400,
+   "error": "`temperature` may only be set to 1 when thinking is enabled or in adaptive mode. Please consult our documentation at https://platform.claude.com/docs/en/build-with-claude/extended-thinking"
+  },
+  {
+   "model": "claude-haiku-4-5-20251001",
+   "probe": "v2023 top_p=0.95+adaptive thinking",
+   "ok": false,
+   "status": 400,
+   "error": "adaptive thinking is not supported on this model"
+  },
+  {
+   "model": "claude-haiku-4-5-20251001",
+   "probe": "stop_sequences",
+   "ok": true,
+   "stop": "stop_sequence",
+   "text": "1, 2, 3, ",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "not_available",
+   "cost": 0.000076
+  },
+  {
+   "model": "claude-haiku-4-5-20251001",
+   "probe": "max_tokens=model max",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK.",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "not_available",
+   "cost": 0.000036
+  },
+  {
+   "model": "claude-haiku-4-5-20251001",
+   "probe": "max_tokens=model max+1",
+   "ok": false,
+   "status": 400,
+   "error": "max_tokens: 64001 > 64000, which is the maximum allowed number of output tokens for claude-haiku-4-5-20251001"
+  },
+  {
+   "model": "claude-haiku-4-5-20251001",
+   "probe": "thinking adaptive",
+   "ok": false,
+   "status": 400,
+   "error": "adaptive thinking is not supported on this model"
+  },
+  {
+   "model": "claude-haiku-4-5-20251001",
+   "probe": "thinking adaptive summarized",
+   "ok": false,
+   "status": 400,
+   "error": "adaptive thinking is not supported on this model"
+  },
+  {
+   "model": "claude-haiku-4-5-20251001",
+   "probe": "thinking adaptive omitted",
+   "ok": false,
+   "status": 400,
+   "error": "adaptive thinking is not supported on this model"
+  },
+  {
+   "model": "claude-haiku-4-5-20251001",
+   "probe": "thinking enabled budget=1024",
+   "ok": true,
+   "stop": "end_turn",
+   "thinking": [
+    196
+   ],
+   "text": "17 × 23 = 391",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "not_available",
+   "cost": 0.000713
+  },
+  {
+   "model": "claude-haiku-4-5-20251001",
+   "probe": "thinking disabled",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK.",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "not_available",
+   "cost": 0.000036
+  },
+  {
+   "model": "claude-haiku-4-5-20251001",
+   "probe": "thinking between_tools",
+   "ok": false,
+   "status": 400,
+   "error": "\"thinking.type.between_tools\" is not supported for this model."
+  },
+  {
+   "model": "claude-haiku-4-5-20251001",
+   "probe": "no thinking field (does it think?)",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "I need to calculate 17 × 23.\n\nLet me break this down:\n- 17 × 23 = 17 × (20 + 3)\n",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "not_available",
+   "cost": 0.000447
+  },
+  {
+   "model": "claude-haiku-4-5-20251001",
+   "probe": "effort=low",
+   "ok": false,
+   "status": 400,
+   "error": "This model does not support the effort parameter."
+  },
+  {
+   "model": "claude-haiku-4-5-20251001",
+   "probe": "effort=medium",
+   "ok": false,
+   "status": 400,
+   "error": "This model does not support the effort parameter."
+  },
+  {
+   "model": "claude-haiku-4-5-20251001",
+   "probe": "effort=high",
+   "ok": false,
+   "status": 400,
+   "error": "This model does not support the effort parameter."
+  },
+  {
+   "model": "claude-haiku-4-5-20251001",
+   "probe": "effort=xhigh",
+   "ok": false,
+   "status": 400,
+   "error": "This model does not support the effort parameter."
+  },
+  {
+   "model": "claude-haiku-4-5-20251001",
+   "probe": "effort=max",
+   "ok": false,
+   "status": 400,
+   "error": "This model does not support the effort parameter."
+  },
+  {
+   "model": "claude-haiku-4-5-20251001",
+   "probe": "thinking disabled+effort=xhigh",
+   "ok": false,
+   "status": 400,
+   "error": "This model does not support the effort parameter."
+  },
+  {
+   "model": "claude-haiku-4-5-20251001",
+   "probe": "thinking disabled+effort=high",
+   "ok": false,
+   "status": 400,
+   "error": "This model does not support the effort parameter."
+  },
+  {
+   "model": "claude-haiku-4-5-20251001",
+   "probe": "tool_choice auto",
+   "ok": true,
+   "stop": "tool_use",
+   "tools": 2,
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "not_available",
+   "cost": 0.001066
+  },
+  {
+   "model": "claude-haiku-4-5-20251001",
+   "probe": "tool_choice any",
+   "ok": true,
+   "stop": "tool_use",
+   "tools": 2,
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "not_available",
+   "cost": 0.001078
+  },
+  {
+   "model": "claude-haiku-4-5-20251001",
+   "probe": "tool_choice tool",
+   "ok": true,
+   "stop": "tool_use",
+   "tools": 2,
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "not_available",
+   "cost": 0.001066
+  },
+  {
+   "model": "claude-haiku-4-5-20251001",
+   "probe": "tool_choice none",
+   "ok": true,
+   "stop": "end_turn",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "not_available",
+   "cost": 0.000681
+  },
+  {
+   "model": "claude-haiku-4-5-20251001",
+   "probe": "parallel tools (default)",
+   "ok": true,
+   "stop": "tool_use",
+   "tools": 2,
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "not_available",
+   "cost": 0.001066
+  },
+  {
+   "model": "claude-haiku-4-5-20251001",
+   "probe": "disable_parallel_tool_use",
+   "ok": true,
+   "stop": "tool_use",
+   "tools": 1,
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "not_available",
+   "cost": 0.000643
+  },
+  {
+   "model": "claude-haiku-4-5-20251001",
+   "probe": "strict tool",
+   "ok": true,
+   "stop": "tool_use",
+   "tools": 1,
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "not_available",
+   "cost": 0.000835
+  },
+  {
+   "model": "claude-haiku-4-5-20251001",
+   "probe": "thinking enabled+tool_choice any",
+   "ok": false,
+   "status": 400,
+   "error": "Thinking may not be enabled when tool_choice forces tool use."
+  },
+  {
+   "model": "claude-haiku-4-5-20251001",
+   "probe": "output_config.format",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "{\"ok\": true}",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "not_available",
+   "cost": 0.000191
+  },
+  {
+   "model": "claude-haiku-4-5-20251001",
+   "probe": "system blocks + cache_control 1h",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK.",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "not_available",
+   "cost": 0.000045,
+   "packed": 3
+  },
+  {
+   "model": "claude-haiku-4-5-20251001",
+   "probe": "top-level cache_control",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK.",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "not_available",
+   "cost": 0.000045,
+   "packed": 3
+  },
+  {
+   "model": "claude-haiku-4-5-20251001",
+   "probe": "metadata.user_id",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK.",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "not_available",
+   "cost": 0.000045,
+   "packed": 3
+  },
+  {
+   "model": "claude-haiku-4-5-20251001",
+   "probe": "service_tier auto",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK.",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "not_available",
+   "cost": 0.000036,
+   "packed": 1
+  },
+  {
+   "model": "claude-haiku-4-5-20251001",
+   "probe": "inference_geo us",
+   "ok": false,
+   "status": 400,
+   "error": "'claude-haiku-4-5-20251001' does not support inference_geo.",
+   "packed": 1
+  },
+  {
+   "model": "claude-haiku-4-5-20251001",
+   "probe": "service_tier standard_only",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK.",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "not_available",
+   "cost": 0.000036
+  },
+  {
+   "model": "claude-haiku-4-5-20251001",
+   "probe": "speed fast",
+   "ok": false,
+   "status": 400,
+   "error": "'claude-haiku-4-5-20251001' does not support the `speed` parameter. This feature is only available on supported models."
+  },
+  {
+   "model": "claude-haiku-4-5-20251001",
+   "probe": "speed fast (beta header)",
+   "ok": false,
+   "status": 400,
+   "error": "'claude-haiku-4-5-20251001' does not support the `speed` parameter. This feature is only available on supported models."
+  },
+  {
+   "model": "claude-haiku-4-5-20251001",
+   "probe": "mid-conversation system message",
+   "ok": false,
+   "status": 400,
+   "error": "role 'system' is not supported on this model"
+  },
+  {
+   "model": "claude-haiku-4-5-20251001",
+   "probe": "assistant prefill",
+   "ok": true,
+   "stop": "end_turn",
+   "text": " **apple**.",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "not_available",
+   "cost": 0.000044
+  },
+  {
+   "model": "claude-sonnet-4-5-20250929",
+   "probe": "baseline",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK.",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "not_available",
+   "cost": 0.000108
+  },
+  {
+   "model": "claude-sonnet-4-5-20250929",
+   "probe": "temperature=1",
+   "ok": false,
+   "status": 400,
+   "error": "temperature: Extra inputs are not permitted"
+  },
+  {
+   "model": "claude-sonnet-4-5-20250929",
+   "probe": "temperature=0.5",
+   "ok": false,
+   "status": 400,
+   "error": "temperature: Extra inputs are not permitted"
+  },
+  {
+   "model": "claude-sonnet-4-5-20250929",
+   "probe": "top_p=0.9",
+   "ok": false,
+   "status": 400,
+   "error": "top_p: Extra inputs are not permitted"
+  },
+  {
+   "model": "claude-sonnet-4-5-20250929",
+   "probe": "top_k=5",
+   "ok": false,
+   "status": 400,
+   "error": "top_k: Extra inputs are not permitted"
+  },
+  {
+   "model": "claude-sonnet-4-5-20250929",
+   "probe": "v2023 baseline",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK.",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "not_available",
+   "cost": 0.000108
+  },
+  {
+   "model": "claude-sonnet-4-5-20250929",
+   "probe": "v2023 temperature=0.5",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK.",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "not_available",
+   "cost": 0.000108
+  },
+  {
+   "model": "claude-sonnet-4-5-20250929",
+   "probe": "v2023 temperature=1",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK.",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "not_available",
+   "cost": 0.000108
+  },
+  {
+   "model": "claude-sonnet-4-5-20250929",
+   "probe": "v2023 top_p=0.9",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK.",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "not_available",
+   "cost": 0.000108
+  },
+  {
+   "model": "claude-sonnet-4-5-20250929",
+   "probe": "v2023 top_k=5",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK.",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "not_available",
+   "cost": 0.000108
+  },
+  {
+   "model": "claude-sonnet-4-5-20250929",
+   "probe": "v2023 temperature+top_p",
+   "ok": false,
+   "status": 400,
+   "error": "`temperature` and `top_p` cannot both be specified for this model. Please use only one."
+  },
+  {
+   "model": "claude-sonnet-4-5-20250929",
+   "probe": "v2023 temperature+adaptive thinking",
+   "ok": false,
+   "status": 400,
+   "error": "`temperature` may only be set to 1 when thinking is enabled or in adaptive mode. Please consult our documentation at https://platform.claude.com/docs/en/build-with-claude/extended-thinking"
+  },
+  {
+   "model": "claude-sonnet-4-5-20250929",
+   "probe": "v2023 top_p=0.95+adaptive thinking",
+   "ok": false,
+   "status": 400,
+   "error": "adaptive thinking is not supported on this model"
+  },
+  {
+   "model": "claude-sonnet-4-5-20250929",
+   "probe": "stop_sequences",
+   "ok": true,
+   "stop": "stop_sequence",
+   "text": "1, 2, 3, ",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "not_available",
+   "cost": 0.000228
+  },
+  {
+   "model": "claude-sonnet-4-5-20250929",
+   "probe": "max_tokens=model max",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK.",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "not_available",
+   "cost": 0.000108
+  },
+  {
+   "model": "claude-sonnet-4-5-20250929",
+   "probe": "max_tokens=model max+1",
+   "ok": false,
+   "status": 400,
+   "error": "max_tokens: 64001 > 64000, which is the maximum allowed number of output tokens for claude-sonnet-4-5-20250929"
+  },
+  {
+   "model": "claude-sonnet-4-5-20250929",
+   "probe": "thinking adaptive",
+   "ok": false,
+   "status": 400,
+   "error": "adaptive thinking is not supported on this model"
+  },
+  {
+   "model": "claude-sonnet-4-5-20250929",
+   "probe": "thinking adaptive summarized",
+   "ok": false,
+   "status": 400,
+   "error": "adaptive thinking is not supported on this model"
+  },
+  {
+   "model": "claude-sonnet-4-5-20250929",
+   "probe": "thinking adaptive omitted",
+   "ok": false,
+   "status": 400,
+   "error": "adaptive thinking is not supported on this model"
+  },
+  {
+   "model": "claude-sonnet-4-5-20250929",
+   "probe": "thinking enabled budget=1024",
+   "ok": true,
+   "stop": "end_turn",
+   "thinking": [
+    232
+   ],
+   "text": "17 × 23 = 391",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "not_available",
+   "cost": 0.002364
+  },
+  {
+   "model": "claude-sonnet-4-5-20250929",
+   "probe": "thinking disabled",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK.",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "not_available",
+   "cost": 0.000108
+  },
+  {
+   "model": "claude-sonnet-4-5-20250929",
+   "probe": "thinking between_tools",
+   "ok": false,
+   "status": 400,
+   "error": "\"thinking.type.between_tools\" is not supported for this model."
+  },
+  {
+   "model": "claude-sonnet-4-5-20250929",
+   "probe": "no thinking field (does it think?)",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "I need to calculate 17 × 23.\n\nLet me break this down:\n17 × 23 = 17 × (20 + 3)\n= ",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "not_available",
+   "cost": 0.001266
+  },
+  {
+   "model": "claude-sonnet-4-5-20250929",
+   "probe": "effort=low",
+   "ok": false,
+   "status": 400,
+   "error": "This model does not support the effort parameter."
+  },
+  {
+   "model": "claude-sonnet-4-5-20250929",
+   "probe": "effort=medium",
+   "ok": false,
+   "status": 400,
+   "error": "This model does not support the effort parameter."
+  },
+  {
+   "model": "claude-sonnet-4-5-20250929",
+   "probe": "effort=high",
+   "ok": false,
+   "status": 400,
+   "error": "This model does not support the effort parameter."
+  },
+  {
+   "model": "claude-sonnet-4-5-20250929",
+   "probe": "effort=xhigh",
+   "ok": false,
+   "status": 400,
+   "error": "This model does not support the effort parameter."
+  },
+  {
+   "model": "claude-sonnet-4-5-20250929",
+   "probe": "effort=max",
+   "ok": false,
+   "status": 400,
+   "error": "This model does not support the effort parameter."
+  },
+  {
+   "model": "claude-sonnet-4-5-20250929",
+   "probe": "thinking disabled+effort=xhigh",
+   "ok": false,
+   "status": 400,
+   "error": "This model does not support the effort parameter."
+  },
+  {
+   "model": "claude-sonnet-4-5-20250929",
+   "probe": "thinking disabled+effort=high",
+   "ok": false,
+   "status": 400,
+   "error": "This model does not support the effort parameter."
+  },
+  {
+   "model": "claude-sonnet-4-5-20250929",
+   "probe": "tool_choice auto",
+   "ok": true,
+   "stop": "tool_use",
+   "tools": 2,
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "not_available",
+   "cost": 0.003183
+  },
+  {
+   "model": "claude-sonnet-4-5-20250929",
+   "probe": "tool_choice any",
+   "ok": true,
+   "stop": "tool_use",
+   "tools": 2,
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "not_available",
+   "cost": 0.003234
+  },
+  {
+   "model": "claude-sonnet-4-5-20250929",
+   "probe": "tool_choice tool",
+   "ok": true,
+   "stop": "tool_use",
+   "tools": 2,
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "not_available",
+   "cost": 0.003198
+  },
+  {
+   "model": "claude-sonnet-4-5-20250929",
+   "probe": "tool_choice none",
+   "ok": true,
+   "stop": "end_turn",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "not_available",
+   "cost": 0.002028
+  },
+  {
+   "model": "claude-sonnet-4-5-20250929",
+   "probe": "parallel tools (default)",
+   "ok": true,
+   "stop": "tool_use",
+   "tools": 2,
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "not_available",
+   "cost": 0.003183
+  },
+  {
+   "model": "claude-sonnet-4-5-20250929",
+   "probe": "disable_parallel_tool_use",
+   "ok": true,
+   "stop": "tool_use",
+   "tools": 1,
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "not_available",
+   "cost": 0.001914
+  },
+  {
+   "model": "claude-sonnet-4-5-20250929",
+   "probe": "strict tool",
+   "ok": true,
+   "stop": "tool_use",
+   "tools": 1,
+   "text": "I'll record the word \"pear\" for you.",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "not_available",
+   "cost": 0.002685
+  },
+  {
+   "model": "claude-sonnet-4-5-20250929",
+   "probe": "thinking enabled+tool_choice any",
+   "ok": false,
+   "status": 400,
+   "error": "Thinking may not be enabled when tool_choice forces tool use."
+  },
+  {
+   "model": "claude-sonnet-4-5-20250929",
+   "probe": "output_config.format",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "{\"ok\":true}",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "not_available",
+   "cost": 0.000573
+  },
+  {
+   "model": "claude-sonnet-4-5-20250929",
+   "probe": "system blocks + cache_control 1h",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "not_available",
+   "cost": 0.00012,
+   "packed": 3
+  },
+  {
+   "model": "claude-sonnet-4-5-20250929",
+   "probe": "top-level cache_control",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "not_available",
+   "cost": 0.00012,
+   "packed": 3
+  },
+  {
+   "model": "claude-sonnet-4-5-20250929",
+   "probe": "metadata.user_id",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "not_available",
+   "cost": 0.00012,
+   "packed": 3
+  },
+  {
+   "model": "claude-sonnet-4-5-20250929",
+   "probe": "service_tier auto",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK.",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "not_available",
+   "cost": 0.000108,
+   "packed": 1
+  },
+  {
+   "model": "claude-sonnet-4-5-20250929",
+   "probe": "inference_geo us",
+   "ok": false,
+   "status": 400,
+   "error": "'claude-sonnet-4-5-20250929' does not support inference_geo.",
+   "packed": 1
+  },
+  {
+   "model": "claude-sonnet-4-5-20250929",
+   "probe": "service_tier standard_only",
+   "ok": true,
+   "stop": "end_turn",
+   "text": "OK.",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "not_available",
+   "cost": 0.000108
+  },
+  {
+   "model": "claude-sonnet-4-5-20250929",
+   "probe": "speed fast",
+   "ok": false,
+   "status": 400,
+   "error": "'claude-sonnet-4-5-20250929' does not support the `speed` parameter. This feature is only available on supported models."
+  },
+  {
+   "model": "claude-sonnet-4-5-20250929",
+   "probe": "speed fast (beta header)",
+   "ok": false,
+   "status": 400,
+   "error": "'claude-sonnet-4-5-20250929' does not support the `speed` parameter. This feature is only available on supported models."
+  },
+  {
+   "model": "claude-sonnet-4-5-20250929",
+   "probe": "mid-conversation system message",
+   "ok": false,
+   "status": 400,
+   "error": "role 'system' is not supported on this model"
+  },
+  {
+   "model": "claude-sonnet-4-5-20250929",
+   "probe": "assistant prefill",
+   "ok": true,
+   "stop": "end_turn",
+   "text": " apple.",
+   "tier": "standard",
+   "speed": "standard",
+   "geo": "not_available",
+   "cost": 0.000117
+  }
+ ]
+}
