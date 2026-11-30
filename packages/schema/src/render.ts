@@ -426,6 +426,41 @@ function sharedLenient(): Rendered<unknown> {
   return sharedLenientRendered;
 }
 
+/** A `$defs` key every provider resolves in a `$ref` as written: the OpenAPI component-name alphabet. */
+const SAFE_DEF_KEY = /^[A-Za-z0-9_.-]+$/;
+
+const defKeyMaps = new WeakMap<ReadonlyMap<string, AnySchema>, ReadonlyMap<string, string>>();
+
+/**
+ * The `$defs` key of each named type in an env. A qualified name (`api/HttpHeader`)
+ * needs JSON Pointer escapes in a ref (`#/$defs/api~1HttpHeader`): valid JSON
+ * Schema, but OpenAI's endpoint refuses it ("reference ... not found") while
+ * other providers read it. So every key keeps to `[A-Za-z0-9_.-]`: a name
+ * already in it is its own key; any other character becomes `_`, and a key that
+ * would collide gets `_2`, `_3`, ... The map is built from the whole env (in name
+ * order), so it is the same for every profile and every render of that env,
+ * whichever types a schema happens to reach. No dialect wants the raw names
+ * (models read the keys only as labels), so this is not a profile rule.
+ */
+export function defKeysOf(env: ReadonlyMap<string, AnySchema>): ReadonlyMap<string, string> {
+  const known = defKeyMaps.get(env);
+  if (known) return known;
+  const keys = new Map<string, string>();
+  const taken = new Set<string>();
+  for (const name of env.keys()) {
+    if (SAFE_DEF_KEY.test(name)) { keys.set(name, name); taken.add(name); }
+  }
+  for (const name of [...env.keys()].filter((n) => !SAFE_DEF_KEY.test(n)).sort()) {
+    const base = name.replace(/[^A-Za-z0-9_.-]/g, '_') || '_';
+    let key = base;
+    for (let n = 2; taken.has(key); n++) key = `${base}_${n}`;
+    taken.add(key);
+    keys.set(name, key);
+  }
+  defKeyMaps.set(env, keys);
+  return keys;
+}
+
 /** Nodes an inlining (no `$defs`) compile may make before it restarts as `inlineOnce`. */
 export const INLINE_BUDGET = 4000;
 /** Thrown inside a compile that inlined past `INLINE_BUDGET`; `Bound.render` restarts it. */
@@ -436,6 +471,7 @@ export class Compiler {
   readonly nodes: Node[] = [];
   /** Named types emitted into `$defs` (defs mode). */
   readonly defs = new Map<string, DefTarget>();
+  private _defKeys: ReadonlyMap<string, string> | undefined;
   /** Named types the JSON-text escapes mention: defined once, in the root description. */
   readonly glossary = new Set<string>();
   /** Without `$defs`: recursive named types inlined so far (`inlineOnce` mode). */
@@ -572,11 +608,16 @@ export class Compiler {
     return n;
   }
 
+  /** The `$defs` key of a named type (`defKeysOf`): only `[A-Za-z0-9_.-]`, unique, stable per env. */
+  defKey(name: string): string {
+    return (this._defKeys ??= defKeysOf(this.env)).get(name) ?? name.replace(/[^A-Za-z0-9_.-]/g, '_');
+  }
+
   private defRef(name: string, def: DefTarget): Node {
     const n = this.node({
       deps: [def],
-      // JSON Pointer escaping: a named type like `shop/Product` is `#/$defs/shop~1Product`.
-      emit: () => ({ $ref: `#/$defs/${name.replace(/~/g, '~0').replace(/\//g, '~1')}` }),
+      // A pointer-safe key (`shop/Product` is `#/$defs/shop_Product`): no `~0`/`~1` escapes, which OpenAI can't resolve.
+      emit: () => ({ $ref: `#/$defs/${this.defKey(name)}` }),
       run: (v, cx) => def.run(v, cx),
       encode: (v, st) => def.encode(v, st),
       child: (seg) => def.child(seg),
@@ -859,7 +900,7 @@ export class Rendered<Out> {
       body = { ...body, description: typeof body.description === 'string' ? `${body.description}\n${note}` : note };
     }
     const defs: Record<string, JsonSchema> = {};
-    for (const [name, def] of this.compiler.defs) defs[name] = def.json();
+    for (const [name, def] of this.compiler.defs) defs[this.compiler.defKey(name)] = def.json();
     this._json = this.compiler.defs.size ? { ...body, $defs: defs } : body;
     return this._json;
   }

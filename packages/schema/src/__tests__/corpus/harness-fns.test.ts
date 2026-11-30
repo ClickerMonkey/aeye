@@ -364,7 +364,7 @@ describe('catalog signature(): gin decls with the stored named types (hub/src/ca
     expect(H.OrdersPlaceArgs.bind(v2)).not.toBe(bound);
     const sample = { product: { sku: 'A-1', price: 9.5 }, count: 2 };
     expect(profileProblems(bound, [sample])).toEqual([]);
-    expect(tool(bound, OPENAI_STRICT).jsonSchema).toMatchObject({ $defs: { 'shop/Product': { type: 'object', properties: { price: { type: 'number', minimum: 0 } } } } });
+    expect(tool(bound, OPENAI_STRICT).jsonSchema).toMatchObject({ $defs: { shop_Product: { type: 'object', properties: { price: { type: 'number', minimum: 0 } } } } });
     // a type change is a new signature (catalog.ts:753 clears #signatures)
     const res = tool(H.OrdersPlaceArgs.bind(v2), LENIENT).parse({ product: { sku: 'A', price: 1 }, count: 1 });
     expect(res.ok).toBe(false);
@@ -374,9 +374,9 @@ describe('catalog signature(): gin decls with the stored named types (hub/src/ca
     expect(tool(runtime, LENIENT).parse(sample).ok).toBe(true);
   });
 
-  it('(was GAP) a $defs name with `/` (a qualified type name) must be escaped in $ref as a JSON pointer (`shop~1Product`)', () => {
+  it('(was GAP) a qualified type name (`shop/Product`) gets a pointer-safe $defs key (`shop_Product`): OpenAI refuses `~1` refs', () => {
     const json = tool(H.OrdersPlaceArgs.bind(v1), OPENAI_STRICT).jsonSchema;
-    expect(json).toMatchObject({ properties: { product: { $ref: '#/$defs/shop~1Product' } } });
+    expect(json).toMatchObject({ properties: { product: { $ref: '#/$defs/shop_Product' } } });
   });
 });
 
