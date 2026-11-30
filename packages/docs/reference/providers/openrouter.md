@@ -42,7 +42,7 @@ interface OpenRouterConfig extends Omit<OpenAIConfig, 'api'> {
 
 `OpenRouterConfig` omits `OpenAIConfig`'s `api` option: requests always go through Chat Completions, where routing, plugins, server tools, and reasoning options work.
 
-Default models (`defaultModels`, from `OpenAIConfig`): `imageGenerate` / `imageEdit` `google/gemini-2.5-flash-image`, `imageAnalyze` `openai/gpt-5.4-mini`, `transcription` `openai/gpt-transcribe`, `embedding` `openai/text-embedding-3-small`, `rerank` `cohere/rerank-v3.5`, `decision` `typesafe/jev-1.14`. Speech has no default.
+Default models (`defaultModels`, from `OpenAIConfig`): `imageGenerate` / `imageEdit` `google/gemini-3.1-flash-image`, `imageAnalyze` `openai/gpt-5.4-mini`, `transcription` `openai/gpt-transcribe`, `embedding` `openai/text-embedding-3-small`, `rerank` `cohere/rerank-v3.5`, `decision` `typesafe/jev-1.14`. Speech has no default.
 
 ### Methods beyond `OpenAIProvider`
 

@@ -297,7 +297,7 @@ const { embeddings } = await ai.embed.get({ texts: ['hello'] });
 const transcript = await ai.transcribe.get({ audio: fs.readFileSync('note.mp3') });
 ```
 
-Defaults: `google/gemini-2.5-flash-image` for images, `openai/gpt-transcribe`, `openai/text-embedding-3-small`, and `openai/gpt-5.4-mini` for image analysis; speech has no default model. Image and transcription streaming fall back to the non-streaming methods.
+Defaults: `google/gemini-3.1-flash-image` for images, `openai/gpt-transcribe`, `openai/text-embedding-3-small`, and `openai/gpt-5.4-mini` for image analysis; speech has no default model. Image and transcription streaming fall back to the non-streaming methods.
 
 ### Reranking, Decisions, Batches
 

@@ -141,7 +141,7 @@ const openrouter = new OpenRouterProvider({
 
 ### Images, Speech, Transcription, Embeddings
 
-- Images generate and edit through chat with the image modality (default `google/gemini-2.5-flash-image`); `size` becomes an aspect ratio, and edit `image` + `references` are sent as input images. No image streaming.
+- Images generate and edit through chat with the image modality (default `google/gemini-3.1-flash-image`); `size` becomes an aspect ratio, and edit `image` + `references` are sent as input images. No image streaming.
 - Embeddings (default `openai/text-embedding-3-small`), speech, and transcription (default `openai/gpt-transcribe`) use OpenRouter's OpenAI-compatible endpoints. Speech has no default model. No transcription streaming.
 - Image analysis defaults to `openai/gpt-5.4-mini`.
 

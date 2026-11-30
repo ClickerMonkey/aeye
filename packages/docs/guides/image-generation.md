@@ -75,7 +75,7 @@ for await (const chunk of ai.image.generate.stream({
 | Provider | Models | Features |
 |----------|--------|----------|
 | OpenAI | GPT Image (default `gpt-image-2`) | Generate, edit with references and mask, stream, output format/compression |
-| OpenRouter | Image-output models (default `google/gemini-2.5-flash-image`) | Generate and edit through chat with the image modality; `size` becomes an aspect ratio; no streaming |
+| OpenRouter | Image-output models (default `google/gemini-3.1-flash-image`) | Generate and edit through chat with the image modality; `size` becomes an aspect ratio; no streaming |
 | Replicate | SDXL, Flux, etc. | Generate (via adapters) |
 | AWS Bedrock | Stability AI SD3, SDXL | Generate |
 

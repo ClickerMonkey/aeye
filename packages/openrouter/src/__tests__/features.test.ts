@@ -197,7 +197,7 @@ describe('response', () => {
     const response = await new OpenRouterProvider({ apiKey: 'k' }).generateImage!({ prompt: 'A dot', size: '1600x900' }, ctx);
 
     expect(sentParams()).toMatchObject({
-      model: 'google/gemini-2.5-flash-image',
+      model: 'google/gemini-3.1-flash-image',
       modalities: ['image', 'text'],
       image_config: { aspect_ratio: '16:9' },
     });

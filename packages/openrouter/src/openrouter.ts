@@ -148,8 +148,8 @@ const ASPECT_RATIOS = ['1:1', '2:3', '3:2', '3:4', '4:3', '4:5', '5:4', '9:16', 
  * Models used when neither the request, the context, nor the config names one.
  */
 const DEFAULT_MODELS: DefaultModels = {
-  imageGenerate: 'google/gemini-2.5-flash-image',
-  imageEdit: 'google/gemini-2.5-flash-image',
+  imageGenerate: 'google/gemini-3.1-flash-image',
+  imageEdit: 'google/gemini-3.1-flash-image',
   imageAnalyze: 'openai/gpt-5.4-mini',
   transcription: 'openai/gpt-transcribe',
   embedding: 'openai/text-embedding-3-small',
