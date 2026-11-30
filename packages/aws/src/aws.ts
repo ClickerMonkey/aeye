@@ -16,7 +16,7 @@ import type {
   ModelInfo,
   Provider
 } from '@aeye/ai';
-import { embeddingInputs, isEmbeddingImage, isModelInfo, supportedRequest } from '@aeye/ai';
+import { embeddingInputs, isEmbeddingImage, isModelInfo, supportedRequest, withEmbeddingTask } from '@aeye/ai';
 import {
   Chunk,
   deliverSchema,
@@ -801,9 +801,10 @@ export class AWSBedrockProvider implements Provider<AWSBedrockConfig> {
       throw new AWSError('Model is required for embeddings');
     }
 
-    const inputs = embeddingInputs(request);
-    // How the model embeds comes from its data (providerOptions.aws.embedding)
-    const family = awsEmbeddingFamily(pickAwsModelInfo(model, ctx));
+    const info = pickAwsModelInfo(model, ctx);
+    // The model's prefix for the task (ModelInfo.embedding.prefixes); how it embeds comes from its data (providerOptions.aws.embedding)
+    const inputs = withEmbeddingTask(embeddingInputs(request), request.task, info);
+    const family = awsEmbeddingFamily(info);
     const calls = await awsEmbeddingCalls(family, inputs, request, model.id);
 
     try {

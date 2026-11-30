@@ -8,7 +8,7 @@ import { models } from '@aeye/models';
 import { AI } from '../ai.js';
 import { createMockModels, createMockProvider } from './mocks/provider.mock.js';
 import type { EmbeddingRequest, ModelInfo } from '../types.js';
-import { embeddingImageBase64, embeddingInputs, embeddingTexts, estimateEmbeddingUsage, ImageEmbeddingError, isEmbeddingImage } from '../apis/embed.js';
+import { embeddingImageBase64, embeddingInputs, embeddingTaskPrefix, embeddingTexts, estimateEmbeddingUsage, ImageEmbeddingError, isEmbeddingImage, withEmbeddingTask } from '../apis/embed.js';
 
 describe('Embed API', () => {
   describe('Embedding Generation', () => {
@@ -227,5 +227,40 @@ describe('Embed API', () => {
       const ai = create();
       expect(ai.calculateCost(imageModel, { embeddings: { tokens: 1_000_000, images: 10 } })).toBeCloseTo(0.8 + 0.0006);
     });
+  });
+});
+
+describe('Embedding tasks', () => {
+  const gemma = { embedding: { dimensions: 768, prefixes: { document: 'title: none | text: ', query: 'task: search result | query: ' } } } as Pick<ModelInfo, 'embedding'>;
+
+  it('gives the model prefix for a task, and none without a task, data or prefix', () => {
+    expect(embeddingTaskPrefix(gemma, 'query')).toBe('task: search result | query: ');
+    expect(embeddingTaskPrefix(gemma, undefined)).toBeUndefined();
+    expect(embeddingTaskPrefix(undefined, 'query')).toBeUndefined();
+    expect(embeddingTaskPrefix({ embedding: { prefixes: { query: '' } } }, 'query')).toBeUndefined();
+    expect(embeddingTaskPrefix({ embedding: { prefixes: { query: 'q: ' } } }, 'document')).toBeUndefined();
+  });
+
+  it('puts the prefix before each text, never before an image', () => {
+    const image = { image: 'data:image/png;base64,A' };
+    expect(withEmbeddingTask(['a', image, 'b'], 'document', gemma)).toEqual(['title: none | text: a', image, 'title: none | text: b']);
+    const inputs = ['a'];
+    expect(withEmbeddingTask(inputs, undefined, gemma)).toBe(inputs);
+    expect(withEmbeddingTask(inputs, 'query', undefined)).toBe(inputs);
+  });
+
+  it('reaches the provider with the selected model\'s data in the context', async () => {
+    const listed = createMockModels('provider1').map(m => (m.capabilities.has('embedding') ? { ...m, embedding: gemma.embedding } : m));
+    const provider1 = createMockProvider({ name: 'provider1', models: listed });
+    const seen: unknown[] = [];
+    const embed = provider1.embed!;
+    provider1.embed = async (request, ctx, config) => {
+      seen.push(withEmbeddingTask(embeddingInputs(request), request.task, ctx.metadata?.model as ModelInfo));
+      return embed(request, ctx, config);
+    };
+    const ai = AI.with().providers({ provider1 }).create({});
+    await ai.models.refresh();
+    await ai.embed.get({ texts: ['find me'], task: 'query' });
+    expect(seen).toEqual([['task: search result | query: find me']]);
   });
 });

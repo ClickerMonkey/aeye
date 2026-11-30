@@ -20,6 +20,7 @@ interface EmbeddingRequest {
   inputs?: EmbeddingInput[]; // texts and images to embed, one vector each, in order
   texts?: string[];          // text-only shorthand for inputs (give one or the other)
   dimensions?: number;       // output dimensions (if supported)
+  task?: 'document' | 'query'; // what the inputs are for: the provider applies the model's task type or prefixes
 }
 
 type EmbeddingInput = string | EmbeddingImage;
@@ -28,6 +29,8 @@ interface EmbeddingImage {
   mimeType?: string;         // for bytes that carry none (default image/png)
 }
 ```
+
+`task` puts the model's prefix for the task before each text (`ModelInfo.embedding.prefixes`), or sends the API's own task type where it has one (Gemini); see the [embeddings guide](/guides/embeddings#tasks-sizes-and-prefixes). A model's size and the sizes `dimensions` may ask for are `ModelInfo.embedding` (`dimensions`, `dimensionRange`).
 
 ## Response: `EmbeddingResponse`
 

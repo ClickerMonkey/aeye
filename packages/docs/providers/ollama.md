@@ -44,6 +44,15 @@ Every listed model carries `schema: { base: 'ollama' }` (`OLLAMA_SCHEMA_DEFAULTS
 
 `contextWindow` is the window the model is served with: its Modelfile's `num_ctx`, else the configured `contextWindow`, else Ollama's own default for the server's version (2048 before 0.6, 4096 after), never more than the model was trained to. Ollama cuts the front of a longer prompt without a word, so this is the window to plan prompts for.
 
+## Embeddings
+
+An embedding model carries `embedding` (`ModelInfo.embedding`): `dimensions` from `/api/show`'s `<architecture>.embedding_length`, and the task `prefixes` its model card gives, from `OLLAMA_EMBEDDING_MODELS` (by library name without the tag: `embeddinggemma`, `nomic-embed-text`, `mxbai-embed-large`, `snowflake-arctic-embed2`, `qwen3-embedding`; the `embeddingModels` option adds or replaces entries). Name the task and the prefix goes before each text:
+
+```typescript
+await ai.embed.get({ texts: ['A note about the garden'], task: 'document' }, { metadata: { model: 'embeddinggemma:latest' } });
+// sent as "title: none | text: A note about the garden"
+```
+
 ## Decisions
 
 ```typescript

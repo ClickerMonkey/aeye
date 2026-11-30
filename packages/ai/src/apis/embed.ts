@@ -23,7 +23,9 @@ import type {
   EmbeddingInput,
   EmbeddingRequest,
   EmbeddingResponse,
+  EmbeddingTask,
   ModelCapability,
+  ModelInfo,
   ModelParameter,
   ModelHandlerFor,
   SelectedModelFor
@@ -92,6 +94,35 @@ export function singleEmbeddingInput(request: Pick<EmbeddingRequest, 'inputs' | 
     throw new Error(`${model} embeds one input per call, and this request has ${inputs.length}`);
   }
   return inputs[0];
+}
+
+/**
+ * The text a model reads before each input of a task
+ * (`ModelInfo.embedding.prefixes`), or undefined when there is none.
+ *
+ * @param info The model's data
+ * @param task What the inputs are for
+ */
+export function embeddingTaskPrefix(info: Pick<ModelInfo, 'embedding'> | undefined, task: EmbeddingTask | undefined): string | undefined {
+  if (task === undefined) {
+    return undefined;
+  }
+  const prefix = info?.embedding?.prefixes?.[task];
+  return prefix ? prefix : undefined;
+}
+
+/**
+ * Inputs with the model's prefix for the task put before each text
+ * (images pass as they are). With no task, or a model with no prefix for
+ * it, the inputs come back as given.
+ *
+ * @param inputs The texts and images to embed, in order
+ * @param task What they are for (`EmbeddingRequest.task`)
+ * @param info The model's data
+ */
+export function withEmbeddingTask(inputs: EmbeddingInput[], task: EmbeddingTask | undefined, info: Pick<ModelInfo, 'embedding'> | undefined): EmbeddingInput[] {
+  const prefix = embeddingTaskPrefix(info, task);
+  return prefix === undefined ? inputs : inputs.map(input => (isEmbeddingImage(input) ? input : `${prefix}${input}`));
 }
 
 /**

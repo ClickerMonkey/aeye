@@ -7,6 +7,7 @@ Ollama provider for the @aeye (AI TypeScript) framework: local (or cloud) Ollama
 - **Chat and embeddings** through Ollama's OpenAI-compatible `/v1`, with system messages sent as `system` (Ollama's templates drop OpenAI's `developer` role)
 - **Decisions** through `/v1/systemone` (Ollama v0.35+): predicates, choices, and scores, with images and `keep_alive`
 - **Honest model list** from `/api/tags` and `/api/show`: what each model does (`completion`, `tools`, `thinking`, `vision`, `embedding`, `decision`) and the context window it is really served with
+- **Embedding data**: embedding models list their vector size (`<architecture>.embedding_length`) and the task prefixes their model card gives (`OLLAMA_EMBEDDING_MODELS`: EmbeddingGemma, nomic-embed-text, mxbai-embed-large, snowflake-arctic-embed2, qwen3-embedding) as `ModelInfo.embedding`; a request with `task: 'document' | 'query'` gets the prefix put before each text
 - **Decision limits**: decision models carry `maxQuestions` (64) and `maxRequestBytes` (64 KiB); larger calls are refused, never split
 - **Extends OpenAI**: built on `@aeye/openai`'s `OpenAIProvider`
 
@@ -45,6 +46,7 @@ const { answers } = await ai.decide.get({
 | `maxContextWindow` | The most window assumed when `contextWindow` is unset |
 | `keepAlive` | How long a decision model stays loaded (`'5m'`, seconds, `0` unloads, below 0 keeps) |
 | `decisionModels` | Decision models, for servers whose `/api/show` lists no capabilities |
+| `embeddingModels` | Task prefixes by library name (no tag), over `OLLAMA_EMBEDDING_MODELS` |
 | `fetch` | The `fetch` every call goes through |
 
 See the [Ollama provider docs](https://github.com/ClickerMonkey/aeye/tree/main/packages/docs/providers/ollama.md) and the [decisions guide](https://github.com/ClickerMonkey/aeye/tree/main/packages/docs/guides/decisions.md).

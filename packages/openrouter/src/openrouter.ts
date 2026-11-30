@@ -198,6 +198,18 @@ function perMillion(value: string | undefined): number | undefined {
 }
 
 /**
+ * The vector size an embedding model's description states (`768-dimensional`,
+ * `1,536-dimension vectors`, `1024 dimensions`), when it states exactly one:
+ * OpenRouter's listing has no field for it.
+ *
+ * @param description The model's description
+ */
+export function describedDimensions(description: string | undefined): number | undefined {
+  const sizes = new Set([...(description ?? '').matchAll(/\b(\d{1,2},?\d{3}|\d{3})[- ]dimension(?:s|al)?\b/gi)].map(match => Number(match[1].replace(',', ''))));
+  return sizes.size === 1 ? [...sizes][0] : undefined;
+}
+
+/**
  * Convert OpenRouter model to ModelInfo with full details
  */
 export function convertOpenRouterModel(
@@ -211,6 +223,7 @@ export function convertOpenRouterModel(
   }
   const { pricing } = model;
   const embeds = capabilities.has('embedding');
+  const dimensions = embeds ? describedDimensions(model.description) : undefined;
   const supportedEfforts = model.reasoning?.supported_efforts;
 
   return {
@@ -243,6 +256,7 @@ export function convertOpenRouterModel(
     supportedParameters: new Set(model.supported_parameters.flatMap(param => PARAMETERS[param] ?? [])),
     reasoningEfforts: supportedEfforts && REASONING_EFFORTS.filter(effort => supportedEfforts.includes(effort)),
     retiresAt: model.expiration_date?.slice(0, 10),
+    embedding: dimensions ? { dimensions } : undefined,
     // Only emit metrics for FINITE values. A scraped page value that fails to
     // parse yields NaN, which `JSON.stringify` turns into `null` — poisoning the
     // generated `ModelInfo` (whose metric fields are `number | undefined`).

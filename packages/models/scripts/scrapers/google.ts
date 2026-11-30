@@ -280,7 +280,8 @@ interface PageFacts {
   badges: Map<string, { supported: boolean; label?: string; note?: string }>;
   consumption: Map<string, boolean>;
   preview: boolean;
-  dimensions?: number[];
+  /** Output sizes: any from `min` to `max`, and the recommended ones. */
+  dimensions?: { min: number; max: number; recommended: number[] };
 }
 
 /**
@@ -298,15 +299,30 @@ function parsePage(markdown: string): PageFacts {
   for (const match of options.matchAll(/\[\*\*([^*]+)\*\*\]\([^)]*\)\s*\{% badge (?:label=[^%]*? )?type="([a-z-]+)"/g)) {
     consumption.set(match[1].trim(), match[2] === 'supported');
   }
-  const dimensions = /Output dimension[^\n]*\n?[^\n]*?([\d, ]{3,}(?:,\s*\d+)*)/i.exec(markdown)?.[1];
   return {
     inputs: list(types?.[1]),
     outputs: list(types?.[2]),
     badges,
     consumption,
     preview: /^\s*\*\s+Preview:/m.test(markdown) && !/^\s*\*\s+Stable:/m.test(markdown),
-    dimensions: dimensions ? dimensions.split(/[,\s]+/).map(Number).filter(n => n >= 64) : undefined,
+    dimensions: parseDimensions(markdown),
   };
+}
+
+/**
+ * A page's output sizes, from its `Output dimension size` row: `Flexible, supports: 128 - 3072, Recommended: 768,
+ * 1536, 3072` (a range and the recommended sizes), or a plain list of sizes.
+ */
+export function parseDimensions(markdown: string): PageFacts['dimensions'] {
+  const line = /Output dimension[^\n]*/i.exec(markdown)?.[0]?.replace(/^[^*]*\*\*[^*]*\*\*/, '');
+  if (!line) return undefined;
+  const numbers = (text: string | undefined) => (text ?? '').replace(/(\d),(\d{3})\b/g, '$1$2').split(/[^\d]+/).filter(Boolean).map(Number).filter(n => n >= 1);
+  const range = /(\d[\d,]*)\s*(?:-|–|to)\s*(\d[\d,]*)/.exec(line);
+  const recommended = numbers(/Recommended:?\s*([\d,\s]+)/i.exec(line)?.[1]);
+  const listed = range ? [] : numbers(line);
+  const all = [...(range ? numbers(`${range[1]} ${range[2]}`) : listed), ...recommended];
+  if (!all.length) return undefined;
+  return { min: Math.min(...all), max: Math.max(...all), recommended: recommended.length ? recommended : listed };
 }
 
 /**
@@ -508,9 +524,10 @@ function applyFacts(info: ModelInfo, facts: PageFacts): void {
   }
   if (facts.consumption.has('Batch API')) info.metadata = { ...info.metadata, batch: facts.consumption.get('Batch API') };
   if (facts.preview) info.tier = 'experimental';
-  if (facts.dimensions?.length) {
-    const dimensions = { default: Math.max(...facts.dimensions), recommended: facts.dimensions };
-    google.embedding = { multimodal: false, ...google.embedding, dimensions };
+  if (kind === 'embedding' && facts.dimensions) {
+    // Gemini returns its largest size when no outputDimensionality is asked for
+    const { min, max, recommended } = facts.dimensions;
+    info.embedding = { ...info.embedding, dimensions: max, ...(min < max ? { dimensionRange: { min, max, ...(recommended.length ? { recommended } : {}) } } : {}) };
   }
   info.supportedParameters = params.size ? params : undefined;
 }

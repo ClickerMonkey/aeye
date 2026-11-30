@@ -167,6 +167,38 @@ describe('embeddings', () => {
   });
 });
 
+describe('embedding tasks', () => {
+  it("maps a task to gemini-embedding-001's task type", async () => {
+    const fake = new FakeFetch().reply({ json: { embeddings: [{ values: [1] }] } }).reply({ json: { embeddings: [{ values: [1] }] } });
+    const google = provider(fake);
+    await google.embed!({ texts: ['doc'], model: 'gemini-embedding-001', task: 'document' }, ctx);
+    expect(fake.body().requests[0]).toMatchObject({ taskType: 'RETRIEVAL_DOCUMENT', content: { parts: [{ text: 'doc' }] } });
+    await google.embed!({ texts: ['find'], model: 'gemini-embedding-001', task: 'query' }, ctx);
+    expect(fake.body(1).requests[0]).toMatchObject({ taskType: 'RETRIEVAL_QUERY', content: { parts: [{ text: 'find' }] } });
+  });
+
+  it('gives Gemini Embedding 2 the documented prefix for a task, never a task type', async () => {
+    const fake = new FakeFetch().reply({ json: { embeddings: [{ values: [1] }] } });
+    await provider(fake).embed!({ texts: ['doc'], model: 'gemini-embedding-2', task: 'document' }, ctx);
+    const sent = fake.body().requests[0];
+    expect(sent).toMatchObject({ content: { parts: [{ text: 'title: none | text: doc' }] } });
+    expect(sent).not.toHaveProperty('taskType');
+  });
+
+  it("puts the model data's prefixes first when it has them", async () => {
+    const fake = new FakeFetch().reply({ json: { embeddings: [{ values: [1] }] } });
+    const prefixed = info('gemini-embedding-001', { embedding: { dimensions: 3072, prefixes: { query: 'q: ' } } });
+    await provider(fake, { modelInfo: [prefixed] }).embed!({ texts: ['find'], model: 'gemini-embedding-001', task: 'query' }, ctx);
+    const sent = fake.body().requests[0];
+    expect(sent).toMatchObject({ content: { parts: [{ text: 'q: find' }] } });
+    expect(sent).not.toHaveProperty('taskType');
+  });
+
+  it('reads the sizes from the catalog', () => {
+    expect(info('gemini-embedding-001').embedding).toEqual({ dimensions: 3072, dimensionRange: { min: 128, max: 3072, recommended: [768, 1536, 3072] } });
+  });
+});
+
 describe('decisions', () => {
   it('asks the Decisions API and maps each answer type', async () => {
     const fake = new FakeFetch().reply({ json: {

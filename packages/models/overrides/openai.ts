@@ -36,6 +36,14 @@ export const overrides: ProviderOverrides = {
     { match: '^gpt-realtime', why: 'gpt-realtime takes strict function calling', set: strictTools },
   ],
 
+  // Embedding sizes (https://developers.openai.com/api/docs/guides/embeddings "Embedding models"; the v3 models
+  // take `dimensions` up to their native size). They are trained without task prefixes.
+  models: {
+    'text-embedding-3-small': { embedding: { dimensions: 1536, dimensionRange: { min: 1, max: 1536 } } },
+    'text-embedding-3-large': { embedding: { dimensions: 3072, dimensionRange: { min: 1, max: 3072 } } },
+    'text-embedding-ada-002': { embedding: { dimensions: 1536 } },
+  },
+
   // <measured> written by `npm run models:measured -- openai` from packages/openai/live (params.json, media.json, limits.json; 2026-11-29); don't edit by hand
   measured: {
     "chat-latest": {

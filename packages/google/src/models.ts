@@ -70,8 +70,8 @@ export interface GoogleModelOptions {
    * style as `speechMetadata.style` or as a spoken direction in the text.
    */
   speech?: { voices?: 'any' | 'prebuilt'; style?: 'metadata' | 'prompt' };
-  /** Embeddings: output sizes, and whether images (and task prefixes) are taken. */
-  embedding?: { dimensions?: { default: number; recommended: number[] }; multimodal: boolean };
+  /** Embeddings: whether images (and task prefixes) are taken. Sizes are `ModelInfo.embedding`. */
+  embedding?: { multimodal: boolean };
   /** The model this id serves as (aliases and routed deprecated models). */
   aliasOf?: string;
 }

@@ -32,7 +32,7 @@ import type {
   TranscriptionResponse,
   TranscriptionSegment,
 } from '@aeye/ai';
-import { embeddingInputs, embeddingTexts, isEmbeddingImage, isModelInfo, supportedRequest, type EmbeddingInput } from '@aeye/ai';
+import { embeddingInputs, embeddingTaskPrefix, embeddingTexts, isEmbeddingImage, isModelInfo, supportedRequest, withEmbeddingTask, type EmbeddingInput, type EmbeddingTask } from '@aeye/ai';
 import {
   type BaseRequest,
   type Chunk,
@@ -1451,17 +1451,31 @@ export class GoogleProvider<TConfig extends GoogleConfig = GoogleConfig> impleme
   };
 
   /**
+   * The API's task type for an embedding task (`EmbeddingRequest.task`).
+   */
+  private static readonly TASK_TYPES: Record<EmbeddingTask, string> = {
+    document: 'RETRIEVAL_DOCUMENT',
+    query: 'RETRIEVAL_QUERY',
+  };
+
+  /**
    * Embed texts, and images with Gemini Embedding 2. Each input is its own
    * content, so each gets its own vector. `extra.taskType` sets the task
-   * (gemini-embedding-001) or the task prefix (Gemini Embedding 2);
+   * (gemini-embedding-001) or the task prefix (Gemini Embedding 2), as
+   * `task` does from the model's data (prefixes, else the task type);
    * `dimensions` is the output dimensionality.
    */
   embed: Provider['embed'] = async (request, ctx, config?: TConfig) => {
     const run = this.prepare('embed', request, ctx, undefined, config, undefined, 'embedding');
-    const inputs: EmbeddingInput[] = embeddingInputs(request);
-    const multimodal = !!googleOptions(this.infoOf(run)).embedding?.multimodal;
+    const info = this.infoOf(run);
+    const multimodal = !!googleOptions(info).embedding?.multimodal;
     if (!multimodal) embeddingTexts(request, run.model.id);
-    const { taskType, title, ...extra } = Object.fromEntries(Object.entries(request.extra ?? {}).filter(([key]) => !PROVIDER_EXTRA.has(key))) as Record<string, any>;
+    const { taskType: extraTaskType, title, ...extra } = Object.fromEntries(Object.entries(request.extra ?? {}).filter(([key]) => !PROVIDER_EXTRA.has(key))) as Record<string, any>;
+    // `task`: the model's prefixes when its data has them, else the API's task type (gemini-embedding-001), or for
+    // Gemini Embedding 2 that task's documented prefix; an explicit `extra.taskType` wins over both
+    const prefixed = extraTaskType === undefined && embeddingTaskPrefix(info, request.task) !== undefined;
+    const taskType = extraTaskType ?? (prefixed || request.task === undefined ? undefined : GoogleProvider.TASK_TYPES[request.task]);
+    const inputs: EmbeddingInput[] = prefixed ? withEmbeddingTask(embeddingInputs(request), request.task, info) : embeddingInputs(request);
     const prefix = multimodal && typeof taskType === 'string' ? GoogleProvider.TASK_PREFIXES[taskType] : undefined;
     const contents: Content[] = await Promise.all(inputs.map(async (input): Promise<Content> => isEmbeddingImage(input)
       ? { parts: [await this.convertMedia({ type: 'image', content: input.image, format: input.mimeType }, run)] }

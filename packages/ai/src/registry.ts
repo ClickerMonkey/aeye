@@ -1126,6 +1126,7 @@ export class ModelRegistry<
       // The source's (e.g. @aeye/models) schema rules and provider options over what the provider listed
       schema: source.schema || base.schema ? mergeData(base.schema ?? {}, source.schema) : undefined,
       providerOptions: source.providerOptions || base.providerOptions ? mergeData(base.providerOptions ?? {}, source.providerOptions) : undefined,
+      embedding: source.embedding || base.embedding ? mergeData(base.embedding ?? {}, source.embedding) : undefined,
       reasoningEfforts: source.reasoningEfforts ?? base.reasoningEfforts,
       retiresAt: source.retiresAt ?? base.retiresAt,
     };

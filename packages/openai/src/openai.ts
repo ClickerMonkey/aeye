@@ -33,7 +33,7 @@ import type {
   TranscriptionResponse,
   TranscriptionSegment
 } from '@aeye/ai';
-import { clampReasoningEffort, detectTier, OPTIONAL_REQUEST_PARAMETERS, supportedRequest, embeddingInputs, embeddingTexts, type EmbeddingInput, isEmbeddingImage, isModelInfo } from '@aeye/ai';
+import { clampReasoningEffort, detectTier, OPTIONAL_REQUEST_PARAMETERS, supportedRequest, embeddingInputs, embeddingTexts, withEmbeddingTask, type EmbeddingInput, isEmbeddingImage, isModelInfo } from '@aeye/ai';
 import { type AudioFormat, BaseRequest, type Chunk, describeTool, type Executor, type GeneratedImage, getModel, getResponseFromChunks, type MessageContent, type Model, type ModelLike, type ModelSchema, ModelInput, type PlanOptions, planRequest, prepareRequest, type Request, type Response, type SchemaRejectedError, schemaRejection, sentOutput, sentTools, type Streamer, toBase64, toFile, type ToolCall, toText, toURL } from '@aeye/core';
 import OpenAI from 'openai';
 import { chatUsage, MODERATION_MODEL, responsesUsage, toChatAudioFormat, toCitation, toModeration, toServiceTier, transcriptionUsage } from './convert.js';
@@ -1925,7 +1925,8 @@ export class OpenAIProvider<TConfig extends OpenAIConfig = OpenAIConfig> impleme
     config?: TConfig
   ): Promise<EmbeddingResponse> => {
     const run = this.prepare('embed', request, ctx, undefined, config, undefined, 'embedding');
-    const inputs = embeddingInputs(request);
+    // the model's prefix for the task (`ModelInfo.embedding.prefixes`): this API has no task type
+    const inputs = withEmbeddingTask(embeddingInputs(request), request.task, run.modelInfo);
     const images = inputs.filter(isEmbeddingImage).length;
     const params: OpenAI.EmbeddingCreateParams = {
       model: run.model.id,

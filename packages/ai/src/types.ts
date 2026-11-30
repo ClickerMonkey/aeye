@@ -305,6 +305,13 @@ export interface ModelInfo<TProvider extends string = string> extends Model {
    * `supportedParameters`.
    */
   providerOptions?: ModelProviderOptions;
+  /**
+   * What an embedding model gives and how it is asked (models with
+   * `embedding` or `imageEmbedding`): its vectors' size, the sizes
+   * `EmbeddingRequest.dimensions` may ask for, and the text it was trained
+   * to read before each input of a task (`EmbeddingRequest.task`).
+   */
+  embedding?: ModelEmbedding;
   // Reasoning efforts the model accepts, lowest to highest (all when omitted)
   reasoningEfforts?: ReasoningEffort[];
   // ISO date (YYYY-MM-DD) the provider stops serving the model
@@ -860,6 +867,38 @@ export interface EmbeddingImage {
 }
 
 /**
+ * What an embedding is for: `document` (what is stored and searched) or
+ * `query` (what is searched for). Retrieval models embed the two
+ * differently: a native task type where the API has one (Gemini's
+ * `RETRIEVAL_DOCUMENT` / `RETRIEVAL_QUERY`), else the model's prefixes
+ * (`ModelEmbedding.prefixes`).
+ */
+export type EmbeddingTask = 'document' | 'query';
+
+/**
+ * What an embedding model gives and how it is asked (`ModelInfo.embedding`).
+ * Every field is optional: a model that says nothing is asked plainly.
+ */
+export interface ModelEmbedding {
+  /** Numbers in each vector when no `dimensions` is asked for (the model's native size). */
+  dimensions?: number;
+  /**
+   * The sizes `EmbeddingRequest.dimensions` may ask for, on models with the
+   * `embeddingDimensions` parameter (Matryoshka models): any size from `min`
+   * to `max`, the `recommended` ones keeping the most quality.
+   */
+  dimensionRange?: { min: number; max: number; recommended?: number[] };
+  /**
+   * Text the model was trained to read before each input of a task. The
+   * provider puts it there when a request names its `task` (and the API has
+   * no task type of its own), so callers never match model names.
+   *
+   * @example { document: 'title: none | text: ', query: 'task: search result | query: ' } // EmbeddingGemma
+   */
+  prefixes?: Partial<Record<EmbeddingTask, string>>;
+}
+
+/**
  * One thing to embed: text, or an image (for models with `imageEmbedding`).
  */
 export type EmbeddingInput = string | EmbeddingImage;
@@ -875,6 +914,9 @@ export interface EmbeddingRequest extends BaseRequest {
   texts?: string[];
   // Output dimensions (if supported by model)
   dimensions?: number;
+  // What the inputs are for: the provider applies the model's task type or
+  // prefixes (`ModelInfo.embedding.prefixes`); none, the inputs go as given
+  task?: EmbeddingTask;
   // Encoding format
   encodingFormat?: 'float' | 'base64';
   // The unique identifier for the user

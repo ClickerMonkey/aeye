@@ -2806,13 +2806,7 @@
      "style": "none"
     },
     "embedding": {
-     "multimodal": false,
-     "dimensions": {
-      "default": 72,
-      "recommended": [
-       72
-      ]
-     }
+     "multimodal": false
     }
    }
   },
@@ -2828,7 +2822,19 @@
    "defaults": {},
    "docs": "https://aistudio.google.com/docs/models/gemini-embedding-001"
   },
-  "retiresAt": "2028-05-14"
+  "retiresAt": "2028-05-14",
+  "embedding": {
+   "dimensions": 3072,
+   "dimensionRange": {
+    "min": 128,
+    "max": 3072,
+    "recommended": [
+     768,
+     1536,
+     3072
+    ]
+   }
+  }
  },
  {
   "id": "gemini-embedding-2",
@@ -2862,13 +2868,7 @@
      "style": "none"
     },
     "embedding": {
-     "multimodal": true,
-     "dimensions": {
-      "default": 72,
-      "recommended": [
-       72
-      ]
-     }
+     "multimodal": true
     }
    }
   },
@@ -2883,6 +2883,18 @@
    ],
    "defaults": {},
    "docs": "https://aistudio.google.com/docs/models/gemini-embedding-2"
+  },
+  "embedding": {
+   "dimensions": 3072,
+   "dimensionRange": {
+    "min": 128,
+    "max": 3072,
+    "recommended": [
+     768,
+     1536,
+     3072
+    ]
+   }
   }
  },
  {
@@ -2917,13 +2929,7 @@
      "style": "none"
     },
     "embedding": {
-     "multimodal": true,
-     "dimensions": {
-      "default": 72,
-      "recommended": [
-       72
-      ]
-     }
+     "multimodal": true
     }
    }
   },
@@ -2939,7 +2945,19 @@
    "defaults": {},
    "docs": "https://aistudio.google.com/docs/models/gemini-embedding-2-preview"
   },
-  "retiresAt": "2026-11-06"
+  "retiresAt": "2026-11-06",
+  "embedding": {
+   "dimensions": 3072,
+   "dimensionRange": {
+    "min": 128,
+    "max": 3072,
+    "recommended": [
+     768,
+     1536,
+     3072
+    ]
+   }
+  }
  },
  {
   "id": "gemini-flash-latest",

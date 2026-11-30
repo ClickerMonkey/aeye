@@ -12,7 +12,9 @@ import { checkDecisionLimits } from '@aeye/ai';
 import type { ModelSchema, Request } from '@aeye/core';
 import { type DefaultModels, fromSystemOneAnswers, type OpenAIConfig, OpenAIProvider, ProviderError, type SystemOneDecision, systemOneTextBytes, toSystemOneParams } from '@aeye/openai';
 import OpenAI from 'openai';
+import type { ModelEmbedding } from '@aeye/ai';
 import { OLLAMA_BASE_URL, OllamaApi, type OllamaShow, reasons, servedWindow, takesTools, unsetWindow } from './api.js';
+import { embeddingOf, OLLAMA_EMBEDDING_MODELS } from './embedding.js';
 
 /**
  * The schema rules of an Ollama model: llama.cpp grammars through Ollama's
@@ -45,6 +47,9 @@ export interface OllamaConfig extends OpenAIConfig {
   // Models that answer System One decisions, for servers whose `/api/show`
   // lists no capabilities (newer servers list `decision`)
   decisionModels?: string[];
+  // Task prefixes of embedding models by library name (no tag), over
+  // `OLLAMA_EMBEDDING_MODELS`
+  embeddingModels?: Record<string, Pick<ModelEmbedding, 'prefixes'>>;
   // The `fetch` every call goes through
   fetch?: typeof fetch;
 }
@@ -164,7 +169,8 @@ export class OllamaProvider extends OpenAIProvider<OllamaConfig> implements Prov
 
   /**
    * The server's models, each with what it can do and the window it is
-   * served with. Decision models carry System One's limits.
+   * served with. Decision models carry System One's limits; embedding models
+   * their vector size and task prefixes (`embedding`, see `embeddingOf`).
    */
   override async listModels(config?: Partial<OllamaConfig>): Promise<ModelInfo[]> {
     const effective = { ...this.config, ...config };
@@ -174,6 +180,7 @@ export class OllamaProvider extends OpenAIProvider<OllamaConfig> implements Prov
       return await Promise.all(tags.models.map(async ({ name }) => {
         const show = await api.show(name);
         const capabilities = capabilitiesOf(name, show, effective.decisionModels);
+        const embedding = capabilities.has('embedding') ? embeddingOf(name, show, { ...OLLAMA_EMBEDDING_MODELS, ...effective.embeddingModels }) : undefined;
         return {
           provider: this.name,
           id: name,
@@ -184,6 +191,7 @@ export class OllamaProvider extends OpenAIProvider<OllamaConfig> implements Prov
           contextWindow: servedWindow(show, unset),
           schema: OLLAMA_SCHEMA_DEFAULTS,
           ...(capabilities.has('decision') ? OLLAMA_SYSTEM_ONE_LIMITS : {}),
+          ...(embedding ? { embedding } : {}),
           metadata: { family: show.details?.family, size: show.details?.parameter_size },
         } satisfies ModelInfo;
       }));

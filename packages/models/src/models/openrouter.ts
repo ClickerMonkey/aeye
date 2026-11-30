@@ -1062,6 +1062,9 @@ export const openrouterModels: ModelInfo[] = [{
       cost: 0.7999999999999999
     }
   },
+  embedding: {
+    dimensions: 1024
+  },
   metadata: {
     description: "Amazon Titan Multimodal Embeddings G1 embeds text, images, or text and image together into a shared vector space for multimodal search and recommendation. Images are sent as base64 (up to...",
     defaultParameters: {},
@@ -1083,6 +1086,9 @@ export const openrouterModels: ModelInfo[] = [{
       cost: 0.09999999999999999
     }
   },
+  embedding: {
+    dimensions: 1536
+  },
   metadata: {
     description: "Amazon Titan Embeddings G1 - Text is the first-generation Titan text embedding model. It accepts up to 8,192 tokens per input and returns fixed 1,536-dimension vectors; the `dimensions` parameter is...",
     defaultParameters: {},
@@ -1102,6 +1108,9 @@ export const openrouterModels: ModelInfo[] = [{
     embeddings: {
       cost: 0.02
     }
+  },
+  embedding: {
+    dimensions: 1024
   },
   metadata: {
     description: "Amazon Titan Text Embeddings V2 is a text embedding model for retrieval, search, and clustering. It accepts up to 8,192 tokens per input and returns normalized vectors of 1,024 dimensions...",
@@ -2027,6 +2036,12 @@ export const openrouterModels: ModelInfo[] = [{
       cost: 0.005
     }
   },
+  embedding: {
+    prefixes: {
+      query: "Represent this sentence for searching relevant passages: "
+    },
+    dimensions: 768
+  },
   metadata: {
     description: "The bge-base-en-v1.5 embedding model converts English sentences and paragraphs into 768-dimensional dense vectors, delivering efficient, high-quality semantic embeddings optimized for retrieval, semantic search, and document-matching workflows. This version (v1.5) features...",
     defaultParameters: {},
@@ -2049,6 +2064,12 @@ export const openrouterModels: ModelInfo[] = [{
       cost: 0.01
     }
   },
+  embedding: {
+    prefixes: {
+      query: "Represent this sentence for searching relevant passages: "
+    },
+    dimensions: 1024
+  },
   metadata: {
     description: "The bge-large-en-v1.5 embedding model maps English sentences, paragraphs, and documents into a 1024-dimensional dense vector space, delivering high-fidelity semantic embeddings optimized for semantic search, document retrieval, and downstream NLP tasks...",
     defaultParameters: {},
@@ -2070,6 +2091,9 @@ export const openrouterModels: ModelInfo[] = [{
     embeddings: {
       cost: 0.01
     }
+  },
+  embedding: {
+    dimensions: 1024
   },
   metadata: {
     description: "The bge-m3 embedding model encodes sentences, paragraphs, and long documents into a 1024-dimensional dense vector space, delivering high-quality semantic embeddings optimized for multilingual retrieval, semantic search, and large-context applications.",
@@ -6996,6 +7020,9 @@ export const openrouterModels: ModelInfo[] = [{
       cost: 0.15
     }
   },
+  embedding: {
+    dimensions: 3072
+  },
   metadata: {
     description: "gemini-embedding-001 provides a unified cutting edge experience across domains, including science, legal, finance, and coding. This embedding model has consistently held a top spot on the Massive Text Embedding Benchmark...",
     defaultParameters: {},
@@ -7017,6 +7044,9 @@ export const openrouterModels: ModelInfo[] = [{
     embeddings: {
       cost: 0.075
     }
+  },
+  embedding: {
+    dimensions: 3072
   },
   metadata: {
     description: "gemini-embedding-001 provides a unified cutting edge experience across domains, including science, legal, finance, and coding. This embedding model has consistently held a top spot on the Massive Text Embedding Benchmark...",
@@ -7042,6 +7072,9 @@ export const openrouterModels: ModelInfo[] = [{
       cost: 0.19999999999999998
     }
   },
+  embedding: {
+    dimensions: 3072
+  },
   metadata: {
     description: "Gemini Embedding 2 is Google's first multimodal embedding model. We currently support mapping text and images into a unified vector space for semantic search and retrieval-augmented generation (RAG). It supports...",
     defaultParameters: {},
@@ -7066,6 +7099,9 @@ export const openrouterModels: ModelInfo[] = [{
       cost: 0.19999999999999998
     }
   },
+  embedding: {
+    dimensions: 3072
+  },
   metadata: {
     description: "Gemini Embedding 2 Preview is Google's first multimodal embedding model. We currently support mapping text and images into a unified vector space for semantic search and retrieval-augmented generation (RAG). It...",
     defaultParameters: {},
@@ -7089,6 +7125,9 @@ export const openrouterModels: ModelInfo[] = [{
     embeddings: {
       cost: 0.09999999999999999
     }
+  },
+  embedding: {
+    dimensions: 3072
   },
   metadata: {
     description: "Gemini Embedding 2 is Google's first multimodal embedding model. We currently support mapping text and images into a unified vector space for semantic search and retrieval-augmented generation (RAG). It supports...",
@@ -8188,6 +8227,13 @@ export const openrouterModels: ModelInfo[] = [{
       cost: 0.005
     }
   },
+  embedding: {
+    prefixes: {
+      document: "passage: ",
+      query: "query: "
+    },
+    dimensions: 768
+  },
   metadata: {
     description: "The e5-base-v2 embedding model encodes English sentences and paragraphs into a 768-dimensional dense vector space, producing efficient and high-quality semantic embeddings optimized for tasks such as semantic search, similarity scoring,...",
     defaultParameters: {},
@@ -8209,6 +8255,13 @@ export const openrouterModels: ModelInfo[] = [{
       cost: 0.01
     }
   },
+  embedding: {
+    prefixes: {
+      document: "passage: ",
+      query: "query: "
+    },
+    dimensions: 1024
+  },
   metadata: {
     description: "The e5-large-v2 embedding model maps English sentences, paragraphs, and documents into a 1024-dimensional dense vector space, delivering high-accuracy semantic embeddings optimized for retrieval, semantic search, reranking, and similarity-scoring tasks.",
     defaultParameters: {},
@@ -8229,6 +8282,13 @@ export const openrouterModels: ModelInfo[] = [{
     embeddings: {
       cost: 0.01
     }
+  },
+  embedding: {
+    prefixes: {
+      document: "passage: ",
+      query: "query: "
+    },
+    dimensions: 1024
   },
   metadata: {
     description: "The multilingual-e5-large embedding model encodes sentences, paragraphs, and documents across over 90 languages into a 1024-dimensional dense vector space, delivering robust semantic embeddings optimized for multilingual retrieval, cross-language similarity, and...",
@@ -9855,6 +9915,9 @@ export const openrouterModels: ModelInfo[] = [{
       cost: 0.15
     }
   },
+  embedding: {
+    dimensions: 1536
+  },
   metadata: {
     description: "Mistral Codestral Embed is specially designed for code, perfect for embedding code databases, repositories, and powering coding assistants with state-of-the-art retrieval.",
     defaultParameters: {},
@@ -10025,6 +10088,9 @@ export const openrouterModels: ModelInfo[] = [{
     embeddings: {
       cost: 0.09999999999999999
     }
+  },
+  embedding: {
+    dimensions: 1024
   },
   metadata: {
     description: "Mistral Embed is a specialized embedding model for text data, optimized for semantic search and RAG applications. Developed by Mistral AI in late 2023, it produces 1024-dimensional vectors that effectively...",
@@ -15968,6 +16034,9 @@ export const openrouterModels: ModelInfo[] = [{
       cost: 0.13
     }
   },
+  embedding: {
+    dimensions: 3072
+  },
   metadata: {
     description: "text-embedding-3-large is OpenAI's most capable embedding model for both english and non-english tasks. Embeddings are a numerical representation of text that can be used to measure the relatedness between two...",
     defaultParameters: {},
@@ -15990,6 +16059,9 @@ export const openrouterModels: ModelInfo[] = [{
       cost: 0.065
     }
   },
+  embedding: {
+    dimensions: 3072
+  },
   metadata: {
     description: "text-embedding-3-large is OpenAI's most capable embedding model for both english and non-english tasks. Embeddings are a numerical representation of text that can be used to measure the relatedness between two...",
     defaultParameters: {},
@@ -16010,6 +16082,9 @@ export const openrouterModels: ModelInfo[] = [{
     embeddings: {
       cost: 0.02
     }
+  },
+  embedding: {
+    dimensions: 1536
   },
   metadata: {
     description: "text-embedding-3-small is OpenAI's improved, more performant version of the ada embedding model. Embeddings are a numerical representation of text that can be used to measure the relatedness between two pieces...",
@@ -16033,6 +16108,9 @@ export const openrouterModels: ModelInfo[] = [{
       cost: 0.01
     }
   },
+  embedding: {
+    dimensions: 1536
+  },
   metadata: {
     description: "text-embedding-3-small is OpenAI's improved, more performant version of the ada embedding model. Embeddings are a numerical representation of text that can be used to measure the relatedness between two pieces...",
     defaultParameters: {},
@@ -16053,6 +16131,9 @@ export const openrouterModels: ModelInfo[] = [{
     embeddings: {
       cost: 0.09999999999999999
     }
+  },
+  embedding: {
+    dimensions: 1536
   },
   metadata: {
     description: "text-embedding-ada-002 is OpenAI's legacy text embedding model.",
@@ -16075,6 +16156,9 @@ export const openrouterModels: ModelInfo[] = [{
     embeddings: {
       cost: 0.049999999999999996
     }
+  },
+  embedding: {
+    dimensions: 1536
   },
   metadata: {
     description: "text-embedding-ada-002 is OpenAI's legacy text embedding model.",
@@ -17420,6 +17504,12 @@ export const openrouterModels: ModelInfo[] = [{
       cost: 0.02
     }
   },
+  embedding: {
+    dimensions: 2560,
+    prefixes: {
+      query: "Instruct: Given a web search query, retrieve relevant passages that answer the query\nQuery:"
+    }
+  },
   metadata: {
     description: "The Qwen3 Embedding model series is the latest proprietary model of the Qwen family, specifically designed for text embedding and ranking tasks. This series inherits the exceptional multilingual capabilities, long-text...",
     defaultParameters: {},
@@ -17440,6 +17530,12 @@ export const openrouterModels: ModelInfo[] = [{
   pricing: {
     embeddings: {
       cost: 0.01
+    }
+  },
+  embedding: {
+    dimensions: 4096,
+    prefixes: {
+      query: "Instruct: Given a web search query, retrieve relevant passages that answer the query\nQuery:"
     }
   },
   metadata: {
@@ -19381,6 +19477,9 @@ export const openrouterModels: ModelInfo[] = [{
       cost: 0.005
     }
   },
+  embedding: {
+    dimensions: 384
+  },
   metadata: {
     description: "The all-MiniLM-L12-v2 embedding model maps sentences and short paragraphs into a 384-dimensional dense vector space, producing efficient and high-quality semantic embeddings optimized for tasks such as semantic search, clustering, and...",
     defaultParameters: {},
@@ -19401,6 +19500,9 @@ export const openrouterModels: ModelInfo[] = [{
     embeddings: {
       cost: 0.005
     }
+  },
+  embedding: {
+    dimensions: 384
   },
   metadata: {
     description: "The all-MiniLM-L6-v2 embedding model maps sentences and short paragraphs into a 384-dimensional dense vector space, enabling high-quality semantic representations that are ideal for downstream tasks such as information retrieval, clustering,...",
@@ -19424,6 +19526,9 @@ export const openrouterModels: ModelInfo[] = [{
       cost: 0.005
     }
   },
+  embedding: {
+    dimensions: 768
+  },
   metadata: {
     description: "The all-mpnet-base-v2 embedding model encodes sentences and short paragraphs into a 768-dimensional dense vector space, providing high-fidelity semantic embeddings well suited for tasks like information retrieval, clustering, similarity scoring, and...",
     defaultParameters: {},
@@ -19446,6 +19551,9 @@ export const openrouterModels: ModelInfo[] = [{
       cost: 0.005
     }
   },
+  embedding: {
+    dimensions: 768
+  },
   metadata: {
     description: "The multi-qa-mpnet-base-dot-v1 embedding model transforms sentences and short paragraphs into a 768-dimensional dense vector space, generating high-quality semantic embeddings optimized for question-and-answer retrieval, semantic search, and similarity-scoring across diverse content.",
     defaultParameters: {},
@@ -19466,6 +19574,9 @@ export const openrouterModels: ModelInfo[] = [{
     embeddings: {
       cost: 0.005
     }
+  },
+  embedding: {
+    dimensions: 384
   },
   metadata: {
     description: "The paraphrase-MiniLM-L6-v2 embedding model converts sentences and short paragraphs into a 384-dimensional dense vector space, producing high-quality semantic embeddings optimized for paraphrase detection, semantic similarity scoring, clustering, and lightweight retrieval...",
@@ -20125,6 +20236,9 @@ export const openrouterModels: ModelInfo[] = [{
       cost: 0.005
     }
   },
+  embedding: {
+    dimensions: 768
+  },
   metadata: {
     description: "The gte-base embedding model encodes English sentences and paragraphs into a 768-dimensional dense vector space, delivering efficient and effective semantic embeddings optimized for textual similarity, semantic search, and clustering applications.",
     defaultParameters: {},
@@ -20146,6 +20260,9 @@ export const openrouterModels: ModelInfo[] = [{
     embeddings: {
       cost: 0.01
     }
+  },
+  embedding: {
+    dimensions: 1024
   },
   metadata: {
     description: "The gte-large embedding model converts English sentences, paragraphs and moderate-length documents into a 1024-dimensional dense vector space, delivering high-quality semantic embeddings optimized for information retrieval, semantic textual similarity, reranking and...",

@@ -24,6 +24,7 @@ interface EmbeddingRequest {
   inputs?: EmbeddingInput[]; // texts and images to embed, one vector each, in order
   texts?: string[];          // text-only shorthand for inputs (give one or the other)
   dimensions?: number;       // output dimensions (if supported)
+  task?: 'document' | 'query'; // what the inputs are for: the provider applies the model's task type or prefixes
 }
 
 type EmbeddingInput = string | EmbeddingImage;
@@ -32,6 +33,38 @@ interface EmbeddingImage {
   mimeType?: string;         // for bytes that carry none (default image/png)
 }
 ```
+
+## Tasks, sizes and prefixes
+
+Retrieval models embed what is stored and what is searched for differently. Name the
+`task` and the provider does what the model needs, so callers never match model names:
+
+- a native task type where the API has one (gemini-embedding-001: `RETRIEVAL_DOCUMENT` /
+  `RETRIEVAL_QUERY`; Gemini Embedding 2: its documented `title: none | text: ` /
+  `task: search result | query: ` prefixes),
+- else the model's prefixes from its data (`ModelInfo.embedding.prefixes`: E5's
+  `passage: ` / `query: `, EmbeddingGemma's `title: none | text: ` /
+  `task: search result | query: `), put before each text (never before an image),
+- else nothing: the inputs go as given.
+
+```typescript
+await ai.embed.get({ texts: ['A red bicycle leans on the fence.'], task: 'document' });
+await ai.embed.get({ texts: ['bike'], task: 'query' });
+```
+
+A model's data says what it gives (`ModelInfo.embedding`, filled by `@aeye/models` and,
+for Ollama, by `listModels`):
+
+```typescript
+interface ModelEmbedding {
+  dimensions?: number;                       // numbers per vector when no dimensions is asked for
+  dimensionRange?: { min: number; max: number; recommended?: number[] }; // what dimensions may ask for
+  prefixes?: { document?: string; query?: string };
+}
+```
+
+Helpers for providers and apps: `embeddingTaskPrefix(info, task)` and
+`withEmbeddingTask(inputs, task, info)`.
 
 ## Response Structure
 

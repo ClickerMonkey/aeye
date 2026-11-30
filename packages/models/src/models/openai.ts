@@ -3507,6 +3507,13 @@ export const openaiModels: ModelInfo[] = [{
       dimensions: true
     }
   },
+  embedding: {
+    dimensions: 3072,
+    dimensionRange: {
+      min: 1,
+      max: 3072
+    }
+  },
   metadata: {}
 }, {
   id: 'text-embedding-3-small',
@@ -3530,6 +3537,13 @@ export const openaiModels: ModelInfo[] = [{
       dimensions: true
     }
   },
+  embedding: {
+    dimensions: 1536,
+    dimensionRange: {
+      min: 1,
+      max: 1536
+    }
+  },
   metadata: {}
 }, {
   id: 'text-embedding-ada-002',
@@ -3551,6 +3565,9 @@ export const openaiModels: ModelInfo[] = [{
       responsesOnly: false,
       dimensions: false
     }
+  },
+  embedding: {
+    dimensions: 1536
   },
   metadata: {}
 }, {

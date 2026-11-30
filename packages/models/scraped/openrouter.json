@@ -1761,6 +1761,9 @@
    "defaultParameters": {},
    "canonicalSlug": "amazon/titan-embed-text-v1-20261026",
    "created": 1793044727
+  },
+  "embedding": {
+   "dimensions": 1536
   }
  },
  {
@@ -1786,6 +1789,9 @@
    "canonicalSlug": "amazon/titan-embed-text-v2-20261026",
    "created": 1793044722,
    "uptime": 100
+  },
+  "embedding": {
+   "dimensions": 1024
   }
  },
  {
@@ -3223,6 +3229,9 @@
    "huggingFaceId": "BAAI/bge-base-en-v1.5",
    "created": 1763431837,
    "uptime": 100
+  },
+  "embedding": {
+   "dimensions": 768
   }
  },
  {
@@ -3249,6 +3258,9 @@
    "huggingFaceId": "BAAI/bge-large-en-v1.5",
    "created": 1763431087,
    "uptime": 100
+  },
+  "embedding": {
+   "dimensions": 1024
   }
  },
  {
@@ -3275,6 +3287,9 @@
    "huggingFaceId": "BAAI/bge-m3",
    "created": 1763424372,
    "uptime": 100
+  },
+  "embedding": {
+   "dimensions": 1024
   }
  },
  {
@@ -11810,6 +11825,9 @@
    "canonicalSlug": "intfloat/e5-base-v2-20251117",
    "huggingFaceId": "intfloat/e5-base-v2",
    "created": 1763433192
+  },
+  "embedding": {
+   "dimensions": 768
   }
  },
  {
@@ -11835,6 +11853,9 @@
    "canonicalSlug": "intfloat/e5-large-v2-20251117",
    "huggingFaceId": "intfloat/e5-large-v2",
    "created": 1763433432
+  },
+  "embedding": {
+   "dimensions": 1024
   }
  },
  {
@@ -11861,6 +11882,9 @@
    "huggingFaceId": "intfloat/multilingual-e5-large",
    "created": 1763433047,
    "uptime": 100
+  },
+  "embedding": {
+   "dimensions": 1024
   }
  },
  {
@@ -14498,6 +14522,9 @@
    "canonicalSlug": "mistralai/mistral-embed-2312",
    "created": 1761944622,
    "uptime": 100
+  },
+  "embedding": {
+   "dimensions": 1024
   }
  },
  {
@@ -29078,6 +29105,9 @@
    "canonicalSlug": "sentence-transformers/all-minilm-l12-v2-20251117",
    "huggingFaceId": "sentence-transformers/all-MiniLM-L12-v2",
    "created": 1763432155
+  },
+  "embedding": {
+   "dimensions": 384
   }
  },
  {
@@ -29104,6 +29134,9 @@
    "huggingFaceId": "sentence-transformers/all-MiniLM-L6-v2",
    "created": 1763421176,
    "uptime": 100
+  },
+  "embedding": {
+   "dimensions": 384
   }
  },
  {
@@ -29130,6 +29163,9 @@
    "huggingFaceId": "sentence-transformers/all-mpnet-base-v2",
    "created": 1763421830,
    "uptime": 100
+  },
+  "embedding": {
+   "dimensions": 768
   }
  },
  {
@@ -29155,6 +29191,9 @@
    "canonicalSlug": "sentence-transformers/multi-qa-mpnet-base-dot-v1-20251117",
    "huggingFaceId": "sentence-transformers/multi-qa-mpnet-base-dot-v1",
    "created": 1763431339
+  },
+  "embedding": {
+   "dimensions": 768
   }
  },
  {
@@ -29180,6 +29219,9 @@
    "canonicalSlug": "sentence-transformers/paraphrase-minilm-l6-v2-20251117",
    "huggingFaceId": "sentence-transformers/paraphrase-MiniLM-L6-v2",
    "created": 1763432454
+  },
+  "embedding": {
+   "dimensions": 384
   }
  },
  {
@@ -30146,6 +30188,9 @@
    "huggingFaceId": "thenlper/gte-base",
    "created": 1763433820,
    "uptime": 100
+  },
+  "embedding": {
+   "dimensions": 768
   }
  },
  {
@@ -30171,6 +30216,9 @@
    "canonicalSlug": "thenlper/gte-large-20251117",
    "huggingFaceId": "thenlper/gte-large",
    "created": 1763433655
+  },
+  "embedding": {
+   "dimensions": 1024
   }
  },
  {

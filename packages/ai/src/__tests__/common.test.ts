@@ -65,6 +65,12 @@ describe('model overrides merge data deeply', () => {
     expect(out.pricing).toEqual(model.pricing);
   });
 
+  it("an embedding model's data merges: one prefix changes, its size stays", () => {
+    const embedder = { ...model, embedding: { dimensions: 768, prefixes: { document: 'title: none | text: ', query: 'q: ' } } };
+    expect(applyModelOverride(embedder, { embedding: { prefixes: { query: 'task: search result | query: ' } } }).embedding)
+      .toEqual({ dimensions: 768, prefixes: { document: 'title: none | text: ', query: 'task: search result | query: ' } });
+  });
+
   it('arrays and sets replace, undefined keeps', () => {
     expect(mergeData({ a: [1, 2], b: 1 }, { a: [3], b: undefined })).toEqual({ a: [3], b: 1 });
     const caps = new Set(['x']);

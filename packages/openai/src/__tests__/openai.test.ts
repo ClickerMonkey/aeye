@@ -547,6 +547,19 @@ describe('OpenAIProvider', () => {
       expect(response.usage).toEqual({ embeddings: { count: 2, tokens: 4 } });
     });
 
+    it("puts the model's prefix for the task before each text, and nothing without a task", async () => {
+      mockOpenAI.embeddings.create.mockResolvedValue({ data: [{ embedding: [0], index: 0 }], usage: { prompt_tokens: 1, total_tokens: 1 } });
+      const model = { id: 'gemma-embed', provider: 'openai', name: 'g', capabilities: new Set(['embedding']), tier: 'efficient', pricing: {}, contextWindow: 2048,
+        embedding: { dimensions: 768, prefixes: { document: 'title: none | text: ', query: 'task: search result | query: ' } } } as any;
+
+      await provider.embed!({ texts: ['find me'], task: 'query' }, { metadata: { model } } as any);
+      expect(mockOpenAI.embeddings.create.mock.calls[0][0]).toMatchObject({ model: 'gemma-embed', input: ['task: search result | query: find me'] });
+      expect(mockOpenAI.embeddings.create.mock.calls[0][0]).not.toHaveProperty('task');
+
+      await provider.embed!({ texts: ['kept'] }, { metadata: { model } } as any);
+      expect(mockOpenAI.embeddings.create.mock.calls[1][0]).toMatchObject({ input: ['kept'] });
+    });
+
     it('refuses images, which OpenAI does not embed', async () => {
       await expect(provider.embed!({ inputs: ['a', { image: 'https://example.com/a.png' }] }, { metadata: { model: 'text-embedding-3-small' } } as any))
         .rejects.toThrow('embeds text only');

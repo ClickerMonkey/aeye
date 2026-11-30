@@ -133,13 +133,13 @@ export function mergeData<T>(base: T, over: unknown): T {
 
 /**
  * A model with overrides applied: every field of `over` replaces the
- * model's, except `pricing`, `metrics`, `metadata`, `schema` and
- * `providerOptions`, which merge deeply (so an override can change one
+ * model's, except `pricing`, `metrics`, `metadata`, `schema`,
+ * `providerOptions` and `embedding`, which merge deeply (so an override can change one
  * limit or one provider option and keep the rest). Sets in `over`
  * (capabilities, supportedParameters) replace.
  */
 export function applyModelOverride<M extends ModelInfo>(model: M, over: Partial<ModelInfo>): M {
-  const { pricing, metrics, metadata, schema, providerOptions, ...rest } = over;
+  const { pricing, metrics, metadata, schema, providerOptions, embedding, ...rest } = over;
   return {
     ...model,
     ...rest,
@@ -148,5 +148,6 @@ export function applyModelOverride<M extends ModelInfo>(model: M, over: Partial<
     ...(metadata ? { metadata: mergeData(model.metadata ?? {}, metadata) } : {}),
     ...(schema ? { schema: mergeData(model.schema ?? {}, schema) } : {}),
     ...(providerOptions ? { providerOptions: mergeData(model.providerOptions ?? {}, providerOptions) } : {}),
+    ...(embedding ? { embedding: mergeData(model.embedding ?? {}, embedding) } : {}),
   };
 }

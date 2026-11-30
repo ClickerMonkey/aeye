@@ -22,6 +22,7 @@ interface ModelInfo {
   retiresAt?: string;                  // YYYY-MM-DD the provider stops serving it
   schema?: ModelSchema;                // Its JSON Schema dialects, strictness and exact limits (see below)
   providerOptions?: ModelProviderOptions; // What only its provider reads, e.g. providerOptions.anthropic
+  embedding?: ModelEmbedding;        // Embedding models: native dimensions, dimensionRange, task prefixes ({ document, query })
   metadata?: Record<string, any>;      // Provider-specific data
 }
 ```

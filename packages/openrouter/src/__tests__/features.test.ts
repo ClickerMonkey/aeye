@@ -4,7 +4,7 @@
 
 import { AI, type AIContextAny, type Request } from '@aeye/ai';
 import { accumulateReasoning, TEXT_TOOL_SCHEMA, type Reasoning } from '@aeye/core';
-import { convertOpenRouterModel, OpenRouterProvider } from '../openrouter.js';
+import { convertOpenRouterModel, describedDimensions, OpenRouterProvider } from '../openrouter.js';
 import type { OpenRouterModel } from '../types.js';
 
 const mockCreate = jest.fn();
@@ -202,6 +202,17 @@ describe('response', () => {
       image_config: { aspect_ratio: '16:9' },
     });
     expect(response.images).toEqual([{ url: 'data:image/png;base64,AAA' }]);
+  });
+});
+
+describe('describedDimensions', () => {
+  it('reads the one vector size a description states', () => {
+    expect(describedDimensions('maps sentences into a 768-dimensional dense vector space')).toBe(768);
+    expect(describedDimensions('returns fixed 1,536-dimension vectors')).toBe(1536);
+    expect(describedDimensions('vectors of 1024 dimensions')).toBe(1024);
+    expect(describedDimensions('supports 256, 512 or 1024 dimensions and 2048-dimension output')).toBeUndefined();
+    expect(describedDimensions('high-dimensional vectors')).toBeUndefined();
+    expect(describedDimensions(undefined)).toBeUndefined();
   });
 });
 

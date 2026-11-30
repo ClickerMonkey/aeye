@@ -54,5 +54,30 @@ export const overrides: ProviderOverrides = {
       over: true,
       set: { schema: { base: 'lenient' }, capabilities: { remove: ['toolsStrict'] } },
     },
+    // Embedding models: the vector size where the description doesn't state it (the scrape reads it from there), and
+    // the task prefixes each model's card gives. The `:batch` ids are the same models.
+    { match: '^openai/text-embedding-3-small(:|$)', why: 'OpenAI text-embedding-3-small: 1536 numbers', set: { embedding: { dimensions: 1536 } } },
+    { match: '^openai/text-embedding-3-large(:|$)', why: 'OpenAI text-embedding-3-large: 3072 numbers', set: { embedding: { dimensions: 3072 } } },
+    { match: '^openai/text-embedding-ada-002(:|$)', why: 'OpenAI text-embedding-ada-002: 1536 numbers', set: { embedding: { dimensions: 1536 } } },
+    { match: '^google/gemini-embedding-(001|2)', why: 'Gemini embedding models give 3072 numbers unless asked for fewer', set: { embedding: { dimensions: 3072 } } },
+    { match: '^amazon/titan-embed-image-v1$', why: 'Titan Multimodal Embeddings G1: 1024 numbers by default', set: { embedding: { dimensions: 1024 } } },
+    { match: '^mistralai/codestral-embed', why: 'Codestral Embed: 1536 numbers by default', set: { embedding: { dimensions: 1536 } } },
+    { match: '^qwen/qwen3-embedding-4b$', why: 'Qwen3 Embedding 4B: 2560 numbers', set: { embedding: { dimensions: 2560 } } },
+    { match: '^qwen/qwen3-embedding-8b$', why: 'Qwen3 Embedding 8B: 4096 numbers', set: { embedding: { dimensions: 4096 } } },
+    {
+      match: '^qwen/qwen3-embedding',
+      why: 'Qwen3 Embedding: queries carry an instruction, documents none (huggingface.co/Qwen/Qwen3-Embedding-8B)',
+      set: { embedding: { prefixes: { query: 'Instruct: Given a web search query, retrieve relevant passages that answer the query\nQuery:' } } },
+    },
+    {
+      match: '^intfloat/(multilingual-)?e5-',
+      why: 'E5 models read "query: " before queries and "passage: " before documents (huggingface.co/intfloat/e5-large-v2)',
+      set: { embedding: { prefixes: { document: 'passage: ', query: 'query: ' } } },
+    },
+    {
+      match: '^baai/bge-(small|base|large)-en-v1\.5$',
+      why: 'BGE v1.5 English models read an instruction before queries (huggingface.co/BAAI/bge-large-en-v1.5)',
+      set: { embedding: { prefixes: { query: 'Represent this sentence for searching relevant passages: ' } } },
+    },
   ],
 };

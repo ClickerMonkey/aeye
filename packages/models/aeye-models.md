@@ -68,6 +68,7 @@ interface ModelInfo {
   metrics?: ModelMetrics;             // tokensPerSecond, timeToFirstToken, averageRequestDuration, ...
   schema?: ModelSchema;               // JSON Schema rules: base dialect, strictness, exact limits (see below)
   providerOptions?: ModelProviderOptions; // what only the provider reads, e.g. providerOptions.anthropic.thinking
+  embedding?: ModelEmbedding;         // embedding models: native dimensions, dimensionRange, task prefixes
   strictFormat?: string;              // legacy shorthand for schema: { base }; not in the generated data
   metadata?: Record<string, unknown>; // provider-specific extras (see per-provider notes)
 }
@@ -129,9 +130,17 @@ matching ids:
   `providerOptions.anthropic` (thinking kind and how it turns off, sampling on API 2023-06-01,
   forced tool choice, mid-conversation system messages, prefill, `inference_geo`, fast mode, extra
   prices, aliases), `providerOptions.google` (kind, thinking style and budget range, explicit
-  caching, generation features, image ratios and sizes, voices, embedding dimensions), and the
+  caching, generation features, image ratios and sizes, voices, whether an embedding model takes images), and the
   options `@aeye/aws`, `@aeye/openai`, `@aeye/openrouter` and `@aeye/ollama` read. Each provider
   package documents its type.
+
+- **`embedding`** (`ModelEmbedding` from `@aeye/ai`) on embedding models: the vector size returned
+  when no `dimensions` is asked (`dimensions`), the sizes `dimensions` may ask for (`dimensionRange`:
+  OpenAI v3 1 to native, Gemini 128 to 3072 with 768/1536/3072 recommended), and the text the model
+  reads before each input of a task (`prefixes`: E5, BGE v1.5 and Qwen3 Embedding on OpenRouter).
+  Sizes come from the Gemini model pages, OpenRouter descriptions (`describedDimensions`) and the
+  overrides; prefixes from each model's card (overrides). Providers apply them for
+  `EmbeddingRequest.task`.
 
 General request parameters stay in `supportedParameters`; the AI layer and the providers leave out
 whatever a model doesn't list.

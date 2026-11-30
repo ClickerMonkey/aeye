@@ -2429,14 +2429,20 @@ export const googleModels: ModelInfo[] = [{
       kind: "embedding",
       explicitCaching: false,
       embedding: {
-        multimodal: false,
-        dimensions: {
-          default: 72,
-          recommended: [
-            72
-          ]
-        }
+        multimodal: false
       }
+    }
+  },
+  embedding: {
+    dimensions: 3072,
+    dimensionRange: {
+      min: 128,
+      max: 3072,
+      recommended: [
+        768,
+        1536,
+        3072
+      ]
     }
   },
   metadata: {
@@ -2486,14 +2492,20 @@ export const googleModels: ModelInfo[] = [{
       kind: "embedding",
       explicitCaching: false,
       embedding: {
-        multimodal: true,
-        dimensions: {
-          default: 72,
-          recommended: [
-            72
-          ]
-        }
+        multimodal: true
       }
+    }
+  },
+  embedding: {
+    dimensions: 3072,
+    dimensionRange: {
+      min: 128,
+      max: 3072,
+      recommended: [
+        768,
+        1536,
+        3072
+      ]
     }
   },
   metadata: {
@@ -2544,14 +2556,20 @@ export const googleModels: ModelInfo[] = [{
       kind: "embedding",
       explicitCaching: false,
       embedding: {
-        multimodal: true,
-        dimensions: {
-          default: 72,
-          recommended: [
-            72
-          ]
-        }
+        multimodal: true
       }
+    }
+  },
+  embedding: {
+    dimensions: 3072,
+    dimensionRange: {
+      min: 128,
+      max: 3072,
+      recommended: [
+        768,
+        1536,
+        3072
+      ]
     }
   },
   metadata: {

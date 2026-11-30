@@ -19,7 +19,7 @@ export const stringify = (x: any, space?: number | string | undefined) =>
 /** The fields of a model in the order they are written; any others follow. */
 const FIELD_ORDER = [
   'id', 'provider', 'name', 'contextWindow', 'maxOutputTokens', 'tier', 'tokenizer', 'capabilities', 'supportedParameters',
-  'pricing', 'reasoningEfforts', 'retiresAt', 'strictFormat', 'schema', 'providerOptions', 'maxQuestions', 'maxRequestBytes', 'metrics', 'metadata',
+  'pricing', 'reasoningEfforts', 'retiresAt', 'strictFormat', 'schema', 'providerOptions', 'embedding', 'maxQuestions', 'maxRequestBytes', 'metrics', 'metadata',
 ];
 
 const quote = (s: string) => `'${s.replace(/\\/g, '\\\\').replace(/'/g, "\\'")}'`;
@@ -106,12 +106,12 @@ export function generateModelsIndexTS(): string {
  */
 
 import type { ModelInfo } from '@aeye/ai';
-import { openaiModels } from './openai';
-import { openrouterModels } from './openrouter';
-import { replicateModels } from './replicate';
-import { awsModels } from './aws';
-import { googleModels } from './google';
-import { anthropicModels } from './anthropic';
+import { openaiModels } from './openai.js';
+import { openrouterModels } from './openrouter.js';
+import { replicateModels } from './replicate.js';
+import { awsModels } from './aws.js';
+import { googleModels } from './google.js';
+import { anthropicModels } from './anthropic.js';
 
 export { openaiModels, openrouterModels, replicateModels, awsModels, anthropicModels, googleModels };
 
@@ -139,9 +139,9 @@ export function generateMainIndexTS(): string {
  * To regenerate, run: npm run scrape
  */
 
-export { models, openaiModels, openrouterModels, replicateModels, awsModels, anthropicModels, googleModels } from './models';
-export { transformers } from './transformers';
-export { replicateTransformers } from './transformers/replicate';
-export { strictSupport } from './strict-support';
+export { models, openaiModels, openrouterModels, replicateModels, awsModels, anthropicModels, googleModels } from './models/index.js';
+export { transformers } from './transformers/index.js';
+export { replicateTransformers } from './transformers/replicate/index.js';
+export { strictSupport } from './strict-support.js';
 `;
 }
