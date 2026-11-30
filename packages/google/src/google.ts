@@ -32,6 +32,7 @@ import type {
   TranscriptionResponse,
   TranscriptionSegment,
 } from '@aeye/ai';
+import { assertZDR, refuseHostedToolsUnderZDR, refuseUnderZDR, zdrRefusal, zdrRequested, type ProviderPrivacy, type ZDRPolicy } from '@aeye/ai';
 import { embeddingInputs, embeddingTaskPrefix, embeddingTexts, isEmbeddingImage, isModelInfo, supportedRequest, withEmbeddingTask, type EmbeddingInput, type EmbeddingTask } from '@aeye/ai';
 import {
   type BaseRequest,
@@ -174,6 +175,15 @@ export interface GoogleCacheConfig {
 export interface GoogleConfig {
   // Gemini API key; defaults to GEMINI_API_KEY, then GOOGLE_API_KEY
   apiKey?: string;
+  /**
+   * Zero data retention. The Gemini API offers none (it logs prompts for
+   * abuse monitoring), so a call that requires it is refused. On Vertex AI
+   * it is the project's setup (data caching off, an abuse-logging
+   * exception): `zdrAccount` says the project has it. Under ZDR, Search and
+   * Maps grounding, the Files API and explicit caching are refused: they
+   * keep data.
+   */
+  privacy?: ProviderPrivacy;
   // Call Vertex AI (Gemini Enterprise Agent Platform) instead of the Gemini API
   vertexai?: boolean;
   // Vertex AI project and location
@@ -242,6 +252,17 @@ const DEFAULT_MODELS: GoogleDefaultModels = {
 const UPLOAD_THRESHOLD = 20 * 1024 * 1024;
 
 /**
+ * Hosted tools Google runs outside zero data retention: grounding with Google
+ * Search keeps logs (30 days on the Gemini API, 3 on Vertex), and so does URL
+ * context (aistudio.google.com/docs/zdr.md.txt; Vertex AI's zero data
+ * retention page, read 2026-11-30).
+ */
+const ZDR_KEPT_TOOLS: Readonly<Record<string, string>> = {
+  web_search: 'grounds with Google Search, which keeps its logs',
+  web_fetch: 'reads URLs through grounding, which keeps its logs',
+};
+
+/**
  * Everything one API call needs.
  */
 export interface OperationRun<TConfig> {
@@ -251,6 +272,8 @@ export interface OperationRun<TConfig> {
   metadata?: AIMetadataAny;
   model: Model;
   modelInfo?: ModelInfo;
+  // The call requires zero data retention (checked: the model can keep it)
+  zdr: boolean;
   signal?: AbortSignal;
   retry<R>(call: (signal?: AbortSignal) => Promise<R>): Promise<R>;
 }
@@ -483,6 +506,33 @@ export class GoogleProvider<TConfig extends GoogleConfig = GoogleConfig> impleme
   // ==========================================================================
 
   /**
+   * How Google holds zero data retention: never on the Gemini API; on Vertex
+   * AI, only for a project set up for it (`privacy.zdrAccount`). The models'
+   * data (`ModelInfo.privacy`) describes the Gemini API, so Vertex reads only
+   * the project.
+   */
+  protected zdrPolicy(config: TConfig): ZDRPolicy {
+    return config.vertexai
+      ? { provider: this.name, by: 'account', account: config.privacy?.zdrAccount === true }
+      : { provider: this.name, by: false, never: 'the Gemini API logs prompts and responses for abuse monitoring and offers no zero data retention (Vertex AI does, set up per project)' };
+  }
+
+  /**
+   * Why a model can't be called with zero data retention here, or undefined
+   * when it can.
+   */
+  zdrRefusal = (model: ModelInfo, config?: TConfig): string | undefined => {
+    const effective = { ...this.config, ...config };
+    return zdrRefusal(effective.vertexai ? { id: model.id } : model, this.zdrPolicy(effective));
+  };
+
+  /**
+   * Whether the config requires zero data retention for every call.
+   */
+  requiresZDR = (config?: TConfig): boolean =>
+    ({ ...this.config, ...config }).privacy?.requireZDR === true;
+
+  /**
    * Resolve what one call needs: config and client, model, retries.
    */
   protected prepare(
@@ -510,8 +560,16 @@ export class GoogleProvider<TConfig extends GoogleConfig = GoogleConfig> impleme
     const effectiveSignal = signal || ctx.signal;
     const selected = [metadata?.model, ctx.metadata?.model, isModelInfo(model) ? model : undefined]
       .find((m): m is ModelInfo => !!m && isModelInfo(m) && bareModelId(m.id) === id);
+    // Zero data retention: refused here, before anything is sent, when the call can't keep it
+    const zdr = zdrRequested(ctx.metadata, metadata) || this.requiresZDR(effectiveConfig);
+    if (zdr) {
+      assertZDR(this.name, id, this.zdrRefusal({ id } as ModelInfo, effectiveConfig));
+      refuseUnderZDR(!!effectiveConfig.explicitCaching, this.name, id, 'explicit context caching keeps the cached prompt for its lifetime');
+      refuseHostedToolsUnderZDR(zdr, this.name, id, (request as { hostedTools?: Array<{ type: string }> }).hostedTools, ZDR_KEPT_TOOLS);
+    }
 
     return {
+      zdr,
       config: effectiveConfig,
       client: this.createClient(effectiveConfig),
       ctx,
@@ -658,6 +716,7 @@ export class GoogleProvider<TConfig extends GoogleConfig = GoogleConfig> impleme
     const mimeType = pickMimeType(part.format, dataMime, extensionOf(part.name)) ?? defaults[part.type] ?? 'application/octet-stream';
     const size = Math.floor(data.length * 3 / 4);
     if (size > (run.config.uploadThreshold ?? UPLOAD_THRESHOLD)) {
+      refuseUnderZDR(run.zdr, this.name, run.model.id, `the Files API keeps uploaded files (this ${part.type} is over the inline limit)`);
       const file = await this.uploadFile(Buffer.from(data, 'base64'), mimeType, run, part.name);
       return this.withResolution({ fileData: { fileUri: file.uri, mimeType: file.mimeType } }, part, run);
     }

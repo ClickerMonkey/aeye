@@ -1,6 +1,6 @@
 {
   "name": "@aeye/models",
-  "version": "0.11.3",
+  "version": "0.11.4",
   "description": "Static model information scraped from OpenAI, OpenRouter, Replicate, AWS Bedrock, Anthropic, and Google Gemini",
   "type": "module",
   "main": "dist/src/index.js",
@@ -22,6 +22,7 @@
     "models:merge": "tsx --tsconfig scripts/tsconfig.json scripts/generate.ts",
     "models:check": "tsx --tsconfig scripts/tsconfig.json scripts/generate.ts --check",
     "models:measured": "tsx --tsconfig scripts/tsconfig.json scripts/measured.ts",
+    "models:privacy": "tsx --tsconfig scripts/tsconfig.json scripts/privacy.ts",
     "scrape": "tsx scripts/scrape.ts",
     "scrape:auto": "tsx scripts/scrape.ts --sources=openrouter,openai,aws,anthropic,google --metrics",
     "scrape:openrouter": "tsx scripts/scrapers/openrouter.ts",
@@ -55,11 +56,11 @@
     "directory": "packages/models"
   },
   "dependencies": {
-    "@aeye/ai": "0.11.3",
-    "@aeye/aws": "0.11.3",
-    "@aeye/google": "0.11.3",
-    "@aeye/openrouter": "0.11.3",
-    "@aeye/replicate": "0.11.3"
+    "@aeye/ai": "0.11.4",
+    "@aeye/aws": "0.11.4",
+    "@aeye/google": "0.11.4",
+    "@aeye/openrouter": "0.11.4",
+    "@aeye/replicate": "0.11.4"
   },
   "devDependencies": {
     "@types/node": "^20.12.7",

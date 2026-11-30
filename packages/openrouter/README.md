@@ -204,24 +204,23 @@ const response = await ai.chat.get(messages, {
 
 ### Zero Data Retention (ZDR)
 
-```typescript
-// Only use ZDR-compliant models
-const ai = AI.with()
-  .providers({ openrouter })
-  .create({
-    defaultMetadata: {
-      required: ['chat', 'zdr'], // Require ZDR support
-    },
-  });
+Each model's `privacy` comes from OpenRouter's `/endpoints/zdr` list (`zdrEndpoints`: the upstream endpoints that keep
+nothing; `safetyRetention`: those that may keep flagged content). A call that requires ZDR (`metadata.zdr: true`, the
+AI's `defaultMetadata`, `privacy.requireZDR`, or `defaultParams.providers.zdr`) is sent with
+`provider: { zdr: true, data_collection: 'deny' }` on every request kind (chat, images, embeddings, speech, rerank,
+decisions); selection skips models no ZDR endpoint serves, and a named one is refused with `ZDRError` before sending.
+OpenRouter's ZDR doesn't cover its server tools and the file-parser plugin, or transcription (an audio form carries no
+routing): those are refused too.
 
-// Also configure at provider level
-const provider = new OpenRouterProvider({
-  apiKey: process.env.OPENROUTER_API_KEY!,
-  defaultParams: {
-    dataCollection: 'deny', // Ensure no data collection
-  },
-});
+```typescript
+// Every call through the AI requires ZDR
+const ai = AI.with().providers({ openrouter }).create({ defaultMetadata: { zdr: true } });
+
+// Or every call through this provider
+const provider = new OpenRouterProvider({ apiKey: process.env.OPENROUTER_API_KEY!, privacy: { requireZDR: true } });
 ```
+
+`defaultParams.providers` (order, only, ignore, sort, max price, …) goes on every request kind, not just chat.
 
 ### Streaming with Cost Tracking
 

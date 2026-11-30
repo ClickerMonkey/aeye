@@ -16,7 +16,7 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 256000,
   maxOutputTokens: 4000,
   tier: 'legacy',
-  capabilities: new Set(['chat', 'tools', 'streaming']),
+  capabilities: new Set(['chat', 'tools', 'streaming', 'zdr']),
   pricing: {
     text: {
       output: 8,
@@ -24,6 +24,10 @@ export const awsModels: ModelInfo[] = [{
     }
   },
   retiresAt: '2026-11-26',
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
+  },
   metadata: {
     providerName: "AI21 Labs",
     knowledgeCutoff: "Mar 2024",
@@ -36,7 +40,7 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 256000,
   maxOutputTokens: 4000,
   tier: 'legacy',
-  capabilities: new Set(['chat', 'tools']),
+  capabilities: new Set(['chat', 'tools', 'zdr']),
   pricing: {
     text: {
       input: 0.2,
@@ -44,6 +48,10 @@ export const awsModels: ModelInfo[] = [{
     }
   },
   retiresAt: '2026-11-26',
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
+  },
   metadata: {
     providerName: "AI21 Labs",
     knowledgeCutoff: "Mar 2024",
@@ -56,12 +64,16 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 256000,
   maxOutputTokens: 64000,
   tier: 'efficient',
-  capabilities: new Set(['hearing', 'audio']),
+  capabilities: new Set(['hearing', 'audio', 'zdr']),
   pricing: {
     text: {
       output: 2.75,
       input: 0.33
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
   },
   metadata: {
     providerName: "Amazon",
@@ -74,7 +86,7 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 1000000,
   maxOutputTokens: 64000,
   tier: 'efficient',
-  capabilities: new Set(['chat', 'tools', 'streaming', 'vision', 'videoInput', 'reasoning']),
+  capabilities: new Set(['chat', 'tools', 'streaming', 'vision', 'videoInput', 'reasoning', 'zdr']),
   pricing: {
     text: {
       input: 0.3,
@@ -88,6 +100,10 @@ export const awsModels: ModelInfo[] = [{
     aws: {
       reasoning: "nova"
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
   },
   metadata: {
     providerName: "Amazon",
@@ -106,12 +122,16 @@ export const awsModels: ModelInfo[] = [{
   name: 'Amazon Nova Multimodal Embeddings',
   contextWindow: 0,
   tier: 'efficient',
-  capabilities: new Set(['hearing', 'embedding', 'imageEmbedding', 'crossModalEmbedding']),
+  capabilities: new Set(['hearing', 'embedding', 'zdr', 'imageEmbedding', 'crossModalEmbedding']),
   pricing: {},
   providerOptions: {
     aws: {
       embedding: "nova-multimodal"
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
   },
   metadata: {
     providerName: "Amazon",
@@ -124,8 +144,12 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 1000000,
   maxOutputTokens: 64000,
   tier: 'efficient',
-  capabilities: new Set(['hearing', 'audio']),
+  capabilities: new Set(['hearing', 'audio', 'zdr']),
   pricing: {},
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
+  },
   metadata: {
     providerName: "Amazon",
     inRegion: true
@@ -136,9 +160,13 @@ export const awsModels: ModelInfo[] = [{
   name: 'Nova Canvas',
   contextWindow: 0,
   tier: 'efficient',
-  capabilities: new Set(['image']),
+  capabilities: new Set(['image', 'zdr']),
   pricing: {},
   retiresAt: '2026-09-30',
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
+  },
   metadata: {
     providerName: "Amazon",
     inRegion: true
@@ -150,7 +178,7 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 300000,
   maxOutputTokens: 10000,
   tier: 'efficient',
-  capabilities: new Set(['chat', 'tools', 'streaming', 'vision', 'videoInput']),
+  capabilities: new Set(['chat', 'tools', 'streaming', 'vision', 'videoInput', 'zdr']),
   pricing: {
     text: {
       cacheWrite: 0,
@@ -158,6 +186,10 @@ export const awsModels: ModelInfo[] = [{
       cached: 0.015,
       input: 0.06
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
   },
   metadata: {
     providerName: "Amazon",
@@ -177,7 +209,7 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 128000,
   maxOutputTokens: 10000,
   tier: 'efficient',
-  capabilities: new Set(['chat', 'tools', 'streaming']),
+  capabilities: new Set(['chat', 'tools', 'streaming', 'zdr']),
   pricing: {
     text: {
       cacheWrite: 0,
@@ -185,6 +217,10 @@ export const awsModels: ModelInfo[] = [{
       cached: 0.00875,
       output: 0.14
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
   },
   metadata: {
     providerName: "Amazon",
@@ -202,7 +238,7 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 300000,
   maxOutputTokens: 10000,
   tier: 'efficient',
-  capabilities: new Set(['chat', 'tools', 'streaming', 'vision', 'videoInput']),
+  capabilities: new Set(['chat', 'tools', 'streaming', 'vision', 'videoInput', 'zdr']),
   pricing: {
     text: {
       output: 3.2,
@@ -210,6 +246,10 @@ export const awsModels: ModelInfo[] = [{
       input: 0.8,
       cacheWrite: 0
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
   },
   metadata: {
     providerName: "Amazon",
@@ -227,12 +267,16 @@ export const awsModels: ModelInfo[] = [{
   name: 'Titan Embeddings G1 - Text v2',
   contextWindow: 8000,
   tier: 'efficient',
-  capabilities: new Set(['embedding']),
+  capabilities: new Set(['embedding', 'zdr']),
   pricing: {},
   providerOptions: {
     aws: {
       embedding: "titan-text"
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
   },
   metadata: {
     providerName: "Amazon",
@@ -244,12 +288,16 @@ export const awsModels: ModelInfo[] = [{
   name: 'Titan Multimodal Embeddings G1',
   contextWindow: 0,
   tier: 'efficient',
-  capabilities: new Set(['embedding', 'imageEmbedding', 'crossModalEmbedding']),
+  capabilities: new Set(['embedding', 'zdr', 'imageEmbedding', 'crossModalEmbedding']),
   pricing: {},
   providerOptions: {
     aws: {
       embedding: "titan-multimodal"
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
   },
   metadata: {
     providerName: "Amazon",
@@ -261,7 +309,7 @@ export const awsModels: ModelInfo[] = [{
   name: 'Titan Embeddings G1 - Text',
   contextWindow: 8000,
   tier: 'efficient',
-  capabilities: new Set(['embedding']),
+  capabilities: new Set(['embedding', 'zdr']),
   pricing: {
     embeddings: {
       cost: 0.1
@@ -271,6 +319,10 @@ export const awsModels: ModelInfo[] = [{
     aws: {
       embedding: "titan-text"
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
   },
   metadata: {
     providerName: "Amazon",
@@ -282,12 +334,16 @@ export const awsModels: ModelInfo[] = [{
   name: 'Titan Text Embeddings V2',
   contextWindow: 8000,
   tier: 'efficient',
-  capabilities: new Set(['embedding']),
+  capabilities: new Set(['embedding', 'zdr']),
   pricing: {},
   providerOptions: {
     aws: {
       embedding: "titan-text"
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
   },
   metadata: {
     providerName: "Amazon",
@@ -300,7 +356,7 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 200000,
   maxOutputTokens: 4000,
   tier: 'efficient',
-  capabilities: new Set(['chat', 'tools', 'vision']),
+  capabilities: new Set(['chat', 'tools', 'vision', 'zdr']),
   pricing: {
     text: {
       input: 0.25,
@@ -315,6 +371,10 @@ export const awsModels: ModelInfo[] = [{
     aws: {
       reasoning: "none"
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
   },
   metadata: {
     providerName: "Anthropic",
@@ -351,6 +411,11 @@ export const awsModels: ModelInfo[] = [{
       forcedToolChoice: true
     }
   },
+  privacy: {
+    zdr: false,
+    zdrBy: "account",
+    reason: "Bedrock serves the Claude Covered Models (Fable, Mythos) only with 30-day retention for review"
+  },
   metadata: {
     providerName: "Anthropic",
     knowledgeCutoff: "January 2026",
@@ -385,6 +450,11 @@ export const awsModels: ModelInfo[] = [{
       thinkingOff: false,
       forcedToolChoice: false
     }
+  },
+  privacy: {
+    zdr: false,
+    zdrBy: "account",
+    reason: "Bedrock serves the Claude Covered Models (Fable, Mythos) only with 30-day retention for review"
   },
   metadata: {
     providerName: "Anthropic",
@@ -421,6 +491,11 @@ export const awsModels: ModelInfo[] = [{
       forcedToolChoice: false
     }
   },
+  privacy: {
+    zdr: false,
+    zdrBy: "account",
+    reason: "Bedrock serves the Claude Covered Models (Fable, Mythos) only with 30-day retention for review"
+  },
   metadata: {
     providerName: "Anthropic",
     knowledgeCutoff: "June 2026",
@@ -437,7 +512,7 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 200000,
   maxOutputTokens: 64000,
   tier: 'efficient',
-  capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision', 'reasoning', 'toolsStrict']),
+  capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision', 'reasoning', 'zdr', 'toolsStrict']),
   pricing: {
     text: {
       cacheWrite: 1.25,
@@ -453,6 +528,10 @@ export const awsModels: ModelInfo[] = [{
     aws: {
       reasoning: "claude-budget"
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
   },
   metadata: {
     providerName: "Anthropic",
@@ -474,7 +553,7 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 1000000,
   maxOutputTokens: 128000,
   tier: 'efficient',
-  capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision', 'reasoning', 'toolsStrict']),
+  capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision', 'reasoning', 'zdr', 'toolsStrict']),
   pricing: {
     text: {
       cacheWrite: 0.125,
@@ -490,6 +569,10 @@ export const awsModels: ModelInfo[] = [{
     aws: {
       reasoning: "claude-adaptive"
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
   },
   metadata: {
     providerName: "Anthropic",
@@ -530,6 +613,11 @@ export const awsModels: ModelInfo[] = [{
       forcedToolChoice: false
     }
   },
+  privacy: {
+    zdr: false,
+    zdrBy: "account",
+    reason: "Bedrock serves the Claude Covered Models (Fable, Mythos) only with 30-day retention for review"
+  },
   metadata: {
     providerName: "Anthropic",
     knowledgeCutoff: "June 2026",
@@ -565,6 +653,11 @@ export const awsModels: ModelInfo[] = [{
       forcedToolChoice: false
     }
   },
+  privacy: {
+    zdr: false,
+    zdrBy: "account",
+    reason: "Bedrock serves the Claude Covered Models (Fable, Mythos) only with 30-day retention for review"
+  },
   metadata: {
     providerName: "Anthropic",
     knowledgeCutoff: "June 2026",
@@ -581,7 +674,7 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 200000,
   maxOutputTokens: 32000,
   tier: 'legacy',
-  capabilities: new Set(['chat', 'tools', 'streaming', 'vision', 'reasoning']),
+  capabilities: new Set(['chat', 'tools', 'streaming', 'vision', 'reasoning', 'zdr']),
   pricing: {
     text: {
       input: 15,
@@ -599,6 +692,10 @@ export const awsModels: ModelInfo[] = [{
       reasoning: "claude-budget"
     }
   },
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
+  },
   metadata: {
     providerName: "Anthropic",
     knowledgeCutoff: "Mar 2025",
@@ -614,7 +711,7 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 200000,
   maxOutputTokens: 64000,
   tier: 'legacy',
-  capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision', 'reasoning', 'toolsStrict']),
+  capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision', 'reasoning', 'zdr', 'toolsStrict']),
   pricing: {
     text: {
       output: 25,
@@ -631,6 +728,10 @@ export const awsModels: ModelInfo[] = [{
     aws: {
       reasoning: "claude-budget"
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
   },
   metadata: {
     providerName: "Anthropic",
@@ -649,7 +750,7 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 1000000,
   maxOutputTokens: 128000,
   tier: 'flagship',
-  capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision', 'reasoning', 'toolsStrict']),
+  capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision', 'reasoning', 'zdr', 'toolsStrict']),
   pricing: {
     text: {
       input: 5,
@@ -666,6 +767,10 @@ export const awsModels: ModelInfo[] = [{
     aws: {
       reasoning: "claude-adaptive"
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
   },
   metadata: {
     providerName: "Anthropic",
@@ -685,7 +790,7 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 1000000,
   maxOutputTokens: 128000,
   tier: 'flagship',
-  capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision', 'reasoning', 'toolsStrict']),
+  capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision', 'reasoning', 'zdr', 'toolsStrict']),
   pricing: {
     text: {
       cacheWrite: 6.25,
@@ -701,6 +806,10 @@ export const awsModels: ModelInfo[] = [{
     aws: {
       reasoning: "claude-adaptive"
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
   },
   metadata: {
     providerName: "Anthropic",
@@ -721,7 +830,7 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 1000000,
   maxOutputTokens: 128000,
   tier: 'flagship',
-  capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision', 'reasoning', 'toolsStrict']),
+  capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision', 'reasoning', 'zdr', 'toolsStrict']),
   pricing: {
     text: {
       output: 25,
@@ -737,6 +846,10 @@ export const awsModels: ModelInfo[] = [{
     aws: {
       reasoning: "claude-adaptive"
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
   },
   metadata: {
     providerName: "Anthropic",
@@ -757,7 +870,7 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 1000000,
   maxOutputTokens: 128000,
   tier: 'flagship',
-  capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision', 'reasoning', 'toolsStrict']),
+  capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision', 'reasoning', 'zdr', 'toolsStrict']),
   pricing: {
     text: {
       cached: 0.5,
@@ -773,6 +886,10 @@ export const awsModels: ModelInfo[] = [{
     aws: {
       reasoning: "claude-adaptive"
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
   },
   metadata: {
     providerName: "Anthropic",
@@ -793,7 +910,7 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 1000000,
   maxOutputTokens: 128000,
   tier: 'flagship',
-  capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision', 'reasoning', 'toolsStrict']),
+  capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision', 'reasoning', 'zdr', 'toolsStrict']),
   pricing: {
     text: {
       input: 4,
@@ -811,6 +928,10 @@ export const awsModels: ModelInfo[] = [{
       thinkingOff: false,
       forcedToolChoice: false
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
   },
   metadata: {
     providerName: "Anthropic",
@@ -831,7 +952,7 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 200000,
   maxOutputTokens: 64000,
   tier: 'efficient',
-  capabilities: new Set(['chat', 'tools', 'streaming', 'vision', 'reasoning']),
+  capabilities: new Set(['chat', 'tools', 'streaming', 'vision', 'reasoning', 'zdr']),
   pricing: {
     text: {
       input: 3,
@@ -848,6 +969,10 @@ export const awsModels: ModelInfo[] = [{
     aws: {
       reasoning: "claude-budget"
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
   },
   metadata: {
     providerName: "Anthropic",
@@ -867,7 +992,7 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 200000,
   maxOutputTokens: 64000,
   tier: 'legacy',
-  capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision', 'reasoning', 'toolsStrict']),
+  capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision', 'reasoning', 'zdr', 'toolsStrict']),
   pricing: {
     text: {
       cached: 0.3,
@@ -884,6 +1009,10 @@ export const awsModels: ModelInfo[] = [{
     aws: {
       reasoning: "claude-budget"
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
   },
   metadata: {
     providerName: "Anthropic",
@@ -904,7 +1033,7 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 1000000,
   maxOutputTokens: 64000,
   tier: 'efficient',
-  capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision', 'reasoning', 'toolsStrict']),
+  capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision', 'reasoning', 'zdr', 'toolsStrict']),
   pricing: {
     text: {
       cacheWrite: 3.75,
@@ -921,6 +1050,10 @@ export const awsModels: ModelInfo[] = [{
     aws: {
       reasoning: "claude-adaptive"
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
   },
   metadata: {
     providerName: "Anthropic",
@@ -941,7 +1074,7 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 1000000,
   maxOutputTokens: 128000,
   tier: 'efficient',
-  capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision', 'reasoning', 'toolsStrict']),
+  capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision', 'reasoning', 'zdr', 'toolsStrict']),
   pricing: {
     text: {
       cacheWrite: 2.5,
@@ -957,6 +1090,10 @@ export const awsModels: ModelInfo[] = [{
     aws: {
       reasoning: "claude-adaptive"
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
   },
   metadata: {
     providerName: "Anthropic",
@@ -977,7 +1114,7 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 1000000,
   maxOutputTokens: 128000,
   tier: 'efficient',
-  capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision', 'reasoning', 'toolsStrict']),
+  capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision', 'reasoning', 'zdr', 'toolsStrict']),
   pricing: {
     text: {
       input: 2,
@@ -995,6 +1132,10 @@ export const awsModels: ModelInfo[] = [{
       thinkingOff: false,
       forcedToolChoice: false
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
   },
   metadata: {
     providerName: "Anthropic",
@@ -1015,7 +1156,7 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 128000,
   maxOutputTokens: 4000,
   tier: 'flagship',
-  capabilities: new Set(['chat', 'tools', 'streaming']),
+  capabilities: new Set(['chat', 'tools', 'streaming', 'zdr']),
   pricing: {
     text: {
       output: 15,
@@ -1023,6 +1164,10 @@ export const awsModels: ModelInfo[] = [{
     }
   },
   retiresAt: '2026-08-19',
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
+  },
   metadata: {
     providerName: "Cohere",
     knowledgeCutoff: "Mar 2024",
@@ -1035,7 +1180,7 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 128000,
   maxOutputTokens: 4000,
   tier: 'efficient',
-  capabilities: new Set(['chat', 'tools', 'streaming']),
+  capabilities: new Set(['chat', 'tools', 'streaming', 'zdr']),
   pricing: {
     text: {
       output: 1.5,
@@ -1043,6 +1188,10 @@ export const awsModels: ModelInfo[] = [{
     }
   },
   retiresAt: '2026-08-19',
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
+  },
   metadata: {
     providerName: "Cohere",
     knowledgeCutoff: "Mar 2024",
@@ -1054,7 +1203,7 @@ export const awsModels: ModelInfo[] = [{
   name: 'Embed English',
   contextWindow: 512,
   tier: 'efficient',
-  capabilities: new Set(['embedding', 'imageEmbedding', 'crossModalEmbedding']),
+  capabilities: new Set(['embedding', 'zdr', 'imageEmbedding', 'crossModalEmbedding']),
   pricing: {
     embeddings: {
       cost: 0.1
@@ -1064,6 +1213,10 @@ export const awsModels: ModelInfo[] = [{
     aws: {
       embedding: "cohere"
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
   },
   metadata: {
     providerName: "Cohere",
@@ -1075,7 +1228,7 @@ export const awsModels: ModelInfo[] = [{
   name: 'Embed Multilingual',
   contextWindow: 512,
   tier: 'efficient',
-  capabilities: new Set(['embedding', 'imageEmbedding', 'crossModalEmbedding']),
+  capabilities: new Set(['embedding', 'zdr', 'imageEmbedding', 'crossModalEmbedding']),
   pricing: {
     embeddings: {
       cost: 0.1
@@ -1085,6 +1238,10 @@ export const awsModels: ModelInfo[] = [{
     aws: {
       embedding: "cohere"
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
   },
   metadata: {
     providerName: "Cohere",
@@ -1096,7 +1253,7 @@ export const awsModels: ModelInfo[] = [{
   name: 'Embed v4',
   contextWindow: 128000,
   tier: 'efficient',
-  capabilities: new Set(['embedding', 'imageEmbedding', 'crossModalEmbedding']),
+  capabilities: new Set(['embedding', 'zdr', 'imageEmbedding', 'crossModalEmbedding']),
   pricing: {
     embeddings: {
       cost: 0.12
@@ -1106,6 +1263,10 @@ export const awsModels: ModelInfo[] = [{
     aws: {
       embedding: "cohere"
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
   },
   metadata: {
     providerName: "Cohere",
@@ -1123,7 +1284,7 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 128000,
   maxOutputTokens: 8000,
   tier: 'legacy',
-  capabilities: new Set(['chat', 'tools', 'streaming', 'reasoning']),
+  capabilities: new Set(['chat', 'tools', 'streaming', 'reasoning', 'zdr']),
   pricing: {
     text: {
       input: 1.35,
@@ -1131,6 +1292,10 @@ export const awsModels: ModelInfo[] = [{
     }
   },
   retiresAt: '2027-03-30',
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
+  },
   metadata: {
     providerName: "DeepSeek",
     knowledgeCutoff: "Jan 2025",
@@ -1146,7 +1311,7 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 128000,
   maxOutputTokens: 8000,
   tier: 'legacy',
-  capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json']),
+  capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'zdr']),
   pricing: {
     text: {
       input: 0.58,
@@ -1154,6 +1319,10 @@ export const awsModels: ModelInfo[] = [{
     }
   },
   retiresAt: '2027-03-30',
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
+  },
   metadata: {
     providerName: "DeepSeek",
     knowledgeCutoff: "Jan 2025",
@@ -1166,12 +1335,16 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 164000,
   maxOutputTokens: 8000,
   tier: 'efficient',
-  capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json']),
+  capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'zdr']),
   pricing: {
     text: {
       input: 0.62,
       output: 1.85
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
   },
   metadata: {
     providerName: "DeepSeek",
@@ -1185,7 +1358,7 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 128000,
   maxOutputTokens: 8000,
   tier: 'legacy',
-  capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision']),
+  capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision', 'zdr']),
   pricing: {
     text: {
       output: 0.29,
@@ -1193,6 +1366,10 @@ export const awsModels: ModelInfo[] = [{
     }
   },
   retiresAt: '2027-03-30',
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
+  },
   metadata: {
     providerName: "Google",
     inRegion: true
@@ -1204,7 +1381,7 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 128000,
   maxOutputTokens: 8000,
   tier: 'legacy',
-  capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision']),
+  capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision', 'zdr']),
   pricing: {
     text: {
       output: 0.38,
@@ -1212,6 +1389,10 @@ export const awsModels: ModelInfo[] = [{
     }
   },
   retiresAt: '2027-03-30',
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
+  },
   metadata: {
     providerName: "Google",
     inRegion: true
@@ -1223,7 +1404,7 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 128000,
   maxOutputTokens: 8000,
   tier: 'legacy',
-  capabilities: new Set(['chat', 'tools', 'streaming', 'vision']),
+  capabilities: new Set(['chat', 'tools', 'streaming', 'vision', 'zdr']),
   pricing: {
     text: {
       output: 0.08,
@@ -1231,6 +1412,10 @@ export const awsModels: ModelInfo[] = [{
     }
   },
   retiresAt: '2027-03-30',
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
+  },
   metadata: {
     providerName: "Google",
     inRegion: true
@@ -1242,9 +1427,13 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 128000,
   maxOutputTokens: 4000,
   tier: 'flagship',
-  capabilities: new Set(['chat', 'tools', 'streaming']),
+  capabilities: new Set(['chat', 'tools', 'streaming', 'zdr']),
   pricing: {},
   retiresAt: '2026-07-07',
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
+  },
   metadata: {
     providerName: "Meta",
     knowledgeCutoff: "Dec 2023",
@@ -1260,7 +1449,7 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 128000,
   maxOutputTokens: 4000,
   tier: 'legacy',
-  capabilities: new Set(['chat', 'tools', 'streaming']),
+  capabilities: new Set(['chat', 'tools', 'streaming', 'zdr']),
   pricing: {
     text: {
       input: 0.72,
@@ -1268,6 +1457,10 @@ export const awsModels: ModelInfo[] = [{
     }
   },
   retiresAt: '2027-03-30',
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
+  },
   metadata: {
     providerName: "Meta",
     knowledgeCutoff: "Dec 2023",
@@ -1283,7 +1476,7 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 128000,
   maxOutputTokens: 4000,
   tier: 'legacy',
-  capabilities: new Set(['chat', 'tools', 'streaming']),
+  capabilities: new Set(['chat', 'tools', 'streaming', 'zdr']),
   pricing: {
     text: {
       input: 0.22,
@@ -1291,6 +1484,10 @@ export const awsModels: ModelInfo[] = [{
     }
   },
   retiresAt: '2027-03-30',
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
+  },
   metadata: {
     providerName: "Meta",
     knowledgeCutoff: "Dec 2023",
@@ -1306,7 +1503,7 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 128000,
   maxOutputTokens: 4000,
   tier: 'efficient',
-  capabilities: new Set(['chat', 'tools', 'streaming', 'vision']),
+  capabilities: new Set(['chat', 'tools', 'streaming', 'vision', 'zdr']),
   pricing: {
     text: {
       input: 0.16,
@@ -1314,6 +1511,10 @@ export const awsModels: ModelInfo[] = [{
     }
   },
   retiresAt: '2026-07-07',
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
+  },
   metadata: {
     providerName: "Meta",
     knowledgeCutoff: "Dec 2023",
@@ -1329,7 +1530,7 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 128000,
   maxOutputTokens: 4000,
   tier: 'efficient',
-  capabilities: new Set(['chat', 'tools', 'streaming']),
+  capabilities: new Set(['chat', 'tools', 'streaming', 'zdr']),
   pricing: {
     text: {
       output: 0.1,
@@ -1337,6 +1538,10 @@ export const awsModels: ModelInfo[] = [{
     }
   },
   retiresAt: '2026-07-07',
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
+  },
   metadata: {
     providerName: "Meta",
     knowledgeCutoff: "Dec 2023",
@@ -1353,7 +1558,7 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 128000,
   maxOutputTokens: 4000,
   tier: 'efficient',
-  capabilities: new Set(['chat', 'tools', 'streaming']),
+  capabilities: new Set(['chat', 'tools', 'streaming', 'zdr']),
   pricing: {
     text: {
       output: 0.15,
@@ -1361,6 +1566,10 @@ export const awsModels: ModelInfo[] = [{
     }
   },
   retiresAt: '2026-07-07',
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
+  },
   metadata: {
     providerName: "Meta",
     knowledgeCutoff: "Dec 2023",
@@ -1377,7 +1586,7 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 128000,
   maxOutputTokens: 4000,
   tier: 'flagship',
-  capabilities: new Set(['chat', 'tools', 'streaming', 'vision']),
+  capabilities: new Set(['chat', 'tools', 'streaming', 'vision', 'zdr']),
   pricing: {
     text: {
       output: 0.72,
@@ -1385,6 +1594,10 @@ export const awsModels: ModelInfo[] = [{
     }
   },
   retiresAt: '2026-07-07',
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
+  },
   metadata: {
     providerName: "Meta",
     knowledgeCutoff: "Dec 2023",
@@ -1400,7 +1613,7 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 128000,
   maxOutputTokens: 4000,
   tier: 'legacy',
-  capabilities: new Set(['chat', 'tools', 'streaming']),
+  capabilities: new Set(['chat', 'tools', 'streaming', 'zdr']),
   pricing: {
     text: {
       input: 0.72,
@@ -1408,6 +1621,10 @@ export const awsModels: ModelInfo[] = [{
     }
   },
   retiresAt: '2027-03-30',
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
+  },
   metadata: {
     providerName: "Meta",
     knowledgeCutoff: "Dec 2023",
@@ -1423,7 +1640,7 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 8000,
   maxOutputTokens: 8000,
   tier: 'legacy',
-  capabilities: new Set(['chat', 'tools', 'streaming']),
+  capabilities: new Set(['chat', 'tools', 'streaming', 'zdr']),
   pricing: {
     text: {
       input: 2.65,
@@ -1431,6 +1648,10 @@ export const awsModels: ModelInfo[] = [{
     }
   },
   retiresAt: '2027-03-30',
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
+  },
   metadata: {
     providerName: "Meta",
     knowledgeCutoff: "Dec 2023",
@@ -1443,7 +1664,7 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 8000,
   maxOutputTokens: 8000,
   tier: 'legacy',
-  capabilities: new Set(['chat', 'tools', 'streaming']),
+  capabilities: new Set(['chat', 'tools', 'streaming', 'zdr']),
   pricing: {
     text: {
       output: 0.6,
@@ -1451,6 +1672,10 @@ export const awsModels: ModelInfo[] = [{
     }
   },
   retiresAt: '2027-03-30',
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
+  },
   metadata: {
     providerName: "Meta",
     knowledgeCutoff: "Dec 2023",
@@ -1463,7 +1688,7 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 1000000,
   maxOutputTokens: 8000,
   tier: 'legacy',
-  capabilities: new Set(['chat', 'tools', 'streaming', 'vision']),
+  capabilities: new Set(['chat', 'tools', 'streaming', 'vision', 'zdr']),
   pricing: {
     text: {
       input: 0.24,
@@ -1471,6 +1696,10 @@ export const awsModels: ModelInfo[] = [{
     }
   },
   retiresAt: '2027-03-30',
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
+  },
   metadata: {
     providerName: "Meta",
     knowledgeCutoff: "Aug 2024",
@@ -1486,7 +1715,7 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 10000000,
   maxOutputTokens: 8000,
   tier: 'legacy',
-  capabilities: new Set(['chat', 'tools', 'streaming', 'vision']),
+  capabilities: new Set(['chat', 'tools', 'streaming', 'vision', 'zdr']),
   pricing: {
     text: {
       output: 0.66,
@@ -1494,6 +1723,10 @@ export const awsModels: ModelInfo[] = [{
     }
   },
   retiresAt: '2027-03-30',
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
+  },
   metadata: {
     providerName: "Meta",
     knowledgeCutoff: "Aug 2024",
@@ -1509,7 +1742,7 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 1000000,
   maxOutputTokens: 8000,
   tier: 'legacy',
-  capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json']),
+  capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'zdr']),
   pricing: {
     text: {
       output: 1.2,
@@ -1517,6 +1750,10 @@ export const awsModels: ModelInfo[] = [{
     }
   },
   retiresAt: '2027-03-30',
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
+  },
   metadata: {
     providerName: "MiniMax",
     inRegion: true
@@ -1528,7 +1765,7 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 196000,
   maxOutputTokens: 8000,
   tier: 'legacy',
-  capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json']),
+  capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'zdr']),
   pricing: {
     text: {
       output: 1.2,
@@ -1536,6 +1773,10 @@ export const awsModels: ModelInfo[] = [{
     }
   },
   retiresAt: '2027-03-30',
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
+  },
   metadata: {
     providerName: "MiniMax",
     inRegion: true
@@ -1547,12 +1788,16 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 196000,
   maxOutputTokens: 8000,
   tier: 'efficient',
-  capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json']),
+  capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'zdr']),
   pricing: {
     text: {
       output: 1.2,
       input: 0.3
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
   },
   metadata: {
     providerName: "MiniMax",
@@ -1565,7 +1810,7 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 256000,
   maxOutputTokens: 32000,
   tier: 'legacy',
-  capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json']),
+  capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'zdr']),
   pricing: {
     text: {
       output: 2,
@@ -1573,6 +1818,10 @@ export const awsModels: ModelInfo[] = [{
     }
   },
   retiresAt: '2027-03-30',
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
+  },
   metadata: {
     providerName: "Mistral AI",
     inRegion: true
@@ -1584,12 +1833,16 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 128000,
   maxOutputTokens: 40000,
   tier: 'efficient',
-  capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision', 'reasoning']),
+  capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision', 'reasoning', 'zdr']),
   pricing: {
     text: {
       input: 0.5,
       output: 1.5
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
   },
   metadata: {
     providerName: "Mistral AI",
@@ -1602,12 +1855,16 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 128000,
   maxOutputTokens: 8000,
   tier: 'efficient',
-  capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision']),
+  capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision', 'zdr']),
   pricing: {
     text: {
       input: 0.2,
       output: 0.2
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
   },
   metadata: {
     providerName: "Mistral AI",
@@ -1620,12 +1877,16 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 128000,
   maxOutputTokens: 8000,
   tier: 'efficient',
-  capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision']),
+  capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision', 'zdr']),
   pricing: {
     text: {
       output: 0.1,
       input: 0.1
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
   },
   metadata: {
     providerName: "Mistral AI",
@@ -1638,12 +1899,16 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 128000,
   maxOutputTokens: 8000,
   tier: 'efficient',
-  capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision']),
+  capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision', 'zdr']),
   pricing: {
     text: {
       output: 0.15,
       input: 0.15
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
   },
   metadata: {
     providerName: "Mistral AI",
@@ -1656,7 +1921,7 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 32000,
   maxOutputTokens: 4000,
   tier: 'legacy',
-  capabilities: new Set(['chat', 'tools', 'streaming']),
+  capabilities: new Set(['chat', 'tools', 'streaming', 'zdr']),
   pricing: {
     text: {
       input: 0.15,
@@ -1664,6 +1929,10 @@ export const awsModels: ModelInfo[] = [{
     }
   },
   retiresAt: '2027-03-30',
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
+  },
   metadata: {
     providerName: "Mistral AI",
     inRegion: true
@@ -1675,12 +1944,16 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 32000,
   maxOutputTokens: 4000,
   tier: 'flagship',
-  capabilities: new Set(['chat', 'tools', 'streaming']),
+  capabilities: new Set(['chat', 'tools', 'streaming', 'zdr']),
   pricing: {
     text: {
       input: 4,
       output: 12
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
   },
   metadata: {
     providerName: "Mistral AI",
@@ -1693,12 +1966,16 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 256000,
   maxOutputTokens: 32000,
   tier: 'flagship',
-  capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision']),
+  capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision', 'zdr']),
   pricing: {
     text: {
       input: 0.5,
       output: 1.5
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
   },
   metadata: {
     providerName: "Mistral AI",
@@ -1711,12 +1988,16 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 32000,
   maxOutputTokens: 4000,
   tier: 'efficient',
-  capabilities: new Set(['chat', 'tools', 'streaming']),
+  capabilities: new Set(['chat', 'tools', 'streaming', 'zdr']),
   pricing: {
     text: {
       input: 1,
       output: 3
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
   },
   metadata: {
     providerName: "Mistral AI",
@@ -1729,7 +2010,7 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 32000,
   maxOutputTokens: 4000,
   tier: 'legacy',
-  capabilities: new Set(['chat', 'tools', 'streaming']),
+  capabilities: new Set(['chat', 'tools', 'streaming', 'zdr']),
   pricing: {
     text: {
       output: 0.7,
@@ -1737,6 +2018,10 @@ export const awsModels: ModelInfo[] = [{
     }
   },
   retiresAt: '2027-03-30',
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
+  },
   metadata: {
     providerName: "Mistral AI",
     inRegion: true
@@ -1748,8 +2033,12 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 128000,
   maxOutputTokens: 16000,
   tier: 'flagship',
-  capabilities: new Set(['chat', 'tools', 'streaming', 'vision']),
+  capabilities: new Set(['chat', 'tools', 'streaming', 'vision', 'zdr']),
   pricing: {},
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
+  },
   metadata: {
     providerName: "Mistral AI",
     inRegion: true,
@@ -1764,7 +2053,7 @@ export const awsModels: ModelInfo[] = [{
   name: 'Voxtral Mini 3B 2507',
   contextWindow: 32000,
   tier: 'legacy',
-  capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'hearing']),
+  capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'hearing', 'zdr']),
   pricing: {
     text: {
       output: 0.04,
@@ -1772,6 +2061,10 @@ export const awsModels: ModelInfo[] = [{
     }
   },
   retiresAt: '2027-03-30',
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
+  },
   metadata: {
     providerName: "Mistral AI",
     inRegion: true
@@ -1782,7 +2075,7 @@ export const awsModels: ModelInfo[] = [{
   name: 'Voxtral Small 24B 2507',
   contextWindow: 32000,
   tier: 'legacy',
-  capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'hearing']),
+  capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'hearing', 'zdr']),
   pricing: {
     text: {
       input: 0.1,
@@ -1790,6 +2083,10 @@ export const awsModels: ModelInfo[] = [{
     }
   },
   retiresAt: '2027-03-30',
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
+  },
   metadata: {
     providerName: "Mistral AI",
     inRegion: true
@@ -1801,7 +2098,7 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 256000,
   maxOutputTokens: 16000,
   tier: 'legacy',
-  capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'reasoning']),
+  capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'reasoning', 'zdr']),
   pricing: {
     text: {
       input: 0.6,
@@ -1809,6 +2106,10 @@ export const awsModels: ModelInfo[] = [{
     }
   },
   retiresAt: '2027-03-30',
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
+  },
   metadata: {
     providerName: "Moonshot AI",
     inRegion: true
@@ -1820,12 +2121,16 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 256000,
   maxOutputTokens: 16000,
   tier: 'efficient',
-  capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision']),
+  capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision', 'zdr']),
   pricing: {
     text: {
       output: 3,
       input: 0.6
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
   },
   metadata: {
     providerName: "Moonshot AI",
@@ -1837,12 +2142,16 @@ export const awsModels: ModelInfo[] = [{
   name: 'Kimi K3',
   contextWindow: 1000000,
   tier: 'efficient',
-  capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision']),
+  capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision', 'zdr']),
   pricing: {
     text: {
       input: 3,
       output: 15
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
   },
   metadata: {
     providerName: "Moonshot AI",
@@ -1859,12 +2168,16 @@ export const awsModels: ModelInfo[] = [{
   name: 'Kimi K3.1 Pro - Highspeed',
   contextWindow: 1000000,
   tier: 'efficient',
-  capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision']),
+  capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision', 'zdr']),
   pricing: {
     text: {
       input: 4,
       output: 20
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
   },
   metadata: {
     providerName: "Moonshot AI",
@@ -1882,7 +2195,7 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 128000,
   maxOutputTokens: 8000,
   tier: 'legacy',
-  capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision']),
+  capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision', 'zdr']),
   pricing: {
     text: {
       output: 0.6,
@@ -1890,6 +2203,10 @@ export const awsModels: ModelInfo[] = [{
     }
   },
   retiresAt: '2027-03-30',
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
+  },
   metadata: {
     providerName: "NVIDIA",
     inRegion: true,
@@ -1904,7 +2221,7 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 256000,
   maxOutputTokens: 8000,
   tier: 'efficient',
-  capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'reasoning']),
+  capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'reasoning', 'zdr']),
   pricing: {
     text: {
       input: 0.06,
@@ -1912,6 +2229,10 @@ export const awsModels: ModelInfo[] = [{
     }
   },
   reasoningEfforts: ["none","low","medium","high"],
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
+  },
   metadata: {
     providerName: "NVIDIA",
     inRegion: true,
@@ -1926,7 +2247,7 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 128000,
   maxOutputTokens: 8000,
   tier: 'legacy',
-  capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json']),
+  capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'zdr']),
   pricing: {
     text: {
       input: 0.06,
@@ -1934,6 +2255,10 @@ export const awsModels: ModelInfo[] = [{
     }
   },
   retiresAt: '2027-03-30',
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
+  },
   metadata: {
     providerName: "NVIDIA",
     inRegion: true,
@@ -1948,7 +2273,7 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 256000,
   maxOutputTokens: 32000,
   tier: 'efficient',
-  capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'reasoning']),
+  capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'reasoning', 'zdr']),
   pricing: {
     text: {
       output: 0.65,
@@ -1956,6 +2281,10 @@ export const awsModels: ModelInfo[] = [{
     }
   },
   reasoningEfforts: ["none","low","medium","high"],
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
+  },
   metadata: {
     providerName: "NVIDIA",
     inRegion: true,
@@ -1970,7 +2299,7 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 1050000,
   maxOutputTokens: 128000,
   tier: 'efficient',
-  capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision']),
+  capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision', 'zdr']),
   pricing: {
     text: {
       input: 2.75,
@@ -1982,6 +2311,10 @@ export const awsModels: ModelInfo[] = [{
     aws: {
       reasoning: "effort"
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
   },
   metadata: {
     providerName: "OpenAI",
@@ -1999,7 +2332,7 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 1050000,
   maxOutputTokens: 128000,
   tier: 'efficient',
-  capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision']),
+  capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision', 'zdr']),
   pricing: {
     text: {
       input: 5.5,
@@ -2011,6 +2344,10 @@ export const awsModels: ModelInfo[] = [{
     aws: {
       reasoning: "effort"
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
   },
   metadata: {
     providerName: "OpenAI",
@@ -2026,7 +2363,7 @@ export const awsModels: ModelInfo[] = [{
   name: 'Daybreak Red: GPT-5.6 Cyber',
   contextWindow: 1050000,
   tier: 'efficient',
-  capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision']),
+  capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision', 'zdr']),
   pricing: {
     text: {
       input: 13.75,
@@ -2039,6 +2376,10 @@ export const awsModels: ModelInfo[] = [{
     aws: {
       reasoning: "effort"
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
   },
   metadata: {
     providerName: "OpenAI",
@@ -2056,7 +2397,7 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 1050000,
   maxOutputTokens: 128000,
   tier: 'efficient',
-  capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision']),
+  capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision', 'zdr']),
   pricing: {
     text: {
       input: 0.2,
@@ -2069,6 +2410,10 @@ export const awsModels: ModelInfo[] = [{
     aws: {
       reasoning: "effort"
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
   },
   metadata: {
     providerName: "OpenAI",
@@ -2087,7 +2432,7 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 1050000,
   maxOutputTokens: 128000,
   tier: 'efficient',
-  capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision']),
+  capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision', 'zdr']),
   pricing: {
     text: {
       input: 4,
@@ -2100,6 +2445,10 @@ export const awsModels: ModelInfo[] = [{
     aws: {
       reasoning: "effort"
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
   },
   metadata: {
     providerName: "OpenAI",
@@ -2116,7 +2465,7 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 1050000,
   maxOutputTokens: 128000,
   tier: 'efficient',
-  capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision']),
+  capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision', 'zdr']),
   pricing: {
     text: {
       input: 2,
@@ -2129,6 +2478,10 @@ export const awsModels: ModelInfo[] = [{
     aws: {
       reasoning: "effort"
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
   },
   metadata: {
     providerName: "OpenAI",
@@ -2147,7 +2500,7 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 1050000,
   maxOutputTokens: 128000,
   tier: 'efficient',
-  capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision']),
+  capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision', 'zdr']),
   pricing: {
     text: {
       input: 10,
@@ -2160,6 +2513,10 @@ export const awsModels: ModelInfo[] = [{
     aws: {
       reasoning: "effort"
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
   },
   metadata: {
     providerName: "OpenAI",
@@ -2177,7 +2534,7 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 1050000,
   maxOutputTokens: 128000,
   tier: 'efficient',
-  capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision']),
+  capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision', 'zdr']),
   pricing: {
     text: {
       input: 0.1,
@@ -2190,6 +2547,10 @@ export const awsModels: ModelInfo[] = [{
     aws: {
       reasoning: "effort"
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
   },
   metadata: {
     providerName: "OpenAI",
@@ -2207,7 +2568,7 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 1050000,
   maxOutputTokens: 128000,
   tier: 'efficient',
-  capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision']),
+  capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision', 'zdr']),
   pricing: {
     text: {
       input: 2,
@@ -2220,6 +2581,10 @@ export const awsModels: ModelInfo[] = [{
     aws: {
       reasoning: "effort"
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
   },
   metadata: {
     providerName: "OpenAI",
@@ -2237,7 +2602,7 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 1000000,
   maxOutputTokens: 131072,
   tier: 'efficient',
-  capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision']),
+  capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision', 'zdr']),
   pricing: {
     text: {
       input: 2,
@@ -2250,6 +2615,10 @@ export const awsModels: ModelInfo[] = [{
     aws: {
       reasoning: "effort"
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
   },
   metadata: {
     providerName: "OpenAI",
@@ -2266,7 +2635,7 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 1050000,
   maxOutputTokens: 128000,
   tier: 'efficient',
-  capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision']),
+  capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision', 'zdr']),
   pricing: {
     text: {
       input: 1,
@@ -2279,6 +2648,10 @@ export const awsModels: ModelInfo[] = [{
     aws: {
       reasoning: "effort"
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
   },
   metadata: {
     providerName: "OpenAI",
@@ -2295,7 +2668,7 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 1050000,
   maxOutputTokens: 128000,
   tier: 'efficient',
-  capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision']),
+  capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision', 'zdr']),
   pricing: {
     text: {
       input: 8,
@@ -2308,6 +2681,10 @@ export const awsModels: ModelInfo[] = [{
     aws: {
       reasoning: "effort"
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
   },
   metadata: {
     providerName: "OpenAI",
@@ -2324,7 +2701,7 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 1050000,
   maxOutputTokens: 128000,
   tier: 'efficient',
-  capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision']),
+  capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision', 'zdr']),
   pricing: {
     text: {
       input: 2,
@@ -2337,6 +2714,10 @@ export const awsModels: ModelInfo[] = [{
     aws: {
       reasoning: "effort"
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
   },
   metadata: {
     providerName: "OpenAI",
@@ -2352,7 +2733,7 @@ export const awsModels: ModelInfo[] = [{
   name: 'Daybreak Blue: GPT-5.6 Sol',
   contextWindow: 1050000,
   tier: 'efficient',
-  capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision']),
+  capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision', 'zdr']),
   pricing: {
     text: {
       input: 4.4,
@@ -2365,6 +2746,10 @@ export const awsModels: ModelInfo[] = [{
     aws: {
       reasoning: "effort"
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
   },
   metadata: {
     providerName: "OpenAI",
@@ -2381,7 +2766,7 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 128000,
   maxOutputTokens: 16000,
   tier: 'efficient',
-  capabilities: new Set(['chat', 'tools', 'streaming', 'reasoning']),
+  capabilities: new Set(['chat', 'tools', 'streaming', 'reasoning', 'zdr']),
   pricing: {
     text: {
       input: 0.15,
@@ -2393,6 +2778,10 @@ export const awsModels: ModelInfo[] = [{
     aws: {
       reasoning: "effort"
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
   },
   metadata: {
     providerName: "OpenAI",
@@ -2408,7 +2797,7 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 128000,
   maxOutputTokens: 16000,
   tier: 'efficient',
-  capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'reasoning']),
+  capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'reasoning', 'zdr']),
   pricing: {
     text: {
       output: 0.3,
@@ -2420,6 +2809,10 @@ export const awsModels: ModelInfo[] = [{
     aws: {
       reasoning: "effort"
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
   },
   metadata: {
     providerName: "OpenAI",
@@ -2435,7 +2828,7 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 128000,
   maxOutputTokens: 16000,
   tier: 'efficient',
-  capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'reasoning']),
+  capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'reasoning', 'zdr']),
   pricing: {
     text: {
       input: 0.15,
@@ -2447,6 +2840,10 @@ export const awsModels: ModelInfo[] = [{
     aws: {
       reasoning: "effort"
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
   },
   metadata: {
     providerName: "OpenAI",
@@ -2459,7 +2856,7 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 128000,
   maxOutputTokens: 16000,
   tier: 'efficient',
-  capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'reasoning']),
+  capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'reasoning', 'zdr']),
   pricing: {
     text: {
       input: 0.07,
@@ -2472,6 +2869,10 @@ export const awsModels: ModelInfo[] = [{
       reasoning: "effort"
     }
   },
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
+  },
   metadata: {
     providerName: "OpenAI",
     inRegion: true
@@ -2483,12 +2884,16 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 256000,
   maxOutputTokens: 8000,
   tier: 'efficient',
-  capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'reasoning']),
+  capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'reasoning', 'zdr']),
   pricing: {
     text: {
       output: 0.88,
       input: 0.22
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
   },
   metadata: {
     providerName: "Qwen",
@@ -2501,12 +2906,16 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 32000,
   maxOutputTokens: 8000,
   tier: 'efficient',
-  capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'reasoning']),
+  capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'reasoning', 'zdr']),
   pricing: {
     text: {
       input: 0.15,
       output: 0.6
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
   },
   metadata: {
     providerName: "Qwen",
@@ -2519,7 +2928,7 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 256000,
   maxOutputTokens: 16000,
   tier: 'legacy',
-  capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json']),
+  capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'zdr']),
   pricing: {
     text: {
       input: 0.15,
@@ -2527,6 +2936,10 @@ export const awsModels: ModelInfo[] = [{
     }
   },
   retiresAt: '2027-03-30',
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
+  },
   metadata: {
     providerName: "Qwen",
     inRegion: true
@@ -2538,7 +2951,7 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 256000,
   maxOutputTokens: 16000,
   tier: 'legacy',
-  capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json']),
+  capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'zdr']),
   pricing: {
     text: {
       input: 0.45,
@@ -2546,6 +2959,10 @@ export const awsModels: ModelInfo[] = [{
     }
   },
   retiresAt: '2027-03-30',
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
+  },
   metadata: {
     providerName: "Qwen",
     inRegion: true
@@ -2557,12 +2974,16 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 256000,
   maxOutputTokens: 16000,
   tier: 'efficient',
-  capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json']),
+  capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'zdr']),
   pricing: {
     text: {
       input: 0.5,
       output: 1.2
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
   },
   metadata: {
     providerName: "Qwen",
@@ -2575,12 +2996,16 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 256000,
   maxOutputTokens: 8000,
   tier: 'efficient',
-  capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'reasoning']),
+  capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'reasoning', 'zdr']),
   pricing: {
     text: {
       output: 1.2,
       input: 0.14
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
   },
   metadata: {
     providerName: "Qwen",
@@ -2593,12 +3018,16 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 256000,
   maxOutputTokens: 8000,
   tier: 'efficient',
-  capabilities: new Set(['chat', 'tools', 'streaming', 'vision']),
+  capabilities: new Set(['chat', 'tools', 'streaming', 'vision', 'zdr']),
   pricing: {
     text: {
       input: 0.53,
       output: 2.66
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
   },
   metadata: {
     providerName: "Qwen",
@@ -2610,8 +3039,12 @@ export const awsModels: ModelInfo[] = [{
   name: 'Stable Diffusion 3.5 Large',
   contextWindow: 0,
   tier: 'efficient',
-  capabilities: new Set(['image']),
+  capabilities: new Set(['image', 'zdr']),
   pricing: {},
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
+  },
   metadata: {
     providerName: "Stability AI",
     inRegion: true
@@ -2622,8 +3055,12 @@ export const awsModels: ModelInfo[] = [{
   name: 'Stable Image Conservative Upscale',
   contextWindow: 0,
   tier: 'efficient',
-  capabilities: new Set(['image']),
+  capabilities: new Set(['image', 'zdr']),
   pricing: {},
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
+  },
   metadata: {
     providerName: "Stability AI",
     inRegion: true,
@@ -2637,8 +3074,12 @@ export const awsModels: ModelInfo[] = [{
   name: 'Stable Image Creative Upscale',
   contextWindow: 0,
   tier: 'efficient',
-  capabilities: new Set(['image']),
+  capabilities: new Set(['image', 'zdr']),
   pricing: {},
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
+  },
   metadata: {
     providerName: "Stability AI",
     inRegion: true,
@@ -2652,8 +3093,12 @@ export const awsModels: ModelInfo[] = [{
   name: 'Stable Image Fast Upscale',
   contextWindow: 0,
   tier: 'efficient',
-  capabilities: new Set(['image']),
+  capabilities: new Set(['image', 'zdr']),
   pricing: {},
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
+  },
   metadata: {
     providerName: "Stability AI",
     inRegion: true,
@@ -2667,8 +3112,12 @@ export const awsModels: ModelInfo[] = [{
   name: 'Stable Image Control Sketch',
   contextWindow: 0,
   tier: 'efficient',
-  capabilities: new Set(['image']),
+  capabilities: new Set(['image', 'zdr']),
   pricing: {},
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
+  },
   metadata: {
     providerName: "Stability AI",
     inRegion: true,
@@ -2682,8 +3131,12 @@ export const awsModels: ModelInfo[] = [{
   name: 'Stable Image Control Structure',
   contextWindow: 0,
   tier: 'efficient',
-  capabilities: new Set(['image']),
+  capabilities: new Set(['image', 'zdr']),
   pricing: {},
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
+  },
   metadata: {
     providerName: "Stability AI",
     inRegion: true,
@@ -2697,8 +3150,12 @@ export const awsModels: ModelInfo[] = [{
   name: 'Stable Image Core 1.0',
   contextWindow: 0,
   tier: 'efficient',
-  capabilities: new Set(['image']),
+  capabilities: new Set(['image', 'zdr']),
   pricing: {},
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
+  },
   metadata: {
     providerName: "Stability AI",
     inRegion: true
@@ -2709,8 +3166,12 @@ export const awsModels: ModelInfo[] = [{
   name: 'Stable Image Erase Object',
   contextWindow: 0,
   tier: 'efficient',
-  capabilities: new Set(['image']),
+  capabilities: new Set(['image', 'zdr']),
   pricing: {},
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
+  },
   metadata: {
     providerName: "Stability AI",
     inRegion: true,
@@ -2724,8 +3185,12 @@ export const awsModels: ModelInfo[] = [{
   name: 'Stable Image Inpaint',
   contextWindow: 0,
   tier: 'efficient',
-  capabilities: new Set(['image']),
+  capabilities: new Set(['image', 'zdr']),
   pricing: {},
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
+  },
   metadata: {
     providerName: "Stability AI",
     inRegion: true,
@@ -2739,8 +3204,12 @@ export const awsModels: ModelInfo[] = [{
   name: 'Stable Image Remove Background',
   contextWindow: 0,
   tier: 'efficient',
-  capabilities: new Set(['image']),
+  capabilities: new Set(['image', 'zdr']),
   pricing: {},
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
+  },
   metadata: {
     providerName: "Stability AI",
     inRegion: true,
@@ -2754,8 +3223,12 @@ export const awsModels: ModelInfo[] = [{
   name: 'Stable Image Search and Recolor',
   contextWindow: 0,
   tier: 'efficient',
-  capabilities: new Set(['image']),
+  capabilities: new Set(['image', 'zdr']),
   pricing: {},
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
+  },
   metadata: {
     providerName: "Stability AI",
     inRegion: true,
@@ -2769,8 +3242,12 @@ export const awsModels: ModelInfo[] = [{
   name: 'Stable Image Search and Replace',
   contextWindow: 0,
   tier: 'efficient',
-  capabilities: new Set(['image']),
+  capabilities: new Set(['image', 'zdr']),
   pricing: {},
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
+  },
   metadata: {
     providerName: "Stability AI",
     inRegion: true,
@@ -2784,8 +3261,12 @@ export const awsModels: ModelInfo[] = [{
   name: 'Stable Image Style Guide',
   contextWindow: 0,
   tier: 'efficient',
-  capabilities: new Set(['image']),
+  capabilities: new Set(['image', 'zdr']),
   pricing: {},
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
+  },
   metadata: {
     providerName: "Stability AI",
     inRegion: true,
@@ -2799,8 +3280,12 @@ export const awsModels: ModelInfo[] = [{
   name: 'Stable Image Ultra 1.0',
   contextWindow: 0,
   tier: 'efficient',
-  capabilities: new Set(['image']),
+  capabilities: new Set(['image', 'zdr']),
   pricing: {},
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
+  },
   metadata: {
     providerName: "Stability AI",
     inRegion: true
@@ -2811,8 +3296,12 @@ export const awsModels: ModelInfo[] = [{
   name: 'Stable Image Outpaint',
   contextWindow: 0,
   tier: 'efficient',
-  capabilities: new Set(['image']),
+  capabilities: new Set(['image', 'zdr']),
   pricing: {},
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
+  },
   metadata: {
     providerName: "Stability AI",
     inRegion: true,
@@ -2826,8 +3315,12 @@ export const awsModels: ModelInfo[] = [{
   name: 'Stable Image Style Transfer',
   contextWindow: 0,
   tier: 'efficient',
-  capabilities: new Set(['image']),
+  capabilities: new Set(['image', 'zdr']),
   pricing: {},
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
+  },
   metadata: {
     providerName: "Stability AI",
     inRegion: true,
@@ -2841,9 +3334,13 @@ export const awsModels: ModelInfo[] = [{
   name: 'Marengo Embed v2.7',
   contextWindow: 0,
   tier: 'legacy',
-  capabilities: new Set(['hearing', 'embedding']),
+  capabilities: new Set(['hearing', 'embedding', 'zdr']),
   pricing: {},
   retiresAt: '2026-11-30',
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
+  },
   metadata: {
     providerName: "TwelveLabs",
     inRegion: true,
@@ -2858,9 +3355,13 @@ export const awsModels: ModelInfo[] = [{
   name: 'Marengo Embed 3.0',
   contextWindow: 0,
   tier: 'efficient',
-  capabilities: new Set(['hearing', 'embedding']),
+  capabilities: new Set(['hearing', 'embedding', 'zdr']),
   pricing: {},
   retiresAt: '2027-03-22',
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
+  },
   metadata: {
     providerName: "TwelveLabs",
     inRegion: true,
@@ -2876,12 +3377,16 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 4000,
   maxOutputTokens: 4000,
   tier: 'efficient',
-  capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision']),
+  capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision', 'zdr']),
   pricing: {
     text: {
       input: 0.15,
       output: 0.6
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
   },
   metadata: {
     providerName: "Writer",
@@ -2894,7 +3399,7 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 128000,
   maxOutputTokens: 8000,
   tier: 'legacy',
-  capabilities: new Set(['chat', 'tools', 'streaming']),
+  capabilities: new Set(['chat', 'tools', 'streaming', 'zdr']),
   pricing: {
     text: {
       output: 10,
@@ -2902,6 +3407,10 @@ export const awsModels: ModelInfo[] = [{
     }
   },
   retiresAt: '2027-03-09',
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
+  },
   metadata: {
     providerName: "Writer",
     inRegion: true,
@@ -2916,7 +3425,7 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 128000,
   maxOutputTokens: 8000,
   tier: 'legacy',
-  capabilities: new Set(['chat', 'tools', 'streaming']),
+  capabilities: new Set(['chat', 'tools', 'streaming', 'zdr']),
   pricing: {
     text: {
       output: 6,
@@ -2924,6 +3433,10 @@ export const awsModels: ModelInfo[] = [{
     }
   },
   retiresAt: '2027-03-21',
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
+  },
   metadata: {
     providerName: "Writer",
     inRegion: true,
@@ -2937,12 +3450,16 @@ export const awsModels: ModelInfo[] = [{
   name: 'Grok 4.6',
   contextWindow: 500000,
   tier: 'efficient',
-  capabilities: new Set(['chat', 'tools', 'streaming', 'vision', 'reasoning']),
+  capabilities: new Set(['chat', 'tools', 'streaming', 'vision', 'reasoning', 'zdr']),
   pricing: {
     text: {
       input: 2,
       output: 6
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
   },
   metadata: {
     providerName: "xAI",
@@ -2959,12 +3476,16 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 524288,
   maxOutputTokens: 524288,
   tier: 'efficient',
-  capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision', 'reasoning']),
+  capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision', 'reasoning', 'zdr']),
   pricing: {
     text: {
       input: 2,
       output: 6
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
   },
   metadata: {
     providerName: "xAI",
@@ -2981,7 +3502,7 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 203000,
   maxOutputTokens: 128000,
   tier: 'legacy',
-  capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json']),
+  capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'zdr']),
   pricing: {
     text: {
       output: 2.2,
@@ -2989,6 +3510,10 @@ export const awsModels: ModelInfo[] = [{
     }
   },
   retiresAt: '2027-03-30',
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
+  },
   metadata: {
     providerName: "Z.AI",
     inRegion: true
@@ -3000,7 +3525,7 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 203000,
   maxOutputTokens: 128000,
   tier: 'legacy',
-  capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json']),
+  capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'zdr']),
   pricing: {
     text: {
       input: 0.07,
@@ -3008,6 +3533,10 @@ export const awsModels: ModelInfo[] = [{
     }
   },
   retiresAt: '2027-03-30',
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
+  },
   metadata: {
     providerName: "Z.AI",
     inRegion: true
@@ -3019,12 +3548,16 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 200000,
   maxOutputTokens: 128000,
   tier: 'efficient',
-  capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json']),
+  capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'zdr']),
   pricing: {
     text: {
       input: 1,
       output: 3.2
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
   },
   metadata: {
     providerName: "Z.AI",
@@ -3037,9 +3570,13 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 1000000,
   maxOutputTokens: 128000,
   tier: 'efficient',
-  capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'reasoning']),
+  capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'reasoning', 'zdr']),
   pricing: {},
   reasoningEfforts: ["low","medium","high","xhigh","max"],
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
+  },
   metadata: {
     providerName: "Z.AI",
     inRegion: false,

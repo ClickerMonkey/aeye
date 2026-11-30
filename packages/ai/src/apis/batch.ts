@@ -17,6 +17,7 @@
  * ```
  */
 
+import { ZDRError, zdrRequested } from '../privacy.js';
 import { accumulateUsage } from '@aeye/core';
 import type { AI } from '../ai.js';
 import type {
@@ -84,6 +85,11 @@ export class BatchAPI<T extends AIBaseTypes> {
     const selected = found && ((await hooks.onModelSelected?.(fullCtx, first, found)) || found);
     if (!selected?.provider.submitBatch) {
       throw new Error(`No model found that can run a batch${selected ? `: ${selected.model.provider} does not offer batches` : ''}`);
+    }
+    // A batch's requests and results wait at the provider until collected: never under zero data retention
+    if (zdrRequested(this.ai.config.defaultMetadata as { zdr?: boolean } | undefined, fullCtx.metadata as { zdr?: boolean } | undefined)
+      || selected.provider.requiresZDR?.(selected.provider.config) === true) {
+      throw new ZDRError(selected.model.provider, selected.model.id, 'a batch keeps its requests and results at the provider until they are collected');
     }
     for (const request of requests) {
       const usage = this.ai.estimateRequestUsage(request);

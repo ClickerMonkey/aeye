@@ -15,12 +15,12 @@
  *   forces regardless of strictness). See {@link OpenRouterConfig.defaultParams}.
  */
 
-import type { AIContextAny, BatchJob, EmbeddingInput, ImageEditRequest, ImageGenerationRequest, ImageGenerationResponse, ImageOutputOptions, Message, ModelCapability, ModelInfo, ModelParameter, ModelTokenizer, Provider } from '@aeye/ai';
-import { detectTier, embeddingImageURL, INPUT_CAPABILITIES, isEmbeddingImage, OUTPUT_CAPABILITIES } from '@aeye/ai';
+import type { AIContextAny, BatchJob, EmbeddingInput, EmbeddingRequest, SpeechRequest, TranscriptionRequest, ImageEditRequest, ImageGenerationRequest, ImageGenerationResponse, ImageOutputOptions, Message, ModelCapability, ModelInfo, ModelParameter, ModelTokenizer, Provider } from '@aeye/ai';
+import { detectTier, embeddingImageURL, INPUT_CAPABILITIES, isEmbeddingImage, OUTPUT_CAPABILITIES, refuseHostedToolsUnderZDR, refuseUnderZDR, type ModelPrivacy, type ZDRPolicy } from '@aeye/ai';
 import { type Chunk, type GeneratedImage, type HostedTool, type MessageContent, type Reasoning, type ModelSchema, REASONING_EFFORTS, replaysTo, type Request, type Resource, type Response, type SchemaRejectedError, schemaRejection, type Usage, withAllowedTools } from '@aeye/core';
 import { type BatchSubmission, type DefaultModels, OpenAIConfig, OpenAIProvider, type OperationRun, ProviderError, type RerankParams, fromSystemOneAnswers, toSystemOneParams } from '@aeye/openai';
 import OpenAI from 'openai';
-import { fetchModels, fetchZDRModels } from './source.js';
+import { fetchModels, fetchZDREndpoints } from './source.js';
 
 /**
  * The schema rules of an OpenRouter model with none: lenient (see
@@ -28,7 +28,7 @@ import { fetchModels, fetchZDRModels } from './source.js';
  * family's models their dialect.
  */
 export const OPENROUTER_SCHEMA_DEFAULTS: ModelSchema = Object.freeze({ base: 'lenient' });
-import type { OpenRouterBatch, OpenRouterChatChunk, OpenRouterDecision, OpenRouterEmbeddingInput, OpenRouterChatRequest, OpenRouterChatResponse, OpenRouterContentPart, OpenRouterImage, OpenRouterMetrics, OpenRouterModel, OpenRouterOutput, OpenRouterPlugin, OpenRouterProviderPreferences, OpenRouterRequestMessage, OpenRouterRerank, OpenRouterServerTool, OpenRouterUsage } from './types.js';
+import type { OpenRouterBatch, OpenRouterChatChunk, OpenRouterDecision, OpenRouterEmbeddingInput, OpenRouterEndpoint, OpenRouterChatRequest, OpenRouterChatResponse, OpenRouterContentPart, OpenRouterImage, OpenRouterMetrics, OpenRouterModel, OpenRouterOutput, OpenRouterPlugin, OpenRouterProviderPreferences, OpenRouterRequestMessage, OpenRouterRerank, OpenRouterServerTool, OpenRouterUsage } from './types.js';
 
 /**
  * OpenRouter provider configuration. Requests always go through chat
@@ -55,6 +55,13 @@ export interface OpenRouterConfig extends Omit<OpenAIConfig, 'api'> {
        */
       requireParameters?: boolean;
       dataCollection?: OpenRouterProviderPreferences['data_collection'];
+      /**
+       * Route only to zero-data-retention endpoints, on every call (chat,
+       * images, embeddings, speech, rerank, decisions). Like
+       * `privacy.requireZDR`: every call requires zero data retention, so
+       * selection skips models no ZDR endpoint serves and a call that can't
+       * keep it (transcription, server tools, batches) is refused.
+       */
       zdr?: boolean;
       // Only route to providers that allow training on outputs
       enforceDistillableText?: boolean;
@@ -140,6 +147,16 @@ const SERVER_TOOL_USAGE: Partial<Record<string, HostedTool['type']>> = {
 };
 
 /**
+ * OpenRouter's server tools, which its zero data retention doesn't cover
+ * (it covers routing to the model only: openrouter.ai/docs/features/zdr).
+ */
+const ZDR_KEPT_TOOLS: Readonly<Record<string, string>> = {
+  web_search: 'runs at OpenRouter, outside the zero-data-retention routing',
+  web_fetch: 'runs at OpenRouter, outside the zero-data-retention routing',
+  image_generation: 'runs at OpenRouter, outside the zero-data-retention routing',
+};
+
+/**
  * Aspect ratios image models accept.
  */
 const ASPECT_RATIOS = ['1:1', '2:3', '3:2', '3:4', '4:3', '4:5', '5:4', '9:16', '16:9', '21:9'];
@@ -210,15 +227,61 @@ export function describedDimensions(description: string | undefined): number | u
 }
 
 /**
+ * What OpenRouter's zero-data-retention endpoint list (`/endpoints/zdr`) says
+ * of each model, by model id: the endpoints (upstream tags) that serve it with
+ * zero data retention, and which of them may keep flagged content for safety
+ * review.
+ *
+ * @param endpoints The list's entries
+ */
+export function zdrIndex(endpoints: readonly OpenRouterEndpoint[]): Map<string, ModelPrivacy> {
+  const index = new Map<string, ModelPrivacy & { zdrEndpoints: string[] }>();
+  for (const endpoint of endpoints) {
+    if (!endpoint.model_id) continue;
+    const privacy = index.get(endpoint.model_id) ?? { zdr: true, zdrBy: 'request' as const, zdrEndpoints: [] };
+    if (!privacy.zdrEndpoints.includes(endpoint.tag)) privacy.zdrEndpoints.push(endpoint.tag);
+    if (endpoint.safety_retention && !privacy.safetyRetention?.includes(endpoint.tag)) (privacy.safetyRetention ??= []).push(endpoint.tag);
+    index.set(endpoint.model_id, privacy);
+  }
+  for (const privacy of index.values()) {
+    privacy.zdrEndpoints.sort();
+    privacy.safetyRetention?.sort();
+  }
+  return index;
+}
+
+/**
+ * A model's privacy from the zero-data-retention list: its ZDR endpoints, or
+ * `zdr: false` when the list (known, not empty) has none for it. Undefined
+ * when the list is unknown (empty: it failed to load).
+ *
+ * @param id The model id
+ * @param zdr The list by model (`zdrIndex`), or just the ids of the models in it
+ */
+export function openRouterPrivacy(id: string, zdr: ReadonlySet<string> | ReadonlyMap<string, ModelPrivacy>): ModelPrivacy | undefined {
+  if (zdr.size === 0) return undefined;
+  const found = zdr instanceof Map ? zdr.get(id) : (zdr as ReadonlySet<string>).has(id) ? { zdr: true, zdrBy: 'request' as const } : undefined;
+  if (!found) {
+    return { zdr: false, reason: `no endpoint OpenRouter lists as zero data retention serves ${id}` };
+  }
+  return {
+    ...found,
+    ...(found.zdrEndpoints ? { zdrEndpoints: [...found.zdrEndpoints] } : {}),
+    ...(found.safetyRetention ? { safetyRetention: [...found.safetyRetention] } : {}),
+  };
+}
+
+/**
  * Convert OpenRouter model to ModelInfo with full details
  */
 export function convertOpenRouterModel(
   model: OpenRouterModel,
-  zdrModelIds: Set<string>,
+  zdr: ReadonlySet<string> | ReadonlyMap<string, ModelPrivacy>,
   metrics?: OpenRouterMetrics | null
 ): ModelInfo {
   const capabilities = detectCapabilities(model);
-  if (zdrModelIds.has(model.id)) {
+  const privacy = openRouterPrivacy(model.id, zdr);
+  if (privacy?.zdr) {
     capabilities.add('zdr');
   }
   const { pricing } = model;
@@ -256,6 +319,7 @@ export function convertOpenRouterModel(
     supportedParameters: new Set(model.supported_parameters.flatMap(param => PARAMETERS[param] ?? [])),
     reasoningEfforts: supportedEfforts && REASONING_EFFORTS.filter(effort => supportedEfforts.includes(effort)),
     retiresAt: model.expiration_date?.slice(0, 10),
+    privacy,
     embedding: dimensions ? { dimensions } : undefined,
     // Only emit metrics for FINITE values. A scraped page value that fails to
     // parse yields NaN, which `JSON.stringify` turns into `null` — poisoning the
@@ -369,6 +433,88 @@ export class OpenRouterProvider extends OpenAIProvider<OpenRouterConfig> impleme
   // messages are assembled
   private readonly reasoningOf = new WeakMap<OpenAI.Chat.ChatCompletionMessageParam, Reasoning>();
 
+  /**
+   * OpenRouter holds zero data retention per request: `provider.zdr: true`
+   * routes only to ZDR endpoints (and OpenRouter refuses a call none serves).
+   */
+  protected override zdrPolicy(config: OpenRouterConfig): ZDRPolicy {
+    return { provider: this.name, by: 'request', account: config.privacy?.zdrAccount === true };
+  }
+
+  /**
+   * Every call requires zero data retention when the config says so
+   * (`privacy.requireZDR`) or routes only to ZDR endpoints
+   * (`defaultParams.providers.zdr`).
+   */
+  override requiresZDR = (config?: OpenRouterConfig): boolean => {
+    const effective = { ...this.config, ...config };
+    return effective.privacy?.requireZDR === true || effective.defaultParams?.providers?.zdr === true;
+  };
+
+  /**
+   * The provider routing every call sends (chat, images, embeddings, speech,
+   * rerank, decisions): `defaultParams.providers` on the wire, and under zero
+   * data retention `zdr: true` with `data_collection: 'deny'`. Undefined when
+   * there is none.
+   *
+   * @param config The effective config
+   * @param zdr Whether the call requires zero data retention
+   */
+  protected routing(config: OpenRouterConfig, zdr: boolean): OpenRouterProviderPreferences | undefined {
+    const providers = config.defaultParams?.providers;
+    if (!providers && !zdr) {
+      return undefined;
+    }
+    const { allowFallbacks, requireParameters, dataCollection, enforceDistillableText, preferredMinThroughput, preferredMaxLatency, maxPrice, ...rest } = providers ?? {};
+    const routing: OpenRouterProviderPreferences = {
+      allow_fallbacks: allowFallbacks,
+      require_parameters: requireParameters,
+      data_collection: dataCollection,
+      enforce_distillable_text: enforceDistillableText,
+      preferred_min_throughput: preferredMinThroughput,
+      preferred_max_latency: preferredMaxLatency,
+      max_price: maxPrice,
+      ...rest,
+    };
+    if (zdr) {
+      routing.zdr = true;
+      routing.data_collection = 'deny';
+    }
+    // Only what is set goes on the wire
+    for (const key of Object.keys(routing) as Array<keyof OpenRouterProviderPreferences>) {
+      if (routing[key] === undefined) delete routing[key];
+    }
+    return Object.keys(routing).length ? routing : undefined;
+  }
+
+  /**
+   * Embeddings take the same provider routing as chat.
+   */
+  protected override augmentEmbeddingRequest<TParams extends OpenAI.EmbeddingCreateParams>(params: TParams, _request: EmbeddingRequest, config: OpenRouterConfig, run?: OperationRun<OpenRouterConfig>): void {
+    const routing = this.routing(config, run?.zdr ?? this.requiresZDR(config));
+    if (routing) {
+      (params as TParams & { provider?: OpenRouterProviderPreferences }).provider = routing;
+    }
+  }
+
+  /**
+   * Speech takes the same provider routing as chat.
+   */
+  protected override augmentSpeechRequest<TParams extends OpenAI.Audio.SpeechCreateParams>(params: TParams, _request: SpeechRequest, config: OpenRouterConfig, run?: OperationRun<OpenRouterConfig>): void {
+    const routing = this.routing(config, run?.zdr ?? this.requiresZDR(config));
+    if (routing) {
+      (params as TParams & { provider?: OpenRouterProviderPreferences }).provider = routing;
+    }
+  }
+
+  /**
+   * Transcription uploads the audio as a form, which carries no provider
+   * routing: refused when the call requires zero data retention.
+   */
+  protected override augmentTranscriptionRequest<TParams extends OpenAI.Audio.TranscriptionCreateParams>(params: TParams, _request: TranscriptionRequest, config: OpenRouterConfig, run?: OperationRun<OpenRouterConfig>): void {
+    refuseUnderZDR(run?.zdr ?? this.requiresZDR(config), this.name, params.model, 'transcription uploads audio as a form, which carries no zero-data-retention routing');
+  }
+
   protected createClient(config: OpenRouterConfig): OpenAI {
     return new OpenAI({
       apiKey: config.apiKey,
@@ -441,9 +587,11 @@ export class OpenRouterProvider extends OpenAIProvider<OpenRouterConfig> impleme
   protected override augmentChatRequest(
     params: OpenRouterChatRequest,
     request: Request,
-    config: OpenRouterConfig
+    config: OpenRouterConfig,
+    run?: OperationRun<OpenRouterConfig>,
   ) {
     const dp = config.defaultParams;
+    const zdr = run?.zdr ?? this.requiresZDR(config);
 
     // OpenRouter takes reasoning as one object with either a token budget or
     // an effort, not both; the effort arrives already clamped to what the
@@ -457,19 +605,9 @@ export class OpenRouterProvider extends OpenAIProvider<OpenRouterConfig> impleme
     // OpenRouter ignores OpenAI's inline moderation
     delete params.moderation;
 
-    if (dp?.providers) {
-      const { allowFallbacks, requireParameters, dataCollection, enforceDistillableText, preferredMinThroughput, preferredMaxLatency, maxPrice, ...provider } = dp.providers;
-      params.provider = {
-        ...params.provider,
-        allow_fallbacks: allowFallbacks,
-        require_parameters: requireParameters,
-        data_collection: dataCollection,
-        enforce_distillable_text: enforceDistillableText,
-        preferred_min_throughput: preferredMinThroughput,
-        preferred_max_latency: preferredMaxLatency,
-        max_price: maxPrice,
-        ...provider,
-      };
+    const routing = this.routing(config, zdr);
+    if (routing) {
+      params.provider = { ...params.provider, ...routing };
     }
 
     // Enforce strict structured output routing.
@@ -501,6 +639,11 @@ export class OpenRouterProvider extends OpenAIProvider<OpenRouterConfig> impleme
     }
 
     const plugins: OpenRouterPlugin[] = [...dp?.plugins ?? []];
+    // OpenRouter's zero data retention covers routing to the model, not its plugins and server tools
+    if (plugins.some(plugin => plugin.id === 'file-parser')) {
+      refuseUnderZDR(zdr, this.name, params.model, 'the file-parser plugin may send documents to a parsing service outside zero data retention');
+    }
+    refuseHostedToolsUnderZDR(zdr, this.name, params.model, request.hostedTools, ZDR_KEPT_TOOLS);
     if (dp?.transforms?.includes('middle-out')) {
       plugins.push({ id: 'context-compression', engine: 'middle-out' });
     }
@@ -642,7 +785,8 @@ export class OpenRouterProvider extends OpenAIProvider<OpenRouterConfig> impleme
    */
   rerank: Provider['rerank'] = async (request, ctx, config?: OpenRouterConfig) => {
     const run = this.prepare('rerank', request, ctx, undefined, config, undefined, 'rerank');
-    const params: RerankParams = { model: run.model.id, query: request.query, documents: request.documents, top_n: request.topN, ...request.extra };
+    const routing = this.routing(run.config, run.zdr);
+    const params: RerankParams & { provider?: OpenRouterProviderPreferences } = { model: run.model.id, query: request.query, documents: request.documents, top_n: request.topN, ...(routing ? { provider: routing } : {}), ...request.extra };
     const result = await this.send('rerank', run, request, params, (signal) => run.client.post<OpenRouterRerank>('/rerank', { body: params, signal }));
     return this.finish('rerank', run, request, params, {
       results: result.results.map(({ index, relevance_score }) => ({ index, score: relevance_score })),
@@ -682,7 +826,8 @@ export class OpenRouterProvider extends OpenAIProvider<OpenRouterConfig> impleme
   override decide: Provider['decide'] = async (request, ctx, config?: OpenRouterConfig) => {
     const run = this.prepare('decide', request, ctx, undefined, config, undefined, 'decision');
     const state = typeof request.input === 'string' ? request.input : await this.convertMessages({ messages: request.input }, run.config);
-    const params = await toSystemOneParams(run.model.id, state, request);
+    const routing = this.routing(run.config, run.zdr);
+    const params = { ...await toSystemOneParams(run.model.id, state, request), ...(routing ? { provider: routing } : {}) };
     const url = new URL('../alpha/decisions', `${run.client.baseURL}/`).href;
     const result = await this.send('decide', run, request, params, (signal) => run.client.post<OpenRouterDecision>(url, { body: params, signal }));
     return this.finish('decide', run, request, params, {
@@ -727,12 +872,12 @@ export class OpenRouterProvider extends OpenAIProvider<OpenRouterConfig> impleme
   override async listModels(config?: OpenRouterConfig): Promise<ModelInfo[]> {
     const { apiKey } = { ...this.config, ...config };
     try {
-      const [models, zdrModels] = await Promise.all([
+      const [models, zdrEndpoints] = await Promise.all([
         fetchModels(apiKey),
-        fetchZDRModels(apiKey),
+        fetchZDREndpoints(apiKey),
       ]);
-
-      return models.map((model) => convertOpenRouterModel(model, zdrModels));
+      const zdr = zdrIndex(zdrEndpoints);
+      return models.map((model) => convertOpenRouterModel(model, zdr));
     } catch (error) {
       throw new Error(`Failed to list OpenRouter models: ${error}`);
     }

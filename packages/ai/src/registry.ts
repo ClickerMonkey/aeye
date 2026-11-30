@@ -716,6 +716,29 @@ export class ModelRegistry<
   }
 
   /**
+   * Why a model can't serve a call that requires zero data retention, or
+   * undefined when it can or ZDR isn't required. ZDR is required when the
+   * call asks (`required`) or the model's provider requires it for every
+   * call (`Provider.requiresZDR`). A provider that doesn't say how it keeps
+   * no data (`Provider.zdrRefusal`) is refused.
+   *
+   * @param model The model
+   * @param required Whether the call itself requires zero data retention
+   */
+  zdrRefusalFor(model: ModelInfo<TProviderKey>, required: boolean): string | undefined {
+    const provider = this.providers.get(model.provider);
+    if (!provider) {
+      return undefined;
+    }
+    if (!required && !provider.requiresZDR?.(provider.config)) {
+      return undefined;
+    }
+    return provider.zdrRefusal
+      ? provider.zdrRefusal(model, provider.config)
+      : `the ${model.provider} provider doesn't say how it keeps no data`;
+  }
+
+  /**
    * Get pre-computed capabilities for a provider
    * @param name - Provider name
    * @returns Set of capabilities the provider supports, or undefined if provider not found
@@ -757,6 +780,11 @@ export class ModelRegistry<
   ): ModelApplicability | null {
     // Retired models can no longer serve requests (ISO dates compare as strings)
     if (model.retiresAt && model.retiresAt <= new Date().toISOString().slice(0, 10)) {
+      return null;
+    }
+
+    // Under zero data retention, only models the provider can call keeping nothing
+    if (this.zdrRefusalFor(model, criteria.zdr === true) !== undefined) {
       return null;
     }
 

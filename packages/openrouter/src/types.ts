@@ -125,6 +125,8 @@ export interface OpenRouterPercentiles {
 */
 export interface OpenRouterEndpoint {
   name: string;
+  // The model's id (`provider/model`); `model_name` is its display name
+  model_id: string;
   model_name: string;
   context_length: number;
   pricing: {
@@ -145,6 +147,8 @@ export interface OpenRouterEndpoint {
   latency_last_30m?: OpenRouterPercentiles | null;
   throughput_last_30m?: OpenRouterPercentiles | null;
   supports_implicit_caching: boolean;
+  // In `/endpoints/zdr`: the endpoint may keep content flagged for safety review ("Safety Retention")
+  safety_retention?: boolean;
 }
 
 /**

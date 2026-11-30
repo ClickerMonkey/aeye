@@ -54,3 +54,7 @@ See the [Ollama provider docs](https://github.com/ClickerMonkey/aeye/tree/main/p
 ## License
 
 GPL-3.0
+
+## Zero data retention
+
+Ollama keeps nothing (a local server, or Ollama's cloud, which processes prompts transiently): calls that require zero data retention (`metadata.zdr`) go as they are.

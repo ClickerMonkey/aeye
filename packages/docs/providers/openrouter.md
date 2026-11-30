@@ -92,7 +92,11 @@ const openrouter = new OpenRouterProvider({
 
 ### Zero Data Retention (ZDR)
 
-Enable ZDR for privacy-sensitive workloads:
+Enable ZDR for privacy-sensitive workloads. Every request kind (chat, images, embeddings, speech, rerank, decisions)
+is then routed to ZDR endpoints only (`provider.zdr: true`, `data_collection: 'deny'`), selection skips models no ZDR
+endpoint serves (`ModelInfo.privacy`), and server tools, the file-parser plugin, transcription and batches are refused.
+`metadata: { zdr: true }` asks for it per call. Every OpenRouter routing option in `defaultParams.providers` goes on
+every request kind too.
 
 ```typescript
 const openrouter = new OpenRouterProvider({

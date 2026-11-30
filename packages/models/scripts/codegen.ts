@@ -19,7 +19,7 @@ export const stringify = (x: any, space?: number | string | undefined) =>
 /** The fields of a model in the order they are written; any others follow. */
 const FIELD_ORDER = [
   'id', 'provider', 'name', 'contextWindow', 'maxOutputTokens', 'tier', 'tokenizer', 'capabilities', 'supportedParameters',
-  'pricing', 'reasoningEfforts', 'retiresAt', 'strictFormat', 'schema', 'providerOptions', 'embedding', 'maxQuestions', 'maxRequestBytes', 'metrics', 'metadata',
+  'pricing', 'reasoningEfforts', 'retiresAt', 'strictFormat', 'schema', 'providerOptions', 'embedding', 'maxQuestions', 'maxRequestBytes', 'privacy', 'metrics', 'metadata',
 ];
 
 const quote = (s: string) => `'${s.replace(/\\/g, '\\\\').replace(/'/g, "\\'")}'`;

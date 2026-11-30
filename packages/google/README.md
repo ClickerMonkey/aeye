@@ -117,3 +117,7 @@ See `docs/measured/` for the measured support matrix.
 ## License
 
 GPL-3.0
+
+## Zero data retention
+
+The Gemini API offers no zero data retention (it logs prompts for abuse monitoring), so a call that requires it (`metadata.zdr`, `privacy.requireZDR`) is refused with `ZDRError`. On Vertex AI (`vertexai: true`) it is the project's setup (data caching off, an abuse-logging exception): say so with `privacy: { zdrAccount: true }`; grounding, explicit caching and Files API uploads are then refused.

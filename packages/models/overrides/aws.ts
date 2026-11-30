@@ -30,7 +30,20 @@ const notStrict: ModelPatch = { capabilities: { remove: ['toolsStrict'] } };
 
 export const overrides: ProviderOverrides = {
   provider: 'aws',
+  // Zero data retention on Bedrock is the account's or project's data retention mode `none` per Region: nothing is
+  // written to durable storage or shared with the model provider (docs.aws.amazon.com/bedrock/latest/userguide/
+  // data-retention.html, read 2026-11-30). @aeye/aws refuses a ZDR call without `privacy.zdrAccount`.
+  defaults: {
+    privacy: { zdr: true, zdrBy: 'account' },
+    capabilities: { add: ['zdr' as const] },
+  },
   rules: [
+    {
+      match: '^anthropic\\.claude-(fable|mythos)-',
+      why: 'Claude Covered Models on Bedrock require the aws_review retention mode (data-retention guide, 2026-11-30)',
+      over: true,
+      set: { privacy: { zdr: false, reason: 'Bedrock serves the Claude Covered Models (Fable, Mythos) only with 30-day retention for review' }, capabilities: { remove: ['zdr' as const] } },
+    },
     {
       match: '^anthropic\\.claude-',
       why: 'Claude on Bedrock: the Anthropic strict dialect through Converse, strict tools (4.5 and later), adaptive thinking (4.6 and later); older models are corrected by id below',

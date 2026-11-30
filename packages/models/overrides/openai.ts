@@ -26,8 +26,19 @@ export const overrides: ProviderOverrides = {
   provider: 'openai',
   defaults: {
     schema: { base: 'openai' },
+    // Zero data retention is OpenAI's per-organization (or project) arrangement, granted on approval; the API's
+    // endpoints are ZDR-eligible but stored and stateful features (developers.openai.com/api/docs/guides/your-data,
+    // read 2026-11-30). @aeye/openai refuses a ZDR call without `privacy.zdrAccount` and sends `store: false`.
+    privacy: { zdr: true, zdrBy: 'account' },
+    capabilities: { add: ['zdr' as const] },
   },
   rules: [
+    {
+      match: '^(chatgpt-image|dall-e|gpt-image-(?!(2|1\\.5|1-mini)(-\\d{4}-\\d{2}-\\d{2})?$))',
+      why: 'Image models: only gpt-image-2, gpt-image-1.5 and gpt-image-1-mini (and their snapshots) are ZDR-eligible (your-data guide, 2026-11-30)',
+      over: true,
+      set: { privacy: { zdr: false, reason: 'OpenAI lists only gpt-image-2, gpt-image-1.5 and gpt-image-1-mini as image models eligible for zero data retention' }, capabilities: { remove: ['zdr' as const] } },
+    },
     // Not gpt-4o-transcribe / gpt-4o-mini-tts: speech models take no tools
     { match: '^gpt-4o(?!.*(transcribe|tts))(\\b|[-_])', why: 'gpt-4o and its snapshots take strict tools', set: strictTools },
     { match: '^gpt-4\\.1(\\b|[-_])', why: 'gpt-4.1 and its snapshots take strict tools', set: strictTools },

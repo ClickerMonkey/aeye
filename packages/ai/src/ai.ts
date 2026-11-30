@@ -465,6 +465,10 @@ export class AI<T extends AIBaseTypes> {
         }
 
         switch (key) {
+          case 'zdr':
+            // A requirement for zero data retention, once set, stays set
+            merged[key] = merged[key] === true || metadata[key] === true;
+            break;
           case 'required':
           case 'optional':
             merged[key] = mergeArray(merged[key], metadata[key]);

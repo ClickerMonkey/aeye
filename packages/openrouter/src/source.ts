@@ -6,7 +6,7 @@
  */
 
 import type { ModelInfo, ModelSource } from '@aeye/ai';
-import { convertOpenRouterModel } from './openrouter.js';
+import { convertOpenRouterModel, zdrIndex } from './openrouter.js';
 import type { OpenRouterEndpoint, OpenRouterMetrics, OpenRouterModel } from './types.js';
 
 const API = 'https://openrouter.ai/api/v1';
@@ -33,21 +33,30 @@ async function get<T>(path: string, apiKey?: string): Promise<T | undefined> {
 }
 
 /**
- * Fetch ZDR (Zero Data Retention) compliant models
+ * Fetch the endpoints OpenRouter serves with zero data retention
+ * (`/endpoints/zdr`), or none when the list can't be read.
  */
-export async function fetchZDRModels(apiKey?: string): Promise<Set<string>> {
+export async function fetchZDREndpoints(apiKey?: string): Promise<OpenRouterEndpoint[]> {
   try {
     const body = await get<{ data: OpenRouterEndpoint[] }>('/endpoints/zdr', apiKey);
     if (!body) {
-      console.warn('Failed to fetch ZDR models from OpenRouter');
-      return new Set();
+      console.warn('Failed to fetch ZDR endpoints from OpenRouter');
+      return [];
     }
-    // The model_name field contains the model ID in provider/model format
-    return new Set(body.data.map((model) => model.model_name));
+    return body.data;
   } catch (error) {
-    console.warn('Error fetching ZDR models:', error);
-    return new Set();
+    console.warn('Error fetching ZDR endpoints:', error);
+    return [];
   }
+}
+
+/**
+ * Fetch the ids of the models OpenRouter serves with zero data retention
+ * from at least one endpoint.
+ */
+export async function fetchZDRModels(apiKey?: string): Promise<Set<string>> {
+  // `model_id` is the model's id; `model_name` is its display name
+  return new Set((await fetchZDREndpoints(apiKey)).map((endpoint) => endpoint.model_id));
 }
 
 /**
@@ -98,12 +107,12 @@ export class OpenRouterModelSource implements ModelSource {
     const { apiKey, includeZDR } = { ...this.config, ...config };
 
     try {
-      const [models, zdrModels] = await Promise.all([
+      const [models, zdrEndpoints] = await Promise.all([
         fetchModels(apiKey),
-        includeZDR !== false ? fetchZDRModels(apiKey) : new Set<string>(),
+        includeZDR !== false ? fetchZDREndpoints(apiKey) : [],
       ]);
-
-      return models.map((model) => convertOpenRouterModel(model, zdrModels));
+      const zdr = zdrIndex(zdrEndpoints);
+      return models.map((model) => convertOpenRouterModel(model, zdr));
     } catch (error) {
       console.error('Failed to fetch models from OpenRouter:', error);
       throw error;

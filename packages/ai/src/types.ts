@@ -106,7 +106,7 @@ export type Providers = Record<string, Provider<any>>;
  * - crossModalEmbedding: Text and image embeddings share one vector space, so they compare
  * - rerank: Ordering documents by relevance to a query
  * - decision: Typed answers (probabilities, choices, scores) about an input
- * - zdr: Zero data retention
+ * - zdr: Zero data retention: the model can be called with nothing kept (`ModelInfo.privacy`)
  */
 export type ModelCapability =
   | 'chat'
@@ -312,12 +312,82 @@ export interface ModelInfo<TProvider extends string = string> extends Model {
    * to read before each input of a task (`EmbeddingRequest.task`).
    */
   embedding?: ModelEmbedding;
+  /**
+   * What the provider keeps of a call to this model, and whether and how it
+   * can keep nothing (zero data retention). `zdr` agrees with the `zdr`
+   * capability. Read by selection and the providers when a call requires
+   * ZDR (`AIBaseMetadata.zdr`, `Provider.requiresZDR`).
+   */
+  privacy?: ModelPrivacy;
   // Reasoning efforts the model accepts, lowest to highest (all when omitted)
   reasoningEfforts?: ReasoningEffort[];
   // ISO date (YYYY-MM-DD) the provider stops serving the model
   retiresAt?: string;
   // Additional provider-specific metadata
   metadata?: Record<string, unknown>;
+}
+
+/**
+ * How a provider keeps no data of a call:
+ *
+ * - `request`: the request asks for it, and the provider holds it per call
+ *   (OpenRouter routes only to zero-data-retention endpoints on
+ *   `provider.zdr: true`)
+ * - `account`: only for an account with a zero-data-retention arrangement
+ *   with the provider (OpenAI and Anthropic by agreement, an Amazon Bedrock
+ *   account or project whose data retention mode is `none`); the provider's
+ *   config says the account has one (`privacy.zdrAccount`)
+ * - `host`: the host keeps nothing by design (a local Ollama, Ollama's cloud)
+ */
+export type ZDRMeans = 'request' | 'account' | 'host';
+
+/**
+ * What a provider keeps of a call to a model (`ModelInfo.privacy`), from
+ * the provider's API where it reports it (OpenRouter's `/endpoints/zdr`) and
+ * its documentation otherwise (docs/plans/zdr-2026-11-30.md).
+ */
+export interface ModelPrivacy {
+  /**
+   * Zero data retention: true when the model can be called with nothing
+   * kept after the call (`zdrBy` says how), false when it can't (`reason`
+   * says why), unset when unknown.
+   */
+  zdr?: boolean;
+  // How the provider keeps nothing (the provider's own way when unset)
+  zdrBy?: ZDRMeans;
+  // Why the model can't be called with zero data retention
+  reason?: string;
+  /**
+   * The provider's endpoints that serve the model with zero data retention
+   * (OpenRouter: the upstream endpoint tags `provider.zdr` routes to, such
+   * as `typesafe/zdr`)
+   */
+  zdrEndpoints?: string[];
+  /**
+   * Of `zdrEndpoints`, those that may keep content flagged for safety
+   * review (OpenRouter's "Safety Retention"; an account set to strict ZDR
+   * doesn't route to them)
+   */
+  safetyRetention?: string[];
+}
+
+/**
+ * A provider's privacy settings (each provider's config takes them as
+ * `privacy`).
+ */
+export interface ProviderPrivacy {
+  /**
+   * Every call through this provider requires zero data retention, as if
+   * each call's metadata said `zdr: true`.
+   */
+  requireZDR?: boolean;
+  /**
+   * The account has a zero-data-retention arrangement with the provider
+   * (OpenAI and Anthropic grant it by agreement; on Amazon Bedrock, the
+   * account's or project's data retention mode is `none`). Without it those
+   * providers refuse calls that require zero data retention.
+   */
+  zdrAccount?: boolean;
 }
 
 /**
@@ -563,6 +633,13 @@ export interface AIBaseMetadata<TProviders extends Providers> {
   weightProfile?: string;
   // The tier to use to pick the best model
   tier?: ModelTier;
+  /**
+   * Require zero data retention: selection picks only models that can be
+   * called with nothing kept, a named model that can't is refused
+   * (`ZDRError`), and the provider sends what holds it on its API. Once set
+   * (by defaults or the call) it stays set.
+   */
+  zdr?: boolean;
 }
 
 /**
@@ -1265,6 +1342,18 @@ export interface Provider<TConfig = any> {
   priority?: number | undefined;
   // Default metadata for all requests to this provider
   defaultMetadata?: Partial<AIBaseMetadata<any>> | undefined;
+  /**
+   * Why a model can't be called through this provider with zero data
+   * retention, or undefined when it can (see `zdrRefusal`). A provider
+   * without it is never called when a call requires zero data retention.
+   */
+  zdrRefusal?: ((model: ModelInfo, config?: TConfig) => string | undefined) | undefined;
+  /**
+   * Whether this provider's config requires zero data retention for every
+   * call to it (`privacy.requireZDR`, or OpenRouter's
+   * `defaultParams.providers.zdr`).
+   */
+  requiresZDR?: ((config?: TConfig) => boolean) | undefined;
 
   // List models available from this provider
   listModels?: ((config?: TConfig) => Promise<ModelInfo[]>) | undefined;

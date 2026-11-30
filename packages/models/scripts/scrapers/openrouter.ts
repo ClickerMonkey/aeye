@@ -7,7 +7,7 @@
 import * as fs from 'fs/promises';
 import * as path from 'path';
 import * as url from 'url';
-import { convertOpenRouterModel, fetchEndpointMetrics, fetchModels, fetchZDRModels, type OpenRouterMetrics } from '@aeye/openrouter';
+import { convertOpenRouterModel, fetchEndpointMetrics, fetchModels, fetchZDREndpoints, zdrIndex, type OpenRouterMetrics } from '@aeye/openrouter';
 import { writeScraped } from '../scraped.js';
 
 const __filename = url.fileURLToPath(import.meta.url);
@@ -45,13 +45,15 @@ export async function scrapeOpenRouter(
   console.log('\n=== OpenRouter Scraper ===\n');
 
   // Fetch models using existing functions
-  const [models, zdrModelIds] = await Promise.all([
+  const [models, zdrEndpoints] = await Promise.all([
     fetchModels(process.env.OPENROUTER_API_KEY),
-    fetchZDRModels(process.env.OPENROUTER_API_KEY),
+    fetchZDREndpoints(process.env.OPENROUTER_API_KEY),
   ]);
+  // Each model's zero-data-retention endpoints (ModelInfo.privacy)
+  const zdrModelIds = zdrIndex(zdrEndpoints);
 
   console.log(`✓ Fetched ${models.length} OpenRouter models`);
-  console.log(`✓ Fetched ${zdrModelIds.size} ZDR model IDs`);
+  console.log(`✓ Fetched ${zdrEndpoints.length} ZDR endpoints of ${zdrModelIds.size} models`);
 
   // Save raw data
   await fs.mkdir(outputDir, { recursive: true });
@@ -70,14 +72,14 @@ export async function scrapeOpenRouter(
   if (zdrModelIds.size > 0) {
     await fs.writeFile(
       path.join(outputDir, 'openrouter-zdr.json'),
-      JSON.stringify({ data: Array.from(zdrModelIds) }, (key, value) => {
+      JSON.stringify({ data: zdrEndpoints }, (key, value) => {
         if (value instanceof Set) {
           return Array.from(value);
         }
         return value;
       }, 2)
     );
-    console.log(`✓ Saved ZDR model IDs to openrouter-zdr.json`);
+    console.log(`✓ Saved ZDR endpoints to openrouter-zdr.json`);
   }
 
   // Fetch performance metrics if requested

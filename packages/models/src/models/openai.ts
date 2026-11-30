@@ -16,7 +16,7 @@ export const openaiModels: ModelInfo[] = [{
   contextWindow: 400000,
   maxOutputTokens: 128000,
   tier: 'flagship',
-  capabilities: new Set(['chat', 'streaming', 'tools', 'structured', 'json', 'vision', 'toolsStrict', 'reasoning', 'files']),
+  capabilities: new Set(['chat', 'streaming', 'tools', 'structured', 'json', 'vision', 'toolsStrict', 'zdr', 'reasoning', 'files']),
   supportedParameters: new Set(['maxTokens', 'serviceTier', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'seed', 'reason', 'verbosity']),
   pricing: {
     text: {
@@ -59,6 +59,10 @@ export const openaiModels: ModelInfo[] = [{
       ]
     }
   },
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
+  },
   metadata: {
     knowledgeCutoff: "Apr 20, 2026"
   }
@@ -93,6 +97,11 @@ export const openaiModels: ModelInfo[] = [{
       partialImages: true
     }
   },
+  privacy: {
+    zdr: false,
+    zdrBy: "account",
+    reason: "OpenAI lists only gpt-image-2, gpt-image-1.5 and gpt-image-1-mini as image models eligible for zero data retention"
+  },
   metadata: {}
 }, {
   id: 'gpt-4.1',
@@ -101,7 +110,7 @@ export const openaiModels: ModelInfo[] = [{
   contextWindow: 1047576,
   maxOutputTokens: 32768,
   tier: 'flagship',
-  capabilities: new Set(['chat', 'streaming', 'tools', 'structured', 'json', 'vision', 'files', 'toolsStrict']),
+  capabilities: new Set(['chat', 'streaming', 'tools', 'structured', 'json', 'vision', 'files', 'toolsStrict', 'zdr']),
   supportedParameters: new Set(['maxTokens', 'serviceTier', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'temperature', 'topP', 'frequencyPenalty', 'presencePenalty', 'stop', 'seed', 'logitBias', 'logProbabilities']),
   pricing: {
     text: {
@@ -131,6 +140,10 @@ export const openaiModels: ModelInfo[] = [{
       reasoningContexts: [],
       reasoningSummaries: []
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
   },
   metadata: {
     knowledgeCutoff: "Jun 01, 2024"
@@ -142,7 +155,7 @@ export const openaiModels: ModelInfo[] = [{
   contextWindow: 1047576,
   maxOutputTokens: 32768,
   tier: 'flagship',
-  capabilities: new Set(['chat', 'streaming', 'tools', 'structured', 'json', 'vision', 'files', 'toolsStrict']),
+  capabilities: new Set(['chat', 'streaming', 'tools', 'structured', 'json', 'vision', 'files', 'toolsStrict', 'zdr']),
   supportedParameters: new Set(['maxTokens', 'serviceTier', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'temperature', 'topP', 'frequencyPenalty', 'presencePenalty', 'stop', 'seed', 'logitBias', 'logProbabilities']),
   pricing: {
     text: {
@@ -160,6 +173,10 @@ export const openaiModels: ModelInfo[] = [{
       responsesOnly: false
     }
   },
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
+  },
   metadata: {
     knowledgeCutoff: "Jun 01, 2024"
   }
@@ -170,7 +187,7 @@ export const openaiModels: ModelInfo[] = [{
   contextWindow: 1047576,
   maxOutputTokens: 32768,
   tier: 'efficient',
-  capabilities: new Set(['chat', 'streaming', 'tools', 'structured', 'json', 'vision', 'files', 'toolsStrict']),
+  capabilities: new Set(['chat', 'streaming', 'tools', 'structured', 'json', 'vision', 'files', 'toolsStrict', 'zdr']),
   supportedParameters: new Set(['maxTokens', 'serviceTier', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'temperature', 'topP', 'frequencyPenalty', 'presencePenalty', 'stop', 'seed', 'logitBias', 'logProbabilities']),
   pricing: {
     text: {
@@ -200,6 +217,10 @@ export const openaiModels: ModelInfo[] = [{
       reasoningContexts: [],
       reasoningSummaries: []
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
   },
   metadata: {
     knowledgeCutoff: "Jun 01, 2024"
@@ -211,7 +232,7 @@ export const openaiModels: ModelInfo[] = [{
   contextWindow: 1047576,
   maxOutputTokens: 32768,
   tier: 'efficient',
-  capabilities: new Set(['chat', 'streaming', 'tools', 'structured', 'json', 'vision', 'files', 'toolsStrict']),
+  capabilities: new Set(['chat', 'streaming', 'tools', 'structured', 'json', 'vision', 'files', 'toolsStrict', 'zdr']),
   supportedParameters: new Set(['maxTokens', 'serviceTier', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'temperature', 'topP', 'frequencyPenalty', 'presencePenalty', 'stop', 'seed', 'logitBias', 'logProbabilities']),
   pricing: {
     text: {
@@ -229,6 +250,10 @@ export const openaiModels: ModelInfo[] = [{
       responsesOnly: false
     }
   },
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
+  },
   metadata: {
     knowledgeCutoff: "Jun 01, 2024"
   }
@@ -239,7 +264,7 @@ export const openaiModels: ModelInfo[] = [{
   contextWindow: 128000,
   maxOutputTokens: 16384,
   tier: 'flagship',
-  capabilities: new Set(['chat', 'streaming', 'tools', 'structured', 'json', 'vision', 'files', 'toolsStrict']),
+  capabilities: new Set(['chat', 'streaming', 'tools', 'structured', 'json', 'vision', 'files', 'toolsStrict', 'zdr']),
   supportedParameters: new Set(['maxTokens', 'serviceTier', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'temperature', 'topP', 'frequencyPenalty', 'presencePenalty', 'stop', 'seed', 'logitBias', 'logProbabilities']),
   pricing: {
     text: {
@@ -270,6 +295,10 @@ export const openaiModels: ModelInfo[] = [{
       reasoningSummaries: []
     }
   },
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
+  },
   metadata: {
     knowledgeCutoff: "Oct 01, 2023"
   }
@@ -280,7 +309,7 @@ export const openaiModels: ModelInfo[] = [{
   contextWindow: 128000,
   maxOutputTokens: 16384,
   tier: 'flagship',
-  capabilities: new Set(['chat', 'streaming', 'tools', 'structured', 'json', 'vision', 'files', 'toolsStrict']),
+  capabilities: new Set(['chat', 'streaming', 'tools', 'structured', 'json', 'vision', 'files', 'toolsStrict', 'zdr']),
   supportedParameters: new Set(['maxTokens', 'serviceTier', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'temperature', 'topP', 'frequencyPenalty', 'presencePenalty', 'stop', 'seed', 'logitBias', 'logProbabilities']),
   pricing: {
     text: {
@@ -297,6 +326,10 @@ export const openaiModels: ModelInfo[] = [{
     openai: {
       responsesOnly: false
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
   },
   metadata: {
     knowledgeCutoff: "Oct 01, 2023"
@@ -308,7 +341,7 @@ export const openaiModels: ModelInfo[] = [{
   contextWindow: 128000,
   maxOutputTokens: 16384,
   tier: 'flagship',
-  capabilities: new Set(['chat', 'streaming', 'tools', 'structured', 'json', 'vision', 'files', 'toolsStrict']),
+  capabilities: new Set(['chat', 'streaming', 'tools', 'structured', 'json', 'vision', 'files', 'toolsStrict', 'zdr']),
   supportedParameters: new Set(['maxTokens', 'serviceTier', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'temperature', 'topP', 'frequencyPenalty', 'presencePenalty', 'stop', 'seed', 'logitBias', 'logProbabilities']),
   pricing: {
     text: {
@@ -326,6 +359,10 @@ export const openaiModels: ModelInfo[] = [{
       responsesOnly: false
     }
   },
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
+  },
   metadata: {
     knowledgeCutoff: "Oct 01, 2023"
   }
@@ -336,7 +373,7 @@ export const openaiModels: ModelInfo[] = [{
   contextWindow: 128000,
   maxOutputTokens: 16384,
   tier: 'efficient',
-  capabilities: new Set(['chat', 'streaming', 'tools', 'structured', 'json', 'vision', 'files', 'toolsStrict']),
+  capabilities: new Set(['chat', 'streaming', 'tools', 'structured', 'json', 'vision', 'files', 'toolsStrict', 'zdr']),
   supportedParameters: new Set(['maxTokens', 'serviceTier', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'temperature', 'topP', 'frequencyPenalty', 'presencePenalty', 'stop', 'seed', 'logitBias', 'logProbabilities']),
   pricing: {
     text: {
@@ -388,6 +425,10 @@ export const openaiModels: ModelInfo[] = [{
       reasoningSummaries: []
     }
   },
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
+  },
   metadata: {
     knowledgeCutoff: "Oct 01, 2023"
   }
@@ -398,7 +439,7 @@ export const openaiModels: ModelInfo[] = [{
   contextWindow: 128000,
   maxOutputTokens: 16384,
   tier: 'efficient',
-  capabilities: new Set(['chat', 'streaming', 'tools', 'structured', 'json', 'vision', 'files', 'toolsStrict']),
+  capabilities: new Set(['chat', 'streaming', 'tools', 'structured', 'json', 'vision', 'files', 'toolsStrict', 'zdr']),
   supportedParameters: new Set(['maxTokens', 'serviceTier', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'temperature', 'topP', 'frequencyPenalty', 'presencePenalty', 'stop', 'seed', 'logitBias', 'logProbabilities']),
   pricing: {
     text: {
@@ -416,6 +457,10 @@ export const openaiModels: ModelInfo[] = [{
       responsesOnly: false
     }
   },
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
+  },
   metadata: {
     knowledgeCutoff: "Oct 01, 2023"
   }
@@ -426,7 +471,7 @@ export const openaiModels: ModelInfo[] = [{
   contextWindow: 16000,
   maxOutputTokens: 2000,
   tier: 'efficient',
-  capabilities: new Set(['hearing']),
+  capabilities: new Set(['hearing', 'zdr']),
   supportedParameters: new Set(['transcribeStream', 'transcribePrompt']),
   pricing: {
     audio: {
@@ -448,6 +493,10 @@ export const openaiModels: ModelInfo[] = [{
       transcriptionChunking: true
     }
   },
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
+  },
   metadata: {
     knowledgeCutoff: "Jun 01, 2024"
   }
@@ -458,7 +507,7 @@ export const openaiModels: ModelInfo[] = [{
   contextWindow: 16000,
   maxOutputTokens: 2000,
   tier: 'efficient',
-  capabilities: new Set(['hearing']),
+  capabilities: new Set(['hearing', 'zdr']),
   supportedParameters: new Set(['transcribeStream', 'transcribePrompt']),
   pricing: {
     audio: {
@@ -475,6 +524,10 @@ export const openaiModels: ModelInfo[] = [{
       responsesOnly: false
     }
   },
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
+  },
   metadata: {
     knowledgeCutoff: "Jun 01, 2024"
   }
@@ -485,7 +538,7 @@ export const openaiModels: ModelInfo[] = [{
   contextWindow: 16000,
   maxOutputTokens: 2000,
   tier: 'efficient',
-  capabilities: new Set(['hearing']),
+  capabilities: new Set(['hearing', 'zdr']),
   supportedParameters: new Set(['transcribeStream', 'transcribePrompt']),
   pricing: {
     audio: {
@@ -502,6 +555,10 @@ export const openaiModels: ModelInfo[] = [{
       responsesOnly: false
     }
   },
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
+  },
   metadata: {
     knowledgeCutoff: "Jun 01, 2024"
   }
@@ -511,7 +568,7 @@ export const openaiModels: ModelInfo[] = [{
   name: 'GPT-4o mini TTS',
   contextWindow: 0,
   tier: 'efficient',
-  capabilities: new Set(['audio']),
+  capabilities: new Set(['audio', 'zdr']),
   supportedParameters: new Set(['speechInstructions']),
   pricing: {
     text: {
@@ -529,6 +586,10 @@ export const openaiModels: ModelInfo[] = [{
     openai: {
       responsesOnly: false
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
   },
   metadata: {}
 }, {
@@ -537,7 +598,7 @@ export const openaiModels: ModelInfo[] = [{
   name: 'GPT-4o mini TTS',
   contextWindow: 0,
   tier: 'efficient',
-  capabilities: new Set(['audio']),
+  capabilities: new Set(['audio', 'zdr']),
   supportedParameters: new Set(['speechInstructions']),
   pricing: {
     text: {
@@ -555,6 +616,10 @@ export const openaiModels: ModelInfo[] = [{
     openai: {
       responsesOnly: false
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
   },
   metadata: {}
 }, {
@@ -563,7 +628,7 @@ export const openaiModels: ModelInfo[] = [{
   name: 'GPT-4o mini TTS',
   contextWindow: 0,
   tier: 'efficient',
-  capabilities: new Set(['audio']),
+  capabilities: new Set(['audio', 'zdr']),
   supportedParameters: new Set(['speechInstructions']),
   pricing: {
     text: {
@@ -581,6 +646,10 @@ export const openaiModels: ModelInfo[] = [{
     openai: {
       responsesOnly: false
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
   },
   metadata: {}
 }, {
@@ -590,7 +659,7 @@ export const openaiModels: ModelInfo[] = [{
   contextWindow: 16000,
   maxOutputTokens: 2000,
   tier: 'flagship',
-  capabilities: new Set(['hearing']),
+  capabilities: new Set(['hearing', 'zdr']),
   supportedParameters: new Set(['transcribeStream', 'transcribePrompt']),
   pricing: {
     audio: {
@@ -612,6 +681,10 @@ export const openaiModels: ModelInfo[] = [{
       transcriptionChunking: true
     }
   },
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
+  },
   metadata: {
     knowledgeCutoff: "Jun 01, 2024"
   }
@@ -622,7 +695,7 @@ export const openaiModels: ModelInfo[] = [{
   contextWindow: 16000,
   maxOutputTokens: 2000,
   tier: 'flagship',
-  capabilities: new Set(['hearing']),
+  capabilities: new Set(['hearing', 'zdr']),
   supportedParameters: new Set(['transcribeStream']),
   pricing: {
     audio: {
@@ -645,6 +718,10 @@ export const openaiModels: ModelInfo[] = [{
       transcriptionChunking: true
     }
   },
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
+  },
   metadata: {
     knowledgeCutoff: "Jun 01, 2024"
   }
@@ -655,7 +732,7 @@ export const openaiModels: ModelInfo[] = [{
   contextWindow: 400000,
   maxOutputTokens: 128000,
   tier: 'flagship',
-  capabilities: new Set(['chat', 'streaming', 'tools', 'structured', 'json', 'vision', 'files', 'reasoning', 'toolsStrict']),
+  capabilities: new Set(['chat', 'streaming', 'tools', 'structured', 'json', 'vision', 'files', 'reasoning', 'toolsStrict', 'zdr']),
   supportedParameters: new Set(['maxTokens', 'serviceTier', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason', 'verbosity', 'seed']),
   pricing: {
     text: {
@@ -697,6 +774,10 @@ export const openaiModels: ModelInfo[] = [{
         "detailed"
       ]
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
   },
   metadata: {
     knowledgeCutoff: "Sep 30, 2024"
@@ -708,7 +789,7 @@ export const openaiModels: ModelInfo[] = [{
   contextWindow: 400000,
   maxOutputTokens: 128000,
   tier: 'flagship',
-  capabilities: new Set(['chat', 'streaming', 'tools', 'structured', 'json', 'vision', 'files', 'reasoning', 'toolsStrict']),
+  capabilities: new Set(['chat', 'streaming', 'tools', 'structured', 'json', 'vision', 'files', 'reasoning', 'toolsStrict', 'zdr']),
   supportedParameters: new Set(['maxTokens', 'serviceTier', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason', 'verbosity']),
   pricing: {
     text: {
@@ -727,6 +808,10 @@ export const openaiModels: ModelInfo[] = [{
       responsesOnly: false
     }
   },
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
+  },
   metadata: {
     knowledgeCutoff: "Sep 30, 2024"
   }
@@ -737,7 +822,7 @@ export const openaiModels: ModelInfo[] = [{
   contextWindow: 400000,
   maxOutputTokens: 128000,
   tier: 'efficient',
-  capabilities: new Set(['chat', 'streaming', 'tools', 'structured', 'json', 'vision', 'files', 'reasoning', 'toolsStrict']),
+  capabilities: new Set(['chat', 'streaming', 'tools', 'structured', 'json', 'vision', 'files', 'reasoning', 'toolsStrict', 'zdr']),
   supportedParameters: new Set(['maxTokens', 'serviceTier', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason', 'verbosity', 'seed']),
   pricing: {
     text: {
@@ -779,6 +864,10 @@ export const openaiModels: ModelInfo[] = [{
         "detailed"
       ]
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
   },
   metadata: {
     knowledgeCutoff: "May 31, 2024"
@@ -790,7 +879,7 @@ export const openaiModels: ModelInfo[] = [{
   contextWindow: 400000,
   maxOutputTokens: 128000,
   tier: 'efficient',
-  capabilities: new Set(['chat', 'streaming', 'tools', 'structured', 'json', 'vision', 'files', 'reasoning', 'toolsStrict']),
+  capabilities: new Set(['chat', 'streaming', 'tools', 'structured', 'json', 'vision', 'files', 'reasoning', 'toolsStrict', 'zdr']),
   supportedParameters: new Set(['maxTokens', 'serviceTier', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason', 'verbosity']),
   pricing: {
     text: {
@@ -809,6 +898,10 @@ export const openaiModels: ModelInfo[] = [{
       responsesOnly: false
     }
   },
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
+  },
   metadata: {
     knowledgeCutoff: "May 31, 2024"
   }
@@ -819,7 +912,7 @@ export const openaiModels: ModelInfo[] = [{
   contextWindow: 400000,
   maxOutputTokens: 128000,
   tier: 'flagship',
-  capabilities: new Set(['chat', 'streaming', 'tools', 'structured', 'json', 'vision', 'files', 'reasoning', 'toolsStrict']),
+  capabilities: new Set(['chat', 'streaming', 'tools', 'structured', 'json', 'vision', 'files', 'reasoning', 'toolsStrict', 'zdr']),
   supportedParameters: new Set(['maxTokens', 'serviceTier', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason', 'verbosity', 'seed']),
   pricing: {
     text: {
@@ -862,6 +955,10 @@ export const openaiModels: ModelInfo[] = [{
       ]
     }
   },
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
+  },
   metadata: {
     knowledgeCutoff: "May 31, 2024"
   }
@@ -872,7 +969,7 @@ export const openaiModels: ModelInfo[] = [{
   contextWindow: 400000,
   maxOutputTokens: 128000,
   tier: 'flagship',
-  capabilities: new Set(['chat', 'streaming', 'tools', 'structured', 'json', 'vision', 'files', 'reasoning', 'toolsStrict']),
+  capabilities: new Set(['chat', 'streaming', 'tools', 'structured', 'json', 'vision', 'files', 'reasoning', 'toolsStrict', 'zdr']),
   supportedParameters: new Set(['maxTokens', 'serviceTier', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason', 'verbosity']),
   pricing: {
     text: {
@@ -891,6 +988,10 @@ export const openaiModels: ModelInfo[] = [{
       responsesOnly: false
     }
   },
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
+  },
   metadata: {
     knowledgeCutoff: "May 31, 2024"
   }
@@ -901,7 +1002,7 @@ export const openaiModels: ModelInfo[] = [{
   contextWindow: 400000,
   maxOutputTokens: 272000,
   tier: 'flagship',
-  capabilities: new Set(['chat', 'streaming', 'tools', 'structured', 'json', 'vision', 'files', 'reasoning', 'toolsStrict']),
+  capabilities: new Set(['chat', 'streaming', 'tools', 'structured', 'json', 'vision', 'files', 'reasoning', 'toolsStrict', 'zdr']),
   supportedParameters: new Set(['maxTokens', 'serviceTier', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason', 'verbosity']),
   pricing: {
     text: {
@@ -941,6 +1042,10 @@ export const openaiModels: ModelInfo[] = [{
       ]
     }
   },
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
+  },
   metadata: {
     knowledgeCutoff: "Sep 30, 2024"
   }
@@ -951,7 +1056,7 @@ export const openaiModels: ModelInfo[] = [{
   contextWindow: 400000,
   maxOutputTokens: 272000,
   tier: 'flagship',
-  capabilities: new Set(['chat', 'streaming', 'tools', 'structured', 'json', 'vision', 'files', 'reasoning', 'toolsStrict']),
+  capabilities: new Set(['chat', 'streaming', 'tools', 'structured', 'json', 'vision', 'files', 'reasoning', 'toolsStrict', 'zdr']),
   supportedParameters: new Set(['maxTokens', 'serviceTier', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason', 'verbosity']),
   pricing: {
     text: {
@@ -968,6 +1073,10 @@ export const openaiModels: ModelInfo[] = [{
       responsesOnly: true
     }
   },
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
+  },
   metadata: {
     knowledgeCutoff: "Sep 30, 2024"
   }
@@ -978,7 +1087,7 @@ export const openaiModels: ModelInfo[] = [{
   contextWindow: 400000,
   maxOutputTokens: 128000,
   tier: 'flagship',
-  capabilities: new Set(['chat', 'streaming', 'tools', 'structured', 'json', 'vision', 'files', 'reasoning', 'toolsStrict']),
+  capabilities: new Set(['chat', 'streaming', 'tools', 'structured', 'json', 'vision', 'files', 'reasoning', 'toolsStrict', 'zdr']),
   supportedParameters: new Set(['maxTokens', 'serviceTier', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason', 'verbosity', 'temperature', 'topP', 'frequencyPenalty', 'presencePenalty', 'logProbabilities', 'seed']),
   pricing: {
     text: {
@@ -1027,6 +1136,10 @@ export const openaiModels: ModelInfo[] = [{
       ]
     }
   },
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
+  },
   metadata: {
     knowledgeCutoff: "Sep 30, 2024"
   }
@@ -1037,7 +1150,7 @@ export const openaiModels: ModelInfo[] = [{
   contextWindow: 400000,
   maxOutputTokens: 128000,
   tier: 'flagship',
-  capabilities: new Set(['chat', 'streaming', 'tools', 'structured', 'json', 'vision', 'files', 'reasoning', 'toolsStrict']),
+  capabilities: new Set(['chat', 'streaming', 'tools', 'structured', 'json', 'vision', 'files', 'reasoning', 'toolsStrict', 'zdr']),
   supportedParameters: new Set(['maxTokens', 'serviceTier', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason', 'verbosity']),
   pricing: {
     text: {
@@ -1056,6 +1169,10 @@ export const openaiModels: ModelInfo[] = [{
       responsesOnly: false
     }
   },
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
+  },
   metadata: {
     knowledgeCutoff: "Sep 30, 2024"
   }
@@ -1066,7 +1183,7 @@ export const openaiModels: ModelInfo[] = [{
   contextWindow: 400000,
   maxOutputTokens: 128000,
   tier: 'flagship',
-  capabilities: new Set(['chat', 'streaming', 'tools', 'structured', 'json', 'vision', 'files', 'reasoning', 'toolsStrict']),
+  capabilities: new Set(['chat', 'streaming', 'tools', 'structured', 'json', 'vision', 'files', 'reasoning', 'toolsStrict', 'zdr']),
   supportedParameters: new Set(['maxTokens', 'serviceTier', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason', 'verbosity', 'temperature', 'topP', 'frequencyPenalty', 'presencePenalty', 'logProbabilities', 'seed']),
   pricing: {
     text: {
@@ -1114,6 +1231,10 @@ export const openaiModels: ModelInfo[] = [{
       ]
     }
   },
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
+  },
   metadata: {
     knowledgeCutoff: "Aug 31, 2025"
   }
@@ -1124,7 +1245,7 @@ export const openaiModels: ModelInfo[] = [{
   contextWindow: 400000,
   maxOutputTokens: 128000,
   tier: 'flagship',
-  capabilities: new Set(['chat', 'streaming', 'tools', 'structured', 'json', 'vision', 'files', 'reasoning', 'toolsStrict']),
+  capabilities: new Set(['chat', 'streaming', 'tools', 'structured', 'json', 'vision', 'files', 'reasoning', 'toolsStrict', 'zdr']),
   supportedParameters: new Set(['maxTokens', 'serviceTier', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason', 'verbosity']),
   pricing: {
     text: {
@@ -1142,6 +1263,10 @@ export const openaiModels: ModelInfo[] = [{
       responsesOnly: false
     }
   },
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
+  },
   metadata: {
     knowledgeCutoff: "Aug 31, 2025"
   }
@@ -1152,7 +1277,7 @@ export const openaiModels: ModelInfo[] = [{
   contextWindow: 400000,
   maxOutputTokens: 128000,
   tier: 'flagship',
-  capabilities: new Set(['chat', 'streaming', 'tools', 'vision', 'reasoning', 'toolsStrict', 'structured']),
+  capabilities: new Set(['chat', 'streaming', 'tools', 'vision', 'reasoning', 'toolsStrict', 'zdr', 'structured']),
   supportedParameters: new Set(['maxTokens', 'serviceTier', 'tools', 'toolChoice', 'reason', 'verbosity']),
   pricing: {
     text: {
@@ -1191,6 +1316,10 @@ export const openaiModels: ModelInfo[] = [{
       ]
     }
   },
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
+  },
   metadata: {
     knowledgeCutoff: "Aug 31, 2025"
   }
@@ -1201,7 +1330,7 @@ export const openaiModels: ModelInfo[] = [{
   contextWindow: 400000,
   maxOutputTokens: 128000,
   tier: 'flagship',
-  capabilities: new Set(['chat', 'streaming', 'tools', 'vision', 'reasoning', 'toolsStrict']),
+  capabilities: new Set(['chat', 'streaming', 'tools', 'vision', 'reasoning', 'toolsStrict', 'zdr']),
   supportedParameters: new Set(['maxTokens', 'serviceTier', 'tools', 'toolChoice', 'reason', 'verbosity']),
   pricing: {
     text: {
@@ -1217,6 +1346,10 @@ export const openaiModels: ModelInfo[] = [{
       responsesOnly: true
     }
   },
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
+  },
   metadata: {
     knowledgeCutoff: "Aug 31, 2025"
   }
@@ -1227,7 +1360,7 @@ export const openaiModels: ModelInfo[] = [{
   contextWindow: 400000,
   maxOutputTokens: 128000,
   tier: 'flagship',
-  capabilities: new Set(['chat', 'streaming', 'tools', 'structured', 'json', 'vision', 'reasoning', 'toolsStrict']),
+  capabilities: new Set(['chat', 'streaming', 'tools', 'structured', 'json', 'vision', 'reasoning', 'toolsStrict', 'zdr']),
   supportedParameters: new Set(['maxTokens', 'serviceTier', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason', 'verbosity', 'temperature', 'topP', 'logProbabilities']),
   pricing: {
     text: {
@@ -1270,6 +1403,10 @@ export const openaiModels: ModelInfo[] = [{
       ]
     }
   },
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
+  },
   metadata: {
     knowledgeCutoff: "Aug 31, 2025"
   }
@@ -1280,7 +1417,7 @@ export const openaiModels: ModelInfo[] = [{
   contextWindow: 1050000,
   maxOutputTokens: 128000,
   tier: 'flagship',
-  capabilities: new Set(['chat', 'streaming', 'tools', 'structured', 'json', 'vision', 'files', 'reasoning', 'toolsStrict']),
+  capabilities: new Set(['chat', 'streaming', 'tools', 'structured', 'json', 'vision', 'files', 'reasoning', 'toolsStrict', 'zdr']),
   supportedParameters: new Set(['maxTokens', 'serviceTier', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason', 'verbosity', 'temperature', 'topP', 'frequencyPenalty', 'presencePenalty', 'logProbabilities', 'seed']),
   pricing: {
     text: {
@@ -1328,6 +1465,10 @@ export const openaiModels: ModelInfo[] = [{
         "detailed"
       ]
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
   },
   metadata: {
     knowledgeCutoff: "Aug 31, 2025"
@@ -1339,7 +1480,7 @@ export const openaiModels: ModelInfo[] = [{
   contextWindow: 1050000,
   maxOutputTokens: 128000,
   tier: 'flagship',
-  capabilities: new Set(['chat', 'streaming', 'tools', 'structured', 'json', 'vision', 'files', 'reasoning', 'toolsStrict']),
+  capabilities: new Set(['chat', 'streaming', 'tools', 'structured', 'json', 'vision', 'files', 'reasoning', 'toolsStrict', 'zdr']),
   supportedParameters: new Set(['maxTokens', 'serviceTier', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason', 'verbosity']),
   pricing: {
     text: {
@@ -1357,6 +1498,10 @@ export const openaiModels: ModelInfo[] = [{
       responsesOnly: false
     }
   },
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
+  },
   metadata: {
     knowledgeCutoff: "Aug 31, 2025"
   }
@@ -1367,7 +1512,7 @@ export const openaiModels: ModelInfo[] = [{
   contextWindow: 400000,
   maxOutputTokens: 128000,
   tier: 'efficient',
-  capabilities: new Set(['chat', 'streaming', 'tools', 'structured', 'json', 'vision', 'files', 'reasoning', 'toolsStrict']),
+  capabilities: new Set(['chat', 'streaming', 'tools', 'structured', 'json', 'vision', 'files', 'reasoning', 'toolsStrict', 'zdr']),
   supportedParameters: new Set(['maxTokens', 'serviceTier', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason', 'verbosity', 'temperature', 'topP', 'frequencyPenalty', 'presencePenalty', 'logProbabilities', 'seed']),
   pricing: {
     text: {
@@ -1416,6 +1561,10 @@ export const openaiModels: ModelInfo[] = [{
       ]
     }
   },
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
+  },
   metadata: {
     knowledgeCutoff: "Aug 31, 2025"
   }
@@ -1426,7 +1575,7 @@ export const openaiModels: ModelInfo[] = [{
   contextWindow: 400000,
   maxOutputTokens: 128000,
   tier: 'efficient',
-  capabilities: new Set(['chat', 'streaming', 'tools', 'structured', 'json', 'vision', 'files', 'reasoning', 'toolsStrict']),
+  capabilities: new Set(['chat', 'streaming', 'tools', 'structured', 'json', 'vision', 'files', 'reasoning', 'toolsStrict', 'zdr']),
   supportedParameters: new Set(['maxTokens', 'serviceTier', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason', 'verbosity']),
   pricing: {
     text: {
@@ -1444,6 +1593,10 @@ export const openaiModels: ModelInfo[] = [{
       responsesOnly: false
     }
   },
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
+  },
   metadata: {
     knowledgeCutoff: "Aug 31, 2025"
   }
@@ -1454,7 +1607,7 @@ export const openaiModels: ModelInfo[] = [{
   contextWindow: 400000,
   maxOutputTokens: 128000,
   tier: 'flagship',
-  capabilities: new Set(['chat', 'streaming', 'tools', 'structured', 'json', 'vision', 'files', 'reasoning', 'toolsStrict']),
+  capabilities: new Set(['chat', 'streaming', 'tools', 'structured', 'json', 'vision', 'files', 'reasoning', 'toolsStrict', 'zdr']),
   supportedParameters: new Set(['maxTokens', 'serviceTier', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason', 'verbosity', 'temperature', 'topP', 'frequencyPenalty', 'presencePenalty', 'logProbabilities', 'seed']),
   pricing: {
     text: {
@@ -1525,6 +1678,10 @@ export const openaiModels: ModelInfo[] = [{
       ]
     }
   },
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
+  },
   metadata: {
     knowledgeCutoff: "Aug 31, 2025"
   }
@@ -1535,7 +1692,7 @@ export const openaiModels: ModelInfo[] = [{
   contextWindow: 400000,
   maxOutputTokens: 128000,
   tier: 'flagship',
-  capabilities: new Set(['chat', 'streaming', 'tools', 'structured', 'json', 'vision', 'files', 'reasoning', 'toolsStrict']),
+  capabilities: new Set(['chat', 'streaming', 'tools', 'structured', 'json', 'vision', 'files', 'reasoning', 'toolsStrict', 'zdr']),
   supportedParameters: new Set(['maxTokens', 'serviceTier', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason', 'verbosity']),
   pricing: {
     text: {
@@ -1554,6 +1711,10 @@ export const openaiModels: ModelInfo[] = [{
       responsesOnly: false
     }
   },
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
+  },
   metadata: {
     knowledgeCutoff: "Aug 31, 2025"
   }
@@ -1564,7 +1725,7 @@ export const openaiModels: ModelInfo[] = [{
   contextWindow: 1050000,
   maxOutputTokens: 128000,
   tier: 'flagship',
-  capabilities: new Set(['chat', 'streaming', 'tools', 'vision', 'reasoning', 'toolsStrict', 'structured']),
+  capabilities: new Set(['chat', 'streaming', 'tools', 'vision', 'reasoning', 'toolsStrict', 'zdr', 'structured']),
   supportedParameters: new Set(['maxTokens', 'serviceTier', 'tools', 'toolChoice', 'reason', 'verbosity']),
   pricing: {
     text: {
@@ -1604,6 +1765,10 @@ export const openaiModels: ModelInfo[] = [{
       ]
     }
   },
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
+  },
   metadata: {
     knowledgeCutoff: "Aug 31, 2025"
   }
@@ -1614,7 +1779,7 @@ export const openaiModels: ModelInfo[] = [{
   contextWindow: 1050000,
   maxOutputTokens: 128000,
   tier: 'flagship',
-  capabilities: new Set(['chat', 'streaming', 'tools', 'vision', 'reasoning', 'toolsStrict']),
+  capabilities: new Set(['chat', 'streaming', 'tools', 'vision', 'reasoning', 'toolsStrict', 'zdr']),
   supportedParameters: new Set(['maxTokens', 'serviceTier', 'tools', 'toolChoice', 'reason', 'verbosity']),
   pricing: {
     text: {
@@ -1631,6 +1796,10 @@ export const openaiModels: ModelInfo[] = [{
       responsesOnly: true
     }
   },
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
+  },
   metadata: {
     knowledgeCutoff: "Aug 31, 2025"
   }
@@ -1641,7 +1810,7 @@ export const openaiModels: ModelInfo[] = [{
   contextWindow: 1050000,
   maxOutputTokens: 128000,
   tier: 'flagship',
-  capabilities: new Set(['chat', 'streaming', 'tools', 'structured', 'json', 'vision', 'files', 'reasoning', 'toolsStrict']),
+  capabilities: new Set(['chat', 'streaming', 'tools', 'structured', 'json', 'vision', 'files', 'reasoning', 'toolsStrict', 'zdr']),
   supportedParameters: new Set(['maxTokens', 'serviceTier', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason', 'verbosity', 'temperature', 'topP', 'frequencyPenalty', 'presencePenalty', 'logProbabilities', 'seed']),
   pricing: {
     text: {
@@ -1690,6 +1859,10 @@ export const openaiModels: ModelInfo[] = [{
       ]
     }
   },
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
+  },
   metadata: {
     knowledgeCutoff: "Dec 01, 2025"
   }
@@ -1700,7 +1873,7 @@ export const openaiModels: ModelInfo[] = [{
   contextWindow: 1050000,
   maxOutputTokens: 128000,
   tier: 'flagship',
-  capabilities: new Set(['chat', 'streaming', 'tools', 'structured', 'json', 'vision', 'files', 'reasoning', 'toolsStrict']),
+  capabilities: new Set(['chat', 'streaming', 'tools', 'structured', 'json', 'vision', 'files', 'reasoning', 'toolsStrict', 'zdr']),
   supportedParameters: new Set(['maxTokens', 'serviceTier', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason', 'verbosity']),
   pricing: {
     text: {
@@ -1718,6 +1891,10 @@ export const openaiModels: ModelInfo[] = [{
       responsesOnly: false
     }
   },
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
+  },
   metadata: {
     knowledgeCutoff: "Dec 01, 2025"
   }
@@ -1728,7 +1905,7 @@ export const openaiModels: ModelInfo[] = [{
   contextWindow: 1050000,
   maxOutputTokens: 128000,
   tier: 'flagship',
-  capabilities: new Set(['chat', 'tools', 'structured', 'json', 'vision', 'reasoning', 'toolsStrict']),
+  capabilities: new Set(['chat', 'tools', 'structured', 'json', 'vision', 'reasoning', 'toolsStrict', 'zdr']),
   supportedParameters: new Set(['maxTokens', 'serviceTier', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason', 'verbosity']),
   pricing: {
     text: {
@@ -1768,6 +1945,10 @@ export const openaiModels: ModelInfo[] = [{
       ]
     }
   },
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
+  },
   metadata: {
     knowledgeCutoff: "Dec 01, 2025"
   }
@@ -1778,7 +1959,7 @@ export const openaiModels: ModelInfo[] = [{
   contextWindow: 1050000,
   maxOutputTokens: 128000,
   tier: 'flagship',
-  capabilities: new Set(['chat', 'tools', 'structured', 'json', 'vision', 'reasoning', 'toolsStrict']),
+  capabilities: new Set(['chat', 'tools', 'structured', 'json', 'vision', 'reasoning', 'toolsStrict', 'zdr']),
   supportedParameters: new Set(['maxTokens', 'serviceTier', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason', 'verbosity']),
   pricing: {
     text: {
@@ -1795,6 +1976,10 @@ export const openaiModels: ModelInfo[] = [{
       responsesOnly: true
     }
   },
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
+  },
   metadata: {
     knowledgeCutoff: "Dec 01, 2025"
   }
@@ -1805,7 +1990,7 @@ export const openaiModels: ModelInfo[] = [{
   contextWindow: 1050000,
   maxOutputTokens: 128000,
   tier: 'flagship',
-  capabilities: new Set(['chat', 'streaming', 'tools', 'structured', 'json', 'vision', 'reasoning', 'toolsStrict', 'files']),
+  capabilities: new Set(['chat', 'streaming', 'tools', 'structured', 'json', 'vision', 'reasoning', 'toolsStrict', 'zdr', 'files']),
   supportedParameters: new Set(['maxTokens', 'serviceTier', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason', 'verbosity', 'temperature', 'topP', 'frequencyPenalty', 'presencePenalty', 'logProbabilities', 'seed']),
   pricing: {
     text: {
@@ -1883,6 +2068,10 @@ export const openaiModels: ModelInfo[] = [{
       ]
     }
   },
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
+  },
   metadata: {
     knowledgeCutoff: "Feb 16, 2026"
   }
@@ -1893,7 +2082,7 @@ export const openaiModels: ModelInfo[] = [{
   contextWindow: 1050000,
   maxOutputTokens: 128000,
   tier: 'flagship',
-  capabilities: new Set(['chat', 'streaming', 'tools', 'structured', 'json', 'vision', 'reasoning', 'toolsStrict', 'files']),
+  capabilities: new Set(['chat', 'streaming', 'tools', 'structured', 'json', 'vision', 'reasoning', 'toolsStrict', 'zdr', 'files']),
   supportedParameters: new Set(['maxTokens', 'serviceTier', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason', 'verbosity', 'temperature', 'topP', 'frequencyPenalty', 'presencePenalty', 'logProbabilities', 'seed']),
   pricing: {
     text: {
@@ -1950,6 +2139,10 @@ export const openaiModels: ModelInfo[] = [{
       ]
     }
   },
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
+  },
   metadata: {
     knowledgeCutoff: "Feb 16, 2026"
   }
@@ -1960,7 +2153,7 @@ export const openaiModels: ModelInfo[] = [{
   contextWindow: 1050000,
   maxOutputTokens: 128000,
   tier: 'flagship',
-  capabilities: new Set(['chat', 'streaming', 'tools', 'structured', 'json', 'vision', 'reasoning', 'toolsStrict', 'files']),
+  capabilities: new Set(['chat', 'streaming', 'tools', 'structured', 'json', 'vision', 'reasoning', 'toolsStrict', 'zdr', 'files']),
   supportedParameters: new Set(['maxTokens', 'serviceTier', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason', 'verbosity', 'temperature', 'topP', 'frequencyPenalty', 'presencePenalty', 'logProbabilities', 'seed']),
   pricing: {
     text: {
@@ -2017,6 +2210,10 @@ export const openaiModels: ModelInfo[] = [{
       ]
     }
   },
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
+  },
   metadata: {
     knowledgeCutoff: "Feb 16, 2026"
   }
@@ -2027,7 +2224,7 @@ export const openaiModels: ModelInfo[] = [{
   contextWindow: 1050000,
   maxOutputTokens: 128000,
   tier: 'flagship',
-  capabilities: new Set(['chat', 'streaming', 'tools', 'structured', 'json', 'vision', 'reasoning', 'toolsStrict', 'files']),
+  capabilities: new Set(['chat', 'streaming', 'tools', 'structured', 'json', 'vision', 'reasoning', 'toolsStrict', 'zdr', 'files']),
   supportedParameters: new Set(['maxTokens', 'serviceTier', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason', 'verbosity', 'seed']),
   pricing: {
     text: {
@@ -2078,6 +2275,10 @@ export const openaiModels: ModelInfo[] = [{
       ]
     }
   },
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
+  },
   metadata: {
     knowledgeCutoff: "Apr 30, 2026"
   }
@@ -2088,7 +2289,7 @@ export const openaiModels: ModelInfo[] = [{
   contextWindow: 1050000,
   maxOutputTokens: 128000,
   tier: 'flagship',
-  capabilities: new Set(['chat', 'streaming', 'tools', 'structured', 'json', 'vision', 'reasoning', 'decision', 'toolsStrict', 'files']),
+  capabilities: new Set(['chat', 'streaming', 'tools', 'structured', 'json', 'vision', 'reasoning', 'decision', 'toolsStrict', 'zdr', 'files']),
   supportedParameters: new Set(['maxTokens', 'serviceTier', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason', 'verbosity', 'temperature', 'topP', 'logProbabilities', 'seed']),
   pricing: {
     text: {
@@ -2164,6 +2365,10 @@ export const openaiModels: ModelInfo[] = [{
       ]
     }
   },
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
+  },
   metadata: {
     knowledgeCutoff: "May 18, 2026"
   }
@@ -2174,7 +2379,7 @@ export const openaiModels: ModelInfo[] = [{
   contextWindow: 1050000,
   maxOutputTokens: 128000,
   tier: 'flagship',
-  capabilities: new Set(['chat', 'streaming', 'tools', 'structured', 'json', 'vision', 'reasoning', 'toolsStrict', 'files']),
+  capabilities: new Set(['chat', 'streaming', 'tools', 'structured', 'json', 'vision', 'reasoning', 'toolsStrict', 'zdr', 'files']),
   supportedParameters: new Set(['maxTokens', 'serviceTier', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason', 'verbosity', 'temperature', 'topP', 'frequencyPenalty', 'presencePenalty', 'logProbabilities', 'seed']),
   pricing: {
     text: {
@@ -2232,6 +2437,10 @@ export const openaiModels: ModelInfo[] = [{
       ]
     }
   },
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
+  },
   metadata: {
     knowledgeCutoff: "Apr 20, 2026"
   }
@@ -2242,7 +2451,7 @@ export const openaiModels: ModelInfo[] = [{
   contextWindow: 1050000,
   maxOutputTokens: 128000,
   tier: 'flagship',
-  capabilities: new Set(['chat', 'streaming', 'tools', 'structured', 'json', 'vision', 'reasoning', 'toolsStrict', 'files']),
+  capabilities: new Set(['chat', 'streaming', 'tools', 'structured', 'json', 'vision', 'reasoning', 'toolsStrict', 'zdr', 'files']),
   supportedParameters: new Set(['maxTokens', 'serviceTier', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason', 'verbosity', 'seed']),
   pricing: {
     text: {
@@ -2293,6 +2502,10 @@ export const openaiModels: ModelInfo[] = [{
       ]
     }
   },
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
+  },
   metadata: {
     knowledgeCutoff: "Apr 30, 2026"
   }
@@ -2303,7 +2516,7 @@ export const openaiModels: ModelInfo[] = [{
   contextWindow: 1050000,
   maxOutputTokens: 128000,
   tier: 'flagship',
-  capabilities: new Set(['chat', 'streaming', 'tools', 'structured', 'json', 'vision', 'reasoning', 'toolsStrict', 'files']),
+  capabilities: new Set(['chat', 'streaming', 'tools', 'structured', 'json', 'vision', 'reasoning', 'toolsStrict', 'zdr', 'files']),
   supportedParameters: new Set(['maxTokens', 'serviceTier', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason', 'verbosity', 'temperature', 'topP', 'frequencyPenalty', 'presencePenalty', 'logProbabilities', 'seed']),
   pricing: {
     text: {
@@ -2361,6 +2574,10 @@ export const openaiModels: ModelInfo[] = [{
       ]
     }
   },
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
+  },
   metadata: {
     knowledgeCutoff: "Jun 01, 2026"
   }
@@ -2371,7 +2588,7 @@ export const openaiModels: ModelInfo[] = [{
   contextWindow: 1050000,
   maxOutputTokens: 128000,
   tier: 'flagship',
-  capabilities: new Set(['chat', 'streaming', 'tools', 'structured', 'json', 'vision', 'reasoning', 'toolsStrict', 'files']),
+  capabilities: new Set(['chat', 'streaming', 'tools', 'structured', 'json', 'vision', 'reasoning', 'toolsStrict', 'zdr', 'files']),
   supportedParameters: new Set(['maxTokens', 'serviceTier', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason', 'verbosity', 'seed']),
   pricing: {
     text: {
@@ -2421,6 +2638,10 @@ export const openaiModels: ModelInfo[] = [{
       ]
     }
   },
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
+  },
   metadata: {
     knowledgeCutoff: "May 18, 2026"
   }
@@ -2431,7 +2652,7 @@ export const openaiModels: ModelInfo[] = [{
   contextWindow: 1050000,
   maxOutputTokens: 128000,
   tier: 'flagship',
-  capabilities: new Set(['chat', 'streaming', 'tools', 'structured', 'json', 'vision', 'reasoning', 'toolsStrict', 'files']),
+  capabilities: new Set(['chat', 'streaming', 'tools', 'structured', 'json', 'vision', 'reasoning', 'toolsStrict', 'zdr', 'files']),
   supportedParameters: new Set(['maxTokens', 'serviceTier', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason', 'verbosity', 'seed']),
   pricing: {
     text: {
@@ -2481,6 +2702,10 @@ export const openaiModels: ModelInfo[] = [{
       ]
     }
   },
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
+  },
   metadata: {
     knowledgeCutoff: "Jun 01, 2026"
   }
@@ -2491,7 +2716,7 @@ export const openaiModels: ModelInfo[] = [{
   contextWindow: 128000,
   maxOutputTokens: 16384,
   tier: 'flagship',
-  capabilities: new Set(['chat', 'streaming', 'tools', 'hearing', 'audio', 'files', 'toolsStrict']),
+  capabilities: new Set(['chat', 'streaming', 'tools', 'hearing', 'audio', 'zdr', 'files', 'toolsStrict']),
   supportedParameters: new Set(['maxTokens', 'serviceTier', 'tools', 'toolChoice', 'temperature', 'topP', 'frequencyPenalty', 'presencePenalty', 'stop', 'seed', 'logitBias']),
   pricing: {
     text: {
@@ -2519,6 +2744,10 @@ export const openaiModels: ModelInfo[] = [{
       parallelToolCalls: true,
       cacheBreakpoints: false
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
   },
   metadata: {
     knowledgeCutoff: "Oct 01, 2023"
@@ -2530,7 +2759,7 @@ export const openaiModels: ModelInfo[] = [{
   contextWindow: 128000,
   maxOutputTokens: 16384,
   tier: 'flagship',
-  capabilities: new Set(['chat', 'streaming', 'tools', 'hearing', 'audio', 'files', 'toolsStrict']),
+  capabilities: new Set(['chat', 'streaming', 'tools', 'hearing', 'audio', 'zdr', 'files', 'toolsStrict']),
   supportedParameters: new Set(['maxTokens', 'serviceTier', 'tools', 'toolChoice', 'temperature', 'topP', 'frequencyPenalty', 'presencePenalty', 'stop', 'seed', 'logitBias']),
   pricing: {
     text: {
@@ -2557,6 +2786,10 @@ export const openaiModels: ModelInfo[] = [{
       parallelToolCalls: true,
       cacheBreakpoints: false
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
   },
   metadata: {
     knowledgeCutoff: "Sep 30, 2024"
@@ -2568,7 +2801,7 @@ export const openaiModels: ModelInfo[] = [{
   contextWindow: 128000,
   maxOutputTokens: 16384,
   tier: 'flagship',
-  capabilities: new Set(['chat', 'streaming', 'tools', 'hearing', 'audio']),
+  capabilities: new Set(['chat', 'streaming', 'tools', 'hearing', 'audio', 'zdr']),
   supportedParameters: new Set(['maxTokens', 'serviceTier', 'tools', 'toolChoice', 'temperature', 'topP', 'frequencyPenalty', 'presencePenalty', 'stop', 'seed', 'logitBias', 'logProbabilities']),
   pricing: {
     text: {
@@ -2589,6 +2822,10 @@ export const openaiModels: ModelInfo[] = [{
       responsesOnly: false
     }
   },
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
+  },
   metadata: {
     knowledgeCutoff: "Oct 01, 2023"
   }
@@ -2599,7 +2836,7 @@ export const openaiModels: ModelInfo[] = [{
   contextWindow: 128000,
   maxOutputTokens: 16384,
   tier: 'efficient',
-  capabilities: new Set(['chat', 'tools', 'hearing', 'audio', 'files', 'toolsStrict']),
+  capabilities: new Set(['chat', 'tools', 'hearing', 'audio', 'zdr', 'files', 'toolsStrict']),
   supportedParameters: new Set(['maxTokens', 'serviceTier', 'tools', 'toolChoice', 'temperature', 'topP', 'frequencyPenalty', 'presencePenalty', 'stop', 'seed', 'logitBias']),
   pricing: {
     text: {
@@ -2624,6 +2861,10 @@ export const openaiModels: ModelInfo[] = [{
       cacheBreakpoints: false
     }
   },
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
+  },
   metadata: {
     knowledgeCutoff: "Oct 01, 2023"
   }
@@ -2634,7 +2875,7 @@ export const openaiModels: ModelInfo[] = [{
   contextWindow: 128000,
   maxOutputTokens: 16384,
   tier: 'efficient',
-  capabilities: new Set(['chat', 'tools', 'hearing', 'audio']),
+  capabilities: new Set(['chat', 'tools', 'hearing', 'audio', 'zdr']),
   supportedParameters: new Set(['maxTokens', 'serviceTier', 'tools', 'toolChoice', 'temperature', 'topP', 'frequencyPenalty', 'presencePenalty', 'stop', 'seed', 'logitBias', 'logProbabilities']),
   pricing: {
     text: {
@@ -2651,6 +2892,10 @@ export const openaiModels: ModelInfo[] = [{
       responsesOnly: false
     }
   },
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
+  },
   metadata: {
     knowledgeCutoff: "Oct 01, 2023"
   }
@@ -2660,7 +2905,7 @@ export const openaiModels: ModelInfo[] = [{
   name: 'GPT Image 1 mini',
   contextWindow: 0,
   tier: 'efficient',
-  capabilities: new Set(['image']),
+  capabilities: new Set(['image', 'zdr']),
   supportedParameters: new Set(['imageBackground', 'imageMultiple', 'imageFormat', 'imageStream']),
   pricing: {
     text: {
@@ -2684,6 +2929,10 @@ export const openaiModels: ModelInfo[] = [{
       partialImages: true
     }
   },
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
+  },
   metadata: {}
 }, {
   id: 'gpt-image-1.5',
@@ -2691,7 +2940,7 @@ export const openaiModels: ModelInfo[] = [{
   name: 'GPT Image 1.5',
   contextWindow: 0,
   tier: 'flagship',
-  capabilities: new Set(['image']),
+  capabilities: new Set(['image', 'zdr']),
   supportedParameters: new Set(['imageBackground', 'imageMultiple', 'imageFormat', 'imageStream']),
   pricing: {
     text: {
@@ -2716,6 +2965,10 @@ export const openaiModels: ModelInfo[] = [{
       partialImages: true
     }
   },
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
+  },
   metadata: {}
 }, {
   id: 'gpt-image-2',
@@ -2723,7 +2976,7 @@ export const openaiModels: ModelInfo[] = [{
   name: 'GPT-Image-2',
   contextWindow: 0,
   tier: 'flagship',
-  capabilities: new Set(['image']),
+  capabilities: new Set(['image', 'zdr']),
   supportedParameters: new Set(['imageBackground', 'imageMultiple', 'imageFormat', 'imageStream']),
   pricing: {},
   retiresAt: '2027-02-10',
@@ -2738,6 +2991,10 @@ export const openaiModels: ModelInfo[] = [{
       partialImages: false
     }
   },
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
+  },
   metadata: {}
 }, {
   id: 'gpt-image-2-2026-04-21',
@@ -2745,7 +3002,7 @@ export const openaiModels: ModelInfo[] = [{
   name: 'GPT-Image-2',
   contextWindow: 0,
   tier: 'flagship',
-  capabilities: new Set(['image']),
+  capabilities: new Set(['image', 'zdr']),
   supportedParameters: new Set(['imageBackground', 'imageMultiple', 'imageFormat', 'imageStream']),
   pricing: {},
   retiresAt: '2027-02-10',
@@ -2756,6 +3013,10 @@ export const openaiModels: ModelInfo[] = [{
     openai: {
       responsesOnly: false
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
   },
   metadata: {}
 }, {
@@ -2787,6 +3048,11 @@ export const openaiModels: ModelInfo[] = [{
       partialImages: false
     }
   },
+  privacy: {
+    zdr: false,
+    zdrBy: "account",
+    reason: "OpenAI lists only gpt-image-2, gpt-image-1.5 and gpt-image-1-mini as image models eligible for zero data retention"
+  },
   metadata: {}
 }, {
   id: 'gpt-image-2.5-flare-2026-09-08',
@@ -2813,6 +3079,11 @@ export const openaiModels: ModelInfo[] = [{
     openai: {
       responsesOnly: false
     }
+  },
+  privacy: {
+    zdr: false,
+    zdrBy: "account",
+    reason: "OpenAI lists only gpt-image-2, gpt-image-1.5 and gpt-image-1-mini as image models eligible for zero data retention"
   },
   metadata: {}
 }, {
@@ -2844,6 +3115,11 @@ export const openaiModels: ModelInfo[] = [{
       partialImages: false
     }
   },
+  privacy: {
+    zdr: false,
+    zdrBy: "account",
+    reason: "OpenAI lists only gpt-image-2, gpt-image-1.5 and gpt-image-1-mini as image models eligible for zero data retention"
+  },
   metadata: {}
 }, {
   id: 'gpt-image-2.5-sunburst-2026-09-08',
@@ -2870,6 +3146,11 @@ export const openaiModels: ModelInfo[] = [{
     openai: {
       responsesOnly: false
     }
+  },
+  privacy: {
+    zdr: false,
+    zdrBy: "account",
+    reason: "OpenAI lists only gpt-image-2, gpt-image-1.5 and gpt-image-1-mini as image models eligible for zero data retention"
   },
   metadata: {}
 }, {
@@ -2901,6 +3182,11 @@ export const openaiModels: ModelInfo[] = [{
       partialImages: false
     }
   },
+  privacy: {
+    zdr: false,
+    zdrBy: "account",
+    reason: "OpenAI lists only gpt-image-2, gpt-image-1.5 and gpt-image-1-mini as image models eligible for zero data retention"
+  },
   metadata: {}
 }, {
   id: 'gpt-image-2.6-sunburst',
@@ -2931,6 +3217,11 @@ export const openaiModels: ModelInfo[] = [{
       partialImages: false
     }
   },
+  privacy: {
+    zdr: false,
+    zdrBy: "account",
+    reason: "OpenAI lists only gpt-image-2, gpt-image-1.5 and gpt-image-1-mini as image models eligible for zero data retention"
+  },
   metadata: {}
 }, {
   id: 'gpt-live-1',
@@ -2938,7 +3229,7 @@ export const openaiModels: ModelInfo[] = [{
   name: 'GPT-Live-1',
   contextWindow: 0,
   tier: 'flagship',
-  capabilities: new Set([]),
+  capabilities: new Set(['zdr']),
   pricing: {},
   schema: {
     base: "openai"
@@ -2947,6 +3238,10 @@ export const openaiModels: ModelInfo[] = [{
     openai: {
       responsesOnly: false
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
   },
   metadata: {
     knowledgeCutoff: "Jul 31, 2025"
@@ -2957,7 +3252,7 @@ export const openaiModels: ModelInfo[] = [{
   name: 'GPT-Live-1.1',
   contextWindow: 0,
   tier: 'flagship',
-  capabilities: new Set([]),
+  capabilities: new Set(['zdr']),
   pricing: {},
   schema: {
     base: "openai"
@@ -2966,6 +3261,10 @@ export const openaiModels: ModelInfo[] = [{
     openai: {
       responsesOnly: false
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
   },
   metadata: {}
 }, {
@@ -2974,7 +3273,7 @@ export const openaiModels: ModelInfo[] = [{
   name: 'GPT-Live-Transcribe',
   contextWindow: 0,
   tier: 'flagship',
-  capabilities: new Set([]),
+  capabilities: new Set(['zdr']),
   pricing: {},
   schema: {
     base: "openai"
@@ -2983,6 +3282,10 @@ export const openaiModels: ModelInfo[] = [{
     openai: {
       responsesOnly: false
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
   },
   metadata: {}
 }, {
@@ -2992,7 +3295,7 @@ export const openaiModels: ModelInfo[] = [{
   contextWindow: 32000,
   maxOutputTokens: 4096,
   tier: 'flagship',
-  capabilities: new Set(['toolsStrict']),
+  capabilities: new Set(['toolsStrict', 'zdr']),
   pricing: {
     text: {
       input: 4,
@@ -3016,6 +3319,10 @@ export const openaiModels: ModelInfo[] = [{
       responsesOnly: false
     }
   },
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
+  },
   metadata: {
     knowledgeCutoff: "Oct 01, 2023"
   }
@@ -3026,7 +3333,7 @@ export const openaiModels: ModelInfo[] = [{
   contextWindow: 32000,
   maxOutputTokens: 4096,
   tier: 'flagship',
-  capabilities: new Set(['toolsStrict']),
+  capabilities: new Set(['toolsStrict', 'zdr']),
   pricing: {
     text: {
       input: 4,
@@ -3049,6 +3356,10 @@ export const openaiModels: ModelInfo[] = [{
       responsesOnly: false
     }
   },
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
+  },
   metadata: {
     knowledgeCutoff: "Sep 30, 2024"
   }
@@ -3059,7 +3370,7 @@ export const openaiModels: ModelInfo[] = [{
   contextWindow: 128000,
   maxOutputTokens: 32000,
   tier: 'flagship',
-  capabilities: new Set(['toolsStrict']),
+  capabilities: new Set(['toolsStrict', 'zdr']),
   pricing: {
     text: {
       input: 4,
@@ -3081,6 +3392,10 @@ export const openaiModels: ModelInfo[] = [{
     openai: {
       responsesOnly: false
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
   },
   metadata: {
     knowledgeCutoff: "Sep 30, 2024"
@@ -3092,7 +3407,7 @@ export const openaiModels: ModelInfo[] = [{
   contextWindow: 128000,
   maxOutputTokens: 32000,
   tier: 'flagship',
-  capabilities: new Set(['toolsStrict']),
+  capabilities: new Set(['toolsStrict', 'zdr']),
   pricing: {
     text: {
       input: 4,
@@ -3115,6 +3430,10 @@ export const openaiModels: ModelInfo[] = [{
       responsesOnly: false
     }
   },
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
+  },
   metadata: {
     knowledgeCutoff: "Sep 30, 2024"
   }
@@ -3125,7 +3444,7 @@ export const openaiModels: ModelInfo[] = [{
   contextWindow: 128000,
   maxOutputTokens: 32000,
   tier: 'efficient',
-  capabilities: new Set(['toolsStrict']),
+  capabilities: new Set(['toolsStrict', 'zdr']),
   pricing: {
     text: {
       input: 0.6,
@@ -3148,6 +3467,10 @@ export const openaiModels: ModelInfo[] = [{
       responsesOnly: false
     }
   },
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
+  },
   metadata: {
     knowledgeCutoff: "Sep 30, 2024"
   }
@@ -3158,7 +3481,7 @@ export const openaiModels: ModelInfo[] = [{
   contextWindow: 32000,
   maxOutputTokens: 4096,
   tier: 'flagship',
-  capabilities: new Set(['toolsStrict']),
+  capabilities: new Set(['toolsStrict', 'zdr']),
   pricing: {
     text: {
       input: 4,
@@ -3182,6 +3505,10 @@ export const openaiModels: ModelInfo[] = [{
       responsesOnly: false
     }
   },
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
+  },
   metadata: {
     knowledgeCutoff: "Oct 01, 2023"
   }
@@ -3192,7 +3519,7 @@ export const openaiModels: ModelInfo[] = [{
   contextWindow: 32000,
   maxOutputTokens: 4096,
   tier: 'efficient',
-  capabilities: new Set(['toolsStrict']),
+  capabilities: new Set(['toolsStrict', 'zdr']),
   pricing: {
     text: {
       input: 0.6,
@@ -3208,6 +3535,10 @@ export const openaiModels: ModelInfo[] = [{
     openai: {
       responsesOnly: false
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
   },
   metadata: {
     knowledgeCutoff: "Oct 01, 2023"
@@ -3219,7 +3550,7 @@ export const openaiModels: ModelInfo[] = [{
   contextWindow: 32000,
   maxOutputTokens: 4096,
   tier: 'efficient',
-  capabilities: new Set(['toolsStrict']),
+  capabilities: new Set(['toolsStrict', 'zdr']),
   pricing: {
     text: {
       input: 0.6,
@@ -3236,6 +3567,10 @@ export const openaiModels: ModelInfo[] = [{
       responsesOnly: false
     }
   },
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
+  },
   metadata: {
     knowledgeCutoff: "Oct 01, 2023"
   }
@@ -3246,7 +3581,7 @@ export const openaiModels: ModelInfo[] = [{
   contextWindow: 16000,
   maxOutputTokens: 2000,
   tier: 'flagship',
-  capabilities: new Set(['toolsStrict']),
+  capabilities: new Set(['toolsStrict', 'zdr']),
   pricing: {},
   schema: {
     base: "openai"
@@ -3255,6 +3590,10 @@ export const openaiModels: ModelInfo[] = [{
     openai: {
       responsesOnly: false
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
   },
   metadata: {
     knowledgeCutoff: "Sep 30, 2024"
@@ -3266,7 +3605,7 @@ export const openaiModels: ModelInfo[] = [{
   contextWindow: 16000,
   maxOutputTokens: 2000,
   tier: 'flagship',
-  capabilities: new Set(['toolsStrict']),
+  capabilities: new Set(['toolsStrict', 'zdr']),
   pricing: {},
   schema: {
     base: "openai"
@@ -3275,6 +3614,10 @@ export const openaiModels: ModelInfo[] = [{
     openai: {
       responsesOnly: false
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
   },
   metadata: {
     knowledgeCutoff: "Sep 30, 2024"
@@ -3285,7 +3628,7 @@ export const openaiModels: ModelInfo[] = [{
   name: 'GPT-Transcribe',
   contextWindow: 0,
   tier: 'flagship',
-  capabilities: new Set(['hearing']),
+  capabilities: new Set(['hearing', 'zdr']),
   supportedParameters: new Set(['transcribeStream', 'transcribePrompt']),
   pricing: {
     audio: {
@@ -3305,6 +3648,10 @@ export const openaiModels: ModelInfo[] = [{
       transcriptionChunking: true
     }
   },
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
+  },
   metadata: {}
 }, {
   id: 'o3',
@@ -3313,7 +3660,7 @@ export const openaiModels: ModelInfo[] = [{
   contextWindow: 200000,
   maxOutputTokens: 100000,
   tier: 'flagship',
-  capabilities: new Set(['chat', 'streaming', 'tools', 'structured', 'json', 'vision', 'files', 'reasoning', 'toolsStrict']),
+  capabilities: new Set(['chat', 'streaming', 'tools', 'structured', 'json', 'vision', 'files', 'reasoning', 'toolsStrict', 'zdr']),
   supportedParameters: new Set(['maxTokens', 'serviceTier', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason', 'seed']),
   pricing: {
     text: {
@@ -3360,6 +3707,10 @@ export const openaiModels: ModelInfo[] = [{
       ]
     }
   },
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
+  },
   metadata: {
     knowledgeCutoff: "Jun 01, 2024"
   }
@@ -3370,7 +3721,7 @@ export const openaiModels: ModelInfo[] = [{
   contextWindow: 200000,
   maxOutputTokens: 100000,
   tier: 'flagship',
-  capabilities: new Set(['chat', 'streaming', 'tools', 'structured', 'json', 'vision', 'files', 'reasoning', 'toolsStrict']),
+  capabilities: new Set(['chat', 'streaming', 'tools', 'structured', 'json', 'vision', 'files', 'reasoning', 'toolsStrict', 'zdr']),
   supportedParameters: new Set(['maxTokens', 'serviceTier', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason', 'verbosity']),
   pricing: {
     text: {
@@ -3389,6 +3740,10 @@ export const openaiModels: ModelInfo[] = [{
       responsesOnly: false
     }
   },
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
+  },
   metadata: {
     knowledgeCutoff: "Jun 01, 2024"
   }
@@ -3399,7 +3754,7 @@ export const openaiModels: ModelInfo[] = [{
   contextWindow: 200000,
   maxOutputTokens: 100000,
   tier: 'flagship',
-  capabilities: new Set(['chat', 'tools', 'structured', 'json', 'vision', 'reasoning', 'toolsStrict']),
+  capabilities: new Set(['chat', 'tools', 'structured', 'json', 'vision', 'reasoning', 'toolsStrict', 'zdr']),
   supportedParameters: new Set(['maxTokens', 'serviceTier', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason']),
   pricing: {
     text: {
@@ -3438,6 +3793,10 @@ export const openaiModels: ModelInfo[] = [{
       ]
     }
   },
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
+  },
   metadata: {
     knowledgeCutoff: "Jun 01, 2024"
   }
@@ -3448,7 +3807,7 @@ export const openaiModels: ModelInfo[] = [{
   contextWindow: 200000,
   maxOutputTokens: 100000,
   tier: 'flagship',
-  capabilities: new Set(['chat', 'tools', 'structured', 'json', 'vision', 'reasoning', 'toolsStrict']),
+  capabilities: new Set(['chat', 'tools', 'structured', 'json', 'vision', 'reasoning', 'toolsStrict', 'zdr']),
   supportedParameters: new Set(['maxTokens', 'serviceTier', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason', 'verbosity']),
   pricing: {
     text: {
@@ -3465,6 +3824,10 @@ export const openaiModels: ModelInfo[] = [{
       responsesOnly: true
     }
   },
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
+  },
   metadata: {
     knowledgeCutoff: "Jun 01, 2024"
   }
@@ -3474,7 +3837,7 @@ export const openaiModels: ModelInfo[] = [{
   name: 'omni-moderation',
   contextWindow: 0,
   tier: 'flagship',
-  capabilities: new Set([]),
+  capabilities: new Set(['zdr']),
   pricing: {},
   schema: {
     base: "openai"
@@ -3484,6 +3847,10 @@ export const openaiModels: ModelInfo[] = [{
       responsesOnly: false
     }
   },
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
+  },
   metadata: {}
 }, {
   id: 'text-embedding-3-large',
@@ -3491,7 +3858,7 @@ export const openaiModels: ModelInfo[] = [{
   name: 'text-embedding-3-large',
   contextWindow: 0,
   tier: 'flagship',
-  capabilities: new Set(['embedding']),
+  capabilities: new Set(['embedding', 'zdr']),
   supportedParameters: new Set(['embeddingDimensions']),
   pricing: {
     embeddings: {
@@ -3514,6 +3881,10 @@ export const openaiModels: ModelInfo[] = [{
       max: 3072
     }
   },
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
+  },
   metadata: {}
 }, {
   id: 'text-embedding-3-small',
@@ -3521,7 +3892,7 @@ export const openaiModels: ModelInfo[] = [{
   name: 'text-embedding-3-small',
   contextWindow: 0,
   tier: 'efficient',
-  capabilities: new Set(['embedding']),
+  capabilities: new Set(['embedding', 'zdr']),
   supportedParameters: new Set(['embeddingDimensions']),
   pricing: {
     embeddings: {
@@ -3544,6 +3915,10 @@ export const openaiModels: ModelInfo[] = [{
       max: 1536
     }
   },
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
+  },
   metadata: {}
 }, {
   id: 'text-embedding-ada-002',
@@ -3551,7 +3926,7 @@ export const openaiModels: ModelInfo[] = [{
   name: 'text-embedding-ada-002',
   contextWindow: 0,
   tier: 'flagship',
-  capabilities: new Set(['embedding']),
+  capabilities: new Set(['embedding', 'zdr']),
   pricing: {
     embeddings: {
       cost: 0.1
@@ -3569,6 +3944,10 @@ export const openaiModels: ModelInfo[] = [{
   embedding: {
     dimensions: 1536
   },
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
+  },
   metadata: {}
 }, {
   id: 'tts-1',
@@ -3576,7 +3955,7 @@ export const openaiModels: ModelInfo[] = [{
   name: 'TTS-1',
   contextWindow: 0,
   tier: 'flagship',
-  capabilities: new Set(['audio']),
+  capabilities: new Set(['audio', 'zdr']),
   supportedParameters: new Set(['speechInstructions']),
   pricing: {},
   retiresAt: '2027-01-06',
@@ -3587,6 +3966,10 @@ export const openaiModels: ModelInfo[] = [{
     openai: {
       responsesOnly: false
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
   },
   metadata: {}
 }, {
@@ -3595,7 +3978,7 @@ export const openaiModels: ModelInfo[] = [{
   name: 'TTS-1',
   contextWindow: 0,
   tier: 'flagship',
-  capabilities: new Set(['audio']),
+  capabilities: new Set(['audio', 'zdr']),
   supportedParameters: new Set(['speechInstructions']),
   pricing: {},
   retiresAt: '2027-01-06',
@@ -3606,6 +3989,10 @@ export const openaiModels: ModelInfo[] = [{
     openai: {
       responsesOnly: false
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
   },
   metadata: {}
 }, {
@@ -3614,7 +4001,7 @@ export const openaiModels: ModelInfo[] = [{
   name: 'TTS-1 HD',
   contextWindow: 0,
   tier: 'flagship',
-  capabilities: new Set(['audio']),
+  capabilities: new Set(['audio', 'zdr']),
   supportedParameters: new Set(['speechInstructions']),
   pricing: {},
   retiresAt: '2027-01-06',
@@ -3625,6 +4012,10 @@ export const openaiModels: ModelInfo[] = [{
     openai: {
       responsesOnly: false
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
   },
   metadata: {}
 }, {
@@ -3633,7 +4024,7 @@ export const openaiModels: ModelInfo[] = [{
   name: 'TTS-1 HD',
   contextWindow: 0,
   tier: 'flagship',
-  capabilities: new Set(['audio']),
+  capabilities: new Set(['audio', 'zdr']),
   supportedParameters: new Set(['speechInstructions']),
   pricing: {},
   retiresAt: '2027-01-06',
@@ -3645,6 +4036,10 @@ export const openaiModels: ModelInfo[] = [{
       responsesOnly: false
     }
   },
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
+  },
   metadata: {}
 }, {
   id: 'whisper-1',
@@ -3652,7 +4047,7 @@ export const openaiModels: ModelInfo[] = [{
   name: 'Whisper',
   contextWindow: 0,
   tier: 'flagship',
-  capabilities: new Set(['hearing']),
+  capabilities: new Set(['hearing', 'zdr']),
   supportedParameters: new Set(['transcribePrompt']),
   pricing: {},
   retiresAt: '2027-02-26',
@@ -3671,6 +4066,10 @@ export const openaiModels: ModelInfo[] = [{
       ],
       transcriptionChunking: false
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
   },
   metadata: {}
 }];

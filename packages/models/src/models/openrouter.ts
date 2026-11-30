@@ -34,6 +34,10 @@ export const openrouterModels: ModelInfo[] = [{
   schema: {
     base: "anthropic"
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves ~anthropic/claude-fable-latest"
+  },
   metadata: {
     description: "This model always redirects to the latest model in the Claude Fable family.",
     defaultParameters: {},
@@ -65,6 +69,10 @@ export const openrouterModels: ModelInfo[] = [{
   schema: {
     base: "anthropic"
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves ~anthropic/claude-haiku-latest"
+  },
   metadata: {
     description: "This model always redirects to the latest model in the Claude Haiku family.",
     defaultParameters: {},
@@ -95,6 +103,10 @@ export const openrouterModels: ModelInfo[] = [{
   reasoningEfforts: ["low","medium","high","xhigh","max"],
   schema: {
     base: "anthropic"
+  },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves ~anthropic/claude-opus-latest"
   },
   metadata: {
     description: "This model always redirects to the latest model in the Claude Opus family.",
@@ -128,6 +140,10 @@ export const openrouterModels: ModelInfo[] = [{
   schema: {
     base: "anthropic"
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves ~anthropic/claude-sonnet-latest"
+  },
   metadata: {
     description: "This model always redirects to the latest model in the Claude Sonnet family.",
     defaultParameters: {},
@@ -152,6 +168,10 @@ export const openrouterModels: ModelInfo[] = [{
     }
   },
   reasoningEfforts: ["none","low","high","max"],
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves ~deepseek/deepseek-flash-latest"
+  },
   metadata: {
     description: "This model always redirects to the latest model in the DeepSeek Flash family.",
     defaultParameters: {},
@@ -176,6 +196,10 @@ export const openrouterModels: ModelInfo[] = [{
     }
   },
   reasoningEfforts: ["none","low","high","max"],
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves ~deepseek/deepseek-pro-latest"
+  },
   metadata: {
     description: "This model always redirects to the latest model in the DeepSeek Pro family.",
     defaultParameters: {
@@ -203,6 +227,10 @@ export const openrouterModels: ModelInfo[] = [{
     }
   },
   reasoningEfforts: ["none","low","high","max"],
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves ~deepseek/deepseek-v4-flash-latest"
+  },
   metadata: {
     description: "This model always redirects to the latest model in the DeepSeek V4 Flash family.",
     defaultParameters: {},
@@ -239,6 +267,10 @@ export const openrouterModels: ModelInfo[] = [{
   reasoningEfforts: ["low","medium","high","xhigh"],
   schema: {
     base: "google"
+  },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves ~google/gemini-flash-latest"
   },
   metadata: {
     description: "This model always redirects to the latest model in the Gemini Flash family.",
@@ -277,6 +309,10 @@ export const openrouterModels: ModelInfo[] = [{
   schema: {
     base: "google"
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves ~google/gemini-pro-latest"
+  },
   metadata: {
     description: "This model always redirects to the latest model in the Gemini Pro family.",
     defaultParameters: {},
@@ -297,6 +333,10 @@ export const openrouterModels: ModelInfo[] = [{
       input: 0.02
     }
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves ~liquid/d1-latest"
+  },
   metadata: {
     description: "This model always redirects to the latest model in the d1 family.",
     defaultParameters: {},
@@ -316,6 +356,10 @@ export const openrouterModels: ModelInfo[] = [{
     text: {
       input: 0.041999999999999996
     }
+  },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves ~liquid/d1-ultra-latest"
   },
   metadata: {
     description: "This model always redirects to the latest model in the d1-ultra family.",
@@ -341,6 +385,10 @@ export const openrouterModels: ModelInfo[] = [{
     }
   },
   reasoningEfforts: ["none","low","high","max"],
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves ~moonshotai/kimi-latest"
+  },
   metadata: {
     description: "This model always redirects to the latest model in the Kimi family.",
     defaultParameters: {
@@ -374,6 +422,10 @@ export const openrouterModels: ModelInfo[] = [{
   schema: {
     base: "openai"
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves ~openai/gpt-astra-latest"
+  },
   metadata: {
     description: "This model always redirects to the latest model in the GPT Astra family.",
     defaultParameters: {},
@@ -405,6 +457,10 @@ export const openrouterModels: ModelInfo[] = [{
   schema: {
     base: "openai"
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves ~openai/gpt-luna-latest"
+  },
   metadata: {
     description: "This model always redirects to the latest model in the GPT Luna family.",
     defaultParameters: {},
@@ -434,6 +490,10 @@ export const openrouterModels: ModelInfo[] = [{
   reasoningEfforts: ["none","low","medium","high","xhigh"],
   schema: {
     base: "openai"
+  },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves ~openai/gpt-mini-latest"
   },
   metadata: {
     description: "This model always redirects to the latest model in the GPT Mini family.",
@@ -467,6 +527,10 @@ export const openrouterModels: ModelInfo[] = [{
   schema: {
     base: "openai"
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves ~openai/gpt-sol-latest"
+  },
   metadata: {
     description: "This model always redirects to the latest model in the GPT Sol family.",
     defaultParameters: {},
@@ -498,6 +562,10 @@ export const openrouterModels: ModelInfo[] = [{
   schema: {
     base: "openai"
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves ~openai/gpt-terra-latest"
+  },
   metadata: {
     description: "This model always redirects to the latest model in the GPT Terra family.",
     defaultParameters: {},
@@ -517,6 +585,10 @@ export const openrouterModels: ModelInfo[] = [{
     text: {
       input: 0.01
     }
+  },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves ~perplexity/pplx-decider-flash-latest"
   },
   metadata: {
     description: "This model always redirects to the latest model in the Decider Flash family.",
@@ -538,6 +610,10 @@ export const openrouterModels: ModelInfo[] = [{
       input: 0.02
     }
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves ~perplexity/pplx-decider-latest"
+  },
   metadata: {
     description: "This model always redirects to the latest model in the Decider family.",
     defaultParameters: {},
@@ -557,6 +633,10 @@ export const openrouterModels: ModelInfo[] = [{
     text: {
       input: 0.041999999999999996
     }
+  },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves ~typesafe/jev-latest"
   },
   metadata: {
     description: "This model always redirects to the latest model in the Jev family.",
@@ -588,6 +668,10 @@ export const openrouterModels: ModelInfo[] = [{
   schema: {
     base: "xai"
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves ~x-ai/grok-latest"
+  },
   metadata: {
     description: "This model always redirects to the latest Grok model from xAI.",
     defaultParameters: {
@@ -615,6 +699,10 @@ export const openrouterModels: ModelInfo[] = [{
     }
   },
   reasoningEfforts: ["low","high","max"],
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves ~z-ai/glm-flash-latest"
+  },
   metadata: {
     description: "This model always redirects to the latest model in the GLM Flash family.",
     defaultParameters: {
@@ -642,6 +730,10 @@ export const openrouterModels: ModelInfo[] = [{
     }
   },
   reasoningEfforts: ["low","high","max"],
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves ~z-ai/glm-latest"
+  },
   metadata: {
     description: "This model always redirects to the latest GLM model from Z.ai.",
     defaultParameters: {
@@ -667,6 +759,10 @@ export const openrouterModels: ModelInfo[] = [{
       output: 1.5999999999999999,
       cached: 0.19999999999999998
     }
+  },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves aion-labs/aion-2.0"
   },
   metrics: {
     timeToFirstToken: 727.5,
@@ -696,6 +792,10 @@ export const openrouterModels: ModelInfo[] = [{
       cached: 0.75
     }
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves aion-labs/aion-3.0"
+  },
   metrics: {
     timeToFirstToken: 1492,
     tokensPerSecond: 41
@@ -723,6 +823,10 @@ export const openrouterModels: ModelInfo[] = [{
       output: 1.4,
       cached: 0.18
     }
+  },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves aion-labs/aion-3.0-mini"
   },
   metrics: {
     timeToFirstToken: 759.5,
@@ -753,6 +857,10 @@ export const openrouterModels: ModelInfo[] = [{
     }
   },
   reasoningEfforts: ["low","high","max"],
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves aion-labs/aion-3.5"
+  },
   metrics: {
     timeToFirstToken: 1973,
     tokensPerSecond: 50
@@ -782,6 +890,10 @@ export const openrouterModels: ModelInfo[] = [{
     }
   },
   reasoningEfforts: ["low","high","max"],
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves aion-labs/aion-3.5-mini"
+  },
   metrics: {
     timeToFirstToken: 1398.5,
     tokensPerSecond: 58
@@ -809,6 +921,10 @@ export const openrouterModels: ModelInfo[] = [{
       output: 1.5999999999999999
     }
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves aion-labs/aion-rp-llama-3.1-8b"
+  },
   metrics: {
     timeToFirstToken: 1114,
     tokensPerSecond: 33.5
@@ -834,6 +950,10 @@ export const openrouterModels: ModelInfo[] = [{
   pricing: {
     text: {}
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves alibaba/happyhorse-1.0"
+  },
   metadata: {
     description: "HappyHorse 1.0 is a video generation model from Alibaba. It generates short videos from a text prompt, a single starting image, or a set of reference images, with output up...",
     defaultParameters: {},
@@ -852,6 +972,10 @@ export const openrouterModels: ModelInfo[] = [{
   supportedParameters: new Set(['maxTokens', 'presencePenalty', 'responseFormat', 'seed', 'temperature', 'topP']),
   pricing: {
     text: {}
+  },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves alibaba/happyhorse-1.1"
   },
   metrics: {
     timeToFirstToken: 167257.5,
@@ -875,6 +999,10 @@ export const openrouterModels: ModelInfo[] = [{
   supportedParameters: new Set(['maxTokens', 'presencePenalty', 'responseFormat', 'seed', 'temperature', 'topP']),
   pricing: {
     text: {}
+  },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves alibaba/wan-3.0"
   },
   metrics: {
     timeToFirstToken: 107089,
@@ -900,6 +1028,10 @@ export const openrouterModels: ModelInfo[] = [{
   pricing: {
     text: {}
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves alibaba/wan-3.0-prime"
+  },
   metrics: {
     timeToFirstToken: 99767.5,
     tokensPerSecond: 0
@@ -918,13 +1050,21 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 65535,
   tier: 'flagship',
   tokenizer: 'Nova',
-  capabilities: new Set(['vision', 'videoInput', 'files', 'chat', 'reasoning', 'tools', 'streaming']),
+  capabilities: new Set(['vision', 'videoInput', 'files', 'chat', 'reasoning', 'tools', 'streaming', 'zdr']),
   supportedParameters: new Set(['reason', 'maxTokens', 'stop', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
       input: 0.3,
       output: 2.5
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "amazon-bedrock",
+      "amazon-bedrock/eu-west-1"
+    ]
   },
   metrics: {
     timeToFirstToken: 630,
@@ -946,13 +1086,21 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 5120,
   tier: 'flagship',
   tokenizer: 'Nova',
-  capabilities: new Set(['vision', 'chat', 'tools', 'streaming']),
+  capabilities: new Set(['vision', 'chat', 'tools', 'streaming', 'zdr']),
   supportedParameters: new Set(['maxTokens', 'stop', 'temperature', 'tools', 'topP']),
   pricing: {
     text: {
       input: 0.06,
       output: 0.24
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "amazon-bedrock",
+      "amazon-bedrock/eu-west-1"
+    ]
   },
   metrics: {
     timeToFirstToken: 514,
@@ -975,13 +1123,21 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 5120,
   tier: 'flagship',
   tokenizer: 'Nova',
-  capabilities: new Set(['chat', 'tools', 'streaming']),
+  capabilities: new Set(['chat', 'tools', 'streaming', 'zdr']),
   supportedParameters: new Set(['maxTokens', 'stop', 'temperature', 'tools', 'topP']),
   pricing: {
     text: {
       input: 0.035,
       output: 0.14
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "amazon-bedrock",
+      "amazon-bedrock/eu-west-1"
+    ]
   },
   metrics: {
     timeToFirstToken: 351,
@@ -1004,7 +1160,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 32000,
   tier: 'flagship',
   tokenizer: 'Nova',
-  capabilities: new Set(['vision', 'chat', 'tools', 'streaming']),
+  capabilities: new Set(['vision', 'chat', 'tools', 'streaming', 'zdr']),
   supportedParameters: new Set(['maxTokens', 'stop', 'temperature', 'tools', 'topP']),
   pricing: {
     text: {
@@ -1012,6 +1168,13 @@ export const openrouterModels: ModelInfo[] = [{
       output: 12.5,
       cached: 0.625
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "amazon-bedrock"
+    ]
   },
   metadata: {
     description: "Amazon Nova Premier is the most capable of Amazon’s multimodal models for complex reasoning tasks and for use as the best teacher for distilling custom models.",
@@ -1028,13 +1191,21 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 5120,
   tier: 'flagship',
   tokenizer: 'Nova',
-  capabilities: new Set(['vision', 'chat', 'tools', 'streaming']),
+  capabilities: new Set(['vision', 'chat', 'tools', 'streaming', 'zdr']),
   supportedParameters: new Set(['maxTokens', 'stop', 'temperature', 'tools', 'topP']),
   pricing: {
     text: {
       input: 0.7999999999999999,
       output: 3.1999999999999997
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "amazon-bedrock",
+      "amazon-bedrock/eu-west-1"
+    ]
   },
   metrics: {
     timeToFirstToken: 608.5,
@@ -1056,7 +1227,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 115,
   tier: 'flagship',
   tokenizer: 'Other',
-  capabilities: new Set(['vision', 'embedding', 'imageEmbedding', 'crossModalEmbedding']),
+  capabilities: new Set(['vision', 'embedding', 'imageEmbedding', 'crossModalEmbedding', 'zdr']),
   pricing: {
     embeddings: {
       cost: 0.7999999999999999
@@ -1064,6 +1235,13 @@ export const openrouterModels: ModelInfo[] = [{
   },
   embedding: {
     dimensions: 1024
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "amazon-bedrock"
+    ]
   },
   metadata: {
     description: "Amazon Titan Multimodal Embeddings G1 embeds text, images, or text and image together into a shared vector space for multimodal search and recommendation. Images are sent as base64 (up to...",
@@ -1080,7 +1258,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 7372,
   tier: 'flagship',
   tokenizer: 'Other',
-  capabilities: new Set(['embedding']),
+  capabilities: new Set(['embedding', 'zdr']),
   pricing: {
     embeddings: {
       cost: 0.09999999999999999
@@ -1088,6 +1266,13 @@ export const openrouterModels: ModelInfo[] = [{
   },
   embedding: {
     dimensions: 1536
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "amazon-bedrock"
+    ]
   },
   metadata: {
     description: "Amazon Titan Embeddings G1 - Text is the first-generation Titan text embedding model. It accepts up to 8,192 tokens per input and returns fixed 1,536-dimension vectors; the `dimensions` parameter is...",
@@ -1103,7 +1288,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 7372,
   tier: 'flagship',
   tokenizer: 'Other',
-  capabilities: new Set(['embedding']),
+  capabilities: new Set(['embedding', 'zdr']),
   pricing: {
     embeddings: {
       cost: 0.02
@@ -1111,6 +1296,13 @@ export const openrouterModels: ModelInfo[] = [{
   },
   embedding: {
     dimensions: 1024
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "amazon-bedrock"
+    ]
   },
   metadata: {
     description: "Amazon Titan Text Embeddings V2 is a text embedding model for retrieval, search, and clustering. It accepts up to 8,192 tokens per input and returns normalized vectors of 1,024 dimensions...",
@@ -1130,6 +1322,10 @@ export const openrouterModels: ModelInfo[] = [{
   capabilities: new Set(['decision']),
   pricing: {
     text: {}
+  },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves antdigital/lingdt-decision-fast-1.0:free"
   },
   metrics: {
     timeToFirstToken: 554,
@@ -1151,7 +1347,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 4096,
   tier: 'flagship',
   tokenizer: 'Qwen',
-  capabilities: new Set(['chat', 'json', 'structured', 'streaming']),
+  capabilities: new Set(['chat', 'json', 'structured', 'streaming', 'zdr']),
   supportedParameters: new Set(['frequencyPenalty', 'logitBias', 'logProbabilities', 'maxTokens', 'presencePenalty', 'responseFormat', 'seed', 'stop', 'structuredOutput', 'temperature', 'topP']),
   pricing: {
     text: {
@@ -1159,6 +1355,13 @@ export const openrouterModels: ModelInfo[] = [{
       output: 5,
       cached: 2.5
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "mancer/fp8"
+    ]
   },
   metrics: {
     timeToFirstToken: 1045,
@@ -1197,6 +1400,10 @@ export const openrouterModels: ModelInfo[] = [{
   schema: {
     base: "anthropic"
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves anthropic/claude-fable-5"
+  },
   metrics: {
     timeToFirstToken: 2407.5,
     tokensPerSecond: 60
@@ -1232,6 +1439,10 @@ export const openrouterModels: ModelInfo[] = [{
   reasoningEfforts: ["low","medium","high","xhigh","max"],
   schema: {
     base: "anthropic"
+  },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves anthropic/claude-fable-5.1"
   },
   metrics: {
     timeToFirstToken: 1211,
@@ -1269,6 +1480,10 @@ export const openrouterModels: ModelInfo[] = [{
   schema: {
     base: "anthropic"
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves anthropic/claude-fable-5.1:batch"
+  },
   metadata: {
     description: "Claude Fable 5.1 improves on Claude Fable 5 across the board, with the biggest gains in agentic coding, long-running agentic workflows, and knowledge work: long code refactors, front-end and visual...",
     defaultParameters: {},
@@ -1299,6 +1514,10 @@ export const openrouterModels: ModelInfo[] = [{
   reasoningEfforts: ["low","medium","high","xhigh","max"],
   schema: {
     base: "anthropic"
+  },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves anthropic/claude-fable-5.2"
   },
   metrics: {
     timeToFirstToken: 2576,
@@ -1336,6 +1555,10 @@ export const openrouterModels: ModelInfo[] = [{
   schema: {
     base: "anthropic"
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves anthropic/claude-fable-5.2:batch"
+  },
   metadata: {
     description: "Claude Fable 5.2 is Anthropic's most capable model for the most demanding technical work, with gains over Fable 5.1 in coding, reasoning, and vision. In prerelease testing it completed otherwise-infeasible...",
     defaultParameters: {},
@@ -1350,7 +1573,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 64000,
   tier: 'efficient',
   tokenizer: 'Claude',
-  capabilities: new Set(['vision', 'files', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'toolsStrict']),
+  capabilities: new Set(['vision', 'files', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'zdr', 'toolsStrict']),
   supportedParameters: new Set(['reason', 'maxTokens', 'responseFormat', 'stop', 'structuredOutput', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
@@ -1365,6 +1588,14 @@ export const openrouterModels: ModelInfo[] = [{
   },
   schema: {
     base: "anthropic"
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "amazon-bedrock/global",
+      "google-vertex/global"
+    ]
   },
   metrics: {
     timeToFirstToken: 374,
@@ -1386,7 +1617,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 128000,
   tier: 'efficient',
   tokenizer: 'Claude',
-  capabilities: new Set(['vision', 'files', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'toolsStrict']),
+  capabilities: new Set(['vision', 'files', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'zdr', 'toolsStrict']),
   supportedParameters: new Set(['reason', 'maxTokens', 'responseFormat', 'stop', 'structuredOutput', 'toolChoice', 'tools', 'verbosity']),
   pricing: {
     text: {
@@ -1402,6 +1633,14 @@ export const openrouterModels: ModelInfo[] = [{
   reasoningEfforts: ["none","low","medium","high","xhigh","max"],
   schema: {
     base: "anthropic"
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "amazon-bedrock",
+      "google-vertex/global"
+    ]
   },
   metrics: {
     timeToFirstToken: 1178,
@@ -1439,6 +1678,10 @@ export const openrouterModels: ModelInfo[] = [{
   schema: {
     base: "anthropic"
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves anthropic/claude-haiku-5.5:batch"
+  },
   metadata: {
     description: "Claude Haiku 5.5 is Anthropic's small, fast model for high-volume, cost-sensitive work such as summarization, subagents, and browser use. It succeeds Claude Haiku 4.5 with stronger coding, computer use, and...",
     defaultParameters: {},
@@ -1453,7 +1696,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 32000,
   tier: 'flagship',
   tokenizer: 'Claude',
-  capabilities: new Set(['vision', 'files', 'chat', 'reasoning', 'tools', 'streaming']),
+  capabilities: new Set(['vision', 'files', 'chat', 'reasoning', 'tools', 'streaming', 'zdr']),
   supportedParameters: new Set(['reason', 'maxTokens', 'stop', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
@@ -1465,6 +1708,13 @@ export const openrouterModels: ModelInfo[] = [{
     tools: {
       web_search: 0.01
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "amazon-bedrock"
+    ]
   },
   metrics: {
     timeToFirstToken: 4900,
@@ -1487,7 +1737,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 64000,
   tier: 'flagship',
   tokenizer: 'Claude',
-  capabilities: new Set(['files', 'vision', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'toolsStrict']),
+  capabilities: new Set(['files', 'vision', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'zdr', 'toolsStrict']),
   supportedParameters: new Set(['reason', 'maxTokens', 'responseFormat', 'stop', 'structuredOutput', 'temperature', 'toolChoice', 'tools', 'verbosity']),
   pricing: {
     text: {
@@ -1502,6 +1752,14 @@ export const openrouterModels: ModelInfo[] = [{
   },
   schema: {
     base: "anthropic"
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "amazon-bedrock",
+      "google-vertex/global"
+    ]
   },
   metrics: {
     timeToFirstToken: 946,
@@ -1523,7 +1781,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 128000,
   tier: 'flagship',
   tokenizer: 'Claude',
-  capabilities: new Set(['vision', 'files', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'toolsStrict']),
+  capabilities: new Set(['vision', 'files', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'zdr', 'toolsStrict']),
   supportedParameters: new Set(['reason', 'maxTokens', 'responseFormat', 'stop', 'structuredOutput', 'temperature', 'toolChoice', 'tools', 'topP', 'verbosity']),
   pricing: {
     text: {
@@ -1539,6 +1797,14 @@ export const openrouterModels: ModelInfo[] = [{
   reasoningEfforts: ["none","low","medium","high","max"],
   schema: {
     base: "anthropic"
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "amazon-bedrock",
+      "google-vertex/global"
+    ]
   },
   metrics: {
     timeToFirstToken: 1066,
@@ -1560,7 +1826,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 128000,
   tier: 'flagship',
   tokenizer: 'Claude',
-  capabilities: new Set(['vision', 'files', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'toolsStrict']),
+  capabilities: new Set(['vision', 'files', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'zdr', 'toolsStrict']),
   supportedParameters: new Set(['reason', 'maxTokens', 'responseFormat', 'stop', 'structuredOutput', 'toolChoice', 'tools', 'verbosity']),
   pricing: {
     text: {
@@ -1576,6 +1842,14 @@ export const openrouterModels: ModelInfo[] = [{
   reasoningEfforts: ["none","low","medium","high","xhigh","max"],
   schema: {
     base: "anthropic"
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "amazon-bedrock/global",
+      "google-vertex/global"
+    ]
   },
   metrics: {
     timeToFirstToken: 456.5,
@@ -1596,7 +1870,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 128000,
   tier: 'flagship',
   tokenizer: 'Claude',
-  capabilities: new Set(['vision', 'files', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'toolsStrict']),
+  capabilities: new Set(['vision', 'files', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'zdr', 'toolsStrict']),
   supportedParameters: new Set(['reason', 'maxTokens', 'responseFormat', 'stop', 'structuredOutput', 'toolChoice', 'tools', 'verbosity']),
   pricing: {
     text: {
@@ -1612,6 +1886,14 @@ export const openrouterModels: ModelInfo[] = [{
   reasoningEfforts: ["none","low","medium","high","xhigh","max"],
   schema: {
     base: "anthropic"
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "amazon-bedrock",
+      "google-vertex/global"
+    ]
   },
   metrics: {
     timeToFirstToken: 476,
@@ -1632,7 +1914,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 128000,
   tier: 'flagship',
   tokenizer: 'Claude',
-  capabilities: new Set(['vision', 'files', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'toolsStrict']),
+  capabilities: new Set(['vision', 'files', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'zdr', 'toolsStrict']),
   supportedParameters: new Set(['reason', 'maxTokens', 'responseFormat', 'stop', 'structuredOutput', 'toolChoice', 'tools', 'verbosity']),
   pricing: {
     text: {
@@ -1648,6 +1930,14 @@ export const openrouterModels: ModelInfo[] = [{
   reasoningEfforts: ["none","low","medium","high","xhigh","max"],
   schema: {
     base: "anthropic"
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "amazon-bedrock",
+      "google-vertex/global"
+    ]
   },
   metrics: {
     timeToFirstToken: 1464,
@@ -1685,6 +1975,10 @@ export const openrouterModels: ModelInfo[] = [{
   schema: {
     base: "anthropic"
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves anthropic/claude-opus-5:batch"
+  },
   metadata: {
     description: "Claude Opus 5 is Anthropic’s flagship model for demanding reasoning, coding, and long-horizon agentic work. It is particularly strong at end-to-end software tasks, code review and bug finding, visual analysis...",
     defaultParameters: {},
@@ -1699,7 +1993,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 128000,
   tier: 'flagship',
   tokenizer: 'Claude',
-  capabilities: new Set(['vision', 'files', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'toolsStrict']),
+  capabilities: new Set(['vision', 'files', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'zdr', 'toolsStrict']),
   supportedParameters: new Set(['reason', 'maxTokens', 'responseFormat', 'stop', 'structuredOutput', 'toolChoice', 'tools', 'verbosity']),
   pricing: {
     text: {
@@ -1715,6 +2009,14 @@ export const openrouterModels: ModelInfo[] = [{
   reasoningEfforts: ["low","medium","high","xhigh","max"],
   schema: {
     base: "anthropic"
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "amazon-bedrock",
+      "google-vertex/global"
+    ]
   },
   metrics: {
     timeToFirstToken: 1914.5,
@@ -1752,6 +2054,10 @@ export const openrouterModels: ModelInfo[] = [{
   schema: {
     base: "anthropic"
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves anthropic/claude-opus-5.5:batch"
+  },
   metadata: {
     description: "Claude Opus 5.5 is Anthropic's flagship model for demanding reasoning, coding, and long-horizon agentic work, succeeding Claude Opus 5. It is particularly strong at multi-step changes in large codebases, code...",
     defaultParameters: {},
@@ -1766,7 +2072,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 64000,
   tier: 'flagship',
   tokenizer: 'Claude',
-  capabilities: new Set(['vision', 'files', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'toolsStrict']),
+  capabilities: new Set(['vision', 'files', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'zdr', 'toolsStrict']),
   supportedParameters: new Set(['reason', 'maxTokens', 'responseFormat', 'stop', 'structuredOutput', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
@@ -1781,6 +2087,14 @@ export const openrouterModels: ModelInfo[] = [{
   },
   schema: {
     base: "anthropic"
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "amazon-bedrock",
+      "google-vertex/global"
+    ]
   },
   metrics: {
     timeToFirstToken: 846.5,
@@ -1806,7 +2120,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 128000,
   tier: 'flagship',
   tokenizer: 'Claude',
-  capabilities: new Set(['vision', 'files', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'toolsStrict']),
+  capabilities: new Set(['vision', 'files', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'zdr', 'toolsStrict']),
   supportedParameters: new Set(['reason', 'maxTokens', 'responseFormat', 'stop', 'structuredOutput', 'temperature', 'toolChoice', 'tools', 'topP', 'verbosity']),
   pricing: {
     text: {
@@ -1822,6 +2136,14 @@ export const openrouterModels: ModelInfo[] = [{
   reasoningEfforts: ["none","low","medium","high","max"],
   schema: {
     base: "anthropic"
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "amazon-bedrock/global",
+      "google-vertex/global"
+    ]
   },
   metrics: {
     timeToFirstToken: 594,
@@ -1843,7 +2165,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 128000,
   tier: 'flagship',
   tokenizer: 'Claude',
-  capabilities: new Set(['vision', 'files', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'toolsStrict']),
+  capabilities: new Set(['vision', 'files', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'zdr', 'toolsStrict']),
   supportedParameters: new Set(['reason', 'maxTokens', 'responseFormat', 'stop', 'structuredOutput', 'toolChoice', 'tools', 'verbosity']),
   pricing: {
     text: {
@@ -1859,6 +2181,14 @@ export const openrouterModels: ModelInfo[] = [{
   reasoningEfforts: ["none","low","medium","high","xhigh","max"],
   schema: {
     base: "anthropic"
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "amazon-bedrock/global",
+      "google-vertex/global"
+    ]
   },
   metrics: {
     timeToFirstToken: 635,
@@ -1879,7 +2209,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 128000,
   tier: 'flagship',
   tokenizer: 'Claude',
-  capabilities: new Set(['vision', 'files', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'toolsStrict']),
+  capabilities: new Set(['vision', 'files', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'zdr', 'toolsStrict']),
   supportedParameters: new Set(['reason', 'maxTokens', 'responseFormat', 'stop', 'structuredOutput', 'toolChoice', 'tools', 'verbosity']),
   pricing: {
     text: {
@@ -1895,6 +2225,14 @@ export const openrouterModels: ModelInfo[] = [{
   reasoningEfforts: ["low","medium","high","xhigh","max"],
   schema: {
     base: "anthropic"
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "amazon-bedrock",
+      "google-vertex/global"
+    ]
   },
   metrics: {
     timeToFirstToken: 826,
@@ -1932,6 +2270,10 @@ export const openrouterModels: ModelInfo[] = [{
   schema: {
     base: "anthropic"
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves anthropic/claude-sonnet-5.5:batch"
+  },
   metadata: {
     description: "Claude Sonnet 5.5 is Anthropic's Sonnet-class model for well-scoped everyday work, succeeding Claude Sonnet 5 as a direct upgrade. It is especially strong at building features, fixing bugs, and producing...",
     defaultParameters: {},
@@ -1951,6 +2293,10 @@ export const openrouterModels: ModelInfo[] = [{
     text: {
       input: 15
     }
+  },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves assemblyai/assemblyai-tts-1"
   },
   metadata: {
     description: "AssemblyAI TTS 1 is a text-to-speech model from AssemblyAI. It is suited for voice agents, narration, and multilingual applications, and draws on a public library of several thousand voices across...",
@@ -1988,11 +2334,18 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 0,
   tier: 'flagship',
   tokenizer: 'Other',
-  capabilities: new Set(['hearing']),
+  capabilities: new Set(['hearing', 'zdr']),
   pricing: {
     text: {
       input: 83.33330000000001
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "assemblyai"
+    ]
   },
   metadata: {
     description: "Universal-3.5 Pro is AssemblyAI's speech-to-text model served through its Sync API, returning a complete transcript with word-level timestamps in a single synchronous response for audio up to 20 minutes. It...",
@@ -2009,11 +2362,18 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 0,
   tier: 'flagship',
   tokenizer: 'Other',
-  capabilities: new Set(['hearing']),
+  capabilities: new Set(['hearing', 'zdr']),
   pricing: {
     text: {
       input: 83.33330000000001
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "assemblyai"
+    ]
   },
   metadata: {
     description: "Universal-3.6 Pro is AssemblyAI's speech-to-text model and the successor to Universal-3.5 Pro, served here through AssemblyAI's Sync API. Compared with Universal-3.5 Pro, AssemblyAI reports 30% fewer errors on short conversational...",
@@ -2030,7 +2390,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 460,
   tier: 'flagship',
   tokenizer: 'Other',
-  capabilities: new Set(['embedding']),
+  capabilities: new Set(['embedding', 'zdr']),
   pricing: {
     embeddings: {
       cost: 0.005
@@ -2041,6 +2401,13 @@ export const openrouterModels: ModelInfo[] = [{
       query: "Represent this sentence for searching relevant passages: "
     },
     dimensions: 768
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "deepinfra/us"
+    ]
   },
   metadata: {
     description: "The bge-base-en-v1.5 embedding model converts English sentences and paragraphs into 768-dimensional dense vectors, delivering efficient, high-quality semantic embeddings optimized for retrieval, semantic search, and document-matching workflows. This version (v1.5) features...",
@@ -2058,7 +2425,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 460,
   tier: 'flagship',
   tokenizer: 'Other',
-  capabilities: new Set(['embedding']),
+  capabilities: new Set(['embedding', 'zdr']),
   pricing: {
     embeddings: {
       cost: 0.01
@@ -2069,6 +2436,13 @@ export const openrouterModels: ModelInfo[] = [{
       query: "Represent this sentence for searching relevant passages: "
     },
     dimensions: 1024
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "deepinfra/us"
+    ]
   },
   metadata: {
     description: "The bge-large-en-v1.5 embedding model maps English sentences, paragraphs, and documents into a 1024-dimensional dense vector space, delivering high-fidelity semantic embeddings optimized for semantic search, document retrieval, and downstream NLP tasks...",
@@ -2086,7 +2460,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 7374,
   tier: 'flagship',
   tokenizer: 'Other',
-  capabilities: new Set(['embedding']),
+  capabilities: new Set(['embedding', 'zdr']),
   pricing: {
     embeddings: {
       cost: 0.01
@@ -2094,6 +2468,14 @@ export const openrouterModels: ModelInfo[] = [{
   },
   embedding: {
     dimensions: 1024
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "deepinfra/fp32",
+      "parasail"
+    ]
   },
   metadata: {
     description: "The bge-m3 embedding model encodes sentences, paragraphs, and long documents into a 1024-dimensional dense vector space, delivering high-quality semantic embeddings optimized for multilingual retrieval, semantic search, and large-context applications.",
@@ -2117,6 +2499,10 @@ export const openrouterModels: ModelInfo[] = [{
     text: {}
   },
   reasoningEfforts: ["none","low","medium","high"],
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves baidu/ernie-5.5-flash-preview:free"
+  },
   metrics: {
     timeToFirstToken: 2056,
     tokensPerSecond: 95
@@ -2147,6 +2533,10 @@ export const openrouterModels: ModelInfo[] = [{
     }
   },
   reasoningEfforts: ["none","low","high","max"],
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves baidu/ernie-light-dt-1.0-intl"
+  },
   metrics: {
     timeToFirstToken: 1362,
     tokensPerSecond: 82
@@ -2165,11 +2555,18 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 29491,
   tier: 'flagship',
   tokenizer: 'Other',
-  capabilities: new Set(['vision', 'decision']),
+  capabilities: new Set(['vision', 'decision', 'zdr']),
   pricing: {
     text: {
       input: 0.09999999999999999
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "baseten"
+    ]
   },
   metrics: {
     timeToFirstToken: 159,
@@ -2191,11 +2588,18 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 14745,
   tier: 'flagship',
   tokenizer: 'Other',
-  capabilities: new Set(['vision', 'decision']),
+  capabilities: new Set(['vision', 'decision', 'zdr']),
   pricing: {
     text: {
       input: 0.035
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "baseten"
+    ]
   },
   metrics: {
     timeToFirstToken: 189.5,
@@ -2217,11 +2621,18 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 14745,
   tier: 'flagship',
   tokenizer: 'Other',
-  capabilities: new Set(['vision', 'decision']),
+  capabilities: new Set(['vision', 'decision', 'zdr']),
   pricing: {
     text: {
       input: 0.035
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "baseten"
+    ]
   },
   metrics: {
     timeToFirstToken: 228,
@@ -2243,11 +2654,18 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 14745,
   tier: 'flagship',
   tokenizer: 'Other',
-  capabilities: new Set(['vision', 'decision']),
+  capabilities: new Set(['vision', 'decision', 'zdr']),
   pricing: {
     text: {
       input: 0.01
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "baseten"
+    ]
   },
   metrics: {
     timeToFirstToken: 101,
@@ -2269,11 +2687,18 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 14745,
   tier: 'flagship',
   tokenizer: 'Other',
-  capabilities: new Set(['vision', 'decision']),
+  capabilities: new Set(['vision', 'decision', 'zdr']),
   pricing: {
     text: {
       input: 0.09999999999999999
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "baseten"
+    ]
   },
   metrics: {
     timeToFirstToken: 220,
@@ -2304,6 +2729,10 @@ export const openrouterModels: ModelInfo[] = [{
       tokens: 9.82035928143713
     }
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves black-forest-labs/flux-3-image"
+  },
   metrics: {
     timeToFirstToken: 29275,
     tokensPerSecond: 0
@@ -2331,6 +2760,10 @@ export const openrouterModels: ModelInfo[] = [{
       tokens: 1.91616766467066
     }
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves black-forest-labs/flux-3-image-klein"
+  },
   metrics: {
     timeToFirstToken: 8751,
     tokensPerSecond: 0
@@ -2354,6 +2787,10 @@ export const openrouterModels: ModelInfo[] = [{
   pricing: {
     text: {}
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves black-forest-labs/flux-3-video"
+  },
   metrics: {
     timeToFirstToken: 80081.5,
     tokensPerSecond: 0
@@ -2376,6 +2813,10 @@ export const openrouterModels: ModelInfo[] = [{
   pricing: {
     text: {}
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves black-forest-labs/flux-video-edit"
+  },
   metrics: {
     timeToFirstToken: 47702.5,
     tokensPerSecond: 0
@@ -2397,6 +2838,10 @@ export const openrouterModels: ModelInfo[] = [{
   capabilities: new Set(['videoInput']),
   pricing: {
     text: {}
+  },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves black-forest-labs/flux-video-upscale"
   },
   metrics: {
     timeToFirstToken: 43074,
@@ -2425,6 +2870,10 @@ export const openrouterModels: ModelInfo[] = [{
       tokens: 14.6484375
     }
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves black-forest-labs/flux.2-flex"
+  },
   metrics: {
     timeToFirstToken: 23167,
     tokensPerSecond: 0
@@ -2451,6 +2900,10 @@ export const openrouterModels: ModelInfo[] = [{
     image: {
       tokens: 3.41796875
     }
+  },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves black-forest-labs/flux.2-klein-4b"
   },
   metrics: {
     timeToFirstToken: 3525,
@@ -2480,6 +2933,10 @@ export const openrouterModels: ModelInfo[] = [{
       tokens: 17.08984375
     }
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves black-forest-labs/flux.2-max"
+  },
   metrics: {
     timeToFirstToken: 35428.5,
     tokensPerSecond: 0
@@ -2507,6 +2964,10 @@ export const openrouterModels: ModelInfo[] = [{
       tokens: 7.32421875
     }
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves black-forest-labs/flux.2-pro"
+  },
   metrics: {
     timeToFirstToken: 12060,
     tokensPerSecond: 0
@@ -2533,6 +2994,10 @@ export const openrouterModels: ModelInfo[] = [{
       input: 0.5,
       output: 2.5
     }
+  },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves bytedance-seed/seed-2-1-turbo"
   },
   metrics: {
     timeToFirstToken: 1981,
@@ -2562,6 +3027,10 @@ export const openrouterModels: ModelInfo[] = [{
     }
   },
   reasoningEfforts: ["none","minimal","low","medium","high"],
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves bytedance-seed/seed-2.0-lite"
+  },
   metrics: {
     timeToFirstToken: 1691,
     tokensPerSecond: 53
@@ -2590,6 +3059,10 @@ export const openrouterModels: ModelInfo[] = [{
     }
   },
   reasoningEfforts: ["none","minimal","low","medium","high"],
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves bytedance-seed/seed-2.0-mini"
+  },
   metrics: {
     timeToFirstToken: 458,
     tokensPerSecond: 52
@@ -2616,6 +3089,10 @@ export const openrouterModels: ModelInfo[] = [{
       output: 2500
     }
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves bytedance-seed/seed-audio-1-0"
+  },
   metadata: {
     description: "Seed Audio 1.0 is ByteDance Seed's non-streaming audio generation model. It produces speech and other audio from a natural-language text prompt that can describe the desired voice, tone, and sound...",
     defaultParameters: {},
@@ -2636,6 +3113,10 @@ export const openrouterModels: ModelInfo[] = [{
     text: {
       input: 20
     }
+  },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves bytedance-seed/seed-tts-3-0"
   },
   metadata: {
     description: "Seed-TTS 3.0 is ByteDance Seed's streaming text-to-speech model. It generates natural speech from plain text with support for inline audio tags, delivery instructions, and speed control across MP3, PCM, and...",
@@ -3165,6 +3646,10 @@ export const openrouterModels: ModelInfo[] = [{
       tokens: 9.580838323353289
     }
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves bytedance-seed/seedream-4.5"
+  },
   metrics: {
     timeToFirstToken: 50046.5,
     tokensPerSecond: 0
@@ -3192,6 +3677,10 @@ export const openrouterModels: ModelInfo[] = [{
       input: 4.31137724550898,
       tokens: 4.31137724550898
     }
+  },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves bytedance-seed/seedream-5-0-flash"
   },
   metrics: {
     timeToFirstToken: 16926,
@@ -3221,6 +3710,10 @@ export const openrouterModels: ModelInfo[] = [{
       tokens: 8.38323353293413
     }
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves bytedance-seed/seedream-5-0-lite"
+  },
   metrics: {
     timeToFirstToken: 48313,
     tokensPerSecond: 0
@@ -3247,6 +3740,10 @@ export const openrouterModels: ModelInfo[] = [{
       input: 10.7784431137725,
       tokens: 10.7784431137725
     }
+  },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves bytedance-seed/seedream-5-0-pro"
   },
   metrics: {
     timeToFirstToken: 56684,
@@ -3276,6 +3773,10 @@ export const openrouterModels: ModelInfo[] = [{
       tokens: 4.79041916167665
     }
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves bytedance-seed/seedream-5-5"
+  },
   metrics: {
     timeToFirstToken: 22478,
     tokensPerSecond: 0
@@ -3300,6 +3801,10 @@ export const openrouterModels: ModelInfo[] = [{
   pricing: {
     text: {}
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves bytedance/seedance-2.0"
+  },
   metrics: {
     timeToFirstToken: 158029.5,
     tokensPerSecond: 0
@@ -3322,6 +3827,10 @@ export const openrouterModels: ModelInfo[] = [{
   supportedParameters: new Set(['frequencyPenalty']),
   pricing: {
     text: {}
+  },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves bytedance/seedance-2.0-fast"
   },
   metrics: {
     timeToFirstToken: 110065,
@@ -3346,6 +3855,10 @@ export const openrouterModels: ModelInfo[] = [{
   pricing: {
     text: {}
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves bytedance/seedance-2.0-mini"
+  },
   metrics: {
     timeToFirstToken: 100870,
     tokensPerSecond: 0
@@ -3368,6 +3881,10 @@ export const openrouterModels: ModelInfo[] = [{
   supportedParameters: new Set(['frequencyPenalty']),
   pricing: {
     text: {}
+  },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves bytedance/seedance-2.5"
   },
   metrics: {
     timeToFirstToken: 181797,
@@ -3392,6 +3909,10 @@ export const openrouterModels: ModelInfo[] = [{
   pricing: {
     text: {}
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves bytedance/seedance-2.5-flash"
+  },
   metrics: {
     timeToFirstToken: 76945,
     tokensPerSecond: 0
@@ -3410,7 +3931,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 2048,
   tier: 'flagship',
   tokenizer: 'Other',
-  capabilities: new Set(['vision', 'chat', 'structured', 'streaming']),
+  capabilities: new Set(['vision', 'chat', 'structured', 'streaming', 'zdr']),
   supportedParameters: new Set(['frequencyPenalty', 'logitBias', 'logProbabilities', 'maxTokens', 'presencePenalty', 'seed', 'stop', 'structuredOutput', 'temperature', 'topP']),
   pricing: {
     text: {
@@ -3418,6 +3939,13 @@ export const openrouterModels: ModelInfo[] = [{
       output: 0.19999999999999998,
       cached: 0.09999999999999999
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "parasail/bf16"
+    ]
   },
   metadata: {
     description: "UI-TARS-1.5 is a multimodal vision-language agent optimized for GUI-based environments, including desktop interfaces, web browsers, mobile systems, and games. Built by ByteDance, it builds upon the UI-TARS framework with reinforcement...",
@@ -3436,11 +3964,19 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 3686,
   tier: 'flagship',
   tokenizer: 'Other',
-  capabilities: new Set(['audio']),
+  capabilities: new Set(['audio', 'zdr']),
   pricing: {
     text: {
       input: 7
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "deepinfra/us",
+      "together"
+    ]
   },
   metadata: {
     description: "Orpheus 3B is an English text-to-speech model from Canopy Labs, fine-tuned for natural prosody and expressive delivery. It offers 7 preset voices and is suited for narration, voice assistants, and...",
@@ -3466,11 +4002,18 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 58982,
   tier: 'flagship',
   tokenizer: 'Other',
-  capabilities: new Set(['vision', 'decision']),
+  capabilities: new Set(['vision', 'decision', 'zdr']),
   pricing: {
     text: {
       input: 0.09999999999999999
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "cloudflare"
+    ]
   },
   metadata: {
     description: "Clairic is Cloudflare's System One-style extraction model served on Workers AI. Given a text state and optional images plus a schema of typed fields, it extracts, computes, estimates, and forecasts...",
@@ -3488,11 +4031,20 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 58983,
   tier: 'flagship',
   tokenizer: 'Qwen',
-  capabilities: new Set(['vision', 'decision']),
+  capabilities: new Set(['vision', 'decision', 'zdr']),
   pricing: {
     text: {
       input: 0.192
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "cloudflare",
+      "deepinfra/fp8",
+      "primeintellect"
+    ]
   },
   metrics: {
     timeToFirstToken: 254,
@@ -3514,11 +4066,20 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 22118,
   tier: 'flagship',
   tokenizer: 'Qwen',
-  capabilities: new Set(['vision', 'decision']),
+  capabilities: new Set(['vision', 'decision', 'zdr']),
   pricing: {
     text: {
       input: 0.038000000000000006
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "cloudflare",
+      "deepinfra/fp8",
+      "primeintellect"
+    ]
   },
   metrics: {
     timeToFirstToken: 195,
@@ -3540,11 +4101,18 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 58982,
   tier: 'flagship',
   tokenizer: 'Qwen',
-  capabilities: new Set(['vision', 'hearing', 'videoInput', 'decision']),
+  capabilities: new Set(['vision', 'hearing', 'videoInput', 'decision', 'zdr']),
   pricing: {
     text: {
       input: 0.15
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "cloudflare"
+    ]
   },
   metrics: {
     timeToFirstToken: 572,
@@ -3566,13 +4134,20 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 8192,
   tier: 'flagship',
   tokenizer: 'Other',
-  capabilities: new Set(['chat', 'json', 'streaming']),
+  capabilities: new Set(['chat', 'json', 'streaming', 'zdr']),
   supportedParameters: new Set(['frequencyPenalty', 'maxTokens', 'presencePenalty', 'responseFormat', 'stop', 'temperature', 'topP']),
   pricing: {
     text: {
       input: 0.19999999999999998,
       output: 0.8999999999999999
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "venice/fp16"
+    ]
   },
   metrics: {
     timeToFirstToken: 895.5,
@@ -3603,6 +4178,10 @@ export const openrouterModels: ModelInfo[] = [{
       output: 10
     }
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves cohere/command-a"
+  },
   metrics: {
     timeToFirstToken: 239.5,
     tokensPerSecond: 84.5
@@ -3623,7 +4202,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 64000,
   tier: 'flagship',
   tokenizer: 'Cohere',
-  capabilities: new Set(['vision', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming']),
+  capabilities: new Set(['vision', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'zdr']),
   supportedParameters: new Set(['frequencyPenalty', 'reason', 'maxTokens', 'presencePenalty', 'responseFormat', 'seed', 'stop', 'structuredOutput', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
@@ -3631,6 +4210,13 @@ export const openrouterModels: ModelInfo[] = [{
       output: 1.5,
       cached: 0.15
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "cohere/fp8"
+    ]
   },
   metrics: {
     timeToFirstToken: 322.5,
@@ -3659,6 +4245,10 @@ export const openrouterModels: ModelInfo[] = [{
       input: 0.15,
       output: 0.6
     }
+  },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves cohere/command-r-08-2024"
   },
   metrics: {
     timeToFirstToken: 269.5,
@@ -3689,6 +4279,10 @@ export const openrouterModels: ModelInfo[] = [{
       output: 10
     }
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves cohere/command-r-plus-08-2024"
+  },
   metrics: {
     timeToFirstToken: 467.5,
     tokensPerSecond: 20.5
@@ -3716,6 +4310,10 @@ export const openrouterModels: ModelInfo[] = [{
       input: 0.0375,
       output: 0.15
     }
+  },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves cohere/command-r7b-12-2024"
   },
   metrics: {
     timeToFirstToken: 323,
@@ -3746,6 +4344,10 @@ export const openrouterModels: ModelInfo[] = [{
       cost: 0.08
     }
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves cohere/embed-5-fast"
+  },
   metadata: {
     description: "Embed 5 Fast is the lower-latency, cost-efficient tier of Cohere's Embed 5 family of multimodal embedding models (about 1B parameters). It embeds text, images, and interleaved text and image content...",
     defaultParameters: {},
@@ -3770,6 +4372,10 @@ export const openrouterModels: ModelInfo[] = [{
       cost: 0.12
     }
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves cohere/embed-5-pro"
+  },
   metadata: {
     description: "Embed 5 Pro is the higher-accuracy tier of Cohere's Embed 5 family of multimodal embedding models (about 2.4B parameters). It embeds text, images, and interleaved text and image content into...",
     defaultParameters: {},
@@ -3788,6 +4394,10 @@ export const openrouterModels: ModelInfo[] = [{
   capabilities: new Set(['rerank']),
   pricing: {
     text: {}
+  },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves cohere/rerank-4-fast"
   },
   metadata: {
     description: "Cohere's AI search foundation model for enhancing the relevance of information surfaced within search and RAG systems. Features a 32K context window, multilingual support across 100+ languages, no data pre-processing...",
@@ -3808,6 +4418,10 @@ export const openrouterModels: ModelInfo[] = [{
   pricing: {
     text: {}
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves cohere/rerank-4-pro"
+  },
   metadata: {
     description: "Cohere's AI search foundation model for enhancing the relevance of information surfaced within search and RAG systems. Features a 32K context window, multilingual support across 100+ languages, no data pre-processing...",
     defaultParameters: {},
@@ -3826,6 +4440,10 @@ export const openrouterModels: ModelInfo[] = [{
   capabilities: new Set(['rerank']),
   pricing: {
     text: {}
+  },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves cohere/rerank-5-fast"
   },
   metadata: {
     description: "Rerank 5 Fast is the low-latency tier of Cohere's Rerank 5 family of reranking models. It scores and reorders candidate documents against a query and is suited for high-throughput retrieval...",
@@ -3846,6 +4464,10 @@ export const openrouterModels: ModelInfo[] = [{
   pricing: {
     text: {}
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves cohere/rerank-5-pro"
+  },
   metadata: {
     description: "Rerank 5 Pro is the higher-accuracy tier of Cohere's Rerank 5 family of reranking models. It scores and reorders candidate documents against a query and is suited for retrieval pipelines...",
     defaultParameters: {},
@@ -3861,9 +4483,17 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 3686,
   tier: 'flagship',
   tokenizer: 'Cohere',
-  capabilities: new Set(['rerank']),
+  capabilities: new Set(['rerank', 'zdr']),
   pricing: {
     text: {}
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "amazon-bedrock/eu-central-1",
+      "amazon-bedrock/us-east-1"
+    ]
   },
   metadata: {
     description: "Rerank v3.5 is designed to reorder search results for improved relevance. It supports multi-aspect and semi-structured data reranking over 100+ languages. Ideal for refining results from semantic or keyword search...",
@@ -3880,11 +4510,18 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 0,
   tier: 'flagship',
   tokenizer: 'Other',
-  capabilities: new Set(['audio']),
+  capabilities: new Set(['audio', 'zdr']),
   pricing: {
     text: {
       input: 30
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "deepgram"
+    ]
   },
   metadata: {
     description: "Aura-2 is a multilingual text-to-speech model from Deepgram. It supports Deepgram’s canonical Aura-2 voice catalog for speech synthesis across multiple languages.",
@@ -3992,11 +4629,18 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 0,
   tier: 'flagship',
   tokenizer: 'Other',
-  capabilities: new Set(['audio']),
+  capabilities: new Set(['audio', 'zdr']),
   pricing: {
     text: {
       input: 45
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "deepgram"
+    ]
   },
   metadata: {
     description: "Flux TTS is a text-to-speech model from Deepgram. It is suited for natural, expressive English speech synthesis across Deepgram's Flux voice catalog.",
@@ -4050,11 +4694,18 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 0,
   tier: 'flagship',
   tokenizer: 'Other',
-  capabilities: new Set(['hearing']),
+  capabilities: new Set(['hearing', 'zdr']),
   pricing: {
     text: {
       input: 71.6666666667
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "deepgram"
+    ]
   },
   metadata: {
     description: "Deepgram Nova-3 general-purpose speech-to-text model with monolingual and multilingual transcription support.",
@@ -4071,13 +4722,21 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 16000,
   tier: 'flagship',
   tokenizer: 'DeepSeek',
-  capabilities: new Set(['chat', 'json', 'structured', 'tools', 'streaming']),
+  capabilities: new Set(['chat', 'json', 'structured', 'tools', 'streaming', 'zdr']),
   supportedParameters: new Set(['frequencyPenalty', 'logitBias', 'maxTokens', 'presencePenalty', 'responseFormat', 'seed', 'stop', 'structuredOutput', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
       input: 0.2574,
       output: 1.0287
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "deepinfra/fp4",
+      "deepinfra/fp4/flex"
+    ]
   },
   metrics: {
     timeToFirstToken: 422.5,
@@ -4100,13 +4759,20 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 147456,
   tier: 'flagship',
   tokenizer: 'DeepSeek',
-  capabilities: new Set(['chat', 'json', 'structured', 'tools', 'streaming']),
+  capabilities: new Set(['chat', 'json', 'structured', 'tools', 'streaming', 'zdr']),
   supportedParameters: new Set(['frequencyPenalty', 'maxTokens', 'presencePenalty', 'responseFormat', 'seed', 'stop', 'structuredOutput', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
       input: 0.25,
       output: 1
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "featherless/fp4"
+    ]
   },
   metrics: {
     timeToFirstToken: 1248,
@@ -4129,7 +4795,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 147456,
   tier: 'flagship',
   tokenizer: 'DeepSeek',
-  capabilities: new Set(['chat', 'reasoning', 'json', 'structured', 'tools', 'streaming']),
+  capabilities: new Set(['chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'zdr']),
   supportedParameters: new Set(['frequencyPenalty', 'reason', 'logitBias', 'logProbabilities', 'maxTokens', 'presencePenalty', 'responseFormat', 'seed', 'stop', 'structuredOutput', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
@@ -4137,6 +4803,14 @@ export const openrouterModels: ModelInfo[] = [{
       output: 0.95,
       cached: 0.13
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "coreweave/fp8",
+      "deepinfra/fp4"
+    ]
   },
   metrics: {
     timeToFirstToken: 226,
@@ -4159,13 +4833,22 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 147456,
   tier: 'flagship',
   tokenizer: 'DeepSeek',
-  capabilities: new Set(['chat', 'reasoning', 'json', 'structured', 'tools', 'streaming']),
+  capabilities: new Set(['chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'zdr']),
   supportedParameters: new Set(['frequencyPenalty', 'reason', 'logitBias', 'logProbabilities', 'maxTokens', 'presencePenalty', 'responseFormat', 'seed', 'stop', 'structuredOutput', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
       input: 0.5,
       output: 2.1799999999999997
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "deepinfra/fp4",
+      "deepinfra/fp4/flex",
+      "featherless/fp4"
+    ]
   },
   metrics: {
     timeToFirstToken: 506,
@@ -4196,6 +4879,10 @@ export const openrouterModels: ModelInfo[] = [{
       output: 1
     }
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves deepseek/deepseek-v3.1-terminus"
+  },
   metrics: {
     timeToFirstToken: 1597,
     tokensPerSecond: 19
@@ -4217,7 +4904,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 147456,
   tier: 'flagship',
   tokenizer: 'DeepSeek',
-  capabilities: new Set(['chat', 'reasoning', 'json', 'structured', 'tools', 'streaming']),
+  capabilities: new Set(['chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'zdr']),
   supportedParameters: new Set(['frequencyPenalty', 'reason', 'logitBias', 'maxTokens', 'presencePenalty', 'responseFormat', 'seed', 'stop', 'structuredOutput', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
@@ -4225,6 +4912,15 @@ export const openrouterModels: ModelInfo[] = [{
       output: 0.38,
       cached: 0.13
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "deepinfra/fp4",
+      "featherless/fp8",
+      "venice"
+    ]
   },
   metrics: {
     timeToFirstToken: 682,
@@ -4257,6 +4953,10 @@ export const openrouterModels: ModelInfo[] = [{
       output: 0.41
     }
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves deepseek/deepseek-v3.2-exp"
+  },
   metrics: {
     timeToFirstToken: 2412,
     tokensPerSecond: 17
@@ -4281,7 +4981,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 393216,
   tier: 'flagship',
   tokenizer: 'DeepSeek',
-  capabilities: new Set(['chat', 'reasoning', 'json', 'structured', 'tools', 'streaming']),
+  capabilities: new Set(['chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'zdr']),
   supportedParameters: new Set(['frequencyPenalty', 'reason', 'logitBias', 'logProbabilities', 'maxTokens', 'presencePenalty', 'responseFormat', 'seed', 'stop', 'structuredOutput', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
@@ -4291,6 +4991,23 @@ export const openrouterModels: ModelInfo[] = [{
     }
   },
   reasoningEfforts: ["none","high","xhigh"],
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "azure/us",
+      "deepinfra/fp8",
+      "deepinfra/fp8/flex",
+      "deepinfra/fp8/priority",
+      "featherless/fp8",
+      "fireworks",
+      "mancer/fp8",
+      "parasail/fp8",
+      "relace/fp4",
+      "venice",
+      "wafer/mxfp4"
+    ]
+  },
   metrics: {
     timeToFirstToken: 344,
     tokensPerSecond: 163
@@ -4311,7 +5028,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 943718,
   tier: 'flagship',
   tokenizer: 'DeepSeek',
-  capabilities: new Set(['chat', 'reasoning', 'json', 'structured', 'tools', 'streaming']),
+  capabilities: new Set(['chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'zdr']),
   supportedParameters: new Set(['frequencyPenalty', 'reason', 'logitBias', 'logProbabilities', 'maxTokens', 'presencePenalty', 'responseFormat', 'seed', 'stop', 'structuredOutput', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
@@ -4321,6 +5038,30 @@ export const openrouterModels: ModelInfo[] = [{
     }
   },
   reasoningEfforts: ["none","low","high","max"],
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "baseten/fp32",
+      "baseten/fp8",
+      "cohere/fp8",
+      "coreweave/fp8",
+      "deepinfra/fp8",
+      "deepinfra/fp8/flex",
+      "deepinfra/fp8/priority",
+      "digitalocean",
+      "inceptron/fp4",
+      "mancer/fp8",
+      "nebius/fp8",
+      "parasail/fp8",
+      "relace/fp4",
+      "sail-research/fp4",
+      "sail-research/us",
+      "venice",
+      "wafer/fast",
+      "wafer/us"
+    ]
+  },
   metrics: {
     timeToFirstToken: 207,
     tokensPerSecond: 188
@@ -4351,6 +5092,10 @@ export const openrouterModels: ModelInfo[] = [{
     }
   },
   reasoningEfforts: ["none","low","high","max"],
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves deepseek/deepseek-v4-flash-0731:batch"
+  },
   metadata: {
     description: "DeepSeek V4 Flash 0731 is a sparse mixture-of-experts model from DeepSeek, with 13B active parameters out of 284B total. This re-post-trained revision is suited for coding, reasoning, and agent workflows....",
     defaultParameters: {},
@@ -4366,7 +5111,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 262144,
   tier: 'flagship',
   tokenizer: 'DeepSeek',
-  capabilities: new Set(['vision', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming']),
+  capabilities: new Set(['vision', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'zdr']),
   supportedParameters: new Set(['frequencyPenalty', 'reason', 'logitBias', 'maxTokens', 'presencePenalty', 'responseFormat', 'seed', 'stop', 'structuredOutput', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
@@ -4376,6 +5121,15 @@ export const openrouterModels: ModelInfo[] = [{
     }
   },
   reasoningEfforts: ["none","low","high","max"],
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "deepinfra/fp8",
+      "deepinfra/fp8/flex",
+      "deepinfra/fp8/priority"
+    ]
+  },
   metrics: {
     timeToFirstToken: 695,
     tokensPerSecond: 112
@@ -4396,7 +5150,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 393216,
   tier: 'flagship',
   tokenizer: 'DeepSeek',
-  capabilities: new Set(['chat', 'reasoning', 'json', 'structured', 'tools', 'streaming']),
+  capabilities: new Set(['chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'zdr']),
   supportedParameters: new Set(['frequencyPenalty', 'reason', 'logitBias', 'logProbabilities', 'maxTokens', 'presencePenalty', 'responseFormat', 'seed', 'stop', 'structuredOutput', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
@@ -4406,6 +5160,18 @@ export const openrouterModels: ModelInfo[] = [{
     }
   },
   reasoningEfforts: ["none","high","xhigh"],
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "azure/us",
+      "deepinfra/fp8",
+      "deepinfra/fp8/flex",
+      "deepinfra/fp8/priority",
+      "relace/fp4",
+      "venice"
+    ]
+  },
   metrics: {
     timeToFirstToken: 527,
     tokensPerSecond: 134
@@ -4429,7 +5195,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 393216,
   tier: 'flagship',
   tokenizer: 'DeepSeek',
-  capabilities: new Set(['chat', 'reasoning', 'json', 'structured', 'tools', 'streaming']),
+  capabilities: new Set(['chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'zdr']),
   supportedParameters: new Set(['frequencyPenalty', 'reason', 'logitBias', 'logProbabilities', 'maxTokens', 'presencePenalty', 'responseFormat', 'seed', 'stop', 'structuredOutput', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
@@ -4439,6 +5205,27 @@ export const openrouterModels: ModelInfo[] = [{
     }
   },
   reasoningEfforts: ["none","low","high","max"],
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "baseten/fp4",
+      "coreweave/fp8",
+      "deepinfra/fp8",
+      "deepinfra/fp8/flex",
+      "deepinfra/fp8/priority",
+      "digitalocean",
+      "nebius/fp8",
+      "parasail/fast",
+      "parasail/fp8",
+      "pearl-research/fp8",
+      "relace/fp4",
+      "together",
+      "venice",
+      "wafer/mxfp4",
+      "wafer/us"
+    ]
+  },
   metrics: {
     timeToFirstToken: 298,
     tokensPerSecond: 108
@@ -4462,7 +5249,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 943718,
   tier: 'flagship',
   tokenizer: 'DeepSeek',
-  capabilities: new Set(['vision', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming']),
+  capabilities: new Set(['vision', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'zdr']),
   supportedParameters: new Set(['frequencyPenalty', 'reason', 'logitBias', 'logProbabilities', 'maxTokens', 'presencePenalty', 'responseFormat', 'seed', 'stop', 'structuredOutput', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
@@ -4472,6 +5259,47 @@ export const openrouterModels: ModelInfo[] = [{
     }
   },
   reasoningEfforts: ["none","low","high","max"],
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "baseten",
+      "baseten/us",
+      "cohere/fp8",
+      "coreweave/fp8",
+      "crusoe/fp8",
+      "deepinfra/fp8",
+      "deepinfra/fp8/flex",
+      "deepinfra/fp8/priority",
+      "digitalocean",
+      "featherless/fp8",
+      "fireworks",
+      "fireworks/spot",
+      "fireworks/us",
+      "google-vertex/global",
+      "inference-net/fp8",
+      "inference-net/us",
+      "ionstream",
+      "makora/fp8",
+      "mancer/fp8",
+      "modal",
+      "nebius/fp8",
+      "open-inference/fp4",
+      "parasail/fast",
+      "parasail/fp8",
+      "reka",
+      "relace/fp4",
+      "river",
+      "together",
+      "together/us",
+      "venice/fp8",
+      "wafer/mxfp4",
+      "wafer/us"
+    ],
+    safetyRetention: [
+      "google-vertex/global"
+    ]
+  },
   metrics: {
     timeToFirstToken: 220,
     tokensPerSecond: 266
@@ -4492,7 +5320,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 943718,
   tier: 'flagship',
   tokenizer: 'DeepSeek',
-  capabilities: new Set(['vision', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming']),
+  capabilities: new Set(['vision', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'zdr']),
   supportedParameters: new Set(['frequencyPenalty', 'reason', 'logitBias', 'logProbabilities', 'maxTokens', 'presencePenalty', 'responseFormat', 'seed', 'stop', 'structuredOutput', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
@@ -4502,6 +5330,63 @@ export const openrouterModels: ModelInfo[] = [{
     }
   },
   reasoningEfforts: ["none","low","high","max"],
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "baseten",
+      "baseten/fast",
+      "cloudflare",
+      "cohere/fp8",
+      "coreweave/fp8",
+      "crusoe/fp8",
+      "deepinfra/fp8",
+      "deepinfra/fp8/flex",
+      "digitalocean",
+      "featherless/fp8",
+      "fireworks",
+      "fireworks/flex",
+      "fireworks/spot",
+      "fireworks/us",
+      "google-vertex/global",
+      "inceptron/fp4",
+      "inference-net/fp8",
+      "inference-net/us",
+      "ionstream",
+      "krea/fp8",
+      "makora/fp8",
+      "mistral/fp8",
+      "modal",
+      "modelrun/fp4",
+      "morph/fast",
+      "morph/fp8",
+      "near-ai",
+      "nebius/fp4",
+      "open-inference/fp4",
+      "parasail/fp8",
+      "particle-ai/us",
+      "particle-ai/us/flex",
+      "pearl-research/fp8",
+      "primalabs",
+      "primeintellect",
+      "reka",
+      "relace/fp4",
+      "river",
+      "sail-research/fp4",
+      "sail-research/fp4/us",
+      "tenstorrent/fp8",
+      "together",
+      "together/fast",
+      "together/us",
+      "venice/fp8",
+      "venice/ultrafast",
+      "wafer/mxfp4",
+      "wafer/us"
+    ],
+    safetyRetention: [
+      "google-vertex/global"
+    ]
+  },
   metrics: {
     timeToFirstToken: 218,
     tokensPerSecond: 576.5
@@ -4532,6 +5417,10 @@ export const openrouterModels: ModelInfo[] = [{
     }
   },
   reasoningEfforts: ["none","low","high","max"],
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves deepseek/deepseek-v4.1-flash-1017:batch"
+  },
   metadata: {
     description: "DeepSeek V4.1 Flash 1017 is the October 17, 2026 snapshot of DeepSeek V4.1 Flash, served by DeepSeek under the `deepseek-flash` API model name. V4.1 Flash is a sparse mixture-of-experts model...",
     defaultParameters: {},
@@ -4557,6 +5446,10 @@ export const openrouterModels: ModelInfo[] = [{
     }
   },
   reasoningEfforts: ["none","low","high","max"],
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves deepseek/deepseek-v4.1-flash:batch"
+  },
   metadata: {
     description: "DeepSeek V4.1 Flash is a sparse mixture-of-experts model from DeepSeek, and the first built on the company's Causal Encoder-Decoder (CED) architecture. It activates 8B parameters on input and 16B on...",
     defaultParameters: {},
@@ -4572,11 +5465,18 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 0,
   tier: 'flagship',
   tokenizer: 'Other',
-  capabilities: new Set(['audio']),
+  capabilities: new Set(['audio', 'zdr']),
   pricing: {
     text: {
       input: 40
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "elevenlabs"
+    ]
   },
   metadata: {
     description: "Eleven Flash v2 is an English-only, ultra-low-latency text-to-speech model from ElevenLabs. It is suited for conversational and real-time English use cases, and has a 30,000-character request limit.",
@@ -4615,11 +5515,18 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 0,
   tier: 'flagship',
   tokenizer: 'Other',
-  capabilities: new Set(['audio']),
+  capabilities: new Set(['audio', 'zdr']),
   pricing: {
     text: {
       input: 40
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "elevenlabs"
+    ]
   },
   metadata: {
     description: "Eleven Flash v2.5 is an ultra-low-latency text-to-speech model from ElevenLabs. It is suited for conversational and real-time use cases, supports 32 languages, and has a 40,000-character request limit.",
@@ -4659,11 +5566,18 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 0,
   tier: 'flagship',
   tokenizer: 'Other',
-  capabilities: new Set(['audio']),
+  capabilities: new Set(['audio', 'zdr']),
   pricing: {
     text: {
       input: 80
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "elevenlabs"
+    ]
   },
   metadata: {
     description: "Eleven Multilingual v2 is a text-to-speech model from ElevenLabs. It is suited for lifelike, consistent long-form narration such as voice-overs and audiobooks, supports 29 languages, and has a 10,000-character request...",
@@ -4703,11 +5617,18 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 0,
   tier: 'flagship',
   tokenizer: 'Other',
-  capabilities: new Set(['audio']),
+  capabilities: new Set(['audio', 'zdr']),
   pricing: {
     text: {
       input: 40
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "elevenlabs"
+    ]
   },
   metadata: {
     description: "Eleven Turbo v2 is an English-only, low-latency text-to-speech model from ElevenLabs. It is suited for developer use cases where speed matters and only English is needed, and has a 30,000-character...",
@@ -4746,11 +5667,18 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 0,
   tier: 'flagship',
   tokenizer: 'Other',
-  capabilities: new Set(['audio']),
+  capabilities: new Set(['audio', 'zdr']),
   pricing: {
     text: {
       input: 40
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "elevenlabs"
+    ]
   },
   metadata: {
     description: "Eleven Turbo v2.5 is a low-latency text-to-speech model from ElevenLabs. It balances quality and speed for developer use cases that need non-English languages, supports 32 languages, and has a 40,000-character...",
@@ -4789,11 +5717,18 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 0,
   tier: 'flagship',
   tokenizer: 'Other',
-  capabilities: new Set(['audio']),
+  capabilities: new Set(['audio', 'zdr']),
   pricing: {
     text: {
       input: 80
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "elevenlabs"
+    ]
   },
   metadata: {
     description: "Eleven v3 is a text-to-speech model from ElevenLabs. It produces emotionally rich, highly expressive speech with inline audio tags, supports 70+ languages, and has a 5,000-character request limit.",
@@ -4833,11 +5768,18 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 0,
   tier: 'flagship',
   tokenizer: 'Other',
-  capabilities: new Set(['audio']),
+  capabilities: new Set(['audio', 'zdr']),
   pricing: {
     text: {
       input: 40
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "elevenlabs"
+    ]
   },
   metadata: {
     description: "Eleven v3 Conversational is a text-to-speech model from ElevenLabs, a variant of Eleven v3 optimized for natural dialogue in conversational agents. It supports 70+ languages and has a 5,000-character request...",
@@ -4876,11 +5818,18 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 0,
   tier: 'flagship',
   tokenizer: 'Other',
-  capabilities: new Set(['audio']),
+  capabilities: new Set(['audio', 'zdr']),
   pricing: {
     text: {
       input: 80
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "elevenlabs"
+    ]
   },
   metadata: {
     description: "Eleven v4 is a text-to-speech model from ElevenLabs. It is ElevenLabs' most expressive model, with inline audio tags for emotional and delivery control, support for 90+ languages, and a 10,000-character...",
@@ -4920,11 +5869,18 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 0,
   tier: 'flagship',
   tokenizer: 'Other',
-  capabilities: new Set(['audio']),
+  capabilities: new Set(['audio', 'zdr']),
   pricing: {
     text: {
       input: 40
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "elevenlabs"
+    ]
   },
   metadata: {
     description: "Eleven v4 Turbo is a low-latency text-to-speech model from ElevenLabs. It keeps Eleven v4's expressive delivery and audio tags while being tuned for faster generation, with support for 90+ languages...",
@@ -4964,11 +5920,18 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 0,
   tier: 'flagship',
   tokenizer: 'Other',
-  capabilities: new Set(['hearing']),
+  capabilities: new Set(['hearing', 'zdr']),
   pricing: {
     text: {
       input: 61.111111111099994
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "elevenlabs"
+    ]
   },
   metadata: {
     description: "ElevenLabs Scribe v2 is a speech-to-text model that transcribes audio in 90+ languages with word-level timestamps, optional speaker diarization, and audio-event tagging.",
@@ -4985,11 +5948,18 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 0,
   tier: 'flagship',
   tokenizer: 'Other',
-  capabilities: new Set(['hearing']),
+  capabilities: new Set(['hearing', 'zdr']),
   pricing: {
     text: {
       input: 61.111111111099994
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "elevenlabs"
+    ]
   },
   metadata: {
     description: "ElevenLabs Scribe v2 Medical is a speech-to-text model tuned for clinical and medical terminology, with word-level timestamps, optional speaker diarization, and audio-event tagging.",
@@ -5005,7 +5975,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 256000,
   tier: 'flagship',
   tokenizer: 'Other',
-  capabilities: new Set(['vision', 'videoInput', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming']),
+  capabilities: new Set(['vision', 'videoInput', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'zdr']),
   supportedParameters: new Set(['frequencyPenalty', 'reason', 'logitBias', 'logProbabilities', 'maxTokens', 'presencePenalty', 'responseFormat', 'stop', 'structuredOutput', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
@@ -5013,6 +5983,13 @@ export const openrouterModels: ModelInfo[] = [{
       output: 3,
       cached: 0.06
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "together"
+    ]
   },
   metrics: {
     timeToFirstToken: 532,
@@ -5033,7 +6010,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 943718,
   tier: 'flagship',
   tokenizer: 'Other',
-  capabilities: new Set(['vision', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming']),
+  capabilities: new Set(['vision', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'zdr']),
   supportedParameters: new Set(['frequencyPenalty', 'reason', 'logitBias', 'logProbabilities', 'maxTokens', 'presencePenalty', 'responseFormat', 'stop', 'structuredOutput', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
@@ -5043,6 +6020,13 @@ export const openrouterModels: ModelInfo[] = [{
     }
   },
   reasoningEfforts: ["none","low","high","max"],
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "fireworks"
+    ]
+  },
   metrics: {
     timeToFirstToken: 718,
     tokensPerSecond: 83
@@ -5068,6 +6052,10 @@ export const openrouterModels: ModelInfo[] = [{
       input: 10
     }
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves fish-audio/drama-3"
+  },
   metadata: {
     description: "Drama 3 is a text-to-speech model from Fish Audio built for directed voice performances. You write the direction in plain language in square brackets before a line, such as `[nervous,...",
     defaultParameters: {},
@@ -5089,6 +6077,10 @@ export const openrouterModels: ModelInfo[] = [{
       input: 15
     }
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves fish-audio/s1"
+  },
   metadata: {
     description: "S1 is a multilingual text-to-speech model from Fish Audio. It is suited for voice applications that need broad emotional expression, using parenthetical controls to guide speaking style across its supported...",
     defaultParameters: {},
@@ -5108,6 +6100,10 @@ export const openrouterModels: ModelInfo[] = [{
     text: {
       input: 15
     }
+  },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves fish-audio/s2-pro"
   },
   metadata: {
     description: "S2 Pro is a multilingual text-to-speech model from Fish Audio. It is suited for expressive narration and multi-speaker dialogue, with natural-language controls for speaking style and emotion.",
@@ -5129,6 +6125,10 @@ export const openrouterModels: ModelInfo[] = [{
       input: 15
     }
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves fish-audio/s2.1-pro"
+  },
   metadata: {
     description: "S2.1 Pro is a production-oriented text-to-speech model from Fish Audio. It is suited for multilingual voice applications, expressive narration, and dialogue synthesis, with open-ended natural-language controls for speaking style and...",
     defaultParameters: {},
@@ -5147,6 +6147,10 @@ export const openrouterModels: ModelInfo[] = [{
   capabilities: new Set(['audio']),
   pricing: {
     text: {}
+  },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves fish-audio/s2.1-pro-free:free"
   },
   metadata: {
     description: "S2.1 Pro Free is the no-cost variant of Fish Audio S2.1 Pro, intended for testing, prototyping, and low-volume applications. It provides the same synthesis capabilities without production latency or availability...",
@@ -5169,6 +6173,10 @@ export const openrouterModels: ModelInfo[] = [{
       input: 100
     }
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves fish-audio/transcribe-1"
+  },
   metadata: {
     description: "Transcribe 1 is a speech-to-text model from Fish Audio. It is suited for audio transcription with automatic language detection and can return timestamped word-level segments when alignment details are requested.",
     defaultParameters: {},
@@ -5189,6 +6197,10 @@ export const openrouterModels: ModelInfo[] = [{
       input: 100
     }
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves fish-audio/transcribe-1-pro"
+  },
   metadata: {
     description: "Transcribe 1 Pro is a speech-to-text model from Fish Audio tuned for interviews, meetings, and podcasts. It labels speakers with inline `speaker` markers, preserves emotion and vocal-event cues such as...",
     defaultParameters: {},
@@ -5203,11 +6215,21 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 0,
   tier: 'flagship',
   tokenizer: 'Other',
-  capabilities: new Set(['hearing']),
+  capabilities: new Set(['hearing', 'zdr']),
   pricing: {
     text: {
       input: 266.666666667
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "google-vertex"
+    ],
+    safetyRetention: [
+      "google-vertex"
+    ]
   },
   metadata: {
     description: "Chirp 3 is Google's latest multilingual speech-to-text model. It offers enhanced transcription accuracy across 24 GA languages and 77+ preview languages, with support for automatic language detection, automatic punctuation, and...",
@@ -5247,6 +6269,10 @@ export const openrouterModels: ModelInfo[] = [{
   schema: {
     base: "google"
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves google/gemini-2.5-flash"
+  },
   metrics: {
     timeToFirstToken: 567,
     tokensPerSecond: 195
@@ -5268,7 +6294,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 8192,
   tier: 'efficient',
   tokenizer: 'Gemini',
-  capabilities: new Set(['vision', 'image', 'chat', 'json', 'structured', 'streaming', 'toolsStrict']),
+  capabilities: new Set(['vision', 'image', 'chat', 'json', 'structured', 'streaming', 'zdr', 'toolsStrict']),
   supportedParameters: new Set(['maxTokens', 'responseFormat', 'seed', 'stop', 'structuredOutput', 'temperature', 'topP']),
   pricing: {
     text: {
@@ -5292,6 +6318,16 @@ export const openrouterModels: ModelInfo[] = [{
   },
   schema: {
     base: "google"
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "google-vertex/global"
+    ],
+    safetyRetention: [
+      "google-vertex/global"
+    ]
   },
   metrics: {
     timeToFirstToken: 11980,
@@ -5336,6 +6372,10 @@ export const openrouterModels: ModelInfo[] = [{
   schema: {
     base: "google"
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves google/gemini-2.5-flash-lite"
+  },
   metrics: {
     timeToFirstToken: 361,
     tokensPerSecond: 231
@@ -5357,7 +6397,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 7372,
   tier: 'efficient',
   tokenizer: 'Gemini',
-  capabilities: new Set(['audio', 'toolsStrict']),
+  capabilities: new Set(['audio', 'zdr', 'toolsStrict']),
   pricing: {
     text: {
       input: 0.5,
@@ -5366,6 +6406,16 @@ export const openrouterModels: ModelInfo[] = [{
   },
   schema: {
     base: "google"
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "google-vertex/global"
+    ],
+    safetyRetention: [
+      "google-vertex/global"
+    ]
   },
   metadata: {
     description: "Gemini 2.5 Flash TTS is a text-to-speech model from Google. It turns text into single-speaker or multi-speaker audio, with style, pace, and tone steered by natural-language instructions in the prompt,...",
@@ -5436,6 +6486,10 @@ export const openrouterModels: ModelInfo[] = [{
   schema: {
     base: "google"
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves google/gemini-2.5-pro"
+  },
   metrics: {
     timeToFirstToken: 2478,
     tokensPerSecond: 104
@@ -5457,7 +6511,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 65536,
   tier: 'experimental',
   tokenizer: 'Gemini',
-  capabilities: new Set(['files', 'vision', 'hearing', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'toolsStrict']),
+  capabilities: new Set(['files', 'vision', 'hearing', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'zdr', 'toolsStrict']),
   supportedParameters: new Set(['reason', 'maxTokens', 'responseFormat', 'seed', 'stop', 'structuredOutput', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
@@ -5478,6 +6532,16 @@ export const openrouterModels: ModelInfo[] = [{
   },
   schema: {
     base: "google"
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "google-vertex/global"
+    ],
+    safetyRetention: [
+      "google-vertex/global"
+    ]
   },
   metrics: {
     timeToFirstToken: 2478,
@@ -5500,7 +6564,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 7372,
   tier: 'efficient',
   tokenizer: 'Gemini',
-  capabilities: new Set(['audio', 'toolsStrict']),
+  capabilities: new Set(['audio', 'zdr', 'toolsStrict']),
   pricing: {
     text: {
       input: 1,
@@ -5509,6 +6573,16 @@ export const openrouterModels: ModelInfo[] = [{
   },
   schema: {
     base: "google"
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "google-vertex/global"
+    ],
+    safetyRetention: [
+      "google-vertex/global"
+    ]
   },
   metadata: {
     description: "Gemini 2.5 Pro TTS is a text-to-speech model from Google. It turns text into single-speaker or multi-speaker audio, with style, pace, and tone steered by natural-language instructions in the prompt,...",
@@ -5556,7 +6630,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 65536,
   tier: 'experimental',
   tokenizer: 'Gemini',
-  capabilities: new Set(['vision', 'files', 'hearing', 'videoInput', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'toolsStrict']),
+  capabilities: new Set(['vision', 'files', 'hearing', 'videoInput', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'zdr', 'toolsStrict']),
   supportedParameters: new Set(['reason', 'maxTokens', 'responseFormat', 'seed', 'stop', 'structuredOutput', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
@@ -5578,6 +6652,20 @@ export const openrouterModels: ModelInfo[] = [{
   reasoningEfforts: ["none","minimal","low","medium","high"],
   schema: {
     base: "google"
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "google-vertex/global",
+      "google-vertex/global/flex",
+      "google-vertex/global/priority"
+    ],
+    safetyRetention: [
+      "google-vertex/global",
+      "google-vertex/global/flex",
+      "google-vertex/global/priority"
+    ]
   },
   metrics: {
     timeToFirstToken: 994.5,
@@ -5620,6 +6708,10 @@ export const openrouterModels: ModelInfo[] = [{
   schema: {
     base: "google"
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves google/gemini-3-flash-preview:batch"
+  },
   metadata: {
     description: "Gemini 3 Flash Preview is a high speed, high value thinking model designed for agentic workflows, multi turn chat, and coding assistance. It delivers near Pro level reasoning and tool...",
     defaultParameters: {},
@@ -5635,7 +6727,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 32768,
   tier: 'efficient',
   tokenizer: 'Gemini',
-  capabilities: new Set(['vision', 'image', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'toolsStrict']),
+  capabilities: new Set(['vision', 'image', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'zdr', 'toolsStrict']),
   supportedParameters: new Set(['reason', 'maxTokens', 'responseFormat', 'seed', 'stop', 'structuredOutput', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
@@ -5659,6 +6751,16 @@ export const openrouterModels: ModelInfo[] = [{
   },
   schema: {
     base: "google"
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "google-vertex/global"
+    ],
+    safetyRetention: [
+      "google-vertex/global"
+    ]
   },
   metrics: {
     timeToFirstToken: 17972,
@@ -5704,6 +6806,10 @@ export const openrouterModels: ModelInfo[] = [{
   schema: {
     base: "google"
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves google/gemini-3-pro-image-preview"
+  },
   metrics: {
     timeToFirstToken: 18033,
     tokensPerSecond: 0
@@ -5724,7 +6830,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 32768,
   tier: 'efficient',
   tokenizer: 'Gemini',
-  capabilities: new Set(['vision', 'image', 'chat', 'reasoning', 'json', 'structured', 'streaming', 'toolsStrict']),
+  capabilities: new Set(['vision', 'image', 'chat', 'reasoning', 'json', 'structured', 'streaming', 'zdr', 'toolsStrict']),
   supportedParameters: new Set(['reason', 'maxTokens', 'responseFormat', 'seed', 'structuredOutput', 'temperature', 'topP']),
   pricing: {
     text: {
@@ -5741,6 +6847,16 @@ export const openrouterModels: ModelInfo[] = [{
   reasoningEfforts: ["none","minimal","high"],
   schema: {
     base: "google"
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "google-vertex/global"
+    ],
+    safetyRetention: [
+      "google-vertex/global"
+    ]
   },
   metrics: {
     timeToFirstToken: 9308,
@@ -5779,6 +6895,10 @@ export const openrouterModels: ModelInfo[] = [{
   schema: {
     base: "google"
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves google/gemini-3.1-flash-image-preview"
+  },
   metrics: {
     timeToFirstToken: 15063,
     tokensPerSecond: 0
@@ -5799,7 +6919,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 65536,
   tier: 'efficient',
   tokenizer: 'Gemini',
-  capabilities: new Set(['vision', 'videoInput', 'files', 'hearing', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'toolsStrict']),
+  capabilities: new Set(['vision', 'videoInput', 'files', 'hearing', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'zdr', 'toolsStrict']),
   supportedParameters: new Set(['reason', 'maxTokens', 'responseFormat', 'seed', 'stop', 'structuredOutput', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
@@ -5822,6 +6942,20 @@ export const openrouterModels: ModelInfo[] = [{
   schema: {
     base: "google"
   },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "google-vertex/global",
+      "google-vertex/global/flex",
+      "google-vertex/global/priority"
+    ],
+    safetyRetention: [
+      "google-vertex/global",
+      "google-vertex/global/flex",
+      "google-vertex/global/priority"
+    ]
+  },
   metrics: {
     timeToFirstToken: 517,
     tokensPerSecond: 207
@@ -5841,7 +6975,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 58982,
   tier: 'efficient',
   tokenizer: 'Gemini',
-  capabilities: new Set(['vision', 'image', 'chat', 'reasoning', 'json', 'streaming', 'toolsStrict']),
+  capabilities: new Set(['vision', 'image', 'chat', 'reasoning', 'json', 'streaming', 'zdr', 'toolsStrict']),
   supportedParameters: new Set(['reason', 'maxTokens', 'responseFormat', 'seed', 'temperature', 'topP']),
   pricing: {
     text: {
@@ -5858,6 +6992,16 @@ export const openrouterModels: ModelInfo[] = [{
   reasoningEfforts: ["none","minimal","high"],
   schema: {
     base: "google"
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "google-vertex/global"
+    ],
+    safetyRetention: [
+      "google-vertex/global"
+    ]
   },
   metrics: {
     timeToFirstToken: 3808,
@@ -5902,6 +7046,10 @@ export const openrouterModels: ModelInfo[] = [{
   schema: {
     base: "google"
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves google/gemini-3.1-flash-lite-preview"
+  },
   metrics: {
     timeToFirstToken: 516,
     tokensPerSecond: 190
@@ -5944,6 +7092,10 @@ export const openrouterModels: ModelInfo[] = [{
   schema: {
     base: "google"
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves google/gemini-3.1-flash-lite:batch"
+  },
   metadata: {
     description: "Gemini 3.1 Flash Lite is Google’s GA high-efficiency multimodal model optimized for low-latency, high-volume workloads. It supports text, image, video, audio, and PDF inputs, and is designed for lightweight agentic...",
     defaultParameters: {},
@@ -5958,7 +7110,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 16384,
   tier: 'experimental',
   tokenizer: 'Gemini',
-  capabilities: new Set(['audio', 'toolsStrict']),
+  capabilities: new Set(['audio', 'zdr', 'toolsStrict']),
   pricing: {
     text: {
       input: 1,
@@ -5967,6 +7119,16 @@ export const openrouterModels: ModelInfo[] = [{
   },
   schema: {
     base: "google"
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "google-vertex/us-central1"
+    ],
+    safetyRetention: [
+      "google-vertex/us-central1"
+    ]
   },
   metadata: {
     description: "Gemini 3.1 Flash TTS Preview is a text-to-speech model from Google, and a substantial generational step up from Gemini 2.5 Flash TTS. It takes text input and produces audio output...",
@@ -6015,7 +7177,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 65536,
   tier: 'experimental',
   tokenizer: 'Gemini',
-  capabilities: new Set(['hearing', 'files', 'vision', 'videoInput', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'toolsStrict']),
+  capabilities: new Set(['hearing', 'files', 'vision', 'videoInput', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'zdr', 'toolsStrict']),
   supportedParameters: new Set(['reason', 'maxTokens', 'responseFormat', 'seed', 'stop', 'structuredOutput', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
@@ -6037,6 +7199,20 @@ export const openrouterModels: ModelInfo[] = [{
   reasoningEfforts: ["low","medium","high"],
   schema: {
     base: "google"
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "google-vertex/global",
+      "google-vertex/global/flex",
+      "google-vertex/global/priority"
+    ],
+    safetyRetention: [
+      "google-vertex/global",
+      "google-vertex/global/flex",
+      "google-vertex/global/priority"
+    ]
   },
   metrics: {
     timeToFirstToken: 2721,
@@ -6081,6 +7257,10 @@ export const openrouterModels: ModelInfo[] = [{
   schema: {
     base: "google"
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves google/gemini-3.1-pro-preview-customtools"
+  },
   metrics: {
     timeToFirstToken: 3354,
     tokensPerSecond: 66
@@ -6121,6 +7301,10 @@ export const openrouterModels: ModelInfo[] = [{
   schema: {
     base: "google"
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves google/gemini-3.1-pro-preview:batch"
+  },
   metadata: {
     description: "Gemini 3.1 Pro Preview is Google’s frontier reasoning model, delivering enhanced software engineering performance, improved agentic reliability, and more efficient token usage across complex workflows. Building on the multimodal foundation...",
     defaultParameters: {},
@@ -6136,7 +7320,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 65536,
   tier: 'efficient',
   tokenizer: 'Gemini',
-  capabilities: new Set(['vision', 'videoInput', 'files', 'hearing', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'toolsStrict']),
+  capabilities: new Set(['vision', 'videoInput', 'files', 'hearing', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'zdr', 'toolsStrict']),
   supportedParameters: new Set(['reason', 'maxTokens', 'responseFormat', 'seed', 'stop', 'structuredOutput', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
@@ -6159,6 +7343,20 @@ export const openrouterModels: ModelInfo[] = [{
   schema: {
     base: "google"
   },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "google-vertex/global",
+      "google-vertex/global/flex",
+      "google-vertex/global/priority"
+    ],
+    safetyRetention: [
+      "google-vertex/global",
+      "google-vertex/global/flex",
+      "google-vertex/global/priority"
+    ]
+  },
   metrics: {
     timeToFirstToken: 1137,
     tokensPerSecond: 189
@@ -6179,7 +7377,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 65536,
   tier: 'efficient',
   tokenizer: 'Gemini',
-  capabilities: new Set(['vision', 'videoInput', 'files', 'hearing', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'toolsStrict']),
+  capabilities: new Set(['vision', 'videoInput', 'files', 'hearing', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'zdr', 'toolsStrict']),
   supportedParameters: new Set(['reason', 'maxTokens', 'responseFormat', 'seed', 'stop', 'structuredOutput', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
@@ -6201,6 +7399,20 @@ export const openrouterModels: ModelInfo[] = [{
   reasoningEfforts: ["minimal","low","medium","high"],
   schema: {
     base: "google"
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "google-vertex/global",
+      "google-vertex/global/flex",
+      "google-vertex/global/priority"
+    ],
+    safetyRetention: [
+      "google-vertex/global",
+      "google-vertex/global/flex",
+      "google-vertex/global/priority"
+    ]
   },
   metrics: {
     timeToFirstToken: 732,
@@ -6243,6 +7455,10 @@ export const openrouterModels: ModelInfo[] = [{
   schema: {
     base: "google"
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves google/gemini-3.5-flash-lite:batch"
+  },
   metadata: {
     description: "Gemini 3.5 Flash Lite is a high-efficiency model from Google with upgraded agentic capabilities. It is suited for subagents that execute focused tasks within complex, multi-agent workflows.",
     defaultParameters: {},
@@ -6279,6 +7495,10 @@ export const openrouterModels: ModelInfo[] = [{
   schema: {
     base: "google"
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves google/gemini-3.5-flash:batch"
+  },
   metadata: {
     description: "Gemini 3.5 Flash is Google's high-efficiency multimodal model, bringing near-Pro level coding and reasoning at Flash-tier cost and speed. It is highly optimized for coding proficiency and parallel agentic execution...",
     defaultParameters: {},
@@ -6304,6 +7524,10 @@ export const openrouterModels: ModelInfo[] = [{
   schema: {
     base: "google"
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves google/gemini-3.5-transcribe"
+  },
   metadata: {
     description: "Gemini 3.5 Transcribe is a speech-to-text model from Google. It is suited for synchronous transcription that needs word-level timestamps or speaker diarization, with support for up to eight speakers. Audio...",
     defaultParameters: {},
@@ -6319,7 +7543,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 65536,
   tier: 'efficient',
   tokenizer: 'Gemini',
-  capabilities: new Set(['vision', 'videoInput', 'files', 'hearing', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'toolsStrict']),
+  capabilities: new Set(['vision', 'videoInput', 'files', 'hearing', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'zdr', 'toolsStrict']),
   supportedParameters: new Set(['reason', 'maxTokens', 'responseFormat', 'seed', 'stop', 'structuredOutput', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
@@ -6341,6 +7565,20 @@ export const openrouterModels: ModelInfo[] = [{
   reasoningEfforts: ["minimal","low","medium","high"],
   schema: {
     base: "google"
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "google-vertex/global",
+      "google-vertex/global/flex",
+      "google-vertex/global/priority"
+    ],
+    safetyRetention: [
+      "google-vertex/global",
+      "google-vertex/global/flex",
+      "google-vertex/global/priority"
+    ]
   },
   metrics: {
     timeToFirstToken: 1070,
@@ -6384,6 +7622,10 @@ export const openrouterModels: ModelInfo[] = [{
   schema: {
     base: "google"
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves google/gemini-3.6-flash:batch"
+  },
   metadata: {
     description: "Gemini 3.6 Flash is a high-efficiency model from Google for coding, agentic workflows, and web and app development. It is designed to produce polished outputs with fewer unnecessary edits and...",
     defaultParameters: {},
@@ -6398,7 +7640,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 65536,
   tier: 'efficient',
   tokenizer: 'Gemini',
-  capabilities: new Set(['vision', 'videoInput', 'files', 'hearing', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'toolsStrict']),
+  capabilities: new Set(['vision', 'videoInput', 'files', 'hearing', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'zdr', 'toolsStrict']),
   supportedParameters: new Set(['reason', 'maxTokens', 'responseFormat', 'seed', 'stop', 'structuredOutput', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
@@ -6420,6 +7662,20 @@ export const openrouterModels: ModelInfo[] = [{
   reasoningEfforts: ["low","medium","high"],
   schema: {
     base: "google"
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "google-vertex/global",
+      "google-vertex/global/flex",
+      "google-vertex/global/priority"
+    ],
+    safetyRetention: [
+      "google-vertex/global",
+      "google-vertex/global/flex",
+      "google-vertex/global/priority"
+    ]
   },
   metrics: {
     timeToFirstToken: 2100.5,
@@ -6463,6 +7719,10 @@ export const openrouterModels: ModelInfo[] = [{
   schema: {
     base: "google"
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves google/gemini-3.7-flash:batch"
+  },
   metadata: {
     description: "Gemini 3.7 Flash is a multimodal model from Google for fast agentic workflows, coding, and complex multi-step reasoning. It is designed for tasks that require responsive performance and reliable multi-step...",
     defaultParameters: {},
@@ -6477,7 +7737,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 65536,
   tier: 'efficient',
   tokenizer: 'Gemini',
-  capabilities: new Set(['vision', 'videoInput', 'files', 'hearing', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'toolsStrict']),
+  capabilities: new Set(['vision', 'videoInput', 'files', 'hearing', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'zdr', 'toolsStrict']),
   supportedParameters: new Set(['reason', 'maxTokens', 'responseFormat', 'seed', 'stop', 'structuredOutput', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
@@ -6500,6 +7760,20 @@ export const openrouterModels: ModelInfo[] = [{
   schema: {
     base: "google"
   },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "google-vertex/global",
+      "google-vertex/global/flex",
+      "google-vertex/global/priority"
+    ],
+    safetyRetention: [
+      "google-vertex/global",
+      "google-vertex/global/flex",
+      "google-vertex/global/priority"
+    ]
+  },
   metrics: {
     timeToFirstToken: 2121,
     tokensPerSecond: 75
@@ -6519,7 +7793,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 16384,
   tier: 'efficient',
   tokenizer: 'Gemini',
-  capabilities: new Set(['audio', 'toolsStrict']),
+  capabilities: new Set(['audio', 'zdr', 'toolsStrict']),
   pricing: {
     text: {
       input: 0.5,
@@ -6528,6 +7802,16 @@ export const openrouterModels: ModelInfo[] = [{
   },
   schema: {
     base: "google"
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "google-vertex/global"
+    ],
+    safetyRetention: [
+      "google-vertex/global"
+    ]
   },
   metadata: {
     description: "Gemini 3.8 Flash Lite TTS is a text-to-speech model from Google and the fast, high-throughput member of the 3.8 TTS family alongside [Gemini 3.8 Flash TTS](https://openrouter.ai/google/gemini-3.8-flash-tts). It is suited for...",
@@ -6576,7 +7860,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 16384,
   tier: 'efficient',
   tokenizer: 'Gemini',
-  capabilities: new Set(['audio', 'toolsStrict']),
+  capabilities: new Set(['audio', 'zdr', 'toolsStrict']),
   pricing: {
     text: {
       input: 0.5,
@@ -6585,6 +7869,16 @@ export const openrouterModels: ModelInfo[] = [{
   },
   schema: {
     base: "google"
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "google-vertex/global"
+    ],
+    safetyRetention: [
+      "google-vertex/global"
+    ]
   },
   metadata: {
     description: "Gemini 3.8 Flash TTS is a text-to-speech model from Google and the successor to [Gemini 3.1 Flash TTS Preview](https://openrouter.ai/google/gemini-3.1-flash-tts-preview). It is the creative tier of the 3.8 TTS family, suited...",
@@ -6656,6 +7950,10 @@ export const openrouterModels: ModelInfo[] = [{
   schema: {
     base: "google"
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves google/gemini-3.8-flash:batch"
+  },
   metadata: {
     description: "Gemini 3.8 Flash is Google's most intelligent Flash model with significant gains from 3.7 Flash across software engineering, agentic tasks, and multi-step reasoning.",
     defaultParameters: {},
@@ -6670,7 +7968,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 943718,
   tier: 'efficient',
   tokenizer: 'Gemini',
-  capabilities: new Set(['hearing', 'files', 'vision', 'videoInput', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'toolsStrict']),
+  capabilities: new Set(['hearing', 'files', 'vision', 'videoInput', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'zdr', 'toolsStrict']),
   supportedParameters: new Set(['reason', 'maxTokens', 'responseFormat', 'seed', 'stop', 'structuredOutput', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
@@ -6692,6 +7990,18 @@ export const openrouterModels: ModelInfo[] = [{
   reasoningEfforts: ["low","medium","high"],
   schema: {
     base: "google"
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "google-vertex/global",
+      "google-vertex/global/priority"
+    ],
+    safetyRetention: [
+      "google-vertex/global",
+      "google-vertex/global/priority"
+    ]
   },
   metrics: {
     timeToFirstToken: 3881,
@@ -6735,6 +8045,10 @@ export const openrouterModels: ModelInfo[] = [{
   schema: {
     base: "google"
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves google/gemini-4-argon:batch"
+  },
   metadata: {
     description: "Gemini 4 Argon is Google's flagship reasoning model, built for complex software engineering, deep mathematical and scientific problem solving, and autonomous multi-step agents. Google trained it to keep context across...",
     defaultParameters: {},
@@ -6749,7 +8063,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 943718,
   tier: 'efficient',
   tokenizer: 'Gemini',
-  capabilities: new Set(['hearing', 'files', 'vision', 'videoInput', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'toolsStrict']),
+  capabilities: new Set(['hearing', 'files', 'vision', 'videoInput', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'zdr', 'toolsStrict']),
   supportedParameters: new Set(['reason', 'maxTokens', 'responseFormat', 'seed', 'stop', 'structuredOutput', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
@@ -6771,6 +8085,18 @@ export const openrouterModels: ModelInfo[] = [{
   reasoningEfforts: ["low","medium","high"],
   schema: {
     base: "google"
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "google-vertex/global",
+      "google-vertex/global/priority"
+    ],
+    safetyRetention: [
+      "google-vertex/global",
+      "google-vertex/global/priority"
+    ]
   },
   metrics: {
     timeToFirstToken: 5076,
@@ -6814,6 +8140,10 @@ export const openrouterModels: ModelInfo[] = [{
   schema: {
     base: "google"
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves google/gemini-4-carbon:batch"
+  },
   metadata: {
     description: "Gemini 4 Carbon is a frontier Gemini 4 model from Google for coding, agentic and complex reasoning work. It takes text, image, audio, video and file input, supports long decode...",
     defaultParameters: {},
@@ -6828,7 +8158,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 943718,
   tier: 'efficient',
   tokenizer: 'Gemini',
-  capabilities: new Set(['hearing', 'files', 'vision', 'videoInput', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'toolsStrict']),
+  capabilities: new Set(['hearing', 'files', 'vision', 'videoInput', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'zdr', 'toolsStrict']),
   supportedParameters: new Set(['reason', 'maxTokens', 'responseFormat', 'seed', 'stop', 'structuredOutput', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
@@ -6850,6 +8180,18 @@ export const openrouterModels: ModelInfo[] = [{
   reasoningEfforts: ["low","medium","high","xhigh"],
   schema: {
     base: "google"
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "google-vertex/global",
+      "google-vertex/global/priority"
+    ],
+    safetyRetention: [
+      "google-vertex/global",
+      "google-vertex/global/priority"
+    ]
   },
   metrics: {
     timeToFirstToken: 1918,
@@ -6893,6 +8235,10 @@ export const openrouterModels: ModelInfo[] = [{
   schema: {
     base: "google"
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves google/gemini-4-hydrogen:batch"
+  },
   metadata: {
     description: "Gemini 4 Hydrogen is the high-efficiency workhorse model of the Gemini 4 family from Google, built for high-throughput agentic workflows, coding and multi-model routing at lower cost and latency than...",
     defaultParameters: {},
@@ -6907,7 +8253,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 943718,
   tier: 'efficient',
   tokenizer: 'Gemini',
-  capabilities: new Set(['hearing', 'files', 'vision', 'videoInput', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'toolsStrict']),
+  capabilities: new Set(['hearing', 'files', 'vision', 'videoInput', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'zdr', 'toolsStrict']),
   supportedParameters: new Set(['reason', 'maxTokens', 'responseFormat', 'seed', 'stop', 'structuredOutput', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
@@ -6929,6 +8275,18 @@ export const openrouterModels: ModelInfo[] = [{
   reasoningEfforts: ["low","medium","high","xhigh"],
   schema: {
     base: "google"
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "google-vertex/global",
+      "google-vertex/global/priority"
+    ],
+    safetyRetention: [
+      "google-vertex/global",
+      "google-vertex/global/priority"
+    ]
   },
   metrics: {
     timeToFirstToken: 3632,
@@ -6972,6 +8330,10 @@ export const openrouterModels: ModelInfo[] = [{
   schema: {
     base: "google"
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves google/gemini-4-neon:batch"
+  },
   metadata: {
     description: "Gemini 4 Neon is a fast, mid-priced model in the Gemini 4 family from Google, built for coding and agentic work. It is suited for repository and terminal coding, web...",
     defaultParameters: {},
@@ -6995,6 +8357,10 @@ export const openrouterModels: ModelInfo[] = [{
       web_search: 0.014
     }
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves google/gemini-decision-1"
+  },
   metrics: {
     timeToFirstToken: 501,
     tokensPerSecond: 0
@@ -7014,7 +8380,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 18000,
   tier: 'efficient',
   tokenizer: 'Gemini',
-  capabilities: new Set(['embedding']),
+  capabilities: new Set(['embedding', 'zdr']),
   pricing: {
     embeddings: {
       cost: 0.15
@@ -7022,6 +8388,16 @@ export const openrouterModels: ModelInfo[] = [{
   },
   embedding: {
     dimensions: 3072
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "google-vertex/us-central1"
+    ],
+    safetyRetention: [
+      "google-vertex/us-central1"
+    ]
   },
   metadata: {
     description: "gemini-embedding-001 provides a unified cutting edge experience across domains, including science, legal, finance, and coding. This embedding model has consistently held a top spot on the Massive Text Embedding Benchmark...",
@@ -7048,6 +8424,10 @@ export const openrouterModels: ModelInfo[] = [{
   embedding: {
     dimensions: 3072
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves google/gemini-embedding-001:batch"
+  },
   metadata: {
     description: "gemini-embedding-001 provides a unified cutting edge experience across domains, including science, legal, finance, and coding. This embedding model has consistently held a top spot on the Massive Text Embedding Benchmark...",
     defaultParameters: {},
@@ -7063,7 +8443,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 7372,
   tier: 'efficient',
   tokenizer: 'Gemini',
-  capabilities: new Set(['vision', 'files', 'hearing', 'videoInput', 'embedding', 'imageEmbedding', 'crossModalEmbedding']),
+  capabilities: new Set(['vision', 'files', 'hearing', 'videoInput', 'embedding', 'imageEmbedding', 'crossModalEmbedding', 'zdr']),
   pricing: {
     audio: {
       input: 6.5
@@ -7074,6 +8454,18 @@ export const openrouterModels: ModelInfo[] = [{
   },
   embedding: {
     dimensions: 3072
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "google-vertex/global",
+      "google-vertex/us"
+    ],
+    safetyRetention: [
+      "google-vertex/global",
+      "google-vertex/us"
+    ]
   },
   metadata: {
     description: "Gemini Embedding 2 is Google's first multimodal embedding model. We currently support mapping text and images into a unified vector space for semantic search and retrieval-augmented generation (RAG). It supports...",
@@ -7102,6 +8494,10 @@ export const openrouterModels: ModelInfo[] = [{
   embedding: {
     dimensions: 3072
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves google/gemini-embedding-2-preview"
+  },
   metadata: {
     description: "Gemini Embedding 2 Preview is Google's first multimodal embedding model. We currently support mapping text and images into a unified vector space for semantic search and retrieval-augmented generation (RAG). It...",
     defaultParameters: {},
@@ -7129,6 +8525,10 @@ export const openrouterModels: ModelInfo[] = [{
   embedding: {
     dimensions: 3072
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves google/gemini-embedding-2:batch"
+  },
   metadata: {
     description: "Gemini Embedding 2 is Google's first multimodal embedding model. We currently support mapping text and images into a unified vector space for semantic search and retrieval-augmented generation (RAG). It supports...",
     defaultParameters: {},
@@ -7143,7 +8543,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 58982,
   tier: 'flagship',
   tokenizer: 'Gemini',
-  capabilities: new Set(['vision', 'image', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming']),
+  capabilities: new Set(['vision', 'image', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'zdr']),
   supportedParameters: new Set(['reason', 'maxTokens', 'responseFormat', 'seed', 'structuredOutput', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
@@ -7158,6 +8558,16 @@ export const openrouterModels: ModelInfo[] = [{
     }
   },
   reasoningEfforts: ["none","minimal","high"],
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "google-vertex/global"
+    ],
+    safetyRetention: [
+      "google-vertex/global"
+    ]
+  },
   metrics: {
     timeToFirstToken: 17850.5,
     tokensPerSecond: 0
@@ -7189,6 +8599,10 @@ export const openrouterModels: ModelInfo[] = [{
     }
   },
   reasoningEfforts: ["low","high"],
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves google/gemini-omni-1.1-flash"
+  },
   metadata: {
     description: "Gemini Omni 1.1 Flash is Google's native multimodal video generation and editing model, the generally available successor to Gemini Omni Flash Preview. It is suited for text-to-video, image-to-video, first and...",
     defaultParameters: {},
@@ -7215,6 +8629,10 @@ export const openrouterModels: ModelInfo[] = [{
     }
   },
   reasoningEfforts: ["low","high"],
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves google/gemini-omni-1.2-flash"
+  },
   metrics: {
     timeToFirstToken: 43145,
     tokensPerSecond: 0
@@ -7234,7 +8652,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 2048,
   tier: 'flagship',
   tokenizer: 'Gemini',
-  capabilities: new Set(['chat', 'json', 'structured', 'streaming']),
+  capabilities: new Set(['chat', 'json', 'structured', 'streaming', 'zdr']),
   supportedParameters: new Set(['frequencyPenalty', 'maxTokens', 'presencePenalty', 'responseFormat', 'seed', 'stop', 'structuredOutput', 'temperature', 'topP']),
   pricing: {
     text: {
@@ -7244,6 +8662,13 @@ export const openrouterModels: ModelInfo[] = [{
   },
   schema: {
     base: "lenient"
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "nextbit/int4"
+    ]
   },
   metrics: {
     timeToFirstToken: 546,
@@ -7266,7 +8691,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 16384,
   tier: 'flagship',
   tokenizer: 'Gemini',
-  capabilities: new Set(['vision', 'chat', 'json', 'structured', 'tools', 'streaming']),
+  capabilities: new Set(['vision', 'chat', 'json', 'structured', 'tools', 'streaming', 'zdr']),
   supportedParameters: new Set(['frequencyPenalty', 'logitBias', 'maxTokens', 'presencePenalty', 'responseFormat', 'seed', 'stop', 'structuredOutput', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
@@ -7276,6 +8701,16 @@ export const openrouterModels: ModelInfo[] = [{
   },
   schema: {
     base: "lenient"
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "deepinfra/bf16",
+      "deepinfra/bf16/flex",
+      "deepinfra/bf16/priority",
+      "nextbit/int4"
+    ]
   },
   metrics: {
     timeToFirstToken: 505,
@@ -7298,7 +8733,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 16384,
   tier: 'flagship',
   tokenizer: 'Gemini',
-  capabilities: new Set(['vision', 'chat', 'json', 'structured', 'tools', 'streaming']),
+  capabilities: new Set(['vision', 'chat', 'json', 'structured', 'tools', 'streaming', 'zdr']),
   supportedParameters: new Set(['frequencyPenalty', 'logitBias', 'logProbabilities', 'maxTokens', 'presencePenalty', 'responseFormat', 'seed', 'stop', 'structuredOutput', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
@@ -7308,6 +8743,18 @@ export const openrouterModels: ModelInfo[] = [{
   },
   schema: {
     base: "lenient"
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "deepinfra/fp8",
+      "deepinfra/fp8/flex",
+      "deepinfra/fp8/priority",
+      "nebius/fp8",
+      "nextbit/fp8",
+      "parasail/fp8"
+    ]
   },
   metrics: {
     timeToFirstToken: 977,
@@ -7330,7 +8777,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 117964,
   tier: 'flagship',
   tokenizer: 'Gemini',
-  capabilities: new Set(['vision', 'chat', 'json', 'structured', 'streaming']),
+  capabilities: new Set(['vision', 'chat', 'json', 'structured', 'streaming', 'zdr']),
   supportedParameters: new Set(['frequencyPenalty', 'logitBias', 'logProbabilities', 'maxTokens', 'presencePenalty', 'responseFormat', 'seed', 'stop', 'structuredOutput', 'temperature', 'topP']),
   pricing: {
     text: {
@@ -7341,6 +8788,16 @@ export const openrouterModels: ModelInfo[] = [{
   },
   schema: {
     base: "lenient"
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "deepinfra/bf16",
+      "deepinfra/bf16/flex",
+      "deepinfra/bf16/priority",
+      "parasail/bf16"
+    ]
   },
   metrics: {
     timeToFirstToken: 306,
@@ -7363,7 +8820,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 235929,
   tier: 'flagship',
   tokenizer: 'Gemma',
-  capabilities: new Set(['vision', 'videoInput', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming']),
+  capabilities: new Set(['vision', 'videoInput', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'zdr']),
   supportedParameters: new Set(['frequencyPenalty', 'reason', 'logitBias', 'logProbabilities', 'maxTokens', 'presencePenalty', 'responseFormat', 'seed', 'stop', 'structuredOutput', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
@@ -7374,6 +8831,28 @@ export const openrouterModels: ModelInfo[] = [{
   },
   schema: {
     base: "lenient"
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "akashml/fp4",
+      "cloudflare",
+      "coreweave/bf16",
+      "deepinfra/fp8",
+      "google-vertex/global",
+      "io-net/fp8",
+      "makora",
+      "nextbit/fp4",
+      "parasail/bf16",
+      "primeintellect/bf16",
+      "primeintellect/fast",
+      "primeintellect/flex",
+      "venice/bf16"
+    ],
+    safetyRetention: [
+      "google-vertex/global"
+    ]
   },
   metrics: {
     timeToFirstToken: 211,
@@ -7407,6 +8886,10 @@ export const openrouterModels: ModelInfo[] = [{
   schema: {
     base: "lenient"
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves google/gemma-4-26b-a4b-it:free"
+  },
   metrics: {
     timeToFirstToken: 967,
     tokensPerSecond: 41
@@ -7431,7 +8914,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 16384,
   tier: 'flagship',
   tokenizer: 'Gemma',
-  capabilities: new Set(['vision', 'videoInput', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming']),
+  capabilities: new Set(['vision', 'videoInput', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'zdr']),
   supportedParameters: new Set(['frequencyPenalty', 'reason', 'logitBias', 'logProbabilities', 'maxTokens', 'presencePenalty', 'responseFormat', 'seed', 'stop', 'structuredOutput', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
@@ -7441,6 +8924,25 @@ export const openrouterModels: ModelInfo[] = [{
   },
   schema: {
     base: "lenient"
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "coreweave/fp4",
+      "crusoe",
+      "deepinfra/fp8",
+      "deepinfra/fp8/flex",
+      "deepinfra/fp8/priority",
+      "deepinfra/turbo",
+      "modal",
+      "modelrun/fp4",
+      "nextbit/fp4",
+      "parasail/fp8",
+      "primeintellect/fp8",
+      "sambanova",
+      "venice/fp4"
+    ]
   },
   metrics: {
     timeToFirstToken: 119,
@@ -7474,6 +8976,10 @@ export const openrouterModels: ModelInfo[] = [{
   schema: {
     base: "lenient"
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves google/gemma-4-31b-it:free"
+  },
   metrics: {
     timeToFirstToken: 1230.5,
     tokensPerSecond: 30
@@ -7503,6 +9009,10 @@ export const openrouterModels: ModelInfo[] = [{
   pricing: {
     text: {}
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves google/lyria-3-clip-preview"
+  },
   metrics: {
     timeToFirstToken: 2295.5,
     tokensPerSecond: 8
@@ -7525,6 +9035,10 @@ export const openrouterModels: ModelInfo[] = [{
   supportedParameters: new Set(['maxTokens', 'responseFormat', 'seed', 'temperature', 'topP']),
   pricing: {
     text: {}
+  },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves google/lyria-3-pro-preview"
   },
   metrics: {
     timeToFirstToken: 8609.5,
@@ -7550,6 +9064,10 @@ export const openrouterModels: ModelInfo[] = [{
   pricing: {
     text: {}
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves google/veo-3.1"
+  },
   metrics: {
     timeToFirstToken: 49801,
     tokensPerSecond: 0
@@ -7572,6 +9090,10 @@ export const openrouterModels: ModelInfo[] = [{
   supportedParameters: new Set(['maxTokens', 'responseFormat', 'seed', 'temperature', 'topP']),
   pricing: {
     text: {}
+  },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves google/veo-3.1-fast"
   },
   metrics: {
     timeToFirstToken: 85397,
@@ -7597,6 +9119,10 @@ export const openrouterModels: ModelInfo[] = [{
   pricing: {
     text: {}
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves google/veo-3.1-lite"
+  },
   metrics: {
     timeToFirstToken: 52900.5,
     tokensPerSecond: 0
@@ -7616,7 +9142,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 7372,
   tier: 'flagship',
   tokenizer: 'Llama2',
-  capabilities: new Set(['chat', 'json', 'structured', 'streaming']),
+  capabilities: new Set(['chat', 'json', 'structured', 'streaming', 'zdr']),
   supportedParameters: new Set(['frequencyPenalty', 'logitBias', 'logProbabilities', 'maxTokens', 'presencePenalty', 'responseFormat', 'seed', 'stop', 'structuredOutput', 'temperature', 'topP']),
   pricing: {
     text: {
@@ -7624,6 +9150,14 @@ export const openrouterModels: ModelInfo[] = [{
       output: 0.5,
       cached: 0.19999999999999998
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "mancer/fp8",
+      "parasail/fp16"
+    ]
   },
   metrics: {
     timeToFirstToken: 421.5,
@@ -7646,11 +9180,19 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 3686,
   tier: 'flagship',
   tokenizer: 'Other',
-  capabilities: new Set(['audio']),
+  capabilities: new Set(['audio', 'zdr']),
   pricing: {
     text: {
       input: 0.9900000000000001
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "deepinfra/us",
+      "together"
+    ]
   },
   metadata: {
     description: "Kokoro 82M is a lightweight, open-weight text-to-speech model from hexgrad. It converts text to speech across 8 languages (American and British English, Spanish, French, Hindi, Italian, Japanese, Portuguese, and Chinese)...",
@@ -7727,6 +9269,10 @@ export const openrouterModels: ModelInfo[] = [{
   pricing: {
     text: {}
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves heygen/avatar-iv"
+  },
   metrics: {
     timeToFirstToken: 66209,
     tokensPerSecond: 0
@@ -7749,6 +9295,10 @@ export const openrouterModels: ModelInfo[] = [{
   pricing: {
     text: {}
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves heygen/heygen-avatar-6"
+  },
   metrics: {
     timeToFirstToken: 34979,
     tokensPerSecond: 0
@@ -7770,6 +9320,10 @@ export const openrouterModels: ModelInfo[] = [{
   capabilities: new Set(['vision', 'videoInput', 'hearing']),
   pricing: {
     text: {}
+  },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves heygen/heygen-avatar-6-turbo"
   },
   metrics: {
     timeToFirstToken: 48664,
@@ -7794,6 +9348,10 @@ export const openrouterModels: ModelInfo[] = [{
     text: {
       input: 0.07
     }
+  },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves heygen/heygen-decision-1"
   },
   metrics: {
     timeToFirstToken: 3623.5,
@@ -7820,6 +9378,10 @@ export const openrouterModels: ModelInfo[] = [{
       input: 0.042000000003
     }
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves heygen/heygen-decision-1-turbo"
+  },
   metrics: {
     timeToFirstToken: 943,
     tokensPerSecond: 0
@@ -7842,6 +9404,10 @@ export const openrouterModels: ModelInfo[] = [{
   capabilities: new Set(['vision', 'videoInput', 'hearing']),
   pricing: {
     text: {}
+  },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves heygen/heygen-video-1"
   },
   metrics: {
     timeToFirstToken: 22019,
@@ -7866,6 +9432,10 @@ export const openrouterModels: ModelInfo[] = [{
     text: {
       input: 15
     }
+  },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves heygen/heygen-voice-1"
   },
   metadata: {
     description: "HeyGen Voice is a text-to-speech model from HeyGen. It comes with 10 default voices, or bring your own HeyGen key to use voice clones from your own account. It streams...",
@@ -7900,6 +9470,10 @@ export const openrouterModels: ModelInfo[] = [{
       input: 4
     }
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves heygen/heygen-voice-1-turbo"
+  },
   metadata: {
     description: "HeyGen Voice Turbo is a lower-latency version of HeyGen Voice, HeyGen's text-to-speech model. It has the same 10 default voices, or bring your own HeyGen key to use voice clones...",
     defaultParameters: {},
@@ -7931,6 +9505,10 @@ export const openrouterModels: ModelInfo[] = [{
   pricing: {
     text: {}
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves heygen/heygen-voice-1-turbo:free"
+  },
   metadata: {
     description: "HeyGen Voice Turbo is a lower-latency version of HeyGen Voice, HeyGen's text-to-speech model. It has the same 10 default voices, or bring your own HeyGen key to use voice clones...",
     defaultParameters: {},
@@ -7958,7 +9536,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 117964,
   tier: 'flagship',
   tokenizer: 'Other',
-  capabilities: new Set(['chat', 'reasoning', 'json', 'structured', 'tools', 'streaming']),
+  capabilities: new Set(['chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'zdr']),
   supportedParameters: new Set(['frequencyPenalty', 'reason', 'logitBias', 'logProbabilities', 'maxTokens', 'presencePenalty', 'responseFormat', 'seed', 'stop', 'structuredOutput', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
@@ -7968,6 +9546,14 @@ export const openrouterModels: ModelInfo[] = [{
     }
   },
   reasoningEfforts: ["none","low","high"],
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "coreweave/bf16",
+      "deepinfra/bf16"
+    ]
+  },
   metrics: {
     timeToFirstToken: 149.5,
     tokensPerSecond: 115
@@ -7991,7 +9577,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 32768,
   tier: 'flagship',
   tokenizer: 'Other',
-  capabilities: new Set(['chat', 'reasoning', 'json', 'structured', 'tools', 'streaming']),
+  capabilities: new Set(['chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'zdr']),
   supportedParameters: new Set(['frequencyPenalty', 'reason', 'logitBias', 'logProbabilities', 'maxTokens', 'presencePenalty', 'responseFormat', 'seed', 'stop', 'structuredOutput', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
@@ -7999,6 +9585,13 @@ export const openrouterModels: ModelInfo[] = [{
       output: 0.063,
       cached: 0.004200000000000001
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "deepinfra/fp4"
+    ]
   },
   metrics: {
     timeToFirstToken: 309,
@@ -8020,7 +9613,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 32768,
   tier: 'flagship',
   tokenizer: 'Other',
-  capabilities: new Set(['vision', 'videoInput', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming']),
+  capabilities: new Set(['vision', 'videoInput', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'zdr']),
   supportedParameters: new Set(['frequencyPenalty', 'reason', 'logitBias', 'maxTokens', 'presencePenalty', 'responseFormat', 'seed', 'stop', 'structuredOutput', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
@@ -8028,6 +9621,13 @@ export const openrouterModels: ModelInfo[] = [{
       output: 0.18,
       cached: 0.012
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "deepinfra/fp4"
+    ]
   },
   metrics: {
     timeToFirstToken: 1189.5,
@@ -8057,6 +9657,10 @@ export const openrouterModels: ModelInfo[] = [{
       output: 0.045,
       cached: 0.003
     }
+  },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves inclusionai/ling-3.0-tiny"
   },
   metrics: {
     timeToFirstToken: 509,
@@ -8091,6 +9695,10 @@ export const openrouterModels: ModelInfo[] = [{
       cached: 0.015
     }
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves inclusionai/ling-3.1-flash"
+  },
   metrics: {
     timeToFirstToken: 1570,
     tokensPerSecond: 70
@@ -8120,6 +9728,10 @@ export const openrouterModels: ModelInfo[] = [{
       cached: 0.06
     }
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves inclusionai/ling-3.2-flash"
+  },
   metrics: {
     timeToFirstToken: 980,
     tokensPerSecond: 123.5
@@ -8140,7 +9752,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 32768,
   tier: 'flagship',
   tokenizer: 'Other',
-  capabilities: new Set(['vision', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming']),
+  capabilities: new Set(['vision', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'zdr']),
   supportedParameters: new Set(['frequencyPenalty', 'reason', 'logitBias', 'maxTokens', 'presencePenalty', 'responseFormat', 'seed', 'stop', 'structuredOutput', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
@@ -8148,6 +9760,13 @@ export const openrouterModels: ModelInfo[] = [{
       output: 0.18,
       cached: 0.012
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "deepinfra/fp4"
+    ]
   },
   metrics: {
     timeToFirstToken: 1149,
@@ -8169,7 +9788,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 8192,
   tier: 'efficient',
   tokenizer: 'Other',
-  capabilities: new Set(['chat', 'json', 'structured', 'streaming']),
+  capabilities: new Set(['chat', 'json', 'structured', 'streaming', 'zdr']),
   supportedParameters: new Set(['frequencyPenalty', 'logitBias', 'maxTokens', 'presencePenalty', 'responseFormat', 'seed', 'stop', 'structuredOutput', 'temperature', 'topP']),
   pricing: {
     text: {
@@ -8177,6 +9796,14 @@ export const openrouterModels: ModelInfo[] = [{
       output: 0.22999999999999998,
       cached: 0.049999999999999996
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "inference-net/bf16",
+      "inference-net/us"
+    ]
   },
   metadata: {
     description: "Schematron V2 Small is a 3B-parameter HTML-to-JSON extraction model from Inference.net. It prioritizes extraction quality for complex schemas and long pages. Extraction instructions must be supplied through a JSON schema...",
@@ -8193,7 +9820,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 8192,
   tier: 'flagship',
   tokenizer: 'Other',
-  capabilities: new Set(['chat', 'json', 'structured', 'streaming']),
+  capabilities: new Set(['chat', 'json', 'structured', 'streaming', 'zdr']),
   supportedParameters: new Set(['frequencyPenalty', 'logitBias', 'maxTokens', 'presencePenalty', 'responseFormat', 'seed', 'stop', 'structuredOutput', 'temperature', 'topP']),
   pricing: {
     text: {
@@ -8201,6 +9828,14 @@ export const openrouterModels: ModelInfo[] = [{
       output: 0.15,
       cached: 0.03
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "inference-net/bf16",
+      "inference-net/us"
+    ]
   },
   metrics: {
     timeToFirstToken: 355,
@@ -8221,7 +9856,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 460,
   tier: 'flagship',
   tokenizer: 'Other',
-  capabilities: new Set(['embedding']),
+  capabilities: new Set(['embedding', 'zdr']),
   pricing: {
     embeddings: {
       cost: 0.005
@@ -8233,6 +9868,13 @@ export const openrouterModels: ModelInfo[] = [{
       query: "query: "
     },
     dimensions: 768
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "deepinfra/us"
+    ]
   },
   metadata: {
     description: "The e5-base-v2 embedding model encodes English sentences and paragraphs into a 768-dimensional dense vector space, producing efficient and high-quality semantic embeddings optimized for tasks such as semantic search, similarity scoring,...",
@@ -8249,7 +9891,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 460,
   tier: 'flagship',
   tokenizer: 'Other',
-  capabilities: new Set(['embedding']),
+  capabilities: new Set(['embedding', 'zdr']),
   pricing: {
     embeddings: {
       cost: 0.01
@@ -8261,6 +9903,13 @@ export const openrouterModels: ModelInfo[] = [{
       query: "query: "
     },
     dimensions: 1024
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "deepinfra/us"
+    ]
   },
   metadata: {
     description: "The e5-large-v2 embedding model maps English sentences, paragraphs, and documents into a 1024-dimensional dense vector space, delivering high-accuracy semantic embeddings optimized for retrieval, semantic search, reranking, and similarity-scoring tasks.",
@@ -8277,7 +9926,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 460,
   tier: 'flagship',
   tokenizer: 'Other',
-  capabilities: new Set(['embedding']),
+  capabilities: new Set(['embedding', 'zdr']),
   pricing: {
     embeddings: {
       cost: 0.01
@@ -8289,6 +9938,13 @@ export const openrouterModels: ModelInfo[] = [{
       query: "query: "
     },
     dimensions: 1024
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "deepinfra/fp32"
+    ]
   },
   metadata: {
     description: "The multilingual-e5-large embedding model encodes sentences, paragraphs, and documents across over 90 languages into a 1024-dimensional dense vector space, delivering robust semantic embeddings optimized for multilingual retrieval, cross-language similarity, and...",
@@ -8312,6 +9968,10 @@ export const openrouterModels: ModelInfo[] = [{
       input: 0.041999999999999996
     }
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves jaredpalmer/kev-4b"
+  },
   metrics: {
     timeToFirstToken: 1471,
     tokensPerSecond: 0
@@ -8332,13 +9992,20 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 58982,
   tier: 'flagship',
   tokenizer: 'Media',
-  capabilities: new Set(['vision', 'image']),
+  capabilities: new Set(['vision', 'image', 'zdr']),
   pricing: {
     text: {},
     image: {
       input: 14.3712574850299,
       tokens: 14.3712574850299
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "krea"
+    ]
   },
   metrics: {
     timeToFirstToken: 23402.5,
@@ -8358,13 +10025,20 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 58982,
   tier: 'flagship',
   tokenizer: 'Media',
-  capabilities: new Set(['vision', 'image']),
+  capabilities: new Set(['vision', 'image', 'zdr']),
   pricing: {
     text: {},
     image: {
       input: 14.3712574850299,
       tokens: 14.3712574850299
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "krea"
+    ]
   },
   metadata: {
     description: "Krea 2 Large is Krea's high-capability image generation model, more than twice the size of Krea 2 Medium. Its lighter post-training gives images a rawer, more textured, and flexible character,...",
@@ -8380,13 +10054,20 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 58982,
   tier: 'flagship',
   tokenizer: 'Media',
-  capabilities: new Set(['vision', 'image']),
+  capabilities: new Set(['vision', 'image', 'zdr']),
   pricing: {
     text: {},
     image: {
       input: 7.185628742514971,
       tokens: 7.185628742514971
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "krea"
+    ]
   },
   metrics: {
     timeToFirstToken: 20919.5,
@@ -8406,13 +10087,20 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 58982,
   tier: 'flagship',
   tokenizer: 'Media',
-  capabilities: new Set(['vision', 'image']),
+  capabilities: new Set(['vision', 'image', 'zdr']),
   pricing: {
     text: {},
     image: {
       input: 3.59281437125749,
       tokens: 3.59281437125749
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "krea"
+    ]
   },
   metrics: {
     timeToFirstToken: 24902,
@@ -8441,6 +10129,10 @@ export const openrouterModels: ModelInfo[] = [{
       cached: 0.04
     }
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves kt/midm-k-3.0-pro"
+  },
   metrics: {
     timeToFirstToken: 585,
     tokensPerSecond: 175
@@ -8460,12 +10152,19 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 29491,
   tier: 'flagship',
   tokenizer: 'Other',
-  capabilities: new Set(['vision', 'decision']),
+  capabilities: new Set(['vision', 'decision', 'zdr']),
   pricing: {
     text: {
       input: 0.041999999999999996,
       cached: 0.041999999999999996
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "liquid"
+    ]
   },
   metrics: {
     timeToFirstToken: 481,
@@ -8486,11 +10185,18 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 58982,
   tier: 'flagship',
   tokenizer: 'Other',
-  capabilities: new Set(['vision', 'decision']),
+  capabilities: new Set(['vision', 'decision', 'zdr']),
   pricing: {
     text: {
       input: 0.02
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "liquid"
+    ]
   },
   metrics: {
     timeToFirstToken: 128,
@@ -8511,11 +10217,18 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 58982,
   tier: 'flagship',
   tokenizer: 'Other',
-  capabilities: new Set(['vision', 'decision']),
+  capabilities: new Set(['vision', 'decision', 'zdr']),
   pricing: {
     text: {
       input: 0.041999999999999996
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "liquid"
+    ]
   },
   metrics: {
     timeToFirstToken: 220,
@@ -8536,7 +10249,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 8192,
   tier: 'flagship',
   tokenizer: 'Other',
-  capabilities: new Set(['chat', 'reasoning', 'json', 'structured', 'tools', 'streaming']),
+  capabilities: new Set(['chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'zdr']),
   supportedParameters: new Set(['frequencyPenalty', 'reason', 'logProbabilities', 'maxTokens', 'presencePenalty', 'responseFormat', 'seed', 'stop', 'structuredOutput', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
@@ -8544,6 +10257,13 @@ export const openrouterModels: ModelInfo[] = [{
       output: 0.7,
       cached: 0.024999999999999998
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "liquid"
+    ]
   },
   metrics: {
     timeToFirstToken: 151,
@@ -8569,7 +10289,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 8192,
   tier: 'flagship',
   tokenizer: 'Other',
-  capabilities: new Set(['chat', 'reasoning', 'json', 'structured', 'tools', 'streaming']),
+  capabilities: new Set(['chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'zdr']),
   supportedParameters: new Set(['frequencyPenalty', 'reason', 'logProbabilities', 'maxTokens', 'presencePenalty', 'responseFormat', 'seed', 'stop', 'structuredOutput', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
@@ -8577,6 +10297,13 @@ export const openrouterModels: ModelInfo[] = [{
       output: 0.19999999999999998,
       cached: 0.02
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "liquid"
+    ]
   },
   metrics: {
     timeToFirstToken: 114,
@@ -8607,6 +10334,10 @@ export const openrouterModels: ModelInfo[] = [{
   pricing: {
     text: {}
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves liquid/lfm-3-1.7b:free"
+  },
   metrics: {
     timeToFirstToken: 443,
     tokensPerSecond: 187
@@ -8631,7 +10362,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 6000,
   tier: 'experimental',
   tokenizer: 'Llama2',
-  capabilities: new Set(['chat', 'json', 'streaming']),
+  capabilities: new Set(['chat', 'json', 'streaming', 'zdr']),
   supportedParameters: new Set(['frequencyPenalty', 'logitBias', 'logProbabilities', 'maxTokens', 'presencePenalty', 'responseFormat', 'seed', 'stop', 'temperature', 'topP']),
   pricing: {
     text: {
@@ -8639,6 +10370,13 @@ export const openrouterModels: ModelInfo[] = [{
       output: 0.5,
       cached: 0.3
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "mancer/fp8"
+    ]
   },
   metrics: {
     timeToFirstToken: 876,
@@ -8659,13 +10397,20 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 8192,
   tier: 'flagship',
   tokenizer: 'Llama3',
-  capabilities: new Set(['chat', 'tools', 'streaming']),
+  capabilities: new Set(['chat', 'tools', 'streaming', 'zdr']),
   supportedParameters: new Set(['maxTokens', 'stop', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
       input: 0.72,
       output: 0.72
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "amazon-bedrock"
+    ]
   },
   metrics: {
     timeToFirstToken: 404,
@@ -8688,7 +10433,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 117964,
   tier: 'flagship',
   tokenizer: 'Llama3',
-  capabilities: new Set(['chat', 'json', 'structured', 'tools', 'streaming']),
+  capabilities: new Set(['chat', 'json', 'structured', 'tools', 'streaming', 'zdr']),
   supportedParameters: new Set(['frequencyPenalty', 'logitBias', 'logProbabilities', 'maxTokens', 'presencePenalty', 'responseFormat', 'seed', 'stop', 'structuredOutput', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
@@ -8696,6 +10441,16 @@ export const openrouterModels: ModelInfo[] = [{
       output: 0.08,
       cached: 0.024999999999999998
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "amazon-bedrock/us-east-1",
+      "coreweave/bf16",
+      "deepinfra/fp8",
+      "groq"
+    ]
   },
   metrics: {
     timeToFirstToken: 91,
@@ -8718,13 +10473,20 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 117964,
   tier: 'flagship',
   tokenizer: 'Llama3',
-  capabilities: new Set(['chat', 'structured', 'streaming']),
+  capabilities: new Set(['chat', 'structured', 'streaming', 'zdr']),
   supportedParameters: new Set(['frequencyPenalty', 'logitBias', 'logProbabilities', 'maxTokens', 'presencePenalty', 'seed', 'stop', 'structuredOutput', 'temperature', 'topP']),
   pricing: {
     text: {
       input: 0.049999999999999996,
       output: 0.33
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "parasail/bf16"
+    ]
   },
   metrics: {
     timeToFirstToken: 365.5,
@@ -8747,7 +10509,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 32768,
   tier: 'flagship',
   tokenizer: 'Llama3',
-  capabilities: new Set(['chat', 'json', 'structured', 'tools', 'streaming']),
+  capabilities: new Set(['chat', 'json', 'structured', 'tools', 'streaming', 'zdr']),
   supportedParameters: new Set(['frequencyPenalty', 'logitBias', 'logProbabilities', 'maxTokens', 'presencePenalty', 'responseFormat', 'seed', 'stop', 'structuredOutput', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
@@ -8755,6 +10517,19 @@ export const openrouterModels: ModelInfo[] = [{
       output: 0.7899999999999999,
       cached: 0.295
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "akashml/fp8",
+      "amazon-bedrock/us-east-1",
+      "cloudflare/fp8",
+      "coreweave/fp16",
+      "deepinfra/turbo",
+      "groq",
+      "parasail/fp8"
+    ]
   },
   metrics: {
     timeToFirstToken: 205,
@@ -8777,7 +10552,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 32768,
   tier: 'flagship',
   tokenizer: 'Llama4',
-  capabilities: new Set(['vision', 'chat', 'json', 'structured', 'tools', 'streaming']),
+  capabilities: new Set(['vision', 'chat', 'json', 'structured', 'tools', 'streaming', 'zdr']),
   supportedParameters: new Set(['frequencyPenalty', 'logitBias', 'logProbabilities', 'maxTokens', 'presencePenalty', 'responseFormat', 'seed', 'stop', 'structuredOutput', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
@@ -8785,6 +10560,13 @@ export const openrouterModels: ModelInfo[] = [{
       output: 1,
       cached: 0.16999999999999998
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "parasail/fp8"
+    ]
   },
   metrics: {
     timeToFirstToken: 431,
@@ -8807,13 +10589,22 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 16384,
   tier: 'flagship',
   tokenizer: 'Llama4',
-  capabilities: new Set(['vision', 'chat', 'structured', 'tools', 'streaming']),
+  capabilities: new Set(['vision', 'chat', 'structured', 'tools', 'streaming', 'zdr']),
   supportedParameters: new Set(['frequencyPenalty', 'logitBias', 'maxTokens', 'presencePenalty', 'seed', 'stop', 'structuredOutput', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
       input: 0.09999999999999999,
       output: 0.3
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "deepinfra/fp8",
+      "deepinfra/fp8/flex",
+      "deepinfra/fp8/priority"
+    ]
   },
   metrics: {
     timeToFirstToken: 310,
@@ -8836,13 +10627,22 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 16384,
   tier: 'flagship',
   tokenizer: 'Other',
-  capabilities: new Set(['vision', 'chat', 'streaming']),
+  capabilities: new Set(['vision', 'chat', 'streaming', 'zdr']),
   supportedParameters: new Set(['frequencyPenalty', 'logitBias', 'maxTokens', 'presencePenalty', 'seed', 'stop', 'temperature', 'topP']),
   pricing: {
     text: {
       input: 0.18,
       output: 0.18
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "deepinfra/bf16",
+      "deepinfra/bf16/flex",
+      "deepinfra/bf16/priority"
+    ]
   },
   metadata: {
     description: "Llama Guard 4 is a Llama 4 Scout-derived multimodal pretrained model, fine-tuned for content safety classification. Similar to previous versions, it can be used to classify content in both LLM...",
@@ -8861,7 +10661,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 943718,
   tier: 'flagship',
   tokenizer: 'Other',
-  capabilities: new Set(['vision', 'videoInput', 'files', 'hearing', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming']),
+  capabilities: new Set(['vision', 'videoInput', 'files', 'hearing', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'zdr']),
   supportedParameters: new Set(['reason', 'maxTokens', 'responseFormat', 'seed', 'structuredOutput', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
@@ -8875,6 +10675,16 @@ export const openrouterModels: ModelInfo[] = [{
     }
   },
   reasoningEfforts: ["minimal","low","medium","high","xhigh","max"],
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "google-vertex/global"
+    ],
+    safetyRetention: [
+      "google-vertex/global"
+    ]
+  },
   metrics: {
     timeToFirstToken: 1436.5,
     tokensPerSecond: 238
@@ -8894,7 +10704,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 16384,
   tier: 'flagship',
   tokenizer: 'Other',
-  capabilities: new Set(['vision', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming']),
+  capabilities: new Set(['vision', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'zdr']),
   supportedParameters: new Set(['frequencyPenalty', 'reason', 'logitBias', 'logProbabilities', 'maxTokens', 'presencePenalty', 'responseFormat', 'seed', 'stop', 'structuredOutput', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
@@ -8904,6 +10714,16 @@ export const openrouterModels: ModelInfo[] = [{
     }
   },
   reasoningEfforts: ["low","medium","high","xhigh"],
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "deepinfra/bf16",
+      "modelrun/bf16",
+      "together",
+      "together/us"
+    ]
+  },
   metrics: {
     timeToFirstToken: 504,
     tokensPerSecond: 76
@@ -8938,6 +10758,10 @@ export const openrouterModels: ModelInfo[] = [{
     }
   },
   reasoningEfforts: ["low","medium","high","xhigh"],
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves meta/muse-glimmer-30b:batch"
+  },
   metadata: {
     description: "Muse Glimmer 30B is a dense, open-weight multimodal model from Meta Superintelligence Labs, distilled from Muse Spark and optimized for autonomous agents on consumer hardware. It is suited for long-horizon...",
     defaultParameters: {
@@ -8965,6 +10789,10 @@ export const openrouterModels: ModelInfo[] = [{
       input: 2.39520958083832,
       tokens: 2.39520958083832
     }
+  },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves meta/muse-image"
   },
   metrics: {
     timeToFirstToken: 18920,
@@ -8998,6 +10826,10 @@ export const openrouterModels: ModelInfo[] = [{
     }
   },
   reasoningEfforts: ["minimal","low","medium","high","xhigh"],
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves meta/muse-spark-1.1"
+  },
   metrics: {
     timeToFirstToken: 1239,
     tokensPerSecond: 140
@@ -9030,6 +10862,10 @@ export const openrouterModels: ModelInfo[] = [{
     }
   },
   reasoningEfforts: ["minimal","low","medium","high","xhigh"],
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves meta/muse-spark-1.2"
+  },
   metrics: {
     timeToFirstToken: 2926,
     tokensPerSecond: 165
@@ -9049,7 +10885,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 943718,
   tier: 'flagship',
   tokenizer: 'Other',
-  capabilities: new Set(['vision', 'videoInput', 'files', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming']),
+  capabilities: new Set(['vision', 'videoInput', 'files', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'zdr']),
   supportedParameters: new Set(['reason', 'maxTokens', 'responseFormat', 'seed', 'structuredOutput', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
@@ -9062,6 +10898,16 @@ export const openrouterModels: ModelInfo[] = [{
     }
   },
   reasoningEfforts: ["minimal","low","medium","high","xhigh","max"],
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "google-vertex/global"
+    ],
+    safetyRetention: [
+      "google-vertex/global"
+    ]
+  },
   metrics: {
     timeToFirstToken: 2002,
     tokensPerSecond: 163
@@ -9081,7 +10927,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 943718,
   tier: 'flagship',
   tokenizer: 'Other',
-  capabilities: new Set(['vision', 'videoInput', 'files', 'hearing', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming']),
+  capabilities: new Set(['vision', 'videoInput', 'files', 'hearing', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'zdr']),
   supportedParameters: new Set(['frequencyPenalty', 'reason', 'logitBias', 'logProbabilities', 'maxTokens', 'presencePenalty', 'responseFormat', 'seed', 'stop', 'structuredOutput', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
@@ -9091,6 +10937,17 @@ export const openrouterModels: ModelInfo[] = [{
     }
   },
   reasoningEfforts: ["low","medium","high","xhigh"],
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "baseten/fp4",
+      "fireworks",
+      "modal",
+      "nebius/fp4",
+      "together"
+    ]
+  },
   metrics: {
     timeToFirstToken: 308,
     tokensPerSecond: 276.5
@@ -9117,6 +10974,10 @@ export const openrouterModels: ModelInfo[] = [{
       input: 50
     }
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves meta/muse-voice-transcribe-1.0"
+  },
   metadata: {
     description: "Muse Voice Transcribe 1.0 is a synchronous speech-to-text model from Meta. It is suited for push-to-talk, endpointing, and speaker-aware transcription, with keyword biasing for domain terms and language biasing through...",
     defaultParameters: {},
@@ -9132,7 +10993,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 943718,
   tier: 'flagship',
   tokenizer: 'Other',
-  capabilities: new Set(['vision', 'videoInput', 'files', 'hearing', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming']),
+  capabilities: new Set(['vision', 'videoInput', 'files', 'hearing', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'zdr']),
   supportedParameters: new Set(['reason', 'maxTokens', 'responseFormat', 'seed', 'structuredOutput', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
@@ -9145,6 +11006,16 @@ export const openrouterModels: ModelInfo[] = [{
     }
   },
   reasoningEfforts: ["minimal","low","medium","high","xhigh","max"],
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "google-vertex/global"
+    ],
+    safetyRetention: [
+      "google-vertex/global"
+    ]
+  },
   metrics: {
     timeToFirstToken: 1551.5,
     tokensPerSecond: 83
@@ -9164,7 +11035,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 1024,
   tier: 'flagship',
   tokenizer: 'Other',
-  capabilities: new Set(['vision', 'image']),
+  capabilities: new Set(['vision', 'image', 'zdr']),
   supportedParameters: new Set(['maxTokens', 'temperature']),
   pricing: {
     text: {
@@ -9174,6 +11045,13 @@ export const openrouterModels: ModelInfo[] = [{
       input: 38,
       tokens: 38
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "azure"
+    ]
   },
   metrics: {
     timeToFirstToken: 23304,
@@ -9193,7 +11071,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 1024,
   tier: 'flagship',
   tokenizer: 'Other',
-  capabilities: new Set(['vision', 'image']),
+  capabilities: new Set(['vision', 'image', 'zdr']),
   supportedParameters: new Set(['maxTokens', 'temperature']),
   pricing: {
     text: {
@@ -9203,6 +11081,13 @@ export const openrouterModels: ModelInfo[] = [{
       input: 19,
       tokens: 19
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "azure"
+    ]
   },
   metrics: {
     timeToFirstToken: 10121,
@@ -9222,7 +11107,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 1024,
   tier: 'flagship',
   tokenizer: 'Other',
-  capabilities: new Set(['vision', 'image']),
+  capabilities: new Set(['vision', 'image', 'zdr']),
   supportedParameters: new Set(['maxTokens', 'temperature']),
   pricing: {
     text: {
@@ -9232,6 +11117,13 @@ export const openrouterModels: ModelInfo[] = [{
       input: 34,
       tokens: 34
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "azure"
+    ]
   },
   metrics: {
     timeToFirstToken: 24373,
@@ -9252,7 +11144,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 1024,
   tier: 'flagship',
   tokenizer: 'Other',
-  capabilities: new Set(['vision', 'image']),
+  capabilities: new Set(['vision', 'image', 'zdr']),
   supportedParameters: new Set(['maxTokens', 'temperature']),
   pricing: {
     text: {
@@ -9262,6 +11154,13 @@ export const openrouterModels: ModelInfo[] = [{
       input: 10,
       tokens: 10
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "azure"
+    ]
   },
   metrics: {
     timeToFirstToken: 15606,
@@ -9282,13 +11181,20 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 0,
   tier: 'flagship',
   tokenizer: 'Other',
-  capabilities: new Set(['hearing']),
+  capabilities: new Set(['hearing', 'zdr']),
   pricing: {
     text: {
       input: 360000
     }
   },
   retiresAt: '2026-12-22',
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "azure"
+    ]
+  },
   metadata: {
     description: "MAI-Transcribe 1.5 is a multilingual speech-to-text model from Microsoft AI. It is suited for captions, call transcription, subtitling, accessibility, and other voice-enabled applications, with reliable transcription across 43 languages, diverse...",
     defaultParameters: {},
@@ -9303,11 +11209,18 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 0,
   tier: 'flagship',
   tokenizer: 'Other',
-  capabilities: new Set(['hearing']),
+  capabilities: new Set(['hearing', 'zdr']),
   pricing: {
     text: {
       input: 100000
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "azure"
+    ]
   },
   metadata: {
     description: "MAI-Transcribe 2 is a multilingual speech-to-text model from Microsoft AI, ranked #1 on the FLEURS multilingual benchmark. It supports 60 languages with automatic language identification, code switching for mixed-language speech,...",
@@ -9324,13 +11237,20 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 0,
   tier: 'flagship',
   tokenizer: 'Other',
-  capabilities: new Set(['audio']),
+  capabilities: new Set(['audio', 'zdr']),
   pricing: {
     text: {
       input: 22
     }
   },
   retiresAt: '2026-12-31',
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "azure"
+    ]
+  },
   metadata: {
     description: "MAI-Voice-2 is an expressive text-to-speech model from Microsoft AI. It is suited for conversational assistants, media narration, accessibility, education, and other long-form voice applications. It supports 15 languages across 18...",
     defaultParameters: {},
@@ -9352,13 +11272,20 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 0,
   tier: 'flagship',
   tokenizer: 'Other',
-  capabilities: new Set(['audio']),
+  capabilities: new Set(['audio', 'zdr']),
   pricing: {
     text: {
       input: 15
     }
   },
   retiresAt: '2026-12-31',
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "azure"
+    ]
+  },
   metadata: {
     description: "MAI-Voice-2-Flash is a low-latency text-to-speech model from Microsoft AI for voice agents, assistants, call centers, accessibility, narration, and other interactive applications. It generates expressive 24 kHz mono speech across 15...",
     defaultParameters: {},
@@ -9379,11 +11306,18 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 0,
   tier: 'flagship',
   tokenizer: 'Other',
-  capabilities: new Set(['audio']),
+  capabilities: new Set(['audio', 'zdr']),
   pricing: {
     text: {
       input: 22
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "azure"
+    ]
   },
   metadata: {
     description: "MAI-Voice-2.1 is Microsoft AI's highest-fidelity, most expressive text-to-speech model. It produces natural, studio-grade speech across 23 languages, with detailed prosody, nuanced expressiveness, and speaker consistency over long-form content. It is...",
@@ -9499,11 +11433,18 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 0,
   tier: 'flagship',
   tokenizer: 'Other',
-  capabilities: new Set(['audio']),
+  capabilities: new Set(['audio', 'zdr']),
   pricing: {
     text: {
       input: 15
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "azure"
+    ]
   },
   metadata: {
     description: "MAI-Voice-2.1-Flash is a low-latency text-to-speech model from Microsoft AI, optimized for real-time responsiveness. It produces natural, expressive speech across 23 languages, with human-like intonation, rhythm, and emotional nuance. It is...",
@@ -9619,11 +11560,18 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 29491,
   tier: 'flagship',
   tokenizer: 'Other',
-  capabilities: new Set(['decision']),
+  capabilities: new Set(['decision', 'zdr']),
   pricing: {
     text: {
       input: 0.041999999999999996
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "azure"
+    ]
   },
   metrics: {
     timeToFirstToken: 261,
@@ -9644,11 +11592,18 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 29491,
   tier: 'flagship',
   tokenizer: 'Other',
-  capabilities: new Set(['vision', 'decision']),
+  capabilities: new Set(['vision', 'decision', 'zdr']),
   pricing: {
     text: {
       input: 0.041999999999999996
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "azure"
+    ]
   },
   metrics: {
     timeToFirstToken: 161,
@@ -9669,13 +11624,21 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 14745,
   tier: 'flagship',
   tokenizer: 'Other',
-  capabilities: new Set(['chat', 'json', 'structured', 'streaming']),
+  capabilities: new Set(['chat', 'json', 'structured', 'streaming', 'zdr']),
   supportedParameters: new Set(['frequencyPenalty', 'logitBias', 'maxTokens', 'presencePenalty', 'responseFormat', 'seed', 'stop', 'structuredOutput', 'temperature', 'topP']),
   pricing: {
     text: {
       input: 0.07,
       output: 0.14
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "deepinfra/bf16",
+      "deepinfra/bf16/flex"
+    ]
   },
   metrics: {
     timeToFirstToken: 131,
@@ -9698,7 +11661,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 58982,
   tier: 'efficient',
   tokenizer: 'Other',
-  capabilities: new Set(['chat', 'reasoning', 'json', 'structured', 'tools', 'streaming']),
+  capabilities: new Set(['chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'zdr']),
   supportedParameters: new Set(['reason', 'logProbabilities', 'maxTokens', 'responseFormat', 'structuredOutput', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
@@ -9706,6 +11669,13 @@ export const openrouterModels: ModelInfo[] = [{
       output: 1.2,
       cached: 0.06
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "digitalocean"
+    ]
   },
   metrics: {
     timeToFirstToken: 727.5,
@@ -9730,13 +11700,20 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 131072,
   tier: 'efficient',
   tokenizer: 'Other',
-  capabilities: new Set(['chat', 'reasoning', 'tools', 'streaming']),
+  capabilities: new Set(['chat', 'reasoning', 'tools', 'streaming', 'zdr']),
   supportedParameters: new Set(['reason', 'maxTokens', 'seed', 'stop', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
       input: 0.6,
       output: 1.7999999999999998
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "groq"
+    ]
   },
   metrics: {
     timeToFirstToken: 1103,
@@ -9761,7 +11738,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 235929,
   tier: 'efficient',
   tokenizer: 'Other',
-  capabilities: new Set(['vision', 'videoInput', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming']),
+  capabilities: new Set(['vision', 'videoInput', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'zdr']),
   supportedParameters: new Set(['frequencyPenalty', 'reason', 'logitBias', 'logProbabilities', 'maxTokens', 'presencePenalty', 'responseFormat', 'seed', 'stop', 'structuredOutput', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
@@ -9769,6 +11746,18 @@ export const openrouterModels: ModelInfo[] = [{
       output: 0.96,
       cached: 0.049999999999999996
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "coreweave/fp4",
+      "deepinfra/fp8",
+      "deepinfra/fp8/flex",
+      "parasail/fast",
+      "parasail/fp8",
+      "venice/fp8"
+    ]
   },
   metrics: {
     timeToFirstToken: 585,
@@ -9802,6 +11791,10 @@ export const openrouterModels: ModelInfo[] = [{
       cached: 0.0448
     }
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves minimax/minimax-m3:batch"
+  },
   metadata: {
     description: "MiniMax-M3 is a multimodal foundation model from MiniMax. It supports text, image, and video inputs with text output, a 1M-token context window, and is suited for long-horizon agentic work, coding,...",
     defaultParameters: {
@@ -9820,7 +11813,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 131072,
   tier: 'efficient',
   tokenizer: 'Other',
-  capabilities: new Set(['vision', 'videoInput', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming']),
+  capabilities: new Set(['vision', 'videoInput', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'zdr']),
   supportedParameters: new Set(['frequencyPenalty', 'reason', 'logitBias', 'logProbabilities', 'maxTokens', 'presencePenalty', 'responseFormat', 'seed', 'stop', 'structuredOutput', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
@@ -9830,6 +11823,23 @@ export const openrouterModels: ModelInfo[] = [{
     }
   },
   reasoningEfforts: ["low","medium","high","xhigh","max"],
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "digitalocean",
+      "fireworks",
+      "inferact-vllm/nvfp4",
+      "inference-net/fp4",
+      "inference-net/fp4/us",
+      "modelrun/fp4",
+      "nebius/fp4",
+      "parasail/fp8",
+      "sambanova",
+      "together",
+      "wafer/nvfp4"
+    ]
+  },
   metrics: {
     timeToFirstToken: 242,
     tokensPerSecond: 139
@@ -9850,7 +11860,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 204800,
   tier: 'flagship',
   tokenizer: 'Mistral',
-  capabilities: new Set(['files', 'chat', 'json', 'structured', 'tools', 'streaming']),
+  capabilities: new Set(['files', 'chat', 'json', 'structured', 'tools', 'streaming', 'zdr']),
   supportedParameters: new Set(['frequencyPenalty', 'maxTokens', 'presencePenalty', 'responseFormat', 'seed', 'stop', 'structuredOutput', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
@@ -9858,6 +11868,13 @@ export const openrouterModels: ModelInfo[] = [{
       output: 0.8999999999999999,
       cached: 0.03
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "mistral"
+    ]
   },
   metrics: {
     timeToFirstToken: 204,
@@ -9891,6 +11908,10 @@ export const openrouterModels: ModelInfo[] = [{
       cached: 0.015
     }
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves mistralai/codestral-2508:batch"
+  },
   metadata: {
     description: "Mistral's cutting-edge language model for coding released end of July 2025. Codestral specializes in low-latency, high-frequency tasks such as fill-in-the-middle (FIM), code correction and test generation.\n\n[Blog Post](https://mistral.ai/news/codestral-25-08)",
     defaultParameters: {
@@ -9909,7 +11930,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 6553,
   tier: 'flagship',
   tokenizer: 'Mistral',
-  capabilities: new Set(['embedding']),
+  capabilities: new Set(['embedding', 'zdr']),
   pricing: {
     embeddings: {
       cost: 0.15
@@ -9917,6 +11938,13 @@ export const openrouterModels: ModelInfo[] = [{
   },
   embedding: {
     dimensions: 1536
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "mistral/zdr"
+    ]
   },
   metadata: {
     description: "Mistral Codestral Embed is specially designed for code, perfect for embedding code databases, repositories, and powering coding assistants with state-of-the-art retrieval.",
@@ -9933,7 +11961,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 209715,
   tier: 'flagship',
   tokenizer: 'Mistral',
-  capabilities: new Set(['files', 'chat', 'json', 'structured', 'tools', 'streaming']),
+  capabilities: new Set(['files', 'chat', 'json', 'structured', 'tools', 'streaming', 'zdr']),
   supportedParameters: new Set(['frequencyPenalty', 'maxTokens', 'presencePenalty', 'responseFormat', 'seed', 'stop', 'structuredOutput', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
@@ -9941,6 +11969,13 @@ export const openrouterModels: ModelInfo[] = [{
       output: 2,
       cached: 0.04
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "mistral/eu"
+    ]
   },
   metrics: {
     timeToFirstToken: 571,
@@ -9964,7 +11999,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 209715,
   tier: 'efficient',
   tokenizer: 'Mistral',
-  capabilities: new Set(['vision', 'chat', 'json', 'structured', 'tools', 'streaming']),
+  capabilities: new Set(['vision', 'chat', 'json', 'structured', 'tools', 'streaming', 'zdr']),
   supportedParameters: new Set(['frequencyPenalty', 'maxTokens', 'presencePenalty', 'responseFormat', 'seed', 'stop', 'structuredOutput', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
@@ -9972,6 +12007,14 @@ export const openrouterModels: ModelInfo[] = [{
       output: 0.19999999999999998,
       cached: 0.02
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "mistral/eu",
+      "mistral/zdr"
+    ]
   },
   metrics: {
     timeToFirstToken: 311,
@@ -9995,7 +12038,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 104857,
   tier: 'efficient',
   tokenizer: 'Mistral',
-  capabilities: new Set(['vision', 'chat', 'json', 'structured', 'tools', 'streaming']),
+  capabilities: new Set(['vision', 'chat', 'json', 'structured', 'tools', 'streaming', 'zdr']),
   supportedParameters: new Set(['frequencyPenalty', 'maxTokens', 'presencePenalty', 'responseFormat', 'seed', 'stop', 'structuredOutput', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
@@ -10003,6 +12046,14 @@ export const openrouterModels: ModelInfo[] = [{
       output: 0.09999999999999999,
       cached: 0.01
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "mistral/eu",
+      "mistral/zdr"
+    ]
   },
   metrics: {
     timeToFirstToken: 293,
@@ -10026,7 +12077,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 209715,
   tier: 'efficient',
   tokenizer: 'Mistral',
-  capabilities: new Set(['vision', 'chat', 'json', 'structured', 'tools', 'streaming']),
+  capabilities: new Set(['vision', 'chat', 'json', 'structured', 'tools', 'streaming', 'zdr']),
   supportedParameters: new Set(['frequencyPenalty', 'maxTokens', 'presencePenalty', 'responseFormat', 'seed', 'stop', 'structuredOutput', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
@@ -10034,6 +12085,14 @@ export const openrouterModels: ModelInfo[] = [{
       output: 0.15,
       cached: 0.015
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "mistral/eu",
+      "mistral/zdr"
+    ]
   },
   metrics: {
     timeToFirstToken: 309,
@@ -10066,6 +12125,10 @@ export const openrouterModels: ModelInfo[] = [{
       cached: 0.0075
     }
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves mistralai/ministral-8b-2512:batch"
+  },
   metadata: {
     description: "A balanced model in the Ministral 3 family, Ministral 3 8B is a powerful, efficient tiny language model with vision capabilities.",
     defaultParameters: {
@@ -10083,7 +12146,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 6553,
   tier: 'flagship',
   tokenizer: 'Mistral',
-  capabilities: new Set(['embedding']),
+  capabilities: new Set(['embedding', 'zdr']),
   pricing: {
     embeddings: {
       cost: 0.09999999999999999
@@ -10091,6 +12154,13 @@ export const openrouterModels: ModelInfo[] = [{
   },
   embedding: {
     dimensions: 1024
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "mistral/zdr"
+    ]
   },
   metadata: {
     description: "Mistral Embed is a specialized embedding model for text data, optimized for semantic search and RAG applications. Developed by Mistral AI in late 2023, it produces 1024-dimensional vectors that effectively...",
@@ -10116,6 +12186,10 @@ export const openrouterModels: ModelInfo[] = [{
       cached: 0.19999999999999998
     }
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves mistralai/mistral-large"
+  },
   metrics: {
     timeToFirstToken: 1416,
     tokensPerSecond: 63.5
@@ -10137,7 +12211,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 104857,
   tier: 'flagship',
   tokenizer: 'Mistral',
-  capabilities: new Set(['files', 'chat', 'json', 'structured', 'tools', 'streaming']),
+  capabilities: new Set(['files', 'chat', 'json', 'structured', 'tools', 'streaming', 'zdr']),
   supportedParameters: new Set(['frequencyPenalty', 'maxTokens', 'presencePenalty', 'responseFormat', 'seed', 'stop', 'structuredOutput', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
@@ -10145,6 +12219,14 @@ export const openrouterModels: ModelInfo[] = [{
       output: 6,
       cached: 0.19999999999999998
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "mistral/eu",
+      "mistral/zdr"
+    ]
   },
   metrics: {
     timeToFirstToken: 2157,
@@ -10168,7 +12250,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 209715,
   tier: 'flagship',
   tokenizer: 'Mistral',
-  capabilities: new Set(['vision', 'files', 'chat', 'json', 'structured', 'tools', 'streaming']),
+  capabilities: new Set(['vision', 'files', 'chat', 'json', 'structured', 'tools', 'streaming', 'zdr']),
   supportedParameters: new Set(['frequencyPenalty', 'maxTokens', 'presencePenalty', 'responseFormat', 'seed', 'stop', 'structuredOutput', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
@@ -10176,6 +12258,14 @@ export const openrouterModels: ModelInfo[] = [{
       output: 1.5,
       cached: 0.049999999999999996
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "mistral/eu",
+      "mistral/zdr"
+    ]
   },
   metrics: {
     timeToFirstToken: 587,
@@ -10208,6 +12298,10 @@ export const openrouterModels: ModelInfo[] = [{
       cached: 0.024999999999999998
     }
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves mistralai/mistral-large-2512:batch"
+  },
   metadata: {
     description: "Mistral Large 3 2512 is Mistral’s most capable model to date, featuring a sparse mixture-of-experts architecture with 41B active parameters (675B total), and released under the Apache 2.0 license.",
     defaultParameters: {
@@ -10225,7 +12319,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 262144,
   tier: 'flagship',
   tokenizer: 'Mistral',
-  capabilities: new Set(['vision', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming']),
+  capabilities: new Set(['vision', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'zdr']),
   supportedParameters: new Set(['frequencyPenalty', 'reason', 'logProbabilities', 'maxTokens', 'presencePenalty', 'responseFormat', 'seed', 'stop', 'structuredOutput', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
@@ -10235,6 +12329,14 @@ export const openrouterModels: ModelInfo[] = [{
     }
   },
   reasoningEfforts: ["none","high"],
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "mistral/eu",
+      "mistral/zdr"
+    ]
+  },
   metrics: {
     timeToFirstToken: 913.5,
     tokensPerSecond: 78.5
@@ -10255,7 +12357,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 209715,
   tier: 'flagship',
   tokenizer: 'Mistral',
-  capabilities: new Set(['vision', 'files', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming']),
+  capabilities: new Set(['vision', 'files', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'zdr']),
   supportedParameters: new Set(['frequencyPenalty', 'reason', 'maxTokens', 'presencePenalty', 'responseFormat', 'seed', 'stop', 'structuredOutput', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
@@ -10265,6 +12367,14 @@ export const openrouterModels: ModelInfo[] = [{
   },
   reasoningEfforts: ["none","high"],
   retiresAt: '2027-01-31',
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "mistral/eu",
+      "mistral/zdr"
+    ]
+  },
   metrics: {
     timeToFirstToken: 780,
     tokensPerSecond: 89
@@ -10294,6 +12404,10 @@ export const openrouterModels: ModelInfo[] = [{
     }
   },
   reasoningEfforts: ["none","high"],
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves mistralai/mistral-medium-3-5:batch"
+  },
   metadata: {
     description: "Mistral Medium 3.5 is a dense 128B instruction-following model from Mistral AI. It supports text and image inputs with text output, and is designed for agentic workflows, coding, and complex...",
     defaultParameters: {},
@@ -10309,13 +12423,25 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 16384,
   tier: 'flagship',
   tokenizer: 'Mistral',
-  capabilities: new Set(['chat', 'json', 'structured', 'tools', 'streaming']),
+  capabilities: new Set(['chat', 'json', 'structured', 'tools', 'streaming', 'zdr']),
   supportedParameters: new Set(['frequencyPenalty', 'logitBias', 'logProbabilities', 'maxTokens', 'presencePenalty', 'responseFormat', 'seed', 'stop', 'structuredOutput', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
       input: 0.029,
       output: 0.03
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "deepinfra/fp8",
+      "deepinfra/fp8/flex",
+      "io-net/fp8",
+      "mistral/eu",
+      "nextbit/int4",
+      "parasail/fp8"
+    ]
   },
   metrics: {
     timeToFirstToken: 369,
@@ -10340,7 +12466,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 26214,
   tier: 'flagship',
   tokenizer: 'Mistral',
-  capabilities: new Set(['files', 'chat', 'json', 'structured', 'tools', 'streaming']),
+  capabilities: new Set(['files', 'chat', 'json', 'structured', 'tools', 'streaming', 'zdr']),
   supportedParameters: new Set(['frequencyPenalty', 'maxTokens', 'presencePenalty', 'responseFormat', 'seed', 'stop', 'structuredOutput', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
@@ -10348,6 +12474,13 @@ export const openrouterModels: ModelInfo[] = [{
       output: 0.6,
       cached: 0.02
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "mistral/zdr"
+    ]
   },
   metrics: {
     timeToFirstToken: 423.5,
@@ -10371,13 +12504,21 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 16384,
   tier: 'efficient',
   tokenizer: 'Mistral',
-  capabilities: new Set(['chat', 'json', 'structured', 'streaming']),
+  capabilities: new Set(['chat', 'json', 'structured', 'streaming', 'zdr']),
   supportedParameters: new Set(['frequencyPenalty', 'logitBias', 'maxTokens', 'presencePenalty', 'responseFormat', 'seed', 'stop', 'structuredOutput', 'temperature', 'topP']),
   pricing: {
     text: {
       input: 0.049999999999999996,
       output: 0.08
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "deepinfra/fp8",
+      "deepinfra/fp8/flex"
+    ]
   },
   metrics: {
     timeToFirstToken: 314,
@@ -10402,7 +12543,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 209715,
   tier: 'efficient',
   tokenizer: 'Mistral',
-  capabilities: new Set(['vision', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming']),
+  capabilities: new Set(['vision', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'zdr']),
   supportedParameters: new Set(['frequencyPenalty', 'reason', 'maxTokens', 'presencePenalty', 'responseFormat', 'seed', 'stop', 'structuredOutput', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
@@ -10412,6 +12553,15 @@ export const openrouterModels: ModelInfo[] = [{
     }
   },
   reasoningEfforts: ["none","high"],
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "mistral/eu",
+      "mistral/us",
+      "mistral/zdr"
+    ]
+  },
   metrics: {
     timeToFirstToken: 362.5,
     tokensPerSecond: 109
@@ -10442,6 +12592,10 @@ export const openrouterModels: ModelInfo[] = [{
     }
   },
   reasoningEfforts: ["none","high"],
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves mistralai/mistral-small-2603:batch"
+  },
   metadata: {
     description: "Mistral Small 4 is the next major release in the Mistral Small family, unifying the capabilities of several flagship Mistral models into a single system. It combines strong reasoning from...",
     defaultParameters: {},
@@ -10457,13 +12611,20 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 102400,
   tier: 'efficient',
   tokenizer: 'Mistral',
-  capabilities: new Set(['vision', 'chat', 'structured', 'tools', 'streaming']),
+  capabilities: new Set(['vision', 'chat', 'structured', 'tools', 'streaming', 'zdr']),
   supportedParameters: new Set(['frequencyPenalty', 'logitBias', 'logProbabilities', 'maxTokens', 'presencePenalty', 'seed', 'stop', 'structuredOutput', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
       input: 0.351,
       output: 0.5549999999999999
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "cloudflare"
+    ]
   },
   metrics: {
     timeToFirstToken: 393,
@@ -10488,13 +12649,24 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 16384,
   tier: 'efficient',
   tokenizer: 'Mistral',
-  capabilities: new Set(['vision', 'chat', 'json', 'structured', 'tools', 'streaming']),
+  capabilities: new Set(['vision', 'chat', 'json', 'structured', 'tools', 'streaming', 'zdr']),
   supportedParameters: new Set(['frequencyPenalty', 'logitBias', 'logProbabilities', 'maxTokens', 'presencePenalty', 'responseFormat', 'seed', 'stop', 'structuredOutput', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
       input: 0.075,
       output: 0.19999999999999998
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "deepinfra/fp8",
+      "deepinfra/fp8/flex",
+      "deepinfra/fp8/priority",
+      "parasail/bf16",
+      "venice/fp8"
+    ]
   },
   metrics: {
     timeToFirstToken: 276,
@@ -10519,7 +12691,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 52428,
   tier: 'flagship',
   tokenizer: 'Mistral',
-  capabilities: new Set(['files', 'chat', 'json', 'structured', 'tools', 'streaming']),
+  capabilities: new Set(['files', 'chat', 'json', 'structured', 'tools', 'streaming', 'zdr']),
   supportedParameters: new Set(['frequencyPenalty', 'maxTokens', 'presencePenalty', 'responseFormat', 'seed', 'stop', 'structuredOutput', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
@@ -10527,6 +12699,14 @@ export const openrouterModels: ModelInfo[] = [{
       output: 6,
       cached: 0.19999999999999998
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "mistral/eu",
+      "mistral/zdr"
+    ]
   },
   metrics: {
     timeToFirstToken: 524,
@@ -10550,13 +12730,20 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 102400,
   tier: 'flagship',
   tokenizer: 'Mistral',
-  capabilities: new Set(['vision', 'chat', 'streaming']),
+  capabilities: new Set(['vision', 'chat', 'streaming', 'zdr']),
   supportedParameters: new Set(['maxTokens', 'stop', 'temperature', 'topP']),
   pricing: {
     text: {
       input: 2,
       output: 6
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "amazon-bedrock"
+    ]
   },
   metrics: {
     timeToFirstToken: 794,
@@ -10576,11 +12763,18 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 0,
   tier: 'efficient',
   tokenizer: 'Mistral',
-  capabilities: new Set(['hearing']),
+  capabilities: new Set(['hearing', 'zdr']),
   pricing: {
     text: {
       input: 16.666700000000002
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "deepinfra/bf16"
+    ]
   },
   metadata: {
     description: "Voxtral Mini 3B 2507 is a speech and audio understanding model from Mistral AI. It is suited for transcription, translation, and compact audio processing workloads.",
@@ -10597,11 +12791,18 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 13107,
   tier: 'efficient',
   tokenizer: 'Mistral',
-  capabilities: new Set(['hearing']),
+  capabilities: new Set(['hearing', 'zdr']),
   pricing: {
     text: {
       input: 50
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "mistral"
+    ]
   },
   metadata: {
     description: "Voxtral Mini Transcribe is Mistral's speech-to-text model, derived from the Voxtral Mini family. It accepts audio input and returns transcribed text via the standard transcription API. Suited for transcribing meetings,...",
@@ -10618,11 +12819,18 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 52428,
   tier: 'efficient',
   tokenizer: 'Mistral',
-  capabilities: new Set(['hearing']),
+  capabilities: new Set(['hearing', 'zdr']),
   pricing: {
     text: {
       input: 58.3333
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "mistral/zdr"
+    ]
   },
   metadata: {
     description: "Voxtral Mini Transcribe 3 is Mistral's compact speech-to-text model. It takes audio input and returns a transcript with timestamps and speaker diarization. It also supports context biasing for domain terms....",
@@ -10639,11 +12847,18 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 3276,
   tier: 'efficient',
   tokenizer: 'Mistral',
-  capabilities: new Set(['audio']),
+  capabilities: new Set(['audio', 'zdr']),
   pricing: {
     text: {
       input: 16
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "mistral/zdr"
+    ]
   },
   metadata: {
     description: "Voxtral Mini TTS is Mistral's text-to-speech model featuring zero-shot voice cloning and multilingual support. It converts text input into natural-sounding audio output.",
@@ -10691,11 +12906,18 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 3276,
   tier: 'flagship',
   tokenizer: 'Mistral',
-  capabilities: new Set(['audio']),
+  capabilities: new Set(['audio', 'zdr']),
   pricing: {
     text: {
       input: 13
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "mistral/zdr"
+    ]
   },
   metadata: {
     description: "Voxtral TTS 3 is Mistral's text-to-speech model. It converts text into natural-sounding speech, offers a library of preset voices, supports zero-shot voice cloning, and accepts emotion and pace tags in...",
@@ -10779,7 +13001,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 26214,
   tier: 'efficient',
   tokenizer: 'Mistral',
-  capabilities: new Set(['hearing', 'files', 'chat', 'json', 'structured', 'tools', 'streaming']),
+  capabilities: new Set(['hearing', 'files', 'chat', 'json', 'structured', 'tools', 'streaming', 'zdr']),
   supportedParameters: new Set(['frequencyPenalty', 'maxTokens', 'presencePenalty', 'responseFormat', 'seed', 'stop', 'structuredOutput', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
@@ -10790,6 +13012,14 @@ export const openrouterModels: ModelInfo[] = [{
     audio: {
       input: 100
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "mistral/eu",
+      "mistral/zdr"
+    ]
   },
   metrics: {
     timeToFirstToken: 478.5,
@@ -10814,11 +13044,18 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 0,
   tier: 'efficient',
   tokenizer: 'Mistral',
-  capabilities: new Set(['hearing']),
+  capabilities: new Set(['hearing', 'zdr']),
   pricing: {
     text: {
       input: 50
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "deepinfra/bf16"
+    ]
   },
   metadata: {
     description: "Voxtral Small 24B 2507 STT is a speech transcription model from Mistral AI. It is suited for transcription, translation, and audio understanding workloads that benefit from its larger model capacity.",
@@ -10835,11 +13072,18 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 52428,
   tier: 'efficient',
   tokenizer: 'Mistral',
-  capabilities: new Set(['hearing']),
+  capabilities: new Set(['hearing', 'zdr']),
   pricing: {
     text: {
       input: 66.66669999999999
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "mistral/zdr"
+    ]
   },
   metadata: {
     description: "Voxtral Small Transcribe 3 is Mistral's flagship speech-to-text model. It takes audio input and returns a transcript with timestamps and speaker diarization, and supports context biasing for domain-specific vocabulary. Suited...",
@@ -10860,6 +13104,10 @@ export const openrouterModels: ModelInfo[] = [{
   pricing: {
     text: {}
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves mongodb/rerank-2.5"
+  },
   metadata: {
     description: "rerank-2.5 is a cutting-edge reranker optimized for quality, delivering a 7.94% improvement in retrieval accuracy over Cohere Rerank v3.5 across 93 datasets. It also outperformed Cohere Rerank v3.5 by 12.70%...",
     defaultParameters: {},
@@ -10878,6 +13126,10 @@ export const openrouterModels: ModelInfo[] = [{
   capabilities: new Set(['rerank']),
   pricing: {
     text: {}
+  },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves mongodb/rerank-2.5-lite"
   },
   metadata: {
     description: "rerank-2.5-lite is a reranker optimized for both latency and quality, delivering a 7.16% improvement in retrieval accuracy over Cohere Rerank v3.5 across 93 datasets. It also outperformed Cohere Rerank v3.5...",
@@ -10898,6 +13150,10 @@ export const openrouterModels: ModelInfo[] = [{
   pricing: {
     text: {}
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves mongodb/rerank-3"
+  },
   metadata: {
     description: "rerank-3 is a reranker optimized for quality and a drop-in upgrade to rerank-2.5, improving on it by 0.80% NDCG@10 on average across domain evaluations and by 3.35% on long-document evaluations,...",
     defaultParameters: {},
@@ -10916,6 +13172,10 @@ export const openrouterModels: ModelInfo[] = [{
   capabilities: new Set(['rerank']),
   pricing: {
     text: {}
+  },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves mongodb/rerank-3-lite"
   },
   metadata: {
     description: "rerank-3-lite is a reranker optimized for both latency and quality and a drop-in upgrade to rerank-2.5-lite, improving on it by 0.94% NDCG@10 on average across domain evaluations and by 1.86%...",
@@ -10938,6 +13198,10 @@ export const openrouterModels: ModelInfo[] = [{
       cost: 0.06
     }
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves mongodb/voyage-4"
+  },
   metadata: {
     description: "voyage-4 is a general-purpose (including multilingual) embedding model optimized for retrieval/search and AI applications. voyage-4 supports embedd about voyage-4 here: [mongodb.com/products/platform/ai-search-and-retrieval/models](https://www.mongodb.com/products/platform/ai-search-and-retrieval/models?utm_source=openrouter&utm_medium=referral)",
     defaultParameters: {},
@@ -10958,6 +13222,10 @@ export const openrouterModels: ModelInfo[] = [{
     embeddings: {
       cost: 0.12
     }
+  },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves mongodb/voyage-4-large"
   },
   metadata: {
     description: "voyage-4-large is a state-of-the-art general-purpose and multilingual embedding optimized for retrieval quality. Enabled by Matryoshka learning and quantization-aware training, voyage-4-large supports embeddings  voyage-4-large here: [mongodb.com/products/platform/ai-search-and-retrieval/models](https://www.mongodb.com/products/platform/ai-search-and-retrieval/models?utm_source=openrouter&utm_medium=referral)",
@@ -10980,6 +13248,10 @@ export const openrouterModels: ModelInfo[] = [{
       cost: 0.02
     }
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves mongodb/voyage-4-lite"
+  },
   metadata: {
     description: "voyage-4-lite is a lightweight, general-purpose embedding model optimized for low latency and cost. Enabled by Matryoshka learning and quantization-aware training, voyage-4-lite supports embeddings t voyage-4-lite here: [mongodb.com/products/platform/ai-search-and-retrieval/models](https://www.mongodb.com/products/platform/ai-search-and-retrieval/models?utm_source=openrouter&utm_medium=referral)",
     defaultParameters: {},
@@ -11000,6 +13272,10 @@ export const openrouterModels: ModelInfo[] = [{
     embeddings: {
       cost: 0.12
     }
+  },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves mongodb/voyage-code-4"
   },
   metadata: {
     description: "voyage-code-4 is a code embedding model from Voyage AI, a MongoDB company. It is designed for coding agents and code retrieval, with Matryoshka embeddings at 2048t voyage-code-4 here: [mongodb.com/products/platform/ai-search-and-retrieval/models](https://www.mongodb.com/products/platform/ai-search-and-retrieval/models?utm_source=openrouter&utm_medium=referral)",
@@ -11022,6 +13298,10 @@ export const openrouterModels: ModelInfo[] = [{
       cost: 0.12
     }
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves mongodb/voyage-multimodal-3.5"
+  },
   metadata: {
     description: "voyage-multimodal-3.5 is a state-of-the-art multimodal embedding model capable of vectorizing not only text, images, and video individually, but also content that interleaves all three modalities. It delivers excellent performance for...",
     defaultParameters: {},
@@ -11037,13 +13317,20 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 4096,
   tier: 'experimental',
   tokenizer: 'Other',
-  capabilities: new Set(['vision', 'chat', 'reasoning', 'streaming']),
+  capabilities: new Set(['vision', 'chat', 'reasoning', 'streaming', 'zdr']),
   supportedParameters: new Set(['reason', 'maxTokens', 'temperature', 'topP']),
   pricing: {
     text: {
       input: 0.3,
       output: 2.5
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "primeintellect/fp8"
+    ]
   },
   metrics: {
     timeToFirstToken: 249.5,
@@ -11067,13 +13354,20 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 4096,
   tier: 'flagship',
   tokenizer: 'Other',
-  capabilities: new Set(['vision', 'chat', 'reasoning', 'streaming']),
+  capabilities: new Set(['vision', 'chat', 'reasoning', 'streaming', 'zdr']),
   supportedParameters: new Set(['reason', 'maxTokens', 'temperature', 'topP']),
   pricing: {
     text: {
       input: 0.3,
       output: 2.5
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "primeintellect/fp8"
+    ]
   },
   metrics: {
     timeToFirstToken: 281,
@@ -11097,11 +13391,18 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 0,
   tier: 'flagship',
   tokenizer: 'Other',
-  capabilities: new Set(['hearing']),
+  capabilities: new Set(['hearing', 'zdr']),
   pricing: {
     text: {
       input: 16.666700000000002
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "primeintellect/bf16"
+    ]
   },
   metadata: {
     description: "Parakeet Ultra is Moondream's post-trained version of NVIDIA's Parakeet TDT 0.6B v3 speech-to-text model, with the same architecture, tokenizer, and 0.6B parameters. It lowers word error rate on the Open...",
@@ -11126,6 +13427,10 @@ export const openrouterModels: ModelInfo[] = [{
       output: 2.5
     }
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves moonshotai/kimi-k2-0905"
+  },
   metrics: {
     timeToFirstToken: 380,
     tokensPerSecond: 121
@@ -11147,13 +13452,20 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 131072,
   tier: 'flagship',
   tokenizer: 'Other',
-  capabilities: new Set(['vision', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming']),
+  capabilities: new Set(['vision', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'zdr']),
   supportedParameters: new Set(['frequencyPenalty', 'reason', 'maxTokens', 'responseFormat', 'seed', 'stop', 'structuredOutput', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
       input: 0.6,
       output: 3
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "amazon-bedrock/us-east-2"
+    ]
   },
   metrics: {
     timeToFirstToken: 850,
@@ -11175,7 +13487,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 235929,
   tier: 'flagship',
   tokenizer: 'Other',
-  capabilities: new Set(['vision', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming']),
+  capabilities: new Set(['vision', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'zdr']),
   supportedParameters: new Set(['frequencyPenalty', 'reason', 'logitBias', 'logProbabilities', 'maxTokens', 'presencePenalty', 'responseFormat', 'seed', 'stop', 'structuredOutput', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
@@ -11183,6 +13495,21 @@ export const openrouterModels: ModelInfo[] = [{
       output: 3.41,
       cached: 0.15
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "coreweave/fp4",
+      "crusoe/bf16",
+      "deepinfra/fp4",
+      "deepinfra/fp4/flex",
+      "deepinfra/fp4/priority",
+      "digitalocean",
+      "inceptron/int4",
+      "parasail/int4",
+      "venice/int4"
+    ]
   },
   metrics: {
     timeToFirstToken: 113,
@@ -11204,7 +13531,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 235929,
   tier: 'flagship',
   tokenizer: 'Other',
-  capabilities: new Set(['vision', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming']),
+  capabilities: new Set(['vision', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'zdr']),
   supportedParameters: new Set(['frequencyPenalty', 'reason', 'logitBias', 'logProbabilities', 'maxTokens', 'presencePenalty', 'responseFormat', 'seed', 'stop', 'structuredOutput', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
@@ -11212,6 +13539,14 @@ export const openrouterModels: ModelInfo[] = [{
       output: 3,
       cached: 0.12
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "coreweave/int4",
+      "inceptron/int4"
+    ]
   },
   metrics: {
     timeToFirstToken: 459,
@@ -11233,7 +13568,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 943718,
   tier: 'flagship',
   tokenizer: 'Other',
-  capabilities: new Set(['vision', 'videoInput', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming']),
+  capabilities: new Set(['vision', 'videoInput', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'zdr']),
   supportedParameters: new Set(['frequencyPenalty', 'reason', 'logitBias', 'logProbabilities', 'maxTokens', 'presencePenalty', 'responseFormat', 'seed', 'stop', 'structuredOutput', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
@@ -11243,6 +13578,36 @@ export const openrouterModels: ModelInfo[] = [{
     }
   },
   reasoningEfforts: ["none","low","high","max"],
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "amazon-bedrock/us-east-1",
+      "amazon-bedrock/us-east-2",
+      "baseten/fp8",
+      "deepinfra/mxfp4",
+      "digitalocean",
+      "fireworks",
+      "fireworks/fast",
+      "fireworks/us",
+      "inference-net/fast",
+      "inference-net/fp4",
+      "inference-net/us",
+      "inference-net/us/fast",
+      "makora/fp4",
+      "modal/mxfp4",
+      "nebius/fp4",
+      "parasail/fast",
+      "parasail/fp4",
+      "relace/fp4",
+      "river",
+      "sail-research/fp4",
+      "together",
+      "wafer",
+      "wafer/fast",
+      "wafer/us"
+    ]
+  },
   metrics: {
     timeToFirstToken: 346.5,
     tokensPerSecond: 263
@@ -11275,6 +13640,10 @@ export const openrouterModels: ModelInfo[] = [{
     }
   },
   reasoningEfforts: ["none","low","high","max"],
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves moonshotai/kimi-k3:batch"
+  },
   metadata: {
     description: "Kimi K3 is a 2.8T parameter open-weight multimodal reasoning model from Moonshot AI. It is suited for complex coding, knowledge work, and long-horizon agentic workflows, and is particularly strong at...",
     defaultParameters: {
@@ -11292,7 +13661,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 943718,
   tier: 'flagship',
   tokenizer: 'Other',
-  capabilities: new Set(['vision', 'videoInput', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming']),
+  capabilities: new Set(['vision', 'videoInput', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'zdr']),
   supportedParameters: new Set(['frequencyPenalty', 'reason', 'logitBias', 'logProbabilities', 'maxTokens', 'presencePenalty', 'responseFormat', 'seed', 'stop', 'structuredOutput', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
@@ -11302,6 +13671,40 @@ export const openrouterModels: ModelInfo[] = [{
     }
   },
   reasoningEfforts: ["none","low","high","max"],
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "akashml/fp4",
+      "amazon-bedrock/us-east-1",
+      "amazon-bedrock/us-east-2",
+      "decart/mxfp4",
+      "deepinfra/bf16",
+      "digitalocean",
+      "doubleword/mxfp4",
+      "fireworks",
+      "fireworks/us",
+      "inference-net/fast",
+      "inference-net/mxfp4",
+      "inference-net/mxfp4/us",
+      "inference-net/us/fast",
+      "io-net/fp4",
+      "makora",
+      "modal/mxfp4",
+      "morph/fp8",
+      "nebius/fp4",
+      "parasail/fp4",
+      "primalabs/mxfp4",
+      "reka",
+      "relace/fp4",
+      "river",
+      "sail-research/fp4",
+      "sail-research/fp4/us",
+      "together",
+      "wafer/mxfp4",
+      "wafer/us"
+    ]
+  },
   metrics: {
     timeToFirstToken: 475,
     tokensPerSecond: 116
@@ -11334,6 +13737,10 @@ export const openrouterModels: ModelInfo[] = [{
     }
   },
   reasoningEfforts: ["none","low","high","max"],
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves moonshotai/kimi-k3.1-pro:batch"
+  },
   metadata: {
     description: "Kimi K3.1 Pro is Moonshot AI's flagship open-weight multimodal reasoning model and a post-trained successor to Kimi K3, with a 1M-token context window. It is built for long-horizon coding, 3D...",
     defaultParameters: {
@@ -11351,13 +13758,20 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 131072,
   tier: 'flagship',
   tokenizer: 'Other',
-  capabilities: new Set(['chat', 'json', 'structured', 'streaming']),
+  capabilities: new Set(['chat', 'json', 'structured', 'streaming', 'zdr']),
   supportedParameters: new Set(['logProbabilities', 'maxTokens', 'responseFormat', 'stop', 'structuredOutput', 'temperature']),
   pricing: {
     text: {
       input: 0.7999999999999999,
       output: 1.2
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "morph/fp8"
+    ]
   },
   metrics: {
     timeToFirstToken: 456,
@@ -11387,6 +13801,10 @@ export const openrouterModels: ModelInfo[] = [{
       output: 0.6
     }
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves morph/morph-v3-fast:batch"
+  },
   metadata: {
     description: "Morph's fastest apply model for code edits. ~10,500 tokens/sec with 96% accuracy for rapid code transformations. The model requires the prompt to be in the following format: <instruction>{instruction}</instruction> <code>{initial_code}</code> <update>{edit_snippet}</update>...",
     defaultParameters: {},
@@ -11402,13 +13820,20 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 131072,
   tier: 'flagship',
   tokenizer: 'Other',
-  capabilities: new Set(['chat', 'json', 'structured', 'streaming']),
+  capabilities: new Set(['chat', 'json', 'structured', 'streaming', 'zdr']),
   supportedParameters: new Set(['logProbabilities', 'maxTokens', 'responseFormat', 'stop', 'structuredOutput', 'temperature']),
   pricing: {
     text: {
       input: 0.8999999999999999,
       output: 1.9
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "morph/fp8"
+    ]
   },
   metrics: {
     timeToFirstToken: 411,
@@ -11437,6 +13862,10 @@ export const openrouterModels: ModelInfo[] = [{
       output: 0.95
     }
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves morph/morph-v3-large:batch"
+  },
   metadata: {
     description: "Morph's high-accuracy apply model for complex code edits. ~4,500 tokens/sec with 98% accuracy for precise code transformations. The model requires the prompt to be in the following format: <instruction>{instruction}</instruction> <code>{initial_code}</code>...",
     defaultParameters: {},
@@ -11452,12 +13881,19 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 58982,
   tier: 'flagship',
   tokenizer: 'Other',
-  capabilities: new Set(['vision', 'decision']),
+  capabilities: new Set(['vision', 'decision', 'zdr']),
   pricing: {
     text: {
       input: 0.041999999999999996,
       cached: 0.002
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "morph/bf16"
+    ]
   },
   metrics: {
     timeToFirstToken: 971,
@@ -11487,6 +13923,10 @@ export const openrouterModels: ModelInfo[] = [{
       cached: 0.06
     }
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves motif-technologies/motif-3"
+  },
   metrics: {
     timeToFirstToken: 354,
     tokensPerSecond: 132
@@ -11506,12 +13946,19 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 235929,
   tier: 'flagship',
   tokenizer: 'Other',
-  capabilities: new Set(['vision', 'decision']),
+  capabilities: new Set(['vision', 'decision', 'zdr']),
   pricing: {
     text: {
       input: 0.06,
       cached: 0.06
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "deepinfra/us"
+    ]
   },
   metrics: {
     timeToFirstToken: 543,
@@ -11532,12 +13979,19 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 235929,
   tier: 'flagship',
   tokenizer: 'Other',
-  capabilities: new Set(['vision', 'decision']),
+  capabilities: new Set(['vision', 'decision', 'zdr']),
   pricing: {
     text: {
       input: 0.06,
       cached: 0.06
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "deepinfra/us"
+    ]
   },
   metrics: {
     timeToFirstToken: 601,
@@ -11558,11 +14012,18 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 117964,
   tier: 'flagship',
   tokenizer: 'Other',
-  capabilities: new Set(['decision']),
+  capabilities: new Set(['decision', 'zdr']),
   pricing: {
     text: {
       input: 0.04
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "deepinfra/us"
+    ]
   },
   metrics: {
     timeToFirstToken: 822,
@@ -11583,11 +14044,18 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 117964,
   tier: 'flagship',
   tokenizer: 'Other',
-  capabilities: new Set(['decision']),
+  capabilities: new Set(['decision', 'zdr']),
   pricing: {
     text: {
       input: 0.06
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "deepinfra/us"
+    ]
   },
   metrics: {
     timeToFirstToken: 226.5,
@@ -11618,6 +14086,10 @@ export const openrouterModels: ModelInfo[] = [{
     }
   },
   reasoningEfforts: ["none","medium","high"],
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves nex-agi/nex-n2.5-mini"
+  },
   metrics: {
     timeToFirstToken: 912,
     tokensPerSecond: 61
@@ -11652,6 +14124,10 @@ export const openrouterModels: ModelInfo[] = [{
     }
   },
   reasoningEfforts: ["none","medium","high"],
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves nex-agi/nex-n2.5-pro"
+  },
   metrics: {
     timeToFirstToken: 1685,
     tokensPerSecond: 46
@@ -11686,6 +14162,10 @@ export const openrouterModels: ModelInfo[] = [{
     }
   },
   reasoningEfforts: ["medium","high"],
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves nex-agi/nex-n2.6"
+  },
   metrics: {
     timeToFirstToken: 2300,
     tokensPerSecond: 81
@@ -11710,7 +14190,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 117964,
   tier: 'flagship',
   tokenizer: 'Other',
-  capabilities: new Set(['chat', 'reasoning', 'json', 'structured', 'streaming']),
+  capabilities: new Set(['chat', 'reasoning', 'json', 'structured', 'streaming', 'zdr']),
   supportedParameters: new Set(['frequencyPenalty', 'reason', 'logitBias', 'logProbabilities', 'maxTokens', 'presencePenalty', 'responseFormat', 'seed', 'stop', 'structuredOutput', 'temperature', 'topP']),
   pricing: {
     text: {
@@ -11718,6 +14198,13 @@ export const openrouterModels: ModelInfo[] = [{
       output: 3,
       cached: 0.19999999999999998
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "nebius/fp8"
+    ]
   },
   metrics: {
     timeToFirstToken: 413,
@@ -11744,6 +14231,10 @@ export const openrouterModels: ModelInfo[] = [{
   pricing: {
     embeddings: {}
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves nvidia/nemotron-3-embed-1b:free"
+  },
   metadata: {
     description: "NVIDIA Nemotron 3 Embed 1B is an open text embedding model from NVIDIA, optimized for high-throughput, low-latency retrieval. It is suited for enterprise search, RAG, code retrieval, and agentic retrieval...",
     defaultParameters: {},
@@ -11759,7 +14250,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 235929,
   tier: 'flagship',
   tokenizer: 'Other',
-  capabilities: new Set(['chat', 'reasoning', 'json', 'structured', 'tools', 'streaming']),
+  capabilities: new Set(['chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'zdr']),
   supportedParameters: new Set(['frequencyPenalty', 'reason', 'logitBias', 'maxTokens', 'presencePenalty', 'responseFormat', 'seed', 'stop', 'structuredOutput', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
@@ -11767,6 +14258,13 @@ export const openrouterModels: ModelInfo[] = [{
       output: 0.24,
       cached: 0.012
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "nebius/fp8"
+    ]
   },
   metrics: {
     timeToFirstToken: 391,
@@ -11793,6 +14291,10 @@ export const openrouterModels: ModelInfo[] = [{
   pricing: {
     text: {}
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free"
+  },
   metrics: {
     timeToFirstToken: 684,
     tokensPerSecond: 78
@@ -11816,7 +14318,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 16384,
   tier: 'flagship',
   tokenizer: 'Other',
-  capabilities: new Set(['chat', 'reasoning', 'json', 'structured', 'tools', 'streaming']),
+  capabilities: new Set(['chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'zdr']),
   supportedParameters: new Set(['frequencyPenalty', 'reason', 'logitBias', 'maxTokens', 'presencePenalty', 'responseFormat', 'seed', 'stop', 'structuredOutput', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
@@ -11825,6 +14327,15 @@ export const openrouterModels: ModelInfo[] = [{
     }
   },
   reasoningEfforts: ["none","low","medium"],
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "deepinfra/bf16",
+      "deepinfra/bf16/flex",
+      "deepinfra/bf16/priority"
+    ]
+  },
   metrics: {
     timeToFirstToken: 280,
     tokensPerSecond: 195
@@ -11848,7 +14359,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 235929,
   tier: 'flagship',
   tokenizer: 'Other',
-  capabilities: new Set(['chat', 'reasoning', 'json', 'structured', 'tools', 'streaming']),
+  capabilities: new Set(['chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'zdr']),
   supportedParameters: new Set(['frequencyPenalty', 'reason', 'logitBias', 'logProbabilities', 'maxTokens', 'presencePenalty', 'responseFormat', 'seed', 'stop', 'structuredOutput', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
@@ -11858,6 +14369,19 @@ export const openrouterModels: ModelInfo[] = [{
     }
   },
   reasoningEfforts: ["none","medium","high"],
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "baseten/fp4/us",
+      "coreweave/bf16",
+      "deepinfra/fp4",
+      "deepinfra/fp4/flex",
+      "deepinfra/fp4/priority",
+      "fireworks",
+      "venice/fp8"
+    ]
+  },
   metrics: {
     timeToFirstToken: 224,
     tokensPerSecond: 159.5
@@ -11887,6 +14411,10 @@ export const openrouterModels: ModelInfo[] = [{
     text: {}
   },
   reasoningEfforts: ["none","medium","high"],
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves nvidia/nemotron-3-ultra-550b-a55b:free"
+  },
   metrics: {
     timeToFirstToken: 1701.5,
     tokensPerSecond: 32
@@ -11910,11 +14438,19 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 0,
   tier: 'flagship',
   tokenizer: 'Other',
-  capabilities: new Set(['hearing']),
+  capabilities: new Set(['hearing', 'zdr']),
   pricing: {
     text: {
       input: 3.33
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "deepinfra/us",
+      "morph/fp32"
+    ]
   },
   metadata: {
     description: "Nemotron 3.5 ASR Streaming Multilingual 0.6B is a speech recognition model from NVIDIA. Its prompt-conditioned, cache-aware FastConformer-RNNT design targets low-latency transcription across more than 40 languages for real-time captioning, voice...",
@@ -11941,6 +14477,10 @@ export const openrouterModels: ModelInfo[] = [{
     }
   },
   retiresAt: '2026-11-30',
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves nvidia/nemotron-3.5-content-safety"
+  },
   metrics: {
     timeToFirstToken: 253.5,
     tokensPerSecond: 91
@@ -11964,6 +14504,10 @@ export const openrouterModels: ModelInfo[] = [{
   pricing: {
     embeddings: {}
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves nvidia/nemotron-3.5-embed-1b:free"
+  },
   metadata: {
     description: "Nemotron 3.5 Embed 1B is a multimodal embedding model from NVIDIA for multilingual retrieval over text and document page images (tables, charts, infographics). Queries are text and documents can be...",
     defaultParameters: {},
@@ -11983,6 +14527,10 @@ export const openrouterModels: ModelInfo[] = [{
   pricing: {
     embeddings: {}
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves nvidia/nemotron-3.5-embed-8b:free"
+  },
   metadata: {
     description: "Nemotron 3.5 Embed 8B is a multimodal embedding model from NVIDIA for multilingual retrieval over text and document page images (tables, charts, infographics). Queries are text and documents can be...",
     defaultParameters: {},
@@ -11998,7 +14546,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 235929,
   tier: 'flagship',
   tokenizer: 'Other',
-  capabilities: new Set(['chat', 'reasoning', 'json', 'structured', 'tools', 'streaming']),
+  capabilities: new Set(['chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'zdr']),
   supportedParameters: new Set(['frequencyPenalty', 'reason', 'logitBias', 'logProbabilities', 'maxTokens', 'presencePenalty', 'responseFormat', 'seed', 'stop', 'structuredOutput', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
@@ -12006,6 +14554,17 @@ export const openrouterModels: ModelInfo[] = [{
       output: 0.19999999999999998,
       cached: 0.01
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "coreweave/bf16",
+      "deepinfra/bf16",
+      "fireworks",
+      "modelrun/fp4",
+      "venice/fp4"
+    ]
   },
   metrics: {
     timeToFirstToken: 139,
@@ -12032,6 +14591,10 @@ export const openrouterModels: ModelInfo[] = [{
   pricing: {
     text: {}
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves nvidia/nemotron-3.5-lightning:free"
+  },
   metrics: {
     timeToFirstToken: 649,
     tokensPerSecond: 99
@@ -12056,6 +14619,10 @@ export const openrouterModels: ModelInfo[] = [{
   pricing: {
     text: {}
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves nvidia/nemotron-3.5-rerank-8b:free"
+  },
   metadata: {
     description: "",
     defaultParameters: {},
@@ -12071,7 +14638,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 131072,
   tier: 'flagship',
   tokenizer: 'Other',
-  capabilities: new Set(['vision', 'videoInput', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming']),
+  capabilities: new Set(['vision', 'videoInput', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'zdr']),
   supportedParameters: new Set(['frequencyPenalty', 'reason', 'logitBias', 'logProbabilities', 'maxTokens', 'presencePenalty', 'responseFormat', 'seed', 'stop', 'structuredOutput', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
@@ -12079,6 +14646,22 @@ export const openrouterModels: ModelInfo[] = [{
       output: 0.44999999999999996,
       cached: 0.02
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "baseten/fp4",
+      "coreweave/nvfp4",
+      "crusoe/bf16",
+      "deepinfra/fp4",
+      "io-net/nvfp4",
+      "nebius/fp4",
+      "primeintellect/nvfp4",
+      "river",
+      "together",
+      "venice/fp4"
+    ]
   },
   metrics: {
     timeToFirstToken: 227.5,
@@ -12105,6 +14688,10 @@ export const openrouterModels: ModelInfo[] = [{
   pricing: {
     text: {}
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves nvidia/nemotron-3.5-super-vl:free"
+  },
   metrics: {
     timeToFirstToken: 1308,
     tokensPerSecond: 90
@@ -12125,11 +14712,20 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 0,
   tier: 'flagship',
   tokenizer: 'Other',
-  capabilities: new Set(['hearing']),
+  capabilities: new Set(['hearing', 'zdr']),
   pricing: {
     text: {
       input: 16.666700000000002
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "deepinfra/bf16",
+      "morph/nvfp4",
+      "primeintellect/bf16"
+    ]
   },
   metadata: {
     description: "Nemotron 3.5 Transcribe is an open-weight speech recognition model from NVIDIA, a 30B mixture-of-experts with about 4B active parameters. It transcribes recordings of up to one hour in 40 languages,...",
@@ -12147,11 +14743,19 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 0,
   tier: 'flagship',
   tokenizer: 'Other',
-  capabilities: new Set(['hearing']),
+  capabilities: new Set(['hearing', 'zdr']),
   pricing: {
     text: {
       input: 16.666700000000002
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "primeintellect/bf16",
+      "together"
+    ]
   },
   metadata: {
     description: "Parakeet TDT 0.6B v3 is NVIDIA's 600M-parameter multilingual speech-to-text model built on the FastConformer-TDT architecture. Trained on the Granary dataset (670,000+ hours of audio), it supports automatic language detection across...",
@@ -12171,6 +14775,10 @@ export const openrouterModels: ModelInfo[] = [{
   pricing: {
     text: {}
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves nvidia/switchyard"
+  },
   metadata: {
     description: "Switchyard is an open-source model routing system that switches between multiple models to optimize the cost of requests. By default it will use OpenRouter market data to select the most...",
     defaultParameters: {},
@@ -12185,13 +14793,20 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 3685,
   tier: 'flagship',
   tokenizer: 'GPT',
-  capabilities: new Set(['chat', 'json', 'structured', 'tools', 'streaming']),
+  capabilities: new Set(['chat', 'json', 'structured', 'tools', 'streaming', 'zdr']),
   supportedParameters: new Set(['frequencyPenalty', 'logitBias', 'logProbabilities', 'maxTokens', 'presencePenalty', 'responseFormat', 'seed', 'stop', 'structuredOutput', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
       input: 1,
       output: 2
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "azure"
+    ]
   },
   metrics: {
     timeToFirstToken: 560.5,
@@ -12213,13 +14828,20 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 4096,
   tier: 'flagship',
   tokenizer: 'GPT',
-  capabilities: new Set(['chat', 'json', 'structured', 'tools', 'streaming']),
+  capabilities: new Set(['chat', 'json', 'structured', 'tools', 'streaming', 'zdr']),
   supportedParameters: new Set(['frequencyPenalty', 'logitBias', 'logProbabilities', 'maxTokens', 'presencePenalty', 'responseFormat', 'seed', 'stop', 'structuredOutput', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
       input: 3,
       output: 4
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "azure"
+    ]
   },
   metrics: {
     timeToFirstToken: 770,
@@ -12240,13 +14862,20 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 4096,
   tier: 'flagship',
   tokenizer: 'GPT',
-  capabilities: new Set(['chat', 'json', 'tools', 'streaming']),
+  capabilities: new Set(['chat', 'json', 'tools', 'streaming', 'zdr']),
   supportedParameters: new Set(['frequencyPenalty', 'logitBias', 'logProbabilities', 'maxTokens', 'presencePenalty', 'responseFormat', 'seed', 'stop', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
       input: 30,
       output: 60
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "azure"
+    ]
   },
   metrics: {
     timeToFirstToken: 1044,
@@ -12278,6 +14907,10 @@ export const openrouterModels: ModelInfo[] = [{
       web_search: 0.01
     }
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves openai/gpt-4-turbo:batch"
+  },
   metadata: {
     description: "The latest GPT-4 Turbo model with vision capabilities. Vision requests can now use JSON mode and function calling.\n\nTraining data: up to December 2023.",
     defaultParameters: {},
@@ -12293,7 +14926,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 32768,
   tier: 'flagship',
   tokenizer: 'GPT',
-  capabilities: new Set(['vision', 'files', 'chat', 'json', 'structured', 'tools', 'streaming', 'toolsStrict']),
+  capabilities: new Set(['vision', 'files', 'chat', 'json', 'structured', 'tools', 'streaming', 'zdr', 'toolsStrict']),
   supportedParameters: new Set(['maxTokens', 'responseFormat', 'seed', 'structuredOutput', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
@@ -12307,6 +14940,13 @@ export const openrouterModels: ModelInfo[] = [{
   },
   schema: {
     base: "openai"
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "azure"
+    ]
   },
   metrics: {
     timeToFirstToken: 819,
@@ -12329,7 +14969,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 32768,
   tier: 'efficient',
   tokenizer: 'GPT',
-  capabilities: new Set(['vision', 'files', 'chat', 'json', 'structured', 'tools', 'streaming', 'toolsStrict']),
+  capabilities: new Set(['vision', 'files', 'chat', 'json', 'structured', 'tools', 'streaming', 'zdr', 'toolsStrict']),
   supportedParameters: new Set(['maxTokens', 'responseFormat', 'seed', 'structuredOutput', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
@@ -12343,6 +14983,13 @@ export const openrouterModels: ModelInfo[] = [{
   },
   schema: {
     base: "openai"
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "azure"
+    ]
   },
   metrics: {
     timeToFirstToken: 790,
@@ -12380,6 +15027,10 @@ export const openrouterModels: ModelInfo[] = [{
   schema: {
     base: "openai"
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves openai/gpt-4.1-mini:batch"
+  },
   metadata: {
     description: "GPT-4.1 Mini is a mid-sized model delivering performance competitive with GPT-4o at substantially lower latency and cost. It retains a 1 million token context window and scores 45.1% on hard...",
     defaultParameters: {},
@@ -12396,7 +15047,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 942818,
   tier: 'flagship',
   tokenizer: 'GPT',
-  capabilities: new Set(['vision', 'files', 'chat', 'json', 'structured', 'tools', 'streaming', 'toolsStrict']),
+  capabilities: new Set(['vision', 'files', 'chat', 'json', 'structured', 'tools', 'streaming', 'zdr', 'toolsStrict']),
   supportedParameters: new Set(['maxTokens', 'responseFormat', 'seed', 'structuredOutput', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
@@ -12410,6 +15061,13 @@ export const openrouterModels: ModelInfo[] = [{
   },
   schema: {
     base: "openai"
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "azure"
+    ]
   },
   metrics: {
     timeToFirstToken: 819,
@@ -12447,6 +15105,10 @@ export const openrouterModels: ModelInfo[] = [{
   schema: {
     base: "openai"
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves openai/gpt-4.1-nano:batch"
+  },
   metadata: {
     description: "For tasks that demand low latency, GPT‑4.1 nano is the fastest and cheapest model in the GPT-4.1 series. It delivers exceptional performance at a small size with its 1 million...",
     defaultParameters: {},
@@ -12478,6 +15140,10 @@ export const openrouterModels: ModelInfo[] = [{
   schema: {
     base: "openai"
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves openai/gpt-4.1:batch"
+  },
   metadata: {
     description: "GPT-4.1 is a flagship large language model optimized for advanced instruction following, real-world software engineering, and long-context reasoning. It supports a 1 million token context window and outperforms GPT-4o and...",
     defaultParameters: {},
@@ -12494,7 +15160,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 16384,
   tier: 'flagship',
   tokenizer: 'GPT',
-  capabilities: new Set(['vision', 'files', 'chat', 'json', 'structured', 'tools', 'streaming', 'toolsStrict']),
+  capabilities: new Set(['vision', 'files', 'chat', 'json', 'structured', 'tools', 'streaming', 'zdr', 'toolsStrict']),
   supportedParameters: new Set(['frequencyPenalty', 'logitBias', 'logProbabilities', 'maxTokens', 'presencePenalty', 'responseFormat', 'seed', 'stop', 'structuredOutput', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
@@ -12505,6 +15171,13 @@ export const openrouterModels: ModelInfo[] = [{
   },
   schema: {
     base: "openai"
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "azure"
+    ]
   },
   metrics: {
     timeToFirstToken: 452,
@@ -12526,7 +15199,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 4096,
   tier: 'flagship',
   tokenizer: 'GPT',
-  capabilities: new Set(['vision', 'files', 'chat', 'json', 'structured', 'tools', 'streaming', 'toolsStrict']),
+  capabilities: new Set(['vision', 'files', 'chat', 'json', 'structured', 'tools', 'streaming', 'zdr', 'toolsStrict']),
   supportedParameters: new Set(['frequencyPenalty', 'logitBias', 'logProbabilities', 'maxTokens', 'presencePenalty', 'responseFormat', 'seed', 'stop', 'structuredOutput', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
@@ -12536,6 +15209,13 @@ export const openrouterModels: ModelInfo[] = [{
   },
   schema: {
     base: "openai"
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "azure"
+    ]
   },
   metrics: {
     timeToFirstToken: 1459,
@@ -12556,7 +15236,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 16384,
   tier: 'flagship',
   tokenizer: 'GPT',
-  capabilities: new Set(['vision', 'files', 'chat', 'json', 'structured', 'tools', 'streaming', 'toolsStrict']),
+  capabilities: new Set(['vision', 'files', 'chat', 'json', 'structured', 'tools', 'streaming', 'zdr', 'toolsStrict']),
   supportedParameters: new Set(['frequencyPenalty', 'logitBias', 'logProbabilities', 'maxTokens', 'presencePenalty', 'responseFormat', 'seed', 'stop', 'structuredOutput', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
@@ -12567,6 +15247,13 @@ export const openrouterModels: ModelInfo[] = [{
   },
   schema: {
     base: "openai"
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "azure"
+    ]
   },
   metrics: {
     timeToFirstToken: 465.5,
@@ -12600,6 +15287,10 @@ export const openrouterModels: ModelInfo[] = [{
   schema: {
     base: "openai"
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves openai/gpt-4o-2024-11-20"
+  },
   metrics: {
     timeToFirstToken: 556,
     tokensPerSecond: 125
@@ -12621,7 +15312,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 16384,
   tier: 'efficient',
   tokenizer: 'GPT',
-  capabilities: new Set(['vision', 'files', 'chat', 'json', 'structured', 'tools', 'streaming', 'toolsStrict']),
+  capabilities: new Set(['vision', 'files', 'chat', 'json', 'structured', 'tools', 'streaming', 'zdr', 'toolsStrict']),
   supportedParameters: new Set(['frequencyPenalty', 'logitBias', 'logProbabilities', 'maxTokens', 'presencePenalty', 'responseFormat', 'seed', 'stop', 'structuredOutput', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
@@ -12632,6 +15323,13 @@ export const openrouterModels: ModelInfo[] = [{
   },
   schema: {
     base: "openai"
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "azure"
+    ]
   },
   metrics: {
     timeToFirstToken: 485,
@@ -12665,6 +15363,10 @@ export const openrouterModels: ModelInfo[] = [{
   schema: {
     base: "openai"
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves openai/gpt-4o-mini-2024-07-18"
+  },
   metrics: {
     timeToFirstToken: 635,
     tokensPerSecond: 67
@@ -12694,6 +15396,10 @@ export const openrouterModels: ModelInfo[] = [{
   },
   schema: {
     base: "openai"
+  },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves openai/gpt-4o-mini-transcribe"
   },
   metadata: {
     description: "GPT-4o Mini Transcribe is OpenAI's smaller, cost-efficient speech-to-text model built on GPT-4o Mini audio capabilities. It's priced per token (input and output), making it suitable for high-volume transcription workflows that...",
@@ -12725,6 +15431,10 @@ export const openrouterModels: ModelInfo[] = [{
   schema: {
     base: "openai"
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves openai/gpt-4o-mini:batch"
+  },
   metadata: {
     description: "GPT-4o mini is OpenAI's newest model after [GPT-4 Omni](/models/openai/gpt-4o), supporting both text and image inputs with text outputs. As their most advanced small model, it is many multiples more affordable...",
     defaultParameters: {},
@@ -12749,6 +15459,10 @@ export const openrouterModels: ModelInfo[] = [{
   },
   schema: {
     base: "openai"
+  },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves openai/gpt-4o-transcribe"
   },
   metadata: {
     description: "GPT-4o Transcribe is OpenAI's high-quality speech-to-text model built on GPT-4o audio capabilities. It's priced per token (input and output), making it suitable for workflows that benefit from token-level billing transparency.",
@@ -12780,6 +15494,10 @@ export const openrouterModels: ModelInfo[] = [{
   schema: {
     base: "openai"
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves openai/gpt-4o:batch"
+  },
   metadata: {
     description: "GPT-4o (\"o\" for \"omni\") is OpenAI's latest AI model, supporting both text and image inputs with text outputs. It maintains the intelligence level of [GPT-4 Turbo](/models/openai/gpt-4-turbo) while being twice as...",
     defaultParameters: {},
@@ -12795,7 +15513,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 128000,
   tier: 'flagship',
   tokenizer: 'GPT',
-  capabilities: new Set(['vision', 'files', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'toolsStrict']),
+  capabilities: new Set(['vision', 'files', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'zdr', 'toolsStrict']),
   supportedParameters: new Set(['reason', 'maxTokens', 'responseFormat', 'seed', 'structuredOutput', 'toolChoice', 'tools', 'verbosity']),
   pricing: {
     text: {
@@ -12811,6 +15529,13 @@ export const openrouterModels: ModelInfo[] = [{
   retiresAt: '2026-12-11',
   schema: {
     base: "openai"
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "azure"
+    ]
   },
   metrics: {
     timeToFirstToken: 4472,
@@ -12852,6 +15577,10 @@ export const openrouterModels: ModelInfo[] = [{
   schema: {
     base: "openai"
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves openai/gpt-5-image"
+  },
   metrics: {
     timeToFirstToken: 26783,
     tokensPerSecond: 0
@@ -12890,6 +15619,10 @@ export const openrouterModels: ModelInfo[] = [{
   schema: {
     base: "openai"
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves openai/gpt-5-image-mini"
+  },
   metrics: {
     timeToFirstToken: 36280,
     tokensPerSecond: 0
@@ -12910,7 +15643,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 128000,
   tier: 'efficient',
   tokenizer: 'GPT',
-  capabilities: new Set(['vision', 'files', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'toolsStrict']),
+  capabilities: new Set(['vision', 'files', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'zdr', 'toolsStrict']),
   supportedParameters: new Set(['reason', 'maxTokens', 'responseFormat', 'seed', 'structuredOutput', 'toolChoice', 'tools', 'verbosity']),
   pricing: {
     text: {
@@ -12926,6 +15659,13 @@ export const openrouterModels: ModelInfo[] = [{
   retiresAt: '2026-12-11',
   schema: {
     base: "openai"
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "azure"
+    ]
   },
   metrics: {
     timeToFirstToken: 1570,
@@ -12965,6 +15705,10 @@ export const openrouterModels: ModelInfo[] = [{
   schema: {
     base: "openai"
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves openai/gpt-5-mini:batch"
+  },
   metadata: {
     description: "GPT-5 Mini is a compact version of GPT-5, designed to handle lighter-weight reasoning tasks. It provides the same instruction-following and safety-tuning benefits as GPT-5, but with reduced latency and cost....",
     defaultParameters: {},
@@ -12981,7 +15725,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 128000,
   tier: 'flagship',
   tokenizer: 'GPT',
-  capabilities: new Set(['vision', 'files', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'toolsStrict']),
+  capabilities: new Set(['vision', 'files', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'zdr', 'toolsStrict']),
   supportedParameters: new Set(['reason', 'maxTokens', 'responseFormat', 'seed', 'structuredOutput', 'toolChoice', 'tools', 'verbosity']),
   pricing: {
     text: {
@@ -12997,6 +15741,13 @@ export const openrouterModels: ModelInfo[] = [{
   retiresAt: '2026-12-11',
   schema: {
     base: "openai"
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "azure"
+    ]
   },
   metrics: {
     timeToFirstToken: 795,
@@ -13036,6 +15787,10 @@ export const openrouterModels: ModelInfo[] = [{
   schema: {
     base: "openai"
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves openai/gpt-5-nano:batch"
+  },
   metadata: {
     description: "GPT-5-Nano is the smallest and fastest variant in the GPT-5 system, optimized for developer tools, rapid interactions, and ultra-low latency environments. While limited in reasoning depth compared to its larger...",
     defaultParameters: {},
@@ -13067,6 +15822,10 @@ export const openrouterModels: ModelInfo[] = [{
   retiresAt: '2026-12-11',
   schema: {
     base: "openai"
+  },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves openai/gpt-5-pro"
   },
   metrics: {
     timeToFirstToken: 13067,
@@ -13104,6 +15863,10 @@ export const openrouterModels: ModelInfo[] = [{
   schema: {
     base: "openai"
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves openai/gpt-5-pro:batch"
+  },
   metadata: {
     description: "GPT-5 Pro is OpenAI’s most advanced model, offering major improvements in reasoning, code quality, and user experience. It is optimized for complex tasks that require step-by-step reasoning, instruction following, and...",
     defaultParameters: {},
@@ -13137,6 +15900,10 @@ export const openrouterModels: ModelInfo[] = [{
   schema: {
     base: "openai"
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves openai/gpt-5:batch"
+  },
   metadata: {
     description: "GPT-5 is OpenAI’s most advanced model, offering major improvements in reasoning, code quality, and user experience. It is optimized for complex tasks that require step-by-step reasoning, instruction following, and accuracy...",
     defaultParameters: {},
@@ -13153,7 +15920,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 128000,
   tier: 'flagship',
   tokenizer: 'GPT',
-  capabilities: new Set(['vision', 'files', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'toolsStrict']),
+  capabilities: new Set(['vision', 'files', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'zdr', 'toolsStrict']),
   supportedParameters: new Set(['reason', 'maxTokens', 'responseFormat', 'seed', 'structuredOutput', 'toolChoice', 'tools', 'verbosity']),
   pricing: {
     text: {
@@ -13168,6 +15935,13 @@ export const openrouterModels: ModelInfo[] = [{
   reasoningEfforts: ["none","low","medium","high"],
   schema: {
     base: "openai"
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "azure"
+    ]
   },
   metrics: {
     timeToFirstToken: 812,
@@ -13189,7 +15963,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 128000,
   tier: 'flagship',
   tokenizer: 'GPT',
-  capabilities: new Set(['vision', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'toolsStrict']),
+  capabilities: new Set(['vision', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'zdr', 'toolsStrict']),
   supportedParameters: new Set(['reason', 'maxTokens', 'responseFormat', 'seed', 'structuredOutput', 'toolChoice', 'tools', 'verbosity']),
   pricing: {
     text: {
@@ -13204,6 +15978,13 @@ export const openrouterModels: ModelInfo[] = [{
   reasoningEfforts: ["low","medium","high"],
   schema: {
     base: "openai"
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "azure"
+    ]
   },
   metrics: {
     timeToFirstToken: 1894,
@@ -13225,7 +16006,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 128000,
   tier: 'flagship',
   tokenizer: 'GPT',
-  capabilities: new Set(['vision', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'toolsStrict']),
+  capabilities: new Set(['vision', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'zdr', 'toolsStrict']),
   supportedParameters: new Set(['reason', 'maxTokens', 'responseFormat', 'seed', 'structuredOutput', 'toolChoice', 'tools', 'verbosity']),
   pricing: {
     text: {
@@ -13240,6 +16021,13 @@ export const openrouterModels: ModelInfo[] = [{
   reasoningEfforts: ["low","medium","high","xhigh"],
   schema: {
     base: "openai"
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "azure"
+    ]
   },
   metrics: {
     timeToFirstToken: 3195,
@@ -13260,7 +16048,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 128000,
   tier: 'efficient',
   tokenizer: 'GPT',
-  capabilities: new Set(['vision', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'toolsStrict']),
+  capabilities: new Set(['vision', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'zdr', 'toolsStrict']),
   supportedParameters: new Set(['reason', 'maxTokens', 'responseFormat', 'seed', 'structuredOutput', 'toolChoice', 'tools', 'verbosity']),
   pricing: {
     text: {
@@ -13275,6 +16063,13 @@ export const openrouterModels: ModelInfo[] = [{
   reasoningEfforts: ["low","medium","high"],
   schema: {
     base: "openai"
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "azure"
+    ]
   },
   metrics: {
     timeToFirstToken: 2474,
@@ -13311,6 +16106,10 @@ export const openrouterModels: ModelInfo[] = [{
   schema: {
     base: "openai"
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves openai/gpt-5.1:batch"
+  },
   metadata: {
     description: "GPT-5.1 is the latest frontier-grade model in the GPT-5 series, offering stronger general-purpose reasoning, improved instruction adherence, and a more natural conversational style compared to GPT-5. It uses adaptive reasoning...",
     defaultParameters: {},
@@ -13326,7 +16125,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 128000,
   tier: 'flagship',
   tokenizer: 'GPT',
-  capabilities: new Set(['files', 'vision', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'toolsStrict']),
+  capabilities: new Set(['files', 'vision', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'zdr', 'toolsStrict']),
   supportedParameters: new Set(['reason', 'maxTokens', 'responseFormat', 'seed', 'structuredOutput', 'toolChoice', 'tools', 'verbosity']),
   pricing: {
     text: {
@@ -13341,6 +16140,13 @@ export const openrouterModels: ModelInfo[] = [{
   reasoningEfforts: ["none","low","medium","high","xhigh"],
   schema: {
     base: "openai"
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "azure"
+    ]
   },
   metrics: {
     timeToFirstToken: 803,
@@ -13362,7 +16168,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 128000,
   tier: 'flagship',
   tokenizer: 'GPT',
-  capabilities: new Set(['vision', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'toolsStrict']),
+  capabilities: new Set(['vision', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'zdr', 'toolsStrict']),
   supportedParameters: new Set(['reason', 'maxTokens', 'responseFormat', 'seed', 'structuredOutput', 'toolChoice', 'tools', 'verbosity']),
   pricing: {
     text: {
@@ -13377,6 +16183,13 @@ export const openrouterModels: ModelInfo[] = [{
   reasoningEfforts: ["low","medium","high","xhigh"],
   schema: {
     base: "openai"
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "azure"
+    ]
   },
   metrics: {
     timeToFirstToken: 1396,
@@ -13412,6 +16225,10 @@ export const openrouterModels: ModelInfo[] = [{
   schema: {
     base: "openai"
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves openai/gpt-5.2-pro"
+  },
   metrics: {
     timeToFirstToken: 17312,
     tokensPerSecond: 13
@@ -13446,6 +16263,10 @@ export const openrouterModels: ModelInfo[] = [{
   schema: {
     base: "openai"
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves openai/gpt-5.2-pro:batch"
+  },
   metadata: {
     description: "GPT-5.2 Pro is OpenAI’s most advanced model, offering major improvements in agentic coding and long context performance over GPT-5 Pro. It is optimized for complex tasks that require step-by-step reasoning,...",
     defaultParameters: {},
@@ -13477,6 +16298,10 @@ export const openrouterModels: ModelInfo[] = [{
   schema: {
     base: "openai"
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves openai/gpt-5.2:batch"
+  },
   metadata: {
     description: "GPT-5.2 is the latest frontier-grade model in the GPT-5 series, offering stronger agentic and long context perfomance compared to GPT-5.1. It uses adaptive reasoning to allocate computation dynamically, responding quickly...",
     defaultParameters: {},
@@ -13492,7 +16317,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 128000,
   tier: 'flagship',
   tokenizer: 'GPT',
-  capabilities: new Set(['vision', 'files', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'toolsStrict']),
+  capabilities: new Set(['vision', 'files', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'zdr', 'toolsStrict']),
   supportedParameters: new Set(['reason', 'maxTokens', 'responseFormat', 'seed', 'structuredOutput', 'toolChoice', 'tools', 'verbosity']),
   pricing: {
     text: {
@@ -13507,6 +16332,13 @@ export const openrouterModels: ModelInfo[] = [{
   reasoningEfforts: ["none","low","medium","high","xhigh"],
   schema: {
     base: "openai"
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "azure"
+    ]
   },
   metrics: {
     timeToFirstToken: 2165.5,
@@ -13528,7 +16360,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 128000,
   tier: 'flagship',
   tokenizer: 'GPT',
-  capabilities: new Set(['vision', 'files', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'toolsStrict']),
+  capabilities: new Set(['vision', 'files', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'zdr', 'toolsStrict']),
   supportedParameters: new Set(['reason', 'maxTokens', 'responseFormat', 'seed', 'structuredOutput', 'toolChoice', 'tools', 'verbosity']),
   pricing: {
     text: {
@@ -13543,6 +16375,13 @@ export const openrouterModels: ModelInfo[] = [{
   reasoningEfforts: ["none","low","medium","high","xhigh"],
   schema: {
     base: "openai"
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "azure"
+    ]
   },
   metrics: {
     timeToFirstToken: 843,
@@ -13583,6 +16422,10 @@ export const openrouterModels: ModelInfo[] = [{
   schema: {
     base: "openai"
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves openai/gpt-5.4-image-2"
+  },
   metrics: {
     timeToFirstToken: 58968.5,
     tokensPerSecond: 0
@@ -13603,7 +16446,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 128000,
   tier: 'efficient',
   tokenizer: 'GPT',
-  capabilities: new Set(['files', 'vision', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'toolsStrict']),
+  capabilities: new Set(['files', 'vision', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'zdr', 'toolsStrict']),
   supportedParameters: new Set(['reason', 'maxTokens', 'responseFormat', 'seed', 'structuredOutput', 'toolChoice', 'tools', 'verbosity']),
   pricing: {
     text: {
@@ -13618,6 +16461,13 @@ export const openrouterModels: ModelInfo[] = [{
   reasoningEfforts: ["none","low","medium","high","xhigh"],
   schema: {
     base: "openai"
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "azure"
+    ]
   },
   metrics: {
     timeToFirstToken: 669,
@@ -13656,6 +16506,10 @@ export const openrouterModels: ModelInfo[] = [{
   schema: {
     base: "openai"
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves openai/gpt-5.4-mini:batch"
+  },
   metadata: {
     description: "GPT-5.4 mini brings the core capabilities of GPT-5.4 to a faster, more efficient model optimized for high-throughput workloads. It supports text and image inputs with strong performance across reasoning, coding,...",
     defaultParameters: {},
@@ -13672,7 +16526,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 128000,
   tier: 'flagship',
   tokenizer: 'GPT',
-  capabilities: new Set(['files', 'vision', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'toolsStrict']),
+  capabilities: new Set(['files', 'vision', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'zdr', 'toolsStrict']),
   supportedParameters: new Set(['reason', 'maxTokens', 'responseFormat', 'seed', 'structuredOutput', 'toolChoice', 'tools', 'verbosity']),
   pricing: {
     text: {
@@ -13687,6 +16541,13 @@ export const openrouterModels: ModelInfo[] = [{
   reasoningEfforts: ["none","low","medium","high","xhigh"],
   schema: {
     base: "openai"
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "azure"
+    ]
   },
   metrics: {
     timeToFirstToken: 736,
@@ -13725,6 +16586,10 @@ export const openrouterModels: ModelInfo[] = [{
   schema: {
     base: "openai"
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves openai/gpt-5.4-nano:batch"
+  },
   metadata: {
     description: "GPT-5.4 nano is the most lightweight and cost-efficient variant of the GPT-5.4 family, optimized for speed-critical and high-volume tasks. It supports text and image inputs and is designed for low-latency...",
     defaultParameters: {},
@@ -13741,7 +16606,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 128000,
   tier: 'flagship',
   tokenizer: 'GPT',
-  capabilities: new Set(['vision', 'files', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'toolsStrict']),
+  capabilities: new Set(['vision', 'files', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'zdr', 'toolsStrict']),
   supportedParameters: new Set(['reason', 'maxTokens', 'responseFormat', 'seed', 'structuredOutput', 'toolChoice', 'tools', 'verbosity']),
   pricing: {
     text: {
@@ -13755,6 +16620,13 @@ export const openrouterModels: ModelInfo[] = [{
   reasoningEfforts: ["medium","high","xhigh"],
   schema: {
     base: "openai"
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "azure"
+    ]
   },
   metrics: {
     timeToFirstToken: 5581.5,
@@ -13790,6 +16662,10 @@ export const openrouterModels: ModelInfo[] = [{
   schema: {
     base: "openai"
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves openai/gpt-5.4-pro:batch"
+  },
   metadata: {
     description: "GPT-5.4 Pro is OpenAI's most advanced model, building on GPT-5.4's unified architecture with enhanced reasoning capabilities for complex, high-stakes tasks. It features a 1M+ token context window (922K input, 128K...",
     defaultParameters: {},
@@ -13821,6 +16697,10 @@ export const openrouterModels: ModelInfo[] = [{
   schema: {
     base: "openai"
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves openai/gpt-5.4:batch"
+  },
   metadata: {
     description: "GPT-5.4 is OpenAI’s latest frontier model, unifying the Codex and GPT lines into a single system. It features a 1M+ token context window (922K input, 128K output) with support for...",
     defaultParameters: {},
@@ -13836,7 +16716,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 128000,
   tier: 'flagship',
   tokenizer: 'GPT',
-  capabilities: new Set(['files', 'vision', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'toolsStrict']),
+  capabilities: new Set(['files', 'vision', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'zdr', 'toolsStrict']),
   supportedParameters: new Set(['reason', 'maxTokens', 'responseFormat', 'seed', 'structuredOutput', 'toolChoice', 'tools', 'verbosity']),
   pricing: {
     text: {
@@ -13851,6 +16731,13 @@ export const openrouterModels: ModelInfo[] = [{
   reasoningEfforts: ["none","low","medium","high","xhigh"],
   schema: {
     base: "openai"
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "azure"
+    ]
   },
   metrics: {
     timeToFirstToken: 1136,
@@ -13888,6 +16775,10 @@ export const openrouterModels: ModelInfo[] = [{
   schema: {
     base: "openai"
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves openai/gpt-5.5-pro"
+  },
   metrics: {
     timeToFirstToken: 4005.5,
     tokensPerSecond: 35.5
@@ -13923,6 +16814,10 @@ export const openrouterModels: ModelInfo[] = [{
   schema: {
     base: "openai"
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves openai/gpt-5.5-pro:batch"
+  },
   metadata: {
     description: "GPT-5.5 Pro is OpenAI’s high-capability model optimized for deep reasoning and accuracy on complex, high-stakes workloads. It features a 1M+ token context window (922K input, 128K output) with support for...",
     defaultParameters: {},
@@ -13955,6 +16850,10 @@ export const openrouterModels: ModelInfo[] = [{
   schema: {
     base: "openai"
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves openai/gpt-5.5:batch"
+  },
   metadata: {
     description: "GPT-5.5 is OpenAI’s frontier model designed for complex professional workloads, building on GPT-5.4 with stronger reasoning, higher reliability, and improved token efficiency on hard tasks. It features a 1M+ token...",
     defaultParameters: {},
@@ -13971,7 +16870,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 128000,
   tier: 'flagship',
   tokenizer: 'GPT',
-  capabilities: new Set(['files', 'vision', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'toolsStrict']),
+  capabilities: new Set(['files', 'vision', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'zdr', 'toolsStrict']),
   supportedParameters: new Set(['reason', 'maxTokens', 'responseFormat', 'seed', 'structuredOutput', 'toolChoice', 'tools', 'verbosity']),
   pricing: {
     text: {
@@ -13987,6 +16886,13 @@ export const openrouterModels: ModelInfo[] = [{
   reasoningEfforts: ["none","low","medium","high","xhigh","max"],
   schema: {
     base: "openai"
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "azure"
+    ]
   },
   metrics: {
     timeToFirstToken: 547,
@@ -14008,7 +16914,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 128000,
   tier: 'flagship',
   tokenizer: 'GPT',
-  capabilities: new Set(['files', 'vision', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'toolsStrict']),
+  capabilities: new Set(['files', 'vision', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'zdr', 'toolsStrict']),
   supportedParameters: new Set(['reason', 'maxTokens', 'responseFormat', 'seed', 'structuredOutput', 'toolChoice', 'tools', 'verbosity']),
   pricing: {
     text: {
@@ -14024,6 +16930,13 @@ export const openrouterModels: ModelInfo[] = [{
   reasoningEfforts: ["none","low","medium","high","xhigh","max"],
   schema: {
     base: "openai"
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "azure"
+    ]
   },
   metrics: {
     timeToFirstToken: 6095,
@@ -14061,6 +16974,10 @@ export const openrouterModels: ModelInfo[] = [{
   schema: {
     base: "openai"
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves openai/gpt-5.6-luna-pro:batch"
+  },
   metadata: {
     description: "GPT-5.6 Luna Pro is the same underlying model as [GPT-5.6 Luna](https://openrouter.ai/openai/gpt-5.6-luna), served with `reasoning.mode` set to `pro` for higher-quality responses on complex tasks. **Cost note:** pro mode spends far more...",
     defaultParameters: {},
@@ -14092,6 +17009,10 @@ export const openrouterModels: ModelInfo[] = [{
   schema: {
     base: "openai"
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves openai/gpt-5.6-luna:batch"
+  },
   metadata: {
     description: "GPT-5.6 Luna is a fast, cost-efficient model in OpenAI's GPT-5.6 series. It is suited for high-volume, latency-sensitive tasks such as chat, classification, and lightweight agentic workflows, providing capable reasoning for...",
     defaultParameters: {},
@@ -14107,7 +17028,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 128000,
   tier: 'flagship',
   tokenizer: 'GPT',
-  capabilities: new Set(['files', 'vision', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'toolsStrict']),
+  capabilities: new Set(['files', 'vision', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'zdr', 'toolsStrict']),
   supportedParameters: new Set(['reason', 'maxTokens', 'responseFormat', 'seed', 'structuredOutput', 'toolChoice', 'tools', 'verbosity']),
   pricing: {
     text: {
@@ -14123,6 +17044,13 @@ export const openrouterModels: ModelInfo[] = [{
   reasoningEfforts: ["none","low","medium","high","xhigh","max"],
   schema: {
     base: "openai"
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "azure"
+    ]
   },
   metrics: {
     timeToFirstToken: 1710,
@@ -14144,7 +17072,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 128000,
   tier: 'flagship',
   tokenizer: 'GPT',
-  capabilities: new Set(['files', 'vision', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'toolsStrict']),
+  capabilities: new Set(['files', 'vision', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'zdr', 'toolsStrict']),
   supportedParameters: new Set(['reason', 'maxTokens', 'responseFormat', 'seed', 'structuredOutput', 'toolChoice', 'tools', 'verbosity']),
   pricing: {
     text: {
@@ -14160,6 +17088,13 @@ export const openrouterModels: ModelInfo[] = [{
   reasoningEfforts: ["none","low","medium","high","xhigh","max"],
   schema: {
     base: "openai"
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "azure"
+    ]
   },
   metrics: {
     timeToFirstToken: 3272.5,
@@ -14198,6 +17133,10 @@ export const openrouterModels: ModelInfo[] = [{
   schema: {
     base: "openai"
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves openai/gpt-5.6-sol-pro:batch"
+  },
   metadata: {
     description: "GPT-5.6 Sol Pro is the same underlying model as [GPT-5.6 Sol](https://openrouter.ai/openai/gpt-5.6-sol), served with `reasoning.mode` set to `pro` for higher-quality responses on complex tasks. **Cost note:** pro mode spends far more...",
     defaultParameters: {},
@@ -14230,6 +17169,10 @@ export const openrouterModels: ModelInfo[] = [{
   schema: {
     base: "openai"
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves openai/gpt-5.6-sol:batch"
+  },
   metadata: {
     description: "GPT-5.6 Sol is the flagship model in OpenAI's GPT-5.6 series. It is suited for complex reasoning, coding, and agentic workflows, and is particularly strong at command-line and multi-step coding tasks...",
     defaultParameters: {},
@@ -14245,7 +17188,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 128000,
   tier: 'flagship',
   tokenizer: 'GPT',
-  capabilities: new Set(['files', 'vision', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'toolsStrict']),
+  capabilities: new Set(['files', 'vision', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'zdr', 'toolsStrict']),
   supportedParameters: new Set(['reason', 'maxTokens', 'responseFormat', 'seed', 'structuredOutput', 'toolChoice', 'tools', 'verbosity']),
   pricing: {
     text: {
@@ -14261,6 +17204,13 @@ export const openrouterModels: ModelInfo[] = [{
   reasoningEfforts: ["none","low","medium","high","xhigh","max"],
   schema: {
     base: "openai"
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "azure"
+    ]
   },
   metrics: {
     timeToFirstToken: 1344.5,
@@ -14282,7 +17232,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 128000,
   tier: 'flagship',
   tokenizer: 'GPT',
-  capabilities: new Set(['files', 'vision', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'toolsStrict']),
+  capabilities: new Set(['files', 'vision', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'zdr', 'toolsStrict']),
   supportedParameters: new Set(['reason', 'maxTokens', 'responseFormat', 'seed', 'structuredOutput', 'toolChoice', 'tools', 'verbosity']),
   pricing: {
     text: {
@@ -14298,6 +17248,13 @@ export const openrouterModels: ModelInfo[] = [{
   reasoningEfforts: ["none","low","medium","high","xhigh","max"],
   schema: {
     base: "openai"
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "azure"
+    ]
   },
   metrics: {
     timeToFirstToken: 2513.5,
@@ -14335,6 +17292,10 @@ export const openrouterModels: ModelInfo[] = [{
   schema: {
     base: "openai"
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves openai/gpt-5.6-terra-pro:batch"
+  },
   metadata: {
     description: "GPT-5.6 Terra Pro is the same underlying model as [GPT-5.6 Terra](https://openrouter.ai/openai/gpt-5.6-terra), served with `reasoning.mode` set to `pro` for higher-quality responses on complex tasks. **Cost note:** pro mode spends far more...",
     defaultParameters: {},
@@ -14366,6 +17327,10 @@ export const openrouterModels: ModelInfo[] = [{
   schema: {
     base: "openai"
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves openai/gpt-5.6-terra:batch"
+  },
   metadata: {
     description: "GPT-5.6 Terra is a balanced model in OpenAI's GPT-5.6 series, positioned between the flagship Sol tier and the cost-efficient Luna tier. It is suited for everyday coding, reasoning, and agentic...",
     defaultParameters: {},
@@ -14381,7 +17346,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 128000,
   tier: 'flagship',
   tokenizer: 'GPT',
-  capabilities: new Set(['files', 'vision', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'toolsStrict']),
+  capabilities: new Set(['files', 'vision', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'zdr', 'toolsStrict']),
   supportedParameters: new Set(['reason', 'maxTokens', 'responseFormat', 'seed', 'structuredOutput', 'toolChoice', 'tools', 'verbosity']),
   pricing: {
     text: {
@@ -14397,6 +17362,13 @@ export const openrouterModels: ModelInfo[] = [{
   reasoningEfforts: ["low","medium","high","xhigh","max"],
   schema: {
     base: "openai"
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "azure"
+    ]
   },
   metrics: {
     timeToFirstToken: 1635,
@@ -14417,7 +17389,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 128000,
   tier: 'flagship',
   tokenizer: 'GPT',
-  capabilities: new Set(['files', 'vision', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'toolsStrict']),
+  capabilities: new Set(['files', 'vision', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'zdr', 'toolsStrict']),
   supportedParameters: new Set(['reason', 'maxTokens', 'responseFormat', 'seed', 'structuredOutput', 'toolChoice', 'tools', 'verbosity']),
   pricing: {
     text: {
@@ -14433,6 +17405,13 @@ export const openrouterModels: ModelInfo[] = [{
   reasoningEfforts: ["low","medium","high","xhigh","max"],
   schema: {
     base: "openai"
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "azure"
+    ]
   },
   metrics: {
     timeToFirstToken: 3233,
@@ -14470,6 +17449,10 @@ export const openrouterModels: ModelInfo[] = [{
   schema: {
     base: "openai"
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves openai/gpt-6-astra-pro:batch"
+  },
   metadata: {
     description: "GPT-6 Astra Pro is the same underlying model as [GPT-6 Astra](https://openrouter.ai/openai/gpt-6-astra), served with `reasoning.mode` set to `pro` for higher-quality responses on complex tasks. **Cost note:** pro mode spends far more...",
     defaultParameters: {},
@@ -14501,6 +17484,10 @@ export const openrouterModels: ModelInfo[] = [{
   schema: {
     base: "openai"
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves openai/gpt-6-astra:batch"
+  },
   metadata: {
     description: "GPT-6 Astra is OpenAI's flagship model for demanding end-to-end work. It is suited for advanced analysis, software engineering, deep research, scientific work, and document creation, with particular strengths in long-horizon...",
     defaultParameters: {},
@@ -14515,7 +17502,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 128000,
   tier: 'flagship',
   tokenizer: 'GPT',
-  capabilities: new Set(['files', 'vision', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'toolsStrict']),
+  capabilities: new Set(['files', 'vision', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'zdr', 'toolsStrict']),
   supportedParameters: new Set(['reason', 'maxTokens', 'responseFormat', 'seed', 'structuredOutput', 'toolChoice', 'tools', 'verbosity']),
   pricing: {
     text: {
@@ -14531,6 +17518,13 @@ export const openrouterModels: ModelInfo[] = [{
   reasoningEfforts: ["none","low","medium","high","xhigh","max"],
   schema: {
     base: "openai"
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "azure"
+    ]
   },
   metrics: {
     timeToFirstToken: 692,
@@ -14563,6 +17557,10 @@ export const openrouterModels: ModelInfo[] = [{
   schema: {
     base: "openai"
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves openai/gpt-6-luna-decisions"
+  },
   metrics: {
     timeToFirstToken: 186,
     tokensPerSecond: 0
@@ -14582,7 +17580,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 128000,
   tier: 'flagship',
   tokenizer: 'GPT',
-  capabilities: new Set(['files', 'vision', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'toolsStrict']),
+  capabilities: new Set(['files', 'vision', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'zdr', 'toolsStrict']),
   supportedParameters: new Set(['reason', 'maxTokens', 'responseFormat', 'seed', 'structuredOutput', 'toolChoice', 'tools', 'verbosity']),
   pricing: {
     text: {
@@ -14598,6 +17596,13 @@ export const openrouterModels: ModelInfo[] = [{
   reasoningEfforts: ["none","low","medium","high","xhigh","max"],
   schema: {
     base: "openai"
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "azure"
+    ]
   },
   metrics: {
     timeToFirstToken: 3795.5,
@@ -14635,6 +17640,10 @@ export const openrouterModels: ModelInfo[] = [{
   schema: {
     base: "openai"
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves openai/gpt-6-luna-pro:batch"
+  },
   metadata: {
     description: "GPT-6 Luna Pro is the same underlying model as [GPT-6 Luna](https://openrouter.ai/openai/gpt-6-luna), served with `reasoning.mode` set to `pro` for higher-quality responses on complex tasks. **Cost note:** pro mode spends far more...",
     defaultParameters: {},
@@ -14666,6 +17675,10 @@ export const openrouterModels: ModelInfo[] = [{
   schema: {
     base: "openai"
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves openai/gpt-6-luna:batch"
+  },
   metadata: {
     description: "GPT-6 Luna is the fast, cost-efficient model in OpenAI's GPT-6 series, positioned below GPT-6 Sol. It is suited for high-volume and latency-sensitive workloads such as chat, classification, and lightweight agentic...",
     defaultParameters: {},
@@ -14680,7 +17693,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 128000,
   tier: 'flagship',
   tokenizer: 'GPT',
-  capabilities: new Set(['files', 'vision', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'toolsStrict']),
+  capabilities: new Set(['files', 'vision', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'zdr', 'toolsStrict']),
   supportedParameters: new Set(['reason', 'maxTokens', 'responseFormat', 'seed', 'structuredOutput', 'toolChoice', 'tools', 'verbosity']),
   pricing: {
     text: {
@@ -14696,6 +17709,13 @@ export const openrouterModels: ModelInfo[] = [{
   reasoningEfforts: ["none","low","medium","high","xhigh","max"],
   schema: {
     base: "openai"
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "azure"
+    ]
   },
   metrics: {
     timeToFirstToken: 1494,
@@ -14716,7 +17736,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 128000,
   tier: 'flagship',
   tokenizer: 'GPT',
-  capabilities: new Set(['files', 'vision', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'toolsStrict']),
+  capabilities: new Set(['files', 'vision', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'zdr', 'toolsStrict']),
   supportedParameters: new Set(['reason', 'maxTokens', 'responseFormat', 'seed', 'structuredOutput', 'toolChoice', 'tools', 'verbosity']),
   pricing: {
     text: {
@@ -14732,6 +17752,13 @@ export const openrouterModels: ModelInfo[] = [{
   reasoningEfforts: ["none","low","medium","high","xhigh","max"],
   schema: {
     base: "openai"
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "azure"
+    ]
   },
   metrics: {
     timeToFirstToken: 2114,
@@ -14769,6 +17796,10 @@ export const openrouterModels: ModelInfo[] = [{
   schema: {
     base: "openai"
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves openai/gpt-6-sol-pro:batch"
+  },
   metadata: {
     description: "GPT-6 Sol Pro is the same underlying model as [GPT-6 Sol](https://openrouter.ai/openai/gpt-6-sol), served with `reasoning.mode` set to `pro` for higher-quality responses on complex tasks. **Cost note:** pro mode spends far more...",
     defaultParameters: {},
@@ -14800,6 +17831,10 @@ export const openrouterModels: ModelInfo[] = [{
   schema: {
     base: "openai"
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves openai/gpt-6-sol:batch"
+  },
   metadata: {
     description: "GPT-6 Sol is the cost-efficient high-end model in OpenAI's GPT-6 series, positioned below the flagship GPT-6 Astra and above the fast GPT-6 Luna tier. It is suited for demanding professional...",
     defaultParameters: {},
@@ -14814,7 +17849,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 128000,
   tier: 'flagship',
   tokenizer: 'GPT',
-  capabilities: new Set(['files', 'vision', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'toolsStrict']),
+  capabilities: new Set(['files', 'vision', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'zdr', 'toolsStrict']),
   supportedParameters: new Set(['reason', 'maxTokens', 'responseFormat', 'seed', 'structuredOutput', 'toolChoice', 'tools', 'verbosity']),
   pricing: {
     text: {
@@ -14830,6 +17865,13 @@ export const openrouterModels: ModelInfo[] = [{
   reasoningEfforts: ["low","medium","high","xhigh","max"],
   schema: {
     base: "openai"
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "azure"
+    ]
   },
   metrics: {
     timeToFirstToken: 797,
@@ -14850,7 +17892,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 128000,
   tier: 'flagship',
   tokenizer: 'GPT',
-  capabilities: new Set(['files', 'vision', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'toolsStrict']),
+  capabilities: new Set(['files', 'vision', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'zdr', 'toolsStrict']),
   supportedParameters: new Set(['reason', 'maxTokens', 'responseFormat', 'seed', 'structuredOutput', 'toolChoice', 'tools', 'verbosity']),
   pricing: {
     text: {
@@ -14866,6 +17908,13 @@ export const openrouterModels: ModelInfo[] = [{
   reasoningEfforts: ["low","medium","high","xhigh","max"],
   schema: {
     base: "openai"
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "azure"
+    ]
   },
   metrics: {
     timeToFirstToken: 2798,
@@ -14903,6 +17952,10 @@ export const openrouterModels: ModelInfo[] = [{
   schema: {
     base: "openai"
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves openai/gpt-6.1-sol-pro:batch"
+  },
   metadata: {
     description: "GPT-6.1 Sol Pro is the same underlying model as [GPT-6.1 Sol](https://openrouter.ai/openai/gpt-6.1-sol), served with `reasoning.mode` set to `pro` for higher-quality responses on complex tasks. **Cost note:** pro mode spends far more...",
     defaultParameters: {},
@@ -14934,6 +17987,10 @@ export const openrouterModels: ModelInfo[] = [{
   schema: {
     base: "openai"
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves openai/gpt-6.1-sol:batch"
+  },
   metadata: {
     description: "GPT-6.1 Sol is an upgrade to GPT-6 Sol from OpenAI, positioned below the flagship GPT-6 Astra in the GPT-6 series. It is suited for agentic coding, computer use, document-heavy professional...",
     defaultParameters: {},
@@ -14948,7 +18005,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 128000,
   tier: 'flagship',
   tokenizer: 'GPT',
-  capabilities: new Set(['files', 'vision', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'toolsStrict']),
+  capabilities: new Set(['files', 'vision', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'zdr', 'toolsStrict']),
   supportedParameters: new Set(['reason', 'maxTokens', 'responseFormat', 'seed', 'structuredOutput', 'toolChoice', 'tools', 'verbosity']),
   pricing: {
     text: {
@@ -14964,6 +18021,13 @@ export const openrouterModels: ModelInfo[] = [{
   reasoningEfforts: ["none","low","medium","high","xhigh","max"],
   schema: {
     base: "openai"
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "azure"
+    ]
   },
   metrics: {
     timeToFirstToken: 986,
@@ -14984,7 +18048,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 128000,
   tier: 'flagship',
   tokenizer: 'GPT',
-  capabilities: new Set(['files', 'vision', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'toolsStrict']),
+  capabilities: new Set(['files', 'vision', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'zdr', 'toolsStrict']),
   supportedParameters: new Set(['reason', 'maxTokens', 'responseFormat', 'seed', 'structuredOutput', 'toolChoice', 'tools', 'verbosity']),
   pricing: {
     text: {
@@ -15000,6 +18064,13 @@ export const openrouterModels: ModelInfo[] = [{
   reasoningEfforts: ["low","medium","high","xhigh","max"],
   schema: {
     base: "openai"
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "azure"
+    ]
   },
   metrics: {
     timeToFirstToken: 7242,
@@ -15037,6 +18108,10 @@ export const openrouterModels: ModelInfo[] = [{
   schema: {
     base: "openai"
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves openai/gpt-6.1-terra-pro:batch"
+  },
   metadata: {
     description: "GPT-6.1 Terra Pro is the same underlying model as [GPT-6.1 Terra](https://openrouter.ai/openai/gpt-6.1-terra), served with `reasoning.mode` set to `pro` for higher-quality responses on complex tasks. **Cost note:** pro mode spends far more...",
     defaultParameters: {},
@@ -15068,6 +18143,10 @@ export const openrouterModels: ModelInfo[] = [{
   schema: {
     base: "openai"
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves openai/gpt-6.1-terra:batch"
+  },
   metadata: {
     description: "GPT-6.1 Terra is the mid-tier model in OpenAI's GPT-6.1 series, priced below GPT-6.1 Sol. It is suited for everyday agentic, coding, and writing work, is particularly strong at understanding screenshots...",
     defaultParameters: {},
@@ -15082,7 +18161,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 128000,
   tier: 'flagship',
   tokenizer: 'GPT',
-  capabilities: new Set(['files', 'vision', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'toolsStrict']),
+  capabilities: new Set(['files', 'vision', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'zdr', 'toolsStrict']),
   supportedParameters: new Set(['reason', 'maxTokens', 'responseFormat', 'seed', 'structuredOutput', 'toolChoice', 'tools', 'verbosity']),
   pricing: {
     text: {
@@ -15098,6 +18177,13 @@ export const openrouterModels: ModelInfo[] = [{
   reasoningEfforts: ["low","medium","high","xhigh","max"],
   schema: {
     base: "openai"
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "azure"
+    ]
   },
   metrics: {
     timeToFirstToken: 1352,
@@ -15118,7 +18204,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 128000,
   tier: 'flagship',
   tokenizer: 'GPT',
-  capabilities: new Set(['files', 'vision', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'toolsStrict']),
+  capabilities: new Set(['files', 'vision', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'zdr', 'toolsStrict']),
   supportedParameters: new Set(['reason', 'maxTokens', 'responseFormat', 'seed', 'structuredOutput', 'toolChoice', 'tools', 'verbosity']),
   pricing: {
     text: {
@@ -15134,6 +18220,13 @@ export const openrouterModels: ModelInfo[] = [{
   reasoningEfforts: ["low","medium","high","xhigh","max"],
   schema: {
     base: "openai"
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "azure"
+    ]
   },
   metrics: {
     timeToFirstToken: 11165,
@@ -15171,6 +18264,10 @@ export const openrouterModels: ModelInfo[] = [{
   schema: {
     base: "openai"
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves openai/gpt-6.2-astra-pro:batch"
+  },
   metadata: {
     description: "GPT-6.2 Astra Pro is the same underlying model as [GPT-6.2 Astra](https://openrouter.ai/openai/gpt-6.2-astra), served with `reasoning.mode` set to `pro` for higher-quality responses on complex tasks. **Cost note:** pro mode spends far more...",
     defaultParameters: {},
@@ -15202,6 +18299,10 @@ export const openrouterModels: ModelInfo[] = [{
   schema: {
     base: "openai"
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves openai/gpt-6.2-astra:batch"
+  },
   metadata: {
     description: "GPT-6.2 Astra is the flagship model in the GPT-6.2 series from OpenAI, built for the hardest projects. It is suited for real-world engineering, professional work and scientific research, with stronger...",
     defaultParameters: {},
@@ -15216,7 +18317,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 128000,
   tier: 'flagship',
   tokenizer: 'GPT',
-  capabilities: new Set(['files', 'vision', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'toolsStrict']),
+  capabilities: new Set(['files', 'vision', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'zdr', 'toolsStrict']),
   supportedParameters: new Set(['reason', 'maxTokens', 'responseFormat', 'seed', 'structuredOutput', 'toolChoice', 'tools', 'verbosity']),
   pricing: {
     text: {
@@ -15232,6 +18333,13 @@ export const openrouterModels: ModelInfo[] = [{
   reasoningEfforts: ["low","medium","high","xhigh","max"],
   schema: {
     base: "openai"
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "azure"
+    ]
   },
   metrics: {
     timeToFirstToken: 909,
@@ -15252,7 +18360,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 128000,
   tier: 'flagship',
   tokenizer: 'GPT',
-  capabilities: new Set(['files', 'vision', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'toolsStrict']),
+  capabilities: new Set(['files', 'vision', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'zdr', 'toolsStrict']),
   supportedParameters: new Set(['reason', 'maxTokens', 'responseFormat', 'seed', 'structuredOutput', 'toolChoice', 'tools', 'verbosity']),
   pricing: {
     text: {
@@ -15268,6 +18376,13 @@ export const openrouterModels: ModelInfo[] = [{
   reasoningEfforts: ["low","medium","high","xhigh","max"],
   schema: {
     base: "openai"
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "azure"
+    ]
   },
   metrics: {
     timeToFirstToken: 4691,
@@ -15305,6 +18420,10 @@ export const openrouterModels: ModelInfo[] = [{
   schema: {
     base: "openai"
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves openai/gpt-6.2-sol-pro:batch"
+  },
   metadata: {
     description: "GPT-6.2 Sol Pro is the same underlying model as [GPT-6.2 Sol](https://openrouter.ai/openai/gpt-6.2-sol), served with `reasoning.mode` set to `pro` for higher-quality responses on complex tasks. **Cost note:** pro mode spends far more...",
     defaultParameters: {},
@@ -15336,6 +18455,10 @@ export const openrouterModels: ModelInfo[] = [{
   schema: {
     base: "openai"
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves openai/gpt-6.2-sol:batch"
+  },
   metadata: {
     description: "GPT-6.2 Sol is an upgrade to GPT-6.1 Sol from OpenAI, positioned below the flagship GPT-6.2 Astra in the GPT-6.2 series. It is an efficient, versatile model for everyday work, suited...",
     defaultParameters: {},
@@ -15361,6 +18484,10 @@ export const openrouterModels: ModelInfo[] = [{
       input: 32,
       output: 64
     }
+  },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves openai/gpt-audio"
   },
   metrics: {
     timeToFirstToken: 515,
@@ -15393,6 +18520,10 @@ export const openrouterModels: ModelInfo[] = [{
       input: 0.6,
       output: 2.4
     }
+  },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves openai/gpt-audio-mini"
   },
   metrics: {
     timeToFirstToken: 435,
@@ -15429,6 +18560,10 @@ export const openrouterModels: ModelInfo[] = [{
   schema: {
     base: "openai"
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves openai/gpt-chat-latest"
+  },
   metrics: {
     timeToFirstToken: 783,
     tokensPerSecond: 112
@@ -15463,6 +18598,10 @@ export const openrouterModels: ModelInfo[] = [{
       web_search: 0.01
     }
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves openai/gpt-image-1"
+  },
   metadata: {
     description: "OpenAI's GPT Image 1 generates and edits images via the dedicated Images API. Features accurate text rendering, transparent backgrounds, and up to 16 reference images for edits.",
     defaultParameters: {},
@@ -15493,6 +18632,10 @@ export const openrouterModels: ModelInfo[] = [{
     }
   },
   retiresAt: '2026-12-01',
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves openai/gpt-image-1-mini"
+  },
   metrics: {
     timeToFirstToken: 14295,
     tokensPerSecond: 0
@@ -15528,6 +18671,10 @@ export const openrouterModels: ModelInfo[] = [{
     }
   },
   retiresAt: '2027-02-10',
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves openai/gpt-image-2"
+  },
   metrics: {
     timeToFirstToken: 11097.5,
     tokensPerSecond: 0
@@ -15562,6 +18709,10 @@ export const openrouterModels: ModelInfo[] = [{
       web_search: 0.01
     }
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves openai/gpt-image-2.5-flare"
+  },
   metrics: {
     timeToFirstToken: 12260.5,
     tokensPerSecond: 0
@@ -15595,6 +18746,10 @@ export const openrouterModels: ModelInfo[] = [{
     tools: {
       web_search: 0.01
     }
+  },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves openai/gpt-image-2.5-sunburst"
   },
   metrics: {
     timeToFirstToken: 18843,
@@ -15631,6 +18786,10 @@ export const openrouterModels: ModelInfo[] = [{
       web_search: 0.01
     }
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves openai/gpt-image-2.6-flare"
+  },
   metrics: {
     timeToFirstToken: 8830,
     tokensPerSecond: 0
@@ -15666,6 +18825,10 @@ export const openrouterModels: ModelInfo[] = [{
       web_search: 0.01
     }
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves openai/gpt-image-2.6-sunburst"
+  },
   metrics: {
     timeToFirstToken: 26007.5,
     tokensPerSecond: 0
@@ -15685,7 +18848,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 117964,
   tier: 'flagship',
   tokenizer: 'GPT',
-  capabilities: new Set(['chat', 'reasoning', 'json', 'structured', 'tools', 'streaming']),
+  capabilities: new Set(['chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'zdr']),
   supportedParameters: new Set(['frequencyPenalty', 'reason', 'logitBias', 'logProbabilities', 'maxTokens', 'presencePenalty', 'responseFormat', 'seed', 'stop', 'structuredOutput', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
@@ -15697,6 +18860,36 @@ export const openrouterModels: ModelInfo[] = [{
   reasoningEfforts: ["low","medium","high"],
   schema: {
     base: "lenient"
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "akashml/fp4",
+      "amazon-bedrock",
+      "amazon-bedrock/eu-west-1",
+      "baseten/fp4",
+      "baseten/fp4/us",
+      "cerebras/fp16",
+      "coreweave/fp4",
+      "crusoe/bf16",
+      "deepinfra/bf16",
+      "digitalocean",
+      "google-vertex/global",
+      "groq",
+      "mancer/fp8",
+      "near-ai/fp4",
+      "nebius/fp4",
+      "parasail/fast",
+      "parasail/fp4",
+      "primeintellect/fp4",
+      "sambanova",
+      "together",
+      "venice/int4"
+    ],
+    safetyRetention: [
+      "google-vertex/global"
+    ]
   },
   metrics: {
     timeToFirstToken: 131,
@@ -15731,6 +18924,10 @@ export const openrouterModels: ModelInfo[] = [{
   schema: {
     base: "lenient"
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves openai/gpt-oss-120b:batch"
+  },
   metadata: {
     description: "gpt-oss-120b is an open-weight, 117B-parameter Mixture-of-Experts (MoE) language model from OpenAI designed for high-reasoning, agentic, and general-purpose production use cases. It activates 5.1B parameters per forward pass and is optimized...",
     defaultParameters: {},
@@ -15747,7 +18944,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 65536,
   tier: 'flagship',
   tokenizer: 'GPT',
-  capabilities: new Set(['chat', 'reasoning', 'json', 'structured', 'tools', 'streaming']),
+  capabilities: new Set(['chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'zdr']),
   supportedParameters: new Set(['frequencyPenalty', 'reason', 'logitBias', 'logProbabilities', 'maxTokens', 'presencePenalty', 'responseFormat', 'seed', 'stop', 'structuredOutput', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
@@ -15759,6 +18956,21 @@ export const openrouterModels: ModelInfo[] = [{
   reasoningEfforts: ["low","medium","high"],
   schema: {
     base: "lenient"
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "akashml/fp4",
+      "amazon-bedrock",
+      "amazon-bedrock/eu-west-1",
+      "coreweave/fp4",
+      "deepinfra/bf16",
+      "deepinfra/bf16/flex",
+      "groq",
+      "parasail/fp4",
+      "primeintellect/fp4"
+    ]
   },
   metrics: {
     timeToFirstToken: 107,
@@ -15793,6 +19005,10 @@ export const openrouterModels: ModelInfo[] = [{
   schema: {
     base: "lenient"
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves openai/gpt-oss-20b:batch"
+  },
   metadata: {
     description: "gpt-oss-20b is an open-weight 21B parameter model released by OpenAI under the Apache 2.0 license. It uses a Mixture-of-Experts (MoE) architecture with 3.6B active parameters per forward pass, optimized for...",
     defaultParameters: {},
@@ -15809,7 +19025,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 65536,
   tier: 'flagship',
   tokenizer: 'GPT',
-  capabilities: new Set(['chat', 'reasoning', 'json', 'structured', 'tools', 'streaming']),
+  capabilities: new Set(['chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'zdr']),
   supportedParameters: new Set(['reason', 'maxTokens', 'responseFormat', 'seed', 'stop', 'structuredOutput', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
@@ -15820,6 +19036,14 @@ export const openrouterModels: ModelInfo[] = [{
   },
   schema: {
     base: "lenient"
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "amazon-bedrock/us-east-2",
+      "groq"
+    ]
   },
   metrics: {
     timeToFirstToken: 207,
@@ -15846,6 +19070,10 @@ export const openrouterModels: ModelInfo[] = [{
     text: {
       input: 75
     }
+  },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves openai/gpt-transcribe"
   },
   metadata: {
     description: "GPT Transcribe is a high-accuracy speech-to-text model from OpenAI. It is suited for recorded audio, streamed file transcription, and committed Realtime turns, with free-form context, keyword hints, and multiple language...",
@@ -15877,6 +19105,10 @@ export const openrouterModels: ModelInfo[] = [{
   retiresAt: '2026-12-11',
   schema: {
     base: "openai"
+  },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves openai/o3"
   },
   metrics: {
     timeToFirstToken: 2289,
@@ -15914,6 +19146,10 @@ export const openrouterModels: ModelInfo[] = [{
   schema: {
     base: "openai"
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves openai/o3-mini:batch"
+  },
   metadata: {
     description: "OpenAI o3-mini is a cost-efficient language model optimized for STEM reasoning tasks, particularly excelling in science, mathematics, and coding. This model supports the `reasoning_effort` parameter, which can be set to...",
     defaultParameters: {},
@@ -15944,6 +19180,10 @@ export const openrouterModels: ModelInfo[] = [{
   retiresAt: '2026-12-11',
   schema: {
     base: "openai"
+  },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves openai/o3-pro"
   },
   metrics: {
     timeToFirstToken: 17125,
@@ -15981,6 +19221,10 @@ export const openrouterModels: ModelInfo[] = [{
   schema: {
     base: "openai"
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves openai/o3:batch"
+  },
   metadata: {
     description: "o3 is a well-rounded and powerful model across domains. It sets a new standard for math, science, coding, and visual reasoning tasks. It also excels at technical writing and instruction-following....",
     defaultParameters: {},
@@ -16012,6 +19256,10 @@ export const openrouterModels: ModelInfo[] = [{
   schema: {
     base: "openai"
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves openai/o4-mini:batch"
+  },
   metadata: {
     description: "OpenAI o4-mini is a compact reasoning model in the o-series, optimized for fast, cost-efficient performance while retaining strong multimodal and agentic capabilities. It supports tool use and demonstrates competitive reasoning...",
     defaultParameters: {},
@@ -16028,7 +19276,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 7372,
   tier: 'flagship',
   tokenizer: 'Other',
-  capabilities: new Set(['embedding']),
+  capabilities: new Set(['embedding', 'zdr']),
   pricing: {
     embeddings: {
       cost: 0.13
@@ -16036,6 +19284,13 @@ export const openrouterModels: ModelInfo[] = [{
   },
   embedding: {
     dimensions: 3072
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "azure"
+    ]
   },
   metadata: {
     description: "text-embedding-3-large is OpenAI's most capable embedding model for both english and non-english tasks. Embeddings are a numerical representation of text that can be used to measure the relatedness between two...",
@@ -16062,6 +19317,10 @@ export const openrouterModels: ModelInfo[] = [{
   embedding: {
     dimensions: 3072
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves openai/text-embedding-3-large:batch"
+  },
   metadata: {
     description: "text-embedding-3-large is OpenAI's most capable embedding model for both english and non-english tasks. Embeddings are a numerical representation of text that can be used to measure the relatedness between two...",
     defaultParameters: {},
@@ -16077,7 +19336,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 7372,
   tier: 'efficient',
   tokenizer: 'Other',
-  capabilities: new Set(['embedding']),
+  capabilities: new Set(['embedding', 'zdr']),
   pricing: {
     embeddings: {
       cost: 0.02
@@ -16085,6 +19344,13 @@ export const openrouterModels: ModelInfo[] = [{
   },
   embedding: {
     dimensions: 1536
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "azure"
+    ]
   },
   metadata: {
     description: "text-embedding-3-small is OpenAI's improved, more performant version of the ada embedding model. Embeddings are a numerical representation of text that can be used to measure the relatedness between two pieces...",
@@ -16111,6 +19377,10 @@ export const openrouterModels: ModelInfo[] = [{
   embedding: {
     dimensions: 1536
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves openai/text-embedding-3-small:batch"
+  },
   metadata: {
     description: "text-embedding-3-small is OpenAI's improved, more performant version of the ada embedding model. Embeddings are a numerical representation of text that can be used to measure the relatedness between two pieces...",
     defaultParameters: {},
@@ -16134,6 +19404,10 @@ export const openrouterModels: ModelInfo[] = [{
   },
   embedding: {
     dimensions: 1536
+  },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves openai/text-embedding-ada-002"
   },
   metadata: {
     description: "text-embedding-ada-002 is OpenAI's legacy text embedding model.",
@@ -16160,6 +19434,10 @@ export const openrouterModels: ModelInfo[] = [{
   embedding: {
     dimensions: 1536
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves openai/text-embedding-ada-002:batch"
+  },
   metadata: {
     description: "text-embedding-ada-002 is OpenAI's legacy text embedding model.",
     defaultParameters: {},
@@ -16181,6 +19459,10 @@ export const openrouterModels: ModelInfo[] = [{
       input: 100
     }
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves openai/whisper-1"
+  },
   metadata: {
     description: "Whisper is OpenAI's open-source automatic speech recognition model, available via API as `whisper-1`. It supports transcription and translation across 50+ languages from audio files up to 25 MB. Accepts formats...",
     defaultParameters: {},
@@ -16196,11 +19478,20 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 0,
   tier: 'flagship',
   tokenizer: 'GPT',
-  capabilities: new Set(['hearing']),
+  capabilities: new Set(['hearing', 'zdr']),
   pricing: {
     text: {
       input: 7.5
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "deepinfra/us",
+      "groq",
+      "together"
+    ]
   },
   metadata: {
     description: "Whisper Large V3 is OpenAI's open-source automatic speech recognition model offering both audio transcription and translation. It supports 99+ languages and accepts common audio formats including mp3, mp4, wav, webm,...",
@@ -16218,11 +19509,20 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 0,
   tier: 'flagship',
   tokenizer: 'GPT',
-  capabilities: new Set(['hearing']),
+  capabilities: new Set(['hearing', 'zdr']),
   pricing: {
     text: {
       input: 3.33
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "deepinfra/us",
+      "groq",
+      "primeintellect/bf16"
+    ]
   },
   metadata: {
     description: "Whisper Large V3 Turbo is an optimized version of OpenAI's Whisper Large V3 speech recognition model, designed for speed and cost efficiency. It supports transcription across 99+ languages with a...",
@@ -16244,6 +19544,10 @@ export const openrouterModels: ModelInfo[] = [{
   pricing: {
     text: {}
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves openrouter/auto"
+  },
   metadata: {
     description: "Auto is OpenRouter’s flagship model router, built for general-purpose usage. It adapts to each request, choosing cost-optimal models and adjusting reasoning effort. It balances task difficulty, benchmark results, live prices,...",
     defaultParameters: {},
@@ -16262,6 +19566,10 @@ export const openrouterModels: ModelInfo[] = [{
   supportedParameters: new Set(['frequencyPenalty', 'reason', 'logitBias', 'logProbabilities', 'maxTokens', 'presencePenalty', 'responseFormat', 'seed', 'stop', 'structuredOutput', 'temperature', 'toolChoice', 'tools', 'topP', 'verbosity']),
   pricing: {
     text: {}
+  },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves openrouter/auto-beta"
   },
   metadata: {
     description: "The experimental version of our Auto Router where we test new improvements. Use it to get the latest and greatest version of our general purpose auto router, but expect beta...",
@@ -16282,6 +19590,10 @@ export const openrouterModels: ModelInfo[] = [{
   pricing: {
     text: {}
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves openrouter/auto-code"
+  },
   metadata: {
     description: "Auto Code is OpenRouter’s router built specifically for coding agents and harnesses. It uses the same routing engine as the [Auto Router](https://openrouter.ai/openrouter/auto), with every request treated as part of an...",
     defaultParameters: {},
@@ -16298,6 +19610,10 @@ export const openrouterModels: ModelInfo[] = [{
   capabilities: new Set(['chat', 'streaming']),
   pricing: {
     text: {}
+  },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves openrouter/bodybuilder"
   },
   metadata: {
     description: "Transform your natural language requests into structured OpenRouter API request objects. Describe what you want to accomplish with AI models, and Body Builder will construct the appropriate API calls. Example:...",
@@ -16318,6 +19634,10 @@ export const openrouterModels: ModelInfo[] = [{
   pricing: {
     text: {}
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves openrouter/free"
+  },
   metadata: {
     description: "The simplest way to get free inference. openrouter/free is a router that selects free models at random from the models available on OpenRouter. The router smartly filters for models that...",
     defaultParameters: {},
@@ -16336,6 +19656,10 @@ export const openrouterModels: ModelInfo[] = [{
   pricing: {
     text: {}
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves openrouter/fusion"
+  },
   metadata: {
     description: "Fusion turns your prompt into a small multi-model deliberation. A panel of expert models (see below) analyzes your prompt in parallel with web search and web fetch enabled, then a...",
     defaultParameters: {},
@@ -16353,6 +19677,10 @@ export const openrouterModels: ModelInfo[] = [{
   supportedParameters: new Set(['frequencyPenalty', 'reason', 'logitBias', 'logProbabilities', 'maxTokens', 'presencePenalty', 'responseFormat', 'seed', 'stop', 'structuredOutput', 'temperature', 'toolChoice', 'tools', 'topP', 'verbosity']),
   pricing: {
     text: {}
+  },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves openrouter/pareto-code"
   },
   metadata: {
     description: "The Pareto Router maintains a tiered shortlist of strong coding models, ranked by [Artificial Analysis](https://artificialanalysis.ai/) coding percentiles. Set min_coding_score between 0 and 1 on the [pareto-router plugin](https://openrouter.ai/docs/guides/routing/routers/pareto-router#the-min_coding_score-parameter) to control how...",
@@ -16374,6 +19702,10 @@ export const openrouterModels: ModelInfo[] = [{
     text: {},
     perRequest: 0.001
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves parallel/decisions-fast"
+  },
   metrics: {
     timeToFirstToken: 725.5,
     tokensPerSecond: 0
@@ -16393,7 +19725,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 943718,
   tier: 'flagship',
   tokenizer: 'Other',
-  capabilities: new Set(['vision', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming']),
+  capabilities: new Set(['vision', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'zdr']),
   supportedParameters: new Set(['frequencyPenalty', 'reason', 'logProbabilities', 'maxTokens', 'presencePenalty', 'responseFormat', 'seed', 'stop', 'structuredOutput', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
@@ -16403,6 +19735,13 @@ export const openrouterModels: ModelInfo[] = [{
     }
   },
   reasoningEfforts: ["none","minimal","low","medium","high","xhigh","max"],
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "particle-ai/us"
+    ]
+  },
   metrics: {
     timeToFirstToken: 474,
     tokensPerSecond: 174
@@ -16428,6 +19767,10 @@ export const openrouterModels: ModelInfo[] = [{
     text: {}
   },
   reasoningEfforts: ["none","minimal","low","medium","high","xhigh","max"],
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves particle-ai/particle-1:free"
+  },
   metrics: {
     timeToFirstToken: 419.5,
     tokensPerSecond: 217
@@ -16447,13 +19790,20 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 8192,
   tier: 'flagship',
   tokenizer: 'Other',
-  capabilities: new Set(['vision', 'videoInput', 'chat', 'reasoning', 'structured', 'streaming']),
+  capabilities: new Set(['vision', 'videoInput', 'chat', 'reasoning', 'structured', 'streaming', 'zdr']),
   supportedParameters: new Set(['frequencyPenalty', 'reason', 'maxTokens', 'presencePenalty', 'structuredOutput', 'temperature', 'topP']),
   pricing: {
     text: {
       input: 0.15,
       output: 1.5
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "perceptron"
+    ]
   },
   metadata: {
     description: "Perceptron Mk1 (Mark One) is Perceptron's highest-quality vision-language model for video and embodied reasoning.** It accepts image and video inputs paired with natural language queries, and produces detailed visual understanding...",
@@ -16469,7 +19819,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 8192,
   tier: 'flagship',
   tokenizer: 'Other',
-  capabilities: new Set(['vision', 'videoInput', 'hearing', 'chat', 'reasoning', 'structured', 'tools', 'streaming']),
+  capabilities: new Set(['vision', 'videoInput', 'hearing', 'chat', 'reasoning', 'structured', 'tools', 'streaming', 'zdr']),
   supportedParameters: new Set(['frequencyPenalty', 'reason', 'maxTokens', 'presencePenalty', 'structuredOutput', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
@@ -16478,6 +19828,13 @@ export const openrouterModels: ModelInfo[] = [{
     }
   },
   reasoningEfforts: ["none","minimal","low","medium","high"],
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "perceptron"
+    ]
+  },
   metrics: {
     timeToFirstToken: 1474.5,
     tokensPerSecond: 80.5
@@ -16496,11 +19853,18 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 235929,
   tier: 'flagship',
   tokenizer: 'Other',
-  capabilities: new Set(['vision', 'decision']),
+  capabilities: new Set(['vision', 'decision', 'zdr']),
   pricing: {
     text: {
       input: 0.01
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "perplexity"
+    ]
   },
   metrics: {
     timeToFirstToken: 191,
@@ -16522,9 +19886,16 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 235929,
   tier: 'flagship',
   tokenizer: 'Other',
-  capabilities: new Set(['vision', 'decision']),
+  capabilities: new Set(['vision', 'decision', 'zdr']),
   pricing: {
     text: {}
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "perplexity"
+    ]
   },
   metrics: {
     timeToFirstToken: 175,
@@ -16545,11 +19916,18 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 235929,
   tier: 'flagship',
   tokenizer: 'Other',
-  capabilities: new Set(['vision', 'decision']),
+  capabilities: new Set(['vision', 'decision', 'zdr']),
   pricing: {
     text: {
       input: 0.02
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "perplexity"
+    ]
   },
   metrics: {
     timeToFirstToken: 252,
@@ -16571,9 +19949,16 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 235929,
   tier: 'flagship',
   tokenizer: 'Other',
-  capabilities: new Set(['vision', 'decision']),
+  capabilities: new Set(['vision', 'decision', 'zdr']),
   pricing: {
     text: {}
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "perplexity"
+    ]
   },
   metrics: {
     timeToFirstToken: 188,
@@ -16594,11 +19979,18 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 28800,
   tier: 'flagship',
   tokenizer: 'Other',
-  capabilities: new Set(['embedding']),
+  capabilities: new Set(['embedding', 'zdr']),
   pricing: {
     embeddings: {
       cost: 0.004
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "perplexity/int8"
+    ]
   },
   metadata: {
     description: "pplx-embed-v1-0.6B is one of Perplexity's state-of-the-art text embedding models built for real-world, web-scale retrieval. pplx-embed-v1 is optimized for standard dense text retrieval with the 0.6B parameter model targeting lightweight, low-latency...",
@@ -16616,11 +20008,18 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 28800,
   tier: 'flagship',
   tokenizer: 'Other',
-  capabilities: new Set(['embedding']),
+  capabilities: new Set(['embedding', 'zdr']),
   pricing: {
     embeddings: {
       cost: 0.03
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "perplexity/int8"
+    ]
   },
   metadata: {
     description: "pplx-embed-v1 -4B is one of Perplexity's state-of-the-art text embedding models built for real-world, web-scale retrieval. pplx-embed-v1 is optimized for standard dense text retrieval with the 4B parameter model maximizing retrieval...",
@@ -16638,7 +20037,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 28800,
   tier: 'flagship',
   tokenizer: 'Other',
-  capabilities: new Set(['vision', 'embedding', 'imageEmbedding', 'crossModalEmbedding']),
+  capabilities: new Set(['vision', 'embedding', 'imageEmbedding', 'crossModalEmbedding', 'zdr']),
   pricing: {
     image: {
       input: 0.39999999999999997
@@ -16646,6 +20045,13 @@ export const openrouterModels: ModelInfo[] = [{
     embeddings: {
       cost: 0.02
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "perplexity/int8"
+    ]
   },
   metadata: {
     description: "pplx-embed-v2-context-0.6b is a compact multimodal contextual embedding model from Perplexity for retrieval over text, images, and visual documents. It is the cost-efficient sibling of [pplx-embed-v2-context-9b](https://openrouter.ai/perplexity/pplx-embed-v2-context-9b) and is suited for high-volume...",
@@ -16663,7 +20069,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 28800,
   tier: 'flagship',
   tokenizer: 'Other',
-  capabilities: new Set(['vision', 'embedding', 'imageEmbedding', 'crossModalEmbedding']),
+  capabilities: new Set(['vision', 'embedding', 'imageEmbedding', 'crossModalEmbedding', 'zdr']),
   pricing: {
     image: {
       input: 0.42
@@ -16671,6 +20077,13 @@ export const openrouterModels: ModelInfo[] = [{
     embeddings: {
       cost: 0.12
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "perplexity/int8"
+    ]
   },
   metadata: {
     description: "pplx-embed-v2-context-9b is a multimodal contextual embedding model from Perplexity for retrieval over text, images, and visual documents. It is the larger of the two v2 context models and is suited...",
@@ -16688,7 +20101,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 114364,
   tier: 'flagship',
   tokenizer: 'Other',
-  capabilities: new Set(['vision', 'chat', 'streaming']),
+  capabilities: new Set(['vision', 'chat', 'streaming', 'zdr']),
   supportedParameters: new Set(['frequencyPenalty', 'maxTokens', 'presencePenalty', 'temperature', 'topP']),
   pricing: {
     text: {
@@ -16698,6 +20111,13 @@ export const openrouterModels: ModelInfo[] = [{
     tools: {
       web_search: 0.005
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "perplexity"
+    ]
   },
   metrics: {
     timeToFirstToken: 1483,
@@ -16719,7 +20139,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 115200,
   tier: 'flagship',
   tokenizer: 'Other',
-  capabilities: new Set(['chat', 'reasoning', 'streaming']),
+  capabilities: new Set(['chat', 'reasoning', 'streaming', 'zdr']),
   supportedParameters: new Set(['frequencyPenalty', 'reason', 'maxTokens', 'presencePenalty', 'temperature', 'topP']),
   pricing: {
     text: {
@@ -16732,6 +20152,13 @@ export const openrouterModels: ModelInfo[] = [{
     tools: {
       web_search: 0.005
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "perplexity"
+    ]
   },
   metrics: {
     timeToFirstToken: 63447.5,
@@ -16752,7 +20179,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 8000,
   tier: 'flagship',
   tokenizer: 'Other',
-  capabilities: new Set(['vision', 'chat', 'streaming']),
+  capabilities: new Set(['vision', 'chat', 'streaming', 'zdr']),
   supportedParameters: new Set(['frequencyPenalty', 'maxTokens', 'presencePenalty', 'temperature', 'topP']),
   pricing: {
     text: {
@@ -16762,6 +20189,13 @@ export const openrouterModels: ModelInfo[] = [{
     tools: {
       web_search: 0.005
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "perplexity"
+    ]
   },
   metrics: {
     timeToFirstToken: 1704,
@@ -16783,7 +20217,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 8000,
   tier: 'flagship',
   tokenizer: 'Other',
-  capabilities: new Set(['vision', 'chat', 'reasoning', 'structured', 'streaming']),
+  capabilities: new Set(['vision', 'chat', 'reasoning', 'structured', 'streaming', 'zdr']),
   supportedParameters: new Set(['frequencyPenalty', 'reason', 'maxTokens', 'presencePenalty', 'structuredOutput', 'temperature', 'topP']),
   pricing: {
     text: {
@@ -16793,6 +20227,13 @@ export const openrouterModels: ModelInfo[] = [{
     tools: {
       web_search: 0.018
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "perplexity"
+    ]
   },
   metrics: {
     timeToFirstToken: 5178.5,
@@ -16814,7 +20255,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 115200,
   tier: 'flagship',
   tokenizer: 'Other',
-  capabilities: new Set(['vision', 'chat', 'reasoning', 'streaming']),
+  capabilities: new Set(['vision', 'chat', 'reasoning', 'streaming', 'zdr']),
   supportedParameters: new Set(['frequencyPenalty', 'reason', 'maxTokens', 'presencePenalty', 'temperature', 'topP']),
   pricing: {
     text: {
@@ -16824,6 +20265,13 @@ export const openrouterModels: ModelInfo[] = [{
     tools: {
       web_search: 0.005
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "perplexity"
+    ]
   },
   metrics: {
     timeToFirstToken: 16141,
@@ -16854,6 +20302,10 @@ export const openrouterModels: ModelInfo[] = [{
     }
   },
   reasoningEfforts: ["none","medium","xhigh"],
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves prism-ml/ternary-bonsai-2-27b"
+  },
   metrics: {
     timeToFirstToken: 48933,
     tokensPerSecond: 2
@@ -16886,6 +20338,10 @@ export const openrouterModels: ModelInfo[] = [{
       cached: 0.04
     }
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves prism-ml/ternary-bonsai-2-9b"
+  },
   metrics: {
     timeToFirstToken: 411,
     tokensPerSecond: 96
@@ -16909,13 +20365,21 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 16384,
   tier: 'flagship',
   tokenizer: 'Qwen',
-  capabilities: new Set(['chat', 'json', 'structured', 'tools', 'streaming']),
+  capabilities: new Set(['chat', 'json', 'structured', 'tools', 'streaming', 'zdr']),
   supportedParameters: new Set(['frequencyPenalty', 'logitBias', 'maxTokens', 'presencePenalty', 'responseFormat', 'seed', 'stop', 'structuredOutput', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
       input: 0.36,
       output: 0.39999999999999997
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "deepinfra/fp8",
+      "deepinfra/fp8/flex"
+    ]
   },
   metrics: {
     timeToFirstToken: 275,
@@ -16938,13 +20402,20 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 29491,
   tier: 'flagship',
   tokenizer: 'Qwen',
-  capabilities: new Set(['chat', 'json', 'streaming']),
+  capabilities: new Set(['chat', 'json', 'streaming', 'zdr']),
   supportedParameters: new Set(['frequencyPenalty', 'logitBias', 'maxTokens', 'presencePenalty', 'responseFormat', 'seed', 'stop', 'temperature', 'topP']),
   pricing: {
     text: {
       input: 0.66,
       output: 1
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "cloudflare"
+    ]
   },
   metrics: {
     timeToFirstToken: 653,
@@ -16972,6 +20443,10 @@ export const openrouterModels: ModelInfo[] = [{
       input: 15
     }
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves qwen/qwen-audio-3.0-tts-flash"
+  },
   metadata: {
     description: "Qwen-Audio-3.0-TTS Flash is Alibaba's fast, cost-efficient text-to-speech model, generating spoken audio from text via the DashScope Speech Synthesizer API.",
     defaultParameters: {},
@@ -16995,6 +20470,10 @@ export const openrouterModels: ModelInfo[] = [{
     text: {
       input: 20
     }
+  },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves qwen/qwen-audio-3.0-tts-plus"
   },
   metadata: {
     description: "Qwen-Audio-3.0-TTS Plus is Alibaba's higher-quality text-to-speech model, generating spoken audio from text via the DashScope Speech Synthesizer API.",
@@ -17024,6 +20503,10 @@ export const openrouterModels: ModelInfo[] = [{
       tokens: 11.0179640718563
     }
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves qwen/qwen-image-2.1-pro"
+  },
   metrics: {
     timeToFirstToken: 19078,
     tokensPerSecond: 0
@@ -17051,6 +20534,10 @@ export const openrouterModels: ModelInfo[] = [{
       tokens: 4.40718562874251
     }
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves qwen/qwen-image-2.1-turbo"
+  },
   metrics: {
     timeToFirstToken: 15289.5,
     tokensPerSecond: 0
@@ -17077,6 +20564,10 @@ export const openrouterModels: ModelInfo[] = [{
       input: 7.185628742514971,
       tokens: 7.185628742514971
     }
+  },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves qwen/qwen-image-3"
   },
   metrics: {
     timeToFirstToken: 61064,
@@ -17106,6 +20597,10 @@ export const openrouterModels: ModelInfo[] = [{
       tokens: 9.580838323353289
     }
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves qwen/qwen-image-3-pro"
+  },
   metrics: {
     timeToFirstToken: 109276.5,
     tokensPerSecond: 0
@@ -17134,6 +20629,10 @@ export const openrouterModels: ModelInfo[] = [{
       cacheWrite: 0.325
     }
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves qwen/qwen-plus"
+  },
   metrics: {
     timeToFirstToken: 624,
     tokensPerSecond: 49
@@ -17155,7 +20654,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 115200,
   tier: 'flagship',
   tokenizer: 'Qwen',
-  capabilities: new Set(['vision', 'chat', 'json', 'structured', 'streaming']),
+  capabilities: new Set(['vision', 'chat', 'json', 'structured', 'streaming', 'zdr']),
   supportedParameters: new Set(['frequencyPenalty', 'logitBias', 'logProbabilities', 'maxTokens', 'presencePenalty', 'responseFormat', 'seed', 'stop', 'structuredOutput', 'temperature', 'topP']),
   pricing: {
     text: {
@@ -17163,6 +20662,13 @@ export const openrouterModels: ModelInfo[] = [{
       output: 1,
       cached: 0.39999999999999997
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "parasail/fp8"
+    ]
   },
   metrics: {
     timeToFirstToken: 653,
@@ -17185,13 +20691,23 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 16384,
   tier: 'flagship',
   tokenizer: 'Qwen3',
-  capabilities: new Set(['chat', 'reasoning', 'json', 'structured', 'tools', 'streaming']),
+  capabilities: new Set(['chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'zdr']),
   supportedParameters: new Set(['frequencyPenalty', 'reason', 'logitBias', 'logProbabilities', 'maxTokens', 'presencePenalty', 'responseFormat', 'seed', 'stop', 'structuredOutput', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
       input: 0.12,
       output: 0.24
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "deepinfra/fp8",
+      "deepinfra/fp8/flex",
+      "deepinfra/fp8/priority",
+      "nextbit/int4"
+    ]
   },
   metrics: {
     timeToFirstToken: 327,
@@ -17214,7 +20730,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 117964,
   tier: 'flagship',
   tokenizer: 'Qwen3',
-  capabilities: new Set(['chat', 'json', 'structured', 'tools', 'streaming']),
+  capabilities: new Set(['chat', 'json', 'structured', 'tools', 'streaming', 'zdr']),
   supportedParameters: new Set(['frequencyPenalty', 'logitBias', 'logProbabilities', 'maxTokens', 'presencePenalty', 'responseFormat', 'seed', 'stop', 'structuredOutput', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
@@ -17222,6 +20738,17 @@ export const openrouterModels: ModelInfo[] = [{
       output: 0.7999999999999999,
       cached: 0.049999999999999996
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "deepinfra/fp8",
+      "deepinfra/fp8/flex",
+      "deepinfra/fp8/priority",
+      "parasail/fp8",
+      "venice/fp8"
+    ]
   },
   metrics: {
     timeToFirstToken: 521,
@@ -17244,13 +20771,22 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 16384,
   tier: 'flagship',
   tokenizer: 'Qwen3',
-  capabilities: new Set(['chat', 'reasoning', 'json', 'structured', 'tools', 'streaming']),
+  capabilities: new Set(['chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'zdr']),
   supportedParameters: new Set(['frequencyPenalty', 'reason', 'logitBias', 'maxTokens', 'presencePenalty', 'responseFormat', 'seed', 'stop', 'structuredOutput', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
       input: 0.12,
       output: 0.5
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "deepinfra/fp8",
+      "deepinfra/fp8/flex",
+      "deepinfra/fp8/priority"
+    ]
   },
   metrics: {
     timeToFirstToken: 703,
@@ -17273,7 +20809,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 235929,
   tier: 'flagship',
   tokenizer: 'Qwen3',
-  capabilities: new Set(['chat', 'json', 'structured', 'tools', 'streaming']),
+  capabilities: new Set(['chat', 'json', 'structured', 'tools', 'streaming', 'zdr']),
   supportedParameters: new Set(['frequencyPenalty', 'logitBias', 'maxTokens', 'presencePenalty', 'responseFormat', 'seed', 'stop', 'structuredOutput', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
@@ -17281,6 +20817,13 @@ export const openrouterModels: ModelInfo[] = [{
       output: 0.3,
       cached: 0.09999999999999999
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "nebius/fp8"
+    ]
   },
   metrics: {
     timeToFirstToken: 256,
@@ -17303,13 +20846,23 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 16384,
   tier: 'flagship',
   tokenizer: 'Qwen3',
-  capabilities: new Set(['chat', 'reasoning', 'json', 'structured', 'tools', 'streaming']),
+  capabilities: new Set(['chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'zdr']),
   supportedParameters: new Set(['frequencyPenalty', 'reason', 'logitBias', 'logProbabilities', 'maxTokens', 'presencePenalty', 'responseFormat', 'seed', 'stop', 'structuredOutput', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
       input: 0.08,
       output: 0.28
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "deepinfra/fp8",
+      "deepinfra/fp8/flex",
+      "deepinfra/fp8/priority",
+      "tenstorrent/fp8"
+    ]
   },
   metrics: {
     timeToFirstToken: 318,
@@ -17332,11 +20885,19 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 0,
   tier: 'flagship',
   tokenizer: 'Qwen3',
-  capabilities: new Set(['hearing']),
+  capabilities: new Set(['hearing', 'zdr']),
   pricing: {
     text: {
       input: 3.33
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "deepinfra/us",
+      "primeintellect/bf16"
+    ]
   },
   metadata: {
     description: "Qwen3 ASR 0.6B is a compact automatic speech recognition model from Qwen. It supports multilingual language identification and transcription across 30 languages and 22 Chinese dialects, with streaming and offline...",
@@ -17354,11 +20915,19 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 0,
   tier: 'flagship',
   tokenizer: 'Qwen3',
-  capabilities: new Set(['hearing']),
+  capabilities: new Set(['hearing', 'zdr']),
   pricing: {
     text: {
       input: 7.5
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "deepinfra/us",
+      "primeintellect/bf16"
+    ]
   },
   metadata: {
     description: "Qwen3 ASR 1.7B is an automatic speech recognition model from Qwen. It supports multilingual language identification and transcription across 30 languages and 22 Chinese dialects, with streaming and offline inference...",
@@ -17376,7 +20945,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 65536,
   tier: 'flagship',
   tokenizer: 'Qwen3',
-  capabilities: new Set(['chat', 'json', 'structured', 'tools', 'streaming']),
+  capabilities: new Set(['chat', 'json', 'structured', 'tools', 'streaming', 'zdr']),
   supportedParameters: new Set(['frequencyPenalty', 'logitBias', 'maxTokens', 'presencePenalty', 'responseFormat', 'seed', 'stop', 'structuredOutput', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
@@ -17384,6 +20953,14 @@ export const openrouterModels: ModelInfo[] = [{
       output: 1,
       cached: 0.09999999999999999
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "deepinfra/turbo",
+      "venice/fp8"
+    ]
   },
   metrics: {
     timeToFirstToken: 322,
@@ -17406,13 +20983,20 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 235929,
   tier: 'flagship',
   tokenizer: 'Qwen3',
-  capabilities: new Set(['chat', 'json', 'structured', 'tools', 'streaming']),
+  capabilities: new Set(['chat', 'json', 'structured', 'tools', 'streaming', 'zdr']),
   supportedParameters: new Set(['frequencyPenalty', 'maxTokens', 'responseFormat', 'stop', 'structuredOutput', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
       input: 0.07,
       output: 0.28
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "amazon-bedrock/us-west-2"
+    ]
   },
   metrics: {
     timeToFirstToken: 684,
@@ -17445,6 +21029,10 @@ export const openrouterModels: ModelInfo[] = [{
       cacheWrite: 0.24375
     }
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves qwen/qwen3-coder-flash"
+  },
   metrics: {
     timeToFirstToken: 934,
     tokensPerSecond: 86
@@ -17466,7 +21054,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 235929,
   tier: 'flagship',
   tokenizer: 'Qwen',
-  capabilities: new Set(['chat', 'json', 'structured', 'tools', 'streaming']),
+  capabilities: new Set(['chat', 'json', 'structured', 'tools', 'streaming', 'zdr']),
   supportedParameters: new Set(['frequencyPenalty', 'logitBias', 'logProbabilities', 'maxTokens', 'presencePenalty', 'responseFormat', 'seed', 'stop', 'structuredOutput', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
@@ -17474,6 +21062,13 @@ export const openrouterModels: ModelInfo[] = [{
       output: 0.7999999999999999,
       cached: 0.07
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "parasail/bf16"
+    ]
   },
   metrics: {
     timeToFirstToken: 597,
@@ -17498,7 +21093,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 29491,
   tier: 'flagship',
   tokenizer: 'Other',
-  capabilities: new Set(['embedding']),
+  capabilities: new Set(['embedding', 'zdr']),
   pricing: {
     embeddings: {
       cost: 0.02
@@ -17509,6 +21104,13 @@ export const openrouterModels: ModelInfo[] = [{
     prefixes: {
       query: "Instruct: Given a web search query, retrieve relevant passages that answer the query\nQuery:"
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "deepinfra/us"
+    ]
   },
   metadata: {
     description: "The Qwen3 Embedding model series is the latest proprietary model of the Qwen family, specifically designed for text embedding and ranking tasks. This series inherits the exceptional multilingual capabilities, long-text...",
@@ -17526,7 +21128,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 29491,
   tier: 'flagship',
   tokenizer: 'Other',
-  capabilities: new Set(['embedding']),
+  capabilities: new Set(['embedding', 'zdr']),
   pricing: {
     embeddings: {
       cost: 0.01
@@ -17537,6 +21139,14 @@ export const openrouterModels: ModelInfo[] = [{
     prefixes: {
       query: "Instruct: Given a web search query, retrieve relevant passages that answer the query\nQuery:"
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "deepinfra/us",
+      "nebius/bf16"
+    ]
   },
   metadata: {
     description: "The Qwen3 Embedding model series is the latest proprietary model of the Qwen family, specifically designed for text embedding and ranking tasks. This series inherits the exceptional multilingual capabilities, long-text...",
@@ -17554,7 +21164,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 235929,
   tier: 'flagship',
   tokenizer: 'Qwen3',
-  capabilities: new Set(['chat', 'json', 'structured', 'tools', 'streaming']),
+  capabilities: new Set(['chat', 'json', 'structured', 'tools', 'streaming', 'zdr']),
   supportedParameters: new Set(['frequencyPenalty', 'logitBias', 'logProbabilities', 'maxTokens', 'presencePenalty', 'responseFormat', 'seed', 'stop', 'structuredOutput', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
@@ -17562,6 +21172,16 @@ export const openrouterModels: ModelInfo[] = [{
       output: 1.1,
       cached: 0.07
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "deepinfra/fp8",
+      "deepinfra/fp8/flex",
+      "deepinfra/fp8/priority",
+      "parasail/fp8"
+    ]
   },
   metrics: {
     timeToFirstToken: 354,
@@ -17584,9 +21204,16 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 0,
   tier: 'flagship',
   tokenizer: 'Qwen3',
-  capabilities: new Set(['rerank']),
+  capabilities: new Set(['rerank', 'zdr']),
   pricing: {
     text: {}
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "primeintellect/bf16"
+    ]
   },
   metadata: {
     description: "Qwen3 Reranker 0.6B is the smallest text reranking model from Alibaba Cloud in the Qwen3 Reranker series. Built on the Qwen3 architecture, it evaluates query-document pairs to produce relevance scores...",
@@ -17604,9 +21231,17 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 0,
   tier: 'flagship',
   tokenizer: 'Qwen3',
-  capabilities: new Set(['rerank']),
+  capabilities: new Set(['rerank', 'zdr']),
   pricing: {
     text: {}
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "fireworks",
+      "primeintellect/bf16"
+    ]
   },
   metadata: {
     description: "Qwen3 Reranker 8B is a text reranking model from Alibaba Cloud built on the Qwen3 architecture. It evaluates query-document pairs to produce relevance scores for use in retrieval and RAG...",
@@ -17624,11 +21259,18 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 3686,
   tier: 'flagship',
   tokenizer: 'Qwen3',
-  capabilities: new Set(['audio']),
+  capabilities: new Set(['audio', 'zdr']),
   pricing: {
     text: {
       input: 20
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "together"
+    ]
   },
   metadata: {
     description: "Qwen3 TTS is a multilingual text-to-speech model from Alibaba's Qwen team. It converts text to speech across 10 languages — English, Chinese, Japanese, Korean, German, French, Russian, Spanish, Italian, and...",
@@ -17656,7 +21298,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 32768,
   tier: 'flagship',
   tokenizer: 'Qwen3',
-  capabilities: new Set(['vision', 'chat', 'json', 'structured', 'tools', 'streaming']),
+  capabilities: new Set(['vision', 'chat', 'json', 'structured', 'tools', 'streaming', 'zdr']),
   supportedParameters: new Set(['frequencyPenalty', 'logitBias', 'logProbabilities', 'maxTokens', 'presencePenalty', 'responseFormat', 'seed', 'stop', 'structuredOutput', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
@@ -17664,6 +21306,15 @@ export const openrouterModels: ModelInfo[] = [{
       output: 1.9,
       cached: 0.09999999999999999
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "deepinfra/fp8",
+      "parasail/fp8",
+      "venice/fp8"
+    ]
   },
   metrics: {
     timeToFirstToken: 982,
@@ -17689,13 +21340,20 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 16384,
   tier: 'flagship',
   tokenizer: 'Qwen3',
-  capabilities: new Set(['vision', 'chat', 'json', 'structured', 'tools', 'streaming']),
+  capabilities: new Set(['vision', 'chat', 'json', 'structured', 'tools', 'streaming', 'zdr']),
   supportedParameters: new Set(['frequencyPenalty', 'logitBias', 'maxTokens', 'presencePenalty', 'responseFormat', 'seed', 'stop', 'structuredOutput', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
       input: 0.15,
       output: 0.6
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "deepinfra/fp8"
+    ]
   },
   metrics: {
     timeToFirstToken: 671,
@@ -17723,7 +21381,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 235929,
   tier: 'flagship',
   tokenizer: 'Qwen3',
-  capabilities: new Set(['vision', 'chat', 'json', 'structured', 'tools', 'streaming']),
+  capabilities: new Set(['vision', 'chat', 'json', 'structured', 'tools', 'streaming', 'zdr']),
   supportedParameters: new Set(['frequencyPenalty', 'logitBias', 'logProbabilities', 'maxTokens', 'presencePenalty', 'responseFormat', 'seed', 'stop', 'structuredOutput', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
@@ -17731,6 +21389,13 @@ export const openrouterModels: ModelInfo[] = [{
       output: 0.75,
       cached: 0.12
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "parasail/bf16"
+    ]
   },
   metrics: {
     timeToFirstToken: 598,
@@ -17763,6 +21428,10 @@ export const openrouterModels: ModelInfo[] = [{
       output: 2.08
     }
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves qwen/qwen3.5-122b-a10b"
+  },
   metrics: {
     timeToFirstToken: 730,
     tokensPerSecond: 78
@@ -17787,13 +21456,22 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 81920,
   tier: 'flagship',
   tokenizer: 'Qwen3',
-  capabilities: new Set(['vision', 'videoInput', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming']),
+  capabilities: new Set(['vision', 'videoInput', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'zdr']),
   supportedParameters: new Set(['frequencyPenalty', 'reason', 'logitBias', 'logProbabilities', 'maxTokens', 'presencePenalty', 'responseFormat', 'seed', 'stop', 'structuredOutput', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
       input: 0.26,
       output: 2.6
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "deepinfra/fp8",
+      "deepinfra/fp8/flex",
+      "deepinfra/fp8/priority"
+    ]
   },
   metrics: {
     timeToFirstToken: 1219,
@@ -17819,7 +21497,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 81920,
   tier: 'flagship',
   tokenizer: 'Qwen3',
-  capabilities: new Set(['vision', 'videoInput', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming']),
+  capabilities: new Set(['vision', 'videoInput', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'zdr']),
   supportedParameters: new Set(['frequencyPenalty', 'reason', 'logitBias', 'logProbabilities', 'maxTokens', 'presencePenalty', 'responseFormat', 'seed', 'stop', 'structuredOutput', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
@@ -17827,6 +21505,16 @@ export const openrouterModels: ModelInfo[] = [{
       output: 1,
       cached: 0.049999999999999996
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "deepinfra/fp8",
+      "deepinfra/fp8/flex",
+      "parasail/fp8",
+      "venice"
+    ]
   },
   metrics: {
     timeToFirstToken: 469,
@@ -17852,7 +21540,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 235929,
   tier: 'flagship',
   tokenizer: 'Qwen3',
-  capabilities: new Set(['vision', 'videoInput', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming']),
+  capabilities: new Set(['vision', 'videoInput', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'zdr']),
   supportedParameters: new Set(['frequencyPenalty', 'reason', 'logitBias', 'logProbabilities', 'maxTokens', 'presencePenalty', 'responseFormat', 'seed', 'stop', 'structuredOutput', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
@@ -17860,6 +21548,17 @@ export const openrouterModels: ModelInfo[] = [{
       output: 3.5999999999999996,
       cached: 0.3
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "deepinfra/fp8",
+      "deepinfra/fp8/flex",
+      "deepinfra/fp8/priority",
+      "parasail/fp8",
+      "venice"
+    ]
   },
   metrics: {
     timeToFirstToken: 358,
@@ -17885,7 +21584,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 40960,
   tier: 'flagship',
   tokenizer: 'Qwen3',
-  capabilities: new Set(['vision', 'videoInput', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming']),
+  capabilities: new Set(['vision', 'videoInput', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'zdr']),
   supportedParameters: new Set(['frequencyPenalty', 'reason', 'logitBias', 'logProbabilities', 'maxTokens', 'presencePenalty', 'responseFormat', 'seed', 'stop', 'structuredOutput', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
@@ -17893,6 +21592,20 @@ export const openrouterModels: ModelInfo[] = [{
       output: 0.114,
       cached: 0.07
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "deepinfra/bf16",
+      "deepinfra/bf16/flex",
+      "deepinfra/bf16/priority",
+      "parasail/bf16",
+      "primeintellect/bf16",
+      "primeintellect/fast",
+      "primeintellect/flex",
+      "together"
+    ]
   },
   metrics: {
     timeToFirstToken: 204,
@@ -17922,6 +21635,10 @@ export const openrouterModels: ModelInfo[] = [{
       output: 0.26
     }
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves qwen/qwen3.5-flash-02-23"
+  },
   metrics: {
     timeToFirstToken: 554,
     tokensPerSecond: 86
@@ -17948,6 +21665,10 @@ export const openrouterModels: ModelInfo[] = [{
       input: 0.26,
       output: 1.56
     }
+  },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves qwen/qwen3.5-plus-02-15"
   },
   metrics: {
     timeToFirstToken: 1759,
@@ -17978,6 +21699,10 @@ export const openrouterModels: ModelInfo[] = [{
       cacheWrite: 0.375
     }
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves qwen/qwen3.5-plus-20260420"
+  },
   metrics: {
     timeToFirstToken: 793,
     tokensPerSecond: 79
@@ -17997,13 +21722,24 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 81920,
   tier: 'flagship',
   tokenizer: 'Qwen3',
-  capabilities: new Set(['vision', 'videoInput', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming']),
+  capabilities: new Set(['vision', 'videoInput', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'zdr']),
   supportedParameters: new Set(['frequencyPenalty', 'reason', 'logitBias', 'logProbabilities', 'maxTokens', 'presencePenalty', 'responseFormat', 'seed', 'stop', 'structuredOutput', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
       input: 0.32,
       output: 3.1999999999999997
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "deepinfra/fp8",
+      "deepinfra/fp8/flex",
+      "deepinfra/fp8/priority",
+      "reka",
+      "venice/fp8"
+    ]
   },
   metrics: {
     timeToFirstToken: 238,
@@ -18025,7 +21761,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 235929,
   tier: 'flagship',
   tokenizer: 'Qwen',
-  capabilities: new Set(['vision', 'videoInput', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming']),
+  capabilities: new Set(['vision', 'videoInput', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'zdr']),
   supportedParameters: new Set(['frequencyPenalty', 'reason', 'logitBias', 'logProbabilities', 'maxTokens', 'presencePenalty', 'responseFormat', 'seed', 'stop', 'structuredOutput', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
@@ -18033,6 +21769,21 @@ export const openrouterModels: ModelInfo[] = [{
       output: 0.8899999999999999,
       cached: 0.035
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "akashml/fp8",
+      "coreweave/fp8",
+      "deepinfra/fp8",
+      "deepinfra/fp8/flex",
+      "deepinfra/fp8/priority",
+      "primeintellect/fast",
+      "primeintellect/flex",
+      "primeintellect/fp8",
+      "venice/fp8"
+    ]
   },
   metrics: {
     timeToFirstToken: 278,
@@ -18067,6 +21818,10 @@ export const openrouterModels: ModelInfo[] = [{
       cacheWrite: 0.234375
     }
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves qwen/qwen3.6-flash"
+  },
   metrics: {
     timeToFirstToken: 577,
     tokensPerSecond: 90
@@ -18094,6 +21849,10 @@ export const openrouterModels: ModelInfo[] = [{
       output: 1.95,
       cacheWrite: 0.40625
     }
+  },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves qwen/qwen3.6-plus"
   },
   metrics: {
     timeToFirstToken: 1095,
@@ -18125,6 +21884,10 @@ export const openrouterModels: ModelInfo[] = [{
       cacheWrite: 0.038000000000000006
     }
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves qwen/qwen3.7-flash"
+  },
   metrics: {
     timeToFirstToken: 610,
     tokensPerSecond: 76
@@ -18153,6 +21916,10 @@ export const openrouterModels: ModelInfo[] = [{
       cached: 0.295,
       cacheWrite: 1.84375
     }
+  },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves qwen/qwen3.7-max"
   },
   metrics: {
     timeToFirstToken: 1112,
@@ -18183,6 +21950,10 @@ export const openrouterModels: ModelInfo[] = [{
       cacheWrite: 0.39999999999999997
     }
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves qwen/qwen3.7-plus"
+  },
   metrics: {
     timeToFirstToken: 1362,
     tokensPerSecond: 54
@@ -18210,6 +21981,10 @@ export const openrouterModels: ModelInfo[] = [{
       output: 0.9199999999999999
     }
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves qwen/qwen3.7-plus:batch"
+  },
   metadata: {
     description: "Qwen3.7-Plus is a cost-effective model in Alibaba's Qwen3.7 series. It supports text and image input with text output, building on the series' text capabilities with a comprehensive upgrade to its...",
     defaultParameters: {},
@@ -18224,7 +21999,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 900000,
   tier: 'flagship',
   tokenizer: 'Qwen',
-  capabilities: new Set(['chat', 'reasoning', 'json', 'structured', 'tools', 'streaming']),
+  capabilities: new Set(['chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'zdr']),
   supportedParameters: new Set(['frequencyPenalty', 'reason', 'logitBias', 'logProbabilities', 'maxTokens', 'presencePenalty', 'responseFormat', 'seed', 'stop', 'structuredOutput', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
@@ -18234,6 +22009,14 @@ export const openrouterModels: ModelInfo[] = [{
     }
   },
   reasoningEfforts: ["low","medium","xhigh"],
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "fireworks",
+      "venice"
+    ]
+  },
   metrics: {
     timeToFirstToken: 835,
     tokensPerSecond: 145
@@ -18258,7 +22041,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 235929,
   tier: 'flagship',
   tokenizer: 'Qwen',
-  capabilities: new Set(['vision', 'videoInput', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming']),
+  capabilities: new Set(['vision', 'videoInput', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'zdr']),
   supportedParameters: new Set(['frequencyPenalty', 'reason', 'logitBias', 'logProbabilities', 'maxTokens', 'presencePenalty', 'responseFormat', 'seed', 'stop', 'structuredOutput', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
@@ -18268,6 +22051,32 @@ export const openrouterModels: ModelInfo[] = [{
     }
   },
   reasoningEfforts: ["none","low","medium","xhigh"],
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "akashml/fp8",
+      "cerebras/fp16",
+      "cloudflare",
+      "coreweave/fp8",
+      "deepinfra/fp8",
+      "ionstream/fp8",
+      "mancer/fp8",
+      "modal",
+      "modelrun/fp4",
+      "near-ai/fp8",
+      "nebius/fp4",
+      "parasail/fp8",
+      "pearl-research/fp8",
+      "primeintellect/fast",
+      "primeintellect/flex",
+      "primeintellect/fp8",
+      "reka/fp8",
+      "river",
+      "tenstorrent/fp8",
+      "wafer/fp8"
+    ]
+  },
   metrics: {
     timeToFirstToken: 172,
     tokensPerSecond: 372.5
@@ -18302,6 +22111,10 @@ export const openrouterModels: ModelInfo[] = [{
     }
   },
   reasoningEfforts: ["none","low","medium","xhigh"],
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves qwen/qwen3.8-27b:batch"
+  },
   metadata: {
     description: "Qwen3.8 27B is an open-weight dense vision-language model from Qwen. It is suited for coding, professional workflows, research, multimodal interaction, and long-running agent tasks, with flexible thinking that can be...",
     defaultParameters: {
@@ -18321,7 +22134,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 131072,
   tier: 'flagship',
   tokenizer: 'Qwen',
-  capabilities: new Set(['vision', 'videoInput', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming']),
+  capabilities: new Set(['vision', 'videoInput', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'zdr']),
   supportedParameters: new Set(['frequencyPenalty', 'reason', 'logProbabilities', 'maxTokens', 'presencePenalty', 'responseFormat', 'seed', 'stop', 'structuredOutput', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
@@ -18329,6 +22142,13 @@ export const openrouterModels: ModelInfo[] = [{
       output: 0.47,
       cached: 0.016
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "featherless/fp8"
+    ]
   },
   metrics: {
     timeToFirstToken: 924,
@@ -18360,6 +22180,10 @@ export const openrouterModels: ModelInfo[] = [{
     }
   },
   reasoningEfforts: ["minimal","low","medium","high","xhigh"],
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves qwen/qwen3.8-max-0902"
+  },
   metrics: {
     timeToFirstToken: 1384.5,
     tokensPerSecond: 37
@@ -18388,6 +22212,10 @@ export const openrouterModels: ModelInfo[] = [{
     }
   },
   reasoningEfforts: ["minimal","low","medium","high","xhigh"],
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves qwen/qwen3.8-max-0902:batch"
+  },
   metadata: {
     description: "Qwen3.8 Max 0902 is an updated snapshot of Qwen3.8 Max from Alibaba's Qwen team. It is a 2.4-trillion-parameter mixture-of-experts model that accepts text, image, and video input and returns text,...",
     defaultParameters: {},
@@ -18412,6 +22240,10 @@ export const openrouterModels: ModelInfo[] = [{
     }
   },
   reasoningEfforts: ["minimal","low","medium","high","xhigh"],
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves qwen/qwen3.8-max-prime"
+  },
   metrics: {
     timeToFirstToken: 1163,
     tokensPerSecond: 63
@@ -18438,6 +22270,10 @@ export const openrouterModels: ModelInfo[] = [{
       output: 0.47,
       cached: 0.016
     }
+  },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves qwen/qwen3.8-omni-flash"
   },
   metrics: {
     timeToFirstToken: 2099,
@@ -18469,6 +22305,10 @@ export const openrouterModels: ModelInfo[] = [{
     }
   },
   reasoningEfforts: ["none","low","high","xhigh"],
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves qwen/qwen4-max"
+  },
   metrics: {
     timeToFirstToken: 1883,
     tokensPerSecond: 73
@@ -18488,7 +22328,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 235929,
   tier: 'flagship',
   tokenizer: 'Qwen',
-  capabilities: new Set(['vision', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming']),
+  capabilities: new Set(['vision', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'zdr']),
   supportedParameters: new Set(['frequencyPenalty', 'reason', 'logitBias', 'maxTokens', 'presencePenalty', 'responseFormat', 'seed', 'stop', 'structuredOutput', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
@@ -18498,6 +22338,13 @@ export const openrouterModels: ModelInfo[] = [{
     }
   },
   reasoningEfforts: ["none","low","medium","xhigh"],
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "deepinfra/fp8"
+    ]
+  },
   metrics: {
     timeToFirstToken: 934,
     tokensPerSecond: 104
@@ -18530,6 +22377,10 @@ export const openrouterModels: ModelInfo[] = [{
       tokens: 9.580838323353289
     }
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves recraft/recraft-v3"
+  },
   metadata: {
     description: "Recraft V3 is an image generation model from Recraft. It supports text and image inputs with image output at ~1K resolution across multiple aspect ratios. Supports the following `image_config` parameters:...",
     defaultParameters: {},
@@ -18551,6 +22402,10 @@ export const openrouterModels: ModelInfo[] = [{
       input: 9.580838323353289,
       tokens: 9.580838323353289
     }
+  },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves recraft/recraft-v4"
   },
   metadata: {
     description: "Recraft V4 is an image generation model from Recraft. It supports text and image inputs with image output at ~1K resolution across multiple aspect ratios. It delivers stronger compositional judgment,...",
@@ -18574,6 +22429,10 @@ export const openrouterModels: ModelInfo[] = [{
       tokens: 59.8802395209581
     }
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves recraft/recraft-v4-pro"
+  },
   metadata: {
     description: "Recraft V4 Pro is an image generation model from Recraft. It supports text and image inputs with image output at ~2K resolution across multiple aspect ratios, double the resolution of...",
     defaultParameters: {},
@@ -18596,6 +22455,10 @@ export const openrouterModels: ModelInfo[] = [{
       tokens: 71.8562874251497
     }
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves recraft/recraft-v4-pro-vector"
+  },
   metadata: {
     description: "Recraft V4 Pro Vector is the vector (SVG) variant of Recraft V4 Pro. It supports text and image inputs and produces vector image output across multiple aspect ratios at the...",
     defaultParameters: {},
@@ -18617,6 +22480,10 @@ export const openrouterModels: ModelInfo[] = [{
       input: 8.38323353293413,
       tokens: 8.38323353293413
     }
+  },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves recraft/recraft-v4-styles"
   },
   metrics: {
     timeToFirstToken: 22348.5,
@@ -18644,6 +22511,10 @@ export const openrouterModels: ModelInfo[] = [{
       tokens: 23.9520958083832
     }
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves recraft/recraft-v4-styles-pro"
+  },
   metadata: {
     description: "Recraft V4 Styles Pro is a style-consistent image generation model from Recraft. Every request requires at least one style reference image and generates a new image that reproduces the reference's...",
     defaultParameters: {},
@@ -18665,6 +22536,10 @@ export const openrouterModels: ModelInfo[] = [{
       input: 28.742514970059897,
       tokens: 28.742514970059897
     }
+  },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves recraft/recraft-v4-styles-pro-vector"
   },
   metadata: {
     description: "Recraft V4 Styles Pro Vector is a style-consistent image generation model from Recraft. Every request requires at least one style reference image and generates a new image that reproduces the...",
@@ -18688,6 +22563,10 @@ export const openrouterModels: ModelInfo[] = [{
       tokens: 11.9760479041916
     }
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves recraft/recraft-v4-styles-vector"
+  },
   metadata: {
     description: "Recraft V4 Styles Vector is a style-consistent image generation model from Recraft. Every request requires at least one style reference image and generates a new image that reproduces the reference's...",
     defaultParameters: {},
@@ -18710,6 +22589,10 @@ export const openrouterModels: ModelInfo[] = [{
       tokens: 19.1616766467066
     }
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves recraft/recraft-v4-vector"
+  },
   metadata: {
     description: "Recraft V4 Vector is the vector (SVG) variant of Recraft V4. It supports text and image inputs and produces vector image output across multiple aspect ratios. Compared to the raster...",
     defaultParameters: {},
@@ -18731,6 +22614,10 @@ export const openrouterModels: ModelInfo[] = [{
       input: 8.38323353293413,
       tokens: 8.38323353293413
     }
+  },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves recraft/recraft-v4.1"
   },
   metrics: {
     timeToFirstToken: 4302,
@@ -18757,6 +22644,10 @@ export const openrouterModels: ModelInfo[] = [{
       input: 1.67664670658683,
       tokens: 1.67664670658683
     }
+  },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves recraft/recraft-v4.1-flash"
   },
   metrics: {
     timeToFirstToken: 1869,
@@ -18785,6 +22676,10 @@ export const openrouterModels: ModelInfo[] = [{
       tokens: 1.67664670658683
     }
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves recraft/recraft-v4.1-flash-v2"
+  },
   metrics: {
     timeToFirstToken: 1400,
     tokensPerSecond: 0
@@ -18812,6 +22707,10 @@ export const openrouterModels: ModelInfo[] = [{
       tokens: 50.2994011976048
     }
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves recraft/recraft-v4.1-pro"
+  },
   metadata: {
     description: "Recraft V4.1 Pro is an image generation model from Recraft tuned for high aesthetics. It supports text and image inputs with image output at ~2K resolution across multiple aspect ratios...",
     defaultParameters: {},
@@ -18834,6 +22733,10 @@ export const openrouterModels: ModelInfo[] = [{
       tokens: 71.8562874251497
     }
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves recraft/recraft-v4.1-pro-vector"
+  },
   metadata: {
     description: "Recraft V4.1 Pro Vector is the vector (SVG) variant of Recraft V4.1 Pro, tuned for high aesthetics. It supports text and image inputs and produces higher-resolution SVG image output across...",
     defaultParameters: {},
@@ -18855,6 +22758,10 @@ export const openrouterModels: ModelInfo[] = [{
       input: 8.38323353293413,
       tokens: 8.38323353293413
     }
+  },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves recraft/recraft-v4.1-utility"
   },
   metrics: {
     timeToFirstToken: 7968,
@@ -18882,6 +22789,10 @@ export const openrouterModels: ModelInfo[] = [{
       tokens: 50.2994011976048
     }
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves recraft/recraft-v4.1-utility-pro"
+  },
   metadata: {
     description: "Recraft V4.1 Utility Pro is a general-purpose image generation model from Recraft. It supports text and image inputs with image output at ~2K resolution across multiple aspect ratios — double...",
     defaultParameters: {},
@@ -18903,6 +22814,10 @@ export const openrouterModels: ModelInfo[] = [{
       input: 19.1616766467066,
       tokens: 19.1616766467066
     }
+  },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves recraft/recraft-v4.1-vector"
   },
   metrics: {
     timeToFirstToken: 10629.5,
@@ -18927,6 +22842,10 @@ export const openrouterModels: ModelInfo[] = [{
   pricing: {
     text: {}
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves recursive/flint-v1.0:free"
+  },
   metrics: {
     timeToFirstToken: 1536,
     tokensPerSecond: 32
@@ -18947,7 +22866,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 943718,
   tier: 'flagship',
   tokenizer: 'Other',
-  capabilities: new Set(['chat', 'reasoning', 'json', 'structured', 'tools', 'streaming']),
+  capabilities: new Set(['chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'zdr']),
   supportedParameters: new Set(['frequencyPenalty', 'reason', 'logitBias', 'logProbabilities', 'maxTokens', 'presencePenalty', 'responseFormat', 'seed', 'stop', 'structuredOutput', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
@@ -18957,6 +22876,17 @@ export const openrouterModels: ModelInfo[] = [{
     }
   },
   reasoningEfforts: ["low","medium","high","xhigh","max"],
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "baseten/fp4",
+      "coreweave/nvfp4",
+      "digitalocean",
+      "nebius/fp4",
+      "together"
+    ]
+  },
   metrics: {
     timeToFirstToken: 515,
     tokensPerSecond: 388
@@ -18978,13 +22908,20 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 14745,
   tier: 'flagship',
   tokenizer: 'Other',
-  capabilities: new Set(['vision', 'videoInput', 'chat', 'structured', 'tools', 'streaming']),
+  capabilities: new Set(['vision', 'videoInput', 'chat', 'structured', 'tools', 'streaming', 'zdr']),
   supportedParameters: new Set(['frequencyPenalty', 'logProbabilities', 'maxTokens', 'presencePenalty', 'seed', 'stop', 'structuredOutput', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
       input: 0.09999999999999999,
       output: 0.09999999999999999
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "reka"
+    ]
   },
   metrics: {
     timeToFirstToken: 410,
@@ -19006,13 +22943,20 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 58982,
   tier: 'flagship',
   tokenizer: 'Other',
-  capabilities: new Set(['chat', 'reasoning', 'structured', 'streaming']),
+  capabilities: new Set(['chat', 'reasoning', 'structured', 'streaming', 'zdr']),
   supportedParameters: new Set(['frequencyPenalty', 'reason', 'logProbabilities', 'maxTokens', 'presencePenalty', 'seed', 'stop', 'structuredOutput', 'temperature', 'topP']),
   pricing: {
     text: {
       input: 0.09999999999999999,
       output: 0.19999999999999998
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "reka"
+    ]
   },
   metrics: {
     timeToFirstToken: 429.5,
@@ -19034,13 +22978,20 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 128000,
   tier: 'flagship',
   tokenizer: 'Other',
-  capabilities: new Set(['chat', 'streaming']),
+  capabilities: new Set(['chat', 'streaming', 'zdr']),
   supportedParameters: new Set(['maxTokens', 'seed', 'stop']),
   pricing: {
     text: {
       input: 0.85,
       output: 1.25
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "relace/fp8"
+    ]
   },
   metrics: {
     timeToFirstToken: 836,
@@ -19061,13 +23012,20 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 128000,
   tier: 'flagship',
   tokenizer: 'Other',
-  capabilities: new Set(['chat', 'json', 'tools', 'streaming']),
+  capabilities: new Set(['chat', 'json', 'tools', 'streaming', 'zdr']),
   supportedParameters: new Set(['maxTokens', 'responseFormat', 'seed', 'stop', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
       input: 1,
       output: 3
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "relace/bf16"
+    ]
   },
   metadata: {
     description: "The relace-search model uses 4-12 `view_file` and `grep` tools in parallel to explore a codebase and return relevant files to the user request. In contrast to RAG, relace-search performs agentic...",
@@ -19088,6 +23046,10 @@ export const openrouterModels: ModelInfo[] = [{
     text: {
       input: 0.02
     }
+  },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves respan/span-01"
   },
   metrics: {
     timeToFirstToken: 227,
@@ -19112,6 +23074,10 @@ export const openrouterModels: ModelInfo[] = [{
   pricing: {
     text: {}
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves respan/span-01-lite"
+  },
   metrics: {
     timeToFirstToken: 231.5,
     tokensPerSecond: 0
@@ -19133,6 +23099,10 @@ export const openrouterModels: ModelInfo[] = [{
   capabilities: new Set(['decision']),
   pricing: {
     text: {}
+  },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves respan/span-01-lite:free"
   },
   metrics: {
     timeToFirstToken: 406,
@@ -19159,6 +23129,10 @@ export const openrouterModels: ModelInfo[] = [{
       input: 0.01
     }
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves respan/span-02"
+  },
   metrics: {
     timeToFirstToken: 164,
     tokensPerSecond: 0
@@ -19178,7 +23152,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 131072,
   tier: 'experimental',
   tokenizer: 'Other',
-  capabilities: new Set(['chat', 'reasoning', 'json', 'structured', 'tools', 'streaming']),
+  capabilities: new Set(['chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'zdr']),
   supportedParameters: new Set(['frequencyPenalty', 'reason', 'logitBias', 'logProbabilities', 'maxTokens', 'presencePenalty', 'responseFormat', 'seed', 'stop', 'structuredOutput', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
@@ -19186,6 +23160,14 @@ export const openrouterModels: ModelInfo[] = [{
       output: 0.3,
       cached: 0.024999999999999998
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "primeintellect/bf16",
+      "together"
+    ]
   },
   metrics: {
     timeToFirstToken: 375,
@@ -19211,6 +23193,10 @@ export const openrouterModels: ModelInfo[] = [{
   pricing: {
     text: {}
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves runway/aleph-2"
+  },
   metadata: {
     description: "Runway Aleph 2.0 is an in-context video editing model from Runway. It applies text instructions and keyframe-guided edits across existing footage while preserving details that are not meant to change....",
     defaultParameters: {},
@@ -19228,6 +23214,10 @@ export const openrouterModels: ModelInfo[] = [{
   capabilities: new Set(['vision']),
   pricing: {
     text: {}
+  },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves runway/gen-4.5"
   },
   metrics: {
     timeToFirstToken: 71894,
@@ -19260,6 +23250,10 @@ export const openrouterModels: ModelInfo[] = [{
     }
   },
   reasoningEfforts: ["high","xhigh","max"],
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves sakana/fugu-max"
+  },
   metrics: {
     timeToFirstToken: 3327,
     tokensPerSecond: 55
@@ -19291,6 +23285,10 @@ export const openrouterModels: ModelInfo[] = [{
     }
   },
   reasoningEfforts: ["high","xhigh","max"],
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves sakana/fugu-ultra"
+  },
   metrics: {
     timeToFirstToken: 4207,
     tokensPerSecond: 20
@@ -19322,6 +23320,10 @@ export const openrouterModels: ModelInfo[] = [{
     }
   },
   reasoningEfforts: ["high","xhigh","max"],
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves sakana/fugu-ultra-v2"
+  },
   metadata: {
     description: "Fugu Ultra v2 is the higher-performance model in Sakana AI's Fugu family. Rather than a single monolithic model, Fugu is a learned multi-agent orchestration system: a language model trained to...",
     defaultParameters: {},
@@ -19337,13 +23339,21 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 7372,
   tier: 'flagship',
   tokenizer: 'Llama3',
-  capabilities: new Set(['chat', 'json', 'structured', 'streaming']),
+  capabilities: new Set(['chat', 'json', 'structured', 'streaming', 'zdr']),
   supportedParameters: new Set(['frequencyPenalty', 'logitBias', 'logProbabilities', 'maxTokens', 'presencePenalty', 'responseFormat', 'seed', 'stop', 'structuredOutput', 'temperature', 'topP']),
   pricing: {
     text: {
       input: 0.04,
       output: 0.049999999999999996
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "deepinfra/turbo",
+      "parasail/bf16"
+    ]
   },
   metrics: {
     timeToFirstToken: 135,
@@ -19366,13 +23376,21 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 16384,
   tier: 'flagship',
   tokenizer: 'Llama3',
-  capabilities: new Set(['chat', 'structured', 'streaming']),
+  capabilities: new Set(['chat', 'structured', 'streaming', 'zdr']),
   supportedParameters: new Set(['frequencyPenalty', 'logitBias', 'maxTokens', 'presencePenalty', 'seed', 'stop', 'structuredOutput', 'temperature', 'topP']),
   pricing: {
     text: {
       input: 0.85,
       output: 0.85
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "deepinfra/fp8",
+      "deepinfra/fp8/flex"
+    ]
   },
   metrics: {
     timeToFirstToken: 317,
@@ -19395,11 +23413,18 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 900000,
   tier: 'flagship',
   tokenizer: 'Other',
-  capabilities: new Set(['vision', 'files', 'decision']),
+  capabilities: new Set(['vision', 'files', 'decision', 'zdr']),
   pricing: {
     text: {
       input: 0.04
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "scaledown"
+    ]
   },
   metrics: {
     timeToFirstToken: 908.5,
@@ -19419,12 +23444,19 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 900000,
   tier: 'flagship',
   tokenizer: 'Other',
-  capabilities: new Set(['vision', 'files', 'chat', 'streaming']),
+  capabilities: new Set(['vision', 'files', 'chat', 'streaming', 'zdr']),
   supportedParameters: new Set(['maxTokens']),
   pricing: {
     text: {
       input: 0.04
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "scaledown"
+    ]
   },
   metrics: {
     timeToFirstToken: 1475.5,
@@ -19445,12 +23477,19 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 4000,
   tier: 'flagship',
   tokenizer: 'Other',
-  capabilities: new Set(['vision', 'files', 'chat', 'streaming']),
+  capabilities: new Set(['vision', 'files', 'chat', 'streaming', 'zdr']),
   supportedParameters: new Set(['maxTokens']),
   pricing: {
     text: {
       input: 0.04
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "scaledown"
+    ]
   },
   metrics: {
     timeToFirstToken: 514,
@@ -19471,7 +23510,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 460,
   tier: 'efficient',
   tokenizer: 'Other',
-  capabilities: new Set(['embedding']),
+  capabilities: new Set(['embedding', 'zdr']),
   pricing: {
     embeddings: {
       cost: 0.005
@@ -19479,6 +23518,13 @@ export const openrouterModels: ModelInfo[] = [{
   },
   embedding: {
     dimensions: 384
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "deepinfra/us"
+    ]
   },
   metadata: {
     description: "The all-MiniLM-L12-v2 embedding model maps sentences and short paragraphs into a 384-dimensional dense vector space, producing efficient and high-quality semantic embeddings optimized for tasks such as semantic search, clustering, and...",
@@ -19495,7 +23541,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 460,
   tier: 'efficient',
   tokenizer: 'Other',
-  capabilities: new Set(['embedding']),
+  capabilities: new Set(['embedding', 'zdr']),
   pricing: {
     embeddings: {
       cost: 0.005
@@ -19503,6 +23549,13 @@ export const openrouterModels: ModelInfo[] = [{
   },
   embedding: {
     dimensions: 384
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "deepinfra/us"
+    ]
   },
   metadata: {
     description: "The all-MiniLM-L6-v2 embedding model maps sentences and short paragraphs into a 384-dimensional dense vector space, enabling high-quality semantic representations that are ideal for downstream tasks such as information retrieval, clustering,...",
@@ -19520,7 +23573,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 460,
   tier: 'flagship',
   tokenizer: 'Other',
-  capabilities: new Set(['embedding']),
+  capabilities: new Set(['embedding', 'zdr']),
   pricing: {
     embeddings: {
       cost: 0.005
@@ -19528,6 +23581,13 @@ export const openrouterModels: ModelInfo[] = [{
   },
   embedding: {
     dimensions: 768
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "deepinfra/us"
+    ]
   },
   metadata: {
     description: "The all-mpnet-base-v2 embedding model encodes sentences and short paragraphs into a 768-dimensional dense vector space, providing high-fidelity semantic embeddings well suited for tasks like information retrieval, clustering, similarity scoring, and...",
@@ -19545,7 +23605,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 460,
   tier: 'flagship',
   tokenizer: 'Other',
-  capabilities: new Set(['embedding']),
+  capabilities: new Set(['embedding', 'zdr']),
   pricing: {
     embeddings: {
       cost: 0.005
@@ -19553,6 +23613,13 @@ export const openrouterModels: ModelInfo[] = [{
   },
   embedding: {
     dimensions: 768
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "deepinfra/us"
+    ]
   },
   metadata: {
     description: "The multi-qa-mpnet-base-dot-v1 embedding model transforms sentences and short paragraphs into a 768-dimensional dense vector space, generating high-quality semantic embeddings optimized for question-and-answer retrieval, semantic search, and similarity-scoring across diverse content.",
@@ -19569,7 +23636,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 460,
   tier: 'efficient',
   tokenizer: 'Other',
-  capabilities: new Set(['embedding']),
+  capabilities: new Set(['embedding', 'zdr']),
   pricing: {
     embeddings: {
       cost: 0.005
@@ -19577,6 +23644,13 @@ export const openrouterModels: ModelInfo[] = [{
   },
   embedding: {
     dimensions: 384
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "deepinfra/us"
+    ]
   },
   metadata: {
     description: "The paraphrase-MiniLM-L6-v2 embedding model converts sentences and short paragraphs into a 384-dimensional dense vector space, producing high-quality semantic embeddings optimized for paraphrase detection, semantic similarity scoring, clustering, and lightweight retrieval...",
@@ -19593,11 +23667,18 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 3686,
   tier: 'flagship',
   tokenizer: 'Other',
-  capabilities: new Set(['audio']),
+  capabilities: new Set(['audio', 'zdr']),
   pricing: {
     text: {
       input: 7
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "deepinfra/us"
+    ]
   },
   metadata: {
     description: "CSM 1B is a conversational speech model from Sesame. It accepts text input and produces English speech output, with voice options spanning conversational and read-speech styles. At 1B parameters, it...",
@@ -19630,6 +23711,10 @@ export const openrouterModels: ModelInfo[] = [{
       tokens: 4.79041916167665
     }
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves sourceful/riverflow-v2-fast"
+  },
   metrics: {
     timeToFirstToken: 39007.5,
     tokensPerSecond: 0
@@ -19656,6 +23741,10 @@ export const openrouterModels: ModelInfo[] = [{
       input: 35.9281437125749,
       tokens: 35.9281437125749
     }
+  },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves sourceful/riverflow-v2-pro"
   },
   metrics: {
     timeToFirstToken: 98316.5,
@@ -19686,6 +23775,10 @@ export const openrouterModels: ModelInfo[] = [{
     }
   },
   reasoningEfforts: ["low","medium","high"],
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves sourceful/riverflow-v2.5-fast"
+  },
   metrics: {
     timeToFirstToken: 27825,
     tokensPerSecond: 0
@@ -19714,6 +23807,10 @@ export const openrouterModels: ModelInfo[] = [{
     }
   },
   reasoningEfforts: ["low","medium","high","xhigh"],
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves sourceful/riverflow-v2.5-pro"
+  },
   metrics: {
     timeToFirstToken: 141247,
     tokensPerSecond: 0
@@ -19742,6 +23839,10 @@ export const openrouterModels: ModelInfo[] = [{
     }
   },
   reasoningEfforts: ["low","medium","high","xhigh"],
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves sourceful/riverflow-v2.6-pro"
+  },
   metrics: {
     timeToFirstToken: 124147,
     tokensPerSecond: 0
@@ -19760,11 +23861,18 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 0,
   tier: 'flagship',
   tokenizer: 'Other',
-  capabilities: new Set(['audio']),
+  capabilities: new Set(['audio', 'zdr']),
   pricing: {
     text: {
       input: 11.25
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "speechify"
+    ]
   },
   metadata: {
     description: "Speechify's recommended streaming text-to-speech model, covering 48 languages including English under one model, with the language chosen per request.",
@@ -19813,6 +23921,10 @@ export const openrouterModels: ModelInfo[] = [{
     }
   },
   reasoningEfforts: ["low","medium","high"],
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves stepfun/step-3.7-flash"
+  },
   metrics: {
     timeToFirstToken: 3592,
     tokensPerSecond: 79
@@ -19833,7 +23945,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 64000,
   tier: 'experimental',
   tokenizer: 'Other',
-  capabilities: new Set(['vision', 'videoInput', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming']),
+  capabilities: new Set(['vision', 'videoInput', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'zdr']),
   supportedParameters: new Set(['frequencyPenalty', 'reason', 'logProbabilities', 'maxTokens', 'presencePenalty', 'responseFormat', 'seed', 'stop', 'structuredOutput', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
@@ -19843,6 +23955,13 @@ export const openrouterModels: ModelInfo[] = [{
     }
   },
   reasoningEfforts: ["low","medium","high"],
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "featherless/fp8"
+    ]
+  },
   metrics: {
     timeToFirstToken: 1023,
     tokensPerSecond: 126
@@ -19867,6 +23986,10 @@ export const openrouterModels: ModelInfo[] = [{
   supportedParameters: new Set(['maxTokens', 'temperature']),
   pricing: {
     text: {}
+  },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves tbc/mischief-1"
   },
   metrics: {
     timeToFirstToken: 11531.5,
@@ -19894,6 +24017,10 @@ export const openrouterModels: ModelInfo[] = [{
       tokens: 1.5999999999999999
     }
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves tencent/hy-image-v3.5-preview"
+  },
   metrics: {
     timeToFirstToken: 23137,
     tokensPerSecond: 0
@@ -19920,6 +24047,10 @@ export const openrouterModels: ModelInfo[] = [{
       input: 0.044,
       output: 0.17700000000000002
     }
+  },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves tencent/hy-mt2-1.8b"
   },
   metrics: {
     timeToFirstToken: 469,
@@ -19949,6 +24080,10 @@ export const openrouterModels: ModelInfo[] = [{
       output: 0.295
     }
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves tencent/hy-mt2-30b-a3b"
+  },
   metrics: {
     timeToFirstToken: 574,
     tokensPerSecond: 109
@@ -19976,6 +24111,10 @@ export const openrouterModels: ModelInfo[] = [{
       input: 0.074,
       output: 0.295
     }
+  },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves tencent/hy-mt2-7b"
   },
   metrics: {
     timeToFirstToken: 565,
@@ -20005,6 +24144,10 @@ export const openrouterModels: ModelInfo[] = [{
       tokens: 1.5999999999999999
     }
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves tencent/hy-world-2.1-panorama"
+  },
   metadata: {
     description: "HY-World 2.1 Panorama is a 360-degree panorama generation model from Tencent, part of the Hunyuan World family. It turns a single text prompt into one high-resolution equirectangular panorama suitable for...",
     defaultParameters: {},
@@ -20029,6 +24172,10 @@ export const openrouterModels: ModelInfo[] = [{
     }
   },
   reasoningEfforts: ["none","low","high"],
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves tencent/hy3"
+  },
   metrics: {
     timeToFirstToken: 1631,
     tokensPerSecond: 59
@@ -20052,7 +24199,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 65536,
   tier: 'flagship',
   tokenizer: 'Other',
-  capabilities: new Set(['vision', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming']),
+  capabilities: new Set(['vision', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'zdr']),
   supportedParameters: new Set(['frequencyPenalty', 'reason', 'logitBias', 'logProbabilities', 'maxTokens', 'presencePenalty', 'responseFormat', 'seed', 'stop', 'structuredOutput', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
@@ -20062,6 +24209,14 @@ export const openrouterModels: ModelInfo[] = [{
     }
   },
   reasoningEfforts: ["none","low","high"],
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "deepinfra/fp4",
+      "together"
+    ]
+  },
   metrics: {
     timeToFirstToken: 996,
     tokensPerSecond: 86
@@ -20082,7 +24237,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 65536,
   tier: 'flagship',
   tokenizer: 'Other',
-  capabilities: new Set(['vision', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming']),
+  capabilities: new Set(['vision', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'zdr']),
   supportedParameters: new Set(['frequencyPenalty', 'reason', 'logitBias', 'logProbabilities', 'maxTokens', 'presencePenalty', 'responseFormat', 'seed', 'stop', 'structuredOutput', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
@@ -20090,6 +24245,15 @@ export const openrouterModels: ModelInfo[] = [{
       output: 0.14049999999999999,
       cached: 0.0015
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "deepinfra/fp4",
+      "fireworks",
+      "pearl-research/fp8"
+    ]
   },
   metrics: {
     timeToFirstToken: 648,
@@ -20111,7 +24275,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 64000,
   tier: 'experimental',
   tokenizer: 'Other',
-  capabilities: new Set(['chat', 'reasoning', 'json', 'structured', 'tools', 'streaming']),
+  capabilities: new Set(['chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'zdr']),
   supportedParameters: new Set(['frequencyPenalty', 'reason', 'maxTokens', 'presencePenalty', 'responseFormat', 'stop', 'structuredOutput', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
@@ -20121,6 +24285,13 @@ export const openrouterModels: ModelInfo[] = [{
     }
   },
   reasoningEfforts: ["none","low","high"],
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "venice/fp4"
+    ]
+  },
   metrics: {
     timeToFirstToken: 2044,
     tokensPerSecond: 79
@@ -20141,7 +24312,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 117964,
   tier: 'flagship',
   tokenizer: 'Other',
-  capabilities: new Set(['chat', 'json', 'structured', 'streaming']),
+  capabilities: new Set(['chat', 'json', 'structured', 'streaming', 'zdr']),
   supportedParameters: new Set(['frequencyPenalty', 'logitBias', 'logProbabilities', 'maxTokens', 'presencePenalty', 'responseFormat', 'seed', 'stop', 'structuredOutput', 'temperature', 'topP']),
   pricing: {
     text: {
@@ -20149,6 +24320,13 @@ export const openrouterModels: ModelInfo[] = [{
       output: 0.5,
       cached: 0.15
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "parasail/bf16"
+    ]
   },
   metrics: {
     timeToFirstToken: 750,
@@ -20171,7 +24349,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 29491,
   tier: 'flagship',
   tokenizer: 'Other',
-  capabilities: new Set(['chat', 'json', 'structured', 'streaming']),
+  capabilities: new Set(['chat', 'json', 'structured', 'streaming', 'zdr']),
   supportedParameters: new Set(['frequencyPenalty', 'logitBias', 'logProbabilities', 'maxTokens', 'presencePenalty', 'responseFormat', 'seed', 'stop', 'structuredOutput', 'temperature', 'topP']),
   pricing: {
     text: {
@@ -20179,6 +24357,13 @@ export const openrouterModels: ModelInfo[] = [{
       output: 0.7999999999999999,
       cached: 0.25
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "parasail/fp8"
+    ]
   },
   metrics: {
     timeToFirstToken: 265,
@@ -20201,13 +24386,20 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 819200,
   tier: 'flagship',
   tokenizer: 'Mistral',
-  capabilities: new Set(['chat', 'structured', 'streaming']),
+  capabilities: new Set(['chat', 'structured', 'streaming', 'zdr']),
   supportedParameters: new Set(['frequencyPenalty', 'logitBias', 'logProbabilities', 'maxTokens', 'presencePenalty', 'seed', 'stop', 'structuredOutput', 'temperature', 'topP']),
   pricing: {
     text: {
       input: 0.39999999999999997,
       output: 0.39999999999999997
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "parasail/bf16"
+    ]
   },
   metrics: {
     timeToFirstToken: 670.5,
@@ -20230,7 +24422,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 460,
   tier: 'flagship',
   tokenizer: 'Other',
-  capabilities: new Set(['embedding']),
+  capabilities: new Set(['embedding', 'zdr']),
   pricing: {
     embeddings: {
       cost: 0.005
@@ -20238,6 +24430,13 @@ export const openrouterModels: ModelInfo[] = [{
   },
   embedding: {
     dimensions: 768
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "deepinfra/us"
+    ]
   },
   metadata: {
     description: "The gte-base embedding model encodes English sentences and paragraphs into a 768-dimensional dense vector space, delivering efficient and effective semantic embeddings optimized for textual similarity, semantic search, and clustering applications.",
@@ -20255,7 +24454,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 460,
   tier: 'flagship',
   tokenizer: 'Other',
-  capabilities: new Set(['embedding']),
+  capabilities: new Set(['embedding', 'zdr']),
   pricing: {
     embeddings: {
       cost: 0.01
@@ -20263,6 +24462,13 @@ export const openrouterModels: ModelInfo[] = [{
   },
   embedding: {
     dimensions: 1024
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "deepinfra/us"
+    ]
   },
   metadata: {
     description: "The gte-large embedding model converts English sentences, paragraphs and moderate-length documents into a 1024-dimensional dense vector space, delivering high-quality semantic embeddings optimized for information retrieval, semantic textual similarity, reranking and...",
@@ -20279,7 +24485,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 471859,
   tier: 'flagship',
   tokenizer: 'Other',
-  capabilities: new Set(['vision', 'hearing', 'chat', 'reasoning', 'tools', 'streaming']),
+  capabilities: new Set(['vision', 'hearing', 'chat', 'reasoning', 'tools', 'streaming', 'zdr']),
   supportedParameters: new Set(['frequencyPenalty', 'reason', 'logitBias', 'logProbabilities', 'maxTokens', 'presencePenalty', 'stop', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
@@ -20289,6 +24495,15 @@ export const openrouterModels: ModelInfo[] = [{
     }
   },
   reasoningEfforts: ["none","minimal","low","medium","high","max"],
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "modal/nvfp4",
+      "together",
+      "together/us"
+    ]
+  },
   metrics: {
     timeToFirstToken: 252,
     tokensPerSecond: 145
@@ -20309,7 +24524,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 65536,
   tier: 'efficient',
   tokenizer: 'Other',
-  capabilities: new Set(['vision', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming']),
+  capabilities: new Set(['vision', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'zdr']),
   supportedParameters: new Set(['frequencyPenalty', 'reason', 'logitBias', 'logProbabilities', 'maxTokens', 'presencePenalty', 'responseFormat', 'seed', 'stop', 'structuredOutput', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
@@ -20319,6 +24534,17 @@ export const openrouterModels: ModelInfo[] = [{
     }
   },
   reasoningEfforts: ["none","minimal","low","medium","high","max"],
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "deepinfra/fp4",
+      "io-net/nvfp4",
+      "primeintellect/fast",
+      "primeintellect/flex",
+      "primeintellect/fp4"
+    ]
+  },
   metrics: {
     timeToFirstToken: 230,
     tokensPerSecond: 272
@@ -20339,7 +24565,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 943718,
   tier: 'efficient',
   tokenizer: 'Other',
-  capabilities: new Set(['vision', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming']),
+  capabilities: new Set(['vision', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'zdr']),
   supportedParameters: new Set(['frequencyPenalty', 'reason', 'logitBias', 'logProbabilities', 'maxTokens', 'presencePenalty', 'responseFormat', 'seed', 'stop', 'structuredOutput', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
@@ -20349,6 +24575,21 @@ export const openrouterModels: ModelInfo[] = [{
     }
   },
   reasoningEfforts: ["minimal","low","medium","high","max"],
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "cloudflare",
+      "deepinfra/fp4",
+      "fireworks",
+      "modal/nvfp4",
+      "nebius/fp4",
+      "primeintellect/fast",
+      "primeintellect/flex",
+      "primeintellect/fp4",
+      "together"
+    ]
+  },
   metrics: {
     timeToFirstToken: 387,
     tokensPerSecond: 217
@@ -20369,7 +24610,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 262144,
   tier: 'efficient',
   tokenizer: 'Other',
-  capabilities: new Set(['vision', 'hearing', 'chat', 'reasoning', 'tools', 'streaming']),
+  capabilities: new Set(['vision', 'hearing', 'chat', 'reasoning', 'tools', 'streaming', 'zdr']),
   supportedParameters: new Set(['frequencyPenalty', 'reason', 'logitBias', 'maxTokens', 'presencePenalty', 'seed', 'stop', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
@@ -20379,6 +24620,13 @@ export const openrouterModels: ModelInfo[] = [{
     }
   },
   reasoningEfforts: ["none","minimal","low","medium","high","max"],
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "deepinfra/fp4"
+    ]
+  },
   metrics: {
     timeToFirstToken: 723.5,
     tokensPerSecond: 73.5
@@ -20409,6 +24657,10 @@ export const openrouterModels: ModelInfo[] = [{
     }
   },
   reasoningEfforts: ["none","minimal","low","medium","high","max"],
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves thinkingmachines/inkling-small:batch"
+  },
   metadata: {
     description: "Inkling Small is an open-weight multimodal mixture-of-experts model from Thinking Machines Lab, with 12B active parameters out of 276B total. It is positioned as the smaller, more efficient member of...",
     defaultParameters: {},
@@ -20424,7 +24676,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 32768,
   tier: 'flagship',
   tokenizer: 'DeepSeek',
-  capabilities: new Set(['chat', 'reasoning', 'json', 'structured', 'streaming']),
+  capabilities: new Set(['chat', 'reasoning', 'json', 'structured', 'streaming', 'zdr']),
   supportedParameters: new Set(['frequencyPenalty', 'reason', 'maxTokens', 'presencePenalty', 'responseFormat', 'seed', 'stop', 'structuredOutput', 'temperature', 'topP']),
   pricing: {
     text: {
@@ -20432,6 +24684,13 @@ export const openrouterModels: ModelInfo[] = [{
       output: 2.625,
       cached: 0.02
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "featherless/fp4"
+    ]
   },
   metrics: {
     timeToFirstToken: 1053,
@@ -20453,11 +24712,18 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 8,
   tier: 'experimental',
   tokenizer: 'Qwen3',
-  capabilities: new Set(['decision']),
+  capabilities: new Set(['decision', 'zdr']),
   pricing: {
     text: {
       input: 0.041999999999999996
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "together"
+    ]
   },
   metrics: {
     timeToFirstToken: 652,
@@ -20478,11 +24744,18 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 235929,
   tier: 'flagship',
   tokenizer: 'Other',
-  capabilities: new Set(['vision', 'decision']),
+  capabilities: new Set(['vision', 'decision', 'zdr']),
   pricing: {
     text: {
       input: 0.041999999999999996
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "typesafe/zdr"
+    ]
   },
   metrics: {
     timeToFirstToken: 57,
@@ -20503,11 +24776,18 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 235929,
   tier: 'flagship',
   tokenizer: 'Other',
-  capabilities: new Set(['vision', 'decision']),
+  capabilities: new Set(['vision', 'decision', 'zdr']),
   pricing: {
     text: {
       input: 0.041999999999999996
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "typesafe/zdr"
+    ]
   },
   metrics: {
     timeToFirstToken: 78,
@@ -20533,6 +24813,10 @@ export const openrouterModels: ModelInfo[] = [{
   pricing: {
     text: {}
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves typesafe/jev-router"
+  },
   metadata: {
     description: "Jev Router picks the best model and reasoning effort for each request, balancing quality, speed, and cost. It runs on [Jev](https://openrouter.ai/~typesafe/jev-latest), TypeSafe's first System One model, and adapts as your...",
     defaultParameters: {},
@@ -20547,7 +24831,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 5529,
   tier: 'flagship',
   tokenizer: 'Llama2',
-  capabilities: new Set(['chat', 'json', 'structured', 'streaming']),
+  capabilities: new Set(['chat', 'json', 'structured', 'streaming', 'zdr']),
   supportedParameters: new Set(['frequencyPenalty', 'logitBias', 'logProbabilities', 'maxTokens', 'presencePenalty', 'responseFormat', 'seed', 'stop', 'structuredOutput', 'temperature', 'topP']),
   pricing: {
     text: {
@@ -20555,6 +24839,13 @@ export const openrouterModels: ModelInfo[] = [{
       output: 0.5,
       cached: 0.19999999999999998
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "mancer/fp8"
+    ]
   },
   metrics: {
     timeToFirstToken: 1266.5,
@@ -20577,12 +24868,19 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 471859,
   tier: 'flagship',
   tokenizer: 'Other',
-  capabilities: new Set(['decision']),
+  capabilities: new Set(['decision', 'zdr']),
   pricing: {
     text: {
       input: 0.049999999999999996,
       cached: 0.049999999999999996
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "upstage/zdr"
+    ]
   },
   metrics: {
     timeToFirstToken: 687,
@@ -20602,12 +24900,19 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 471859,
   tier: 'flagship',
   tokenizer: 'Other',
-  capabilities: new Set(['decision']),
+  capabilities: new Set(['decision', 'zdr']),
   pricing: {
     text: {
       input: 0.049999999999999996,
       cached: 0.049999999999999996
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "upstage/zdr"
+    ]
   },
   metrics: {
     timeToFirstToken: 1122,
@@ -20627,7 +24932,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 131072,
   tier: 'experimental',
   tokenizer: 'Other',
-  capabilities: new Set(['chat', 'reasoning', 'json', 'structured', 'tools', 'streaming']),
+  capabilities: new Set(['chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'zdr']),
   supportedParameters: new Set(['frequencyPenalty', 'reason', 'maxTokens', 'presencePenalty', 'responseFormat', 'structuredOutput', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
@@ -20637,6 +24942,13 @@ export const openrouterModels: ModelInfo[] = [{
     }
   },
   reasoningEfforts: ["none","minimal","low","medium","high","xhigh","max"],
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "upstage/zdr"
+    ]
+  },
   metrics: {
     timeToFirstToken: 366,
     tokensPerSecond: 167
@@ -20656,7 +24968,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 131072,
   tier: 'efficient',
   tokenizer: 'Other',
-  capabilities: new Set(['chat', 'reasoning', 'json', 'structured', 'tools', 'streaming']),
+  capabilities: new Set(['chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'zdr']),
   supportedParameters: new Set(['frequencyPenalty', 'reason', 'maxTokens', 'presencePenalty', 'responseFormat', 'structuredOutput', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
@@ -20666,6 +24978,13 @@ export const openrouterModels: ModelInfo[] = [{
     }
   },
   reasoningEfforts: ["none","minimal","low","medium","high","xhigh","max"],
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "upstage/zdr"
+    ]
+  },
   metrics: {
     timeToFirstToken: 2187,
     tokensPerSecond: 60
@@ -20695,6 +25014,10 @@ export const openrouterModels: ModelInfo[] = [{
     }
   },
   reasoningEfforts: ["none","minimal","low","medium","high","xhigh","max"],
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves upstage/solar-pro-4-contributor"
+  },
   metrics: {
     timeToFirstToken: 694,
     tokensPerSecond: 82
@@ -20714,7 +25037,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 131072,
   tier: 'flagship',
   tokenizer: 'Other',
-  capabilities: new Set(['chat', 'reasoning', 'json', 'structured', 'tools', 'streaming']),
+  capabilities: new Set(['chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'zdr']),
   supportedParameters: new Set(['frequencyPenalty', 'reason', 'logProbabilities', 'maxTokens', 'presencePenalty', 'responseFormat', 'structuredOutput', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
@@ -20724,6 +25047,13 @@ export const openrouterModels: ModelInfo[] = [{
     }
   },
   reasoningEfforts: ["none","minimal","low","medium","high","xhigh","max"],
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "upstage/zdr"
+    ]
+  },
   metrics: {
     timeToFirstToken: 962.5,
     tokensPerSecond: 64
@@ -20743,13 +25073,20 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 8192,
   tier: 'flagship',
   tokenizer: 'Other',
-  capabilities: new Set(['chat', 'streaming']),
+  capabilities: new Set(['chat', 'streaming', 'zdr']),
   supportedParameters: new Set(['maxTokens', 'stop', 'temperature', 'topP']),
   pricing: {
     text: {
       input: 0.6,
       output: 6
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "amazon-bedrock"
+    ]
   },
   metrics: {
     timeToFirstToken: 308.5,
@@ -20770,7 +25107,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 1800000,
   tier: 'flagship',
   tokenizer: 'Grok',
-  capabilities: new Set(['vision', 'files', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'toolsStrict']),
+  capabilities: new Set(['vision', 'files', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'zdr', 'toolsStrict']),
   supportedParameters: new Set(['reason', 'logProbabilities', 'maxTokens', 'responseFormat', 'seed', 'structuredOutput', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
@@ -20784,6 +25121,14 @@ export const openrouterModels: ModelInfo[] = [{
   },
   schema: {
     base: "xai"
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "xai/zdr",
+      "xai/zdr/priority"
+    ]
   },
   metrics: {
     timeToFirstToken: 706,
@@ -20806,7 +25151,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 1800000,
   tier: 'flagship',
   tokenizer: 'Grok',
-  capabilities: new Set(['vision', 'files', 'chat', 'reasoning', 'json', 'structured', 'streaming', 'toolsStrict']),
+  capabilities: new Set(['vision', 'files', 'chat', 'reasoning', 'json', 'structured', 'streaming', 'zdr', 'toolsStrict']),
   supportedParameters: new Set(['reason', 'logProbabilities', 'maxTokens', 'responseFormat', 'seed', 'structuredOutput', 'temperature', 'topP']),
   pricing: {
     text: {
@@ -20821,6 +25166,14 @@ export const openrouterModels: ModelInfo[] = [{
   reasoningEfforts: ["low","medium","high","xhigh"],
   schema: {
     base: "xai"
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "xai/zdr",
+      "xai/zdr/priority"
+    ]
   },
   metrics: {
     timeToFirstToken: 5298,
@@ -20842,7 +25195,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 900000,
   tier: 'flagship',
   tokenizer: 'Grok',
-  capabilities: new Set(['vision', 'files', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'toolsStrict']),
+  capabilities: new Set(['vision', 'files', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'zdr', 'toolsStrict']),
   supportedParameters: new Set(['reason', 'logProbabilities', 'maxTokens', 'responseFormat', 'seed', 'structuredOutput', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
@@ -20857,6 +25210,14 @@ export const openrouterModels: ModelInfo[] = [{
   reasoningEfforts: ["none","low","medium","high"],
   schema: {
     base: "xai"
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "xai/zdr",
+      "xai/zdr/priority"
+    ]
   },
   metrics: {
     timeToFirstToken: 1279,
@@ -20893,6 +25254,10 @@ export const openrouterModels: ModelInfo[] = [{
   schema: {
     base: "xai"
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves x-ai/grok-4.3:batch"
+  },
   metadata: {
     description: "Grok 4.3 is a reasoning model from SpaceXSI. It accepts text and image inputs with text output, and is suited for agentic workflows, instruction-following tasks, and applications requiring high factual...",
     defaultParameters: {},
@@ -20907,7 +25272,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 450000,
   tier: 'flagship',
   tokenizer: 'Grok',
-  capabilities: new Set(['vision', 'files', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'toolsStrict']),
+  capabilities: new Set(['vision', 'files', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'zdr', 'toolsStrict']),
   supportedParameters: new Set(['reason', 'logProbabilities', 'maxTokens', 'responseFormat', 'seed', 'structuredOutput', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
@@ -20922,6 +25287,14 @@ export const openrouterModels: ModelInfo[] = [{
   reasoningEfforts: ["low","medium","high"],
   schema: {
     base: "xai"
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "xai/zdr",
+      "xai/zdr/priority"
+    ]
   },
   metrics: {
     timeToFirstToken: 1445.5,
@@ -20942,7 +25315,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 450000,
   tier: 'flagship',
   tokenizer: 'Grok',
-  capabilities: new Set(['vision', 'files', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'toolsStrict']),
+  capabilities: new Set(['vision', 'files', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'zdr', 'toolsStrict']),
   supportedParameters: new Set(['reason', 'logProbabilities', 'maxTokens', 'responseFormat', 'seed', 'structuredOutput', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
@@ -20957,6 +25330,14 @@ export const openrouterModels: ModelInfo[] = [{
   reasoningEfforts: ["low","medium","high","xhigh"],
   schema: {
     base: "xai"
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "xai/zdr",
+      "xai/zdr/priority"
+    ]
   },
   metrics: {
     timeToFirstToken: 1232,
@@ -20993,6 +25374,10 @@ export const openrouterModels: ModelInfo[] = [{
   schema: {
     base: "xai"
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves x-ai/grok-4.6:batch"
+  },
   metadata: {
     description: "Grok 4.6 is a model from SpaceXSI with frontier performance on coding, knowledge work, and STEM. It is succeeded by [Grok 4.7](/x-ai/grok-4.7).",
     defaultParameters: {},
@@ -21007,7 +25392,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 450000,
   tier: 'flagship',
   tokenizer: 'Grok',
-  capabilities: new Set(['vision', 'files', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'toolsStrict']),
+  capabilities: new Set(['vision', 'files', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'zdr', 'toolsStrict']),
   supportedParameters: new Set(['reason', 'logProbabilities', 'maxTokens', 'responseFormat', 'seed', 'stop', 'structuredOutput', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
@@ -21022,6 +25407,15 @@ export const openrouterModels: ModelInfo[] = [{
   reasoningEfforts: ["low","medium","high","xhigh"],
   schema: {
     base: "xai"
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "amazon-bedrock/global",
+      "xai/zdr",
+      "xai/zdr/priority"
+    ]
   },
   metrics: {
     timeToFirstToken: 1459.5,
@@ -21061,6 +25455,10 @@ export const openrouterModels: ModelInfo[] = [{
   schema: {
     base: "xai"
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves x-ai/grok-4.7:batch"
+  },
   metadata: {
     description: "Grok 4.7 is SpaceXSI's flagship model for coding, agentic tasks, and knowledge work, succeeding Grok 4.6. It is particularly strong at long-running software engineering tasks, verifying its own work, and...",
     defaultParameters: {
@@ -21087,6 +25485,10 @@ export const openrouterModels: ModelInfo[] = [{
       tokens: 9.580838323353289
     }
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves x-ai/grok-imagine-image-2.0"
+  },
   metrics: {
     timeToFirstToken: 23465,
     tokensPerSecond: 0
@@ -21111,6 +25513,10 @@ export const openrouterModels: ModelInfo[] = [{
   pricing: {
     text: {}
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves x-ai/grok-imagine-video"
+  },
   metrics: {
     timeToFirstToken: 32248,
     tokensPerSecond: 0
@@ -21134,6 +25540,10 @@ export const openrouterModels: ModelInfo[] = [{
   pricing: {
     text: {}
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves x-ai/grok-imagine-video-1.5"
+  },
   metrics: {
     timeToFirstToken: 33182,
     tokensPerSecond: 0
@@ -21156,6 +25566,10 @@ export const openrouterModels: ModelInfo[] = [{
   supportedParameters: new Set(['logProbabilities', 'maxTokens', 'responseFormat', 'seed', 'temperature', 'topP']),
   pricing: {
     text: {}
+  },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves x-ai/grok-imagine-video-1.5-lite"
   },
   metrics: {
     timeToFirstToken: 22035.5,
@@ -21181,6 +25595,10 @@ export const openrouterModels: ModelInfo[] = [{
       input: 27.777777777799997
     }
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves x-ai/grok-stt-2.0"
+  },
   metadata: {
     description: "Grok STT 2.0 is a speech-to-text model from SpaceXSI and the successor to Grok STT 1.0. It is suited for transcription workloads that need word-level timestamps, optional speaker diarization, and...",
     defaultParameters: {},
@@ -21201,6 +25619,10 @@ export const openrouterModels: ModelInfo[] = [{
     text: {
       input: 15
     }
+  },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves x-ai/grok-voice-tts-1.0"
   },
   metadata: {
     description: "Grok Voice TTS 1.0 is a text-to-speech model from SpaceXSI. It converts text into spoken audio across 20+ languages with automatic language detection, and offers five built-in voices (Eve, Ara,...",
@@ -21224,7 +25646,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 131072,
   tier: 'flagship',
   tokenizer: 'Other',
-  capabilities: new Set(['vision', 'videoInput', 'hearing', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming']),
+  capabilities: new Set(['vision', 'videoInput', 'hearing', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'zdr']),
   supportedParameters: new Set(['frequencyPenalty', 'reason', 'logitBias', 'logProbabilities', 'maxTokens', 'presencePenalty', 'responseFormat', 'seed', 'stop', 'structuredOutput', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
@@ -21232,6 +25654,18 @@ export const openrouterModels: ModelInfo[] = [{
       output: 0.28,
       cached: 0.0028
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "cohere/fp8",
+      "deepinfra/fp8",
+      "featherless/fp8",
+      "makora/fp8",
+      "tenstorrent/fp8",
+      "venice/fp8"
+    ]
   },
   metrics: {
     timeToFirstToken: 508,
@@ -21257,7 +25691,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 32768,
   tier: 'flagship',
   tokenizer: 'Other',
-  capabilities: new Set(['vision', 'videoInput', 'hearing', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming']),
+  capabilities: new Set(['vision', 'videoInput', 'hearing', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'zdr']),
   supportedParameters: new Set(['frequencyPenalty', 'reason', 'maxTokens', 'presencePenalty', 'responseFormat', 'seed', 'stop', 'structuredOutput', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
@@ -21265,6 +25699,13 @@ export const openrouterModels: ModelInfo[] = [{
       output: 1,
       cached: 0.049999999999999996
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "featherless/fp8"
+    ]
   },
   metrics: {
     timeToFirstToken: 830,
@@ -21290,7 +25731,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 131072,
   tier: 'flagship',
   tokenizer: 'Other',
-  capabilities: new Set(['vision', 'videoInput', 'hearing', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming']),
+  capabilities: new Set(['vision', 'videoInput', 'hearing', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'zdr']),
   supportedParameters: new Set(['frequencyPenalty', 'reason', 'logitBias', 'logProbabilities', 'maxTokens', 'presencePenalty', 'responseFormat', 'seed', 'stop', 'structuredOutput', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
@@ -21298,6 +25739,14 @@ export const openrouterModels: ModelInfo[] = [{
       output: 0.87,
       cached: 0.0036
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "deepinfra/fp8",
+      "primalabs/fp8"
+    ]
   },
   metrics: {
     timeToFirstToken: 839,
@@ -21332,6 +25781,10 @@ export const openrouterModels: ModelInfo[] = [{
       cached: 0.036
     }
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves xiaomi/mimo-v2.6-pro-ultraspeed"
+  },
   metrics: {
     timeToFirstToken: 1893,
     tokensPerSecond: 117
@@ -21364,6 +25817,10 @@ export const openrouterModels: ModelInfo[] = [{
     }
   },
   retiresAt: '2026-12-31',
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves z-ai/glm-4.5"
+  },
   metrics: {
     timeToFirstToken: 1343,
     tokensPerSecond: 45
@@ -21395,6 +25852,10 @@ export const openrouterModels: ModelInfo[] = [{
       output: 1.1,
       cached: 0.03
     }
+  },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves z-ai/glm-4.5-air"
   },
   metrics: {
     timeToFirstToken: 682,
@@ -21429,6 +25890,10 @@ export const openrouterModels: ModelInfo[] = [{
     }
   },
   retiresAt: '2026-12-31',
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves z-ai/glm-4.5v"
+  },
   metrics: {
     timeToFirstToken: 702,
     tokensPerSecond: 55
@@ -21452,7 +25917,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 131072,
   tier: 'flagship',
   tokenizer: 'Other',
-  capabilities: new Set(['chat', 'reasoning', 'json', 'structured', 'tools', 'streaming']),
+  capabilities: new Set(['chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'zdr']),
   supportedParameters: new Set(['frequencyPenalty', 'reason', 'logitBias', 'maxTokens', 'presencePenalty', 'responseFormat', 'seed', 'stop', 'structuredOutput', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
@@ -21460,6 +25925,15 @@ export const openrouterModels: ModelInfo[] = [{
       output: 2,
       cached: 0.09999999999999999
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "deepinfra/fp4",
+      "deepinfra/fp4/flex",
+      "venice/fp4"
+    ]
   },
   metrics: {
     timeToFirstToken: 877.5,
@@ -21493,6 +25967,10 @@ export const openrouterModels: ModelInfo[] = [{
       cached: 0.049999999999999996
     }
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves z-ai/glm-4.6v"
+  },
   metrics: {
     timeToFirstToken: 2610,
     tokensPerSecond: 27
@@ -21516,7 +25994,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 131072,
   tier: 'flagship',
   tokenizer: 'Other',
-  capabilities: new Set(['chat', 'reasoning', 'json', 'structured', 'tools', 'streaming']),
+  capabilities: new Set(['chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'zdr']),
   supportedParameters: new Set(['frequencyPenalty', 'reason', 'logitBias', 'maxTokens', 'presencePenalty', 'responseFormat', 'seed', 'stop', 'structuredOutput', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
@@ -21524,6 +26002,16 @@ export const openrouterModels: ModelInfo[] = [{
       output: 2.2,
       cached: 0.11
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "deepinfra/fp4",
+      "deepinfra/fp4/flex",
+      "mancer/fp4",
+      "venice/fp4"
+    ]
   },
   metrics: {
     timeToFirstToken: 1145,
@@ -21548,13 +26036,20 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 117964,
   tier: 'flagship',
   tokenizer: 'Other',
-  capabilities: new Set(['chat', 'reasoning', 'json', 'structured', 'tools', 'streaming']),
+  capabilities: new Set(['chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'zdr']),
   supportedParameters: new Set(['frequencyPenalty', 'reason', 'logitBias', 'logProbabilities', 'maxTokens', 'presencePenalty', 'responseFormat', 'seed', 'stop', 'structuredOutput', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
       input: 0.060500000000000005,
       output: 0.39999999999999997
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "cloudflare"
+    ]
   },
   metrics: {
     timeToFirstToken: 9155.5,
@@ -21579,7 +26074,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 131072,
   tier: 'flagship',
   tokenizer: 'Other',
-  capabilities: new Set(['chat', 'reasoning', 'json', 'structured', 'tools', 'streaming']),
+  capabilities: new Set(['chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'zdr']),
   supportedParameters: new Set(['frequencyPenalty', 'reason', 'logProbabilities', 'maxTokens', 'presencePenalty', 'responseFormat', 'seed', 'stop', 'structuredOutput', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
@@ -21587,6 +26082,13 @@ export const openrouterModels: ModelInfo[] = [{
       output: 3.1999999999999997,
       cached: 0.19999999999999998
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "amazon-bedrock"
+    ]
   },
   metrics: {
     timeToFirstToken: 670,
@@ -21620,6 +26122,10 @@ export const openrouterModels: ModelInfo[] = [{
       cached: 0.24
     }
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves z-ai/glm-5-turbo"
+  },
   metrics: {
     timeToFirstToken: 1835,
     tokensPerSecond: 52.5
@@ -21652,6 +26158,10 @@ export const openrouterModels: ModelInfo[] = [{
       cached: 0.26
     }
   },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves z-ai/glm-5.1"
+  },
   metrics: {
     timeToFirstToken: 753.5,
     tokensPerSecond: 71
@@ -21675,7 +26185,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 943718,
   tier: 'flagship',
   tokenizer: 'Other',
-  capabilities: new Set(['chat', 'reasoning', 'json', 'structured', 'tools', 'streaming']),
+  capabilities: new Set(['chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'zdr']),
   supportedParameters: new Set(['frequencyPenalty', 'reason', 'logitBias', 'logProbabilities', 'maxTokens', 'presencePenalty', 'responseFormat', 'seed', 'stop', 'structuredOutput', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
@@ -21685,6 +26195,29 @@ export const openrouterModels: ModelInfo[] = [{
     }
   },
   reasoningEfforts: ["none","high","xhigh"],
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "baseten/fast",
+      "baseten/fp8",
+      "baseten/fp8/us",
+      "baseten/us/fast",
+      "coreweave/fp4",
+      "deepinfra/fp4",
+      "deepinfra/fp4/flex",
+      "deepinfra/fp4/priority",
+      "digitalocean",
+      "featherless",
+      "nebius/fp4",
+      "parasail/fp4",
+      "relace/fp4",
+      "together",
+      "venice/fp8",
+      "wafer",
+      "wafer/us"
+    ]
+  },
   metrics: {
     timeToFirstToken: 216,
     tokensPerSecond: 357
@@ -21718,6 +26251,10 @@ export const openrouterModels: ModelInfo[] = [{
     }
   },
   reasoningEfforts: ["none","high","xhigh"],
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves z-ai/glm-5.2:batch"
+  },
   metadata: {
     description: "GLM 5.2 is a large-scale reasoning model from Z.ai. It supports text input and output with a 1M-token context window, and is suited for long-horizon agent workflows, project-level software engineering,...",
     defaultParameters: {
@@ -21736,7 +26273,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 943718,
   tier: 'flagship',
   tokenizer: 'Other',
-  capabilities: new Set(['chat', 'reasoning', 'json', 'structured', 'tools', 'streaming']),
+  capabilities: new Set(['chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'zdr']),
   supportedParameters: new Set(['frequencyPenalty', 'reason', 'logitBias', 'logProbabilities', 'maxTokens', 'presencePenalty', 'responseFormat', 'seed', 'stop', 'structuredOutput', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
@@ -21746,6 +26283,56 @@ export const openrouterModels: ModelInfo[] = [{
     }
   },
   reasoningEfforts: ["low","high","max"],
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "akashml/fp4",
+      "amazon-bedrock/us-east-1",
+      "baseten/fast",
+      "baseten/fp4",
+      "baseten/fp4/us",
+      "baseten/us/fast",
+      "cloudflare",
+      "cohere/nvfp4",
+      "coreweave/nvfp4",
+      "crusoe/fp4",
+      "decart/fp4",
+      "deepinfra/fp4",
+      "deepinfra/fp4/flex",
+      "digitalocean",
+      "doubleword/nvfp4",
+      "featherless",
+      "fireworks",
+      "fireworks/fast",
+      "fireworks/flex",
+      "fireworks/spot",
+      "inceptron/fp4",
+      "inference-net/fp4",
+      "inference-net/us",
+      "krea/fp4",
+      "makora/fp4",
+      "mistral/nvfp4/eu",
+      "mistral/zdr",
+      "modal",
+      "modelrun/fp4",
+      "nebius/fp4",
+      "parasail/fast",
+      "parasail/fp4",
+      "reka",
+      "relace/fp4",
+      "river",
+      "sail-research/fp8",
+      "sail-research/us",
+      "sambanova",
+      "tenstorrent/fp8",
+      "together",
+      "together/us",
+      "venice",
+      "wafer/fp4",
+      "wafer/us"
+    ]
+  },
   metrics: {
     timeToFirstToken: 150.5,
     tokensPerSecond: 202
@@ -21769,7 +26356,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 943717,
   tier: 'flagship',
   tokenizer: 'Other',
-  capabilities: new Set(['vision', 'videoInput', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming']),
+  capabilities: new Set(['vision', 'videoInput', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'zdr']),
   supportedParameters: new Set(['frequencyPenalty', 'reason', 'logitBias', 'logProbabilities', 'maxTokens', 'presencePenalty', 'responseFormat', 'seed', 'stop', 'structuredOutput', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
@@ -21779,6 +26366,44 @@ export const openrouterModels: ModelInfo[] = [{
     }
   },
   reasoningEfforts: ["low","high","max"],
+  privacy: {
+    zdr: true,
+    zdrBy: "request",
+    zdrEndpoints: [
+      "baseten/fp8",
+      "cohere/nvfp4",
+      "coreweave/nvfp4",
+      "crusoe/fp4",
+      "deepinfra/fp4",
+      "digitalocean",
+      "fireworks",
+      "fireworks/flex",
+      "fireworks/us",
+      "inceptron/fp8",
+      "inference-net/fp4",
+      "inference-net/us",
+      "makora/fp4",
+      "mistral",
+      "modal/fp4",
+      "near-ai/fp8",
+      "nebius/fp4",
+      "open-inference/fp4",
+      "parasail/fast",
+      "parasail/fp8",
+      "particle-ai/nvfp4",
+      "reka",
+      "relace/fp4",
+      "river",
+      "sail-research/fp4",
+      "sail-research/us",
+      "tenstorrent/fp8",
+      "together",
+      "together/us",
+      "venice",
+      "wafer/nvfp4",
+      "wafer/us"
+    ]
+  },
   metrics: {
     timeToFirstToken: 203,
     tokensPerSecond: 199
@@ -21812,6 +26437,10 @@ export const openrouterModels: ModelInfo[] = [{
     }
   },
   reasoningEfforts: ["low","high","max"],
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves z-ai/glm-5.3-flash:batch"
+  },
   metadata: {
     description: "GLM-5.3-Flash is a native multimodal model from Z.ai. It is suited for efficient coding and long-horizon agent tasks. Its hybrid sparse and linear attention architecture maintains accurate long-context behavior while...",
     defaultParameters: {
@@ -21840,6 +26469,10 @@ export const openrouterModels: ModelInfo[] = [{
     }
   },
   reasoningEfforts: ["low","high","max"],
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves z-ai/glm-5.3-flashx"
+  },
   metrics: {
     timeToFirstToken: 1133,
     tokensPerSecond: 108
@@ -21873,6 +26506,10 @@ export const openrouterModels: ModelInfo[] = [{
     }
   },
   reasoningEfforts: ["low","high","max"],
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves z-ai/glm-5.3-flashx-legal"
+  },
   metrics: {
     timeToFirstToken: 1175.5,
     tokensPerSecond: 109
@@ -21905,6 +26542,10 @@ export const openrouterModels: ModelInfo[] = [{
     }
   },
   reasoningEfforts: ["low","high","max"],
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves z-ai/glm-5.3-prime"
+  },
   metrics: {
     timeToFirstToken: 1380,
     tokensPerSecond: 97
@@ -21937,6 +26578,10 @@ export const openrouterModels: ModelInfo[] = [{
     }
   },
   reasoningEfforts: ["low","high","max"],
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves z-ai/glm-5.3:batch"
+  },
   metadata: {
     description: "GLM-5.3 is a large-scale reasoning model from Z.ai, built for complex software engineering and long-horizon agent tasks. It supports text input and output with a 1M-token context window, and improves...",
     defaultParameters: {
@@ -21963,6 +26608,10 @@ export const openrouterModels: ModelInfo[] = [{
       output: 4,
       cached: 0.24
     }
+  },
+  privacy: {
+    zdr: false,
+    reason: "no endpoint OpenRouter lists as zero data retention serves z-ai/glm-5v-turbo"
   },
   metrics: {
     timeToFirstToken: 3722,

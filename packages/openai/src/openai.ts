@@ -33,6 +33,7 @@ import type {
   TranscriptionResponse,
   TranscriptionSegment
 } from '@aeye/ai';
+import { assertZDR, refuseHostedToolsUnderZDR, refuseUnderZDR, zdrRefusal, zdrRequested, type ProviderPrivacy, type ZDRPolicy } from '@aeye/ai';
 import { clampReasoningEffort, detectTier, OPTIONAL_REQUEST_PARAMETERS, supportedRequest, embeddingInputs, embeddingTexts, withEmbeddingTask, type EmbeddingInput, isEmbeddingImage, isModelInfo } from '@aeye/ai';
 import { type AudioFormat, BaseRequest, type Chunk, describeTool, type Executor, type GeneratedImage, getModel, getResponseFromChunks, type MessageContent, type Model, type ModelLike, type ModelSchema, ModelInput, type PlanOptions, planRequest, prepareRequest, type Request, type Response, type SchemaRejectedError, schemaRejection, sentOutput, sentTools, type Streamer, toBase64, toFile, type ToolCall, toText, toURL } from '@aeye/core';
 import OpenAI from 'openai';
@@ -210,7 +211,15 @@ export interface OpenAIConfig {
   // Optional project ID
   project?: string;
   // If you want to allow OpenAI to store contents of calls. By default this is false.
+  // A call that requires zero data retention is never stored.
   store?: boolean;
+  /**
+   * Zero data retention: `requireZDR` makes every call require it;
+   * `zdrAccount` says the organization or project has OpenAI's ZDR
+   * arrangement, without which OpenAI keeps abuse-monitoring logs up to 30
+   * days and a call that requires ZDR is refused.
+   */
+  privacy?: ProviderPrivacy;
   // Which API chat requests use. `auto` (the default) uses Chat Completions
   // unless the model or the request needs the Responses API.
   api?: 'auto' | 'chat' | 'responses';
@@ -264,6 +273,8 @@ export interface OperationRun<TConfig> {
   model: Model;
   // The full model, when selection provided one
   modelInfo?: ModelInfo;
+  // The call requires zero data retention (checked: the model can keep it)
+  zdr: boolean;
   signal?: AbortSignal;
   retry<R>(call: (signal?: AbortSignal) => Promise<R>): Promise<R>;
 }
@@ -463,11 +474,13 @@ export class OpenAIProvider<TConfig extends OpenAIConfig = OpenAIConfig> impleme
    * @param params Image generation parameters (mutate in place)
    * @param request Original @aeye request
    * @param config Provider configuration
+   * @param run The resolved call (its model, and whether it requires zero data retention)
    */
   protected augmentImageGenerateRequest?<TParams extends OpenAI.ImageGenerateParams>(
     params: TParams,
     request: ImageGenerationRequest,
     config: TConfig,
+    run?: OperationRun<TConfig>,
   ): void;
 
   /**
@@ -476,11 +489,13 @@ export class OpenAIProvider<TConfig extends OpenAIConfig = OpenAIConfig> impleme
    * @param params Image edit parameters (mutate in place)
    * @param request Original @aeye request
    * @param config Provider configuration
+   * @param run The resolved call (its model, and whether it requires zero data retention)
    */
   protected augmentImageEditRequest?<TParams extends OpenAI.ImageEditParams>(
     params: TParams,
     request: ImageEditRequest,
     config: TConfig,
+    run?: OperationRun<TConfig>,
   ): void;
 
   /**
@@ -489,11 +504,13 @@ export class OpenAIProvider<TConfig extends OpenAIConfig = OpenAIConfig> impleme
    * @param params Transcription parameters (mutate in place)
    * @param request Original @aeye request
    * @param config Provider configuration
+   * @param run The resolved call (its model, and whether it requires zero data retention)
    */
   protected augmentTranscriptionRequest?<TParams extends OpenAI.Audio.TranscriptionCreateParams>(
     params: TParams,
     request: TranscriptionRequest,
-    config: TConfig
+    config: TConfig,
+    run?: OperationRun<TConfig>,
   ): void;
 
   /**
@@ -502,11 +519,13 @@ export class OpenAIProvider<TConfig extends OpenAIConfig = OpenAIConfig> impleme
    * @param params Speech synthesis parameters (mutate in place)
    * @param request Original @aeye request
    * @param config Provider configuration
+   * @param run The resolved call (its model, and whether it requires zero data retention)
    */
   protected augmentSpeechRequest?<TParams extends OpenAI.Audio.SpeechCreateParams>(
     params: TParams,
     request: SpeechRequest,
-    config: TConfig
+    config: TConfig,
+    run?: OperationRun<TConfig>,
   ): void;
 
   /**
@@ -515,11 +534,13 @@ export class OpenAIProvider<TConfig extends OpenAIConfig = OpenAIConfig> impleme
    * @param params Embedding parameters (mutate in place)
    * @param request Original @aeye request
    * @param config Provider configuration
+   * @param run The resolved call (its model, and whether it requires zero data retention)
    */
   protected augmentEmbeddingRequest?<TParams extends OpenAI.EmbeddingCreateParams>(
     params: TParams,
     request: EmbeddingRequest,
     config: TConfig,
+    run?: OperationRun<TConfig>,
   ): void;
 
   /**
@@ -543,11 +564,13 @@ export class OpenAIProvider<TConfig extends OpenAIConfig = OpenAIConfig> impleme
    * @param params OpenAI chat completion parameters
    * @param request Original @aeye request
    * @param config Provider configuration
+   * @param run The resolved call (its model, and whether it requires zero data retention)
    */
   protected augmentChatRequest<TParams extends OpenAI.Chat.ChatCompletionCreateParams>(
     params: TParams,
     request: Request,
     config: TConfig,
+    run?: OperationRun<TConfig>,
   ) {
     // No-op by default
   }
@@ -1034,6 +1057,47 @@ export class OpenAIProvider<TConfig extends OpenAIConfig = OpenAIConfig> impleme
   // ============================================================================
 
   /**
+   * How this provider holds zero data retention. OpenAI: only for an
+   * organization or project with OpenAI's ZDR arrangement
+   * (`privacy.zdrAccount`); its calls then go out with `store: false`.
+   *
+   * @param config The effective config
+   */
+  protected zdrPolicy(config: TConfig): ZDRPolicy {
+    return { provider: this.name, by: 'account', account: config.privacy?.zdrAccount === true };
+  }
+
+  /**
+   * Why a model can't be called with zero data retention here, or undefined
+   * when it can.
+   *
+   * @param model The model
+   * @param config Optional configuration override
+   */
+  zdrRefusal = (model: ModelInfo, config?: TConfig): string | undefined =>
+    zdrRefusal(model, this.zdrPolicy({ ...this.config, ...config }));
+
+  /**
+   * Whether the config requires zero data retention for every call.
+   *
+   * @param config Optional configuration override
+   */
+  requiresZDR = (config?: TConfig): boolean =>
+    ({ ...this.config, ...config }).privacy?.requireZDR === true;
+
+  /**
+   * The hosted tools that keep data on this provider, with why: a call that
+   * requires zero data retention refuses them.
+   */
+  protected zdrKeptTools(): Readonly<Record<string, string>> {
+    return {
+      file_search: 'reads vector stores, which OpenAI keeps until deleted',
+      code_interpreter: 'runs in a container that keeps its files while active',
+      mcp: "sends data to an MCP server under that server's own policy",
+    };
+  }
+
+  /**
    * List available models from OpenAI.
    *
    * @param config Optional configuration override
@@ -1106,6 +1170,13 @@ export class OpenAIProvider<TConfig extends OpenAIConfig = OpenAIConfig> impleme
       startTime: Date.now(),
     };
     const effectiveSignal = signal || ctx.signal;
+    // The full model: from selection (metadata), or a ModelInfo the request names itself
+    const modelInfo = pickModelInfo(metadata, ctx, model.id) ?? (request.model && isModelInfo(request.model) && request.model.id === model.id ? request.model : undefined);
+    // Zero data retention: refused here, before anything is sent, when the model can't keep it
+    const zdr = zdrRequested(ctx.metadata, metadata) || this.requiresZDR(effectiveConfig);
+    if (zdr) {
+      assertZDR(this.name, model.id, zdrRefusal(modelInfo ?? { id: model.id }, this.zdrPolicy(effectiveConfig)));
+    }
 
     return {
       config: effectiveConfig,
@@ -1113,8 +1184,8 @@ export class OpenAIProvider<TConfig extends OpenAIConfig = OpenAIConfig> impleme
       ctx,
       metadata,
       model,
-      // The full model: from selection (metadata), or a ModelInfo the request names itself
-      modelInfo: pickModelInfo(metadata, ctx, model.id) ?? (request.model && isModelInfo(request.model) && request.model.id === model.id ? request.model : undefined),
+      modelInfo,
+      zdr,
       signal: effectiveSignal,
       retry: (call) => withRetry(() => call(effectiveSignal), retryContext, retryConfig, retryEvents, effectiveSignal),
     };
@@ -1287,7 +1358,8 @@ export class OpenAIProvider<TConfig extends OpenAIConfig = OpenAIConfig> impleme
     const tools = this.convertTools(request);
     const audio = request.modalities?.includes('audio') ? request.audio : undefined;
     const audioFormat = outputAudioFormat(request, streaming);
-    const store = run.config.store ?? false;
+    // A call that requires zero data retention is never stored
+    const store = run.zdr ? false : run.config.store ?? false;
     const options = openaiModelOptions(run.modelInfo, this.name);
 
     return {
@@ -1340,7 +1412,9 @@ export class OpenAIProvider<TConfig extends OpenAIConfig = OpenAIConfig> impleme
         if (refused.includes(param)) delete request[field];
       }
     }
-    const store = run.config.store ?? false;
+    // A call that requires zero data retention is never stored
+    const store = run.zdr ? false : run.config.store ?? false;
+    refuseHostedToolsUnderZDR(run.zdr, this.name, run.model.id, request.hostedTools, this.zdrKeptTools());
     const format = this.convertResponseFormat(request);
     const definitions = request.tools ?? [];
     // Deferred tools load through hosted tool search
@@ -1507,7 +1581,7 @@ export class OpenAIProvider<TConfig extends OpenAIConfig = OpenAIConfig> impleme
    */
   private async complete(request: Request, run: OperationRun<TConfig>): Promise<Response> {
     const params: OpenAI.Chat.ChatCompletionCreateParamsNonStreaming = { ...await this.buildChatParams(request, run, false), stream: false };
-    this.augmentChatRequest(params, request, run.config);
+    this.augmentChatRequest(params, request, run.config, run);
 
     const sent = await this.sendChat('chat', run, request, params, async (signal) => {
       const completion = await run.client.chat.completions.create(params, { signal, headers: this.chatHeaders(params) });
@@ -1534,7 +1608,7 @@ export class OpenAIProvider<TConfig extends OpenAIConfig = OpenAIConfig> impleme
       stream: true,
       stream_options: { include_usage: true },
     };
-    this.augmentChatRequest(params, request, run.config);
+    this.augmentChatRequest(params, request, run.config, run);
 
     const sent = await this.sendChat('chat', run, request, params, (signal) => run.client.chat.completions.create(params, { signal, headers: this.chatHeaders(params) }));
     if ('overflow' in sent) {
@@ -1668,7 +1742,7 @@ export class OpenAIProvider<TConfig extends OpenAIConfig = OpenAIConfig> impleme
       ...request.extra,
       stream: false,
     };
-    this.augmentImageGenerateRequest?.(params, request, run.config);
+    this.augmentImageGenerateRequest?.(params, request, run.config, run);
 
     const result = await this.send('imageGenerate', run, request, params, (signal) => run.client.images.generate(params, { signal }));
     const images = (result.data ?? []).map(toGeneratedImage);
@@ -1699,7 +1773,7 @@ export class OpenAIProvider<TConfig extends OpenAIConfig = OpenAIConfig> impleme
       ...request.extra,
       stream: true,
     };
-    this.augmentImageGenerateRequest?.(params, request, run.config);
+    this.augmentImageGenerateRequest?.(params, request, run.config, run);
 
     const events = await this.send('imageGenerate', run, request, params, (signal) => run.client.images.generate(params, { signal }));
     yield* this.imageProgress('imageGenerate', run, request, params, events, partials);
@@ -1734,7 +1808,7 @@ export class OpenAIProvider<TConfig extends OpenAIConfig = OpenAIConfig> impleme
   ): Promise<ImageGenerationResponse> => {
     const run = this.prepare('edit image', request, ctx, undefined, config, undefined, 'imageEdit');
     const params: OpenAI.Images.ImageEditParamsNonStreaming = { ...await this.editParams(request, run), stream: false };
-    this.augmentImageEditRequest?.(params, request, run.config);
+    this.augmentImageEditRequest?.(params, request, run.config, run);
 
     const result = await this.send('imageEdit', run, request, params, (signal) => run.client.images.edit(params, { signal }));
     const images = (result.data ?? []).map(toGeneratedImage);
@@ -1759,7 +1833,7 @@ export class OpenAIProvider<TConfig extends OpenAIConfig = OpenAIConfig> impleme
     const run = this.prepare('edit image stream', request, ctx, undefined, config, undefined, 'imageEdit');
     const partials = partialImages(request);
     const params: OpenAI.Images.ImageEditParamsStreaming = { ...await this.editParams(request, run), partial_images: partials, stream: true };
-    this.augmentImageEditRequest?.(params, request, run.config);
+    this.augmentImageEditRequest?.(params, request, run.config, run);
 
     const events = await this.send('imageEdit', run, request, params, (signal) => run.client.images.edit(params, { signal }));
     yield* this.imageProgress('imageEdit', run, request, params, events, partials);
@@ -1814,7 +1888,7 @@ export class OpenAIProvider<TConfig extends OpenAIConfig = OpenAIConfig> impleme
   ): Promise<TranscriptionResponse> => {
     const run = this.prepare('transcribe', request, ctx, undefined, config, undefined, 'transcription');
     const params: OpenAI.Audio.TranscriptionCreateParamsNonStreaming = { ...await this.transcriptionParams(request, run), stream: false };
-    this.augmentTranscriptionRequest?.(params, request, run.config);
+    this.augmentTranscriptionRequest?.(params, request, run.config, run);
 
     // Text, SRT, and VTT formats come back as a bare string
     const result = await this.send<'transcribe', OpenAI.Audio.TranscriptionCreateResponse | string>(
@@ -1855,7 +1929,7 @@ export class OpenAIProvider<TConfig extends OpenAIConfig = OpenAIConfig> impleme
       return;
     }
     const params: OpenAI.Audio.TranscriptionCreateParamsStreaming = { ...await this.transcriptionParams(request, run), stream: true };
-    this.augmentTranscriptionRequest?.(params, request, run.config);
+    this.augmentTranscriptionRequest?.(params, request, run.config, run);
 
     const events = await this.send('transcribe', run, request, params, (signal) => run.client.audio.transcriptions.create(params, { signal }));
     for await (const event of events) {
@@ -1900,7 +1974,7 @@ export class OpenAIProvider<TConfig extends OpenAIConfig = OpenAIConfig> impleme
       response_format: request.responseFormat ?? 'opus',
       ...request.extra,
     };
-    this.augmentSpeechRequest?.(params, request, run.config);
+    this.augmentSpeechRequest?.(params, request, run.config, run);
 
     const result = await this.send('speech', run, request, params, (signal) => run.client.audio.speech.create(params, { signal }));
     if (!result.body) {
@@ -1937,7 +2011,7 @@ export class OpenAIProvider<TConfig extends OpenAIConfig = OpenAIConfig> impleme
       user: request.userIdentifier,
       ...request.extra,
     };
-    this.augmentEmbeddingRequest?.(params, request, run.config);
+    this.augmentEmbeddingRequest?.(params, request, run.config, run);
 
     const result = await this.send('embed', run, request, params, (signal) => run.client.embeddings.create(params, { signal }));
     return this.finish('embed', run, request, params, {
@@ -1996,6 +2070,7 @@ export class OpenAIProvider<TConfig extends OpenAIConfig = OpenAIConfig> impleme
       throw new ProviderError(this.name, 'A batch needs at least one request');
     }
     const run = this.prepare('submit batch', first, ctx, undefined, config, undefined, 'chat');
+    refuseUnderZDR(run.zdr, this.name, run.model.id, 'a batch keeps its requests and results at the provider until they are collected');
     const responses = requests.some(request => this.usesResponses(request, run.model.id, run.config, run.modelInfo));
     const lines = await Promise.all(requests.map(async (asked, index) => {
       const request = this.forWire(asked, run);
@@ -2003,7 +2078,7 @@ export class OpenAIProvider<TConfig extends OpenAIConfig = OpenAIConfig> impleme
         return { custom_id: String(index), body: await this.buildResponsesParams(request, run) };
       }
       const params = await this.buildChatParams(request, run, false);
-      this.augmentChatRequest(params, request, run.config);
+      this.augmentChatRequest(params, request, run.config, run);
       return { custom_id: String(index), body: params };
     }));
     return this.createBatch({ endpoint: responses ? '/v1/responses' : '/v1/chat/completions', model: run.model.id, lines }, run);

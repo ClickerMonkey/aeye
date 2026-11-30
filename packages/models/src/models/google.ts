@@ -62,6 +62,10 @@ export const googleModels: ModelInfo[] = [{
       explicitCaching: true
     }
   },
+  privacy: {
+    zdr: false,
+    reason: "the Gemini API logs prompts and responses for abuse monitoring and offers no zero data retention (Vertex AI does)"
+  },
   metadata: {
     version: "001",
     description: "Stable version of Gemini 2.5 Flash, our mid-size multimodal model that supports up to 1 million tokens, released in June of 2025.",
@@ -156,6 +160,10 @@ export const googleModels: ModelInfo[] = [{
       }
     }
   },
+  privacy: {
+    zdr: false,
+    reason: "the Gemini API logs prompts and responses for abuse monitoring and offers no zero data retention (Vertex AI does)"
+  },
   metadata: {
     version: "2.0",
     description: "Gemini 2.5 Flash Preview Image",
@@ -239,6 +247,10 @@ export const googleModels: ModelInfo[] = [{
       explicitCaching: true
     }
   },
+  privacy: {
+    zdr: false,
+    reason: "the Gemini API logs prompts and responses for abuse monitoring and offers no zero data retention (Vertex AI does)"
+  },
   metadata: {
     version: "001",
     description: "Stable version of Gemini 2.5 Flash-Lite, released in July of 2025",
@@ -316,6 +328,10 @@ export const googleModels: ModelInfo[] = [{
       }
     }
   },
+  privacy: {
+    zdr: false,
+    reason: "the Gemini API logs prompts and responses for abuse monitoring and offers no zero data retention (Vertex AI does)"
+  },
   metadata: {
     version: "gemini-2.5-flash-exp-tts-2025-05-19",
     description: "Gemini 2.5 Flash Preview TTS",
@@ -387,6 +403,10 @@ export const googleModels: ModelInfo[] = [{
       kind: "chat",
       explicitCaching: true
     }
+  },
+  privacy: {
+    zdr: false,
+    reason: "the Gemini API logs prompts and responses for abuse monitoring and offers no zero data retention (Vertex AI does)"
   },
   metadata: {
     version: "2.5",
@@ -471,6 +491,10 @@ export const googleModels: ModelInfo[] = [{
       }
     }
   },
+  privacy: {
+    zdr: false,
+    reason: "the Gemini API logs prompts and responses for abuse monitoring and offers no zero data retention (Vertex AI does)"
+  },
   metadata: {
     version: "gemini-2.5-pro-preview-tts-2025-05-19",
     description: "Gemini 2.5 Pro Preview TTS",
@@ -537,6 +561,10 @@ export const googleModels: ModelInfo[] = [{
       kind: "chat",
       explicitCaching: true
     }
+  },
+  privacy: {
+    zdr: false,
+    reason: "the Gemini API logs prompts and responses for abuse monitoring and offers no zero data retention (Vertex AI does)"
   },
   metadata: {
     version: "3-flash-preview-12-2025",
@@ -639,6 +667,10 @@ export const googleModels: ModelInfo[] = [{
       }
     }
   },
+  privacy: {
+    zdr: false,
+    reason: "the Gemini API logs prompts and responses for abuse monitoring and offers no zero data retention (Vertex AI does)"
+  },
   metadata: {
     version: "3.0",
     description: "Gemini 3 Pro Image",
@@ -726,6 +758,10 @@ export const googleModels: ModelInfo[] = [{
       }
     }
   },
+  privacy: {
+    zdr: false,
+    reason: "the Gemini API logs prompts and responses for abuse monitoring and offers no zero data retention (Vertex AI does)"
+  },
   metadata: {
     version: "3.0",
     description: "Gemini 3 Pro Image Preview",
@@ -809,6 +845,10 @@ export const googleModels: ModelInfo[] = [{
         ]
       }
     }
+  },
+  privacy: {
+    zdr: false,
+    reason: "the Gemini API logs prompts and responses for abuse monitoring and offers no zero data retention (Vertex AI does)"
   },
   metadata: {
     version: "3.0",
@@ -902,6 +942,10 @@ export const googleModels: ModelInfo[] = [{
       }
     }
   },
+  privacy: {
+    zdr: false,
+    reason: "the Gemini API logs prompts and responses for abuse monitoring and offers no zero data retention (Vertex AI does)"
+  },
   metadata: {
     version: "3.0",
     description: "Gemini 3.1 Flash Image Preview.",
@@ -965,6 +1009,10 @@ export const googleModels: ModelInfo[] = [{
       kind: "chat",
       explicitCaching: true
     }
+  },
+  privacy: {
+    zdr: false,
+    reason: "the Gemini API logs prompts and responses for abuse monitoring and offers no zero data retention (Vertex AI does)"
   },
   metadata: {
     version: "3.1-flash-lite-05-2026",
@@ -1064,6 +1112,10 @@ export const googleModels: ModelInfo[] = [{
       }
     }
   },
+  privacy: {
+    zdr: false,
+    reason: "the Gemini API logs prompts and responses for abuse monitoring and offers no zero data retention (Vertex AI does)"
+  },
   metadata: {
     version: "3.0",
     description: "Gemini 3.1 Flash Lite Image.",
@@ -1138,6 +1190,10 @@ export const googleModels: ModelInfo[] = [{
       kind: "chat",
       explicitCaching: true
     }
+  },
+  privacy: {
+    zdr: false,
+    reason: "the Gemini API logs prompts and responses for abuse monitoring and offers no zero data retention (Vertex AI does)"
   },
   metadata: {
     version: "3.1-flash-lite-preview-03-2026",
@@ -1217,6 +1273,10 @@ export const googleModels: ModelInfo[] = [{
       }
     }
   },
+  privacy: {
+    zdr: false,
+    reason: "the Gemini API logs prompts and responses for abuse monitoring and offers no zero data retention (Vertex AI does)"
+  },
   metadata: {
     version: "3.1-flash-tts-preview",
     description: "Gemini 3.1 Flash TTS Preview",
@@ -1283,6 +1343,10 @@ export const googleModels: ModelInfo[] = [{
       kind: "chat",
       explicitCaching: true
     }
+  },
+  privacy: {
+    zdr: false,
+    reason: "the Gemini API logs prompts and responses for abuse monitoring and offers no zero data retention (Vertex AI does)"
   },
   metadata: {
     version: "3.1-pro-preview-01-2026",
@@ -1375,6 +1439,10 @@ export const googleModels: ModelInfo[] = [{
       aliasOf: "gemini-3.1-pro-preview"
     }
   },
+  privacy: {
+    zdr: false,
+    reason: "the Gemini API logs prompts and responses for abuse monitoring and offers no zero data retention (Vertex AI does)"
+  },
   metadata: {
     version: "3.1-pro-preview-01-2026",
     description: "Gemini 3.1 Pro Preview optimized for custom tool usage",
@@ -1439,6 +1507,10 @@ export const googleModels: ModelInfo[] = [{
       explicitCaching: true,
       aliasOf: "gemini-3.6-flash"
     }
+  },
+  privacy: {
+    zdr: false,
+    reason: "the Gemini API logs prompts and responses for abuse monitoring and offers no zero data retention (Vertex AI does)"
   },
   metadata: {
     version: "3.5-flash-05-2026",
@@ -1511,6 +1583,10 @@ export const googleModels: ModelInfo[] = [{
       kind: "chat",
       explicitCaching: true
     }
+  },
+  privacy: {
+    zdr: false,
+    reason: "the Gemini API logs prompts and responses for abuse monitoring and offers no zero data retention (Vertex AI does)"
   },
   metadata: {
     version: "3.5-flash-lite-07-2026",
@@ -1585,6 +1661,10 @@ export const googleModels: ModelInfo[] = [{
       explicitCaching: false
     }
   },
+  privacy: {
+    zdr: false,
+    reason: "the Gemini API logs prompts and responses for abuse monitoring and offers no zero data retention (Vertex AI does)"
+  },
   metadata: {
     version: "3.5-transcribe-08-2026",
     description: "Gemini 3.5 Transcribe",
@@ -1647,6 +1727,10 @@ export const googleModels: ModelInfo[] = [{
       kind: "chat",
       explicitCaching: true
     }
+  },
+  privacy: {
+    zdr: false,
+    reason: "the Gemini API logs prompts and responses for abuse monitoring and offers no zero data retention (Vertex AI does)"
   },
   metadata: {
     version: "3.6-flash-07-2026",
@@ -1739,6 +1823,10 @@ export const googleModels: ModelInfo[] = [{
       aliasOf: "gemini-3.8-flash"
     }
   },
+  privacy: {
+    zdr: false,
+    reason: "the Gemini API logs prompts and responses for abuse monitoring and offers no zero data retention (Vertex AI does)"
+  },
   metadata: {
     version: "3.7-flash-08-2026",
     description: "Gemini 3.7 Flash",
@@ -1810,6 +1898,10 @@ export const googleModels: ModelInfo[] = [{
       kind: "chat",
       explicitCaching: true
     }
+  },
+  privacy: {
+    zdr: false,
+    reason: "the Gemini API logs prompts and responses for abuse monitoring and offers no zero data retention (Vertex AI does)"
   },
   metadata: {
     version: "3.0",
@@ -1893,6 +1985,10 @@ export const googleModels: ModelInfo[] = [{
       }
     }
   },
+  privacy: {
+    zdr: false,
+    reason: "the Gemini API logs prompts and responses for abuse monitoring and offers no zero data retention (Vertex AI does)"
+  },
   metadata: {
     version: "3.8-flash-lite-tts",
     description: "Gemini 3.8 Flash Lite TTS",
@@ -1965,6 +2061,10 @@ export const googleModels: ModelInfo[] = [{
         style: "metadata"
       }
     }
+  },
+  privacy: {
+    zdr: false,
+    reason: "the Gemini API logs prompts and responses for abuse monitoring and offers no zero data retention (Vertex AI does)"
   },
   metadata: {
     version: "3.8-flash-tts",
@@ -2046,6 +2146,10 @@ export const googleModels: ModelInfo[] = [{
       kind: "chat",
       explicitCaching: false
     }
+  },
+  privacy: {
+    zdr: false,
+    reason: "the Gemini API logs prompts and responses for abuse monitoring and offers no zero data retention (Vertex AI does)"
   },
   metadata: {
     version: "3.0",
@@ -2139,6 +2243,10 @@ export const googleModels: ModelInfo[] = [{
       explicitCaching: false
     }
   },
+  privacy: {
+    zdr: false,
+    reason: "the Gemini API logs prompts and responses for abuse monitoring and offers no zero data retention (Vertex AI does)"
+  },
   metadata: {
     version: "3.0",
     description: "Gemini 4 Carbon",
@@ -2227,6 +2335,10 @@ export const googleModels: ModelInfo[] = [{
       explicitCaching: false
     }
   },
+  privacy: {
+    zdr: false,
+    reason: "the Gemini API logs prompts and responses for abuse monitoring and offers no zero data retention (Vertex AI does)"
+  },
   metadata: {
     version: "3.0",
     description: "Gemini 4 Hydrogen",
@@ -2314,6 +2426,10 @@ export const googleModels: ModelInfo[] = [{
       explicitCaching: false
     }
   },
+  privacy: {
+    zdr: false,
+    reason: "the Gemini API logs prompts and responses for abuse monitoring and offers no zero data retention (Vertex AI does)"
+  },
   metadata: {
     version: "3.0",
     description: "Gemini 4 Neon",
@@ -2388,6 +2504,10 @@ export const googleModels: ModelInfo[] = [{
     }
   },
   maxQuestions: 1000,
+  privacy: {
+    zdr: false,
+    reason: "the Gemini API logs prompts and responses for abuse monitoring and offers no zero data retention (Vertex AI does)"
+  },
   metadata: {
     version: "gemini-decision-1",
     description: "Gemini Decision 1",
@@ -2444,6 +2564,10 @@ export const googleModels: ModelInfo[] = [{
         3072
       ]
     }
+  },
+  privacy: {
+    zdr: false,
+    reason: "the Gemini API logs prompts and responses for abuse monitoring and offers no zero data retention (Vertex AI does)"
   },
   metadata: {
     version: "001",
@@ -2507,6 +2631,10 @@ export const googleModels: ModelInfo[] = [{
         3072
       ]
     }
+  },
+  privacy: {
+    zdr: false,
+    reason: "the Gemini API logs prompts and responses for abuse monitoring and offers no zero data retention (Vertex AI does)"
   },
   metadata: {
     version: "2",
@@ -2572,6 +2700,10 @@ export const googleModels: ModelInfo[] = [{
       ]
     }
   },
+  privacy: {
+    zdr: false,
+    reason: "the Gemini API logs prompts and responses for abuse monitoring and offers no zero data retention (Vertex AI does)"
+  },
   metadata: {
     version: "2",
     description: "Obtain a distributed representation of multimodal content.",
@@ -2631,6 +2763,10 @@ export const googleModels: ModelInfo[] = [{
       explicitCaching: true,
       aliasOf: "gemini-3.8-flash"
     }
+  },
+  privacy: {
+    zdr: false,
+    reason: "the Gemini API logs prompts and responses for abuse monitoring and offers no zero data retention (Vertex AI does)"
   },
   metadata: {
     version: "Gemini Flash Latest",
@@ -2696,6 +2832,10 @@ export const googleModels: ModelInfo[] = [{
       explicitCaching: true,
       aliasOf: "gemini-3.5-flash-lite"
     }
+  },
+  privacy: {
+    zdr: false,
+    reason: "the Gemini API logs prompts and responses for abuse monitoring and offers no zero data retention (Vertex AI does)"
   },
   metadata: {
     version: "Gemini Flash-Lite Latest",
@@ -2781,6 +2921,10 @@ export const googleModels: ModelInfo[] = [{
       }
     }
   },
+  privacy: {
+    zdr: false,
+    reason: "the Gemini API logs prompts and responses for abuse monitoring and offers no zero data retention (Vertex AI does)"
+  },
   metadata: {
     version: "3.0",
     description: "Gemini Nano Banana 2.1.",
@@ -2856,6 +3000,10 @@ export const googleModels: ModelInfo[] = [{
       aliasOf: "gemini-3.1-pro-preview"
     }
   },
+  privacy: {
+    zdr: false,
+    reason: "the Gemini API logs prompts and responses for abuse monitoring and offers no zero data retention (Vertex AI does)"
+  },
   metadata: {
     version: "Gemini Pro Latest",
     description: "Latest release of Gemini Pro",
@@ -2920,6 +3068,10 @@ export const googleModels: ModelInfo[] = [{
       explicitCaching: true
     }
   },
+  privacy: {
+    zdr: false,
+    reason: "the Gemini API logs prompts and responses for abuse monitoring and offers no zero data retention (Vertex AI does)"
+  },
   metadata: {
     version: "2-preview",
     description: "Gemini Robotics-ER 2 Preview",
@@ -2977,6 +3129,10 @@ export const googleModels: ModelInfo[] = [{
       explicitCaching: false
     }
   },
+  privacy: {
+    zdr: false,
+    reason: "the Gemini API logs prompts and responses for abuse monitoring and offers no zero data retention (Vertex AI does)"
+  },
   metadata: {
     version: "001",
     description: "Gemma 4 26B A4B IT",
@@ -3020,6 +3176,10 @@ export const googleModels: ModelInfo[] = [{
       kind: "chat",
       explicitCaching: false
     }
+  },
+  privacy: {
+    zdr: false,
+    reason: "the Gemini API logs prompts and responses for abuse monitoring and offers no zero data retention (Vertex AI does)"
   },
   metadata: {
     version: "001",
@@ -3099,6 +3259,10 @@ export const googleModels: ModelInfo[] = [{
         ]
       }
     }
+  },
+  privacy: {
+    zdr: false,
+    reason: "the Gemini API logs prompts and responses for abuse monitoring and offers no zero data retention (Vertex AI does)"
   },
   metadata: {
     version: "3.0",

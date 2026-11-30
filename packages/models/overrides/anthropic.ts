@@ -19,6 +19,11 @@ export const overrides: ProviderOverrides = {
   provider: 'anthropic',
   defaults: {
     schema: { base: 'anthropic' },
+    // Zero data retention is Anthropic's per-organization arrangement, by agreement; no request parameter
+    // (platform.claude.com/docs/en/manage-claude/api-and-data-retention, read 2026-11-30). Batches, the Files API,
+    // code execution, skills and the MCP connector are outside it; @aeye/anthropic refuses them under ZDR.
+    privacy: { zdr: true, zdrBy: 'account' },
+    capabilities: { add: ['zdr' as const] },
     providerOptions: {
       anthropic: {
         sampling: false,
@@ -28,6 +33,14 @@ export const overrides: ProviderOverrides = {
       },
     },
   },
+  rules: [
+    {
+      match: '^claude-(fable|mythos)-',
+      why: 'Covered Models require 30-day data retention and refuse a ZDR organization (api-and-data-retention, 2026-11-30)',
+      over: true,
+      set: { privacy: { zdr: false, reason: 'Anthropic serves its Covered Models (Fable, Mythos) only with 30-day data retention' }, capabilities: { remove: ['zdr' as const] } },
+    },
+  ],
   models: {
     // The 4.5 models take only the older web search / web fetch tool versions
     // (the _20260209 ones with dynamic filtering came with Claude 4.6), and

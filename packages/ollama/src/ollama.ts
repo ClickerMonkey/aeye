@@ -8,7 +8,7 @@
  */
 
 import type { AIContextAny, DecisionResponse, ModelCapability, ModelInfo, Provider } from '@aeye/ai';
-import { checkDecisionLimits } from '@aeye/ai';
+import { checkDecisionLimits, type ZDRPolicy } from '@aeye/ai';
 import type { ModelSchema, Request } from '@aeye/core';
 import { type DefaultModels, fromSystemOneAnswers, type OpenAIConfig, OpenAIProvider, ProviderError, type SystemOneDecision, systemOneTextBytes, toSystemOneParams } from '@aeye/openai';
 import OpenAI from 'openai';
@@ -118,6 +118,16 @@ export function capabilitiesOf(model: string, show: OllamaShow, decisionModels: 
  * ```
  */
 export class OllamaProvider extends OpenAIProvider<OllamaConfig> implements Provider<OllamaConfig> {
+  /**
+   * Ollama keeps nothing: a local server is the caller's own machine, and
+   * Ollama's cloud processes prompts transiently and stores none
+   * (docs.ollama.com/cloud, read 2026-11-30). Calls that require zero data
+   * retention go as they are.
+   */
+  protected override zdrPolicy(config: OllamaConfig): ZDRPolicy {
+    return { provider: this.name, by: 'host', account: config.privacy?.zdrAccount === true };
+  }
+
   readonly name: string = 'ollama';
 
   // Ollama serves whatever models it has pulled: no model is assumed

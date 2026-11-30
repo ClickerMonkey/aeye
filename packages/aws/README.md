@@ -509,3 +509,7 @@ GPL-3.0 - See [LICENSE](../../LICENSE) file for details.
 ## Contributing
 
 Issues and pull requests are welcome! See the [main repository](https://github.com/ClickerMonkey/aeye) for contribution guidelines.
+
+## Zero data retention
+
+Bedrock keeps nothing when the account's (or project's) data retention mode in the Region is `none`. Say so with `privacy: { zdrAccount: true }`; without it, a call that requires zero data retention (`metadata.zdr`, `privacy.requireZDR`) is refused with `ZDRError`. Claude Fable and Mythos need retention for review and are refused. Keep model invocation logging off.

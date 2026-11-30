@@ -20,6 +20,10 @@ export const replicateModels: ModelInfo[] = [{
   pricing: {
     perRequest: 0.00032
   },
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 1645
   },
@@ -48,6 +52,10 @@ export const replicateModels: ModelInfo[] = [{
       output: []
     }
   },
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 51628
   },
@@ -70,6 +78,10 @@ export const replicateModels: ModelInfo[] = [{
   tokenizer: 'Mistral',
   capabilities: new Set(['embedding']),
   pricing: {},
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 623
   },
@@ -109,6 +121,10 @@ export const replicateModels: ModelInfo[] = [{
     },
     perRequest: 0.003
   },
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 4639
   },
@@ -131,6 +147,10 @@ export const replicateModels: ModelInfo[] = [{
   tokenizer: 'Other',
   capabilities: new Set(['vision', 'json']),
   pricing: {},
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 5497
   },
@@ -174,6 +194,10 @@ export const replicateModels: ModelInfo[] = [{
       ]
     }
   },
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 5453
   },
@@ -197,6 +221,10 @@ export const replicateModels: ModelInfo[] = [{
   capabilities: new Set(['audio', 'hearing']),
   supportedParameters: new Set(['seed']),
   pricing: {},
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 7222
   },
@@ -223,6 +251,10 @@ export const replicateModels: ModelInfo[] = [{
   pricing: {
     perRequest: 0.002
   },
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 3157
   },
@@ -247,6 +279,10 @@ export const replicateModels: ModelInfo[] = [{
     image: {
       output: []
     }
+  },
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
   },
   metrics: {
     averageRequestDuration: 235452
@@ -291,6 +327,10 @@ export const replicateModels: ModelInfo[] = [{
       ]
     }
   },
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 71555
   },
@@ -314,6 +354,10 @@ export const replicateModels: ModelInfo[] = [{
   capabilities: new Set(['image']),
   supportedParameters: new Set(['seed', 'imageMultiple', 'imageFormat']),
   pricing: {},
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 9000
   },
@@ -350,6 +394,10 @@ export const replicateModels: ModelInfo[] = [{
       ]
     }
   },
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 2483
   },
@@ -372,6 +420,10 @@ export const replicateModels: ModelInfo[] = [{
   capabilities: new Set(['vision']),
   supportedParameters: new Set(['temperature']),
   pricing: {},
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 1010
   },
@@ -394,6 +446,10 @@ export const replicateModels: ModelInfo[] = [{
   tokenizer: 'Other',
   capabilities: new Set(['embedding', 'imageEmbedding', 'crossModalEmbedding']),
   pricing: {},
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 562
   },
@@ -416,6 +472,10 @@ export const replicateModels: ModelInfo[] = [{
   tokenizer: 'Llama2',
   capabilities: new Set(['embedding']),
   pricing: {},
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 516
   },
@@ -439,6 +499,10 @@ export const replicateModels: ModelInfo[] = [{
   capabilities: new Set(['audio']),
   supportedParameters: new Set(['temperature', 'topP', 'seed', 'responseFormat']),
   pricing: {},
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 74091
   },
@@ -468,6 +532,10 @@ export const replicateModels: ModelInfo[] = [{
       output: 15,
       cached: 0.3
     }
+  },
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
   },
   metrics: {
     tokensPerSecond: 54,
@@ -501,6 +569,10 @@ export const replicateModels: ModelInfo[] = [{
       cached: 0.3
     }
   },
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     tokensPerSecond: 53.6,
     timeToFirstToken: 15.86,
@@ -526,6 +598,10 @@ export const replicateModels: ModelInfo[] = [{
   capabilities: new Set(['chat', 'vision', 'reasoning', 'streaming']),
   supportedParameters: new Set(['maxTokens', 'reason']),
   pricing: {},
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     tokensPerSecond: 49.36,
     timeToFirstToken: 10.65,
@@ -550,6 +626,10 @@ export const replicateModels: ModelInfo[] = [{
   capabilities: new Set(['vision', 'image']),
   supportedParameters: new Set(['imageStyle']),
   pricing: {},
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 27593
   },
@@ -572,6 +652,10 @@ export const replicateModels: ModelInfo[] = [{
   tokenizer: 'Other',
   capabilities: new Set(['audio']),
   pricing: {},
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 33230
   },
@@ -594,6 +678,10 @@ export const replicateModels: ModelInfo[] = [{
   tokenizer: 'Other',
   capabilities: new Set(['vision']),
   pricing: {},
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 2749
   },
@@ -616,6 +704,10 @@ export const replicateModels: ModelInfo[] = [{
   tokenizer: 'Other',
   capabilities: new Set(['embedding']),
   pricing: {},
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 96
   },
@@ -640,6 +732,10 @@ export const replicateModels: ModelInfo[] = [{
   supportedParameters: new Set(['seed', 'imageFormat']),
   pricing: {
     perRequest: 0.04
+  },
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
   },
   metrics: {
     averageRequestDuration: 3815
@@ -679,6 +775,10 @@ export const replicateModels: ModelInfo[] = [{
     },
     perRequest: 0.06
   },
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 8141
   },
@@ -701,6 +801,10 @@ export const replicateModels: ModelInfo[] = [{
   capabilities: new Set(['image', 'vision']),
   supportedParameters: new Set(['seed', 'imageFormat']),
   pricing: {},
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 5212
   },
@@ -739,6 +843,10 @@ export const replicateModels: ModelInfo[] = [{
       ]
     }
   },
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 22602
   },
@@ -761,6 +869,10 @@ export const replicateModels: ModelInfo[] = [{
   capabilities: new Set(['image', 'vision']),
   supportedParameters: new Set(['seed', 'imageMultiple', 'imageFormat']),
   pricing: {},
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 5598
   },
@@ -797,6 +909,10 @@ export const replicateModels: ModelInfo[] = [{
         }
       ]
     }
+  },
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
   },
   metrics: {
     averageRequestDuration: 6619
@@ -836,6 +952,10 @@ export const replicateModels: ModelInfo[] = [{
     },
     perRequest: 0.055
   },
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 16036
   },
@@ -873,6 +993,10 @@ export const replicateModels: ModelInfo[] = [{
       ]
     },
     perRequest: 0.01
+  },
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
   },
   metrics: {
     averageRequestDuration: 10601
@@ -912,6 +1036,10 @@ export const replicateModels: ModelInfo[] = [{
     },
     perRequest: 0.055
   },
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 25574
   },
@@ -950,6 +1078,10 @@ export const replicateModels: ModelInfo[] = [{
     },
     perRequest: 0.01
   },
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 1800
   },
@@ -976,6 +1108,10 @@ export const replicateModels: ModelInfo[] = [{
     image: {
       output: []
     }
+  },
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
   },
   metrics: {
     averageRequestDuration: 2836
@@ -1015,6 +1151,10 @@ export const replicateModels: ModelInfo[] = [{
       ]
     }
   },
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 9555
   },
@@ -1051,6 +1191,10 @@ export const replicateModels: ModelInfo[] = [{
         }
       ]
     }
+  },
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
   },
   metrics: {
     averageRequestDuration: 8224
@@ -1089,6 +1233,10 @@ export const replicateModels: ModelInfo[] = [{
       ]
     },
     perRequest: 0.02
+  },
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
   },
   metrics: {
     averageRequestDuration: 6110
@@ -1129,6 +1277,10 @@ export const replicateModels: ModelInfo[] = [{
     },
     perRequest: 0.05
   },
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 4930
   },
@@ -1166,6 +1318,10 @@ export const replicateModels: ModelInfo[] = [{
       ]
     },
     perRequest: 0.055
+  },
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
   },
   metrics: {
     averageRequestDuration: 4400
@@ -1205,6 +1361,10 @@ export const replicateModels: ModelInfo[] = [{
     },
     perRequest: 0.055
   },
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 14093
   },
@@ -1242,6 +1402,10 @@ export const replicateModels: ModelInfo[] = [{
       ]
     }
   },
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 15461
   },
@@ -1266,6 +1430,10 @@ export const replicateModels: ModelInfo[] = [{
     image: {
       output: []
     }
+  },
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
   },
   metrics: {
     averageRequestDuration: 680372
@@ -1304,6 +1472,10 @@ export const replicateModels: ModelInfo[] = [{
     },
     perRequest: 0.01
   },
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 7530
   },
@@ -1326,6 +1498,10 @@ export const replicateModels: ModelInfo[] = [{
   capabilities: new Set(['vision', 'image']),
   supportedParameters: new Set(['seed', 'imageMultiple', 'imageFormat']),
   pricing: {},
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 1418
   },
@@ -1364,6 +1540,10 @@ export const replicateModels: ModelInfo[] = [{
     },
     perRequest: 0.003
   },
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 840
   },
@@ -1401,6 +1581,10 @@ export const replicateModels: ModelInfo[] = [{
     },
     perRequest: 0.004
   },
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 6623
   },
@@ -1423,6 +1607,10 @@ export const replicateModels: ModelInfo[] = [{
   capabilities: new Set(['vision', 'image']),
   supportedParameters: new Set(['seed']),
   pricing: {},
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 7383
   },
@@ -1460,6 +1648,10 @@ export const replicateModels: ModelInfo[] = [{
       ]
     }
   },
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 15468
   },
@@ -1483,6 +1675,10 @@ export const replicateModels: ModelInfo[] = [{
   capabilities: new Set(['image']),
   supportedParameters: new Set(['seed']),
   pricing: {},
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 9540
   },
@@ -1520,6 +1716,10 @@ export const replicateModels: ModelInfo[] = [{
       ]
     }
   },
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 11397
   },
@@ -1542,6 +1742,10 @@ export const replicateModels: ModelInfo[] = [{
   capabilities: new Set(['image']),
   supportedParameters: new Set(['seed']),
   pricing: {},
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 8747
   },
@@ -1563,6 +1767,10 @@ export const replicateModels: ModelInfo[] = [{
   tokenizer: 'Other',
   capabilities: new Set(['image']),
   pricing: {},
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 5928
   },
@@ -1587,6 +1795,10 @@ export const replicateModels: ModelInfo[] = [{
   pricing: {
     perRequest: 0.05
   },
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 83017
   },
@@ -1610,6 +1822,10 @@ export const replicateModels: ModelInfo[] = [{
   tokenizer: 'Other',
   capabilities: new Set(['vision', 'json']),
   pricing: {},
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 8315
   },
@@ -1649,6 +1865,10 @@ export const replicateModels: ModelInfo[] = [{
     },
     perRequest: 0.06
   },
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 40000
   },
@@ -1672,6 +1892,10 @@ export const replicateModels: ModelInfo[] = [{
   capabilities: new Set(['vision', 'image']),
   supportedParameters: new Set(['seed', 'imageMultiple', 'imageFormat']),
   pricing: {},
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 7500
   },
@@ -1710,6 +1934,10 @@ export const replicateModels: ModelInfo[] = [{
       ]
     }
   },
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 953
   },
@@ -1733,6 +1961,10 @@ export const replicateModels: ModelInfo[] = [{
   capabilities: new Set(['vision', 'image']),
   supportedParameters: new Set(['seed']),
   pricing: {},
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 13100
   },
@@ -1774,6 +2006,10 @@ export const replicateModels: ModelInfo[] = [{
         }
       ]
     }
+  },
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
   },
   metrics: {
     averageRequestDuration: 5676
@@ -1817,6 +2053,10 @@ export const replicateModels: ModelInfo[] = [{
       ]
     }
   },
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 14365
   },
@@ -1843,6 +2083,10 @@ export const replicateModels: ModelInfo[] = [{
       output: []
     }
   },
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     tokensPerSecond: 14.75,
     averageRequestDuration: 70604
@@ -1866,6 +2110,10 @@ export const replicateModels: ModelInfo[] = [{
   tokenizer: 'Other',
   capabilities: new Set(['embedding']),
   pricing: {},
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {},
   metadata: {
     owner: "center-for-curriculum-redesign",
@@ -1889,6 +2137,10 @@ export const replicateModels: ModelInfo[] = [{
     audio: {
       perSecond: 0.000575
     }
+  },
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
   },
   metrics: {
     averageRequestDuration: 5844
@@ -1914,6 +2166,10 @@ export const replicateModels: ModelInfo[] = [{
   supportedParameters: new Set(['imageBackground']),
   pricing: {
     perRequest: 0.0001
+  },
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
   },
   metrics: {
     averageRequestDuration: 438
@@ -1943,6 +2199,10 @@ export const replicateModels: ModelInfo[] = [{
     },
     perRequest: 0.0025
   },
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 4592
   },
@@ -1964,6 +2224,10 @@ export const replicateModels: ModelInfo[] = [{
   tier: 'experimental',
   capabilities: new Set(['hearing']),
   pricing: {},
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 12993
   },
@@ -1985,6 +2249,10 @@ export const replicateModels: ModelInfo[] = [{
   capabilities: new Set(['vision', 'chat']),
   pricing: {
     perRequest: 0.0073
+  },
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
   },
   metrics: {
     averageRequestDuration: 12770
@@ -2024,6 +2292,10 @@ export const replicateModels: ModelInfo[] = [{
     },
     perRequest: 0.0028
   },
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 5007
   },
@@ -2061,6 +2333,10 @@ export const replicateModels: ModelInfo[] = [{
       ]
     }
   },
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 5538
   },
@@ -2084,6 +2360,10 @@ export const replicateModels: ModelInfo[] = [{
   capabilities: new Set(['vision', 'chat']),
   pricing: {
     perRequest: 0.012
+  },
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
   },
   metrics: {
     averageRequestDuration: 9930
@@ -2122,6 +2402,10 @@ export const replicateModels: ModelInfo[] = [{
       ]
     }
   },
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 6080
   },
@@ -2144,6 +2428,10 @@ export const replicateModels: ModelInfo[] = [{
   capabilities: new Set(['audio']),
   supportedParameters: new Set(['speechInstructions']),
   pricing: {},
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 16375
   },
@@ -2181,6 +2469,10 @@ export const replicateModels: ModelInfo[] = [{
       ]
     }
   },
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 12132
   },
@@ -2203,6 +2495,10 @@ export const replicateModels: ModelInfo[] = [{
   tokenizer: 'Other',
   capabilities: new Set(['vision', 'image']),
   pricing: {},
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 13951
   },
@@ -2228,6 +2524,10 @@ export const replicateModels: ModelInfo[] = [{
     image: {
       output: []
     }
+  },
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
   },
   metrics: {
     averageRequestDuration: 5104
@@ -2255,6 +2555,10 @@ export const replicateModels: ModelInfo[] = [{
     image: {
       output: []
     }
+  },
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
   },
   metrics: {
     averageRequestDuration: 18567
@@ -2293,6 +2597,10 @@ export const replicateModels: ModelInfo[] = [{
         }
       ]
     }
+  },
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
   },
   metrics: {
     averageRequestDuration: 23541
@@ -2333,6 +2641,10 @@ export const replicateModels: ModelInfo[] = [{
     },
     perRequest: 0.05
   },
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 22209
   },
@@ -2360,6 +2672,10 @@ export const replicateModels: ModelInfo[] = [{
       perSecond: 0.000575
     }
   },
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 7300
   },
@@ -2386,6 +2702,10 @@ export const replicateModels: ModelInfo[] = [{
       output: []
     },
     perRequest: 0.00035
+  },
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
   },
   metrics: {
     averageRequestDuration: 1553
@@ -2423,6 +2743,10 @@ export const replicateModels: ModelInfo[] = [{
       ]
     }
   },
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 6240
   },
@@ -2446,6 +2770,10 @@ export const replicateModels: ModelInfo[] = [{
     image: {
       output: []
     }
+  },
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
   },
   metrics: {
     averageRequestDuration: 114797
@@ -2484,6 +2812,10 @@ export const replicateModels: ModelInfo[] = [{
         }
       ]
     }
+  },
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
   },
   metrics: {
     averageRequestDuration: 1800
@@ -2524,6 +2856,10 @@ export const replicateModels: ModelInfo[] = [{
     },
     perRequest: 0.004
   },
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 6152
   },
@@ -2550,6 +2886,10 @@ export const replicateModels: ModelInfo[] = [{
       output: []
     }
   },
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 8000
   },
@@ -2573,6 +2913,10 @@ export const replicateModels: ModelInfo[] = [{
   capabilities: new Set(['chat', 'json']),
   pricing: {
     perRequest: 0.0001
+  },
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
   },
   metrics: {
     averageRequestDuration: 40
@@ -2598,6 +2942,10 @@ export const replicateModels: ModelInfo[] = [{
   capabilities: new Set(['vision', 'chat', 'streaming']),
   supportedParameters: new Set(['maxTokens']),
   pricing: {},
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     tokensPerSecond: 22,
     averageRequestDuration: 9510
@@ -2625,6 +2973,10 @@ export const replicateModels: ModelInfo[] = [{
       output: []
     }
   },
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 1045
   },
@@ -2647,6 +2999,10 @@ export const replicateModels: ModelInfo[] = [{
   capabilities: new Set(['vision']),
   pricing: {
     perRequest: 0.002
+  },
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
   },
   metrics: {
     averageRequestDuration: 1822
@@ -2671,6 +3027,10 @@ export const replicateModels: ModelInfo[] = [{
   capabilities: new Set(['embedding', 'imageEmbedding', 'crossModalEmbedding', 'vision', 'hearing']),
   pricing: {
     perRequest: 0.0003
+  },
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
   },
   metrics: {
     averageRequestDuration: 552
@@ -2697,6 +3057,10 @@ export const replicateModels: ModelInfo[] = [{
   supportedParameters: new Set(['temperature', 'topP', 'maxTokens']),
   pricing: {
     perRequest: 0.0123
+  },
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
   },
   metrics: {
     tokensPerSecond: 8,
@@ -2727,6 +3091,10 @@ export const replicateModels: ModelInfo[] = [{
     audio: {
       perSecond: 0.00055
     }
+  },
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
   },
   metrics: {
     averageRequestDuration: 2700
@@ -2767,6 +3135,10 @@ export const replicateModels: ModelInfo[] = [{
     },
     perRequest: 0.003
   },
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 5446
   },
@@ -2788,6 +3160,10 @@ export const replicateModels: ModelInfo[] = [{
   tier: 'flagship',
   capabilities: new Set(['chat']),
   pricing: {},
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metadata: {
     owner: "datacte",
     description: "ProteusV0.3: The Anime Update",
@@ -2813,6 +3189,10 @@ export const replicateModels: ModelInfo[] = [{
     },
     perRequest: 0.01
   },
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 11737,
     accuracyScore: 0.95
@@ -2835,6 +3215,10 @@ export const replicateModels: ModelInfo[] = [{
   tokenizer: 'Other',
   capabilities: new Set(['vision']),
   pricing: {},
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 5454
   },
@@ -2872,6 +3256,10 @@ export const replicateModels: ModelInfo[] = [{
     },
     perRequest: 0.0035
   },
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 5921
   },
@@ -2894,6 +3282,10 @@ export const replicateModels: ModelInfo[] = [{
   capabilities: new Set(['vision', 'image']),
   supportedParameters: new Set(['seed']),
   pricing: {},
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 23593
   },
@@ -2932,6 +3324,10 @@ export const replicateModels: ModelInfo[] = [{
     },
     perRequest: 0.0345
   },
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 60000
   },
@@ -2968,6 +3364,10 @@ export const replicateModels: ModelInfo[] = [{
         }
       ]
     }
+  },
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
   },
   metrics: {
     averageRequestDuration: 3454
@@ -3007,6 +3407,10 @@ export const replicateModels: ModelInfo[] = [{
       ]
     }
   },
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 14568
   },
@@ -3044,6 +3448,10 @@ export const replicateModels: ModelInfo[] = [{
       ]
     }
   },
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 20411
   },
@@ -3066,6 +3474,10 @@ export const replicateModels: ModelInfo[] = [{
   tokenizer: 'Other',
   capabilities: new Set(['audio']),
   pricing: {},
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 12236
   },
@@ -3102,6 +3514,10 @@ export const replicateModels: ModelInfo[] = [{
         }
       ]
     }
+  },
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
   },
   metrics: {
     averageRequestDuration: 59000
@@ -3142,6 +3558,10 @@ export const replicateModels: ModelInfo[] = [{
     },
     perRequest: 0.01
   },
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 6215
   },
@@ -3180,6 +3600,10 @@ export const replicateModels: ModelInfo[] = [{
     },
     perRequest: 0.02
   },
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 8248
   },
@@ -3202,6 +3626,10 @@ export const replicateModels: ModelInfo[] = [{
   capabilities: new Set(['image', 'vision']),
   supportedParameters: new Set(['seed', 'imageFormat']),
   pricing: {},
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 8592
   },
@@ -3239,6 +3667,10 @@ export const replicateModels: ModelInfo[] = [{
       ]
     },
     perRequest: 0.05
+  },
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
   },
   metrics: {
     averageRequestDuration: 9521
@@ -3278,6 +3710,10 @@ export const replicateModels: ModelInfo[] = [{
     },
     perRequest: 0.01
   },
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 6415
   },
@@ -3315,6 +3751,10 @@ export const replicateModels: ModelInfo[] = [{
       ]
     }
   },
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 5864
   },
@@ -3337,6 +3777,10 @@ export const replicateModels: ModelInfo[] = [{
   capabilities: new Set(['vision', 'image', 'streaming']),
   supportedParameters: new Set(['seed', 'imageMultiple']),
   pricing: {},
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 1690
   },
@@ -3375,6 +3819,10 @@ export const replicateModels: ModelInfo[] = [{
     },
     perRequest: 0.002
   },
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 1441
   },
@@ -3397,6 +3845,10 @@ export const replicateModels: ModelInfo[] = [{
   tokenizer: 'GPT',
   capabilities: new Set(['vision']),
   pricing: {},
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 23039
   },
@@ -3434,6 +3886,10 @@ export const replicateModels: ModelInfo[] = [{
       ]
     }
   },
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 37038
   },
@@ -3470,6 +3926,10 @@ export const replicateModels: ModelInfo[] = [{
       ]
     },
     perRequest: 0.005
+  },
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
   },
   metrics: {
     averageRequestDuration: 6523
@@ -3510,6 +3970,10 @@ export const replicateModels: ModelInfo[] = [{
     },
     perRequest: 0.005
   },
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 4834
   },
@@ -3549,6 +4013,10 @@ export const replicateModels: ModelInfo[] = [{
     },
     perRequest: 0.00035
   },
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 846
   },
@@ -3574,6 +4042,10 @@ export const replicateModels: ModelInfo[] = [{
   supportedParameters: new Set(['maxTokens', 'temperature', 'topP', 'stop', 'seed']),
   pricing: {
     perRequest: 0.000235
+  },
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
   },
   metrics: {
     timeToFirstToken: 408,
@@ -3614,6 +4086,10 @@ export const replicateModels: ModelInfo[] = [{
     },
     perRequest: 0.01
   },
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 15177
   },
@@ -3650,6 +4126,10 @@ export const replicateModels: ModelInfo[] = [{
         }
       ]
     }
+  },
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
   },
   metrics: {
     averageRequestDuration: 16949
@@ -3689,6 +4169,10 @@ export const replicateModels: ModelInfo[] = [{
       ]
     }
   },
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 4630
   },
@@ -3711,6 +4195,10 @@ export const replicateModels: ModelInfo[] = [{
   tokenizer: 'GPT',
   capabilities: new Set(['chat']),
   pricing: {},
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 12642
   },
@@ -3748,6 +4236,10 @@ export const replicateModels: ModelInfo[] = [{
     },
     perRequest: 0.02
   },
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 21937
   },
@@ -3772,6 +4264,10 @@ export const replicateModels: ModelInfo[] = [{
   capabilities: new Set(['chat', 'vision', 'reasoning', 'streaming']),
   supportedParameters: new Set(['maxTokens', 'temperature', 'topP', 'reason']),
   pricing: {},
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     tokensPerSecond: 48.7,
     averageRequestDuration: 10651
@@ -3796,6 +4292,10 @@ export const replicateModels: ModelInfo[] = [{
   capabilities: new Set(['chat', 'vision', 'hearing', 'reasoning', 'streaming']),
   supportedParameters: new Set(['maxTokens', 'temperature', 'topP', 'reason', 'imageMultiple']),
   pricing: {},
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     tokensPerSecond: 19.35,
     averageRequestDuration: 12364
@@ -3818,6 +4318,10 @@ export const replicateModels: ModelInfo[] = [{
   capabilities: new Set(['image']),
   supportedParameters: new Set(['imageFormat']),
   pricing: {},
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 4569
   },
@@ -3840,6 +4344,10 @@ export const replicateModels: ModelInfo[] = [{
   capabilities: new Set(['image']),
   supportedParameters: new Set(['imageFormat']),
   pricing: {},
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 3184
   },
@@ -3862,6 +4370,10 @@ export const replicateModels: ModelInfo[] = [{
   capabilities: new Set(['image']),
   supportedParameters: new Set(['imageFormat']),
   pricing: {},
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 4159
   },
@@ -3900,6 +4412,10 @@ export const replicateModels: ModelInfo[] = [{
     },
     perRequest: 0.004
   },
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 2905
   },
@@ -3922,6 +4438,10 @@ export const replicateModels: ModelInfo[] = [{
   capabilities: new Set(['image']),
   supportedParameters: new Set(['imageFormat']),
   pricing: {},
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 8921
   },
@@ -3943,6 +4463,10 @@ export const replicateModels: ModelInfo[] = [{
   capabilities: new Set(['audio']),
   supportedParameters: new Set(['seed']),
   pricing: {},
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 26168
   },
@@ -3981,6 +4505,10 @@ export const replicateModels: ModelInfo[] = [{
     },
     perRequest: 0.01
   },
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 10476
   },
@@ -4002,6 +4530,10 @@ export const replicateModels: ModelInfo[] = [{
   tokenizer: 'Other',
   capabilities: new Set(['vision', 'image']),
   pricing: {},
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 6950
   },
@@ -4038,6 +4570,10 @@ export const replicateModels: ModelInfo[] = [{
       ]
     },
     perRequest: 0.018
+  },
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
   },
   metrics: {
     averageRequestDuration: 31415
@@ -4076,6 +4612,10 @@ export const replicateModels: ModelInfo[] = [{
       ]
     }
   },
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 35000
   },
@@ -4098,6 +4638,10 @@ export const replicateModels: ModelInfo[] = [{
   tokenizer: 'Other',
   capabilities: new Set(['embedding']),
   pricing: {},
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     tokensPerSecond: 564,
     averageRequestDuration: 12
@@ -4126,6 +4670,10 @@ export const replicateModels: ModelInfo[] = [{
       output: []
     }
   },
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 14490
   },
@@ -4148,6 +4696,10 @@ export const replicateModels: ModelInfo[] = [{
   capabilities: new Set(['image']),
   supportedParameters: new Set(['seed', 'imageStyle', 'imageBackground']),
   pricing: {},
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 19650
   },
@@ -4186,6 +4738,10 @@ export const replicateModels: ModelInfo[] = [{
     },
     perRequest: 0.04
   },
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 12370
   },
@@ -4223,6 +4779,10 @@ export const replicateModels: ModelInfo[] = [{
       ]
     }
   },
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 10457
   },
@@ -4245,6 +4805,10 @@ export const replicateModels: ModelInfo[] = [{
   capabilities: new Set(['image']),
   supportedParameters: new Set(['seed', 'imageStyle']),
   pricing: {},
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 6117
   },
@@ -4267,6 +4831,10 @@ export const replicateModels: ModelInfo[] = [{
   capabilities: new Set(['image', 'vision']),
   supportedParameters: new Set(['seed']),
   pricing: {},
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 8326
   },
@@ -4289,6 +4857,10 @@ export const replicateModels: ModelInfo[] = [{
   capabilities: new Set(['image']),
   supportedParameters: new Set(['seed', 'imageStyle']),
   pricing: {},
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 10283
   },
@@ -4327,6 +4899,10 @@ export const replicateModels: ModelInfo[] = [{
     },
     perRequest: 0.04
   },
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 6140
   },
@@ -4350,6 +4926,10 @@ export const replicateModels: ModelInfo[] = [{
   capabilities: new Set(['vision']),
   pricing: {
     perRequest: 0.003
+  },
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
   },
   metrics: {
     tokensPerSecond: 5,
@@ -4377,6 +4957,10 @@ export const replicateModels: ModelInfo[] = [{
   capabilities: new Set(['audio']),
   pricing: {
     perRequest: 0.002
+  },
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
   },
   metrics: {
     averageRequestDuration: 1418
@@ -4417,6 +5001,10 @@ export const replicateModels: ModelInfo[] = [{
     },
     perRequest: 0.01
   },
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 20510
   },
@@ -4453,6 +5041,10 @@ export const replicateModels: ModelInfo[] = [{
       ]
     }
   },
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 1747
   },
@@ -4475,6 +5067,10 @@ export const replicateModels: ModelInfo[] = [{
   tokenizer: 'Other',
   capabilities: new Set(['vision', 'image']),
   pricing: {},
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 1000
   },
@@ -4499,6 +5095,10 @@ export const replicateModels: ModelInfo[] = [{
   capabilities: new Set(['vision', 'chat']),
   supportedParameters: new Set(['maxTokens', 'temperature', 'topP', 'seed']),
   pricing: {},
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     tokensPerSecond: 8.7,
     averageRequestDuration: 11270
@@ -4522,6 +5122,10 @@ export const replicateModels: ModelInfo[] = [{
   capabilities: new Set(['vision', 'chat']),
   supportedParameters: new Set(['maxTokens', 'temperature', 'topP', 'seed']),
   pricing: {},
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     tokensPerSecond: 15,
     timeToFirstToken: 500,
@@ -4550,6 +5154,10 @@ export const replicateModels: ModelInfo[] = [{
       output: []
     }
   },
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 9670
   },
@@ -4573,6 +5181,10 @@ export const replicateModels: ModelInfo[] = [{
   pricing: {
     perRequest: 0.002
   },
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 3487
   },
@@ -4595,6 +5207,10 @@ export const replicateModels: ModelInfo[] = [{
   tokenizer: 'Other',
   capabilities: new Set(['chat']),
   pricing: {},
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 96
   },
@@ -4616,6 +5232,10 @@ export const replicateModels: ModelInfo[] = [{
   capabilities: new Set(['image']),
   supportedParameters: new Set(['imageStyle', 'imageMultiple']),
   pricing: {},
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 5974
   },
@@ -4638,6 +5258,10 @@ export const replicateModels: ModelInfo[] = [{
   capabilities: new Set(['audio']),
   supportedParameters: new Set(['seed']),
   pricing: {},
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 45837
   },
@@ -4662,6 +5286,10 @@ export const replicateModels: ModelInfo[] = [{
   capabilities: new Set(['vision', 'chat']),
   supportedParameters: new Set(['maxTokens']),
   pricing: {},
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {},
   metadata: {
     owner: "lucataco",
@@ -4696,6 +5324,10 @@ export const replicateModels: ModelInfo[] = [{
         }
       ]
     }
+  },
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
   },
   metrics: {
     averageRequestDuration: 1884
@@ -4734,6 +5366,10 @@ export const replicateModels: ModelInfo[] = [{
       ]
     }
   },
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 14792
   },
@@ -4755,6 +5391,10 @@ export const replicateModels: ModelInfo[] = [{
   tier: 'experimental',
   capabilities: new Set(['audio']),
   pricing: {},
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 5993
   },
@@ -4777,6 +5417,10 @@ export const replicateModels: ModelInfo[] = [{
   tokenizer: 'DeepSeek',
   capabilities: new Set(['vision']),
   pricing: {},
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 5817
   },
@@ -4814,6 +5458,10 @@ export const replicateModels: ModelInfo[] = [{
         }
       ]
     }
+  },
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
   },
   metrics: {
     averageRequestDuration: 91090
@@ -4853,6 +5501,10 @@ export const replicateModels: ModelInfo[] = [{
       ]
     }
   },
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 3800
   },
@@ -4876,6 +5528,10 @@ export const replicateModels: ModelInfo[] = [{
   capabilities: new Set(['vision', 'chat', 'image']),
   pricing: {
     perRequest: 0.0002
+  },
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
   },
   metrics: {
     averageRequestDuration: 818
@@ -4902,6 +5558,10 @@ export const replicateModels: ModelInfo[] = [{
   supportedParameters: new Set(['maxTokens']),
   pricing: {
     perRequest: 0.0013
+  },
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
   },
   metrics: {
     tokensPerSecond: 30,
@@ -4930,6 +5590,10 @@ export const replicateModels: ModelInfo[] = [{
   capabilities: new Set(['chat', 'reasoning']),
   supportedParameters: new Set(['maxTokens', 'temperature', 'topP', 'reason']),
   pricing: {},
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 7500
   },
@@ -4966,6 +5630,10 @@ export const replicateModels: ModelInfo[] = [{
         }
       ]
     }
+  },
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
   },
   metrics: {
     averageRequestDuration: 13074
@@ -5005,6 +5673,10 @@ export const replicateModels: ModelInfo[] = [{
       ]
     }
   },
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 16225
   },
@@ -5043,6 +5715,10 @@ export const replicateModels: ModelInfo[] = [{
       ]
     }
   },
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 19362
   },
@@ -5065,6 +5741,10 @@ export const replicateModels: ModelInfo[] = [{
   tokenizer: 'Llama3',
   capabilities: new Set(['vision', 'streaming']),
   pricing: {},
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 7222
   },
@@ -5088,6 +5768,10 @@ export const replicateModels: ModelInfo[] = [{
   capabilities: new Set(['audio']),
   supportedParameters: new Set(['temperature', 'topP']),
   pricing: {},
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 14638
   },
@@ -5125,6 +5809,10 @@ export const replicateModels: ModelInfo[] = [{
       ]
     }
   },
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 3444
   },
@@ -5149,6 +5837,10 @@ export const replicateModels: ModelInfo[] = [{
   capabilities: new Set(['vision', 'streaming']),
   pricing: {
     perRequest: 0.0002
+  },
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
   },
   metrics: {
     tokensPerSecond: 50,
@@ -5175,6 +5867,10 @@ export const replicateModels: ModelInfo[] = [{
   tokenizer: 'Other',
   capabilities: new Set(['embedding']),
   pricing: {},
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 904
   },
@@ -5199,6 +5895,10 @@ export const replicateModels: ModelInfo[] = [{
   capabilities: new Set(['vision', 'chat', 'streaming']),
   supportedParameters: new Set(['maxTokens', 'temperature', 'topP']),
   pricing: {},
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     tokensPerSecond: 41.75,
     averageRequestDuration: 5940
@@ -5224,6 +5924,10 @@ export const replicateModels: ModelInfo[] = [{
   capabilities: new Set(['vision', 'chat', 'streaming']),
   supportedParameters: new Set(['maxTokens', 'temperature', 'topP']),
   pricing: {},
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 11596
   },
@@ -5262,6 +5966,10 @@ export const replicateModels: ModelInfo[] = [{
     },
     perRequest: 0.05
   },
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 93168
   },
@@ -5285,6 +5993,10 @@ export const replicateModels: ModelInfo[] = [{
   capabilities: new Set(['image']),
   supportedParameters: new Set(['seed', 'imageMultiple']),
   pricing: {},
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 14356
   },
@@ -5313,6 +6025,10 @@ export const replicateModels: ModelInfo[] = [{
       perSecond: 0.0006
     },
     perRequest: 0.0055
+  },
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
   },
   metrics: {
     averageRequestDuration: 9570
@@ -5352,6 +6068,10 @@ export const replicateModels: ModelInfo[] = [{
       ]
     }
   },
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 13317
   },
@@ -5374,6 +6094,10 @@ export const replicateModels: ModelInfo[] = [{
   capabilities: new Set(['audio']),
   supportedParameters: new Set(['temperature']),
   pricing: {},
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 5920
   },
@@ -5398,6 +6122,10 @@ export const replicateModels: ModelInfo[] = [{
   capabilities: new Set(['vision', 'chat']),
   pricing: {
     perRequest: 0.002
+  },
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
   },
   metrics: {
     averageRequestDuration: 3298
@@ -5427,6 +6155,10 @@ export const replicateModels: ModelInfo[] = [{
       output: []
     }
   },
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     tokensPerSecond: 16,
     averageRequestDuration: 6245
@@ -5450,6 +6182,10 @@ export const replicateModels: ModelInfo[] = [{
   tokenizer: 'Qwen',
   capabilities: new Set(['chat', 'vision', 'hearing', 'audio', 'streaming']),
   pricing: {},
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {},
   metadata: {
     owner: "lucataco",
@@ -5486,6 +6222,10 @@ export const replicateModels: ModelInfo[] = [{
       ]
     }
   },
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 3260
   },
@@ -5509,6 +6249,10 @@ export const replicateModels: ModelInfo[] = [{
   tokenizer: 'Other',
   capabilities: new Set(['vision']),
   pricing: {},
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 1200
   },
@@ -5533,6 +6277,10 @@ export const replicateModels: ModelInfo[] = [{
   capabilities: new Set(['vision']),
   supportedParameters: new Set(['maxTokens']),
   pricing: {},
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     tokensPerSecond: 80,
     timeToFirstToken: 500,
@@ -5558,6 +6306,10 @@ export const replicateModels: ModelInfo[] = [{
   tokenizer: 'Other',
   capabilities: new Set(['embedding']),
   pricing: {},
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 1905
   },
@@ -5595,6 +6347,10 @@ export const replicateModels: ModelInfo[] = [{
         }
       ]
     }
+  },
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
   },
   metrics: {
     averageRequestDuration: 1407
@@ -5634,6 +6390,10 @@ export const replicateModels: ModelInfo[] = [{
     },
     perRequest: 0.003
   },
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 5447
   },
@@ -5656,6 +6416,10 @@ export const replicateModels: ModelInfo[] = [{
   tokenizer: 'Other',
   capabilities: new Set(['audio']),
   pricing: {},
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 2505
   },
@@ -5695,6 +6459,10 @@ export const replicateModels: ModelInfo[] = [{
     },
     perRequest: 0.04
   },
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 11298
   },
@@ -5717,6 +6485,10 @@ export const replicateModels: ModelInfo[] = [{
   capabilities: new Set(['image', 'vision', 'streaming']),
   supportedParameters: new Set(['seed']),
   pricing: {},
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 7000
   },
@@ -5739,6 +6511,10 @@ export const replicateModels: ModelInfo[] = [{
   capabilities: new Set(['hearing']),
   supportedParameters: new Set(['responseFormat']),
   pricing: {},
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 5378
   },
@@ -5761,6 +6537,10 @@ export const replicateModels: ModelInfo[] = [{
   tokenizer: 'Other',
   capabilities: new Set(['embedding']),
   pricing: {},
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 353
   },
@@ -5798,6 +6578,10 @@ export const replicateModels: ModelInfo[] = [{
       ]
     }
   },
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 1912
   },
@@ -5821,6 +6605,10 @@ export const replicateModels: ModelInfo[] = [{
   capabilities: new Set(['audio', 'hearing']),
   supportedParameters: new Set(['temperature', 'topP', 'seed', 'responseFormat']),
   pricing: {},
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 66463
   },
@@ -5848,6 +6636,10 @@ export const replicateModels: ModelInfo[] = [{
       output: []
     }
   },
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 21175
   },
@@ -5871,6 +6663,10 @@ export const replicateModels: ModelInfo[] = [{
   capabilities: new Set(['vision']),
   pricing: {
     perRequest: 0.001
+  },
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
   },
   metrics: {
     averageRequestDuration: 1155
@@ -5909,6 +6705,10 @@ export const replicateModels: ModelInfo[] = [{
       ]
     }
   },
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 23172
   },
@@ -5932,6 +6732,10 @@ export const replicateModels: ModelInfo[] = [{
   capabilities: new Set(['image', 'vision']),
   supportedParameters: new Set(['imageMultiple']),
   pricing: {},
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 30527
   },
@@ -5953,6 +6757,10 @@ export const replicateModels: ModelInfo[] = [{
   tokenizer: 'Other',
   capabilities: new Set(['audio', 'hearing']),
   pricing: {},
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 44352
   },
@@ -5975,6 +6783,10 @@ export const replicateModels: ModelInfo[] = [{
   capabilities: new Set(['audio']),
   supportedParameters: new Set(['speechInstructions', 'responseFormat']),
   pricing: {},
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 28254
   },
@@ -5997,6 +6809,10 @@ export const replicateModels: ModelInfo[] = [{
   capabilities: new Set(['audio']),
   supportedParameters: new Set(['responseFormat']),
   pricing: {},
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     tokensPerSecond: 0.419429060537981,
     timeToFirstToken: 9.552239,
@@ -6021,6 +6837,10 @@ export const replicateModels: ModelInfo[] = [{
   capabilities: new Set(['audio']),
   supportedParameters: new Set(['responseFormat']),
   pricing: {},
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     tokensPerSecond: 0.4225,
     timeToFirstToken: 9.73,
@@ -6047,6 +6867,10 @@ export const replicateModels: ModelInfo[] = [{
     audio: {
       perSecond: 0.00057
     }
+  },
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
   },
   metrics: {
     averageRequestDuration: 34116
@@ -6086,6 +6910,10 @@ export const replicateModels: ModelInfo[] = [{
     },
     perRequest: 0.004
   },
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 6985
   },
@@ -6123,6 +6951,10 @@ export const replicateModels: ModelInfo[] = [{
       ]
     }
   },
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 2492
   },
@@ -6145,6 +6977,10 @@ export const replicateModels: ModelInfo[] = [{
   tokenizer: 'Other',
   capabilities: new Set(['embedding']),
   pricing: {},
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 344
   },
@@ -6167,6 +7003,10 @@ export const replicateModels: ModelInfo[] = [{
   tokenizer: 'Other',
   capabilities: new Set(['embedding']),
   pricing: {},
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 342
   },
@@ -6191,6 +7031,10 @@ export const replicateModels: ModelInfo[] = [{
       perSecond: 0.000725
     }
   },
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {},
   metadata: {
     owner: "nicknaskida",
@@ -6211,6 +7055,10 @@ export const replicateModels: ModelInfo[] = [{
   tokenizer: 'Other',
   capabilities: new Set(['vision', 'image']),
   pricing: {},
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 1007694
   },
@@ -6249,6 +7097,10 @@ export const replicateModels: ModelInfo[] = [{
     },
     perRequest: 0.002
   },
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 2565
   },
@@ -6271,6 +7123,10 @@ export const replicateModels: ModelInfo[] = [{
   tokenizer: 'Other',
   capabilities: new Set(['vision']),
   pricing: {},
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 2636
   },
@@ -6296,6 +7152,10 @@ export const replicateModels: ModelInfo[] = [{
     audio: {
       perSecond: 0.000575
     }
+  },
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
   },
   metrics: {
     averageRequestDuration: 1426
@@ -6336,6 +7196,10 @@ export const replicateModels: ModelInfo[] = [{
     },
     perRequest: 0.003
   },
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 1206
   },
@@ -6359,6 +7223,10 @@ export const replicateModels: ModelInfo[] = [{
   capabilities: new Set(['image']),
   supportedParameters: new Set(['seed', 'imageFormat']),
   pricing: {},
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 147
   },
@@ -6383,6 +7251,10 @@ export const replicateModels: ModelInfo[] = [{
   capabilities: new Set(['chat', 'vision', 'streaming']),
   supportedParameters: new Set(['maxTokens', 'temperature', 'topP', 'frequencyPenalty', 'presencePenalty']),
   pricing: {},
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     tokensPerSecond: 42.178245871307865,
     timeToFirstToken: 15.720017,
@@ -6413,6 +7285,10 @@ export const replicateModels: ModelInfo[] = [{
       output: 10,
       cached: 1.25
     }
+  },
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
   },
   metrics: {
     tokensPerSecond: 59.7,
@@ -6446,6 +7322,10 @@ export const replicateModels: ModelInfo[] = [{
       cached: 0.075
     }
   },
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     tokensPerSecond: 40,
     timeToFirstToken: 500,
@@ -6472,6 +7352,10 @@ export const replicateModels: ModelInfo[] = [{
   capabilities: new Set(['hearing']),
   supportedParameters: new Set(['temperature', 'transcribePrompt']),
   pricing: {},
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     tokensPerSecond: 45.68,
     timeToFirstToken: 449,
@@ -6497,6 +7381,10 @@ export const replicateModels: ModelInfo[] = [{
   capabilities: new Set(['hearing']),
   supportedParameters: new Set(['temperature', 'transcribePrompt']),
   pricing: {},
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     tokensPerSecond: 66.02,
     timeToFirstToken: 265.57,
@@ -6522,6 +7410,10 @@ export const replicateModels: ModelInfo[] = [{
   capabilities: new Set(['chat', 'vision', 'reasoning', 'streaming']),
   supportedParameters: new Set(['maxTokens', 'reason', 'imageMultiple']),
   pricing: {},
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     tokensPerSecond: 55.29,
     timeToFirstToken: 41.86,
@@ -6546,6 +7438,10 @@ export const replicateModels: ModelInfo[] = [{
   capabilities: new Set(['image', 'vision']),
   supportedParameters: new Set(['imageMultiple', 'imageFormat', 'imageBackground']),
   pricing: {},
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 45888
   },
@@ -6571,6 +7467,10 @@ export const replicateModels: ModelInfo[] = [{
     audio: {
       perSecond: 0.0002
     }
+  },
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
   },
   metrics: {
     averageRequestDuration: 16572
@@ -6610,6 +7510,10 @@ export const replicateModels: ModelInfo[] = [{
     },
     perRequest: 0.006
   },
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 2918
   },
@@ -6641,6 +7545,10 @@ export const replicateModels: ModelInfo[] = [{
     },
     perRequest: 0.005
   },
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     tokensPerSecond: 50,
     timeToFirstToken: 500,
@@ -6667,6 +7575,10 @@ export const replicateModels: ModelInfo[] = [{
   capabilities: new Set(['vision']),
   pricing: {
     perRequest: 0.022
+  },
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
   },
   metrics: {
     averageRequestDuration: 37674
@@ -6706,6 +7618,10 @@ export const replicateModels: ModelInfo[] = [{
       ]
     }
   },
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 12828
   },
@@ -6744,6 +7660,10 @@ export const replicateModels: ModelInfo[] = [{
       ]
     }
   },
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 12056
   },
@@ -6770,6 +7690,10 @@ export const replicateModels: ModelInfo[] = [{
     },
     perRequest: 0.003
   },
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 3035
   },
@@ -6794,6 +7718,10 @@ export const replicateModels: ModelInfo[] = [{
   supportedParameters: new Set(['temperature', 'frequencyPenalty']),
   pricing: {
     perRequest: 0.03
+  },
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
   },
   metrics: {
     averageRequestDuration: 38287
@@ -6833,6 +7761,10 @@ export const replicateModels: ModelInfo[] = [{
       ]
     }
   },
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 8020
   },
@@ -6860,6 +7792,10 @@ export const replicateModels: ModelInfo[] = [{
       output: []
     }
   },
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 1348
   },
@@ -6883,6 +7819,10 @@ export const replicateModels: ModelInfo[] = [{
   capabilities: new Set(['vision', 'image']),
   supportedParameters: new Set(['seed', 'imageFormat']),
   pricing: {},
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 1796
   },
@@ -6921,6 +7861,10 @@ export const replicateModels: ModelInfo[] = [{
       ]
     }
   },
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 2477
   },
@@ -6957,6 +7901,10 @@ export const replicateModels: ModelInfo[] = [{
         }
       ]
     }
+  },
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
   },
   metrics: {
     averageRequestDuration: 1734
@@ -6996,6 +7944,10 @@ export const replicateModels: ModelInfo[] = [{
       ]
     }
   },
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 7500
   },
@@ -7032,6 +7984,10 @@ export const replicateModels: ModelInfo[] = [{
       ]
     }
   },
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 414
   },
@@ -7054,6 +8010,10 @@ export const replicateModels: ModelInfo[] = [{
   capabilities: new Set(['image']),
   supportedParameters: new Set(['seed', 'imageFormat']),
   pricing: {},
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 4157
   },
@@ -7090,6 +8050,10 @@ export const replicateModels: ModelInfo[] = [{
         }
       ]
     }
+  },
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
   },
   metrics: {
     averageRequestDuration: 3482
@@ -7129,6 +8093,10 @@ export const replicateModels: ModelInfo[] = [{
       ]
     }
   },
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 2850
   },
@@ -7165,6 +8133,10 @@ export const replicateModels: ModelInfo[] = [{
         }
       ]
     }
+  },
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
   },
   metrics: {
     averageRequestDuration: 6369
@@ -7203,6 +8175,10 @@ export const replicateModels: ModelInfo[] = [{
     },
     perRequest: 0.03
   },
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 46990
   },
@@ -7240,6 +8216,10 @@ export const replicateModels: ModelInfo[] = [{
     },
     perRequest: 0.006
   },
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 9258
   },
@@ -7261,6 +8241,10 @@ export const replicateModels: ModelInfo[] = [{
   capabilities: new Set(['image']),
   supportedParameters: new Set(['imageStyle']),
   pricing: {},
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 8832
   },
@@ -7282,6 +8266,10 @@ export const replicateModels: ModelInfo[] = [{
   capabilities: new Set(['image']),
   supportedParameters: new Set(['imageStyle']),
   pricing: {},
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 17865
   },
@@ -7301,8 +8289,12 @@ export const replicateModels: ModelInfo[] = [{
   contextWindow: 512,
   tier: 'efficient',
   tokenizer: 'Other',
-  capabilities: new Set(['embedding', 'zdr']),
+  capabilities: new Set(['embedding']),
   pricing: {},
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 1081
   },
@@ -7326,6 +8318,10 @@ export const replicateModels: ModelInfo[] = [{
   capabilities: new Set(['audio', 'hearing']),
   supportedParameters: new Set(['temperature', 'seed']),
   pricing: {},
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     timeToFirstToken: 9,
     averageRequestDuration: 12774
@@ -7353,6 +8349,10 @@ export const replicateModels: ModelInfo[] = [{
       perSecond: 0.00055
     }
   },
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 4866
   },
@@ -7376,6 +8376,10 @@ export const replicateModels: ModelInfo[] = [{
   capabilities: new Set(['audio']),
   supportedParameters: new Set(['temperature', 'seed']),
   pricing: {},
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     tokensPerSecond: 38.45,
     timeToFirstToken: 8.78,
@@ -7399,6 +8403,10 @@ export const replicateModels: ModelInfo[] = [{
   tokenizer: 'Other',
   capabilities: new Set(['audio']),
   pricing: {},
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 9067
   },
@@ -7425,6 +8433,10 @@ export const replicateModels: ModelInfo[] = [{
       input: 0.001
     },
     perRequest: 0.001
+  },
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
   },
   metrics: {
     averageRequestDuration: 1629
@@ -7465,6 +8477,10 @@ export const replicateModels: ModelInfo[] = [{
     },
     perRequest: 0.055
   },
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 36894,
     accuracyScore: 0.95
@@ -7488,6 +8504,10 @@ export const replicateModels: ModelInfo[] = [{
   capabilities: new Set(['image', 'vision']),
   supportedParameters: new Set(['seed']),
   pricing: {},
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 15784
   },
@@ -7510,6 +8530,10 @@ export const replicateModels: ModelInfo[] = [{
   capabilities: new Set(['audio', 'hearing']),
   supportedParameters: new Set(['temperature', 'topP', 'seed', 'responseFormat']),
   pricing: {},
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 81263
   },
@@ -7536,6 +8560,10 @@ export const replicateModels: ModelInfo[] = [{
     audio: {
       perSecond: 0.000725
     }
+  },
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
   },
   metrics: {
     averageRequestDuration: 376242
@@ -7565,6 +8593,10 @@ export const replicateModels: ModelInfo[] = [{
       perSecond: 0.000725
     }
   },
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     tokensPerSecond: 29.4,
     averageRequestDuration: 51060
@@ -7593,6 +8625,10 @@ export const replicateModels: ModelInfo[] = [{
       output: []
     },
     perRequest: 0.0015
+  },
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
   },
   metrics: {
     averageRequestDuration: 6644
@@ -7630,6 +8666,10 @@ export const replicateModels: ModelInfo[] = [{
         }
       ]
     }
+  },
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
   },
   metrics: {
     averageRequestDuration: 55069
@@ -7670,6 +8710,10 @@ export const replicateModels: ModelInfo[] = [{
     },
     perRequest: 0.0054
   },
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 9367
   },
@@ -7709,6 +8753,10 @@ export const replicateModels: ModelInfo[] = [{
     },
     perRequest: 0.003
   },
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 4981
   },
@@ -7732,6 +8780,10 @@ export const replicateModels: ModelInfo[] = [{
   capabilities: new Set(['audio']),
   supportedParameters: new Set(['seed']),
   pricing: {},
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 5800
   },
@@ -7769,6 +8821,10 @@ export const replicateModels: ModelInfo[] = [{
       ]
     }
   },
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 2040
   },
@@ -7792,6 +8848,10 @@ export const replicateModels: ModelInfo[] = [{
   capabilities: new Set(['image', 'vision']),
   supportedParameters: new Set(['seed', 'imageFormat']),
   pricing: {},
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 8852
   },
@@ -7829,6 +8889,10 @@ export const replicateModels: ModelInfo[] = [{
       ]
     },
     perRequest: 0.002
+  },
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
   },
   metrics: {
     averageRequestDuration: 930
@@ -7868,6 +8932,10 @@ export const replicateModels: ModelInfo[] = [{
     },
     perRequest: 0.004
   },
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     timeToFirstToken: 4400,
     averageRequestDuration: 4400,
@@ -7895,6 +8963,10 @@ export const replicateModels: ModelInfo[] = [{
     audio: {
       perSecond: 0.00057
     }
+  },
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
   },
   metrics: {
     averageRequestDuration: 45000
@@ -7934,6 +9006,10 @@ export const replicateModels: ModelInfo[] = [{
       ]
     }
   },
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 27606
   },
@@ -7971,6 +9047,10 @@ export const replicateModels: ModelInfo[] = [{
     },
     perRequest: 0.0005
   },
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 1965
   },
@@ -8007,6 +9087,10 @@ export const replicateModels: ModelInfo[] = [{
         }
       ]
     }
+  },
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
   },
   metrics: {
     averageRequestDuration: 11860
@@ -8046,6 +9130,10 @@ export const replicateModels: ModelInfo[] = [{
       ]
     }
   },
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 22806
   },
@@ -8083,6 +9171,10 @@ export const replicateModels: ModelInfo[] = [{
       ]
     }
   },
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 7828
   },
@@ -8106,6 +9198,10 @@ export const replicateModels: ModelInfo[] = [{
   capabilities: new Set(['hearing']),
   supportedParameters: new Set(['transcribePrompt']),
   pricing: {},
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 54819
   },
@@ -8145,6 +9241,10 @@ export const replicateModels: ModelInfo[] = [{
     },
     perRequest: 0.01
   },
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 12835
   },
@@ -8182,6 +9282,10 @@ export const replicateModels: ModelInfo[] = [{
       ]
     }
   },
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 9266
   },
@@ -8210,6 +9314,10 @@ export const replicateModels: ModelInfo[] = [{
       output: []
     }
   },
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 2750
   },
@@ -8237,6 +9345,10 @@ export const replicateModels: ModelInfo[] = [{
       perSecond: 0.00055
     }
   },
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 3575
   },
@@ -8261,6 +9373,10 @@ export const replicateModels: ModelInfo[] = [{
   capabilities: new Set(['vision']),
   pricing: {
     perRequest: 0.002
+  },
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
   },
   metrics: {
     averageRequestDuration: 1347
@@ -8287,6 +9403,10 @@ export const replicateModels: ModelInfo[] = [{
       perSecond: 0.000575
     }
   },
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 5257
   },
@@ -8311,6 +9431,10 @@ export const replicateModels: ModelInfo[] = [{
   capabilities: new Set(['chat', 'reasoning', 'streaming']),
   supportedParameters: new Set(['maxTokens', 'temperature', 'topP', 'frequencyPenalty', 'presencePenalty']),
   pricing: {},
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     tokensPerSecond: 2,
     averageRequestDuration: 4081
@@ -8332,6 +9456,10 @@ export const replicateModels: ModelInfo[] = [{
   tier: 'legacy',
   capabilities: new Set(['vision', 'image']),
   pricing: {},
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 2752
   },
@@ -8358,6 +9486,10 @@ export const replicateModels: ModelInfo[] = [{
       output: []
     }
   },
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 174546
   },
@@ -8383,6 +9515,10 @@ export const replicateModels: ModelInfo[] = [{
   supportedParameters: new Set(['maxTokens', 'temperature', 'topP']),
   pricing: {
     perRequest: 0.0038
+  },
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
   },
   metrics: {
     tokensPerSecond: 11,
@@ -8415,6 +9551,10 @@ export const replicateModels: ModelInfo[] = [{
       input: 0.3,
       output: 0.3
     }
+  },
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
   },
   metrics: {
     tokensPerSecond: 12,
@@ -8450,6 +9590,10 @@ export const replicateModels: ModelInfo[] = [{
       input: 0.002
     }
   },
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     tokensPerSecond: 20,
     timeToFirstToken: 500,
@@ -8477,6 +9621,10 @@ export const replicateModels: ModelInfo[] = [{
   capabilities: new Set(['chat', 'vision', 'streaming']),
   supportedParameters: new Set(['maxTokens', 'temperature', 'topP']),
   pricing: {},
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     tokensPerSecond: 10.7,
     averageRequestDuration: 29647
@@ -8499,6 +9647,10 @@ export const replicateModels: ModelInfo[] = [{
   tier: 'efficient',
   capabilities: new Set(['vision', 'image']),
   pricing: {},
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 2119
   },
@@ -8537,6 +9689,10 @@ export const replicateModels: ModelInfo[] = [{
       ]
     }
   },
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 600
   },
@@ -8561,6 +9717,10 @@ export const replicateModels: ModelInfo[] = [{
   capabilities: new Set(['vision', 'chat']),
   supportedParameters: new Set(['maxTokens', 'temperature', 'topP']),
   pricing: {},
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 8912
   },
@@ -8583,6 +9743,10 @@ export const replicateModels: ModelInfo[] = [{
   tokenizer: 'Other',
   capabilities: new Set(['vision', 'image']),
   pricing: {},
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 343661
   },
@@ -8607,6 +9771,10 @@ export const replicateModels: ModelInfo[] = [{
   capabilities: new Set(['audio', 'hearing']),
   supportedParameters: new Set(['seed', 'temperature', 'topP', 'maxTokens']),
   pricing: {},
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 24025
   },
@@ -8629,6 +9797,10 @@ export const replicateModels: ModelInfo[] = [{
   capabilities: new Set(['vision', 'image']),
   supportedParameters: new Set(['seed']),
   pricing: {},
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 75052
   },
@@ -8651,6 +9823,10 @@ export const replicateModels: ModelInfo[] = [{
   capabilities: new Set(['image']),
   supportedParameters: new Set(['seed', 'imageMultiple', 'imageFormat']),
   pricing: {},
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 22578
   },
@@ -8673,6 +9849,10 @@ export const replicateModels: ModelInfo[] = [{
   capabilities: new Set(['audio']),
   supportedParameters: new Set(['seed']),
   pricing: {},
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 5822
   },
@@ -8697,6 +9877,10 @@ export const replicateModels: ModelInfo[] = [{
   capabilities: new Set(['vision', 'chat']),
   supportedParameters: new Set(['maxTokens', 'temperature', 'topP']),
   pricing: {},
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 3447
   },
@@ -8719,6 +9903,10 @@ export const replicateModels: ModelInfo[] = [{
   capabilities: new Set(['vision', 'image']),
   supportedParameters: new Set(['seed', 'imageFormat', 'imageMultiple']),
   pricing: {},
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 36064
   },
@@ -8742,6 +9930,10 @@ export const replicateModels: ModelInfo[] = [{
   capabilities: new Set(['embedding', 'imageEmbedding', 'crossModalEmbedding', 'vision']),
   supportedParameters: new Set(['embeddingDimensions']),
   pricing: {},
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 1128
   },
@@ -8765,6 +9957,10 @@ export const replicateModels: ModelInfo[] = [{
   capabilities: new Set(['vision', 'chat']),
   supportedParameters: new Set(['maxTokens', 'temperature', 'topP']),
   pricing: {},
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     tokensPerSecond: 16,
     averageRequestDuration: 14536
@@ -8788,6 +9984,10 @@ export const replicateModels: ModelInfo[] = [{
   capabilities: new Set(['hearing', 'audio']),
   supportedParameters: new Set(['responseFormat']),
   pricing: {},
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 2832
   },
@@ -8810,6 +10010,10 @@ export const replicateModels: ModelInfo[] = [{
   capabilities: new Set(['vision', 'image']),
   supportedParameters: new Set(['seed']),
   pricing: {},
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 3117
   },
@@ -8832,6 +10036,10 @@ export const replicateModels: ModelInfo[] = [{
   capabilities: new Set(['vision', 'image']),
   supportedParameters: new Set(['seed', 'imageFormat']),
   pricing: {},
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 13587
   },
@@ -8854,6 +10062,10 @@ export const replicateModels: ModelInfo[] = [{
   tokenizer: 'Other',
   capabilities: new Set(['vision']),
   pricing: {},
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 17160
   },
@@ -8876,6 +10088,10 @@ export const replicateModels: ModelInfo[] = [{
   capabilities: new Set(['vision', 'image']),
   supportedParameters: new Set(['seed']),
   pricing: {},
+  privacy: {
+    zdr: false,
+    reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
+  },
   metrics: {
     averageRequestDuration: 96037
   },

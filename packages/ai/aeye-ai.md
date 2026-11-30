@@ -133,6 +133,8 @@ Request/response shapes are exported types: `Request`/`Response`/`Chunk`/`Messag
 
 ## Model selection & the Models API
 
+**Zero data retention:** `metadata.zdr: true` (per call or in `defaultMetadata`; once set a call can't unset it), or a provider whose config requires it (`Provider.requiresZDR`: `privacy.requireZDR`, OpenRouter's `defaultParams.providers.zdr`), makes selection pick only models the provider can call keeping nothing (`Provider.zdrRefusal`, reading `ModelInfo.privacy`), refuses a named model that can't with `ZDRError` (nothing sent; also after `onModelSelected`), refuses batches, and hands the provider `ctx.metadata.zdr = true` so it sends what holds it (OpenRouter `provider.zdr` + `data_collection: 'deny'`, OpenAI `store: false`). OpenAI, Anthropic, Bedrock and Vertex keep no data only for an account with the arrangement (`privacy.zdrAccount: true` in their config); the Gemini API and Replicate offer none; Ollama keeps nothing. A provider without `zdrRefusal` is never called under ZDR. Helpers: `zdrRefusal`, `zdrRequested`, `assertZDR`, `refuseUnderZDR`, `refuseHostedToolsUnderZDR` (docs/plans/zdr-2026-11-30.md).
+
 When `request.model` / `metadata.model` is set, that model is used directly. Otherwise the registry scores **applicable** models (those passing required capabilities, provider allow/deny, and range constraints) using weighted `cost`/`speed`/`accuracy`/`contextWindow` (weights resolve as `metadata.weights` → `metadata.weightProfile` → config `defaultWeights` → `{ cost:0.5, speed:0.3, accuracy:0.2 }`). Optional capabilities/parameters act as preference multipliers, not filters.
 
 ```typescript

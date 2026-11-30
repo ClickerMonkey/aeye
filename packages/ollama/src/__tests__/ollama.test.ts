@@ -118,6 +118,15 @@ describe('OllamaProvider', () => {
     expect((chat.body as { messages: Array<{ role: string }> }).messages.map((m) => m.role)).toEqual(['system', 'user']);
   });
 
+  it('keeps nothing: a call that requires zero data retention goes as it is', async () => {
+    const { fetcher, calls } = fakeOllama({});
+    const provider = new OllamaProvider({ fetch: fetcher });
+    expect(provider.zdrRefusal({ id: 'qwen2.5:3b' } as never)).toBeUndefined();
+    const response = await provider.createExecutor()({ messages: [{ role: 'user', content: 'Hi' }] }, { ...ctx, metadata: { zdr: true } }, { model: 'qwen2.5:3b' });
+    expect(response.content).toBe('hi');
+    expect(calls.some((c) => c.url.endsWith('/v1/chat/completions'))).toBe(true);
+  });
+
   it('embeds over /v1', async () => {
     const { fetcher } = fakeOllama({});
     const response = await new OllamaProvider({ fetch: fetcher }).embed!({ texts: ['a', 'b'], model: 'nomic-embed' }, ctx);

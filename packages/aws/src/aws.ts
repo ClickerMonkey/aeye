@@ -16,7 +16,7 @@ import type {
   ModelInfo,
   Provider
 } from '@aeye/ai';
-import { embeddingInputs, isEmbeddingImage, isModelInfo, supportedRequest, withEmbeddingTask } from '@aeye/ai';
+import { assertZDR, embeddingInputs, isEmbeddingImage, isModelInfo, supportedRequest, withEmbeddingTask, zdrRefusal, zdrRequested, type ProviderPrivacy, type ZDRPolicy } from '@aeye/ai';
 import {
   Chunk,
   deliverSchema,
@@ -217,6 +217,15 @@ export interface AWSBedrockHooks {
 export interface AWSBedrockConfig {
   // AWS region (e.g., 'us-east-1', 'us-west-2')
   region?: string;
+  /**
+   * Zero data retention: `requireZDR` makes every call require it;
+   * `zdrAccount` says the account's (or project's) data retention mode in
+   * this Region is `none` (nothing written to durable storage or shared with
+   * the model provider), without which a call that requires ZDR is refused.
+   * Keep model invocation logging off too: it writes prompts to your S3 or
+   * CloudWatch.
+   */
+  privacy?: ProviderPrivacy;
   // Optional explicit credentials (if not using default credential chain)
   credentials?: {
     accessKeyId?: string;
@@ -393,6 +402,41 @@ export class AWSBedrockProvider implements Provider<AWSBedrockConfig> {
   /**
    * Create an executor for chat completion requests
    */
+  /**
+   * How Bedrock holds zero data retention: only for an account or project
+   * whose data retention mode is `none` (`privacy.zdrAccount`); there is no
+   * request parameter.
+   */
+  protected zdrPolicy(config: AWSBedrockConfig): ZDRPolicy {
+    return { provider: this.name, by: 'account', account: config.privacy?.zdrAccount === true };
+  }
+
+  /**
+   * Why a model can't be called with zero data retention here, or undefined
+   * when it can.
+   */
+  zdrRefusal = (model: ModelInfo, config?: AWSBedrockConfig): string | undefined =>
+    zdrRefusal(model, this.zdrPolicy({ ...this.config, ...config }));
+
+  /**
+   * Whether the config requires zero data retention for every call.
+   */
+  requiresZDR = (config?: AWSBedrockConfig): boolean =>
+    ({ ...this.config, ...config }).privacy?.requireZDR === true;
+
+  /**
+   * Refuse a call that requires zero data retention when its model can't
+   * keep it, before anything is sent.
+   */
+  private checkZDR(modelInput: ModelInput, ctx: AIContextAny, metadata: AIMetadataAny | undefined, config: AWSBedrockConfig): void {
+    if (!zdrRequested(ctx.metadata, metadata) && !this.requiresZDR(config)) {
+      return;
+    }
+    const model = getModel(modelInput)!;
+    const info = [modelInput, ctx.metadata?.model, metadata?.model].find((m): m is ModelInfo => !!m && typeof m === 'object' && isModelInfo(m) && m.id === model.id);
+    assertZDR(this.name, model.id, zdrRefusal(info ?? { id: model.id }, this.zdrPolicy(config)));
+  }
+
   createExecutor(config?: AWSBedrockConfig): Executor<AIContextAny, AIMetadataAny> {
     const effectiveConfig = { ...this.config, ...config };
     const self = this;
@@ -402,6 +446,7 @@ export class AWSBedrockProvider implements Provider<AWSBedrockConfig> {
       if (!modelInput) {
         throw new AWSError('Model is required for AWS Bedrock requests');
       }
+      self.checkZDR(modelInput, ctx, metadata, effectiveConfig);
       // The request's schemas are planned for the model when it's converted
       return self.executeWithConverse(modelInput, request, ctx);
     };
@@ -423,6 +468,7 @@ export class AWSBedrockProvider implements Provider<AWSBedrockConfig> {
       if (!modelInput) {
         throw new AWSError('Model is required for AWS Bedrock requests');
       }
+      self.checkZDR(modelInput, ctx, metadata, effectiveConfig);
       yield* self.streamWithConverse(modelInput, request, ctx);
     };
   }
@@ -723,6 +769,7 @@ export class AWSBedrockProvider implements Provider<AWSBedrockConfig> {
     if (!model) {
       throw new AWSError('Model is required for image generation');
     }
+    this.checkZDR(model, ctx, undefined, effectiveConfig);
 
     // Parse size string (e.g., "1024x1024")
     let width = 1024;
@@ -796,6 +843,9 @@ export class AWSBedrockProvider implements Provider<AWSBedrockConfig> {
   embed: Provider['embed'] = async (request, ctx, config: AWSBedrockConfig) => {
     const effectiveConfig = { ...this.config, ...config };
     const model = getModel(request.model || ctx.metadata?.model || effectiveConfig.defaultModels?.embedding);
+    if (model) {
+      this.checkZDR(model, ctx, undefined, effectiveConfig);
+    }
 
     if (!model) {
       throw new AWSError('Model is required for embeddings');

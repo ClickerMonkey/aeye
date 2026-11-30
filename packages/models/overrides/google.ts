@@ -34,6 +34,9 @@ export const overrides: ProviderOverrides = {
 
   // Every model, under the scrape: a model that appears is a current-generation Gemini model
   defaults: {
+    // The Gemini API offers no zero data retention: paid-tier prompts and responses are logged for a limited period
+    // for abuse monitoring, and Google points to Vertex AI for ZDR (aistudio.google.com/docs/zdr.md.txt, 2026-11-30)
+    privacy: { zdr: false, reason: 'the Gemini API logs prompts and responses for abuse monitoring and offers no zero data retention (Vertex AI does)' },
     tier: 'efficient',
     schema: { base: 'google' },
     providerOptions: { google: { thinking: { style: 'level' }, ...GEMINI_3 } },

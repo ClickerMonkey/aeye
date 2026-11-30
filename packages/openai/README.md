@@ -1074,3 +1074,7 @@ For issues and questions:
 ## Changelog
 
 See [CHANGELOG.md](CHANGELOG.md) for version history and updates.
+
+## Zero data retention
+
+OpenAI keeps abuse-monitoring logs up to 30 days unless the organization (or project) has OpenAI's zero-data-retention arrangement. Say it has with `privacy: { zdrAccount: true }`; then a call that requires ZDR (`metadata.zdr`, or `privacy.requireZDR` for every call) is sent with `store: false` on Chat Completions and Responses (reasoning carried encrypted), and file search, code interpreter, MCP tools and batches are refused. Without it, such a call is refused with `ZDRError` before anything is sent. Image models other than gpt-image-2, gpt-image-1.5 and gpt-image-1-mini are not ZDR-eligible (`ModelInfo.privacy`).

@@ -18,7 +18,7 @@ import type {
   ModelInfo,
   Provider,
 } from '@aeye/ai';
-import { isModelInfo, supportedRequest } from '@aeye/ai';
+import { assertZDR, isModelInfo, refuseHostedToolsUnderZDR, refuseUnderZDR, supportedRequest, zdrRefusal, zdrRequested, type ProviderPrivacy, type ZDRPolicy } from '@aeye/ai';
 import {
   type BaseRequest,
   type Chunk,
@@ -148,6 +148,14 @@ export type AnthropicHooks = {
  * ```
  */
 export interface AnthropicConfig {
+  /**
+   * Zero data retention: `requireZDR` makes every call require it;
+   * `zdrAccount` says the organization has Anthropic's ZDR arrangement
+   * (by agreement with Anthropic), without which a call that requires ZDR
+   * is refused. Under ZDR, batches, file uploads, code execution and the MCP
+   * connector are refused: they keep data.
+   */
+  privacy?: ProviderPrivacy;
   // API key. Without one (and without `authToken`) the SDK's credential chain applies:
   // ANTHROPIC_API_KEY, ANTHROPIC_AUTH_TOKEN, then an `ant auth login` profile.
   apiKey?: string;
@@ -239,6 +247,16 @@ const CALL_KEYS = new Set(['retry', 'retryEvents', 'betas', 'headers']);
 const CONTEXT_WINDOW = /prompt is too long|context window|context length|exceeds? the (?:model'?s? )?(?:maximum )?context/i;
 
 /**
+ * Hosted tools Anthropic runs outside its zero data retention
+ * (platform.claude.com/docs/en/manage-claude/api-and-data-retention, read
+ * 2026-11-30).
+ */
+const ZDR_KEPT_TOOLS: Readonly<Record<string, string>> = {
+  code_interpreter: 'runs code execution in a container Anthropic keeps up to 30 days',
+  mcp: 'goes through the MCP connector, which is outside zero data retention',
+};
+
+/**
  * Everything one API call needs, resolved once from the request, context,
  * and config.
  */
@@ -252,6 +270,8 @@ export interface OperationRun {
   modelInfo?: ModelInfo;
   traits: ClaudeModelTraits;
   apiVersion: AnthropicApiVersion;
+  // The call requires zero data retention (checked: the model can keep it)
+  zdr: boolean;
   signal?: AbortSignal;
   retry<R>(call: (signal?: AbortSignal) => Promise<R>): Promise<R>;
 }
@@ -343,6 +363,28 @@ export class AnthropicProvider implements Provider<AnthropicConfig> {
   }
 
   /**
+   * How Anthropic holds zero data retention: only for an organization with
+   * its ZDR arrangement (`privacy.zdrAccount`); there is no request
+   * parameter.
+   */
+  protected zdrPolicy(config: AnthropicConfig): ZDRPolicy {
+    return { provider: this.name, by: 'account', account: config.privacy?.zdrAccount === true };
+  }
+
+  /**
+   * Why a model can't be called with zero data retention here, or undefined
+   * when it can.
+   */
+  zdrRefusal = (model: ModelInfo, config?: AnthropicConfig): string | undefined =>
+    zdrRefusal(model, this.zdrPolicy({ ...this.config, ...config }));
+
+  /**
+   * Whether the config requires zero data retention for every call.
+   */
+  requiresZDR = (config?: AnthropicConfig): boolean =>
+    ({ ...this.config, ...config }).privacy?.requireZDR === true;
+
+  /**
    * Resolve what one API call needs: the effective config and its client,
    * the model (request, then context, then metadata, then defaults), what
    * the model takes, and retries.
@@ -362,6 +404,12 @@ export class AnthropicProvider implements Provider<AnthropicConfig> {
     const retryEvents: RetryEvents = request.extra?.retryEvents || effectiveConfig.retryEvents || {};
     const retryContext: RetryContext = { operation, model: model.id, provider: this.name, startTime: Date.now() };
     const effectiveSignal = signal || ctx.signal;
+    // Zero data retention: refused here, before anything is sent, when the model or a hosted tool can't keep it
+    const zdr = zdrRequested(ctx.metadata, metadata) || this.requiresZDR(effectiveConfig);
+    if (zdr) {
+      assertZDR(this.name, model.id, zdrRefusal(modelInfo ?? { id: model.id }, this.zdrPolicy(effectiveConfig)));
+      refuseHostedToolsUnderZDR(zdr, this.name, model.id, (request as { hostedTools?: Array<{ type: string }> }).hostedTools, ZDR_KEPT_TOOLS);
+    }
 
     return {
       config: effectiveConfig,
@@ -372,6 +420,7 @@ export class AnthropicProvider implements Provider<AnthropicConfig> {
       modelInfo,
       traits: traitsOf(modelInfo),
       apiVersion,
+      zdr,
       signal: effectiveSignal,
       retry: (call) => withRetry(call, retryContext, retryConfig, retryEvents, effectiveSignal),
     };
@@ -860,6 +909,7 @@ export class AnthropicProvider implements Provider<AnthropicConfig> {
    */
   async uploadFile(file: Resource, options: { name?: string; mimeType?: string; config?: AnthropicConfig } = {}): Promise<Anthropic.Files.FileMetadata> {
     const run = this.prepare('upload file', { model: 'files' }, {}, undefined, options.config, undefined, 'chat');
+    refuseUnderZDR(run.zdr, this.name, run.model.id, 'the Files API keeps uploaded files until they are deleted');
     const upload = await toFile(file, options.mimeType, options.name);
     return run.retry((signal) => run.client.files.upload({ file: upload }, { signal }));
   }
@@ -900,6 +950,7 @@ export class AnthropicProvider implements Provider<AnthropicConfig> {
       throw new ProviderError(this.name, 'A batch needs at least one request');
     }
     const run = this.prepare('submit batch', first, ctx, undefined, config, undefined, 'chat');
+    refuseUnderZDR(run.zdr, this.name, run.model.id, 'a batch keeps its requests and results for 29 days');
     const entries = await Promise.all(requests.map(async (request, index) => {
       const sent = await prepareRequest({ ...request, model: run.model }, this.schemaModel(run), this.planOptions());
       const { params } = await this.buildParams(sent, run, false);

@@ -107,3 +107,7 @@ Not offered (Claude has no such endpoints): embeddings, image generation and edi
 ## Live validation
 
 `npm run live:matrix -w @aeye/anthropic -- params|dialect|schemas|features|all [--models a,b]` measures every listed model and then runs `live:measured` (`npm run models:measured -w @aeye/models -- anthropic`), which writes the results into the `measured` block of `packages/models/overrides/anthropic.ts` and regenerates `@aeye/models`' Anthropic catalog. `npm run live:report` writes `docs/plans/anthropic-measured-2026-11.md`. `src/__tests__/support-table.test.ts` replays the measured table against the request builder with the `@aeye/models` data.
+
+## Zero data retention
+
+Anthropic grants zero data retention per organization, by agreement; there is no request parameter. Say the organization has it with `privacy: { zdrAccount: true }`; a call that requires ZDR (`metadata.zdr`, or `privacy.requireZDR`) is then sent as it is, and code execution, the MCP connector, batches and file uploads are refused. Covered Models (Fable, Mythos) need 30-day retention and are refused. Without the flag, ZDR calls are refused with `ZDRError`.

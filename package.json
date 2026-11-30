@@ -1,6 +1,6 @@
 {
   "name": "aeye-monorepo",
-  "version": "0.11.3",
+  "version": "0.11.4",
   "private": true,
   "description": "@aeye - AI TypeScript library collection",
   "workspaces": [
@@ -38,7 +38,8 @@
     "test:types": "tsc -p tsconfig.typetest.json",
     "models:refresh": "npm run models:refresh -w @aeye/models --",
     "models:merge": "npm run models:merge -w @aeye/models --",
-    "models:measured": "npm run models:measured -w @aeye/models --"
+    "models:measured": "npm run models:measured -w @aeye/models --",
+    "models:privacy": "npm run models:privacy -w @aeye/models --"
   },
   "keywords": [
     "ai",

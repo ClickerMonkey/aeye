@@ -27,7 +27,7 @@ import type {
   TranscriptionRequest,
   TranscriptionResponse,
 } from '@aeye/ai';
-import { isModelInfo, supportedRequest } from '@aeye/ai';
+import { isModelInfo, supportedRequest, ZDRError, zdrRequested, type ProviderPrivacy } from '@aeye/ai';
 import { BaseChunk, BaseRequest, BaseResponse, deliverSchema, getModel, type Executor, type Request, type Streamer, type Response, getResponseFromChunks } from '@aeye/core';
 import Replicate from 'replicate';
 
@@ -125,8 +125,19 @@ export type ReplicateHookType = keyof ReplicateHooks;
 export type ReplicateTransformer = ModelTransformer<any, any, any>;
 
 
+/**
+ * Why Replicate can't call a model with zero data retention
+ * (replicate.com/docs/topics/predictions/data-retention, read 2026-11-30).
+ */
+const REPLICATE_RETENTION = "Replicate keeps a prediction's inputs, outputs, files and logs for an hour";
+
 export interface ReplicateConfig {
   apiKey: string;
+  /**
+   * Zero data retention: Replicate offers none, so with `requireZDR` (or a
+   * call that requires it) every call is refused.
+   */
+  privacy?: ProviderPrivacy;
   baseUrl?: string;
   /**
    * Model-specific transformers for request/response conversion
@@ -269,6 +280,18 @@ export class ReplicateProvider implements Provider<ReplicateConfig> {
   readonly name = 'replicate';
   readonly config: ReplicateConfig;
 
+  /**
+   * Replicate keeps every prediction for an hour: no model can be called
+   * with zero data retention.
+   */
+  zdrRefusal = (_model: ModelInfo, _config?: ReplicateConfig): string | undefined => REPLICATE_RETENTION;
+
+  /**
+   * Whether the config requires zero data retention for every call.
+   */
+  requiresZDR = (config?: ReplicateConfig): boolean =>
+    ({ ...this.config, ...config }).privacy?.requireZDR === true;
+
   constructor(config: ReplicateConfig) {
     this.config = config;
   }
@@ -376,6 +399,10 @@ export class ReplicateProvider implements Provider<ReplicateConfig> {
     if (!modelInput) {
       throw new Error('Replicate executor requires model ID in metadata');
     }
+    // Replicate keeps every prediction for an hour: never under zero data retention
+    if (zdrRequested(ctx.metadata, metadata) || this.requiresZDR(repConfig)) {
+      throw new ZDRError(this.name, getModel(modelInput).id, REPLICATE_RETENTION);
+    }
 
     const model = getModel(modelInput);
 
@@ -457,6 +484,10 @@ export class ReplicateProvider implements Provider<ReplicateConfig> {
     const modelInput = request.model || metadata?.model || ctx.metadata?.model;
     if (!modelInput) {
       throw new Error('Replicate executor requires model ID in metadata');
+    }
+    // Replicate keeps every prediction for an hour: never under zero data retention
+    if (zdrRequested(ctx.metadata, metadata) || this.requiresZDR(repConfig)) {
+      throw new ZDRError(this.name, getModel(modelInput).id, REPLICATE_RETENTION);
     }
     const model = getModel(modelInput);
 

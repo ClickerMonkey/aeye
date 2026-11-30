@@ -8,6 +8,7 @@
 import { accumulateUsage, BaseChunk, BaseRequest, BaseResponse, getModel } from '@aeye/core';
 import type { AI } from '../ai.js';
 import { isModelInfo } from '../common.js';
+import { assertZDR, zdrRequested } from '../privacy.js';
 import type {
   AIBaseTypes,
   AIContext,
@@ -16,6 +17,7 @@ import type {
   AIProviderNames,
   ModelCapability,
   ModelHandlerFor,
+  ModelInfo,
   ModelParameter,
   OptionalParams,
   SelectedModelFor,
@@ -130,6 +132,33 @@ export abstract class BaseAPI<
   }
 
   /**
+   * Whether a call requires zero data retention: its metadata or the AI's
+   * default metadata asks, or the chosen model's provider requires it.
+   * When it does, a model that can't keep it is refused (`ZDRError`, nothing
+   * sent), and the context's metadata says `zdr: true` so the provider sends
+   * what holds it on its API.
+   *
+   * @param ctx The call's context (its metadata gets `zdr: true`)
+   * @param selected The model the call goes to, after `onModelSelected`
+   * @returns Whether the call requires zero data retention
+   * @throws {ZDRError} When it does and the model can't keep it
+   */
+  protected applyZDR(ctx: AIContext<T>, selected: { model: ModelInfo; provider: { requiresZDR?: ((config?: any) => boolean) | undefined; zdrRefusal?: ((model: ModelInfo, config?: any) => string | undefined) | undefined; config?: unknown } }): boolean {
+    const { model, provider } = selected;
+    const zdr = zdrRequested(this.ai.config.defaultMetadata as { zdr?: boolean } | undefined, ctx.metadata as { zdr?: boolean } | undefined)
+      || provider.requiresZDR?.(provider.config) === true;
+    if (!zdr) {
+      return false;
+    }
+    const refusal = provider.zdrRefusal
+      ? provider.zdrRefusal(model, provider.config)
+      : `the ${model.provider} provider doesn't say how it keeps no data`;
+    assertZDR(model.provider, model.id, refusal);
+    ctx.metadata = { ...ctx.metadata, zdr: true } as typeof ctx.metadata;
+    return true;
+  }
+
+  /**
    * Execute a non-streaming request
    *
    * Single optional context parameter pattern
@@ -160,6 +189,9 @@ export abstract class BaseAPI<
 
       // Run onModelSelected hook
       const finalSelected = (await hooks.onModelSelected?.(fullCtx, request, selected)) || selected;
+
+      // Under zero data retention, refuse a model that can't keep it and tell the provider to hold it
+      this.applyZDR(fullCtx, finalSelected);
 
       // Send only what the chosen model accepts (its `supportedParameters`): optional settings it doesn't list go.
       request = this.forModel(request, finalSelected);
@@ -239,6 +271,9 @@ export abstract class BaseAPI<
       const finalSelected = hooks.onModelSelected
         ? (await hooks.onModelSelected(fullCtx, request, selected)) || selected
         : selected;
+
+      // Under zero data retention, refuse a model that can't keep it and tell the provider to hold it
+      this.applyZDR(fullCtx, finalSelected);
 
       // Send only what the chosen model accepts (its `supportedParameters`): optional settings it doesn't list go.
       request = this.forModel(request, finalSelected);

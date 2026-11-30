@@ -559,3 +559,7 @@ For issues and questions:
 - GitHub Issues: https://github.com/ClickerMonkey/aeye/issues
 - Documentation: https://github.com/ClickerMonkey/aeye
 - Replicate Discord: https://discord.gg/replicate
+
+## Zero data retention
+
+Replicate keeps every API prediction's inputs, outputs and logs for an hour and offers no zero data retention: a call that requires it (`metadata.zdr`, `privacy.requireZDR`) is refused with `ZDRError`.

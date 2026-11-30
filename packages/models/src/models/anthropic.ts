@@ -49,6 +49,11 @@ export const anthropicModels: ModelInfo[] = [{
       }
     }
   },
+  privacy: {
+    zdr: false,
+    zdrBy: "account",
+    reason: "Anthropic serves its Covered Models (Fable, Mythos) only with 30-day data retention"
+  },
   metadata: {
     lifecycle: "active",
     line: "fable",
@@ -97,6 +102,11 @@ export const anthropicModels: ModelInfo[] = [{
         cacheWrite1h: 20
       }
     }
+  },
+  privacy: {
+    zdr: false,
+    zdrBy: "account",
+    reason: "Anthropic serves its Covered Models (Fable, Mythos) only with 30-day data retention"
   },
   metadata: {
     lifecycle: "active",
@@ -165,6 +175,11 @@ export const anthropicModels: ModelInfo[] = [{
       }
     }
   },
+  privacy: {
+    zdr: false,
+    zdrBy: "account",
+    reason: "Anthropic serves its Covered Models (Fable, Mythos) only with 30-day data retention"
+  },
   metadata: {
     lifecycle: "active",
     line: "fable",
@@ -182,7 +197,7 @@ export const anthropicModels: ModelInfo[] = [{
   maxOutputTokens: 64000,
   tier: 'legacy',
   tokenizer: 'Claude',
-  capabilities: new Set(['chat', 'streaming', 'tools', 'json', 'vision', 'files', 'structured', 'toolsStrict', 'reasoning']),
+  capabilities: new Set(['chat', 'streaming', 'tools', 'json', 'vision', 'files', 'structured', 'toolsStrict', 'reasoning', 'zdr']),
   supportedParameters: new Set(['maxTokens', 'stop', 'tools', 'toolChoice', 'toolsStrict', 'responseFormat', 'structuredOutput', 'reason', 'serviceTier']),
   pricing: {
     text: {
@@ -232,6 +247,10 @@ export const anthropicModels: ModelInfo[] = [{
       ]
     }
   },
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
+  },
   metadata: {
     lifecycle: "active",
     line: "haiku",
@@ -249,7 +268,7 @@ export const anthropicModels: ModelInfo[] = [{
   maxOutputTokens: 128000,
   tier: 'efficient',
   tokenizer: 'Claude',
-  capabilities: new Set(['chat', 'streaming', 'tools', 'json', 'vision', 'files', 'structured', 'toolsStrict', 'reasoning']),
+  capabilities: new Set(['chat', 'streaming', 'tools', 'json', 'vision', 'files', 'structured', 'toolsStrict', 'reasoning', 'zdr']),
   supportedParameters: new Set(['maxTokens', 'stop', 'tools', 'toolChoice', 'toolsStrict', 'responseFormat', 'structuredOutput', 'reason', 'serviceTier']),
   pricing: {
     text: {
@@ -306,6 +325,10 @@ export const anthropicModels: ModelInfo[] = [{
       }
     }
   },
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
+  },
   metadata: {
     lifecycle: "active",
     line: "haiku",
@@ -323,7 +346,7 @@ export const anthropicModels: ModelInfo[] = [{
   maxOutputTokens: 64000,
   tier: 'legacy',
   tokenizer: 'Claude',
-  capabilities: new Set(['chat', 'streaming', 'tools', 'json', 'vision', 'files', 'structured', 'toolsStrict', 'reasoning']),
+  capabilities: new Set(['chat', 'streaming', 'tools', 'json', 'vision', 'files', 'structured', 'toolsStrict', 'reasoning', 'zdr']),
   supportedParameters: new Set(['maxTokens', 'stop', 'tools', 'toolChoice', 'toolsStrict', 'responseFormat', 'structuredOutput', 'reason', 'serviceTier']),
   pricing: {
     text: {
@@ -373,6 +396,10 @@ export const anthropicModels: ModelInfo[] = [{
       ]
     }
   },
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
+  },
   metadata: {
     lifecycle: "deprecated",
     line: "opus",
@@ -390,7 +417,7 @@ export const anthropicModels: ModelInfo[] = [{
   maxOutputTokens: 128000,
   tier: 'legacy',
   tokenizer: 'Claude',
-  capabilities: new Set(['chat', 'streaming', 'tools', 'json', 'vision', 'files', 'structured', 'toolsStrict', 'reasoning']),
+  capabilities: new Set(['chat', 'streaming', 'tools', 'json', 'vision', 'files', 'structured', 'toolsStrict', 'reasoning', 'zdr']),
   supportedParameters: new Set(['maxTokens', 'stop', 'tools', 'toolChoice', 'toolsStrict', 'responseFormat', 'structuredOutput', 'reason', 'serviceTier']),
   pricing: {
     text: {
@@ -439,6 +466,10 @@ export const anthropicModels: ModelInfo[] = [{
       }
     }
   },
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
+  },
   metadata: {
     lifecycle: "active",
     line: "opus",
@@ -456,7 +487,7 @@ export const anthropicModels: ModelInfo[] = [{
   maxOutputTokens: 128000,
   tier: 'legacy',
   tokenizer: 'Claude',
-  capabilities: new Set(['chat', 'streaming', 'tools', 'json', 'vision', 'files', 'structured', 'toolsStrict', 'reasoning']),
+  capabilities: new Set(['chat', 'streaming', 'tools', 'json', 'vision', 'files', 'structured', 'toolsStrict', 'reasoning', 'zdr']),
   supportedParameters: new Set(['maxTokens', 'stop', 'tools', 'toolChoice', 'toolsStrict', 'responseFormat', 'structuredOutput', 'reason', 'serviceTier']),
   pricing: {
     text: {
@@ -504,6 +535,10 @@ export const anthropicModels: ModelInfo[] = [{
       }
     }
   },
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
+  },
   metadata: {
     lifecycle: "active",
     line: "opus",
@@ -521,7 +556,7 @@ export const anthropicModels: ModelInfo[] = [{
   maxOutputTokens: 128000,
   tier: 'legacy',
   tokenizer: 'Claude',
-  capabilities: new Set(['chat', 'streaming', 'tools', 'json', 'vision', 'files', 'structured', 'toolsStrict', 'reasoning']),
+  capabilities: new Set(['chat', 'streaming', 'tools', 'json', 'vision', 'files', 'structured', 'toolsStrict', 'reasoning', 'zdr']),
   supportedParameters: new Set(['maxTokens', 'stop', 'tools', 'toolChoice', 'toolsStrict', 'responseFormat', 'structuredOutput', 'reason', 'serviceTier']),
   pricing: {
     text: {
@@ -572,6 +607,10 @@ export const anthropicModels: ModelInfo[] = [{
       }
     }
   },
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
+  },
   metadata: {
     lifecycle: "active",
     line: "opus",
@@ -589,7 +628,7 @@ export const anthropicModels: ModelInfo[] = [{
   maxOutputTokens: 128000,
   tier: 'legacy',
   tokenizer: 'Claude',
-  capabilities: new Set(['chat', 'streaming', 'tools', 'json', 'vision', 'files', 'structured', 'toolsStrict', 'reasoning']),
+  capabilities: new Set(['chat', 'streaming', 'tools', 'json', 'vision', 'files', 'structured', 'toolsStrict', 'reasoning', 'zdr']),
   supportedParameters: new Set(['maxTokens', 'stop', 'tools', 'toolChoice', 'toolsStrict', 'responseFormat', 'structuredOutput', 'reason', 'serviceTier']),
   pricing: {
     text: {
@@ -627,6 +666,10 @@ export const anthropicModels: ModelInfo[] = [{
       }
     }
   },
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
+  },
   metadata: {
     lifecycle: "active",
     line: "opus",
@@ -644,7 +687,7 @@ export const anthropicModels: ModelInfo[] = [{
   maxOutputTokens: 128000,
   tier: 'flagship',
   tokenizer: 'Claude',
-  capabilities: new Set(['chat', 'streaming', 'tools', 'json', 'vision', 'files', 'structured', 'toolsStrict', 'reasoning']),
+  capabilities: new Set(['chat', 'streaming', 'tools', 'json', 'vision', 'files', 'structured', 'toolsStrict', 'reasoning', 'zdr']),
   supportedParameters: new Set(['maxTokens', 'stop', 'tools', 'toolChoice', 'toolsStrict', 'responseFormat', 'structuredOutput', 'reason', 'serviceTier']),
   pricing: {
     text: {
@@ -697,6 +740,10 @@ export const anthropicModels: ModelInfo[] = [{
       }
     }
   },
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
+  },
   metadata: {
     lifecycle: "active",
     line: "opus",
@@ -714,7 +761,7 @@ export const anthropicModels: ModelInfo[] = [{
   maxOutputTokens: 64000,
   tier: 'legacy',
   tokenizer: 'Claude',
-  capabilities: new Set(['chat', 'streaming', 'tools', 'json', 'vision', 'files', 'structured', 'toolsStrict', 'reasoning']),
+  capabilities: new Set(['chat', 'streaming', 'tools', 'json', 'vision', 'files', 'structured', 'toolsStrict', 'reasoning', 'zdr']),
   supportedParameters: new Set(['maxTokens', 'stop', 'tools', 'toolChoice', 'toolsStrict', 'responseFormat', 'structuredOutput', 'reason', 'serviceTier']),
   pricing: {
     text: {
@@ -763,6 +810,10 @@ export const anthropicModels: ModelInfo[] = [{
       ]
     }
   },
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
+  },
   metadata: {
     lifecycle: "deprecated",
     line: "sonnet",
@@ -780,7 +831,7 @@ export const anthropicModels: ModelInfo[] = [{
   maxOutputTokens: 128000,
   tier: 'legacy',
   tokenizer: 'Claude',
-  capabilities: new Set(['chat', 'streaming', 'tools', 'json', 'vision', 'files', 'structured', 'toolsStrict', 'reasoning']),
+  capabilities: new Set(['chat', 'streaming', 'tools', 'json', 'vision', 'files', 'structured', 'toolsStrict', 'reasoning', 'zdr']),
   supportedParameters: new Set(['maxTokens', 'stop', 'tools', 'toolChoice', 'toolsStrict', 'responseFormat', 'structuredOutput', 'reason', 'serviceTier']),
   pricing: {
     text: {
@@ -829,6 +880,10 @@ export const anthropicModels: ModelInfo[] = [{
       }
     }
   },
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
+  },
   metadata: {
     lifecycle: "active",
     line: "sonnet",
@@ -846,7 +901,7 @@ export const anthropicModels: ModelInfo[] = [{
   maxOutputTokens: 128000,
   tier: 'legacy',
   tokenizer: 'Claude',
-  capabilities: new Set(['chat', 'streaming', 'tools', 'json', 'vision', 'files', 'structured', 'toolsStrict', 'reasoning']),
+  capabilities: new Set(['chat', 'streaming', 'tools', 'json', 'vision', 'files', 'structured', 'toolsStrict', 'reasoning', 'zdr']),
   supportedParameters: new Set(['maxTokens', 'stop', 'tools', 'toolChoice', 'toolsStrict', 'responseFormat', 'structuredOutput', 'reason', 'serviceTier']),
   pricing: {
     text: {
@@ -879,6 +934,10 @@ export const anthropicModels: ModelInfo[] = [{
       }
     }
   },
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
+  },
   metadata: {
     lifecycle: "active",
     line: "sonnet",
@@ -896,7 +955,7 @@ export const anthropicModels: ModelInfo[] = [{
   maxOutputTokens: 128000,
   tier: 'flagship',
   tokenizer: 'Claude',
-  capabilities: new Set(['chat', 'streaming', 'tools', 'json', 'vision', 'files', 'structured', 'toolsStrict', 'reasoning']),
+  capabilities: new Set(['chat', 'streaming', 'tools', 'json', 'vision', 'files', 'structured', 'toolsStrict', 'reasoning', 'zdr']),
   supportedParameters: new Set(['maxTokens', 'stop', 'tools', 'toolChoice', 'toolsStrict', 'responseFormat', 'structuredOutput', 'reason', 'serviceTier']),
   pricing: {
     text: {
@@ -941,6 +1000,10 @@ export const anthropicModels: ModelInfo[] = [{
         cacheWrite1h: 4
       }
     }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
   },
   metadata: {
     lifecycle: "active",

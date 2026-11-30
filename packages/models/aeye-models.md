@@ -134,6 +134,13 @@ matching ids:
   options `@aeye/aws`, `@aeye/openai`, `@aeye/openrouter` and `@aeye/ollama` read. Each provider
   package documents its type.
 
+- **`privacy`** (`ModelPrivacy` from `@aeye/ai`): zero data retention. `zdr` (agrees with the `zdr` capability),
+  `zdrBy` (`request`: OpenRouter routes per call; `account`: OpenAI, Anthropic and Bedrock, only with the account's
+  arrangement; `host`), `reason` when it can't, and on OpenRouter `zdrEndpoints` / `safetyRetention` (the upstream
+  endpoints from `/endpoints/zdr`, refreshed alone by `npm run models:privacy`). The others are documented facts in the
+  overrides: OpenAI image models other than gpt-image-2/1.5/1-mini, Claude Fable and Mythos (Anthropic and Bedrock),
+  every Gemini API model and every Replicate model can't (docs/plans/zdr-2026-11-30.md).
+
 - **`embedding`** (`ModelEmbedding` from `@aeye/ai`) on embedding models: the vector size returned
   when no `dimensions` is asked (`dimensions`), the sizes `dimensions` may ask for (`dimensionRange`:
   OpenAI v3 1 to native, Gemini 128 to 3072 with 768/1536/3072 recommended), and the text the model
