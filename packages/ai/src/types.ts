@@ -442,8 +442,9 @@ export type ModelParameter =
   // Embedding
   | 'embeddingDimensions' // dimensions
   // Transcription
-  | 'transcribeStream' // stream
+  | 'transcribeStream' // stream: the text of a whole clip streams back as it is heard
   | 'transcribePrompt' // prompt
+  | 'transcribeLive' // realtime: audio streams in while it is spoken and the text streams back (`ai.transcribe.live`)
   // Speech
   | 'speechInstructions' // instructions
   | 'toolsStrict' // tools[].strict
@@ -906,6 +907,43 @@ export interface TranscriptionChunk extends BaseChunk {
   // Status message
   status?: string;
 }
+
+/**
+ * Audio heard while it is spoken (`LiveTranscriptionRequest.audio`): raw 16-bit little-endian PCM, one channel, at
+ * `sampleRate`, in chunks of any size as they are recorded. A provider that needs another rate gets it resampled.
+ */
+export interface LiveAudio {
+  // The PCM chunks, in order; the transcription ends when they end
+  chunks: AsyncIterable<Uint8Array>;
+  // Samples per second of the chunks (16000, 24000, 48000, …)
+  sampleRate: number;
+}
+
+/**
+ * Request for transcribing audio while it is spoken (`ai.transcribe.live`).
+ *
+ * A model whose `supportedParameters` has `transcribeLive` hears the audio as it arrives and its text streams back
+ * while the person speaks (OpenAI's Realtime transcription). Any other transcription model gets the whole clip, as
+ * WAV, once the chunks end: its text streams back after that when it has `transcribeStream`, and comes in one piece
+ * otherwise (`transcriptionStreaming` says which).
+ */
+export interface LiveTranscriptionRequest extends BaseRequest {
+  // The audio, as it is recorded
+  audio: LiveAudio;
+  // Source language code (e.g., "en")
+  language?: string;
+  // Optional prompt to guide transcription (names, words to expect)
+  prompt?: string;
+}
+
+/**
+ * How a transcription model's text comes back (`transcriptionStreaming`):
+ *
+ * - `live`: audio streams in while it is spoken and the text streams back (`transcribeLive`)
+ * - `text`: a whole clip goes when it ends, and its text streams back (`transcribeStream`)
+ * - `none`: a whole clip goes when it ends, and its text comes in one piece
+ */
+export type TranscriptionStreaming = 'live' | 'text' | 'none';
 
 /**
  * Request for generating speech from text.
@@ -1400,6 +1438,18 @@ export interface Provider<TConfig = any> {
 
   transcribeStream?: ((
     request: TranscriptionRequest,
+    ctx: AIContextAny,
+    config?: TConfig
+  ) => AsyncIterable<TranscriptionChunk>) | undefined;
+
+  /**
+   * Transcribe audio while it is spoken: the request's PCM chunks go to the provider as they arrive, and the text
+   * comes back as it is heard (`delta` chunks; a `segment` per finished stretch of speech), ending with one chunk of
+   * the whole `text` and the call's `usage`. Called only for models with `transcribeLive` (`ai.transcribe.live`
+   * sends the others the whole clip).
+   */
+  transcribeLive?: ((
+    request: LiveTranscriptionRequest,
     ctx: AIContextAny,
     config?: TConfig
   ) => AsyncIterable<TranscriptionChunk>) | undefined;

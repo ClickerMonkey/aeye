@@ -28,6 +28,7 @@ import type {
   RerankResponse,
   SpeechRequest,
   SpeechResponse,
+  LiveTranscriptionRequest,
   TranscriptionChunk,
   TranscriptionRequest,
   TranscriptionResponse,
@@ -45,6 +46,7 @@ import { OPENAI_SCHEMA_DEFAULTS, openaiModelOptions } from './models.js';
 import { outputItemChunk, responseChunks, responseEndChunk, textInput, toHostedTool, toInputContent, toReasoningItems } from './responses.js';
 import { isContextWindowError, parseContextWindowError, type RetryConfig, RetryContext, type RetryEvents, withRetry } from './retry.js';
 import { ContextWindowError, ProviderError } from './types.js';
+import { connectWebSocket, realtimeTranscribe, realtimeURL, type RealtimeConnect } from './realtime.js';
 
 // ============================================================================
 // OpenAI Provider Configuration
@@ -229,6 +231,11 @@ export interface OpenAIConfig {
   retryEvents?: RetryEvents;
   // Hooks for intercepting requests and responses
   hooks?: OpenAIHooks;
+  /**
+   * Opens the WebSocket of a live transcription session (`transcribeLive`): Node's built-in one by default; tests
+   * and other runtimes pass their own.
+   */
+  connectWebSocket?: RealtimeConnect;
   // Default models
   defaultModels?: {
     chat?: ModelInput;
@@ -1948,6 +1955,45 @@ export class OpenAIProvider<TConfig extends OpenAIConfig = OpenAIConfig> impleme
           break;
       }
     }
+  }
+
+  /**
+   * Transcribe audio while it is spoken, over a Realtime API transcription session (`realtime.ts`): the PCM goes
+   * at 24 kHz as it arrives, and the text streams back as it is heard. For models with `transcribeLive` (OpenAI's
+   * Realtime transcription models); `request.extra.session` adds session fields.
+   *
+   * @param request Live transcription request
+   * @param ctx Context object
+   * @param config Optional configuration override
+   * @returns Async generator yielding transcription chunks
+   * @throws {ProviderError} If the session fails
+   */
+  transcribeLive: Provider['transcribeLive'] = async function* (
+    this: OpenAIProvider<TConfig>,
+    request: LiveTranscriptionRequest,
+    ctx: AIContextAny,
+    config?: TConfig
+  ): AsyncIterable<TranscriptionChunk> {
+    const run = this.prepare('transcribe live', request, ctx, undefined, config, undefined, 'transcription');
+    const { config: effective } = run;
+    const headers: Record<string, string> = { Authorization: `Bearer ${effective.apiKey}` };
+    if (effective.organization) headers['OpenAI-Organization'] = effective.organization;
+    if (effective.project) headers['OpenAI-Project'] = effective.project;
+    const session = request.extra?.session;
+    yield* realtimeTranscribe({
+      provider: this.name,
+      url: realtimeURL(effective.baseURL),
+      headers,
+      model: run.model.id,
+      audio: request.audio.chunks,
+      sampleRate: request.audio.sampleRate,
+      language: request.language,
+      prompt: request.prompt,
+      turns: openaiModelOptions(run.modelInfo, this.name).liveTurns ?? 'vad',
+      signal: run.signal,
+      connect: effective.connectWebSocket ?? connectWebSocket,
+      ...(session && typeof session === 'object' ? { session: session as Record<string, unknown> } : {}),
+    });
   }
 
   /**

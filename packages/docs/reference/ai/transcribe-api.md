@@ -22,6 +22,19 @@ for await (const chunk of ai.transcribe.stream({ audio })) {
 }
 ```
 
+### `live.stream(request, ctx?)` / `live.get(request, ctx?)`
+
+Transcription of audio while it is spoken (`LiveTranscriptionRequest`): PCM chunks in, text out as it is heard. See
+[Live Transcription](../../guides/transcription.md#live-transcription).
+
+```typescript
+interface LiveTranscriptionRequest {
+  audio: { chunks: AsyncIterable<Uint8Array>; sampleRate: number }; // 16-bit LE mono PCM
+  language?: string;
+  prompt?: string;
+}
+```
+
 ## Request: `TranscriptionRequest`
 
 ```typescript

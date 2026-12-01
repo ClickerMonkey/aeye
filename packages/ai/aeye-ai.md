@@ -113,6 +113,9 @@ await ai.image.analyze.get({ prompt: 'describe this', images: ['https://...jpg']
 // Speech / Transcription
 const speech = await ai.speech.get({ text: 'Hello there', voice: 'alloy', speed: 1.0 });
 const text = await ai.transcribe.get({ audio: audioBuf, language: 'en' });
+// Live: 16-bit mono PCM chunks in as they are recorded, text out as it is heard (`transcribeLive` models hear it
+// live; others get the whole clip as WAV at the end). transcriptionStreaming(model) says which: live | text | none.
+for await (const c of ai.transcribe.live.stream({ audio: { chunks: pcm, sampleRate: 24000 } })) process.stdout.write(c.delta ?? '');
 
 // Rerank (OpenRouter) / Decisions (OpenAI, OpenRouter, Ollama). A decision model may cap a call
 // (ModelInfo.maxQuestions / maxRequestBytes): an over-cap call throws DecisionLimitError, never split.
@@ -129,7 +132,7 @@ const done = await ai.batch.wait(job, {}); // done.results in request order
 
 `reason: { effort }` is clamped to the model's `reasoningEfforts` with `clampReasoningEffort(effort, accepted)`: nearest accepted, lower on a tie, and `none` only when asked for or alone accepted (`low` on `[none, high, xhigh]` sends `high`). Keep `message.reasoning` when sending a conversation back: `Reasoning.provider` names who produced it, and a provider replays only its own or unnamed reasoning (`replaysTo` in core).
 
-Request/response shapes are exported types: `Request`/`Response`/`Chunk`/`Message` (re-exported from core), plus `EmbeddingRequest`/`EmbeddingResponse`, `ImageGenerationRequest`/`ImageEditRequest`/`ImageGenerationResponse`/`ImageGenerationChunk`, `ImageAnalyzeRequest`, `SpeechRequest`/`SpeechResponse`, `TranscriptionRequest`/`TranscriptionResponse`/`TranscriptionChunk`.
+Request/response shapes are exported types: `Request`/`Response`/`Chunk`/`Message` (re-exported from core), plus `EmbeddingRequest`/`EmbeddingResponse`, `ImageGenerationRequest`/`ImageEditRequest`/`ImageGenerationResponse`/`ImageGenerationChunk`, `ImageAnalyzeRequest`, `SpeechRequest`/`SpeechResponse`, `TranscriptionRequest`/`TranscriptionResponse`/`TranscriptionChunk`, `LiveTranscriptionRequest`/`LiveAudio`/`TranscriptionStreaming`. PCM helpers: `Pcm16Resampler`, `resamplePcm16`, `pcm16Wav`, `pcm16Seconds`, `transcriptionStreaming`.
 
 ## Model selection & the Models API
 

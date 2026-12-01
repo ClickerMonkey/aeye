@@ -1,6 +1,6 @@
 {
   "name": "@aeye/openrouter",
-  "version": "0.11.4",
+  "version": "0.11.5",
   "description": "@aeye OpenRouter - OpenRouter integration for @aeye",
   "type": "module",
   "main": "dist/index.js",
@@ -43,9 +43,9 @@
     "aeye-*.md"
   ],
   "dependencies": {
-    "@aeye/ai": "^0.11.4",
-    "@aeye/core": "^0.11.4",
-    "@aeye/openai": "^0.11.4",
+    "@aeye/ai": "^0.11.5",
+    "@aeye/core": "^0.11.5",
+    "@aeye/openai": "^0.11.5",
     "openai": "^7.45.1"
   },
   "devDependencies": {

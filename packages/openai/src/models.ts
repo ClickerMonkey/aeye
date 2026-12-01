@@ -69,6 +69,13 @@ export interface OpenAIModelOptions {
   transcriptionFormats?: string[];
   /** Transcription: whether the model takes `chunking_strategy`. */
   transcriptionChunking?: boolean;
+  /**
+   * Live transcription (`transcribeLive`, the Realtime API's transcription sessions): how a stretch of speech ends.
+   * `vad`: the server hears the pauses (`server_vad`), and each stretch's text streams after its pause
+   * (gpt-4o-transcribe, gpt-4o-mini-transcribe); `client`: the model transcribes as the audio arrives and the client
+   * commits the audio when it ends (gpt-live-transcribe and gpt-realtime-whisper refuse server VAD). Absent: `vad`.
+   */
+  liveTurns?: 'vad' | 'client';
   /** Images: whether the model makes transparent backgrounds. */
   transparentBackground?: boolean;
   /** Images: whether edits take `input_fidelity`. */

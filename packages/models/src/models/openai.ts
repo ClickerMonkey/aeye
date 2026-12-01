@@ -472,7 +472,7 @@ export const openaiModels: ModelInfo[] = [{
   maxOutputTokens: 2000,
   tier: 'efficient',
   capabilities: new Set(['hearing', 'zdr']),
-  supportedParameters: new Set(['transcribeStream', 'transcribePrompt']),
+  supportedParameters: new Set(['transcribeStream', 'transcribePrompt', 'transcribeLive']),
   pricing: {
     audio: {
       input: 1.25,
@@ -486,6 +486,7 @@ export const openaiModels: ModelInfo[] = [{
   providerOptions: {
     openai: {
       responsesOnly: false,
+      liveTurns: "vad",
       transcriptionFormats: [
         "json",
         "text"
@@ -539,7 +540,7 @@ export const openaiModels: ModelInfo[] = [{
   maxOutputTokens: 2000,
   tier: 'efficient',
   capabilities: new Set(['hearing', 'zdr']),
-  supportedParameters: new Set(['transcribeStream', 'transcribePrompt']),
+  supportedParameters: new Set(['transcribeStream', 'transcribePrompt', 'transcribeLive']),
   pricing: {
     audio: {
       input: 1.25,
@@ -552,7 +553,8 @@ export const openaiModels: ModelInfo[] = [{
   },
   providerOptions: {
     openai: {
-      responsesOnly: false
+      responsesOnly: false,
+      liveTurns: "vad"
     }
   },
   privacy: {
@@ -660,7 +662,7 @@ export const openaiModels: ModelInfo[] = [{
   maxOutputTokens: 2000,
   tier: 'flagship',
   capabilities: new Set(['hearing', 'zdr']),
-  supportedParameters: new Set(['transcribeStream', 'transcribePrompt']),
+  supportedParameters: new Set(['transcribeStream', 'transcribePrompt', 'transcribeLive']),
   pricing: {
     audio: {
       input: 2.5,
@@ -674,6 +676,7 @@ export const openaiModels: ModelInfo[] = [{
   providerOptions: {
     openai: {
       responsesOnly: false,
+      liveTurns: "vad",
       transcriptionFormats: [
         "json",
         "text"
@@ -3270,17 +3273,23 @@ export const openaiModels: ModelInfo[] = [{
 }, {
   id: 'gpt-live-transcribe',
   provider: 'openai',
-  name: 'GPT-Live-Transcribe',
+  name: 'GPT Live Transcribe',
   contextWindow: 0,
   tier: 'flagship',
-  capabilities: new Set(['zdr']),
-  pricing: {},
+  capabilities: new Set(['zdr', 'hearing']),
+  supportedParameters: new Set(['transcribeLive', 'transcribePrompt']),
+  pricing: {
+    audio: {
+      perSecond: 0.00028333333333333335
+    }
+  },
   schema: {
     base: "openai"
   },
   providerOptions: {
     openai: {
-      responsesOnly: false
+      responsesOnly: false,
+      liveTurns: "client"
     }
   },
   privacy: {
@@ -3605,14 +3614,20 @@ export const openaiModels: ModelInfo[] = [{
   contextWindow: 16000,
   maxOutputTokens: 2000,
   tier: 'flagship',
-  capabilities: new Set(['toolsStrict', 'zdr']),
-  pricing: {},
+  capabilities: new Set(['zdr', 'hearing']),
+  supportedParameters: new Set(['transcribeLive', 'transcribePrompt']),
+  pricing: {
+    audio: {
+      perSecond: 0.00028333333333333335
+    }
+  },
   schema: {
     base: "openai"
   },
   providerOptions: {
     openai: {
-      responsesOnly: false
+      responsesOnly: false,
+      liveTurns: "client"
     }
   },
   privacy: {
@@ -4048,7 +4063,7 @@ export const openaiModels: ModelInfo[] = [{
   contextWindow: 0,
   tier: 'flagship',
   capabilities: new Set(['hearing', 'zdr']),
-  supportedParameters: new Set(['transcribePrompt']),
+  supportedParameters: new Set(['transcribePrompt', 'transcribeLive']),
   pricing: {},
   retiresAt: '2027-02-26',
   schema: {
@@ -4057,6 +4072,7 @@ export const openaiModels: ModelInfo[] = [{
   providerOptions: {
     openai: {
       responsesOnly: false,
+      liveTurns: "vad",
       transcriptionFormats: [
         "json",
         "text",

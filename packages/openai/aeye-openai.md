@@ -89,6 +89,7 @@ const res = await executor(
 | `retry` | `RetryConfig` | Per-provider retry (maxRetries, initialDelay, retryableStatuses, etc.) |
 | `retryEvents` | `RetryEvents` | Retry lifecycle callbacks (e.g. `onRetry`) |
 | `hooks` | `OpenAIHooks` | Per-operation `beforeRequest` / `afterRequest` / `onError` |
+| `connectWebSocket` | `RealtimeConnect` | Opens the WebSocket of a live transcription session (`transcribeLive`); Node's built-in `WebSocket` by default |
 | `defaultModels` | object | Fallback model per capability: `chat`, `imageGenerate`, `imageEdit`, `imageAnalyze`, `transcription`, `speech`, `embedding`. Built-in defaults (the protected `defaults` property, overridable by subclasses): `gpt-image-2`, `gpt-5.4-mini` (image analysis), `gpt-transcribe`, `gpt-4o-mini-tts`, `text-embedding-3-small`; no chat default |
 
 Retry config can also be overridden per request via `request.extra.retry` / `request.extra.retryEvents`.
@@ -111,6 +112,7 @@ Retry config can also be overridden per request via `request.extra.retry` / `req
 | Image generation (+ stream) | `ai.image.generate` | GPT Image (`gpt-image-2`) |
 | Image edit (+ stream) | `ai.image.edit` (`image` + `references`, `mask`, `inputFidelity`) | GPT Image (`gpt-image-2`) |
 | Transcription (+ stream) | `ai.transcribe` (incl. `diarized_json` + `knownSpeakers`) | `gpt-transcribe`, `gpt-4o-transcribe-diarize`, `whisper-1` |
+| Live transcription | `ai.transcribe.live` (Realtime API transcription session over WebSocket: 24 kHz PCM16 in, deltas out; `providerOptions.openai.liveTurns` says whether the server hears pauses or the client commits; `request.extra.session` adds session fields) | `gpt-live-transcribe`, `gpt-realtime-whisper`, `gpt-4o-transcribe`, `gpt-4o-mini-transcribe`, `whisper-1` |
 | Speech / TTS | `ai.speech` (any voice, incl. custom voice ids) | `gpt-4o-mini-tts`, `tts-1`, `tts-1-hd` |
 | Embeddings | `ai.embed` | `text-embedding-3-small` / `-large` |
 

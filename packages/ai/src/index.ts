@@ -8,6 +8,7 @@ export * from './types.js';
 export * from './common.js';
 export * from './modelDetection.js';
 export * from './privacy.js';
+export * from './pcm.js';
 export * from './ai.js';
 export * from './registry.js';
 export * from './apis/models.js';

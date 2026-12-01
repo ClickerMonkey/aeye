@@ -53,6 +53,30 @@ export const overrides: ProviderOverrides = {
     'text-embedding-3-small': { embedding: { dimensions: 1536, dimensionRange: { min: 1, max: 1536 } } },
     'text-embedding-3-large': { embedding: { dimensions: 3072, dimensionRange: { min: 1, max: 3072 } } },
     'text-embedding-ada-002': { embedding: { dimensions: 1536 } },
+
+    // Live transcription (`transcribeLive`): the models a Realtime transcription session takes
+    // (`audio.input.transcription.model`), https://developers.openai.com/api/reference/resources/realtime/client-events
+    // and https://developers.openai.com/api/docs/guides/realtime-transcription (read 2026-11-30). gpt-live-transcribe
+    // and gpt-realtime-whisper transcribe as the audio arrives and refuse server VAD (the client commits); the others
+    // send each stretch of speech's text after its pause. gpt-transcribe is for committed turns only, so it stays a
+    // file model (its text streams, `transcribeStream`). Prices per minute from developers.openai.com/api/docs/pricing.
+    'gpt-live-transcribe': {
+      name: 'GPT Live Transcribe',
+      capabilities: { add: ['hearing'] },
+      supportedParameters: { add: ['transcribeLive', 'transcribePrompt'] },
+      pricing: { audio: { perSecond: 0.017 / 60 } },
+      providerOptions: { openai: { liveTurns: 'client' } },
+    },
+    'gpt-realtime-whisper': {
+      capabilities: { add: ['hearing'], remove: ['toolsStrict'] },
+      supportedParameters: { add: ['transcribeLive', 'transcribePrompt'] },
+      pricing: { audio: { perSecond: 0.017 / 60 } },
+      providerOptions: { openai: { liveTurns: 'client' } },
+    },
+    'gpt-4o-transcribe': { supportedParameters: { add: ['transcribeLive'] }, providerOptions: { openai: { liveTurns: 'vad' } } },
+    'gpt-4o-mini-transcribe': { supportedParameters: { add: ['transcribeLive'] }, providerOptions: { openai: { liveTurns: 'vad' } } },
+    'gpt-4o-mini-transcribe-2025-12-15': { supportedParameters: { add: ['transcribeLive'] }, providerOptions: { openai: { liveTurns: 'vad' } } },
+    'whisper-1': { supportedParameters: { add: ['transcribeLive'] }, providerOptions: { openai: { liveTurns: 'vad' } } },
   },
 
   // <measured> written by `npm run models:measured -- openai` from packages/openai/live (params.json, media.json, limits.json; 2026-11-29); don't edit by hand

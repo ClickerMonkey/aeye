@@ -343,7 +343,7 @@ export function getProviderCapabilities(provider: Provider): Set<ModelCapability
   }
 
   // hearing - Speech-to-text transcription
-  if (provider.transcribe !== undefined || provider.transcribeStream !== undefined) {
+  if (provider.transcribe !== undefined || provider.transcribeStream !== undefined || provider.transcribeLive !== undefined) {
     capabilities.add('hearing');
   }
 

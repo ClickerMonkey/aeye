@@ -1,6 +1,6 @@
 {
   "name": "@aeye/query",
-  "version": "0.11.4",
+  "version": "0.11.5",
   "description": "Query - An LLM-friendly relational query language, runtime & SQL converter",
   "type": "module",
   "main": "dist/index.js",
@@ -36,17 +36,17 @@
     "clean": "rimraf dist"
   },
   "dependencies": {
-    "@aeye/core": "^0.11.4",
-    "@aeye/schema": "0.11.4",
+    "@aeye/core": "^0.11.5",
+    "@aeye/schema": "0.11.5",
     "zod": "^4.6.7",
-    "@aeye/gin": "^0.11.4"
+    "@aeye/gin": "^0.11.5"
   },
   "devDependencies": {
-    "@aeye/ai": "^0.11.4",
-    "@aeye/aws": "^0.11.4",
-    "@aeye/models": "^0.11.4",
-    "@aeye/openai": "^0.11.4",
-    "@aeye/openrouter": "^0.11.4",
+    "@aeye/ai": "^0.11.5",
+    "@aeye/aws": "^0.11.5",
+    "@aeye/models": "^0.11.5",
+    "@aeye/openai": "^0.11.5",
+    "@aeye/openrouter": "^0.11.5",
     "@vitest/coverage-v8": "^3.2.4",
     "tsup": "^8.0.0",
     "tsx": "^4.19.0",

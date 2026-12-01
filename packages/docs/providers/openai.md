@@ -84,6 +84,7 @@ The provider reads what each model takes from its `ModelInfo`, never from its id
 | Image Editing | GPT Image (gpt-image-2) | `ai.image.edit` |
 | Speech (TTS) | gpt-4o-mini-tts, tts-1 | `ai.speech` |
 | Transcription | gpt-transcribe, gpt-4o-transcribe-diarize | `ai.transcribe` |
+| Live transcription | gpt-live-transcribe, gpt-realtime-whisper, gpt-4o(-mini)-transcribe, whisper-1 | `ai.transcribe.live` (Realtime API) |
 | Embeddings | text-embedding-3-* | `ai.embed` |
 | Decisions | gpt-6-luna | `ai.decide` |
 | Batches | Chat and Responses models | `ai.batch` |
