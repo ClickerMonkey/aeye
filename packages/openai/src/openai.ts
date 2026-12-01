@@ -551,6 +551,20 @@ export class OpenAIProvider<TConfig extends OpenAIConfig = OpenAIConfig> impleme
   ): void;
 
   /**
+   * Adds what an OpenAI-compatible embeddings response carries beyond
+   * OpenAI's shape (such as the cost a router reports) to the @aeye response.
+   *
+   * @param result The embeddings response as the endpoint returned it
+   * @param response The @aeye response (mutate in place)
+   * @param config Provider configuration
+   */
+  protected augmentEmbeddingResponse?(
+    result: OpenAI.CreateEmbeddingResponse,
+    response: EmbeddingResponse,
+    config: TConfig,
+  ): void;
+
+  /**
    * The `input` of an embeddings request. OpenAI embeds text only, so an
    * image is refused; providers whose endpoint takes images override this.
    *
@@ -2060,11 +2074,13 @@ export class OpenAIProvider<TConfig extends OpenAIConfig = OpenAIConfig> impleme
     this.augmentEmbeddingRequest?.(params, request, run.config, run);
 
     const result = await this.send('embed', run, request, params, (signal) => run.client.embeddings.create(params, { signal }));
-    return this.finish('embed', run, request, params, {
+    const response: EmbeddingResponse = {
       embeddings: result.data.map(({ embedding, index }) => ({ embedding, index })),
       model: run.model,
       usage: { embeddings: { count: result.data.length, tokens: result.usage?.prompt_tokens, ...(images ? { images } : {}) } },
-    });
+    };
+    this.augmentEmbeddingResponse?.(result, response, run.config);
+    return this.finish('embed', run, request, params, response);
   }
 
   // ============================================================================

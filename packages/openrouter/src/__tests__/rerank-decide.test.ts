@@ -116,3 +116,29 @@ describe('embed', () => {
     expect(response.usage).toEqual({ embeddings: { count: 3, tokens: 9, images: 2 } });
   });
 });
+
+describe('cost with BYOK', () => {
+  // With the user's own key, OpenRouter's `cost` is its fee (often 0) and the provider bills the upstream cost
+  const byok = { cost: 0, is_byok: true, cost_details: { upstream_inference_cost: 0.0007 } };
+
+  it('adds the upstream cost to a decision', async () => {
+    mockPost.mockResolvedValue({ model: 'jev', answers: {}, usage: { input_tokens: 327, output_tokens: 51, ...byok } });
+    const response = await provider.decide!({ input: 'x', questions: { q: { type: 'predicate', instructions: 'q?' } } }, ctx);
+    expect(response.usage).toEqual({ text: { input: 327, output: 51 }, cost: 0.0007 });
+  });
+
+  it('adds the upstream cost to a rerank', async () => {
+    mockPost.mockResolvedValue({ model: 'rerank-v3.5', results: [{ index: 0, relevance_score: 0.5 }], usage: { search_units: 1, ...byok } });
+    const response = await provider.rerank!({ query: 'q', documents: ['a'] }, ctx);
+    expect(response.usage).toEqual({ cost: 0.0007 });
+  });
+
+  it('reads the cost of embeddings, upstream included', async () => {
+    const create = jest.fn().mockResolvedValue({ data: [{ embedding: [1], index: 0 }], usage: { prompt_tokens: 5, total_tokens: 5, cost: 0, is_byok: true, cost_details: { upstream_inference_cost: 1e-7 } } });
+    const OpenAI = jest.requireMock('openai') as jest.Mock;
+    OpenAI.mockImplementation(() => ({ post: mockPost, baseURL: 'https://openrouter.ai/api/v1', embeddings: { create } }));
+    const fresh = new OpenRouterProvider({ apiKey: 'k' });
+    const response = await fresh.embed!({ inputs: ['hello'] }, { ...ctx, metadata: { model: 'openai/text-embedding-3-small' } });
+    expect(response.usage).toEqual({ embeddings: { count: 1, tokens: 5 }, cost: 1e-7 });
+  });
+});

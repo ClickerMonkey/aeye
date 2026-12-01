@@ -15,7 +15,7 @@
  *   forces regardless of strictness). See {@link OpenRouterConfig.defaultParams}.
  */
 
-import type { AIContextAny, BatchJob, EmbeddingInput, EmbeddingRequest, SpeechRequest, TranscriptionRequest, ImageEditRequest, ImageGenerationRequest, ImageGenerationResponse, ImageOutputOptions, Message, ModelCapability, ModelInfo, ModelParameter, ModelTokenizer, Provider } from '@aeye/ai';
+import type { AIContextAny, BatchJob, EmbeddingInput, EmbeddingRequest, EmbeddingResponse, SpeechRequest, TranscriptionRequest, ImageEditRequest, ImageGenerationRequest, ImageGenerationResponse, ImageOutputOptions, Message, ModelCapability, ModelInfo, ModelParameter, ModelTokenizer, Provider } from '@aeye/ai';
 import { detectTier, embeddingImageURL, INPUT_CAPABILITIES, isEmbeddingImage, OUTPUT_CAPABILITIES, refuseHostedToolsUnderZDR, refuseUnderZDR, type ModelPrivacy, type ZDRPolicy } from '@aeye/ai';
 import { type Chunk, type GeneratedImage, type HostedTool, type MessageContent, type Reasoning, type ModelSchema, REASONING_EFFORTS, replaysTo, type Request, type Resource, type Response, type SchemaRejectedError, schemaRejection, type Usage, withAllowedTools } from '@aeye/core';
 import { type BatchSubmission, type DefaultModels, OpenAIConfig, OpenAIProvider, type OperationRun, ProviderError, type RerankParams, fromSystemOneAnswers, toSystemOneParams } from '@aeye/openai';
@@ -28,7 +28,7 @@ import { fetchModels, fetchZDREndpoints } from './source.js';
  * family's models their dialect.
  */
 export const OPENROUTER_SCHEMA_DEFAULTS: ModelSchema = Object.freeze({ base: 'lenient' });
-import type { OpenRouterBatch, OpenRouterChatChunk, OpenRouterDecision, OpenRouterEmbeddingInput, OpenRouterEndpoint, OpenRouterChatRequest, OpenRouterChatResponse, OpenRouterContentPart, OpenRouterImage, OpenRouterMetrics, OpenRouterModel, OpenRouterOutput, OpenRouterPlugin, OpenRouterProviderPreferences, OpenRouterRequestMessage, OpenRouterRerank, OpenRouterServerTool, OpenRouterUsage } from './types.js';
+import type { OpenRouterBatch, OpenRouterChatChunk, OpenRouterDecision, OpenRouterEmbeddingInput, OpenRouterEndpoint, OpenRouterChatRequest, OpenRouterChatResponse, OpenRouterContentPart, OpenRouterCost, OpenRouterImage, OpenRouterMetrics, OpenRouterModel, OpenRouterOutput, OpenRouterPlugin, OpenRouterProviderPreferences, OpenRouterRequestMessage, OpenRouterRerank, OpenRouterServerTool, OpenRouterUsage } from './types.js';
 
 /**
  * OpenRouter provider configuration. Requests always go through chat
@@ -389,9 +389,20 @@ function augmentUsage(target: Usage, usage: OpenRouterUsage) {
       target.tools = { ...target.tools, [tool]: calls };
     }
   }
-  if (usage.cost !== undefined) {
-    target.cost = usage.cost + (usage.is_byok ? usage.cost_details?.upstream_inference_cost ?? 0 : 0);
+  const cost = openRouterCost(usage);
+  if (cost !== undefined) {
+    target.cost = cost;
   }
+}
+
+/**
+ * The full cost of a call as OpenRouter reports it: with BYOK, OpenRouter's
+ * fee (`cost`, often 0) plus what the provider bills the key
+ * (`upstream_inference_cost`). Undefined when it reported no cost.
+ */
+export function openRouterCost(usage: OpenRouterCost | null | undefined): number | undefined {
+  if (usage?.cost === undefined) return undefined;
+  return usage.cost + (usage.is_byok ? usage.cost_details?.upstream_inference_cost ?? 0 : 0);
 }
 
 /**
@@ -791,8 +802,19 @@ export class OpenRouterProvider extends OpenAIProvider<OpenRouterConfig> impleme
     return this.finish('rerank', run, request, params, {
       results: result.results.map(({ index, relevance_score }) => ({ index, score: relevance_score })),
       model: run.model,
-      usage: { cost: result.usage?.cost },
+      usage: { cost: openRouterCost(result.usage) },
     });
+  }
+
+  /**
+   * The cost OpenRouter reports for embeddings (with BYOK, the provider's
+   * bill added), in place of pricing the tokens.
+   */
+  protected override augmentEmbeddingResponse(result: OpenAI.CreateEmbeddingResponse, response: EmbeddingResponse): void {
+    const cost = openRouterCost((result as { usage?: OpenRouterCost }).usage);
+    if (cost !== undefined) {
+      response.usage = { ...response.usage, cost };
+    }
   }
 
   /**
@@ -833,7 +855,7 @@ export class OpenRouterProvider extends OpenAIProvider<OpenRouterConfig> impleme
     return this.finish('decide', run, request, params, {
       answers: fromSystemOneAnswers(result.answers),
       model: run.model,
-      usage: { text: { input: result.usage.input_tokens, output: result.usage.output_tokens || undefined }, cost: result.usage.cost },
+      usage: { text: { input: result.usage.input_tokens, output: result.usage.output_tokens || undefined }, cost: openRouterCost(result.usage) },
     });
   }
 

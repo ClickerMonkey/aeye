@@ -283,15 +283,22 @@ export interface OpenRouterImage {
 }
 
 /**
-* OpenRouter's extended usage information. With BYOK, `cost` is only
+* What OpenRouter says a call cost, on every endpoint that reports usage
+* (chat, embeddings, rerank, decisions, batches). With BYOK, `cost` is only
 * OpenRouter's fee and the provider bills `upstream_inference_cost`.
 */
-export type OpenRouterUsage = OpenAI.CompletionUsage & {
+export interface OpenRouterCost {
   cost?: number;
   is_byok?: boolean;
   cost_details?: {
     upstream_inference_cost?: number | null;
   };
+}
+
+/**
+* OpenRouter's extended usage information: token counts and the cost.
+*/
+export type OpenRouterUsage = OpenAI.CompletionUsage & OpenRouterCost & {
   // Server tool calls made, e.g. `web_search_requests`
   server_tool_use_details?: Record<string, number>;
 }
@@ -363,7 +370,7 @@ export interface OpenRouterEmbeddingInput {
 export interface OpenRouterRerank {
   model: string;
   results: Array<{ index: number; relevance_score: number }>;
-  usage?: { search_units?: number; cost?: number };
+  usage?: { search_units?: number } & OpenRouterCost;
 }
 
 /**
@@ -376,5 +383,5 @@ export type OpenRouterDecisionAnswer = SystemOneAnswer;
  * with its cost.
  */
 export interface OpenRouterDecision extends SystemOneDecision {
-  usage: SystemOneDecision['usage'] & { cost?: number };
+  usage: SystemOneDecision['usage'] & OpenRouterCost;
 }

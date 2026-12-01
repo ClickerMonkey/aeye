@@ -766,15 +766,23 @@ export type ResponseFormat =
  */
 export interface Usage
 {
-  /** Text token usage (chat, completion, etc.) */
+  /**
+   * Text token usage (chat, completion, etc.). Each token is counted once, in
+   * the category it is billed at: the prompt's tokens are `input + cached +
+   * cacheWrite` (plus audio and image input), so `input` alone is only the
+   * part neither read from nor written to the prompt cache. A prompt that is
+   * almost all cache reads or writes has a tiny `input` (OpenAI's Responses
+   * and Chat Completions, and OpenRouter, report prompt totals; providers
+   * split them here).
+   */
   text?: {
-    /** Input tokens used (prompt) */
+    /** Prompt tokens neither read from nor written to the prompt cache */
     input?: number;
-    /** Output tokens used (completion) */
+    /** Output tokens (completion), without reasoning tokens */
     output?: number;
-    /** Cached tokens used, if applicable */
+    /** Prompt tokens read from the prompt cache */
     cached?: number;
-    /** Tokens written to the prompt cache, where the provider bills writes */
+    /** Prompt tokens written to the prompt cache, where the provider bills writes */
     cacheWrite?: number;
   };
   /** Audio usage */
