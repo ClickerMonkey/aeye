@@ -1,6 +1,6 @@
 {
   "name": "@aeye/ai",
-  "version": "0.11.5",
+  "version": "0.12.0",
   "description": "@aeye AI - AI TypeScript library main functionality",
   "type": "module",
   "main": "dist/index.js",
@@ -41,7 +41,7 @@
     "aeye-*.md"
   ],
   "dependencies": {
-    "@aeye/core": "^0.11.5"
+    "@aeye/core": "^0.12.0"
   },
   "devDependencies": {
     "@types/jest": "^30.0.0",

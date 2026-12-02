@@ -1,6 +1,6 @@
 {
   "name": "@aeye/google",
-  "version": "0.11.5",
+  "version": "0.12.0",
   "description": "@aeye Google - Google Gemini API (and Vertex AI) integration for @aeye",
   "type": "module",
   "main": "dist/index.js",
@@ -49,8 +49,8 @@
     "aeye-*.md"
   ],
   "dependencies": {
-    "@aeye/ai": "^0.11.5",
-    "@aeye/core": "^0.11.5",
+    "@aeye/ai": "^0.12.0",
+    "@aeye/core": "^0.12.0",
     "@google/genai": "^3.6.1"
   },
   "devDependencies": {
