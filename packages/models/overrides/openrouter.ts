@@ -80,4 +80,28 @@ export const overrides: ProviderOverrides = {
       set: { embedding: { prefixes: { query: 'Represent this sentence for searching relevant passages: ' } } },
     },
   ],
+
+  models: {
+    // Rerank prices, which the last scrape missed (it listed every rerank model with no price, so a rerank was
+    // estimated at $0). From OpenRouter's model list (`/api/v1/models?output_modalities=all`, read 2026-12-01): Cohere
+    // bills per request ($2.00 per 1,000 searches for v3.5), the others per 1M tokens read.
+    'cohere/rerank-v3.5': { pricing: { perRequest: 0.002 } },
+    'cohere/rerank-4-fast': { pricing: { perRequest: 0.0022 } },
+    'cohere/rerank-4-pro': { pricing: { perRequest: 0.00275 } },
+    'cohere/rerank-5-fast': { pricing: { text: { input: 0.02 } } },
+    'cohere/rerank-5-pro': { pricing: { text: { input: 0.05 } } },
+    'mongodb/rerank-2.5': { pricing: { text: { input: 0.05 } } },
+    'mongodb/rerank-2.5-lite': { pricing: { text: { input: 0.02 } } },
+    'mongodb/rerank-3': { pricing: { text: { input: 0.05 } } },
+    'mongodb/rerank-3-lite': { pricing: { text: { input: 0.02 } } },
+    'qwen/qwen3-reranker-0.6b': { pricing: { text: { input: 0.2 } } },
+    'qwen/qwen3-reranker-8b': { pricing: { text: { input: 0.2 } } },
+
+    // Jev (TypeSafe's System One decision model): "There is no limit on the number of questions in a request"
+    // (docs.typesafe.ai/primitives.md), so no `maxQuestions`; the request body is "At most 32 MiB"
+    // (docs.typesafe.ai/api/errors.md, Request rules). Read 2026-12-01.
+    'typesafe/jev-1.13': { maxRequestBytes: 33_554_432 },
+    'typesafe/jev-1.14': { maxRequestBytes: 33_554_432 },
+    '~typesafe/jev-latest': { maxRequestBytes: 33_554_432 },
+  },
 };

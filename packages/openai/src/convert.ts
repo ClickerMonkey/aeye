@@ -15,6 +15,8 @@ export interface TokenCounts {
   output?: number;
   cached?: number;
   cacheWrite?: number;
+  // The part of `cacheWrite` written with the 12-hour lifetime (priced apart)
+  cacheWriteLong?: number;
   audioInput?: number;
   reasoning?: number;
   audioOutput?: number;
@@ -33,9 +35,10 @@ export function toUsage(counts: TokenCounts): Usage {
     input: nonZero((counts.input ?? 0) - (counts.cached ?? 0) - (counts.cacheWrite ?? 0) - (counts.audioInput ?? 0)),
     output: nonZero((counts.output ?? 0) - (counts.reasoning ?? 0) - (counts.audioOutput ?? 0)),
     cached: nonZero(counts.cached),
-    cacheWrite: nonZero(counts.cacheWrite),
+    cacheWrite: nonZero((counts.cacheWrite ?? 0) - (counts.cacheWriteLong ?? 0)),
+    cacheWriteLong: nonZero(counts.cacheWriteLong),
   };
-  if (text.input || text.output || text.cached || text.cacheWrite) {
+  if (text.input || text.output || text.cached || text.cacheWrite || text.cacheWriteLong) {
     usage.text = text;
   }
   if (counts.reasoning) {
@@ -71,6 +74,8 @@ export function responsesUsage(usage: OpenAI.Responses.ResponseUsage): Usage {
     output: usage.output_tokens,
     cached: usage.input_tokens_details.cached_tokens,
     cacheWrite: usage.input_tokens_details.cache_write_tokens,
+    // 12-hour writes cost 2.5x input against 1.25x for the 30-minute default (developers.openai.com/api/docs/guides/prompt-caching)
+    cacheWriteLong: usage.input_tokens_details.cache_write_tokens_details?.ttl_12h_tokens,
     reasoning: usage.output_tokens_details.reasoning_tokens,
   });
 }

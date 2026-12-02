@@ -475,6 +475,10 @@ export const openaiModels: ModelInfo[] = [{
   supportedParameters: new Set(['transcribeStream', 'transcribePrompt', 'transcribeLive']),
   pricing: {
     audio: {
+      input: 3,
+      output: 0
+    },
+    text: {
       input: 1.25,
       output: 5
     }
@@ -512,6 +516,10 @@ export const openaiModels: ModelInfo[] = [{
   supportedParameters: new Set(['transcribeStream', 'transcribePrompt']),
   pricing: {
     audio: {
+      input: 3,
+      output: 0
+    },
+    text: {
       input: 1.25,
       output: 5
     }
@@ -543,6 +551,10 @@ export const openaiModels: ModelInfo[] = [{
   supportedParameters: new Set(['transcribeStream', 'transcribePrompt', 'transcribeLive']),
   pricing: {
     audio: {
+      input: 3,
+      output: 0
+    },
+    text: {
       input: 1.25,
       output: 5
     }
@@ -665,6 +677,10 @@ export const openaiModels: ModelInfo[] = [{
   supportedParameters: new Set(['transcribeStream', 'transcribePrompt', 'transcribeLive']),
   pricing: {
     audio: {
+      input: 6,
+      output: 0
+    },
+    text: {
       input: 2.5,
       output: 10
     }
@@ -702,6 +718,10 @@ export const openaiModels: ModelInfo[] = [{
   supportedParameters: new Set(['transcribeStream']),
   pricing: {
     audio: {
+      input: 6,
+      output: 0
+    },
+    text: {
       input: 2.5,
       output: 10
     }
@@ -2234,7 +2254,8 @@ export const openaiModels: ModelInfo[] = [{
       input: 10,
       output: 50,
       cached: 1,
-      cacheWrite: 12.5
+      cacheWrite: 12.5,
+      cacheWriteLong: 25
     }
   },
   reasoningEfforts: ["low","medium","high","xhigh","max"],
@@ -2299,7 +2320,8 @@ export const openaiModels: ModelInfo[] = [{
       input: 0.1,
       output: 0.5,
       cached: 0.01,
-      cacheWrite: 0.125
+      cacheWrite: 0.125,
+      cacheWriteLong: 0.25
     }
   },
   reasoningEfforts: ["none","low","medium","high","xhigh","max"],
@@ -2389,7 +2411,8 @@ export const openaiModels: ModelInfo[] = [{
       input: 2,
       output: 10,
       cached: 0.2,
-      cacheWrite: 2.5
+      cacheWrite: 2.5,
+      cacheWriteLong: 5
     }
   },
   reasoningEfforts: ["none","low","medium","high","xhigh","max"],
@@ -2461,7 +2484,8 @@ export const openaiModels: ModelInfo[] = [{
       input: 2,
       output: 10,
       cached: 0.1,
-      cacheWrite: 2.5
+      cacheWrite: 2.5,
+      cacheWriteLong: 5
     }
   },
   reasoningEfforts: ["low","medium","high","xhigh","max"],
@@ -2526,7 +2550,8 @@ export const openaiModels: ModelInfo[] = [{
       input: 1,
       output: 5,
       cached: 0.05,
-      cacheWrite: 1.25
+      cacheWrite: 1.25,
+      cacheWriteLong: 2.5
     }
   },
   reasoningEfforts: ["none","low","medium","high","xhigh","max"],
@@ -2598,7 +2623,8 @@ export const openaiModels: ModelInfo[] = [{
       input: 8,
       output: 40,
       cached: 0.4,
-      cacheWrite: 10
+      cacheWrite: 10,
+      cacheWriteLong: 20
     }
   },
   reasoningEfforts: ["low","medium","high","xhigh","max"],
@@ -2662,7 +2688,8 @@ export const openaiModels: ModelInfo[] = [{
       input: 2,
       output: 10,
       cached: 0.1,
-      cacheWrite: 2.5
+      cacheWrite: 2.5,
+      cacheWriteLong: 5
     }
   },
   reasoningEfforts: ["low","medium","high","xhigh","max"],

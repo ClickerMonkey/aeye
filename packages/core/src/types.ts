@@ -784,6 +784,12 @@ export interface Usage
     cached?: number;
     /** Prompt tokens written to the prompt cache, where the provider bills writes */
     cacheWrite?: number;
+    /**
+     * Prompt tokens written to a longer-lived cache tier, priced apart from
+     * `cacheWrite` (OpenAI's 12-hour lifetime: 2.5x input against 1.25x for
+     * the 30-minute default). Not counted in `cacheWrite`.
+     */
+    cacheWriteLong?: number;
   };
   /** Audio usage */
   audio?: {

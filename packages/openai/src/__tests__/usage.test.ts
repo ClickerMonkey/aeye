@@ -6,7 +6,7 @@
 
 import { AI } from '@aeye/ai';
 import type OpenAI from 'openai';
-import { chatUsage, responsesUsage } from '../convert.js';
+import { chatUsage, responsesUsage, transcriptionUsage } from '../convert.js';
 
 const pricing = { text: { input: 0.1, output: 0.5, cached: 0.01, cacheWrite: 0.125 } };
 const model = { id: 'gpt-6-luna', provider: 'openai', name: 'Luna', capabilities: new Set<never>(), tier: 'flagship' as const, pricing, contextWindow: 1_000_000 };
@@ -28,6 +28,23 @@ describe('responsesUsage', () => {
     expect((usage.text?.input ?? 0) + (usage.text?.cached ?? 0) + (usage.text?.cacheWrite ?? 0)).toBe(wire.input_tokens);
     // 3 × $0.10 + 5610 × $0.125 + 5 × $0.50 per million
     expect(ai.calculateCost(model, usage)).toBeCloseTo(0.00070405, 10);
+  });
+
+  it('prices 12-hour cache writes at their own rate (2.5x input, not the 30-minute 1.25x)', () => {
+    const usage = responsesUsage({
+      input_tokens: 5000,
+      input_tokens_details: { cache_write_tokens: 4000, cache_write_tokens_details: { ttl_12h_tokens: 3000, ttl_30m_tokens: 1000 }, cached_tokens: 0 },
+      output_tokens: 0,
+      output_tokens_details: { reasoning_tokens: 0 },
+      total_tokens: 5000,
+    } as OpenAI.Responses.ResponseUsage);
+
+    expect(usage.text).toEqual({ input: 1000, cacheWrite: 1000, cacheWriteLong: 3000 });
+    const priced = { ...model, pricing: { text: { ...pricing.text, cacheWriteLong: 0.25 } } };
+    // 1000 × $0.10 + 1000 × $0.125 + 3000 × $0.25 per million
+    expect(ai.calculateCost(priced, usage)).toBeCloseTo(0.000975, 10);
+    // without a 12-hour price it costs what a write does
+    expect(ai.calculateCost(model, usage)).toBeCloseTo(0.0006, 10);
   });
 
   it('counts a cache read apart from input', () => {
@@ -66,5 +83,17 @@ describe('chatUsage', () => {
 
     expect(written.text).toEqual({ input: 3, output: 5, cached: undefined, cacheWrite: 5610 });
     expect(read.text).toEqual({ input: 3, output: 5, cached: 5610, cacheWrite: undefined });
+  });
+});
+
+describe('transcriptionUsage', () => {
+  it('prices a token-billed transcript: the text it writes is text output, its audio is audio input', async () => {
+    const { models } = await import('@aeye/models');
+    const info = models.find((m) => m.provider === 'openai' && m.id === 'gpt-4o-transcribe');
+    if (info === undefined) throw new Error('gpt-4o-transcribe is not in @aeye/models');
+    const usage = transcriptionUsage({ type: 'tokens', input_tokens: 1000, output_tokens: 200, total_tokens: 1200, input_token_details: { audio_tokens: 1000, text_tokens: 0 } });
+    expect(usage).toEqual({ text: { output: 200 }, audio: { input: 1000 } });
+    // 1000 audio tokens at $6 and 200 transcript tokens at $10 per million: the transcript is no longer $0
+    expect(ai.calculateCost(info, usage)).toBeCloseTo(0.006 + 0.002, 10);
   });
 });

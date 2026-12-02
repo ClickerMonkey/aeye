@@ -634,6 +634,7 @@ export const openrouterModels: ModelInfo[] = [{
       input: 0.041999999999999996
     }
   },
+  maxRequestBytes: 33554432,
   privacy: {
     zdr: false,
     reason: "no endpoint OpenRouter lists as zero data retention serves ~typesafe/jev-latest"
@@ -4393,7 +4394,8 @@ export const openrouterModels: ModelInfo[] = [{
   tokenizer: 'Cohere',
   capabilities: new Set(['rerank']),
   pricing: {
-    text: {}
+    text: {},
+    perRequest: 0.0022
   },
   privacy: {
     zdr: false,
@@ -4416,7 +4418,8 @@ export const openrouterModels: ModelInfo[] = [{
   tokenizer: 'Cohere',
   capabilities: new Set(['rerank']),
   pricing: {
-    text: {}
+    text: {},
+    perRequest: 0.00275
   },
   privacy: {
     zdr: false,
@@ -4439,7 +4442,9 @@ export const openrouterModels: ModelInfo[] = [{
   tokenizer: 'Cohere',
   capabilities: new Set(['rerank']),
   pricing: {
-    text: {}
+    text: {
+      input: 0.02
+    }
   },
   privacy: {
     zdr: false,
@@ -4462,7 +4467,9 @@ export const openrouterModels: ModelInfo[] = [{
   tokenizer: 'Cohere',
   capabilities: new Set(['rerank']),
   pricing: {
-    text: {}
+    text: {
+      input: 0.05
+    }
   },
   privacy: {
     zdr: false,
@@ -4485,7 +4492,8 @@ export const openrouterModels: ModelInfo[] = [{
   tokenizer: 'Cohere',
   capabilities: new Set(['rerank', 'zdr']),
   pricing: {
-    text: {}
+    text: {},
+    perRequest: 0.002
   },
   privacy: {
     zdr: true,
@@ -13102,7 +13110,9 @@ export const openrouterModels: ModelInfo[] = [{
   tokenizer: 'Other',
   capabilities: new Set(['rerank']),
   pricing: {
-    text: {}
+    text: {
+      input: 0.05
+    }
   },
   privacy: {
     zdr: false,
@@ -13125,7 +13135,9 @@ export const openrouterModels: ModelInfo[] = [{
   tokenizer: 'Other',
   capabilities: new Set(['rerank']),
   pricing: {
-    text: {}
+    text: {
+      input: 0.02
+    }
   },
   privacy: {
     zdr: false,
@@ -13148,7 +13160,9 @@ export const openrouterModels: ModelInfo[] = [{
   tokenizer: 'Other',
   capabilities: new Set(['rerank']),
   pricing: {
-    text: {}
+    text: {
+      input: 0.05
+    }
   },
   privacy: {
     zdr: false,
@@ -13171,7 +13185,9 @@ export const openrouterModels: ModelInfo[] = [{
   tokenizer: 'Other',
   capabilities: new Set(['rerank']),
   pricing: {
-    text: {}
+    text: {
+      input: 0.02
+    }
   },
   privacy: {
     zdr: false,
@@ -21206,7 +21222,9 @@ export const openrouterModels: ModelInfo[] = [{
   tokenizer: 'Qwen3',
   capabilities: new Set(['rerank', 'zdr']),
   pricing: {
-    text: {}
+    text: {
+      input: 0.2
+    }
   },
   privacy: {
     zdr: true,
@@ -21233,7 +21251,9 @@ export const openrouterModels: ModelInfo[] = [{
   tokenizer: 'Qwen3',
   capabilities: new Set(['rerank', 'zdr']),
   pricing: {
-    text: {}
+    text: {
+      input: 0.2
+    }
   },
   privacy: {
     zdr: true,
@@ -24750,6 +24770,7 @@ export const openrouterModels: ModelInfo[] = [{
       input: 0.041999999999999996
     }
   },
+  maxRequestBytes: 33554432,
   privacy: {
     zdr: true,
     zdrBy: "request",
@@ -24782,6 +24803,7 @@ export const openrouterModels: ModelInfo[] = [{
       input: 0.041999999999999996
     }
   },
+  maxRequestBytes: 33554432,
   privacy: {
     zdr: true,
     zdrBy: "request",

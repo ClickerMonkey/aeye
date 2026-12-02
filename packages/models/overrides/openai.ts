@@ -22,6 +22,9 @@ import type { ProviderOverrides } from './types.js';
 
 const strictTools = { capabilities: { add: ['toolsStrict' as const] } };
 
+/** A token-billed transcription model's prices per 1M tokens: text prompt, transcript (text output) and audio input. */
+const transcribePricing = (input: number, output: number, audio: number) => ({ text: { input, output }, audio: { input: audio, output: 0 } });
+
 export const overrides: ProviderOverrides = {
   provider: 'openai',
   defaults: {
@@ -73,9 +76,25 @@ export const overrides: ProviderOverrides = {
       pricing: { audio: { perSecond: 0.017 / 60 } },
       providerOptions: { openai: { liveTurns: 'client' } },
     },
-    'gpt-4o-transcribe': { supportedParameters: { add: ['transcribeLive'] }, providerOptions: { openai: { liveTurns: 'vad' } } },
-    'gpt-4o-mini-transcribe': { supportedParameters: { add: ['transcribeLive'] }, providerOptions: { openai: { liveTurns: 'vad' } } },
-    'gpt-4o-mini-transcribe-2025-12-15': { supportedParameters: { add: ['transcribeLive'] }, providerOptions: { openai: { liveTurns: 'vad' } } },
+    // Token-billed transcription: the model pages price the prompt and the transcript as TEXT tokens and the audio as
+    // AUDIO input (gpt-4o-transcribe: text $2.50 in / $10.00 out, audio $6.00 in; mini: $1.25 / $5.00, audio $3.00;
+    // developers.openai.com/api/docs/models, read 2026-12-01). The scrape put the text prices under audio, so the
+    // transcript (reported as text output) priced at $0; `audio.output` is 0 since none of them makes audio.
+    'gpt-4o-transcribe': { supportedParameters: { add: ['transcribeLive'] }, providerOptions: { openai: { liveTurns: 'vad' } }, pricing: transcribePricing(2.5, 10, 6) },
+    'gpt-4o-transcribe-diarize': { pricing: transcribePricing(2.5, 10, 6) },
+    'gpt-4o-mini-transcribe': { supportedParameters: { add: ['transcribeLive'] }, providerOptions: { openai: { liveTurns: 'vad' } }, pricing: transcribePricing(1.25, 5, 3) },
+    'gpt-4o-mini-transcribe-2025-03-20': { pricing: transcribePricing(1.25, 5, 3) },
+    'gpt-4o-mini-transcribe-2025-12-15': { supportedParameters: { add: ['transcribeLive'] }, providerOptions: { openai: { liveTurns: 'vad' } }, pricing: transcribePricing(1.25, 5, 3) },
+
+    // 12-hour cache writes (Responses `prompt_cache_ttl: '12h'`): 2.5x input, against 1.25x for the 30-minute default
+    // (`cacheWrite`). The pricing page's "12h write" column, developers.openai.com/api/docs/pricing (read 2026-12-01).
+    'gpt-6-astra': { pricing: { text: { cacheWriteLong: 25 } } },
+    'gpt-6-luna': { pricing: { text: { cacheWriteLong: 0.25 } } },
+    'gpt-6-sol': { pricing: { text: { cacheWriteLong: 5 } } },
+    'gpt-6.1-sol': { pricing: { text: { cacheWriteLong: 5 } } },
+    'gpt-6.1-terra': { pricing: { text: { cacheWriteLong: 2.5 } } },
+    'gpt-6.2-astra': { pricing: { text: { cacheWriteLong: 20 } } },
+    'gpt-6.2-sol': { pricing: { text: { cacheWriteLong: 5 } } },
     'whisper-1': { supportedParameters: { add: ['transcribeLive'] }, providerOptions: { openai: { liveTurns: 'vad' } } },
   },
 
