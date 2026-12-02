@@ -205,6 +205,19 @@ export class EmbedAPI<T extends AIBaseTypes> extends GetAPI<T, EmbeddingRequest,
     return estimateEmbeddingUsage(embeddingInputs(request));
   }
 
+  /**
+   * The response's usage, with the estimated text tokens when the provider
+   * reported neither tokens nor a cost (Gemini's and some Bedrock models'
+   * embeddings don't), so a per-token price still prices the call.
+   */
+  protected extractUsage(response: EmbeddingResponse, estimatedUsage: Usage): Usage {
+    const usage = response.usage;
+    if (!usage) return estimatedUsage;
+    const estimated = estimatedUsage.embeddings?.tokens;
+    if (usage.cost !== undefined || usage.embeddings?.tokens !== undefined || !estimated) return usage;
+    return { ...usage, embeddings: { ...usage.embeddings, tokens: estimated } };
+  }
+
   protected getHandlerGetMethod(
     handler?: ModelHandlerFor<T>
   ): ((request: EmbeddingRequest, ctx: AIContext<T>) => Promise<EmbeddingResponse>) | undefined {

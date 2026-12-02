@@ -205,6 +205,18 @@ describe('Embed API', () => {
       expect(response.embeddings).toHaveLength(2);
     });
 
+    it('prices estimated tokens when the provider reports none', async () => {
+      const afterRequest = jest.fn();
+      const provider1 = createMockProvider({ name: 'provider1', models: [...createMockModels('provider1'), imageModel] });
+      provider1.embed = async (request) => ({ embeddings: embeddingInputs(request).map((_, index) => ({ embedding: [0.1], index })), model: 'provider1-clip', usage: { embeddings: { count: 1 } } });
+      const ai = AI.with().providers({ provider1 }).create({ models }).withHooks({ afterRequest });
+      await ai.models.refresh();
+      await ai.embed.get({ texts: ['abcdefgh'] }, { metadata: { model: 'provider1-clip' } });
+      const [, , , , , usage, cost] = afterRequest.mock.calls[0];
+      expect(usage).toEqual({ embeddings: { count: 1, tokens: 2 } });
+      expect(cost).toBeCloseTo(2 * 0.8 / 1_000_000);
+    });
+
     it('keeps text-only requests on text models', async () => {
       const beforeRequest = jest.fn();
       const ai = create().withHooks({ beforeRequest });
