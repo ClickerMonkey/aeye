@@ -165,6 +165,8 @@ export interface ModelPricing {
     cached?: number;
     // Writing to the prompt cache, where billed separately
     cacheWrite?: number;
+    // Writing to a longer-lived cache tier (OpenAI's 12-hour lifetime), where priced apart from `cacheWrite`
+    cacheWriteLong?: number;
   };
   audio?: {
     input?: number;
@@ -1713,6 +1715,10 @@ export interface AIConfig<
 
   // Default cost for unknown models (per 1M tokens)
   defaultCostPerMillionTokens?: number;
+
+  // The estimate (in dollars) a call gets when its model isn't free but its estimate came to $0, so a budget can
+  // still hold and refuse it (default `DEFAULT_FALLBACK_ESTIMATE`, $0.01). See `AI.guardEstimate`.
+  fallbackEstimate?: number;
 }
 
 /**

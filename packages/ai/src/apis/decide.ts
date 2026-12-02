@@ -77,6 +77,16 @@ export function checkDecisionLimits(model: Pick<ModelInfo, 'id' | 'maxQuestions'
   }
 }
 
+/**
+ * Input tokens a decision model adds around every call's input and
+ * questions (its template), which it bills as input. Measured on Jev 1.14
+ * through OpenRouter (2026-12-01): a 33-character input with one question
+ * billed 283 input tokens, about 260 more than the text itself, and each
+ * further question about 16 (which the questions' own JSON covers). Rounded
+ * up so a decision is never estimated below what it costs.
+ */
+export const DECISION_PROMPT_OVERHEAD = 300;
+
 export class DecideAPI<T extends AIBaseTypes> extends GetAPI<T, DecisionRequest, DecisionResponse> {
   protected getRequiredCapabilities(provided: ModelCapability[], request: DecisionRequest): ModelCapability[] {
     return ['decision', ...(request.images?.length ? ['vision' as const] : []), ...provided];
@@ -102,10 +112,16 @@ export class DecideAPI<T extends AIBaseTypes> extends GetAPI<T, DecisionRequest,
     return selected.provider.decide(request, ctx, selected.providerConfig);
   }
 
+  /**
+   * The input and questions, plus the prompt the model wraps them in
+   * (`DECISION_PROMPT_OVERHEAD`), which System One models bill as input.
+   */
   protected estimateRequestUsage(request: DecisionRequest): Usage {
     const questions: Message = { role: 'user', content: JSON.stringify(request.questions) };
     const input: Message[] = typeof request.input === 'string' ? [{ role: 'user', content: request.input }] : request.input;
-    return this.ai.estimateRequestUsage({ messages: [...input, questions] });
+    const usage = this.ai.estimateRequestUsage({ messages: [...input, questions] });
+    const text = usage.text ?? {};
+    return { ...usage, text: { ...text, input: (text.input ?? 0) + DECISION_PROMPT_OVERHEAD } };
   }
 
   protected getHandlerGetMethod(handler?: ModelHandlerFor<T>): ((request: DecisionRequest, ctx: AIContext<T>) => Promise<DecisionResponse>) | undefined {

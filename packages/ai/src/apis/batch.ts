@@ -93,7 +93,7 @@ export class BatchAPI<T extends AIBaseTypes> {
     }
     for (const request of requests) {
       const usage = this.ai.estimateRequestUsage(request);
-      await hooks.beforeRequest?.(fullCtx, request, selected, usage, this.ai.calculateCost(selected.model, usage) * BATCH_PRICE);
+      await hooks.beforeRequest?.(fullCtx, request, selected, usage, this.ai.guardEstimate(selected.model, this.ai.calculateCost(selected.model, usage) * BATCH_PRICE, 'batch'));
     }
 
     // The provider reads the selected model from the context, as for chat

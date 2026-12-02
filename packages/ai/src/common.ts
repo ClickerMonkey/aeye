@@ -151,3 +151,25 @@ export function applyModelOverride<M extends ModelInfo>(model: M, over: Partial<
     ...(embedding ? { embedding: mergeData(model.embedding ?? {}, embedding) } : {}),
   };
 }
+
+/**
+ * What a model's prices say about paying for it: `paid` when any price is
+ * above 0, `free` when it says so (prices listed and all 0, as a local
+ * Ollama model's are, or an OpenRouter `:free` id), `unknown` when it lists
+ * no price at all (a scrape that missed it, a router priced per call).
+ */
+export function pricingStatus(model: Pick<ModelInfo, 'id' | 'pricing'>): 'paid' | 'free' | 'unknown' {
+  if (model.id.endsWith(':free')) return 'free';
+  const prices: number[] = [];
+  const collect = (value: unknown): void => {
+    if (typeof value === 'number') prices.push(value);
+    else if (Array.isArray(value)) value.forEach(collect);
+    else if (value !== null && typeof value === 'object') Object.values(value).forEach(collect);
+  };
+  collect(model.pricing);
+  if (prices.some((price) => price > 0)) return 'paid';
+  return prices.length > 0 ? 'free' : 'unknown';
+}
+
+/** The estimate a call gets when its model isn't free but its estimate came to $0 (`AIConfig.fallbackEstimate`). */
+export const DEFAULT_FALLBACK_ESTIMATE = 0.01;

@@ -16,6 +16,7 @@ import { ModelsAPI } from './apis/models.js';
 import { SpeechAPI } from './apis/speech.js';
 import { TranscribeAPI } from './apis/transcribe.js';
 import { ModelRegistry } from './registry.js';
+import { DEFAULT_FALLBACK_ESTIMATE, pricingStatus } from './common.js';
 import type {
   AgentInput,
   AIBaseMetadata,
@@ -628,6 +629,30 @@ export class AI<T extends AIBaseTypes> {
     return usage;
   }
 
+  /** Models whose $0 estimate was already reported, so each is reported once. */
+  private readonly fallbackReported = new Set<string>();
+
+  /**
+   * A call's estimate, never $0 on a model that isn't free: a model with a
+   * price whose estimate still came to $0 (an estimator that missed what it
+   * bills), or one with no prices at all, gets `AIConfig.fallbackEstimate`
+   * (default `DEFAULT_FALLBACK_ESTIMATE`) so a budget can still hold and
+   * refuse it. Reported once per model and kind through `console.warn`.
+   * @internal
+   */
+  guardEstimate(model: ModelInfo<AIProviderNames<T>>, estimate: number, kind: string): number {
+    if (estimate > 0) return estimate;
+    const status = pricingStatus(model);
+    if (status === 'free') return estimate;
+    const fallback = this.config.fallbackEstimate ?? DEFAULT_FALLBACK_ESTIMATE;
+    const key = `${model.provider}/${model.id}/${kind}`;
+    if (!this.fallbackReported.has(key)) {
+      this.fallbackReported.add(key);
+      console.warn(`@aeye/ai: the ${kind} estimate for ${model.provider}/${model.id} came to $0 (${status === 'paid' ? 'its prices miss what this call bills' : 'it lists no prices'}); estimating $${fallback} instead`);
+    }
+    return fallback;
+  }
+
   /**
    * Calculate cost for a request (used by API classes)
    * Matches the structure of Usage to ModelPricing for accurate cost calculation.
@@ -666,6 +691,7 @@ export class AI<T extends AIBaseTypes> {
       perMillion(usage.text?.output, text.output) +
       perMillion(usage.text?.cached, text.cached ?? text.input) +
       perMillion(usage.text?.cacheWrite, text.cacheWrite ?? text.input) +
+      perMillion(usage.text?.cacheWriteLong, text.cacheWriteLong ?? text.cacheWrite ?? text.input) +
       perMillion(usage.audio?.input, audio.input) +
       perMillion(usage.audio?.output, audio.output) +
       (usage.audio?.seconds ?? 0) * (audio.perSecond ?? 0) +

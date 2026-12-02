@@ -37,6 +37,7 @@
 
 import { getChunksFromResponse, getResponseFromChunks, structuredOutput, type Executor, type MessageContentType, type ResponseFormat, type Streamer, type Usage } from '@aeye/core';
 import { INPUT_CAPABILITIES, OUTPUT_CAPABILITIES, supportedRequest } from '../common.js';
+import { LENIENT, type Bound } from '@aeye/core';
 import type { AI } from '../ai.js';
 import type {
   AIBaseTypes,
@@ -120,6 +121,21 @@ const SAMPLING: ReadonlyArray<readonly [ModelParameter, 'temperature' | 'topP' |
  *
  * @template T - AIBaseTypes container with all type information
  */
+/** The answer tokens a chat call is estimated at (or its `maxTokens` when lower). */
+export const CHAT_OUTPUT_ESTIMATE = 1024;
+
+/** How many conversations' last prompt sizes the chat estimate remembers. */
+const SENT_PROMPTS_KEPT = 1000;
+
+/** A schema as the model reads it (its lenient JSON Schema), for estimating its tokens; empty when it can't render. */
+function schemaText(schema: Bound<any>): string {
+  try {
+    return JSON.stringify(schema.render(LENIENT).jsonSchema);
+  } catch {
+    return '';
+  }
+}
+
 export class ChatAPI<T extends AIBaseTypes> extends BaseAPI<
   T,
   Request,
@@ -280,8 +296,49 @@ export class ChatAPI<T extends AIBaseTypes> extends BaseAPI<
     return supportedRequest(request, selected.model).request;
   }
 
+  /** The prompt tokens last sent per model and `cacheKey`: the part of the next prompt the provider has cached. */
+  private readonly sentPrompts = new Map<string, number>();
+
+  /**
+   * A conservative estimate of a chat call, so a budget never holds less than it costs:
+   *
+   * - the prompt is the messages plus every tool's definition and the response schema (the model reads them all);
+   * - cache-aware: a request with a `cacheKey` (one conversation) has the part of its prompt the last request with
+   *   that key sent priced as a cache read, on a model that reads a cache; the rest, never seen before, is priced as a
+   *   cache write where writes cost more than input. Without a `cacheKey` what the provider cached is unknowable, so
+   *   the whole prompt is priced at the higher of input and cache write;
+   * - the answer: `CHAT_OUTPUT_ESTIMATE` tokens, or `maxTokens` when lower (a typical answer, not the cap: the real
+   *   cost settles after the call).
+   */
   protected estimateRequestUsage(request: Request, selected: SelectedModelFor<T>): Usage {
-    return this.ai.estimateRequestUsage(request);
+    const usage = this.ai.estimateRequestUsage(request);
+    const tokens = (text: string) => this.ai.estimateRequestUsage({ messages: [{ role: 'user', content: text }] }).text?.input ?? 0;
+    const schemas = [
+      ...(request.tools ?? []).map((tool) => `${tool.name} ${tool.description ?? ''} ${schemaText(tool.parameters)}`),
+      ...(typeof request.responseFormat === 'object' ? [schemaText(request.responseFormat.type)] : []),
+    ];
+    const prompt = (usage.text?.input ?? 0) + schemas.reduce((sum, text) => sum + tokens(text), 0);
+
+    const pricing = selected.model.pricing.text ?? {};
+    const key = request.cacheKey === undefined ? undefined : `${selected.model.provider}/${selected.model.id}\0${request.cacheKey}`;
+    const seen = key === undefined || pricing.cached === undefined ? 0 : Math.min(this.sentPrompts.get(key) ?? 0, prompt);
+    if (key !== undefined) {
+      this.sentPrompts.delete(key);
+      this.sentPrompts.set(key, prompt);
+      if (this.sentPrompts.size > SENT_PROMPTS_KEPT) this.sentPrompts.delete(this.sentPrompts.keys().next().value!);
+    }
+    const fresh = prompt - seen;
+    const writes = (pricing.cacheWrite ?? 0) > (pricing.input ?? 0);
+    const cap = selected.model.maxOutputTokens && selected.model.maxOutputTokens > 0 ? selected.model.maxOutputTokens : Infinity;
+    const output = Math.min(request.maxTokens ?? CHAT_OUTPUT_ESTIMATE, CHAT_OUTPUT_ESTIMATE, cap);
+    return {
+      ...usage,
+      text: {
+        ...(writes ? { cacheWrite: fresh } : { input: fresh }),
+        ...(seen > 0 ? { cached: seen } : {}),
+        ...(output > 0 ? { output } : {}),
+      },
+    };
   }
 
   protected async executeRequest<TRuntimeContext extends AIContext<T>>(

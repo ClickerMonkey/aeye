@@ -198,7 +198,7 @@ export abstract class BaseAPI<
 
       // Estimate usage
       const estimatedUsage = this.estimateRequestUsage(request, finalSelected);
-      const estimatedCost = this.estimateRequestCost(estimatedUsage, finalSelected);
+      const estimatedCost = this.ai.guardEstimate(finalSelected.model, this.estimateRequestCost(estimatedUsage, finalSelected), this.getErrorType('request').replace(/-failed$/, ''));
 
       // Run beforeRequest hook (hook can override provider config)
       await hooks.beforeRequest?.(fullCtx, request, finalSelected, estimatedUsage, estimatedCost);
@@ -280,7 +280,7 @@ export abstract class BaseAPI<
 
       // Estimate usage
       const estimatedUsage = this.estimateRequestUsage(request, finalSelected);
-      const estimatedCost = this.estimateRequestCost(estimatedUsage, finalSelected);
+      const estimatedCost = this.ai.guardEstimate(finalSelected.model, this.estimateRequestCost(estimatedUsage, finalSelected), this.getErrorType('request').replace(/-failed$/, ''));
 
       // Run beforeRequest hook
       await hooks.beforeRequest?.(fullCtx, request, finalSelected, estimatedUsage, estimatedCost);
