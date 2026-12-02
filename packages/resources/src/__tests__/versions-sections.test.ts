@@ -75,9 +75,12 @@ function expectCovers(version: ResourceVersion): void {
 }
 
 describe("version sections", () => {
-  it("cut markdown by heading path", () => {
-    const version: ResourceVersion = { kind: "markdown", converter: "x", from: "html", text: "intro\n# A\none\n## B\ntwo\n# A\nthree" };
-    expect(sectionTexts(version)).toEqual([[ROOT_SECTION_KEY, "intro\n"], ["A", "# A\none\n"], ["A > B", "## B\ntwo\n"], ["A ~2", "# A\nthree"]]);
+  it("cut markdown by heading path, shaped so small sections merge", () => {
+    const long = (word: string) => Array(80).fill(word).join(" ");
+    const text = `intro\n# A\n${long("one")}\n## B\ntwo\n# A\n${long("three")}`;
+    const version: ResourceVersion = { kind: "markdown", converter: "x", from: "html", text };
+    // the short B joins its parent A; the short intro joins A too, so that section sits at the root
+    expect(sectionTexts(version).map(([key]) => key)).toEqual([ROOT_SECTION_KEY, "A"]);
     expectCovers(version);
   });
 

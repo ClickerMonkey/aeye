@@ -56,7 +56,7 @@ function makePdf(text: string): Buffer {
 describe("code slicer", () => {
   it("keeps text before the first declaration and covers the whole file", async () => {
     const input = "// License: MIT\nimport { a } from './a';\n\nexport function one() {\n  return a;\n}\n";
-    const { resource, slices } = await registry.load({ location: "/virtual/one.ts", type: "typescript", input }, { maxChars: 2000 });
+    const { resource, slices } = await registry.load({ location: "/virtual/one.ts", type: "typescript", input }, { maxChars: 2000, sections: false });
     expect(slices.map((slice) => slice.text).join("")).toBe(resource.parts[0].text);
     expect(slices[0].text).toContain("License: MIT");
     expect(slices[0].context?.declaration).toBeUndefined();
@@ -73,7 +73,7 @@ describe("code slicer", () => {
       "export const two = 2;",
       "",
     ].join("\n");
-    const { slices } = await registry.load({ location: "/virtual/add.ts", type: "typescript", input }, { maxChars: 2000 });
+    const { slices } = await registry.load({ location: "/virtual/add.ts", type: "typescript", input }, { maxChars: 2000, sections: false });
     const sections = new Set(slices.map((slice) => slice.sectionId));
     expect(sections.size).toBe(2);
     expect(slices[0].text.startsWith("/** Adds. */")).toBe(true);
@@ -83,7 +83,7 @@ describe("code slicer", () => {
 
   it("uses language patterns for python, keeping decorators with the def", async () => {
     const input = "import os\n\n@cache\ndef first():\n    x = 1\n    return x\n\nclass Second:\n    def method(self):\n        pass\n";
-    const { slices } = await registry.load({ location: "/virtual/mod.py", type: "python", input }, { maxChars: 2000 });
+    const { slices } = await registry.load({ location: "/virtual/mod.py", type: "python", input }, { maxChars: 2000, sections: false });
     const declarations = slices.map((slice) => slice.context?.declaration);
     expect(declarations).toEqual([undefined, "def first():", "class Second:"]);
     expect(slices[1].text.startsWith("@cache")).toBe(true);
@@ -91,7 +91,7 @@ describe("code slicer", () => {
 
   it("only attaches links that appear in each slice", async () => {
     const input = "import { a } from './a';\n\nexport function one() {\n  return 'https://one.example.com/x';\n}\n";
-    const { slices } = await registry.load({ location: "/virtual/links.ts", type: "typescript", input }, { maxChars: 2000 });
+    const { slices } = await registry.load({ location: "/virtual/links.ts", type: "typescript", input }, { maxChars: 2000, sections: false });
     const fn = slices.find((slice) => slice.context?.declaration?.includes("one"))!;
     expect(fn.links.map((link) => link.value)).toEqual(["https://one.example.com/x"]);
     expect(slices[0].links.map((link) => link.value)).toEqual(["./a"]);
@@ -101,7 +101,7 @@ describe("code slicer", () => {
 describe("markdown slicer", () => {
   it("keeps text before the first heading and ignores # lines in code fences", async () => {
     const input = "Intro paragraph.\n\n# Setup\n\n```sh\n# install deps\nnpm i\n```\n\n## Usage\n\nRun it.\n";
-    const { resource, slices } = await registry.load({ location: "/virtual/guide.md", type: "markdown", input }, { maxChars: 2000 });
+    const { resource, slices } = await registry.load({ location: "/virtual/guide.md", type: "markdown", input }, { maxChars: 2000, sections: false });
     expect(slices.map((slice) => slice.text).join("")).toBe(resource.parts[0].text);
     expect(slices[0].text).toBe("Intro paragraph.\n\n");
     expect(slices[0].context).toBeUndefined();
@@ -410,7 +410,7 @@ describe("summaries", () => {
     };
     const { resource, slices } = await registry.load(
       { location: "/virtual/sum.md", type: "markdown", input: doc },
-      { summarize, summaryScope: "both" },
+      { summarize, summaryScope: "both", sections: false },
     );
     expect(calls.map((call) => call.scope).sort()).toEqual(["resource", "section", "section"]);
     expect(slices[0].context).toMatchObject({ summary: "About numbers.", sectionSummary: "About One." });
@@ -418,7 +418,7 @@ describe("summaries", () => {
     expect(slices[1].embedText).toContain("Section summary: About Two.");
 
     // Slicing again reuses the cached summaries.
-    await registry.slice(resource, { summarize, summaryScope: "both" });
+    await registry.slice(resource, { summarize, summaryScope: "both", sections: false });
     expect(calls.length).toBe(3);
   });
 

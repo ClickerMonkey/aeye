@@ -12,6 +12,7 @@ import {
 } from "../utils.js";
 import { defaultTextSegmenter } from "../segmenters/index.js";
 import { sectionKeys } from "../section-keys.js";
+import { DEFAULT_SECTION_MAX_CHARS, DEFAULT_SECTION_MIN_CHARS, type SectionShapeOptions, mergeSmallPieces } from "./shape.js";
 
 const JS_DECLARATION_PATTERN = /^(export\s+)?(default\s+)?(declare\s+)?(abstract\s+)?(async\s+)?(function\*?|class|interface|type|enum|const|let|var|namespace|module)\b/;
 const GENERIC_DECLARATION_PATTERN = /^((public|private|protected|internal|static|final|abstract|sealed|open|override|data|export|async|suspend|inline|extern|pub)\s+)*(function|class|interface|enum|struct|record|object|trait|fun|func|def|fn|protocol|extension|namespace|module|typedef|template|impl)\b/;
@@ -53,6 +54,14 @@ export interface CodeBlock {
   path: string[];
   /** The block's stable key, from its path (see {@link sectionKeys}). */
   key: string;
+  /** When small declarations were merged into one block: the name (or declaration line) of each, in order. */
+  merged?: string[];
+}
+
+/** How {@link splitCodeBlocks} finds and shapes blocks. */
+export interface CodeBlockOptions extends CodeParserOptions, SectionShapeOptions {
+  /** `false` gives one block per declaration exactly as written (nothing merges): the behavior before shaping. Defaults to true. */
+  shape?: boolean;
 }
 
 /** An identifier or quoted name right after a declaration keyword, past a Go receiver or generic parameters. */
@@ -84,8 +93,12 @@ export function declarationName(line: string, pattern: RegExp, type?: ResourceTy
  * header, imports) is its own block, so the blocks cover the whole text. Doc comments and decorators
  * directly above a declaration stay with it. Each block's key comes from the name it declares, so it
  * stays the same when code moves around it.
+ *
+ * Shaping (on unless `shape: false`): a block with less than `minChars` of real content (whitespace not counted) is
+ * merged into a neighbour without making it longer than `maxChars`, so a preamble of imports joins the first
+ * declaration and a run of one-line constants becomes one block (its path the names joined, `merged` listing them).
  */
-export function splitCodeBlocks(text: string, type: ResourceType, options: CodeParserOptions = {}): CodeBlock[] {
+export function splitCodeBlocks(text: string, type: ResourceType, options: CodeBlockOptions = {}): CodeBlock[] {
   const pattern = options.declarationPattern ?? CODE_DECLARATION_PATTERNS[type] ?? GENERIC_DECLARATION_PATTERN;
   const topLevelOnly = options.topLevelOnly ?? true;
   const lines = text.split(/(?<=\n)/);
@@ -129,8 +142,37 @@ export function splitCodeBlocks(text: string, type: ResourceType, options: CodeP
       path: [entry.name ?? entry.declaration],
     });
   });
-  const keys = sectionKeys(blocks.map((block) => block.path));
-  return blocks.map((block, index) => ({ ...block, key: keys[index] }));
+  const shaped = options.shape === false ? blocks : shapeBlocks(text, blocks, options);
+  const keys = sectionKeys(shaped.map((block) => block.path));
+  return shaped.map((block, index) => ({ ...block, key: keys[index] }));
+}
+
+/** Merges blocks with too little content into a neighbour (see {@link splitCodeBlocks}). */
+function shapeBlocks(text: string, blocks: ReadonlyArray<Omit<CodeBlock, "key">>, options: SectionShapeOptions): Array<Omit<CodeBlock, "key">> {
+  const minChars = Math.max(0, options.minChars ?? DEFAULT_SECTION_MIN_CHARS);
+  const maxChars = Math.max(1, options.maxChars ?? DEFAULT_SECTION_MAX_CHARS);
+  type Piece = Omit<CodeBlock, "key"> & { content: number; labels: string[] };
+  const pieces: Piece[] = blocks.map((block) => ({
+    ...block,
+    content: text.slice(block.start, block.end).replace(/\s+/g, "").length,
+    labels: block.path.length > 0 ? [...block.path] : [],
+  }));
+  const merged = mergeSmallPieces(pieces, minChars, maxChars, (first, second): Piece => {
+    const labels = [...first.labels, ...second.labels];
+    const declaration = first.declaration ?? second.declaration;
+    const name = labels.length === 1 ? (first.name ?? second.name) : undefined;
+    return {
+      start: first.start,
+      end: second.end,
+      ...(declaration === undefined ? {} : { declaration }),
+      ...(name === undefined ? {} : { name }),
+      path: labels.length === 0 ? [] : [labels.join(", ")],
+      content: first.content + second.content,
+      labels,
+      ...(labels.length > 1 ? { merged: labels } : {}),
+    };
+  });
+  return merged.map(({ content: _content, labels: _labels, ...block }) => block);
 }
 
 export const codeSlicer: ResourceSlicer = {
@@ -158,7 +200,9 @@ export const codeSlicer: ResourceSlicer = {
         .filter((line) => importPattern.test(line))
         .map(normalizeDeclaration);
 
-      for (const block of splitCodeBlocks(text, resource.type, codeOpts)) {
+      for (const block of splitCodeBlocks(text, resource.type, context.options.sections === false
+        ? { ...codeOpts, shape: false }
+        : { maxChars: Math.max(maxChars, DEFAULT_SECTION_MAX_CHARS), ...codeOpts, ...context.options.sections })) {
         const blockText = text.slice(block.start, block.end);
         const sectionId = `${part.location}#block/${block.key}`;
         const segments = await segment(blockText, {

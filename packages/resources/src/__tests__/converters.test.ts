@@ -262,8 +262,9 @@ describe("parsing through versions", () => {
   it("sections a parsed resource's version with keys that match its slices", async () => {
     const { resource, slices } = await registry.load({ location: "/virtual/p.html", type: "html", input: "<h1>A</h1><p>one</p><h2>B</h2><p>two</p>" }, { maxChars: 2000 });
     const version = resource.version;
-    expect(version && sectionVersion(version).map((section) => section.key)).toEqual(["A", "A > B"]);
-    expect(slices.map((slice) => slice.sectionId?.split("#section/")[1])).toEqual(["A", "A > B"]);
+    // both shaped the same way: B is too small to stand alone, so it merges into its parent A
+    expect(version && sectionVersion(version).map((section) => section.key)).toEqual(["A"]);
+    expect([...new Set(slices.map((slice) => slice.sectionId?.split("#section/")[1]))]).toEqual(["A"]);
   });
 
   it("slices csv through its tables", async () => {

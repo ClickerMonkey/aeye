@@ -21,9 +21,11 @@ export type { PartLinkContext, VersionParserSpec } from "./parsers/version.js";
 export { TypeStack, runStack } from "./stack.js";
 export type { StackMember, StackOutcome } from "./stack.js";
 export { splitMarkdownSections } from "./slicers/markdown.js";
-export type { MarkdownSection } from "./slicers/markdown.js";
+export type { MarkdownSection, MarkdownSectionOptions } from "./slicers/markdown.js";
+export { BREADCRUMB_SEPARATOR, DEFAULT_SECTION_MAX_CHARS, DEFAULT_SECTION_MIN_CHARS, breadcrumb, commonPath, mergeSmallPieces, withBreadcrumb } from "./slicers/shape.js";
+export type { SectionShapeOptions, ShapePiece } from "./slicers/shape.js";
 export { CODE_DECLARATION_PATTERNS, CODE_NAME_PATTERNS, declarationName, splitCodeBlocks } from "./slicers/code.js";
-export type { CodeBlock } from "./slicers/code.js";
+export type { CodeBlock, CodeBlockOptions } from "./slicers/code.js";
 export {
   CODE_TYPES,
   DEFAULT_EXTENSION_TYPES,

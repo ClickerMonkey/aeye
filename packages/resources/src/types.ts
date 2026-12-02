@@ -1,6 +1,7 @@
 import type { Readable } from "node:stream";
 import type { HtmlToMarkdownOptions } from "./html/markdown.js";
 import type { ResourceVersion, Table } from "./versions.js";
+import type { SectionShapeOptions } from "./slicers/shape.js";
 
 export type ResourceType = string;
 export type ResourceInput = string | Uint8Array | ArrayBuffer | URL | Readable | ReadableStream<Uint8Array> | AsyncIterable<string | Uint8Array> | Iterable<string | Uint8Array> | (() => AsyncIterable<Uint8Array>);
@@ -313,6 +314,12 @@ export interface SliceOptions {
   buildEmbedText?: (context: EmbedTextContext) => string;
   /** Options for code slicing behavior. */
   code?: CodeParserOptions;
+  /**
+   * How the markdown and code slicers shape sections before slicing them: sections with too little real content merge
+   * into a neighbour (`minChars`, default 200), merges stay under `maxChars` (default 4000, or the slice `maxChars` when
+   * larger). `false` keeps one section per heading or declaration exactly as written.
+   */
+  sections?: SectionShapeOptions | false;
   /**
    * Summarizes resources and/or sections (see {@link SliceOptions.summaryScope}); the results land
    * in each slice's `context.summary` / `context.sectionSummary` and in its embed text. Summaries

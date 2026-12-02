@@ -30,7 +30,7 @@ describe("default resource registry", () => {
       input: "# Intro\n\nHello world.\n\n## Details\n\nVisit [docs](./docs.md)."
     };
 
-    const { resource, slices } = await registry.load(source, { maxChars: 32, minChars: 10 });
+    const { resource, slices } = await registry.load(source, { maxChars: 32, minChars: 10, sections: false });
 
     expect(resource.defaultSlicer).toBe("markdown");
     expect(slices.map((slice) => slice.text).join("")).toBe(resource.parts[0].text);
@@ -45,7 +45,7 @@ describe("default resource registry", () => {
       input: "import { thing } from './dep';\n\nexport function greet(name: string) {\n  return `hi ${name}`;\n}\n"
     };
 
-    const { slices } = await registry.load(source, { maxChars: 80, minChars: 20 });
+    const { slices } = await registry.load(source, { maxChars: 80, minChars: 20, sections: false });
 
     expect(slices.length).toBeGreaterThan(0);
     // The import preamble is its own slice and keeps the import link.

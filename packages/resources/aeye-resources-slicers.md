@@ -40,7 +40,10 @@ fences), builds a heading breadcrumb (`slice.context.headings`, e.g. `Intro > De
 segments each section. Text before the first heading is its own section with no headings, so the
 slices always cover the whole text. `slice.sectionId` = `<part>#section/<key>`, where the key comes
 from the heading path (see [Stable section keys](#stable-section-keys)).
-`splitMarkdownSections(text)` is exported and returns `{ start, end, headings, key }` per section.
+Sections are shaped into useful pieces of context first (see [Section shaping](#section-shaping)), so no
+section is just a title and none is uselessly small.
+`splitMarkdownSections(text, options?)` is exported and returns `{ start, end, headings, key,
+breadcrumb, contextText, part? }` per section.
 - Default boundaries: `["\n\n", "\n", ". ", " "]` (sentence-aware).
 - Per-slice links: markdown `[](…)` links + bare URLs. Used for HTML too (HTML is parsed to markdown).
 
@@ -61,8 +64,52 @@ Declaration-aware. Splits at top-level (unindented) declarations and attaches im
   `CODE_NAME_PATTERNS` entry (`shell`: `deploy()` / `function deploy`; `sql`: `create table users`).
   `declarationName(line, pattern, type?)` is exported. A nameless declaration (`export default
   function () {}`) is keyed by its declaration line.
+- Blocks with little content merge with a neighbour (see [Section shaping](#section-shaping)): a short
+  import preamble joins the first declaration, a run of one-line constants becomes one block whose
+  path is the names joined (`ONE, TWO, THREE`) and whose `merged` lists them.
 - Default boundaries: `["\n\n", "\n", " "]`.
 - Per-slice links: the part's links that appear in the slice + import/require specifiers + bare URLs.
+
+## Section shaping
+
+A heading on its own, or a section of one short line, makes poor context: it has no content, or it
+has lost the neighbours and titles that gave it meaning. `splitMarkdownSections` (and so the
+`markdown` slicer and the markdown version sectioner) and `splitCodeBlocks` (and the `code` slicer)
+shape what they find:
+
+- **Lone headings fold forward.** A heading with nothing of its own under it joins its first
+  subsection (`# Guide\n## Setup\n### Install\nRun it.` is one section, `Guide > Setup > Install`).
+  Blank text before the first heading joins it too.
+- **Small sections merge.** A section with less than `minChars` of real content (heading lines and
+  whitespace not counted; default `DEFAULT_SECTION_MIN_CHARS` = 200) merges into the neighbour it
+  shares the most heading path with (a sibling or its parent before another branch), smallest
+  first, never past `maxChars` (default `DEFAULT_SECTION_MAX_CHARS` = 4000; the slicers use their
+  slice `maxChars` when larger). A merged section takes the heading path its parts share; a piece
+  with no content (a trailing empty heading) never changes the other's path, and always merges.
+- **Long sections split.** A markdown section longer than `maxChars` is split on paragraph breaks
+  (never inside a code fence) into about-equal pieces that all keep its heading path (`part` says
+  which piece of how many; repeats are keyed `~2`, `~3`).
+- **Breadcrumbs.** Every markdown section has `breadcrumb` (`Guide > Setup > Install`) and
+  `contextText` (the text led by its breadcrumb and a blank line), so content never loses its
+  titles. `breadcrumb(path, title?)` and `withBreadcrumb(text, path, title?)` build them for any
+  path, led by a document title when it isn't already the first heading. Slices carry the path in
+  `context.headings` and their embed text's `Headings:` line as before.
+
+```ts
+splitMarkdownSections(text);                                // shaped (default)
+splitMarkdownSections(text, { minChars: 400, maxChars: 3000 });
+splitMarkdownSections(text, { shape: false });              // one section per heading, as written
+splitCodeBlocks(text, "typescript", { minChars: 0 });       // merge only blocks with no content
+await registry.load("/docs/guide.md", { sections: false }); // slicers: no shaping
+await registry.load("/docs/guide.md", { sections: { minChars: 300 } });
+```
+
+`mergeSmallPieces(pieces, minChars, maxChars, merge)` is exported for shaping your own sectioner's
+pieces the same way.
+
+**Behavior change:** shaping is on by default. Documents with small sections now give fewer, larger
+sections (keyed, and `sectionId`'d, at the heading path their parts share); pass `{ shape: false }`
+to the split functions or `sections: false` to the slicers for the old output.
 
 ## Stable section keys
 
@@ -110,6 +157,7 @@ All apply to every slicer and can be set **per call** or **per type** via `confi
 | `code.topLevelOnly` | `true` | only unindented lines can start a block |
 | `code.importPattern` | import/require regex | what counts as an import prefix |
 | `code.maxImportPrefixes` | `5` | how many import lines to attach |
+| `sections` | `{ minChars: 200, maxChars: max(4000, maxChars) }` | [section shaping](#section-shaping) for the markdown and code slicers; `false` turns it off |
 | `summarize` | — | `(SummaryRequest) => Promise<string \| undefined>`; see [Summaries](#summaries) |
 | `summaryScope` | `"resource"` | `"resource"`, `"section"` or `"both"` |
 | `summaryConcurrency` | `4` | max concurrent `summarize` calls |

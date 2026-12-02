@@ -47,7 +47,11 @@ function whole(version: ResourceVersion): VersionSection[] {
   return keyed([{ path: [], title: version.title ?? "", start: 0, end: versionText(version).length }]);
 }
 
-/** Markdown versions by heading path. */
+/**
+ * Markdown versions by heading path, shaped as {@link splitMarkdownSections} shapes them by default (a lone heading folds
+ * into what follows, sections with little content merge with a neighbour, long ones split on paragraphs), so the keys
+ * match the markdown slicer's section ids.
+ */
 export const markdownSectioner: VersionSectioner = {
   id: "markdown-headings",
   supports: (version) => version.kind === "markdown",

@@ -19,15 +19,15 @@ describe("section keys", () => {
 
 describe("markdown section keys", () => {
   it("come from the heading path and survive content moving", () => {
-    const before = splitMarkdownSections("# A\none\n# B\ntwo\n").map((s) => s.key);
-    const after = splitMarkdownSections("new intro\n# B\ntwo, longer\n# A\none\n").map((s) => s.key);
+    const before = splitMarkdownSections("# A\none\n# B\ntwo\n", { shape: false }).map((s) => s.key);
+    const after = splitMarkdownSections("new intro\n# B\ntwo, longer\n# A\none\n", { shape: false }).map((s) => s.key);
     expect(before).toEqual(["A", "B"]);
     expect(after).toEqual([ROOT_SECTION_KEY, "B", "A"]);
   });
 
   it("key nested and repeated headings, ignoring fenced ones", () => {
     const text = "intro\n# Guide\nhello\n```\n# not a heading\n```\n## Usage\nrun it\n# Guide\nagain\n";
-    expect(splitMarkdownSections(text).map((s) => [s.key, text.slice(s.start, s.end)])).toEqual([
+    expect(splitMarkdownSections(text, { shape: false }).map((s) => [s.key, text.slice(s.start, s.end)])).toEqual([
       [ROOT_SECTION_KEY, "intro\n"],
       ["Guide", "# Guide\nhello\n```\n# not a heading\n```\n"],
       ["Guide > Usage", "## Usage\nrun it\n"],
@@ -37,7 +37,7 @@ describe("markdown section keys", () => {
 
   it("make the markdown slicer's section ids stable", async () => {
     const ids = async (input: string) =>
-      (await registry.load({ location: "/virtual/guide.md", type: "markdown", input }, { maxChars: 2000 })).slices.map((s) => s.sectionId);
+      (await registry.load({ location: "/virtual/guide.md", type: "markdown", input }, { maxChars: 2000, sections: false })).slices.map((s) => s.sectionId);
     const first = await ids("# Setup\nA.\n## Usage\nB.\n");
     const second = await ids("Preface.\n\n# Setup\nA, longer.\n## Usage\nB.\n");
     expect(second.slice(1)).toEqual(first);
@@ -48,7 +48,7 @@ describe("markdown section keys", () => {
 describe("code block keys", () => {
   it("come from declared names, with the preamble at the root", () => {
     const text = "import x from 'x';\n\n/** Reads. */\nexport function read() {\n  return 1;\n}\nclass Store {}\nexport const LIMIT = 3;\nexport default function () {}\n";
-    const blocks = splitCodeBlocks(text, "typescript");
+    const blocks = splitCodeBlocks(text, "typescript", { shape: false });
     expect(blocks.map((b) => b.key)).toEqual([ROOT_SECTION_KEY, "read", "Store", "LIMIT", "export default function () {}"]);
     expect(blocks.map((b) => b.name)).toEqual([undefined, "read", "Store", "LIMIT", undefined]);
     expect(text.slice(blocks[1].start, blocks[1].end).startsWith("/** Reads. */")).toBe(true);
@@ -75,7 +75,7 @@ describe("code block keys", () => {
 
   it("make the code slicer's section ids stable", async () => {
     const ids = async (input: string) =>
-      new Set((await registry.load({ location: "/virtual/a.ts", type: "typescript", input }, { maxChars: 2000 })).slices.map((s) => s.sectionId));
+      new Set((await registry.load({ location: "/virtual/a.ts", type: "typescript", input }, { maxChars: 2000, sections: false })).slices.map((s) => s.sectionId));
     const first = await ids("export function a() {}\nexport function b() {}\n");
     const second = await ids("import y from 'y';\nexport function b() {}\nexport function a() { return 1; }\n");
     for (const id of first) {
