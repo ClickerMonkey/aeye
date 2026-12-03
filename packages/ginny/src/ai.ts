@@ -1,6 +1,7 @@
 import { loadConfig } from './config';
 import { logger, genId } from './logger';
-import { AI, type Provider } from '@aeye/ai';
+import { AI, type AIContextRequired, type AIMetadataRequired, type Provider } from '@aeye/ai';
+import type { Tool } from '@aeye/core';
 import { OpenAIProvider } from '@aeye/openai';
 import { OpenRouterProvider } from '@aeye/openrouter';
 import { AWSBedrockProvider } from '@aeye/aws';
@@ -360,3 +361,25 @@ logger.addMemProbe(() => {
   try { return `sessionFns=${sessionLoadedFns.size} sessionTypes=${sessionLoadedTypes.size} sessionVars=${sessionLoadedVars.size}`; }
   catch { return null; }
 });
+
+/** The type parameters `ai` was built with. */
+export type GinnyTypes = typeof ai extends AI<infer T> ? T : never;
+/** The context a ginny component is called with. */
+export type GinnyCtx = AIContextRequired<GinnyTypes>;
+/** The metadata a ginny component carries. */
+export type GinnyMeta = AIMetadataRequired<GinnyTypes>;
+
+/**
+ * A ginny tool, spelled out. Tools whose schema comes from gin's grammar
+ * declare their type with this: the inferred param type is the grammar
+ * expanded structurally (megabytes of type text), which TypeScript refuses
+ * to serialize (TS7056). Naming the params (`GinShapes.ExprDef`,
+ * `TypeDef`, ...) keeps the type readable and the declaration emittable.
+ * Prompts that hand out such tools pass their type arguments to
+ * `ai.prompt<...>()` for the same reason.
+ */
+export type GinnyTool<
+  TName extends string,
+  TParams extends object,
+  TOutput = string,
+> = Tool<GinnyCtx, GinnyMeta, TName, TParams, Promise<TOutput>, []>;

@@ -2,7 +2,7 @@ import { a } from '@aeye/schema';
 import { GinGrammarStatic, grammarDefs, grammarKey, type GinShapes } from '@aeye/gin';
 import type { TypeDef } from '@aeye/gin';
 import { valueSchemaFor, type GrammarCtx } from '../schemas';
-import { ai } from '../ai';
+import { ai, type GinnyTool } from '../ai';
 import { modelFor, toolIterationsConfig } from '../model-selection';
 import { refreshVarsGlobal } from '../vars-global';
 import { ask } from '../tools/ask';
@@ -37,7 +37,7 @@ const getVar = ai.tool({
   },
 });
 
-const createVar = ai.tool({
+const createVar: GinnyTool<'create_var', { name: string; type: GinShapes.TypeDef; value: unknown; docs?: string }> = ai.tool({
   name: 'create_var',
   description: 'Create a new persistent var.',
   instructions: 'Create a typed named var. Provide name, type (TypeDef JSON), value, optional docs.',
@@ -69,7 +69,12 @@ const createVar = ai.tool({
   },
 });
 
-export const dba = ai.prompt({
+export const dba = ai.prompt<
+  'dba',
+  { description: string },
+  { use: string[]; created: string[] },
+  [typeof searchVars, typeof getVar, typeof createVar, typeof ask]
+>({
   name: 'dba',
   description: 'Curate the catalog of named typed values (vars.*).',
   metadata: modelFor('dba'),

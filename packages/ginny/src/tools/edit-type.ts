@@ -1,7 +1,7 @@
 import { a } from '@aeye/schema';
 import type { TypeDef } from '@aeye/gin';
 import { GinGrammar } from '@aeye/gin';
-import { ai } from '../ai';
+import { ai, type GinnyTool } from '../ai';
 import type { GrammarCtx } from '../schemas';
 
 /**
@@ -23,7 +23,7 @@ import type { GrammarCtx } from '../schemas';
  *     `text` is not).
  *   - Changing the underlying type class (e.g. `obj` → `list`).
  */
-export const editType = ai.tool({
+export const editType: GinnyTool<'edit_type', { name: string; def: TypeDef }> = ai.tool({
   name: 'edit_type',
   description: 'Replace a saved type with a new definition; rejects breaking changes.',
   instructions:

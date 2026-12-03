@@ -1,7 +1,7 @@
 import { a } from '@aeye/schema';
 import { Code, GinGrammar, Problems } from '@aeye/gin';
-import type { Problem } from '@aeye/gin';
-import { ai } from '../ai';
+import type { GinShapes, Problem } from '@aeye/gin';
+import { ai, type GinnyTool } from '../ai';
 import type { GrammarCtx } from '../schemas';
 import { logger, genId } from '../logger';
 
@@ -23,7 +23,7 @@ const WRITE_MAX_ARGS_LENGTH = (() => {
   return Number.isFinite(n) && n > 0 ? n : 16384;
 })();
 
-export const write = ai.tool({
+export const write: GinnyTool<'write', { program: GinShapes.ExprDef }> = ai.tool({
   name: 'write',
   description: 'Write a gin program expression and store it as the draft.',
   instructions:

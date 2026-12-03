@@ -3,7 +3,7 @@ import type { Message } from '@aeye/core';
 import { GinGrammar, ObjType } from '@aeye/gin';
 import type { GrammarCtx } from '../schemas';
 import type { TypeDef, Type } from '@aeye/gin';
-import { ai } from '../ai';
+import { ai, type GinnyTool } from '../ai';
 import { modelFor, toolIterationsConfig } from '../model-selection';
 import { ask } from '../tools/ask';
 import { printFn } from '../tools/print-fn';
@@ -36,7 +36,16 @@ const getFn = ai.tool({
   },
 });
 
-const createNewFn = ai.tool({
+/** The function a designer tool decides on (create_new_fn / edit_fn): name, brief and signature. */
+interface FnSpec {
+  name: string;
+  description: string;
+  args: TypeDef;
+  returns: TypeDef;
+  types?: Record<string, TypeDef>;
+}
+
+const createNewFn: GinnyTool<'create_new_fn', FnSpec> = ai.tool({
   name: 'create_new_fn',
   description: 'Spin up a programmer to implement a new function and persist it.',
   instructions:
@@ -304,7 +313,7 @@ const createNewFn = ai.tool({
  * record is overwritten on `finish()` only after the programmer
  * reaches a passing test.
  */
-const editFn = ai.tool({
+const editFn: GinnyTool<'edit_fn', FnSpec> = ai.tool({
   name: 'edit_fn',
   description: 'Edit a saved function: new signature (compat-checked) + fresh body authored by an inner programmer.',
   instructions:
@@ -490,7 +499,12 @@ function safeToCode(t: { toCode?: () => string; name?: string } | undefined): st
   catch { return t.name ?? '<unrenderable>'; }
 }
 
-export const designer = ai.prompt({
+export const designer = ai.prompt<
+  'designer',
+  { description: string },
+  { use: string[]; created: string[] },
+  [typeof searchFns, typeof getFn, typeof printFn, typeof createNewFn, typeof editFn, typeof ask]
+>({
   name: 'designer',
   description: 'Design or reuse gin functions — the reusable building blocks of programs.',
   metadata: modelFor('designer'),

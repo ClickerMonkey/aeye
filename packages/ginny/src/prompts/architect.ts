@@ -1,4 +1,4 @@
-import { a } from '@aeye/schema';
+import { a, type Bundle } from '@aeye/schema';
 import { GinGrammar } from '@aeye/gin';
 import type { GrammarCtx } from '../schemas';
 import type { TypeDef } from '@aeye/gin';
@@ -37,7 +37,23 @@ const getType = ai.tool({
   },
 });
 
-export const architect = ai.prompt({
+/** What the architect answers: types to reuse and types to create (gin's grammar, bound per ctx). */
+interface ArchitectResult {
+  use: string[];
+  create: TypeDef[];
+}
+
+const ArchitectOutput: Bundle<ArchitectResult, [ctx: GrammarCtx, input?: { description: string }]> = GinGrammar.result(a.object({
+  use: a.array(a.string()).default([]).describe('Names of existing types to use'),
+  create: a.array(a.ref('TypeDef')).default([]).describe('New type definitions'),
+})).adapt((ctx: GrammarCtx, _input?: { description: string }) => [ctx.registry]);
+
+export const architect = ai.prompt<
+  'architect',
+  { description: string },
+  ArchitectResult,
+  [typeof searchTypes, typeof getType, typeof ask]
+>({
   name: 'architect',
   description: 'Design or pick gin types that satisfy a shape request.',
   metadata: modelFor('architect'),
@@ -60,8 +76,5 @@ Request: {{description}}`,
   // delegation (which would arrive at the API without its matching
   // tool result and 400 the request).
   excludeMessages: true,
-  schema: GinGrammar.result(a.object({
-    use: a.array(a.string()).default([]).describe('Names of existing types to use'),
-    create: a.array(a.ref('TypeDef')).default([]).describe('New type definitions'),
-  })).adapt((ctx: GrammarCtx, _input?: { description: string }) => [ctx.registry]),
+  schema: ArchitectOutput,
 });

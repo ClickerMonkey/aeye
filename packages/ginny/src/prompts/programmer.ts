@@ -360,7 +360,23 @@ If a prop isn't in the type's definition above, it doesn't exist — the
 engine will reject the program. Check the type's method list before
 writing the path.`;
 
-export const programmer = ai.prompt({
+/** The programmer's tools, in the order it's handed them. */
+type ProgrammerTools = [
+  typeof findOrCreateTypes,
+  typeof findOrCreateFunctions,
+  typeof findOrCreateVars,
+  typeof write,
+  typeof test,
+  typeof finish,
+  typeof research,
+  typeof ask,
+  typeof searchFns,
+  typeof searchVars,
+  typeof printFn,
+  typeof editType,
+];
+
+export const programmer = ai.prompt<'gin_programmer', {}, string, ProgrammerTools>({
   name: 'gin_programmer',
   description: 'Write, test, and finalize a gin program.',
   metadata: modelFor('programmer'),
