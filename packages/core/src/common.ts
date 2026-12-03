@@ -1,4 +1,4 @@
-import { Chunk, ComponentOutput, Events, GeneratedAudio, Instance, Model, ModelInput, Reasoning, Resource, Response, Runner, Usage } from "./types.js";
+import { AnyComponent, Chunk, ComponentOutput, Events, GeneratedAudio, Instance, Model, ModelInput, Reasoning, Resource, Response, Runner, Usage } from "./types.js";
 
 /**
  * A flexible function type that can be:
@@ -545,10 +545,16 @@ export function getChunksFromResponse(response: Response): Chunk[] {
 /**
  * Creates a runner that emits events during component execution.
  * 
- * @param events 
- * @returns 
- */ // @ts-ignore
+ * Type `TRoot` as your root component (`withEvents<typeof myAgent>({...})`) and every handler's
+ * instance is the union of the components in its tree, so checking `instance.component.name`
+ * narrows to that component. Without a type argument the handlers see `AnyComponent`.
+ *
+ * @param events - The handlers to call.
+ * @returns A runner to pass as `runner` in the context.
+ */
 export function withEvents<TRoot extends AnyComponent>(events: Events<TRoot>): Runner {
+  // The runner runs every component in the tree, so it calls the handlers with whichever one it has.
+  const handlers = events as unknown as Events<AnyComponent>;
   let instanceIndex = 0;
   const runner: Runner = (component, input, context, getOutput) => {
     type C = typeof component;
@@ -572,25 +578,22 @@ export function withEvents<TRoot extends AnyComponent>(events: Events<TRoot>): R
     instanceContext.instance = instance;
 
     if (instance.parent) {
-      // @ts-ignore
-      events.onChild?.(instance.parent, instance);
+      handlers.onChild?.(instance.parent, instance);
     }
 
-    // @ts-ignore
-    events.onStatus?.(instance);
+    handlers.onStatus?.(instance);
 
     instance.status = 'running';
     instance.started = Date.now();
 
-    const output = getOutput(instanceContext, events);
+    const output = getOutput(instanceContext, handlers);
 
     // Helper to update instance status on completion
     const markCompleted = (result: any) => {
       instance.status = 'completed';
       instance.completed = Date.now();
       instance.output = result;
-      // @ts-ignore
-      events.onStatus?.(instance);
+      handlers.onStatus?.(instance);
     };
 
     // Helper to update instance status on error
@@ -602,8 +605,7 @@ export function withEvents<TRoot extends AnyComponent>(events: Events<TRoot>): R
       }
       instance.completed = Date.now();
       instance.error = error;
-      // @ts-ignore
-      events.onStatus?.(instance);
+      handlers.onStatus?.(instance);
     };
 
     // Helper to wrap an async generator with status tracking

@@ -198,11 +198,59 @@ export type ComponentOutput<C extends AnyComponent> = C extends Component<infer 
 export type ComponentRefs<C extends AnyComponent> = C extends Component<infer t0, infer t1, infer t2, infer t3, infer t4, infer TRefs> ? TRefs : never;
 
 /**
- * All components referenced directly or indirectly by a given component.
+ * True when T is `any`.
  */
-export type ComponentsAll<C extends AnyComponent> = C extends Component<infer t0, infer t1, infer t2, infer t3, infer t4, infer TRefs>
-  ? C | TRefs[number] | ComponentsAll<TRefs[number]>
+type IsAny<T> = 0 extends (1 & T) ? true : false;
+
+/**
+ * The components a component (or each component of a union) references directly.
+ * A component whose refs are untyped (`any`, as on `AnyComponent`) may run any component, so it gives `AnyComponent`.
+ */
+export type ComponentChildren<C> = C extends Component<any, any, any, any, any, infer TRefs>
+  ? IsAny<TRefs> extends true ? AnyComponent : TRefs[number]
   : never;
+
+/**
+ * Like ComponentChildren, but leaves out untyped refs so the walk below has nothing endless to follow.
+ */
+type TypedChildren<C> = C extends Component<any, any, any, any, any, infer TRefs>
+  ? IsAny<TRefs> extends true ? never : TRefs[number]
+  : never;
+
+/**
+ * `AnyComponent` for each component whose refs are untyped, otherwise never.
+ */
+type UntypedRefs<C> = C extends Component<any, any, any, any, any, infer TRefs>
+  ? IsAny<TRefs> extends true ? AnyComponent : never
+  : never;
+
+/**
+ * Walks the component tree one level at a time (breadth first), gathering every component it meets.
+ *
+ * Written tail-recursive with a level counter on purpose: the earlier form
+ * (`C | TRefs[number] | ComponentsAll<TRefs[number]>`) never ended for `AnyComponent`
+ * (its refs are `any`, so it recursed into itself), which gave consumers TS2589
+ * "Type instantiation is excessively deep and possibly infinite" on `Events<AnyComponent>`
+ * and on `withEvents({...})` without a type argument. The result is still the plain union of
+ * the exact component types, so checking `component.name` narrows to the specific component.
+ */
+type CollectComponents<TLevel, TFound, TDepth extends unknown[]> =
+  [TLevel] extends [never]
+    ? TFound
+    : TDepth['length'] extends 64
+      ? TFound | TLevel | AnyComponent
+      : CollectComponents<
+          TypedChildren<TLevel>,
+          TFound | TLevel | UntypedRefs<TLevel>,
+          [...TDepth, 0]
+        >;
+
+/**
+ * All components referenced directly or indirectly by a given component, including itself.
+ */
+export type ComponentsAll<C extends AnyComponent> = IsAny<C> extends true
+  ? AnyComponent
+  : CollectComponents<C, never, []>;
 
 /**
  * Extracts the names of a tuple of components.
@@ -362,7 +410,6 @@ export type Runner = <
   component: TComponent, 
   input: ComponentInput<TComponent>, 
   ctx: TCoreContext, 
-  // @ts-ignore
   getOutput: (ctx: TCoreContext, events?: Events<TComponent>) => ComponentOutput<TComponent>
 ) => ComponentOutput<TComponent>
 
@@ -1125,7 +1172,7 @@ export interface Instance<C extends AnyComponent>
   // The output of the instance, if completed successfully
   output?: Resolved<ComponentOutput<C>>;
   // Child instances, if any
-  children?: Instance<ComponentRefs<C>>[];
+  children?: Instance<ComponentChildren<C>>[];
 }
 
 /**
@@ -1138,7 +1185,7 @@ export interface Events<
   // An event when the status of a node changes
   onStatus?: (node: Instance<TNodes>) => void;
   // An event when a child instance is created
-  onChild?: <N extends TNodes>(node: Instance<N>, child: Instance<ComponentRefs<N>>) => void;
+  onChild?: <N extends TNodes>(node: Instance<N>, child: Instance<ComponentChildren<N>>) => void;
   // An event when a prompt node generates a new prompt event
   onPromptEvent?: <N extends Extract<TNodes, AnyPrompt>>(instance: Instance<N>, event: PromptEvent<ComponentOutput<N>, ComponentRefs<N>>) => void;
 }
