@@ -18,7 +18,8 @@
     "@aeye/models": "0.12.0",
     "@aeye/openai": "0.12.0",
     "@aeye/openrouter": "0.12.0",
-    "@aeye/replicate": "0.12.0"
+    "@aeye/replicate": "0.12.0",
+    "@aeye/schema": "0.12.0"
   },
   "devDependencies": {
     "@types/jest": "^29.5.0",

@@ -60,6 +60,7 @@
   "dependencies": {
     "@aeye/ai": "0.12.0",
     "@aeye/aws": "0.12.0",
+    "@aeye/core": "0.12.0",
     "@aeye/google": "0.12.0",
     "@aeye/openrouter": "0.12.0",
     "@aeye/replicate": "0.12.0"
