@@ -1,4 +1,4 @@
-import { a, type SchemaOf } from '@aeye/schema';
+import { a, type Bundle, type SchemaOf } from '@aeye/schema';
 import { globalToolProperties, type CletusAI, type CletusAIContext } from '../ai';
 import { getOperationInput } from '../operations/types';
 import { DBAGrammar, dbaTypeDefs, typesKey, type Query } from '../helpers/dba';
@@ -47,7 +47,7 @@ const DataGetArgs = TypeNameModule.result(a.object({
  * The query tool's arguments: the query grammar for the configured types, or
  * (over `maxQuerySchemaTypes` types) a description of the query to build.
  */
-const QueryToolArgs = DBAGrammar
+const QueryToolArgs: Bundle<{ query: Query | string }, [ctx: TypesContext]> = DBAGrammar
   .declare<{ QueryArg: Query | string }>()
   .dynamic((ctx: TypesContext) => {
     const data = ctx.config.getData();

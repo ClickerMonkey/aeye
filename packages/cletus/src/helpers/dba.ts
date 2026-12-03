@@ -1,4 +1,4 @@
-import { a, type AnySchema, type SchemaOf } from '@aeye/schema';
+import { a, type AnySchema, type Bundle, type SchemaOf } from '@aeye/schema';
 import type { TypeDefinition, TypeField } from '../schemas';
 
 /**
@@ -499,6 +499,6 @@ export function dbaTypeDefs(types: TypeDefinition[]): Dyn {
  * The query grammar for a set of types, as one bundle bound per types
  * (cached by their content): `QuerySchema.bind(types)`.
  */
-export const QuerySchema = DBAGrammar
+export const QuerySchema: Bundle<Query, [types: TypeDefinition[]]> = DBAGrammar
   .dynamic((types: TypeDefinition[]) => dbaTypeDefs(types), { key: (types) => typesKey(types) })
   .result('Query');

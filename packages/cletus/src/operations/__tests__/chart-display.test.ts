@@ -3,7 +3,7 @@ import { chart_display } from '../artist';
 
 describe('chart_display operation', () => {
   it('should create a chart with partToWhole group', async () => {
-    const input = {
+    const chart = {
       chartGroup: 'partToWhole' as const,
       title: 'Test Chart',
       data: [
@@ -14,19 +14,19 @@ describe('chart_display operation', () => {
       defaultVariant: 'pie' as const,
     };
 
-    const output = await chart_display.do({ input } as any, {} as any);
+    const output = await chart_display.do({ input: { chart } } as any, {} as any);
 
     expect(output.chartGroup).toBe('partToWhole');
     expect(output.currentVariant).toBe('pie');
     expect(output.availableVariants).toEqual(['pie', 'donut', 'treemap', 'sunburst']);
-    expect(output.data).toEqual(input.data);
+    expect(output.data).toEqual(chart.data);
     expect(output.option).toBeDefined();
     expect(output.option.series).toBeDefined();
     expect(output.option.series.length).toBeGreaterThan(0);
   });
 
   it('should create a chart with categoryComparison group', async () => {
-    const input = {
+    const chart = {
       chartGroup: 'categoryComparison' as const,
       data: [
         { name: 'X', value: 15 },
@@ -34,7 +34,7 @@ describe('chart_display operation', () => {
       ],
     };
 
-    const output = await chart_display.do({ input } as any, {} as any);
+    const output = await chart_display.do({ input: { chart } } as any, {} as any);
 
     expect(output.chartGroup).toBe('categoryComparison');
     expect(output.currentVariant).toBe('bar');
@@ -42,7 +42,7 @@ describe('chart_display operation', () => {
   });
 
   it('should use default variant when not specified', async () => {
-    const input = {
+    const chart = {
       chartGroup: 'timeSeries' as const,
       data: [
         { name: '2023', value: 100 },
@@ -50,13 +50,13 @@ describe('chart_display operation', () => {
       ],
     };
 
-    const output = await chart_display.do({ input } as any, {} as any);
+    const output = await chart_display.do({ input: { chart } } as any, {} as any);
 
     expect(output.currentVariant).toBe('line'); // First variant in timeSeries group
   });
 
   it('should include title in option when provided', async () => {
-    const input = {
+    const chart = {
       chartGroup: 'ranking' as const,
       title: 'Top Items',
       data: [
@@ -65,14 +65,14 @@ describe('chart_display operation', () => {
       ],
     };
 
-    const output = await chart_display.do({ input } as any, {} as any);
+    const output = await chart_display.do({ input: { chart } } as any, {} as any);
 
     expect(output.option.title).toBeDefined();
     expect(output.option.title.text).toBe('Top Items');
   });
 
   it('should merge variant options', async () => {
-    const input = {
+    const chart = {
       chartGroup: 'partToWhole' as const,
       data: [
         { name: 'A', value: 10 },
@@ -90,7 +90,7 @@ describe('chart_display operation', () => {
       },
     };
 
-    const output = await chart_display.do({ input } as any, {} as any);
+    const output = await chart_display.do({ input: { chart } } as any, {} as any);
 
     expect(output.variantOptions.pie).toBeDefined();
   });

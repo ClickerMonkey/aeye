@@ -20,7 +20,11 @@ module.exports = {
   moduleNameMapper: {
     '^@aeye/(.*)$': '<rootDir>/../$1/src',
     '^(\\.{1,2}/.*)\\.js$': '$1',
-    '^file-type$': '<rootDir>/src/__mocks__/file-type.ts'
+    '^file-type$': '<rootDir>/src/__mocks__/file-type.ts',
+    // ink and its widgets are pure ESM; the tests only import them (see the mock).
+    // embed.ts finds its worker with import.meta (see the mock).
+    '^(\.{1,2}/)+embed$': '<rootDir>/src/__mocks__/embed.ts',
+    '^ink(-text-input|-select-input|-gradient|-big-text)?$': '<rootDir>/src/__mocks__/ink.ts'
   },
   collectCoverageFrom: [
     'src/**/*.ts',

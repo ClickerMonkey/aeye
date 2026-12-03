@@ -1,4 +1,4 @@
-import { getInputTokens, getReasoningText, getTotalTokens, Usage } from '@aeye/core';
+import { getInputTokens, getReasoningText, getTotalTokens, withEvents, type Usage } from '@aeye/core';
 import type { ChatFile } from '../chat';
 import { convertMessage, group } from '../common';
 import type { ConfigFile } from '../config';
@@ -238,8 +238,6 @@ export async function runChatOrchestrator(
           chatInterrupted = true;
         },
         events,
-        /*
-        // @ts-ignore
         runner: withEvents<typeof chatAgent>({
           onStatus: (node) => {
             const { id, status, error, input, output, component: { name, kind }, parent } = node;
@@ -247,12 +245,10 @@ export async function runChatOrchestrator(
             logger.log(`orchestrator! ${name} (${kind}) [${id}]: ${status} ${parentId ? `parent:{${parentId}}` : ``} ${error ? ` - ${error}` : ''}${status === 'pending' ? ` - input: ${JSON.stringify(input)}` : ''}${status === 'completed' ? ` - output: ${JSON.stringify(output)}` : ''}`);
 
             if (node.status !== 'pending' && node.status !== 'running' && node.component.name === 'cletus_chat') {
-              // @ts-ignore
               stackTrace = node;
             }
           },
           onPromptEvent: (instance, event) => {
-            // @ts-ignore
             const { id, component: { name, kind } } = instance;
             const componentId = `${name} (${kind}) [${id}]`;
             if (event.type !== 'textPartial' && event.type !== 'complete') {
@@ -266,8 +262,7 @@ export async function runChatOrchestrator(
               logger.log(`orchestrator! prompt complete from ${componentId}: ${JSON.stringify(event.request)}`);
             }
           }
-        })
-          */
+        }),
       } as const;
 
       const chatResponse = chatAgent.run({}, chatContext);
