@@ -122,13 +122,36 @@ export interface DecodedText {
 }
 
 /**
+ * windows-1252's bytes 0x80-0x9f, which are printable characters there and C1 controls in iso-8859-1. Indexed by
+ * byte - 0x80; an empty entry is a byte windows-1252 leaves undefined (it stays the control).
+ */
+const WINDOWS_1252_HIGH = [
+  "€", "", "‚", "ƒ", "„", "…", "†", "‡",
+  "ˆ", "‰", "Š", "‹", "Œ", "", "Ž", "",
+  "", "‘", "’", "“", "”", "•", "–", "—",
+  "˜", "™", "š", "›", "œ", "", "ž", "Ÿ",
+];
+
+/**
+ * Text decoded with a TextDecoder. Labels like latin1, iso-8859-1 and windows-1252 all mean windows-1252 (WHATWG), but
+ * some Node versions (24.x) decode its 0x80-0x9f bytes as C1 controls, losing curly quotes, dashes and the euro sign:
+ * those are mapped here.
+ */
+function decodeWith(charset: string, bytes: Uint8Array): string {
+  const decoder = new TextDecoder(charset);
+  const text = decoder.decode(bytes);
+  if (decoder.encoding !== "windows-1252") return text;
+  return text.replace(/[\u0080-\u009f]/g, (c) => WINDOWS_1252_HIGH[c.charCodeAt(0) - 0x80] || c);
+}
+
+/**
  * Decodes text bytes: by their byte order mark, else the declared charset, else (for html) the page's `<meta
  * charset>`, else utf-8. An unknown charset is read as utf-8.
  */
 export function decodeText(bytes: Uint8Array, declared?: string, html = false): DecodedText {
   const charset = bomCharset(bytes) ?? declared ?? (html ? metaCharset(bytes) : undefined) ?? "utf-8";
   try {
-    return { text: new TextDecoder(charset).decode(bytes), charset };
+    return { text: decodeWith(charset, bytes), charset };
   } catch {
     return { text: new TextDecoder("utf-8").decode(bytes), charset: "utf-8" };
   }

@@ -79,6 +79,8 @@ describe("content sniffing", () => {
   it("decodes text by BOM, declared charset or meta charset", () => {
     expect(decodeText(Buffer.from([0xe9]), "iso-8859-1")).toEqual({ text: "é", charset: "iso-8859-1" });
     expect(decodeText(Buffer.from("<meta charset=windows-1252><p>\x93q\x94</p>", "latin1"), undefined, true).text).toContain("“q”");
+    // windows-1252's 0x80-0x9f are characters (whatever this Node's TextDecoder does); its undefined 0x81 stays as is.
+    expect(decodeText(Buffer.from([0x80, 0x96, 0x81]), "iso-8859-1").text).toBe("€–\u0081");
     expect(decodeText(Buffer.from([0xef, 0xbb, 0xbf, 0x61]), "iso-8859-1")).toEqual({ text: "a", charset: "utf-8" });
     expect(decodeText(Buffer.from("x"), "no-such-charset")).toEqual({ text: "x", charset: "utf-8" });
   });
