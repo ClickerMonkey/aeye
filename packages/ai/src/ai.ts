@@ -893,7 +893,7 @@ export class AI<T extends AIBaseTypes> {
       AIMetadataRequired<T>,
       TName,
       TParams,
-      Promise<TOutput>,
+      Promise<Awaited<TOutput>>,
       TRefs
     >({
       ...rest,
@@ -911,8 +911,8 @@ export class AI<T extends AIBaseTypes> {
       })),
       // The schema's dynamic step gets the full context.
       schema: mapSchemaArgs(schema, async (ctxPartial: AIContextRequired<T>) => [await getContext(ctxPartial)] as [AIContext<T>]) as any,
-      call: hydrateFn(call, (r) => async (params, refs, ctxPartial) => {
-        return r(params, refs, await getContext(ctxPartial));
+      call: hydrateFn(call, (r) => async (params, refs, ctxPartial): Promise<Awaited<TOutput>> => {
+        return await r(params, refs, await getContext(ctxPartial));
       }),
       validate: hydrateFn(validate, (r) => (async (params, ctxPartial) => {
         return r(params, await getContext(ctxPartial));
@@ -958,12 +958,12 @@ export class AI<T extends AIBaseTypes> {
       AIMetadataRequired<T>,
       TName,
       TInput,
-      Promise<TOutput>,
+      Promise<Awaited<TOutput>>,
       TRefs
     >({
       ...rest,
-      call: hydrateFn(call, (r) => (async (input, refs, ctxPartial) => {
-        return r(input, refs, await getContext(ctxPartial));
+      call: hydrateFn(call, (r) => (async (input, refs, ctxPartial): Promise<Awaited<TOutput>> => {
+        return await r(input, refs, await getContext(ctxPartial));
       })),
       applicable: hydrateFn(applicable, (r) => (async (ctxPartial) => {
         return r(await getContext(ctxPartial));
