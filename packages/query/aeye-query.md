@@ -1,13 +1,13 @@
 # @aeye/query — LLM relational query language
 
-**Purpose:** A JSON, LLM-authorable relational query language with an in-memory runtime and a SQL converter. You register *Types* (table-like entities) made of *Fields*; from those an LLM (or a developer) builds a **typed, validated, runnable** query — a `select` / `insert` / `update` / `delete` / set-operation / CTE / single-expression statement. A built query resolves to an output type, has typed bind params, can be cost-bounded, run in-memory, emitted to SQL (base + Postgres), auto-paginated, and drilled down.
+**Purpose:** A JSON, LLM-authorable relational query language with an in-memory runtime and a SQL converter. You register *Types* (table-like entities) made of *Fields*; from those an LLM (or a developer) builds a **typed, validated, runnable** query — a `select` / `insert` / `update` / `delete` / set-operation / CTE / single-expression statement. A built query resolves to an output type, has typed bind params, can be cost-bounded, run in-memory, emitted to SQL (base ANSI, Postgres, SQLite, SQL Server), auto-paginated, and drilled down.
 
-It depends on `@aeye/schema` (the model-facing grammar) and `zod` (its own value checks), and is exhaustively type-safe: every polymorphic node is a discriminated union, so handling is compiler-checkable with no `any`/casts.
+It depends on `@aeye/schema` (the model-facing grammar), `zod` (its own value checks, `TableSpec`), `@aeye/gin` (tables and query signatures as gin types) and `@aeye/core` (the LLM tool), and is exhaustively type-safe: every polymorphic node is a discriminated union, so handling is compiler-checkable with no `any`/casts.
 
 ## When to use it
 
 - You want an LLM to author a **structured, validated** query over a schema you control — and get compiler-style diagnostics instead of free-form SQL you have to trust.
-- You need the SAME query to run in-memory AND emit dialect SQL (base ANSI + Postgres) identically.
+- You need the SAME query to run in-memory AND emit dialect SQL (base ANSI, Postgres, SQLite, SQL Server) identically.
 - You want the conceptual schema the model sees to stay minimal while the physical reality (real tables, RLS/FLS, computed fields, hidden vector/tsvector columns, extra joins) lives in dev-side backing code.
 - You need cost bounding, aggregate drill-down, pagination, semantic/full-text ranking, or execution-time filters over model-authored queries.
 
@@ -468,6 +468,24 @@ Not covered on SQL Server: a predicate projected as a column (T-SQL has no boole
 
 Bridges: `tableToGinType(table)` (the row's gin `obj`: `nullable<…>`, `enum` for `values`, defaults as `new`, docs for keys, references and database-assigned values; a foreign key stays its scalar), `ginTypeToTable(name, def, { current, primaryKey, foreignKeys, resolveTable })` (keeps every physical detail of `current` the type does not change, so an enriched type plans no change; a prop typed as another table's type becomes a foreign key), and `tableToQueryType(table, { typeName, tables })` (the query `TypeDef`: single-column foreign keys onto a key become `relation` fields, the key is the identity).
 
+### Generated table fns (`tableFns`)
+
+`tableFns(table, tables, { depth?, cap?, paging? }) → TableFnList` lists every handy fn a table's columns, keys and relations make possible — no model involved, the same tables always give the same fns. Each `TableFn` carries a checked `query` (`QueryDef`), its `args` (a gin `obj` TypeDef), a one-line `signature`, `mode` (`read` / `write` / `delete`), `group`, `rank`, the `sorters`, `optional` params and constant `defaults` a call may leave out, and the JSON `op` it was built from. The list is ranked (most useful first), capped (default 60, the rest counted in `more`) and carries `hash` (`tableSchemaHash`: changes when the table or a related one does — regenerate then).
+
+- **CRUD** — `create`, `update` / `remove` by key, `updateWhere` / `removeWhere` by equality on any column, `selectOne` by key or each unique column, `selectPage` with optional equality filters, sorting and paging (and, on request, derived columns).
+- **Column helpers** — counts per value of an enum, bool or foreign key; stats (count, sum, avg, min, max) of a number column; counts per day / week / month of a date column; `exists` and `findOrCreate` by a unique column; children of a parent and the count of children per parent.
+- **Derived fields**, computed in SQL: from a has-many relation (count, and sum / avg / min / max of each number column, split per value of each enum column), from a belongs-to relation (the parent's fields and derived fields, up to `depth` hops, default 2), over the whole table, and normalized comparisons (rank, percentile, share, position, value / max) over the table and among siblings. A ratio is only built over the same table and column (`ratio`, `canCompare`); anything else throws `TableFnError`.
+
+`tableFnQuery(op, tables, options?)` rebuilds one fn from its stored `op` (with other derived columns, say); `derivedFieldType(field, tables)` is a derived field's `FieldTypeDef`.
+
+### A query as a fn: args and signature
+
+One home for what every caller of a stored query needs, so the args a model is shown, the args a call is checked against and the params the query binds can't drift apart:
+
+- `queryArgsType(engine.parameters(query), { paging?, sorters?, optional?, defaults? })` — the args as a gin `obj` TypeDef: each param (REQUIRED unless named in `optional` or given a default), then optional `limit` / `offset`, then an optional `sort` list of `{ column, dir }`. `fieldTypeToGin(def)` is one param's gin type.
+- `queryArgProblems(argsType, args) → string[]` — one line per problem (a missing required param is refused, never bound as NULL); empty when the args fit. `withArgDefaults(argsType, args)` fills left-out args that have a constant default before binding.
+- `signatureText(name, argsType)` — `database/main.overdue(customer: text, limit?: num, offset?: num)`.
+
 ## The LLM tool
 
 The model-facing schema is **`@aeye/schema`** (`a`), not zod: one static grammar module (`QueryGrammar`) whose registry-dependent part is bound per `(registry, version, options)` and cached, rendered per model on demand (records as pairs for OpenAI strict, JSON text where recursion isn't allowed, …), and decoding the model's answer back into the code shape in one pass.
@@ -493,7 +511,7 @@ const tool = buildQueryTool(engine, { depth: 'paired', types, errorFormat: 'full
 - **`querySchema(engine, options?)`** — the tool arguments (`QueryArgs`, a bundle with no arguments left, or `QueryProseArgs` past `max`).
 - **`queryToolSchema(engine, options?) → Bindable<Query>`** — the arguments wrapped in a codec whose decode parses the `QueryDef` with the owned structural parser (`registry.parseCheckedQuery`) and runs the engine's semantic validation (`validateQuery`): a clean query decodes to the runnable `Query`; problems are a `Rejection` at their paths under `query`, so the model is told in @aeye/schema's format like any other schema error.
 - **`buildQueryTool(engine, options?) → Tool<…, Query, Promise<QueryResult>>`** — that schema as a core `Tool` whose `call` RUNS the query. No custom `parse` hook: `tool.parse(ctx, args, plan)` decodes through the request plan and throws a `SchemaParseError` whose `message` is what the model is told. Options: everything `buildSchemas` takes, `max` (string fallback), `name`, `description`, `runtime`, and `errorFormat` (the detail level / options of the model's message: `'summary'` · `'list'` · `'markers'` · `'full'`, default `'full'`, capped at 2000 characters).
-- **`parseQueryTool(engine, raw, options?) → Query | QueryToolError`** / **`parseQueryRequest(engine, raw, options?) → { query, problems, report }`** — the same structural + semantic pipeline for a value already in the code shape (a CLI, a file, a harness) without a tool or a model, reporting with `Code.formatProblems` (`report` options below).
+- **`parseQueryTool(engine, raw, options?) → Query | QueryToolError`** / **`parseQueryRequest(engine, raw, options?) → { query, problems, report }`** — the same structural + semantic pipeline for a value already in the code shape (a CLI, a file, a harness) without a tool or a model, reporting with `Code.formatProblems` (`report` options below). Only a STRING `query` is prose (reported as `query.needs-structuring`); a structured def is parsed and checked whatever the Type count — `max` / `types` only choose the schema a model is shown.
 
 **What the model is told.** A structural mistake is caught by the schema (unknown kind, a misspelt enum value, a missing member, a wrong type), a semantic one by the codec (an unknown field at an open depth, a relation compared as a value, a param conflict) — both come back in the same format: the model's own JSON, trimmed to the paths that matter, a marker under each mistake, "did you mean" for misspelt names:
 

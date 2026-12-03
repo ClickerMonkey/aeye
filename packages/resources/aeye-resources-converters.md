@@ -104,7 +104,7 @@ registry.sectionVersion(version);   // or sectionVersion(version) for the defaul
 
 | Version | Cut by | Keys |
 | --- | --- | --- |
-| markdown | headings (fences ignored) | heading path `Guide > Usage`, `(root)` before the first heading |
+| markdown | headings (fences ignored), shaped like `splitMarkdownSections` (lone headings fold forward, small sections merge, long ones split; see [Section shaping](./aeye-resources-slicers.md#section-shaping)) | heading path `Guide > Usage`, `(root)` before the first heading; matches the markdown slicer's section ids |
 | pages | page (its page break included) | `Page 1`, `Page 2` |
 | table | table | `Sheet > Sheet - Table 2`, or the table's name, or `Table 1` |
 | code (json, yaml) | top-level key (text before the first joins it) | `name`, `list` |

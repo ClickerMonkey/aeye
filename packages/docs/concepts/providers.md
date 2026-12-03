@@ -10,6 +10,9 @@ Every provider implements the `Provider` interface:
 interface Provider<TConfig = any> {
   readonly name: string;
   readonly config: TConfig;
+  priority?: number;                // 0 = highest, default 10
+  defaultMetadata?: Partial<AIBaseMetadata>;
+  checkHealth(): Promise<boolean>;  // Health check (required)
 
   // Capabilities (optional — implement what the service supports)
   createExecutor?(): Executor;     // Non-streaming chat
@@ -19,13 +22,16 @@ interface Provider<TConfig = any> {
   analyzeImage?(): Function;       // Image analysis
   speech?(): Function;             // Text-to-speech
   transcribe?(): Function;         // Speech-to-text
+  transcribeStream?(): Function;   // Speech-to-text, text streamed out
+  transcribeLive?(): Function;     // Speech-to-text, audio streamed in and text out
   embed?(): Function;              // Embeddings
   rerank?(): Function;             // Document reranking
   decide?(): Function;             // Decisions
   submitBatch?(): Function;        // Batches of chat requests
   getBatch?(): Function;           // Batch status and results
   listModels?(): Promise<ModelInfo[]>; // Model discovery
-  checkHealth?(): Promise<boolean>;    // Health check
+  zdrRefusal?(model): string | undefined; // why a model can't be called with zero data retention
+  requiresZDR?(): boolean;             // the config requires ZDR for every call
 }
 ```
 
@@ -39,6 +45,7 @@ interface Provider<TConfig = any> {
 | [Ollama](/providers/ollama) | `@aeye/ollama` | Local models: chat, vision, embeddings, decisions (System One) |
 | [Replicate](/providers/replicate) | `@aeye/replicate` | Open-source models with adapter system |
 | [AWS Bedrock](/providers/aws) | `@aeye/aws` | Claude, Llama, Mistral, Titan, Stability AI |
+| [Google Gemini](/providers/google) | `@aeye/google` | Gemini API and Vertex AI: chat, vision, tools, structured output, thinking, images, speech, embeddings |
 | [Custom](/providers/custom) | `@aeye/openai` | Any OpenAI-compatible API |
 
 ## Capability Detection
@@ -91,3 +98,7 @@ const openai = new OpenAIProvider({
 ```
 
 These are separate from [AI-level hooks](/concepts/hooks), which fire for all providers.
+
+## Privacy
+
+Every provider config takes `privacy: { requireZDR?, zdrAccount? }`: require [zero data retention](/guides/zero-data-retention) for every call through the provider, and say whether the account has a ZDR arrangement with it (needed by OpenAI, Anthropic and Bedrock).

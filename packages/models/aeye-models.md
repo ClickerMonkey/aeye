@@ -40,7 +40,7 @@ import {
 There is a **single entry point** — `@aeye/models`. There are no subpath exports in
 `package.json` (`exports` only maps `"."`). All the above come from the root.
 
-> The `version` is published in lockstep with the rest of the monorepo (currently `0.3.8`).
+> The `version` is published in lockstep with the rest of the monorepo (currently `0.12.0`).
 
 ## What data is provided
 
@@ -49,7 +49,7 @@ There is a **single entry point** — `@aeye/models`. There are no subpath expor
 Each provider array is a `ModelInfo[]` (type defined in `@aeye/ai`). The aggregate `models`
 array is simply `[...openaiModels, ...openrouterModels, ...replicateModels, ...awsModels, ...anthropicModels, ...googleModels]`.
 
-Approximate counts at last scrape: OpenAI ~136, OpenRouter ~677, Replicate ~304, AWS ~126, Anthropic 15, Google ~41.
+Approximate counts at last scrape: OpenAI ~98, OpenRouter ~714, Replicate ~304, AWS ~133, Anthropic 15, Google ~41.
 
 `ModelInfo` shape (from `@aeye/ai`, abbreviated to the fields populated here):
 
@@ -60,6 +60,8 @@ interface ModelInfo {
   name: string;                       // human-readable name
   contextWindow: number;              // max context tokens (0 for non-text models like image OCR)
   maxOutputTokens?: number;
+  maxQuestions?: number;              // decision models: most questions one call takes
+  maxRequestBytes?: number;           // decision models: most bytes of text and questions per request
   tier: 'flagship' | 'efficient' | 'legacy' | 'experimental';
   tokenizer?: ModelTokenizer;         // 'GPT' | 'Claude' | 'Gemini' | 'Other' | ...
   capabilities: Set<ModelCapability>; // see below
@@ -69,25 +71,31 @@ interface ModelInfo {
   schema?: ModelSchema;               // JSON Schema rules: base dialect, strictness, exact limits (see below)
   providerOptions?: ModelProviderOptions; // what only the provider reads, e.g. providerOptions.anthropic.thinking
   embedding?: ModelEmbedding;         // embedding models: native dimensions, dimensionRange, task prefixes
+  privacy?: ModelPrivacy;             // zero data retention: whether and how a call keeps nothing (see below)
+  reasoningEfforts?: ReasoningEffort[]; // efforts the model accepts, lowest to highest
+  retiresAt?: string;                 // ISO date the provider stops serving it
   strictFormat?: string;              // legacy shorthand for schema: { base }; not in the generated data
   metadata?: Record<string, unknown>; // provider-specific extras (see per-provider notes)
 }
 ```
 
-**Capabilities** (`ModelCapability`): `chat`, `tools`, `vision`, `json`, `structured`,
-`streaming`, `reasoning`, `image`, `audio`, `hearing`, `embedding`, `zdr`, `toolsStrict`.
+**Capabilities** (`ModelCapability`): `chat`, `tools`, `vision`, `files`, `videoInput`, `json`,
+`structured`, `streaming`, `reasoning`, `image`, `audio`, `hearing`, `embedding`, `imageEmbedding`,
+`crossModalEmbedding`, `rerank`, `decision`, `zdr`, `toolsStrict`.
 (`toolsStrict` is in the generated data, from the overrides where the scrape doesn't say.)
 
 **Pricing** (`ModelPricing`) — text/reasoning costs are **per 1M tokens**:
 
 ```ts
 interface ModelPricing {
-  text?:       { input?: number; output?: number; cached?: number };
+  text?:       { input?: number; output?: number; cached?: number;
+                 cacheWrite?: number; cacheWriteLong?: number };  // cache writes; long = OpenAI's 12-hour tier
   audio?:      { input?: number; output?: number; perSecond?: number };
-  image?:      { input?: number; output?: {...}[] };
+  image?:      { input?: number; tokens?: number; output?: {...}[] };  // tokens: per-token image output
   reasoning?:  { input?: number; output?: number; cached?: number };
-  embeddings?: { cost?: number };
-  perRequest?: number;   // fixed cost per request (common for Replicate)
+  embeddings?: { cost?: number; perImage?: number };
+  tools?:      Partial<Record<HostedToolType, number>>;  // per hosted tool call (e.g. web search)
+  perRequest?: number;   // fixed cost per request (Replicate, Cohere rerank on OpenRouter)
 }
 ```
 
@@ -289,6 +297,7 @@ regenerates everything offline; `npm run models:check` fails when `src/models` i
 | `npm run models:merge` | Regenerate `src/models/*.ts` from `scraped/` + `overrides/`; diff |
 | `npm run models:check` | Exit 1 when `src/models` is out of date |
 | `npm run models:measured -- <provider>` | Write a live matrix's results into `overrides/<provider>.ts`, then merge |
+| `npm run models:privacy` | Refresh only OpenRouter's `privacy` / `zdr` in `scraped/openrouter.json` from `/endpoints/zdr` (run `models:merge` after) |
 | `npm run scrape` | Every scraper including Replicate, then merge |
 | `npm run scrape:auto` | The unattended set the weekly workflow runs |
 | `npm run scrape:openai` | OpenAI only (reads the Markdown versions of OpenAI's docs pages) |
@@ -306,7 +315,7 @@ Source-specific notes:
 - **OpenAI**: lists models through the API, then reads each model's docs page as Markdown.
 - **OpenRouter metrics**: from the endpoints API (`--metrics`, one request per model).
 - **OpenRouter**: pulls from OpenRouter API endpoints via `@aeye/openrouter` (`fetchModels`,
-  `fetchZDRModels`, `convertOpenRouterModel`). The upstream dialect of each model comes from the
+  `fetchZDREndpoints` / `zdrIndex`, `fetchEndpointMetrics`, `convertOpenRouterModel`). The upstream dialect of each model comes from the
   rules in `overrides/openrouter.ts`.
 - **Replicate**: uses the `replicate` SDK + `openapi-typescript` to turn each model's OpenAPI schema
   into TS types, then generates a per-model transformer (LLM-assisted; the prompt template is
@@ -350,7 +359,7 @@ Dependencies it pulls in: `@aeye/ai` (types), `@aeye/aws`, `@aeye/google`, `@aey
 
 - **The data is a static snapshot and goes stale.** Pricing, context windows, new model ids, and
   deprecations only update when the scrapers re-run (the weekly workflow proposes OpenRouter,
-  OpenAI, AWS, and Google refreshes as a draft PR) and the package is re-published. Treat it as a starting
+  OpenAI, AWS, Anthropic and Google refreshes as a draft PR) and the package is re-published. Treat it as a starting
   catalog, not a source of truth for live pricing/availability.
 - **`capabilities` and `supportedParameters` are `Set`s**, not arrays — use `.has(...)`, and remember
   `JSON.stringify` will not serialize them as arrays.

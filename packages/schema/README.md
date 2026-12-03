@@ -16,7 +16,11 @@ tool arguments and structured outputs.
 
 ## Installation
 
-Not yet published (`private`); used from the monorepo workspace.
+```bash
+npm install @aeye/schema
+```
+
+No runtime dependencies. `@aeye/core` re-exports `a`.
 
 ## Quick Start
 

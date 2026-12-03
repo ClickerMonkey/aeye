@@ -5,7 +5,7 @@ A Q&A system that searches a knowledge base using embeddings before answering.
 ```typescript
 import { AI } from '@aeye/ai';
 import { OpenAIProvider } from '@aeye/openai';
-import z from 'zod';
+import { a } from '@aeye/core';
 
 const openai = new OpenAIProvider({ apiKey: process.env.OPENAI_API_KEY! });
 const ai = AI.with().providers({ openai }).create();
@@ -38,9 +38,9 @@ async function indexDocuments(texts: string[]) {
 const searchKnowledge = ai.tool({
   name: 'searchKnowledge',
   description: 'Search the knowledge base for relevant information',
-  schema: z.object({
-    query: z.string().describe('Search query'),
-    limit: z.number().default(3).describe('Max results'),
+  schema: a.object({
+    query: a.string().describe('Search query'),
+    limit: a.number().default(3).describe('Max results'),
   }),
   call: async ({ query, limit }) => {
     const queryEmbedding = await ai.embed.get({ texts: [query] });

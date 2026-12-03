@@ -22,7 +22,13 @@ import {
   type OllamaConfig,
   type OllamaOptions,
   OLLAMA_SYSTEM_ONE_LIMITS,
+  OLLAMA_SCHEMA_DEFAULTS,
   capabilitiesOf,
+  // embedding model data
+  OLLAMA_EMBEDDING_MODELS,
+  embeddingOf,
+  embeddingLengthOf,
+  libraryName,
   // native API and served-window helpers
   OllamaApi,
   type OllamaShow,
@@ -50,7 +56,7 @@ const ollama = new OllamaProvider({ keepAlive: '10m' });
 const ai = AI.with().providers({ ollama }).create();
 await ai.models.refresh(); // lists the server's models
 
-await ai.chat.get([{ role: 'user', content: 'Hi' }], { metadata: { model: 'qwen2.5:3b' } });
+await ai.chat.get({ messages: [{ role: 'user', content: 'Hi' }] }, { metadata: { model: 'qwen2.5:3b' } });
 
 const { answers } = await ai.decide.get({
   input: 'The printer is on fire.',
@@ -70,6 +76,7 @@ const { answers } = await ai.decide.get({
 | `maxContextWindow` | The most window assumed when `contextWindow` is unset |
 | `keepAlive` | Sent as `keep_alive` on decisions: a duration (`'5m'`) or seconds (`0` unloads, below 0 keeps loaded) |
 | `decisionModels` | Decision models, for servers whose `/api/show` lists no capabilities |
+| `embeddingModels` | Task prefixes by library name (no tag), over `OLLAMA_EMBEDDING_MODELS` |
 | `fetch` | The `fetch` every call goes through (native API and `/v1`) |
 
 ## Models and capabilities
@@ -93,3 +100,4 @@ const { answers } = await ai.decide.get({
 - System messages go to Ollama as `system`, not OpenAI's `developer` role, which Ollama's chat templates drop without a word.
 - Ollama's OpenAI-compatible endpoint takes no `num_ctx`: set it in the Modelfile or with `OLLAMA_CONTEXT_LENGTH` on the server, and tell the provider with `contextWindow`.
 - No model is assumed: there are no default models; pass `metadata.model` or let selection pick from the listed ones.
+- Zero data retention: Ollama keeps nothing (a local server, or Ollama's cloud, which processes prompts transiently), so calls that require it (`metadata.zdr`) go as they are.

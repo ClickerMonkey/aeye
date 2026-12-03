@@ -8,15 +8,15 @@ The result: compiler-style underlines, against either gin's TypeScript-flavored 
 
 | Target | Builder | What you get |
 |---|---|---|
-| Display (TS-flavored) | `engine.toCode(expr)` | Compact, readable form. Best for showing problems to humans or in LLM-facing prompts. |
+| Display (TS-flavored) | `engine.toGinCode(expr)` | Compact, readable form. Best for showing problems to humans or in LLM-facing prompts. |
 | JSON (raw program) | `engine.toJSONCode(expr)` | The literal `JSON.stringify`-style form. Best when the LLM needs to edit the program tree by character offset. |
 
-Both produce a `Code` instance — `{ text: string, spans: Span[] }` — with spans tying every range back to a path. `formatProblem(code, problem)` and `formatProblems(code, problems)` resolve the path and emit the underlined output.
+Both produce a `Code` instance — `{ text: string, spans: Span[] }` — with spans tying every range back to a path. `code.formatProblem(problem)` and `code.formatProblems(problems)` are **methods on `Code`** (not free functions): they resolve the path and emit the underlined output. `engine.toCode(expr)` renders the same display form as a plain **string**, with no spans, so it can't be used for diagnostics.
 
 ## `formatProblem` — single problem, terse
 
 ```typescript
-import { createRegistry, createEngine, formatProblem } from '@aeye/gin';
+import { createRegistry, createEngine } from '@aeye/gin';
 
 const r = createRegistry();
 const engine = createEngine(r);
@@ -29,17 +29,18 @@ const program = {
   body: { kind: 'get', path: [{ prop: 'x' }] },
 };
 
-const problems = engine.validate(r.parseExpr(program));
-const code = engine.toCode(r.parseExpr(program));
+const expr = r.parseExpr(program);
+const problems = engine.validate(expr);
+const code = engine.toGinCode(expr);
 
-console.log(formatProblem(code, problems.list[0]));
+console.log(code.formatProblem(problems.list[0]!));
 ```
 
 Output:
 
 ```text
-const x: num = "wrong";
-               ^^^^^^^
+let x: num = "wrong";
+             ^^^^^^^
 error: var 'x' value type 'text' not compatible with declared 'num'
 ```
 
@@ -48,27 +49,17 @@ Single-problem renders default to no section headers and no line numbers — ter
 ## `formatProblems` — multi-problem with sections
 
 ```typescript
-import { formatProblems } from '@aeye/gin';
-
-console.log(formatProblems(code, problems));
+console.log(code.formatProblems(problems));
 ```
 
 Output (with defaults):
 
 ```text
-── lines 5-7 ───────────────────
-  5 │ const x: num = "wrong";
-                     ^^^^^^^
-                     error: var 'x' value type 'text' not compatible with declared 'num'
-  6 │ x;
-  7 │ }
-
-── lines 12-14 ──────────────────
- 12 │ if (1) {
-            ^
-            warning: if condition should be bool, got 'num'
- 13 │   x;
- 14 │ }
+── lines 1-2 ───────────────────────────────────────────────
+1 │ let x: num = "wrong";
+  │              ^^^^^^^
+  │ error: var 'x' value type 'text' not compatible with declared 'num'
+2 │ x;
 ```
 
 Sections are contiguous blocks of lines containing one or more problems plus a configurable buffer of surrounding context (default 2 lines). Sections whose context windows overlap are merged so problems near each other share their surrounding code instead of repeating it.
@@ -90,53 +81,47 @@ Problems whose path resolves to no span (e.g. validator errors at a node that di
 When the LLM is editing the program as JSON (e.g. `ginny`'s `programmer` sub-agent), point it at JSON output instead:
 
 ```typescript
-const jsonCode = engine.toJSONCode(r.parseExpr(program));
-console.log(formatProblems(jsonCode, problems));
+const jsonCode = engine.toJSONCode(expr);
+console.log(jsonCode.formatProblems(problems));
 ```
 
 Output:
 
 ```text
-── lines 4-9 ───────────────────
-  4 │     "vars": [
-  5 │       {
-  6 │         "name": "x",
-  7 │         "type": { "name": "num" },
-  8 │         "value": { "kind": "new", "type": { "name": "text" }, "value": "wrong" }
-                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-                        error: var 'x' value type 'text' not compatible with declared 'num'
-  9 │       }
+── lines 4-14 ──────────────────────────────────────────────
+ 4 │     {
+ 5 │       "name": "x",
+ 6 │       "value": {
+   │                ^
+ 7 │         "kind": "new",
+   │ ^^^^^^^^^^^^^^^^^^^^^^
+ 8 │         "type": {
+   │ ^^^^^^^^^^^^^^^^^
+ 9 │           "name": "text"
+   │ ^^^^^^^^^^^^^^^^^^^^^^^^
+10 │         },
+   │ ^^^^^^^^^^
+11 │         "value": "wrong"
+   │ ^^^^^^^^^^^^^^^^^^^^^^^^
+12 │       },
+   │ ^^^^^^^
+   │ error: var 'x' value type 'text' not compatible with declared 'num'
+13 │       "type": {
+14 │         "name": "num"
 ```
 
 Same problem, same path, different render target. Useful for LLM workflows where the agent's wire format IS the JSON — telling it "the error is at character offset 247" is far more actionable than handing it a structural path it has to walk itself.
 
 ## Type definitions also have spans
 
-`Type.toCode()` and `Type.toJSONCode()` produce `Code` for type definitions, with spans that match the validator's paths into TypeDef structures. So validation errors against extensions / augmentations / new types format the same way:
+`type.toGinCode()` and `type.toJSONCode()` produce `Code` for type definitions (`type.toCode()` is the plain string), with spans that match the validator's paths into TypeDef structures. So validation errors against extensions / augmentations / new types format the same way. `type.validate(engine)` checks one type's surface; `registry.validate(engine)` sweeps every registered and augmented type:
 
 ```typescript
-const customType = r.parseObj({
-  name: 'BadType',
-  props: {
-    age: { type: { name: 'num', options: { min: -1, max: 100 } } },  // negative min
-  },
-});
-
-const problems = customType.validate();
-console.log(formatProblems(customType.toCode(), problems));
+const problems = customType.validate(engine);
+console.log(customType.toGinCode().formatProblems(problems));
 ```
 
-Output:
-
-```text
-type BadType {
-  age: num{min=-1, max=100}
-              ^^
-              error: invalid-option: min cannot be negative for whole-mode num
-}
-```
-
-This is what powers `ginny`'s `architect` sub-agent — when an LLM proposes a new type with an invalid constraint, the agent gets back a compiler-style error pointing at the offending option, not a structural path it has to interpret.
+This is what powers tools that let an LLM propose new types — the model gets back a compiler-style error pointing at the offending part of the definition, not a structural path it has to interpret.
 
 ## A complex example — recursive Fibonacci
 
@@ -150,7 +135,7 @@ const engine = createEngine(r);
 
 // (1) A type for the memo: map<num, num>.
 // (2) A lambda fib(n: num): num that closes over `cache`.
-// (3) Walk 0..15 and print each (n, fib(n)).
+// (3) Map 0..15 (`nums`, passed in as a run extra) through fib.
 
 const program = {
   kind: 'define',
@@ -169,8 +154,8 @@ const program = {
         kind: 'lambda',
         // (n: num): num
         type: {
-          name: 'function',
-          options: {
+          name: 'fn',
+          call: {
             args: { name: 'obj', props: { n: { type: { name: 'num' } } } },
             returns: { name: 'num' },
           },
@@ -270,14 +255,14 @@ const program = {
   body: {
     kind: 'get',
     path: [
-      // list of 0..15
-      { prop: 'list' },  // (would come from a global helper; left as a sketch)
+      // list of 0..15, seeded as a run extra below
+      { prop: 'nums' },
       // .map(n => fib(n))
       { prop: 'map' },
       { args: {
         fn: {
           kind: 'lambda',
-          type: { name: 'function', options: {
+          type: { name: 'fn', call: {
             args: { name: 'obj', props: { value: { type: { name: 'num' } } } },
             returns: { name: 'num' },
           } },
@@ -294,8 +279,10 @@ const program = {
   },
 };
 
-const result = await engine.run(r.parseExpr(program));
-console.log(result.raw);
+const result = await engine.run(r.parseExpr(program), {
+  nums: r.list(r.num()).parse([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]),
+});
+console.log(result.toLogical());
 // [0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233, 377, 610]
 ```
 
@@ -307,7 +294,7 @@ What this exercises:
 - **Nested `get` paths with multiple `args` steps** — chained method calls on `num` (`.sub(1).add(...)`) reduce to a sequence of path steps.
 - **`list.map` with a lambda argument** — passing a callable into a method whose generic `R` resolves to `num`.
 
-In a real workflow, `engine.toCode(program)` renders this to compact TypeScript-flavored display, `engine.validate(program)` static-checks it before running, and `formatProblems(engine.toCode(program), problems)` shows compiler-style errors. If the LLM authored a typo (e.g. forgot `recurse`'s args), the path-to-span resolution lands the underline exactly under the offending node rather than a structural breadcrumb.
+In a real workflow, `engine.toCode(program)` renders this to compact TypeScript-flavored display, `engine.validate(program)` static-checks it before running, and `engine.toGinCode(program).formatProblems(problems)` shows compiler-style errors. If the LLM authored a typo (e.g. forgot `recurse`'s args), the path-to-span resolution lands the underline exactly under the offending node rather than a structural breadcrumb.
 
 ## Read next
 

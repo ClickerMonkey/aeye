@@ -165,7 +165,7 @@ file shapes in detail.
 ## Logging
 
 Each session writes a verbose timeline to `./ginny.log` (truncated at
-startup). Tool inputs/outputs, full validation problems, zod parse
+startup). Tool inputs/outputs, full validation problems, schema parse
 errors, retry/backoff events, and stack traces land there. The terminal
 view stays compact (one short line per error). Errors in the terminal are
 stamped with a 6-character id; `grep <id> ginny.log` recovers the full

@@ -7,11 +7,11 @@ The `Registry` is the only class you really need to construct. Every other class
 | Method | Purpose |
 |---|---|
 | `parse(def)` / `parseExpr(def, scope?)` | TypeDef / ExprDef → runtime |
-| `define(cls)` | Register a built-in Type class for JSON dispatch |
+| `define(cls)` | Register a Type class for JSON dispatch |
 | `register(type)` | Register a named Type instance (typically an Extension) — resolves to the INSTANCE, whose `toJSON()` inlines the whole definition |
 | `scope(bindings?)` | A `LocalScope` overlay above the registry: names that resolve for one session and still serialize as `{name}`, leaving the registry untouched |
 | `lookup(name)` | Look up a Type by name (registered → built-in fallback) |
-| `setNative(id, impl)` | Wire a JS function as a gin native |
+| `setNative(id, impl, effects?)` | Wire a JS function as a gin native |
 | `getNative(id)` | Read a native back |
 | `defineExpr(cls)` | Register an ExprClass (12 ship; you rarely add more) |
 | `extend(base, { name, ... })` | Create a named Extension (real subtype) |
@@ -30,16 +30,17 @@ r.text()                                // text
 r.text({ minLength: 1, pattern: '...' }) // constrained text
 r.list(r.num())                         // list<num>
 r.map(r.text(), r.num())                // map<text, num>
-r.obj({ name: { type: r.text() }, age: { type: r.num(), optional: true } })
-r.fn(args, returns)                     // function type
-r.fn(args, returns, throws)             // with throws
-r.fn(args, returns, throws, generic)    // with generics
-r.iface({ ... })                        // structural interface
-r.method(args, returns, nativeId)       // method whose impl is a native
+r.obj({ name: r.text(), age: r.optional(r.num()) })   // fields: bare types, r.field(type, { docs, default }), or { type }
+r.enum(['low', 'high'])                 // enum of text labels
+r.literal('x')                          // one constant
+r.fn({ args, returns })                 // function type
+r.fn({ args, returns, throws, generic }) // with throws / generics
+r.iface({ props, get, call })           // structural interface
+r.method({ other: r.num() }, r.num(), nativeId) // method whose impl is a native
 r.prop(type, nativeId)                  // value prop with native getter
 ```
 
-Pass them around as values; combine them. Most user code that builds types programmatically uses the builders rather than hand-writing TypeDef JSON.
+Pass them around as values; combine them. Most user code that builds types programmatically uses the builders rather than hand-writing TypeDef JSON. Every builder returns its concrete class carrying the TypeScript value it describes, and `Infer<typeof t>` reads it back (`r.obj({ name: r.text(), age: r.optional(r.num()) })` is `{ name: string; age?: number }`).
 
 ## The Engine
 
@@ -47,13 +48,18 @@ Pass them around as values; combine them. Most user code that builds types progr
 
 | Method | Purpose |
 |---|---|
-| `engine.run(expr, extras?)` | Execute a program. Returns `Value<T>`. |
-| `engine.validate(expr)` | Static analysis. Returns `Problems` (validation errors / warnings). |
-| `engine.typeOf(expr)` | Static type inference. Returns `Type` or undefined. |
-| `engine.toCode(expr)` | Render to a TypeScript-flavored display string. |
-| `engine.toJSONCode(expr)` | Render to JSON Code with span tracking (see [Diagnostics](./diagnostics.md)). |
+| `engine.run(expr, extras?, options?)` | Execute a program. Returns `Promise<Value>`. `options: { signal?, slice? }` makes the run stoppable (see below). |
+| `engine.validate(expr, scope?)` | Static analysis. Returns `Problems` (validation errors / warnings). |
+| `engine.typeOf(expr, scope?)` | Static type inference. Returns a `Type`. |
+| `engine.toCode(expr)` | Render to a TypeScript-flavored display **string** (no spans). |
+| `engine.toGinCode(expr)` | The same render as a `Code` with span tracking (see [Diagnostics](./diagnostics.md)). |
+| `engine.toJSONCode(expr, indent?)` | Render the JSON program as a `Code` with span tracking. |
+| `engine.toTypeScript(expr, options?)` | Compile to runnable TypeScript plus `type` declarations for the named types it reaches. |
+| `engine.validateValue(value)` | Run a `Value` through its type's constraint Exprs. Returns `Promise<Problems>` (never throws). |
 
 Programs run in a scope. Scope variables come from `extras` plus globals registered via `engine.registerGlobal(name, { type, value })`. Each sub-call (lambda body, fn invocation) creates a child scope — no implicit leaks between branches.
+
+`engine.run(program, extras, { signal, slice })` makes a run stoppable: every loop round and fn call is a checkpoint that throws once `signal` aborts (its reason, else `RunStoppedError`), and a long run yields to the event loop every `slice` ms (default 10) so timers, I/O and an abort can land. Without options a run is never interrupted.
 
 ## Native functions
 
@@ -77,25 +83,32 @@ Most natives feel mechanical: read inputs from scope, do the work, return `val(t
 
 ## Schema generation for LLMs
 
-`buildSchemas(registry)` returns a Zod schema describing every valid `ExprDef` against THIS registry — including augmentations and extensions. Pass that schema as a Tool's parameter and the LLM can only produce well-typed gin programs:
+gin's grammar — every valid `TypeDef` / `ExprDef` against THIS registry, including augmentations and extensions — is one `@aeye/schema` module, `GinGrammar`. Each model gets the JSON Schema its provider can read, and its answer is decoded back into the code shape, with mistakes told in `@aeye/schema`'s format. Pass it as a Tool's schema and the LLM can only produce well-formed gin programs:
 
 ```typescript
-import { buildSchemas } from '@aeye/gin';
+import { a } from '@aeye/schema';
+import { buildSchemas, GinGrammar, type Registry } from '@aeye/gin';
+
+buildSchemas(registry).Expr;   // Bound<GinShapes.ExprDef>: render(profile), parse(answer)
+buildSchemas(registry).Type;   // Bound<GinShapes.TypeDef>
 
 const writeProgram = ai.tool({
   name: 'write_program',
-  schema: z.object({
-    program: buildSchemas(registry).expr,  // any ExprDef the LLM authors must validate
-  }),
-  call: async ({ program }, _, ctx) => {
+  schema: GinGrammar.result(a.object({ program: a.ref('Expr') }))
+    .adapt((ctx: { registry: Registry }) => [ctx.registry]),
+  call: async ({ program }) => {
     const expr = registry.parseExpr(program);
+    const problems = engine.validate(expr);
+    if (problems.hasErrors) {
+      return { ok: false, errors: engine.toGinCode(expr).formatProblems(problems) };
+    }
     const result = await engine.run(expr);
-    return { value: result.toJSON(), type: result.type.toCodeDefinition() };
+    return { ok: true, value: result.toJSON() };
   },
 });
 ```
 
-`buildSchemas` regenerates if you add types or natives at runtime — call it after registration to capture additions.
+A bind is cached per registry and `registry.version` (bumped by `define` / `register` / `defineExpr` / `augment`), so there is nothing to regenerate after registering types. A value of a single type is `type.toA()` / `ginValue(type)`. (gin's zod schemas — `toValueSchema`, `buildZodSchemas` — are gone.)
 
 ## Putting it together
 
@@ -130,7 +143,7 @@ r.augment('num', {
   },
   init: new Init({
     args: r.obj({ percent: { type: r.num({ min: 0, max: 100 }) } }),
-    run: { kind: 'native', id: 'num.fromPercent' },
+    run: r.nativeExpr('num.fromPercent'),
   }),
 });
 r.setNative('num.clamp01', (scope, reg) => {
@@ -177,9 +190,9 @@ What this exercises:
 - `r.setNative(id, impl)` wires the JS implementations. Any path call referencing those native ids dispatches through them.
 - `engine.run(program)` evaluates the JSON tree, validating types as it walks.
 
-Augmentations and extensions live on the registry. Pass that registry to the engine — and to any prompt schema generator (`buildSchemas(r)`) — so the LLM authoring programs sees the full surface.
+Augmentations and extensions live on the registry. Pass that registry to the engine — and to the grammar a model writes against (`GinGrammar` / `buildSchemas(r)`) — so the LLM authoring programs sees the full surface.
 
 ## Read next
 
 - [Built-in Types](./built-ins.md) — the catalog every program starts with.
-- [Diagnostics](./diagnostics.md) — `formatProblem` / `formatProblems` and the JSON Code span model.
+- [Diagnostics](./diagnostics.md) — `code.formatProblem` / `code.formatProblems` and the JSON Code span model.

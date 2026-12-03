@@ -33,7 +33,7 @@ const openai = new OpenAIProvider({
       },
       afterRequest: async (request, params, response, ctx, metadata) => {
         console.log('[OpenAI] Chat response:', {
-          model: response.model?.id,
+          model: response.model, // a model id string or a Model
           tokens: response.usage?.text,
           finishReason: response.finishReason,
           paramsUsed: params.model,
@@ -67,9 +67,9 @@ const ai = AI.with()
   .create();
 
 // Make a chat request - hooks will be called automatically
-const response = await ai.chat.get([
-  { role: 'user', content: 'What is TypeScript?' }
-]);
+const response = await ai.chat.get({
+  messages: [{ role: 'user', content: 'What is TypeScript?' }],
+});
 ```
 
 ## Example: Request Tracking and Metrics
@@ -164,6 +164,7 @@ const openai = new OpenAIProvider({
 ## Example: Streaming with Hooks
 
 ```typescript
+import { AI } from '@aeye/ai';
 import { OpenAIProvider } from '@aeye/openai';
 
 const openai = new OpenAIProvider({
@@ -193,9 +194,9 @@ const ai = AI.with()
   .create();
 
 // The hooks will be called for streaming as well
-for await (const chunk of ai.chat.stream([
-  { role: 'user', content: 'Write a poem about AI' }
-])) {
+for await (const chunk of ai.chat.stream({
+  messages: [{ role: 'user', content: 'Write a poem about AI' }],
+})) {
   if (chunk.content) {
     process.stdout.write(chunk.content);
   }
@@ -204,36 +205,43 @@ for await (const chunk of ai.chat.stream([
 
 ## Available Hooks by Provider
 
+Each operation's hooks are `beforeRequest(request, params, ctx, metadata?)` and `afterRequest(request, params, response, ctx, metadata?)`, plus `onError(request, params, error, ctx, metadata?)` on the OpenAI-based, Anthropic and Google providers. `params` is what is sent to the provider's SDK.
+
 ### OpenAI Provider
 
-All hooks receive `(request, ctx, metadata?)` for pre-request and `(request, response, ctx, metadata?)` for post-request.
-
-- `hooks.chat` - Chat completions (both streaming and non-streaming)
+- `hooks.chat` - Chat Completions (streaming and non-streaming)
+- `hooks.responses` - the Responses API
 - `hooks.imageGenerate` - Image generation
 - `hooks.imageEdit` - Image editing
-- `hooks.imageAnalyze` - Image analysis with vision models
 - `hooks.transcribe` - Audio transcription
 - `hooks.speech` - Text-to-speech
-- `hooks.embed` - Text embeddings
+- `hooks.embed` - Embeddings
+- `hooks.rerank` - Reranking
+- `hooks.decide` - Decisions
 
-### OpenRouter Provider
+### OpenRouter and Ollama Providers
 
-Inherits all hooks from OpenAI provider since it extends the OpenAI provider.
+Inherit the OpenAI provider's hooks, since they extend it.
+
+### Anthropic Provider
+
+- `hooks.chat` - Messages (streaming and non-streaming)
+- `hooks.countTokens` - Token counting
+- `hooks.batch` - Message batches
+
+### Google Provider
+
+- `hooks.chat`, `hooks.imageGenerate`, `hooks.imageEdit`, `hooks.transcribe`, `hooks.speech`, `hooks.embed`, `hooks.decide`
 
 ### Replicate Provider
 
-Supports the following hooks (configuration added, implementation may vary):
-- `hooks.chat` - Chat completions
-- `hooks.imageGenerate` - Image generation
-- `hooks.transcribe` - Audio transcription
-- `hooks.embed` - Text embeddings
+- `hooks.chat`, `hooks.imageGenerate`, `hooks.imageEdit`, `hooks.imageAnalyze`, `hooks.transcribe`, `hooks.speech`, `hooks.embed`
 
 ### AWS Bedrock Provider
 
-Supports the following hooks (configuration added, implementation may vary):
-- `hooks.chat` - Chat completions
+- `hooks.chat` - Chat completions (Converse API)
 - `hooks.imageGenerate` - Image generation
-- `hooks.embed` - Text embeddings
+- `hooks.embed` - Embeddings
 
 ## Best Practices
 

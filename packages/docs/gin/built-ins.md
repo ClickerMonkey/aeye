@@ -272,7 +272,7 @@ Built-ins aren't sealed. You can augment any of them to add app-specific helpers
 r.augment('text', {
   props: {
     truncate: r.method(
-      r.obj({ max: { type: r.num({ whole: true, min: 1 }) } }),
+      { max: r.num({ whole: true, min: 1 }) },
       r.text(),
       'text.truncate',
     ),

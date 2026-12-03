@@ -69,7 +69,7 @@ Cletus does **not** require you to pick a model. Two layers:
    Helpers fall back gracefully (e.g. `summarize` uses `models.summary || models.chat`; `describe`/`transcribe` use `models.describe || models.imageAnalyze` — see `src/ai.ts`).
 2. **Dynamic selection** — when nothing is pinned, `@aeye/ai` picks from the `@aeye/models` registry using per-call **metadata** (`weights` for cost/speed/accuracy, `contextWindow.min`, required capability). The main agent uses `weights {speed:0.7, accuracy:0.3}` (`chat-agent.ts`); `summarize` uses `{cost:0.5, speed:0.5}`.
 
-Strict-mode tool calling is enabled for capable families via `modelOverrides: [...strictSupport]` from `@aeye/models`.
+Strict-mode tool calling comes from the model data itself: each `@aeye/models` entry carries its `schema` rules and the `toolsStrict` capability. Cletus still passes `modelOverrides: [...strictSupport]`, but `strictSupport` is now an empty, deprecated array.
 
 > README guidance: pin e.g. `openai/gpt-4o` for chat, `google/nano-banana` for image gen/edit, `anthropic/claude-sonnet-4` for file editing. Use exact model ids present in the `@aeye/models` registry.
 

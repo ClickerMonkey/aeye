@@ -45,6 +45,8 @@
     "replicate",
     "aws",
     "bedrock",
+    "anthropic",
+    "claude",
     "google",
     "gemini"
   ],

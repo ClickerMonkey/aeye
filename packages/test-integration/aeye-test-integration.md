@@ -13,7 +13,8 @@ and may incur small API costs**. The package is `private: true` and exists only
 to host tests.
 
 It depends on the in-repo workspaces: `@aeye/core`, `@aeye/ai`, `@aeye/openai`,
-`@aeye/openrouter`, `@aeye/replicate`. The Jest config maps `@aeye/*` imports
+`@aeye/openrouter`, `@aeye/aws`, `@aeye/models`, `@aeye/replicate`, and the tests
+import `@aeye/schema` (`a`) for their schema fixtures. The Jest config maps `@aeye/*` imports
 directly to each package's `src/` (see `moduleNameMapper` below), so tests run
 against the live TypeScript source, not built `dist/`.
 
@@ -220,11 +221,14 @@ What it does:
    doesn't load jest's ambient types.
 4. Set realistic per-test timeouts on network calls (pass a 3rd arg to `it`,
    e.g. `}, 120000)`); the global default is only 60s.
-5. Prefer **free/cheap models** to keep costs low (per the package README the
-   full suite is estimated `< $0.10` per run). Add `console.log` diagnostics —
-   they surface with `npm test -- --verbose`.
-6. If a new provider env var is needed, add it to the root `.env.example` and,
-   if it belongs in the canonical set, to the providers array in `setup.ts`.
+5. Prefer **free/cheap models** to keep costs low, and for checks that only
+   need a request accepted, build on `liveCase` (`src/live.ts`) so the case is
+   skipped while its inputs and source are unchanged. Add `console.log`
+   diagnostics — they surface with `npm test -- --verbose`.
+6. If a new provider env var is needed, add it to the root `.env.example`.
+   Keys named `<PROVIDER>_API_KEY` work with `hasAPIKey` / `getAPIKey` /
+   `skipIfNoAPIKey` as they are; anything else is read from `process.env`
+   in the suite (as `live-bedrock.test.ts` does for its AWS credentials).
 
 ## Quick reference
 

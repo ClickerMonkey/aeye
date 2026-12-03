@@ -56,6 +56,7 @@ await ai.chat.get({ messages: [{ role: 'user', content: 'Hi' }] }, { metadata: {
 | `explicitCaching` | `true` or `{ ttl }`: cache the prefix the last `cacheBreakpoint` ends |
 | `modelInfo` | The models' data by id (`googleModels`): read per call, merged into `listModels` |
 | `defaultModels` | Defaults: `gemini-nano-banana-2.1` (images), `gemini-3.5-flash-lite` (image analysis), `gemini-3.5-transcribe`, `gemini-3.8-flash-lite-tts`, `gemini-embedding-2`, `gemini-decision-1`; no chat default |
+| `privacy` | Zero data retention: `requireZDR`, `zdrAccount` (Vertex AI project set up for it; the Gemini API has none, so ZDR calls there are refused) |
 
 `request.extra` is spread into the `GenerateContentConfig` (`topK`, `mediaResolution`, `safetySettings`, `cachedContent`, `speechConfig`, `thinkingConfig`, ...), except `retry` / `retryEvents`.
 
@@ -90,7 +91,7 @@ await ai.chat.get({ messages: [{ role: 'user', content: 'Hi' }] }, { metadata: {
 - `generateImage` / `editImage` (and streams): Gemini image models via `generateContent`, `n` calls for `n` images, `size` → nearest `aspectRatio` + `imageSize` (512/1K/2K/4K), `quality` → size; edits send image, references and a described mask before the prompt. Imagen on Vertex AI only.
 - `speech`: Gemini TTS; WAV (default) or PCM out; `instructions`/`speed` → `speechMetadata.style` (3.8 TTS) or a spoken direction; voice ids (`voice_...`, `voicekey_...`) on 3.8.
 - `transcribe` / `transcribeStream`: Gemini 3.5 Transcribe with `audioTranscriptionConfig` (`language` → `languageCodes`, `prompt` → custom vocabulary, `diarized_json` → diarization, `srt`/`vtt`/`verbose_json` → word timestamps and captions); other models are prompted to transcribe.
-- `embed`: one content per input so each gets a vector; `dimensions` → `outputDimensionality`; `extra.taskType` (and `title`) on `gemini-embedding-001`, a task prefix on `gemini-embedding-2`; images on `gemini-embedding-2` only.
+- `embed`: one content per input so each gets a vector; `dimensions` → `outputDimensionality`; `task` (`'query' | 'document'`) → the model data's prefixes when it has them, else `taskType` (`RETRIEVAL_QUERY` / `RETRIEVAL_DOCUMENT`) on `gemini-embedding-001` or that task's documented prefix on `gemini-embedding-2`; `extra.taskType` (and `title`) wins over `task`; images on `gemini-embedding-2` only.
 - `decide`: Gemini Decision 1 (`noul`/`choice`/`score`); conversations are serialized as text; a blocked input answers every question with `refusal`.
 - `submitBatch` / `getBatch`: inlined requests.
 - `countTokens(request)`, `createCache` / `deleteCache`, `uploadFile` / `deleteFile`, `listModels`, `checkHealth`.
@@ -103,6 +104,10 @@ await ai.chat.get({ messages: [{ role: 'user', content: 'Hi' }] }, { metadata: {
 - Gemini 4 has no explicit caching; implicit caching applies from 4,096 tokens.
 - The 2.5 models answer 404 to new users; `gemini-2.5-pro`/`-flash` route to 3.8 Flash / 3.5 Flash-Lite from December 1, 2026.
 - Measured support: `docs/measured/` in this package (`npm run matrix` re-runs it).
+
+## Zero data retention
+
+The Gemini API offers no zero data retention (it logs prompts for abuse monitoring), so a call that requires it (`metadata.zdr`, `privacy.requireZDR`) is refused with `ZDRError`. On Vertex AI (`vertexai: true`) it is the project's setup (data caching off, an abuse-logging exception): say so with `privacy: { zdrAccount: true }`; grounding, explicit caching and Files API uploads are then refused.
 
 ## Where the model rules live
 

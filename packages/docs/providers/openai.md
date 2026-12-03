@@ -22,6 +22,7 @@ const openai = new OpenAIProvider({
   project: 'proj-xxx',                    // optional
   store: true,                            // optional, allow storage (default false)
   api: 'auto',                            // optional: 'auto' | 'chat' | 'responses'
+  privacy: { zdrAccount: true },          // optional: the org has OpenAI's zero-data-retention arrangement
   retry: {
     maxRetries: 3,
     initialDelay: 1000,
@@ -51,7 +52,7 @@ const openai = new OpenAIProvider({
 });
 ```
 
-Hooks exist for `chat`, `responses`, `imageGenerate`, `imageEdit`, `transcribe`, `speech`, `embed`, and `decide`. Image analysis runs as chat and reports through the chat (or responses) hooks.
+Hooks exist for `chat`, `responses`, `imageGenerate`, `imageEdit`, `transcribe`, `speech`, `embed`, `rerank` (for OpenAI-compatible subclasses such as OpenRouter), and `decide`. `connectWebSocket` replaces how a live transcription session opens its WebSocket (Node's built-in `WebSocket` by default). Image analysis runs as chat and reports through the chat (or responses) hooks.
 
 ### Chat Completions or Responses
 
@@ -67,7 +68,7 @@ With `api: 'auto'` (the default), chat requests use Chat Completions unless they
 
 ### Per-model data
 
-The provider reads what each model takes from its `ModelInfo`, never from its id: `supportedParameters` (an optional setting the model doesn't list is never sent, also when the provider is called directly), `providerOptions.openai` (`responsesOnly`; default `OPENAI_MODEL_DEFAULTS`), `schema` (the schema rules; default `OPENAI_SCHEMA_DEFAULTS`, OpenAI's dialect, strict where the model has `toolsStrict` / `structured`) and `reasoningEfforts`. Register `openaiModels` from `@aeye/models` for the data, and change any of it per model with `modelOverrides`.
+The provider reads what each model takes from its `ModelInfo`, never from its id: `supportedParameters` (an optional setting the model doesn't list is never sent, also when the provider is called directly), `providerOptions.openai` (`OpenAIModelOptions`, mostly measured against the live API: `responsesOnly` / `chatOnly`, which settings go only while the model doesn't reason, its default effort and the efforts each API takes, whether Chat Completions takes tools while reasoning, service tiers, cache breakpoints, `liveTurns` for live transcription, image and transcription options; default `OPENAI_MODEL_DEFAULTS`), `schema` (the schema rules; default `OPENAI_SCHEMA_DEFAULTS`, OpenAI's dialect, strict where the model has `toolsStrict` / `structured`) and `reasoningEfforts`. Register `openaiModels` from `@aeye/models` for the data, and change any of it per model with `modelOverrides`.
 
 ## Capabilities
 
@@ -85,7 +86,7 @@ The provider reads what each model takes from its `ModelInfo`, never from its id
 | Speech (TTS) | gpt-4o-mini-tts, tts-1 | `ai.speech` |
 | Transcription | gpt-transcribe, gpt-4o-transcribe-diarize | `ai.transcribe` |
 | Live transcription | gpt-live-transcribe, gpt-realtime-whisper, gpt-4o(-mini)-transcribe, whisper-1 | `ai.transcribe.live` (Realtime API) |
-| Embeddings | text-embedding-3-* | `ai.embed` |
+| Embeddings | text-embedding-3-* | `ai.embed` (`task` applies the model's prefixes; OpenAI has no task type) |
 | Decisions | gpt-6-luna | `ai.decide` |
 | Batches | Chat and Responses models | `ai.batch` |
 
@@ -106,7 +107,7 @@ Beyond the common chat fields, OpenAI sends:
 | `responseFormat` (schema) | `json_schema`, with `strict: true` when the schema fits OpenAI's strict dialect. A non-strict schema is marked `strict: false` on Responses, which treats an unflagged schema as strict |
 | `detail` / `name` on content | image detail / file name |
 
-Responses carry `citations`, `images`, `audio`, `moderation`, and `serviceTier` when present, and `usage.tools` counts hosted tool calls.
+Responses carry `citations`, `images`, `audio`, `moderation`, and `serviceTier` when present, and `usage.tools` counts hosted tool calls. `usage.text.input` excludes the prompt's cache reads (`cached`) and writes (`cacheWrite`); writes with the 12-hour lifetime are `cacheWriteLong`, priced at the 12h write price (2.5x input on the gpt-6 models, against 1.25x for 30-minute writes).
 
 An assistant turn of only tool calls is sent with no content rather than an empty text part, which some OpenAI-compatible upstreams reject.
 
@@ -132,6 +133,10 @@ const { answers } = await ai.decide.get({
 });
 ```
 
+## Zero data retention
+
+OpenAI keeps abuse-monitoring logs up to 30 days unless the organization (or project) has OpenAI's zero-data-retention arrangement; say so with `privacy: { zdrAccount: true }`. A call that requires ZDR (`metadata.zdr`, or `privacy.requireZDR` for every call) then goes with `store: false` (reasoning carried encrypted), and file search, code interpreter, MCP tools and batches are refused. Without the arrangement such a call is refused with `ZDRError` before anything is sent. `ModelInfo.privacy` says which models are eligible (image models other than gpt-image-2, gpt-image-1.5 and gpt-image-1-mini are not).
+
 ## Batches
 
 `ai.batch.submit` uploads the requests as a JSONL file (`purpose: 'batch'`) and creates a batch with a 24 hour completion window, billed at about half the normal price. The requests go to `/v1/chat/completions`, or to `/v1/responses` when any of them needs the Responses API. Once the batch completes, `ai.batch.get` reads its output and error files and returns the results in request order. See [Batches](/guides/batch).
@@ -149,7 +154,7 @@ const response = await ai.chat.get({
 });
 
 // With vision
-const response = await ai.chat.get({
+const described = await ai.chat.get({
   messages: [{
     role: 'user',
     content: [

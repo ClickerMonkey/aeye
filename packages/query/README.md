@@ -5,13 +5,22 @@ converter. You define *Types* (type-like entities) with *Fields*; from that an
 LLM (or a developer) can build a **typed, validated, runnable** query — a
 `select` / `insert` / `update` / `delete` / set-operation / CTE / single
 expression. A built query resolves to an output type, has typed bind params,
-can be cost-bounded, run in-memory, converted to SQL (base + Postgres),
-auto-paginated, and **drilled down** (aggregate un-ravelling).
+can be cost-bounded, run in-memory, converted to SQL (base ANSI, Postgres,
+SQLite, SQL Server), auto-paginated, and **drilled down** (aggregate
+un-ravelling). From database tables it also writes DDL and generates a
+checked fn per table operation (see [Tables](#tables-ddl-gin-types-and-generated-fns)).
 
-It depends on `@aeye/schema` (the model-facing grammar) and `zod` (its own
-value checks), and is obsessively type-safe: no
+It depends on `@aeye/schema` (the model-facing grammar), `zod` (its own
+value checks), `@aeye/gin` (tables and query signatures as gin types) and
+`@aeye/core` (the LLM tool); all install with it. It is obsessively type-safe: no
 `any`, no `unknown` in public APIs, no casts; every polymorphic node is a
 discriminated union so handling is exhaustively checkable.
+
+```bash
+npm install @aeye/query
+```
+
+In this repo:
 
 ```bash
 npm install        # from the monorepo root (workspace)
@@ -131,7 +140,9 @@ A query is plain JSON (a `QueryDef`). Validate it to get LLM-friendly
 `Problems`, then run it in-memory.
 
 ```ts
-const select = {
+import type { QueryDef } from '@aeye/query';
+
+const select: QueryDef = {
   kind: 'select',
   fields: [{ expr: { kind: 'field-ref', source: 'user', field: 'name' } }],
   from: { kind: 'type', type: 'user' },
@@ -140,7 +151,7 @@ const select = {
     left: { kind: 'field-ref', source: 'user', field: 'age' },
     right: { kind: 'literal', value: 30 },
   }],
-} as const;
+};
 
 const problems = engine.validateQuery(select);   // structure + params + per-Type hooks
 if (!problems.hasErrors) {
@@ -472,14 +483,53 @@ identically, so emitted SQL matches what would run.
 
 ## SQL conversion
 
-The same query emits SQL for any registered dialect. The base dialect uses `?`
-placeholders; Postgres uses `$1`, `$2`, … . Relation joins synthesize their ON
+The same query emits SQL for any registered dialect. Four ship registered:
+`base` (ANSI, `?` placeholders), `postgres` (`$1`, `$2`, …), `sqlite` (`?`) and
+`sqlserver` (`[x]` quoting, `@p1`, `@p2`, …). Relation joins synthesize their ON
 clause from the relation key — you never write it.
 
 ```ts
 const base = engine.toSQL(select, 'base');         // { sql, params }
 const pg   = engine.toSQL(select, 'postgres', { params: { minTotal: 50 } });
+const lite = engine.toSQL(select, 'sqlite');
+const ms   = engine.toSQL(select, 'sqlserver');
 ```
+
+What differs per dialect (booleans, JSON, dates, paging, what SQL Server does
+not cover) is tabled in [aeye-query.md](./aeye-query.md#dialects).
+
+## Tables: DDL, gin types and generated fns
+
+`TableSpec` is the one shape for a table read from a database and a table
+wanted (columns with a portable `ColumnType`, nullability, defaults, a closed
+set of `values`, keys, foreign keys, unique sets). From it:
+
+- **DDL** — each dialect's `dialect.ddl` (`PostgresDdl`, `SqliteDdl`,
+  `SqlServerDdl`) reads native types and defaults, and writes `createTable`,
+  `dropTable` and `alterTable(current, wanted)` as ordered `DdlStep`s, with
+  drops and narrowing changes marked `irreversible`.
+- **Types** — `tableToGinType(table)` / `ginTypeToTable(...)` (the row as a gin
+  `obj` and back) and `tableToQueryType(table, { tables })` (the query
+  `TypeDef`, foreign keys as `relation` fields).
+- **Generated fns** — `tableFns(table, tables)` lists every handy fn the
+  table's columns, keys and relations make possible: CRUD, column helpers
+  (counts per value, stats, date buckets, `exists`, `findOrCreate`, children of
+  a parent) and derived fields (relation counts and sums, parent fields,
+  ranks, percentiles, shares). Each carries a checked `QueryDef`, its args as a
+  gin `obj`, and a one-line signature:
+
+```ts
+import { tableFns, queryArgProblems } from '@aeye/query';
+
+const { fns, hash } = tableFns('project', tables);  // ranked, capped (default 60)
+const one = fns.find((f) => f.name === 'selectOne')!;
+one.signature;                  // 'selectOne(id: num)'
+queryArgProblems(one.args, {}); // ['id is required: give a value for it.']
+```
+
+The same signature helpers serve any stored query: `queryArgsType(engine.parameters(query), options)`,
+`queryArgProblems`, `withArgDefaults` and `signatureText`. Details:
+[aeye-query.md](./aeye-query.md#generated-table-fns-tablefns).
 
 ## Type backing & Access / Computed
 

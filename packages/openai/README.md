@@ -10,6 +10,7 @@ OpenAI provider for the @aeye (AI TypeScript) framework. This package provides a
 - **Hosted Tools**: Web search, file search, code interpreter, image generation, and remote MCP servers run by OpenAI
 - **Image Generation**: GPT Image (`gpt-image-2` by default) for generating and editing images
 - **Speech-to-Text**: `gpt-transcribe`, diarization with known speakers, and Whisper
+- **Live Transcription**: audio streamed in while it is spoken, text streamed back (Realtime API transcription sessions)
 - **Text-to-Speech**: TTS models with built-in or custom voices
 - **Audio Output**: Spoken answers from audio-capable chat models
 - **Embeddings**: Text embeddings for semantic search and similarity
@@ -24,7 +25,7 @@ OpenAI provider for the @aeye (AI TypeScript) framework. This package provides a
 ## Installation
 
 ```bash
-npm install @aeye/openai @aeye/ai @aeye/core openai zod
+npm install @aeye/openai @aeye/ai @aeye/core @aeye/schema openai
 ```
 
 Requires Node >= 22 and the `openai` SDK v7.
@@ -114,7 +115,7 @@ const response = await executor(
 );
 
 console.log(response.content);
-console.log('Tokens used:', response.usage.totalTokens);
+console.log('Tokens used:', response.usage?.text);
 ```
 
 #### Streaming Chat
@@ -140,9 +141,11 @@ for await (const chunk of streamer(
 #### Multi-turn Conversation
 
 ```typescript
-const conversation = [
-  { role: 'system' as const, content: 'You are a helpful assistant.' },
-  { role: 'user' as const, content: 'What is TypeScript?' },
+import type { Message } from '@aeye/core';
+
+const conversation: Message[] = [
+  { role: 'system', content: 'You are a helpful assistant.' },
+  { role: 'user', content: 'What is TypeScript?' },
 ];
 
 // First response
@@ -215,7 +218,7 @@ const response = await executor(
 #### Define and Use Tools
 
 ```typescript
-import z from 'zod';
+import { a } from '@aeye/schema';
 
 const response = await executor(
   {
@@ -226,10 +229,11 @@ const response = await executor(
       {
         name: 'get_current_weather',
         description: 'Get the current weather in a given location',
-        parameters: z.object({
-          location: z.string().describe('The city and state, e.g., San Francisco, CA'),
-          unit: z.enum(['celsius', 'fahrenheit']).optional(),
-        }),
+        // tool and output schemas are `a` schemas from @aeye/schema, bound for the call
+        parameters: a.object({
+          location: a.string().describe('The city and state, e.g., San Francisco, CA'),
+          unit: a.enum(['celsius', 'fahrenheit']).optional(),
+        }).bind(),
       }
     ],
     toolChoice: 'auto', // 'auto', 'required', 'none', { tool: 'tool_name' }, or { allowed: ['tool_name'], required? }
@@ -277,9 +281,9 @@ const response = await executor(
       {
         name: 'get_weather',
         description: 'Get weather information',
-        parameters: z.object({
-          location: z.string(),
-        }),
+        parameters: a.object({
+          location: a.string(),
+        }).bind(),
       }
     ],
     toolChoice: { tool: 'get_weather' }, // Force this specific tool
@@ -314,13 +318,13 @@ const scientists = JSON.parse(response.content);
 #### Schema-based Structured Output
 
 ```typescript
-import z from 'zod';
+import { a } from '@aeye/schema';
 
-const PersonSchema = z.object({
-  name: z.string(),
-  age: z.number(),
-  occupation: z.string(),
-  hobbies: z.array(z.string()),
+const PersonSchema = a.object({
+  name: a.string(),
+  age: a.number(),
+  occupation: a.string(),
+  hobbies: a.array(a.string()),
 });
 
 const response = await executor(
@@ -331,7 +335,7 @@ const response = await executor(
         content: 'Generate a profile for a fictional software engineer'
       }
     ],
-    responseFormat: PersonSchema, // Strict schema enforcement
+    responseFormat: { type: PersonSchema.bind(), strict: true }, // Strict schema enforcement
   },
   {},
   { model: 'gpt-5.4-mini' }
@@ -349,7 +353,7 @@ A schema that fits OpenAI's strict dialect is sent with `strict: true`. One that
 #### Generate an Image
 
 ```typescript
-const imageResponse = await provider.generateImage(
+const imageResponse = await provider.generateImage!(
   {
     prompt: 'A serene landscape with mountains and a lake at sunset',
     model: 'gpt-image-2', // the default
@@ -369,7 +373,7 @@ const base64Image = imageResponse.images[0].b64_json;
 #### Edit with Reference Images
 
 ```typescript
-const edited = await provider.editImage(
+const edited = await provider.editImage!(
   {
     prompt: 'Put the product from the second image on the table in the first',
     image: fs.readFileSync('room.png'),        // source image
@@ -389,9 +393,8 @@ Usage reports the quality and size actually produced, so per-image pricing appli
 
 ```typescript
 import fs from 'fs';
-import { Readable } from 'stream';
 
-const speechResponse = await provider.generateSpeech(
+const speechResponse = await provider.speech!(
   {
     text: 'Hello! This is a text-to-speech example using OpenAI.',
     model: 'gpt-4o-mini-tts', // the default
@@ -404,7 +407,7 @@ const speechResponse = await provider.generateSpeech(
 );
 
 // Save to file
-Readable.fromWeb(speechResponse.audio).pipe(fs.createWriteStream('output.mp3'));
+fs.writeFileSync('output.mp3', Buffer.from(await new Response(speechResponse.audio).arrayBuffer()));
 console.log('Audio saved to output.mp3');
 ```
 
@@ -414,7 +417,7 @@ console.log('Audio saved to output.mp3');
 const voices = ['alloy', 'echo', 'fable', 'onyx', 'nova', 'shimmer'];
 
 for (const voice of voices) {
-  const response = await provider.generateSpeech(
+  const response = await provider.speech!(
     {
       text: `This is the ${voice} voice speaking.`,
       voice,
@@ -423,7 +426,7 @@ for (const voice of voices) {
     {}
   );
 
-  Readable.fromWeb(response.audio).pipe(fs.createWriteStream(`voice_${voice}.mp3`));
+  fs.writeFileSync(`voice_${voice}.mp3`, Buffer.from(await new Response(response.audio).arrayBuffer()));
 }
 ```
 
@@ -436,7 +439,7 @@ import fs from 'fs';
 
 const audioBuffer = fs.readFileSync('audio.mp3');
 
-const transcription = await provider.transcribe(
+const transcription = await provider.transcribe!(
   {
     audio: audioBuffer,
     model: 'gpt-transcribe', // the default
@@ -452,7 +455,7 @@ console.log('Transcription:', transcription.text);
 #### Transcribe with Timestamps
 
 ```typescript
-const transcription = await provider.transcribe(
+const transcription = await provider.transcribe!(
   {
     audio: audioBuffer,
     model: 'whisper-1',
@@ -473,7 +476,7 @@ transcription.segments?.forEach(segment => {
 #### Speaker Diarization
 
 ```typescript
-const transcription = await provider.transcribe(
+const transcription = await provider.transcribe!(
   {
     audio: fs.readFileSync('meeting.mp3'),
     model: 'gpt-4o-transcribe-diarize',
@@ -495,22 +498,37 @@ transcription.segments?.forEach(segment => {
 
 ```typescript
 // Plain text
-const text = await provider.transcribe(
+const text = await provider.transcribe!(
   { audio: audioBuffer, responseFormat: 'text' },
   {}
 );
 
 // SRT subtitles
-const srt = await provider.transcribe(
+const srt = await provider.transcribe!(
   { audio: audioBuffer, responseFormat: 'srt' },
   {}
 );
 
 // VTT subtitles
-const vtt = await provider.transcribe(
+const vtt = await provider.transcribe!(
   { audio: audioBuffer, responseFormat: 'vtt' },
   {}
 );
+```
+
+#### Live Transcription
+
+`ai.transcribe.live` takes 16-bit mono PCM chunks as they are recorded and streams the text back. On OpenAI it runs a Realtime API transcription session over WebSocket (`wss://.../v1/realtime?intent=transcription`, audio resampled to 24 kHz). `gpt-live-transcribe` and `gpt-realtime-whisper` transcribe as the audio arrives and the audio is committed when it ends; `gpt-4o-transcribe`, `gpt-4o-mini-transcribe` and `whisper-1` use server VAD, so each stretch's text arrives after its pause (`providerOptions.openai.liveTurns`: `'client'` or `'vad'`). `request.extra.session` adds session fields.
+
+```typescript
+declare function microphonePcm(): AsyncIterable<Uint8Array>; // your recorder
+
+for await (const chunk of ai.transcribe.live.stream(
+  { audio: { chunks: microphonePcm(), sampleRate: 24000 }, language: 'en' },
+  { metadata: { model: 'gpt-live-transcribe' } },
+)) {
+  if (chunk.delta) process.stdout.write(chunk.delta);
+}
 ```
 
 ### Embeddings
@@ -518,7 +536,7 @@ const vtt = await provider.transcribe(
 #### Generate Embeddings
 
 ```typescript
-const embeddingResponse = await provider.embed(
+const embeddingResponse = await provider.embed!(
   {
     texts: [
       'The quick brown fox jumps over the lazy dog',
@@ -537,10 +555,14 @@ embeddingResponse.embeddings.forEach((item, i) => {
 console.log('Tokens used:', embeddingResponse.usage?.text?.input);
 ```
 
+#### Query and Document Embeddings
+
+`task: 'query' | 'document'` says what the inputs are for. OpenAI's API has no task type, so the provider applies the model's prefixes (`ModelInfo.embedding.prefixes`) when its data has them, and sends the inputs as given otherwise.
+
 #### Custom Dimensions (for smaller embeddings)
 
 ```typescript
-const embeddingResponse = await provider.embed(
+const embeddingResponse = await provider.embed!(
   {
     texts: ['Some text to embed'],
     model: 'text-embedding-3-large',
@@ -560,7 +582,7 @@ function cosineSimilarity(a: number[], b: number[]): number {
   return dotProduct / (magnitudeA * magnitudeB);
 }
 
-const response = await provider.embed(
+const response = await provider.embed!(
   {
     texts: [
       'I love programming in TypeScript',
@@ -656,6 +678,7 @@ console.log(response.audio?.transcript); // response.audio.data is base64
 - `moderate: true` runs inline moderation (`omni-moderation-latest`); verdicts come back on `response.moderation`.
 - Content parts take `cacheBreakpoint` (a prompt cache breakpoint), `detail` for images, and `name` for files.
 - `response.serviceTier` reports the tier used (`priority` reads as `fast`).
+- Usage splits the prompt: `usage.text.input` is only the part neither read from nor written to the prompt cache, `cached` the cache reads, `cacheWrite` the cache writes, and `cacheWriteLong` the writes with the 12-hour lifetime (priced at the 12h write price, 2.5x input on the gpt-6 models, against 1.25x for 30-minute writes).
 
 ### Tool Features
 
@@ -673,7 +696,7 @@ const response = await executor(
     tools: [{
       name: 'sql',
       description: 'Run a read-only SQL query',
-      parameters: TEXT_TOOL_SCHEMA,
+      parameters: TEXT_TOOL_SCHEMA.bind(),
       format: { type: 'grammar', syntax: 'regex', definition: 'SELECT [^;]+;' },
     }],
   },
@@ -709,6 +732,8 @@ Decisions report through the `decide` hooks.
 `ai.batch` uploads chat requests as a JSONL file and runs them as one batch with a 24 hour window, at about half the price. Results come back in request order; a failed request has `error`.
 
 ```typescript
+const questions = ['What is TypeScript?', 'What is a monad?'];
+
 const job = await ai.batch.submit(
   questions.map(question => ({ messages: [{ role: 'user', content: question }] })),
   { metadata: { model: 'gpt-5.4-mini' } },
@@ -736,7 +761,7 @@ try {
     controller.signal
   );
 } catch (error) {
-  if (error.name === 'AbortError') {
+  if (error instanceof Error && error.name === 'AbortError') {
     console.log('Request was aborted');
   }
 }
@@ -750,7 +775,7 @@ const models = await provider.listModels();
 models.forEach(model => {
   console.log(`${model.id}: ${model.capabilities}`);
   console.log(`  Context window: ${model.contextWindow}`);
-  console.log(`  Pricing: $${model.pricing.text.input}/1M input tokens`);
+  console.log(`  Pricing: $${model.pricing?.text?.input}/1M input tokens`);
 });
 ```
 
@@ -767,7 +792,6 @@ console.log('OpenAI API is', isHealthy ? 'accessible' : 'not accessible');
 // Set default metadata for all requests
 provider.defaultMetadata = {
   model: 'gpt-5.4-mini',
-  user: 'user-123',
 };
 
 // Now model is automatically set
@@ -855,9 +879,11 @@ const azureProvider = new AzureOpenAIProvider({
 | `organization` | `string` | No | OpenAI organization ID |
 | `project` | `string` | No | OpenAI project ID |
 | `store` | `boolean` | No | Let OpenAI store requests (default `false`) |
+| `privacy` | `ProviderPrivacy` | No | Zero data retention: `requireZDR` (every call requires it), `zdrAccount` (the org/project has OpenAI's ZDR arrangement). See [Zero data retention](#zero-data-retention) |
 | `api` | `'auto' \| 'chat' \| 'responses'` | No | Which API chat uses (default `'auto'`) |
 | `retry` / `retryEvents` | `RetryConfig` / `RetryEvents` | No | Retry behavior and events |
 | `hooks` | `OpenAIHooks` | No | `beforeRequest` / `afterRequest` / `onError` for `chat`, `responses`, `imageGenerate`, `imageEdit`, `transcribe`, `speech`, `embed`, `rerank`, `decide` |
+| `connectWebSocket` | `RealtimeConnect` | No | Opens the WebSocket of a live transcription session; Node's built-in `WebSocket` by default |
 | `defaultModels` | `object` | No | Per-operation defaults; built in: `gpt-image-2` (generate, edit), `gpt-5.4-mini` (image analysis), `gpt-transcribe`, `gpt-4o-mini-tts`, `text-embedding-3-small`, `gpt-6-luna` (decision); `rerank` has no OpenAI default |
 
 ### Request Parameters
@@ -874,7 +900,7 @@ const azureProvider = new AzureOpenAIProvider({
 | `tools` | `Tool[]` | Function definitions for tool calling |
 | `toolsOneAtATime` | `boolean` | Sends `parallel_tool_calls: false`. Otherwise Chat Completions leaves the parameter out (parallel calls are the default, and o3 rejects the parameter) |
 | `toolChoice` | `'auto' \| 'required' \| 'none' \| { tool: string } \| { allowed: string[]; required?: boolean }` | Tool selection mode |
-| `responseFormat` | `'text' \| 'json' \| ZodSchema` | Response format constraint |
+| `responseFormat` | `'text' \| 'json' \| { type: Bound, strict }` | Response format constraint (a bound `a` schema from `@aeye/schema`) |
 | `reason` | `Reason` | `{ effort, summary, mode, context }` |
 | `seed` / `verbosity` / `serviceTier` / `metadata` | | Passed through |
 | `modalities` / `audio` | | Audio output |
@@ -928,6 +954,7 @@ const azureProvider = new AzureOpenAIProvider({
 | `texts` | `string[]` | Texts to embed |
 | `model` | `string` | Model to use (text-embedding-3-small, text-embedding-3-large, text-embedding-ada-002) |
 | `dimensions` | `number` | Output dimensions (embedding-3 models only) |
+| `task` | `'document' \| 'query'` | What the inputs are for; OpenAI has no task type, so the model's prefixes (`ModelInfo.embedding.prefixes`) are applied when its data has them |
 | `encodingFormat` | `'float' \| 'base64'` | Encoding format |
 
 ## Error Handling
@@ -965,6 +992,7 @@ try {
 - **`RateLimitError`**: Rate limit exceeded (includes `retryAfter` if available)
 - **`ProviderRateLimitError`**: Specialized rate limit error
 - **`ProviderQuotaError`**: Quota/usage limit exceeded
+- **`ContextWindowError`**: Input exceeds the model's context window (chat returns `finishReason: 'length'` instead of throwing)
 
 ## API Reference
 
@@ -982,6 +1010,7 @@ Main provider class implementing the @aeye Provider interface.
 - `generateImage<TContext>(request, ctx, config?): Promise<ImageGenerationResponse>` - Generate images
 - `editImage<TContext>(request, ctx, config?): Promise<ImageGenerationResponse>` - Edit images
 - `transcribe<TContext>(request, ctx, config?): Promise<TranscriptionResponse>` - Transcribe audio
+- `transcribeStream(request, ctx, config?)` / `transcribeLive(request, ctx, config?)` - Stream a transcription; hear live PCM audio over a Realtime transcription session
 - `speech(request, ctx, config?): Promise<SpeechResponse>` - Generate speech
 - `embed<TContext>(request, ctx, config?): Promise<EmbeddingResponse>` - Generate embeddings
 - `decide(request, ctx, config?): Promise<DecisionResponse>` - Answer decision questions
@@ -999,6 +1028,7 @@ Main provider class implementing the @aeye Provider interface.
 - `augmentChatMessage(chatMessage, message, config)` / `augmentChatContent(...)` - Add to converted messages and content parts
 - `augmentChatResponse(completion, response, config)` / `augmentChatChunk(chunk, ...)` - Read extra fields from responses and chunks
 - `augmentImageGenerateRequest?` / `augmentImageEditRequest?` / `augmentTranscriptionRequest?` / `augmentSpeechRequest?` / `augmentEmbeddingRequest?` `(params, request, config)` - Optional hooks to add to those params
+- `augmentEmbeddingResponse?(result, response, config)` - Read an OpenAI-compatible endpoint's extra embedding fields (OpenRouter reads its cost here)
 - `usesResponses(request, modelId, config, model?)` - Whether a chat request goes to the Responses API
 - `createBatch(batch, run)` / `retrieveBatch(job, run)` - Submit and read batches (OpenRouter overrides these for inline batches)
 - `send(op, run, request, params, call)` / `finish(op, run, request, params, response)` - Run an API call with retries inside the operation's `beforeRequest` / `onError` hooks, then report its response to `afterRequest` (OpenRouter's `rerank` and `decide` use these)
@@ -1020,6 +1050,7 @@ Main provider class implementing the @aeye Provider interface.
 ### Audio Models
 
 - **Transcription**: `gpt-transcribe`, `gpt-4o-transcribe`, `gpt-4o-transcribe-diarize`, `whisper-1`
+- **Live transcription**: `gpt-live-transcribe`, `gpt-realtime-whisper` (text streams as the audio arrives); `gpt-4o-transcribe`, `gpt-4o-mini-transcribe`, `whisper-1` (server VAD: text after each pause)
 - **TTS**: `gpt-4o-mini-tts`, `tts-1`, `tts-1-hd`
 
 The `@aeye/models` registry records each model's `retiresAt` date; retired models are never selected.
@@ -1044,7 +1075,7 @@ The `@aeye/models` registry records each model's `retiresAt` date; retired model
    - `gpt-5.4-mini` / `gpt-5.4-nano` for simpler tasks and faster responses
    - A higher `reason.effort` for reasoning-heavy problems
 
-6. **Function Calling**: Use structured schemas with Zod for type-safe function definitions.
+6. **Function Calling**: Use `a` schemas from `@aeye/schema` for type-safe function definitions.
 
 7. **Retry Logic**: Implement exponential backoff for rate limit errors.
 
@@ -1070,10 +1101,6 @@ Contributions are welcome! Please see the main [@aeye repository](https://github
 For issues and questions:
 - GitHub Issues: https://github.com/ClickerMonkey/aeye/issues
 - Documentation: https://github.com/ClickerMonkey/aeye
-
-## Changelog
-
-See [CHANGELOG.md](CHANGELOG.md) for version history and updates.
 
 ## Zero data retention
 

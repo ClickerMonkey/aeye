@@ -31,6 +31,9 @@ const anthropic = new AnthropicProvider({
 | `cache` | `automatic` caching and the `ttl` of cached prefixes |
 | `maxContinuations` | How often a paused turn is continued (default 5) |
 | `hooks` | `chat`, `countTokens`, `batch` before/after/error hooks |
+| `models` | `ModelInfo[]` a bare model id is looked up in (e.g. `anthropicModels`) when the provider is called directly |
+| `defaultModels` | `chat`, `imageAnalyze` (default `claude-sonnet-5-5`) |
+| `privacy` | Zero data retention: `requireZDR` (every call requires it), `zdrAccount` (the organization has Anthropic's ZDR agreement) |
 
 ## Usage
 
@@ -84,7 +87,7 @@ Claude models differ in what a request may carry, and the API answers anything e
 
 | Feature | How |
 |---|---|
-| Tools | Strict tools (within 20 a request, 24 optional and 16 union parameters, planned by `@aeye/schema`), parallel calls, `toolChoice`, `toolsOneAtATime`, deferred tools through tool search |
+| Tools | Strict tools (within 20 a request, 24 optional and 16 union parameters, and the model's measured property total: 64 on the 5.x models, 66 on Opus 4.8, 54 on 4.5–4.7; planned by `@aeye/schema`), parallel calls, `toolChoice`, `toolsOneAtATime`, deferred tools through tool search |
 | Structured output | `output_config.format` for a schema the plan renders strict; otherwise the schema goes in the prompt |
 | Images and documents | JPEG/PNG/GIF/WebP and PDF by bytes, URL or Files API id; plain-text documents |
 | Prompt caching | `cacheBreakpoint` on content, or `cache.automatic`; reads and writes in usage and cost |
@@ -96,3 +99,7 @@ Claude models differ in what a request may carry, and the API answers anything e
 | Errors | Retries on 408/409/429/5xx/529 with `retry-after`; typed errors after; a too-long prompt ends as `length` |
 
 Claude has no embeddings, image generation, speech or transcription; the provider offers none of them.
+
+## Zero data retention
+
+Anthropic grants zero data retention per organization, by agreement; there is no request parameter. Say the organization has it with `privacy: { zdrAccount: true }`; a call that requires ZDR (`metadata.zdr`, or `privacy.requireZDR`) is then sent as it is, and code execution, the MCP connector, batches and file uploads are refused. Covered Models (Fable, Mythos) need 30-day retention and are refused. Without the flag, ZDR calls are refused with `ZDRError`.

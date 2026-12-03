@@ -2,7 +2,7 @@
 
 > **Multi-provider AI library with intelligent model selection, type-safe context management, and comprehensive provider support.**
 
-@aeye (AI TypeScript) is a modern, type-safe AI library for Node.js and TypeScript applications. It provides a unified interface for working with multiple AI providers (OpenAI, OpenRouter, Replicate, AWS Bedrock, and more) with automatic model selection, cost tracking, streaming support, and extensible architecture.
+@aeye (AI TypeScript) is a modern, type-safe AI library for Node.js and TypeScript applications. It provides a unified interface for working with multiple AI providers (OpenAI, Anthropic, Google Gemini, OpenRouter, AWS Bedrock, Ollama, Replicate, and more) with automatic model selection, cost tracking, streaming support, and extensible architecture.
 
 [Documentation](https://clickermonkey.github.io/aeye/)
 
@@ -44,7 +44,7 @@ ai.models.list(); // .get(id), .search(criteria), .select(criteria), .refresh()
 
 ### Core Features
 
-- 🎯 **Multi-Provider Support** - Single interface for OpenAI, OpenRouter, Replicate, AWS Bedrock, and custom providers
+- 🎯 **Multi-Provider Support** - Single interface for OpenAI, Anthropic, Google Gemini, OpenRouter, AWS Bedrock, Ollama, Replicate, and custom providers
 - 🤖 **Intelligent Model Selection** - Automatic model selection based on capabilities, cost, speed, and quality
 - 💰 **Cost Tracking** - Built-in token usage and cost calculation with provider-reported costs
 - 🔄 **Streaming Support** - Full streaming support across all compatible capabilities
@@ -61,7 +61,7 @@ ai.models.list(); // .get(id), .search(criteria), .select(criteria), .refresh()
 - 📦 **Model Sources** - External model sources (OpenRouter, custom APIs)
 - 🌊 **Context Management** - Thread context through your entire AI operation
 - 🎛️ **Fine-Grained Control** - Temperature, tokens, stop sequences, tool calling, and more
-- 🧾 **Structured Output Everywhere** - One Zod schema, translated to each provider's JSON Schema dialect (strict where the model supports it), with automatic fallbacks (non-strict → JSON mode → prompt text) when a provider rejects a schema
+- 🧾 **Structured Output Everywhere** - One `a` schema ([@aeye/schema](./packages/schema)), rendered in each model's JSON Schema dialect (strict where the model supports it), with automatic fallbacks (non-strict → JSON mode → prompt text) when a provider rejects a schema
 - 🧠 **Reasoning** - Efforts and budgets clamped to what each model accepts; reasoning is captured, streamed, and replayed across tool calls to the provider that produced it
 - 🛠️ **Rich Tools** - Strict, free-text and grammar tools, tool search, async tools, allowed-tool lists, and model-vs-tool error kinds so the model retries its own mistakes
 - ✅ **Output Review** - An optional `review` step on prompts sends feedback back to the model before an answer is accepted
@@ -76,11 +76,12 @@ npm install @aeye/ai @aeye/core
 
 # Install provider packages as needed
 npm install @aeye/openai openai       # OpenAI
+npm install @aeye/anthropic           # Anthropic (Claude)
+npm install @aeye/google              # Google Gemini (and Vertex AI)
 npm install @aeye/openrouter          # OpenRouter (multi-provider)
 npm install @aeye/ollama              # Ollama (local models)
 npm install @aeye/replicate replicate # Replicate
-npm install @aeye/aws                 # AWS
-npm install @aeye/google              # Google Gemini
+npm install @aeye/aws                 # AWS Bedrock
 ```
 
 ### Basic Usage
@@ -153,7 +154,7 @@ graph TD
     AI["<b>AI Class</b><br/>Context Management<br/>Model Registry<br/>Lifecycle Hooks"]
     APIs["<b>APIs</b><br/>Chat · Image<br/>Speech · Embed"]
     Registry["<b>Registry</b><br/>Models · Search · Select"]
-    Providers["<b>Providers</b><br/>OpenAI · OpenRouter<br/>Replicate · AWS · Custom"]
+    Providers["<b>Providers</b><br/>OpenAI · Anthropic · Google<br/>OpenRouter · AWS · Ollama<br/>Replicate · Custom"]
 
     AI --> APIs
     AI --> Registry
@@ -170,6 +171,13 @@ Core primitives for building AI agents, tools, and prompts with TypeScript. Prov
 
 ```bash
 npm install @aeye/core
+```
+
+#### [@aeye/schema](./packages/schema/README.md)
+The LLM-first schema builder: `a` is to aeye what `z` is to zod. Tool arguments and structured outputs are written once and rendered per model (strict dialects, request-wide budgets), decoded in one pass, and errors are echoed back to the model in a form it can fix. No runtime dependencies; `@aeye/core` re-exports `a`.
+
+```bash
+npm install @aeye/schema
 ```
 
 #### [@aeye/ai](./packages/ai/README.md)
@@ -198,6 +206,33 @@ npm install @aeye/openai openai
 - Embeddings
 - Tool/function calling
 - Structured outputs
+
+#### [@aeye/anthropic](./packages/anthropic)
+Claude through the Anthropic Messages API (official `@anthropic-ai/sdk`).
+
+```bash
+npm install @aeye/anthropic
+```
+
+**Features:**
+- Chat and streaming, tool use (parallel calls, tool choice, strict tools), structured output
+- Image and PDF/text document input
+- Thinking (adaptive with effort, or a token budget), prompt caching
+- Server tools (web search, web fetch, code execution, MCP servers)
+- Message batches, token counting, Files API, Models API
+- Each model sent only the parameters it accepts, read from its `ModelInfo` (data in `@aeye/models`)
+
+#### [@aeye/google](./packages/google)
+Google Gemini through the Gemini API, and Vertex AI, via the official `@google/genai` SDK.
+
+```bash
+npm install @aeye/google
+```
+
+**Features:**
+- Chat and streaming, tools, structured output, thinking levels
+- Image generation, speech, transcription and embeddings
+- Per-model behaviour and schema rules from `ModelInfo` (`googleModels` in `@aeye/models`)
 
 #### [@aeye/openrouter](./packages/openrouter)
 OpenRouter provider for unified access to hundreds of AI models from multiple providers with competitive pricing.
@@ -261,14 +296,14 @@ npm install @aeye/aws
 ### Supporting Packages
 
 #### [@aeye/models](./packages/models)
-A static, pre-scraped model catalog (pricing, capabilities, context windows, reasoning efforts) for OpenAI, OpenRouter, Replicate and AWS Bedrock, plus the strict-mode support table that picks each model's JSON Schema dialect. Splat it into an `AI` instance and model selection works offline.
+A static, pre-scraped model catalog (pricing, capabilities, context windows, reasoning efforts) for OpenAI, OpenRouter, Replicate, AWS Bedrock, Anthropic and Google Gemini, plus each model's schema rules and measured behaviour that picks each model's JSON Schema dialect. Splat it into an `AI` instance and model selection works offline.
 
 ```bash
 npm install @aeye/models
 ```
 
 #### [@aeye/resources](./packages/resources)
-Resource parsing, slicing and resolution: turn files, URLs and zip entries into typed parts, split them into embed-ready slices, follow their links, and walk the reference graph — the ingestion half of a RAG pipeline.
+Resource loading, conversion, parsing and slicing: turn files, URLs, folders and zip entries into typed parts, split them into embed-ready slices (sections shaped so no slice is a bare heading), follow their links, and walk the reference graph — the ingestion half of a RAG pipeline.
 
 ```bash
 npm install @aeye/resources
@@ -287,7 +322,7 @@ npx @aeye/context        # → ./docs
 A JSON-based programming language and type system designed for LLMs to author, validate, and execute typed programs at runtime. Gives the model a real type system (generics, structural compatibility, extension-based inheritance) and an expression language serialized as plain JSON — programs round-trip through `JSON.stringify` / `JSON.parse`, can be introspected and validated without running them, and execute in-process against a pluggable registry of native functions.
 
 ```bash
-npm install @aeye/gin zod
+npm install @aeye/gin
 ```
 
 **Features:**
@@ -311,18 +346,18 @@ ginny
 - Works with any provider configured for `@aeye/ai` — OpenAI, OpenRouter, AWS Bedrock; web research via Tavily
 
 #### [@aeye/query](./packages/query)
-An LLM-authorable relational query language, in-memory runtime, and SQL converter. You register *Types* (table-like entities) with *Fields*; an LLM builds a typed, validated, runnable query (select / insert / update / delete / set-op / CTE) as plain JSON against a depth-graduated, capability-gated schema. Standalone (depends only on `zod`).
+An LLM-authorable relational query language, in-memory runtime, and SQL converter. You register *Types* (table-like entities) with *Fields*; an LLM builds a typed, validated, runnable query (select / insert / update / delete / set-op / CTE) as plain JSON against a depth-graduated, capability-gated schema. Builds on `@aeye/core`, `@aeye/schema`, `@aeye/gin` and `zod` (all regular dependencies).
 
 ```bash
-npm install @aeye/query zod
+npm install @aeye/query
 ```
 
 **Features:**
 - Typed queries with relation-path joins, aggregates / grouping / window functions, set operations, recursive CTEs, and DML with `ON CONFLICT`
-- Runs in-memory AND emits dialect SQL (base ANSI + Postgres) identically; cost estimation, auto-pagination, and aggregate drill-down
+- Runs in-memory AND emits dialect SQL (base ANSI, Postgres, SQLite, SQL Server) identically; cost estimation, auto-pagination, and aggregate drill-down
 - Semantic + full-text search with numeric scoring / ranking (cross-Type pairing, `ts_rank`), array fields, and a 60+ function library (`e.*` builder)
 - Type *backing* keeps the model's schema minimal while RLS / FLS / computed fields / hidden vector columns live in dev-side code
-- `buildQueryTool` returns a ready-wired `@aeye/core` `Tool` whose custom `parse` replaces Zod with compiler-style diagnostics
+- `buildQueryTool` returns a ready-wired `@aeye/core` `Tool` that reports query errors to the model as compiler-style diagnostics
 
 ## Usage Examples
 
@@ -360,7 +395,7 @@ The recommended way to use tools is through the `ai.tool()` and `ai.prompt()` fa
 ```typescript
 import { AI } from '@aeye/ai';
 import { OpenAIProvider } from '@aeye/openai';
-import z from 'zod';
+import { a } from '@aeye/core';
 
 const openai = new OpenAIProvider({ apiKey: process.env.OPENAI_API_KEY! });
 const ai = AI.with().providers({ openai }).create();
@@ -370,9 +405,9 @@ const getWeather = ai.tool({
   name: 'getWeather',
   description: 'Get current weather for a city',
   instructions: 'Use this tool to fetch current weather data for {{location}}.',
-  schema: z.object({
-    location: z.string().describe('City name, e.g. "San Francisco"'),
-    units: z.enum(['celsius', 'fahrenheit']).default('celsius'),
+  schema: a.object({
+    location: a.string().describe('City name, e.g. "San Francisco"'),
+    units: a.enum(['celsius', 'fahrenheit']).default('celsius'),
   }),
   call: async ({ location, units }) => {
     // In a real app, call a weather API here
@@ -387,10 +422,10 @@ const weatherAdvisor = ai.prompt({
   content: 'You are a helpful travel advisor. The user is visiting {{destination}}. Check the weather and suggest what to wear.',
   input: (input: { destination: string }) => ({ destination: input.destination }),
   tools: [getWeather],
-  schema: z.object({
-    suggestion: z.string().describe('Clothing and packing suggestion'),
-    temperature: z.number().describe('Current temperature'),
-    condition: z.string().describe('Weather condition'),
+  schema: a.object({
+    suggestion: a.string().describe('Clothing and packing suggestion'),
+    temperature: a.number().describe('Current temperature'),
+    condition: a.string().describe('Weather condition'),
   }),
 });
 
@@ -406,7 +441,7 @@ Agents coordinate multiple tools and prompts to accomplish complex goals:
 ```typescript
 import { AI } from '@aeye/ai';
 import { OpenAIProvider } from '@aeye/openai';
-import z from 'zod';
+import { a } from '@aeye/core';
 
 const openai = new OpenAIProvider({ apiKey: process.env.OPENAI_API_KEY! });
 const ai = AI.with().providers({ openai }).create();
@@ -415,8 +450,8 @@ const ai = AI.with().providers({ openai }).create();
 const searchFiles = ai.tool({
   name: 'searchFiles',
   description: 'Search for files matching a glob pattern',
-  schema: z.object({
-    pattern: z.string().describe('Glob pattern, e.g. "**/*.ts"'),
+  schema: a.object({
+    pattern: a.string().describe('Glob pattern, e.g. "**/*.ts"'),
   }),
   call: async ({ pattern }) => {
     // Return matching file paths
@@ -427,8 +462,8 @@ const searchFiles = ai.tool({
 const readFile = ai.tool({
   name: 'readFile',
   description: 'Read the contents of a file',
-  schema: z.object({
-    path: z.string().describe('File path to read'),
+  schema: a.object({
+    path: a.string().describe('File path to read'),
   }),
   call: async ({ path }) => {
     // Return file contents
@@ -441,9 +476,9 @@ const summarizeCode = ai.prompt({
   description: 'Summarizes TypeScript code',
   content: 'Summarize the following TypeScript code:\n\n{{code}}',
   input: (input: { code: string }) => ({ code: input.code }),
-  schema: z.object({
-    summary: z.string(),
-    exports: z.array(z.string()),
+  schema: a.object({
+    summary: a.string(),
+    exports: a.array(a.string()),
   }),
 });
 
@@ -479,7 +514,7 @@ Here are some examples inspired by the [Cletus](./packages/cletus/README.md) CLI
 ```typescript
 import { AI } from '@aeye/ai';
 import { OpenAIProvider } from '@aeye/openai';
-import z from 'zod';
+import { a } from '@aeye/core';
 
 interface AppContext {
   userId: string;
@@ -492,8 +527,8 @@ const ai = AI.with<AppContext>().providers({ openai }).create();
 const addTodo = ai.tool({
   name: 'addTodo',
   description: 'Add a new to-do item',
-  schema: z.object({
-    name: z.string().describe('The to-do item description'),
+  schema: a.object({
+    name: a.string().describe('The to-do item description'),
   }),
   call: async ({ name }, _refs, ctx) => {
     const id = crypto.randomUUID();
@@ -505,7 +540,7 @@ const addTodo = ai.tool({
 const listTodos = ai.tool({
   name: 'listTodos',
   description: 'List all to-do items',
-  schema: z.object({}),
+  schema: a.object({}),
   call: async (_input, _refs, ctx) => {
     return { todos: Array.from(ctx.db.todos.values()) };
   },
@@ -514,8 +549,8 @@ const listTodos = ai.tool({
 const markDone = ai.tool({
   name: 'markDone',
   description: 'Mark a to-do item as complete',
-  schema: z.object({
-    id: z.string().describe('The to-do item ID'),
+  schema: a.object({
+    id: a.string().describe('The to-do item ID'),
   }),
   call: async ({ id }, _refs, ctx) => {
     const todo = ctx.db.todos.get(id);
@@ -546,7 +581,7 @@ await taskManager.get('result', { request: 'Add a todo to finish the report' }, 
 ```typescript
 import { AI } from '@aeye/ai';
 import { OpenAIProvider } from '@aeye/openai';
-import z from 'zod';
+import { a } from '@aeye/core';
 
 const openai = new OpenAIProvider({ apiKey: process.env.OPENAI_API_KEY! });
 const ai = AI.with().providers({ openai }).create();
@@ -555,9 +590,9 @@ const searchKnowledge = ai.tool({
   name: 'searchKnowledge',
   description: 'Semantically search the knowledge base',
   instructions: 'Use this to find relevant information in the knowledge base for the query: "{{query}}"',
-  schema: z.object({
-    query: z.string().describe('Search query'),
-    limit: z.number().optional().describe('Max results (default 5)'),
+  schema: a.object({
+    query: a.string().describe('Search query'),
+    limit: a.number().optional().describe('Max results (default 5)'),
   }),
   input: (ctx) => ({ query: '' }), // template variable for instructions
   call: async ({ query, limit = 5 }) => {
@@ -690,16 +725,14 @@ const costEfficient = await ai.chat.get(
 
 ```typescript
 import fs from 'fs';
-import { Readable } from 'stream';
 
 const response = await ai.speech.get({
   text: 'Hello! This is a text-to-speech example.',
   voice: 'alloy',
 });
 
-// Pipe the audio stream to a file
-const fileStream = fs.createWriteStream('output.mp3');
-Readable.fromWeb(response.audio).pipe(fileStream);
+// response.audio is a web ReadableStream; collect it and write the file
+fs.writeFileSync('output.mp3', Buffer.from(await new Response(response.audio).arrayBuffer()));
 ```
 
 ### Audio Transcription
@@ -867,9 +900,12 @@ npm run clean
 ```
 aeye/
 ├── packages/
+│   ├── schema/        # LLM-first schema builder (`a`)
 │   ├── core/          # Core types, Tool, Prompt, Agent
 │   ├── ai/            # Main AI library
 │   ├── openai/        # OpenAI provider
+│   ├── anthropic/     # Anthropic (Claude) provider
+│   ├── google/        # Google Gemini / Vertex AI provider
 │   ├── openrouter/    # OpenRouter provider
 │   ├── ollama/        # Ollama provider
 │   ├── replicate/     # Replicate provider
@@ -928,7 +964,7 @@ The tag starts the Release workflow (`.github/workflows/release.yml`), which pub
 
 Contributions are welcome! Areas where we'd especially appreciate help:
 
-- **New Providers** - Google, Cohere, etc.
+- **New Providers** - Cohere, Mistral, etc.
 - **Model Adapters** - For Replicate and other platforms
 - **Documentation** - Examples, tutorials, guides
 - **Testing** - Unit tests, integration tests

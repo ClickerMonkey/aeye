@@ -5,35 +5,34 @@ Replicate provider for the @aeye (AI TypeScript) framework. This package provide
 ## Features
 
 - **Thousands of Models**: Access to a vast library of open-source AI models
-- **Model Adapters**: Flexible adapter system for handling model-specific schemas
-- **Multiple Capabilities**: Support for chat, image generation, transcription, and more
+- **Model Transformers**: Flexible adapter system for handling model-specific schemas, with ready-made ones for about 300 models in `@aeye/models`
+- **Multiple Capabilities**: Chat, image generation, editing and analysis, transcription, speech, and embeddings (text, and images with CLIP-style models)
 - **Streaming**: Real-time streaming for supported models
 - **Custom Models**: Deploy and use your own models
-- **Version Control**: Pin specific model versions for reproducibility
 
 ## Installation
 
 ```bash
-npm install @aeye/replicate @aeye/ai @aeye/core replicate zod
+npm install @aeye/replicate @aeye/ai @aeye/core replicate
 ```
+
+Add `@aeye/models` for the ready-made transformers (`replicateTransformers`).
 
 ## Important Note
 
-**Replicate has no consistent API** - each model has its own input/output schema. This means you need to register model adapters for each model you want to use. The @aeye framework provides a flexible adapter system to handle this.
+**Replicate has no consistent API** - each model has its own input/output schema. Every model you call needs a transformer (a `ModelTransformer` from `@aeye/ai`) registered under its `owner/name` id. It converts the @aeye request into the model's input and parses the model's output back. Calling a model without one throws before anything is sent.
 
 ## Quick Start
 
 ```typescript
-import { ReplicateProvider } from '@aeye/replicate';
 import { AI } from '@aeye/ai';
-import { createLlama3Adapter } from '@aeye/replicate';
+import { ReplicateProvider } from '@aeye/replicate';
+import { replicateTransformers } from '@aeye/models';
 
-// Create provider with adapters
+// Create provider with transformers
 const replicate = new ReplicateProvider({
   apiKey: process.env.REPLICATE_API_KEY!,
-  transformers: {
-    'meta/meta-llama-3-70b-instruct': createLlama3Adapter(),
-  },
+  transformers: replicateTransformers, // keyed by "owner/name"
 });
 
 // Use with AI instance
@@ -42,10 +41,10 @@ const ai = AI.with()
   .create();
 
 // Make a request
-const response = await ai.chat.get([
-  { role: 'user', content: 'Explain neural networks' }
-], {
-  metadata: { model: 'meta/meta-llama-3-70b-instruct' }
+const response = await ai.chat.get({
+  messages: [{ role: 'user', content: 'Explain neural networks' }],
+}, {
+  metadata: { model: 'anthropic/claude-4-sonnet' },
 });
 
 console.log(response.content);
@@ -56,14 +55,15 @@ console.log(response.content);
 ### Basic Configuration
 
 ```typescript
-import { ReplicateProvider, ReplicateConfig } from '@aeye/replicate';
+import { ReplicateProvider, type ReplicateConfig } from '@aeye/replicate';
+import { replicateTransformers } from '@aeye/models';
 
 const config: ReplicateConfig = {
   apiKey: process.env.REPLICATE_API_KEY!,
   transformers: {
-    // Register adapters for models you want to use
-    'meta/meta-llama-3-70b-instruct': createLlama3Adapter(),
-    'stability-ai/sdxl': createSDXLAdapter(),
+    // Register transformers for the models you want to use
+    'black-forest-labs/flux-schnell': replicateTransformers['black-forest-labs/flux-schnell'],
+    'openai/whisper': replicateTransformers['openai/whisper'],
   },
 };
 
@@ -77,67 +77,69 @@ const provider = new ReplicateProvider({
   apiKey: process.env.REPLICATE_API_KEY!,
   baseUrl: 'https://custom.replicate.com', // Optional custom endpoint
   transformers: {
-    // ... your adapters
+    // ... your transformers
   },
 });
 ```
 
-## Model Adapters
+## Model Transformers
 
-Model adapters translate between the @aeye standard interface and each model's specific input/output format.
+A `ReplicateTransformer` is a `ModelTransformer` from `@aeye/ai` with one entry per operation (`chat`, `imageGenerate`, `imageEdit`, `imageAnalyze`, `transcribe`, `speech`, `embed`). Each entry has `convertRequest(request, ctx)` (the @aeye request to the model's input), `parseResponse(output, ctx)` (the model's output to the @aeye response), and, for streaming, `parseChunk(event, ctx)`.
 
-### Using Built-in Adapters
+### Ready-made Transformers
 
 ```typescript
-import {
-  createLlama3Adapter,
-  createSDXLAdapter,
-  createWhisperAdapter,
-} from '@aeye/replicate';
+import { replicateTransformers } from '@aeye/models';
 
 const provider = new ReplicateProvider({
   apiKey: process.env.REPLICATE_API_KEY!,
-  transformers: {
-    // Chat model
-    'meta/meta-llama-3-70b-instruct': createLlama3Adapter(),
-
-    // Image generation
-    'stability-ai/sdxl': createSDXLAdapter(),
-
-    // Audio transcription
-    'openai/whisper': createWhisperAdapter(),
-  },
+  transformers: replicateTransformers, // about 300 models: Flux, SDXL, Whisper, CLIP, Claude, ...
 });
 ```
 
-### Creating Custom Adapters
+### Creating Custom Transformers
 
-TODO: correct example
+```typescript
+import type { ReplicateTransformer } from '@aeye/replicate';
+
+const llamaTransformer: ReplicateTransformer = {
+  chat: {
+    // @aeye Request -> Replicate model input
+    convertRequest: async (request) => ({
+      prompt: request.messages.map((m) => `${m.role}: ${m.content}`).join('\n'),
+      max_tokens: request.maxTokens,
+      temperature: request.temperature,
+    }),
+    // Replicate output -> @aeye Response
+    parseResponse: async (output) => ({
+      content: Array.isArray(output) ? output.join('') : String(output),
+      finishReason: 'stop',
+    }),
+    // Optional: a streamed event -> @aeye Chunk
+    parseChunk: async (event) => ({ content: String(event) }),
+  },
+};
+
+const replicate = new ReplicateProvider({
+  apiKey: process.env.REPLICATE_API_KEY!,
+  transformers: { 'meta/meta-llama-3-70b-instruct': llamaTransformer },
+});
+```
+
+See [Creating Model Transformers](#creating-model-transformers) for more.
 
 ## Usage Examples
 
 ### Chat Completions
 
 ```typescript
-import { AI } from '@aeye/ai';
-import { ReplicateProvider, createLlama3Adapter } from '@aeye/replicate';
-
-const replicate = new ReplicateProvider({
-  apiKey: process.env.REPLICATE_API_KEY!,
-  transformers: {
-    'meta/meta-llama-3-70b-instruct': createLlama3Adapter(),
-  },
-});
-
-const ai = AI.with()
-  .providers({ replicate })
-  .create();
-
-const response = await ai.chat.get([
-  { role: 'system', content: 'You are a helpful assistant.' },
-  { role: 'user', content: 'What is machine learning?' }
-], {
-  metadata: { model: 'meta/meta-llama-3-70b-instruct' }
+const response = await ai.chat.get({
+  messages: [
+    { role: 'system', content: 'You are a helpful assistant.' },
+    { role: 'user', content: 'What is machine learning?' },
+  ],
+}, {
+  metadata: { model: 'anthropic/claude-4-sonnet' },
 });
 
 console.log(response.content);
@@ -146,10 +148,10 @@ console.log(response.content);
 ### Streaming Chat
 
 ```typescript
-for await (const chunk of ai.chat.stream([
-  { role: 'user', content: 'Write a story about a robot' }
-], {
-  metadata: { model: 'meta/meta-llama-3-70b-instruct' }
+for await (const chunk of ai.chat.stream({
+  messages: [{ role: 'user', content: 'Write a story about a robot' }],
+}, {
+  metadata: { model: 'anthropic/claude-4-sonnet' },
 })) {
   if (chunk.content) {
     process.stdout.write(chunk.content);
@@ -162,24 +164,11 @@ Replicate models take no response format, so a schema `responseFormat` is delive
 ### Image Generation
 
 ```typescript
-import { createSDXLAdapter } from '@aeye/replicate';
-
-const replicate = new ReplicateProvider({
-  apiKey: process.env.REPLICATE_API_KEY!,
-  transformers: {
-    'stability-ai/sdxl': createSDXLAdapter(),
-  },
-});
-
-const ai = AI.with()
-  .providers({ replicate })
-  .create();
-
 const imageResponse = await ai.image.generate.get({
   prompt: 'A serene mountain landscape at sunset',
   size: '1024x1024',
 }, {
-  metadata: { model: 'stability-ai/sdxl' }
+  metadata: { model: 'black-forest-labs/flux-schnell' },
 });
 
 console.log('Generated image URL:', imageResponse.images[0].url);
@@ -188,41 +177,17 @@ console.log('Generated image URL:', imageResponse.images[0].url);
 ### Audio Transcription
 
 ```typescript
-import { createWhisperAdapter } from '@aeye/replicate';
 import fs from 'fs';
-
-const replicate = new ReplicateProvider({
-  apiKey: process.env.REPLICATE_API_KEY!,
-  transformers: {
-    'openai/whisper': createWhisperAdapter(),
-  },
-});
-
-const ai = AI.with()
-  .providers({ replicate })
-  .create();
 
 const audioBuffer = fs.readFileSync('audio.mp3');
 
 const transcription = await ai.transcribe.get({
   audio: audioBuffer,
 }, {
-  metadata: { model: 'openai/whisper' }
+  metadata: { model: 'openai/whisper' },
 });
 
 console.log('Transcription:', transcription.text);
-```
-
-### Using Specific Model Versions
-
-```typescript
-// Pin to a specific version for reproducibility
-const response = await ai.chat.get(messages, {
-  metadata: {
-    model: 'meta/meta-llama-3-70b-instruct',
-    version: 'fbfb20b472b2f3bdd101412a9f70a0ed4fc0ced78a77ff00970ee7a2383c575d',
-  }
-});
 ```
 
 ### Direct API Usage
@@ -233,42 +198,43 @@ const executor = replicate.createExecutor();
 const response = await executor(
   {
     messages: [
-      { role: 'user', content: 'Hello!' }
+      { role: 'user', content: 'Hello!' },
     ],
     temperature: 0.7,
     maxTokens: 500,
   },
   {},
-  { model: 'meta/meta-llama-3-70b-instruct' }
+  { model: 'anthropic/claude-4-sonnet' },
 );
 ```
 
 ### List Available Models
 
+`listModels()` reads a few featured collections (`text-to-image`, `image-to-text`, `text-to-speech`, `speech-to-text`). Each model's capabilities come from the collection it was listed under (`COLLECTION_CAPABILITIES`), never from its name; what a listing doesn't say comes from `@aeye/models`' Replicate data, merged over it by the registry. You can call any model by its `owner/name` whatever `listModels` returns.
+
 ```typescript
 const models = await replicate.listModels();
 
-models.forEach(model => {
+models.forEach((model) => {
   console.log(`${model.id}`);
-  console.log(`  Description: ${model.metadata.description}`);
-  console.log(`  Runs: ${model.metadata.runCount}`);
+  console.log(`  Description: ${model.metadata?.description}`);
+  console.log(`  Runs: ${model.metadata?.runCount}`);
   console.log(`  Capabilities: ${Array.from(model.capabilities).join(', ')}`);
 });
 ```
 
 ### Search Models
 
-You can search for models with specific capabilities:
+You can search for models with the Replicate client directly:
 
 ```typescript
-// Using the Replicate client directly
+import Replicate from 'replicate';
+
 const client = new Replicate({ auth: process.env.REPLICATE_API_KEY! });
 
-const results = await client.models.search({
-  query: 'text generation',
-});
+const results = await client.models.search('text generation');
 
-for await (const model of results) {
+for (const model of results.results) {
   console.log(model.owner + '/' + model.name);
 }
 ```
@@ -279,80 +245,44 @@ for await (const model of results) {
 
 | Property | Type | Required | Description |
 |----------|------|----------|-------------|
-| `apiKey` | `string` | Yes | Replicate API key from https://replicate.com/account/api-tokens |
+| `apiKey` | `string` | Yes | Replicate API key from https://replicate.com/account/api-tokens (passed to the SDK as `auth`; nothing reads `REPLICATE_API_KEY` for you) |
 | `baseUrl` | `string` | No | Custom base URL for API endpoint |
-| `transformers` | `Record<string, ModelTransformer>` | No | Model adapters for request/response conversion |
+| `transformers` | `Record<string, ReplicateTransformer>` | No | Transformers by `owner/name`; needed for every model you call |
+| `hooks` | `ReplicateHooks` | No | `beforeRequest(request, input, ctx)` / `afterRequest(request, input, response, ctx)` / `onError(request, input, error, ctx)` for `chat`, `imageGenerate`, `imageEdit`, `imageAnalyze`, `transcribe`, `speech`, `embed`; `input` is the raw Replicate payload |
+| `privacy` | `ProviderPrivacy` | No | Replicate has no zero data retention: with `requireZDR` every call is refused |
 
 ### ModelTransformer Interface
 
 ```typescript
 interface ModelTransformer {
-  // Convert @aeye request to model input
-  transformRequest: (request: Request) => Record<string, unknown>;
-
-  // Convert model output to @aeye response
-  transformResponse: (output: unknown) => Response;
-
-  // Optional: convert stream chunks
-  transformStreamChunk?: (chunk: unknown) => Chunk;
-
-  // Optional: convert image request
-  transformImageRequest?: (request: ImageGenerationRequest) => Record<string, unknown>;
-
-  // Optional: convert image response
-  transformImageResponse?: (output: unknown) => ImageGenerationResponse;
-
-  // Optional: convert transcription request
-  transformTranscriptionRequest?: (request: TranscriptionRequest) => Record<string, unknown>;
-
-  // Optional: convert transcription response
-  transformTranscriptionResponse?: (output: unknown) => TranscriptionResponse;
+  chat?: {
+    convertRequest?: (request: Request, ctx: AIContextAny) => Promise<object>;
+    parseResponse?: (output: any, ctx: AIContextAny) => Promise<Omit<Response, 'model' | 'usage'>>;
+    parseChunk?: (event: any, ctx: AIContextAny) => Promise<Chunk>;
+  };
+  imageGenerate?: { /* the same, with ImageGenerationRequest / ImageGenerationResponse / ImageGenerationChunk */ };
+  imageEdit?: { /* ImageEditRequest */ };
+  imageAnalyze?: { /* ImageAnalyzeRequest */ };
+  transcribe?: { /* TranscriptionRequest / TranscriptionResponse / TranscriptionChunk */ };
+  speech?: { convertRequest?; parseResponse? };
+  embed?: { convertRequest?; parseResponse? };
 }
 ```
 
-## Built-in Adapters
-
-The package includes adapters for popular models:
-
-### Chat Models
-
-- **`createLlama3Adapter()`**: Meta Llama 3 models
-  - `meta/meta-llama-3-8b-instruct`
-  - `meta/meta-llama-3-70b-instruct`
-
-### Image Generation
-
-- **`createSDXLAdapter()`**: Stable Diffusion XL
-  - `stability-ai/sdxl`
-
-- **`createFluxAdapter()`**: Flux models
-  - `black-forest-labs/flux-schnell`
-  - `black-forest-labs/flux-dev`
-
-### Audio
-
-- **`createWhisperAdapter()`**: OpenAI Whisper
-  - `openai/whisper`
-
-### Embeddings
-
-- **`createBGEAdapter()`**: BGE embeddings
-  - `replicate/bge-large-en-v1.5`
-
-More adapters are being added regularly. Check the package exports for the latest list.
+Embedding transformers read the request's inputs with `embeddingInputs` / `embeddingTexts` / `singleEmbeddingInput` from `@aeye/ai`; CLIP-style models embed `{ image }` inputs too.
 
 ## Error Handling
 
+The provider has no error classes of its own: errors from the `replicate` SDK propagate after `hooks.<operation>.onError`, and a model without a transformer for the operation throws before anything is sent.
+
 ```typescript
 try {
-  const response = await ai.chat.get(messages, {
-    metadata: { model: 'meta/meta-llama-3-70b-instruct' }
+  const response = await ai.chat.get({ messages: [{ role: 'user', content: 'Hi' }] }, {
+    metadata: { model: 'meta/meta-llama-3-70b-instruct' },
   });
 } catch (error) {
-  if (error.message.includes('No transformer registered')) {
-    console.error('Missing model adapter - register a transformer for this model');
-  } else if (error.message.includes('Rate limit')) {
-    console.error('Rate limit exceeded');
+  if (error instanceof Error && error.message.includes('requires a ModelTransformer')) {
+    console.error('Missing transformer - register one for this model');
   } else {
     console.error('Error:', error);
   }
@@ -363,70 +293,52 @@ try {
 
 Replicate models use the format `owner/model-name`:
 
-- `meta/meta-llama-3-70b-instruct`
-- `stability-ai/sdxl`
+- `anthropic/claude-4-sonnet`
+- `black-forest-labs/flux-schnell`
 - `openai/whisper`
-- `mistralai/mixtral-8x7b-instruct-v0.1`
+- `andreasjansson/clip-features`
 
-To use a specific version, append the version ID:
-
-- `meta/meta-llama-3-70b-instruct:fbfb20b472b2f3bdd101412a9f70a0ed4fc0ced78a77ff00970ee7a2383c575d`
+Version pinning is the transformer's responsibility (the provider calls `client.run('owner/name', { input })`).
 
 ## Best Practices
 
-1. **Register Adapters**: Always register adapters for models you use
+1. **Register Transformers**: Every model you call needs one
    ```typescript
    transformers: {
-     'owner/model': createAdapter(),
+     'owner/model': myTransformer,
    }
    ```
 
-2. **Pin Versions**: Use specific versions in production
-   ```typescript
-   model: 'owner/model:version-id'
-   ```
-
-3. **Handle Missing Adapters**: Provide helpful errors
-   ```typescript
-   if (!transformer) {
-     throw new Error('No adapter registered for ' + model);
-   }
-   ```
-
-4. **Cache Model Lists**: Replicate's model list is large
+2. **Cache Model Lists**: Replicate's model list is large
    ```typescript
    const models = await replicate.listModels();
    // Cache the results
    ```
 
-5. **Monitor Usage**: Replicate charges per prediction
-   ```typescript
-   console.log('Tokens used:', response.usage.totalTokens);
-   ```
+3. **Monitor Usage**: Replicate charges per prediction; usage is whatever the transformer's `parseResponse` reports
 
-6. **Test Adapters**: Verify adapter behavior with test data
+4. **Test Transformers**: Verify transformer behavior with test data
    ```typescript
-   const testRequest = { messages: [{ role: 'user', content: 'test' }] };
-   const input = adapter.transformRequest(testRequest);
+   const testRequest = { messages: [{ role: 'user' as const, content: 'test' }] };
+   const input = await llamaTransformer.chat!.convertRequest!(testRequest, {});
    console.log('Model input:', input);
    ```
 
-## Creating Model Adapters
+## Creating Model Transformers
 
-Here's a complete example of creating an adapter:
+Here's a complete example of a chat transformer:
 
 ```typescript
-import { ModelTransformer } from '@aeye/ai';
-import type { Request, Response, Chunk } from '@aeye/core';
+import type { ReplicateTransformer } from '@aeye/replicate';
 
-export function createMyModelAdapter(): ModelTransformer {
-  return {
-    transformRequest: (request: Request) => {
+export const myModelTransformer: ReplicateTransformer = {
+  chat: {
+    convertRequest: async (request) => {
       // Extract the last user message as the prompt
       const lastMessage = request.messages[request.messages.length - 1];
       const prompt = typeof lastMessage.content === 'string'
         ? lastMessage.content
-        : lastMessage.content.map(c => c.content).join(' ');
+        : lastMessage.content.map((c) => String(c.content)).join(' ');
 
       // Build model-specific input
       return {
@@ -442,34 +354,20 @@ export function createMyModelAdapter(): ModelTransformer {
       };
     },
 
-    transformResponse: (output: unknown): Response => {
-      const result = output as {
-        output: string[];
-        metrics?: { predict_time?: number };
-      };
+    parseResponse: async (output: string[]) => ({
+      // Combine the output array into a single string
+      content: output.join(''),
+      finishReason: 'stop',
+    }),
 
-      // Combine output array into single string
-      const content = result.output.join('');
-
-      return {
-        content,
-        finishReason: 'stop',
-        usage: {
-          text: { input: 0, output: 0 },
-        },
-      };
-    },
-
-    transformStreamChunk: (chunk: unknown) => {
-      const data = chunk as { output?: string };
-
-      return {
-        content: data.output,
-      };
-    },
-  };
-}
+    parseChunk: async (event: string) => ({
+      content: event,
+    }),
+  },
+};
 ```
+
+`response.model` is stamped by the provider, so `parseResponse` leaves out `model` and `usage`.
 
 ## API Reference
 
@@ -478,26 +376,30 @@ export function createMyModelAdapter(): ModelTransformer {
 **Constructor**: `new ReplicateProvider(config: ReplicateConfig)`
 
 **Methods**:
-- `createExecutor<TContext, TMetadata>(config?)` - Create executor with adapters
-- `createStreamer<TContext, TMetadata>(config?)` - Create streamer with adapters
-- `listModels(config?)` - List available models from Replicate
-- `generateImage<TContext>(request, ctx, config?)` - Generate images
-- `transcribe<TContext>(request, ctx, config?)` - Transcribe audio
-- `embed<TContext>(request, ctx, config?)` - Generate embeddings
+- `createExecutor(config?)` / `createStreamer(config?)` - Chat through the model's `chat` transformer
+- `listModels(config?)` - List models from a few featured Replicate collections
+- `checkHealth(config?)` - Whether the API answers
+- `generateImage` / `generateImageStream` - Generate images
+- `editImage` / `editImageStream` - Edit images
+- `analyzeImage` / `analyzeImageStream` - Image analysis
+- `transcribe` / `transcribeStream` - Transcribe audio
+- `speech` - Generate speech
+- `embed` - Generate embeddings
+
+**Exports**: `ReplicateProvider`, `ReplicateConfig`, `ReplicateTransformer`, `ReplicateHooks`, `ReplicateHookObject`, `ReplicateModel`, `convertReplicateModel`, `COLLECTION_CAPABILITIES`.
 
 ## Supported Features
 
-- ✅ Chat completions (with adapters)
+- ✅ Chat completions (with transformers)
 - ✅ Streaming (model-dependent)
-- ✅ Image generation (with adapters)
-- ✅ Audio transcription (with adapters)
-- ✅ Embeddings (with adapters)
+- ✅ Image generation, editing and analysis (with transformers)
+- ✅ Audio transcription and speech (with transformers)
+- ✅ Embeddings (with transformers)
 - ✅ Custom models
-- ✅ Version pinning
 - ❌ Function calling (model-dependent)
-- ❌ Structured outputs (model-dependent)
+- ❌ Structured outputs (the schema goes in the prompt)
 
-Feature availability depends on the specific model and adapter.
+Feature availability depends on the specific model and transformer.
 
 ## Finding Models
 
@@ -541,17 +443,11 @@ GPL-3.0
 
 ## Contributing
 
-Contributions are welcome, especially new model adapters! Please see the main [@aeye repository](https://github.com/ClickerMonkey/aeye) for contribution guidelines.
+Contributions are welcome, especially new model transformers! Please see the main [@aeye repository](https://github.com/ClickerMonkey/aeye) for contribution guidelines.
 
-### Contributing Adapters
+### Contributing Transformers
 
-To contribute a new model adapter:
-
-1. Create the adapter function in `src/adapters.ts`
-2. Export it from `src/index.ts`
-3. Add tests for the adapter
-4. Update this README with usage examples
-5. Submit a pull request
+Ready-made transformers live in `@aeye/models` (`packages/models/src/transformers/replicate/`, one file per model, collected in `replicateTransformers`). To contribute one, add a file there, register it in that folder's `index.ts`, add tests, and submit a pull request.
 
 ## Support
 

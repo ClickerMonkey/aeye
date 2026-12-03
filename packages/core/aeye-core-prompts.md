@@ -21,11 +21,13 @@ A `Prompt` only does real work when the context supplies `execute` and/or `strea
 | `description` | `string` | Informational. |
 | `content` | `string` | Handlebars template, sent as the system message. `{{tools}}` is auto-appended (wrapped in `<tools>`) when tools exist and you didn't include it. |
 | `userTurn?` | `string` | User message added after the system message when there's no conversation (Anthropic, Bedrock and some OpenRouter hosts require one). Defaults to `ctx.userTurn`, then `DEFAULT_USER_TURN` (`'Begin.'`). |
-| `input?` | `Fn<Record<string,any>, [TInput?, ctx]>` | Maps raw input → template variables. |
+| `input?` | `Fn<Record<string,any>, [TInput?, ctx, encode]>` | Maps raw input → template variables. `encode(value)` writes an output value the way the model writes it. |
 | `schema?` | `a` schema or bundle (`Bindable<TOutput, [ctx, input]>`) | Output schema; a bundle's dynamic step takes `(ctx, input)`. Omitted → text; `a.string()` → the text, checked against it. Use `applicable` for "not here". |
 | `errorFormat?` | `ErrorFormatInput` | How an answer that doesn't fit is told to the model. Wins over `ctx.errorFormat`. |
-| `applicable?` | `(ctx) => boolean` | When false the prompt doesn't run (`get` returns `undefined`) and isn't offered. |
 | `strict?` | `boolean \| number` | Strict-mode policy, default `1`. See [schema doc](./aeye-core-schema.md). |
+| `schemaDelivery?` | `'auto' \| 'structured' \| 'json' \| 'prompt'` | How the output schema reaches the model. Default `'auto'`: structured output when the model's dialect can express it, else the schema as prompt text. |
+| `schemaFallbacks?` | `readonly SchemaFallback[]` | Steps taken, in order, when a provider rejects a schema (`SchemaRejectedError`); each emits `schemaFallback`. Defaults to `ctx.schemaFallbacks`, then `SCHEMA_FALLBACKS` (output strict → non-strict → JSON mode → text; tools strict → non-strict). |
+| `runtimeSchemaFallback?` | `boolean` | Default `true`. Under `'auto'`, an empty/unparseable answer or a failed request retries once with the schema as prompt text (uses one `outputRetries`). `false` disables this and the `schemaFallbacks` steps. |
 | `config?` | `Fn<Partial<Request> \| false, [TInput?, ctx]>` | Per-request overrides (temperature, model, toolChoice, …). `false` ⇒ prompt not compatible. |
 | `reconfig?` | `(stats: PromptReconfigInput, ctx) => PromptReconfig` | Adapt config after each iteration based on runtime stats. |
 | `tools?` | `TTools` | Tools the model may call. |
@@ -42,9 +44,13 @@ A `Prompt` only does real work when the context supplies `execute` and/or `strea
 | `dynamic?` | `boolean` | Re-resolve input/content/config/schema/tools each iteration; `undefined` ends the loop. |
 | `excludeMessages?` | `boolean` | Don't include `ctx.messages` when rendering. |
 | `onToolResult?` | `(event: ToolResultEvent<TContext, TMetadata, TTools>) => unknown \| Promise<unknown>` | Intercept each tool's **success** result before the model sees it; the return value is what's presented (serialized like any tool result). Model-facing only. See [Tool result transformer](#tool-result-transformer). |
+| `onToolIntercept?` | `(tool, args, ctx, call: ToolCall) => unknown \| false` | Runs before each valid tool call: return a value to use it as the result without running the tool, `undefined`/`false` to run it. A throw goes the same way as a throw from the tool (`ToolInterrupt`, `PromptSuspend`, or a tool error). |
 | `metadata?` / `metadataFn?` | `TMetadata` / fn | Execution metadata (model, requirements). |
 | `validate?` | `(output, ctx) => void \| Promise<void>` | Post-parse hook; throw to re-prompt. |
-| `applicable?` | `(ctx) => boolean \| Promise<boolean>` | Availability check. |
+| `review?` | `(output, context: PromptReviewContext) => PromptReview` | Review the valid output: `{ pass: true }`, or `{ feedback }` to add it as a user message and have the model answer again. Emits `reviewStart`, then `reviewPass` / `reviewFeedback`. |
+| `reviewRetries?` | `number` | Rounds the model gets to answer review feedback. Default 1; after that the prompt throws a `PromptError` caused by a `ReviewRejectedError`. |
+| `applicable?` | `(ctx) => boolean \| Promise<boolean>` | When false the prompt doesn't run (`get` returns `undefined`) and isn't offered. |
+| `types?` | `{ input?, output?, context?, metadata? }` | Declare the generic types explicitly (values are ignored). |
 
 `PromptReconfigInput` stats include: `iteration`, `maxIterations`, `toolParseErrors`, `toolCallErrors`, `tools` (names), `toolSuccesses`, and remaining `toolRetries` / `outputRetries` / `forgetRetries`. `PromptReconfig` lets you return `{ config?, maxIterations?, toolRetries?, outputRetries?, forgetRetries? }`.
 
@@ -98,11 +104,14 @@ for await (const e of prompt.get('stream', { text: 'hi' }, { stream, messages: [
 
 Every event carries `request: Request`. Types:
 
-- `request` (`+ iterations`), `textPartial`, `text`, `textComplete`, `textReset` (`+ reason?`)
+- `request` (`+ iterations`), `textPartial`, `text`, `textComplete`, `textReset` (`+ reason?`, `error?: OutputValidationError` when the output was invalid and the model is asked again)
 - `refusal`, `reason` / `reasonPartial` (reasoning trace)
+- `citations`, `images`, `audioPartial`, `moderation` (what the response carries besides text)
 - `toolParseName`, `toolParseArguments` (`+ args`), `toolArgRepairAttempt` (`+ toolCallId, fields, success`)
 - tool lifecycle: `toolStart`, `toolOutput` (`+ result` raw, `+ toModel` presented value), `toolInterrupt`, `toolSuspend`, `toolError` (`+ error, rawArgs?`) — each carries `tool`, `toolCallId` (the model's call id, also on its `role: 'tool'` reply) and `args`. `onToolIntercept(tool, args, ctx, call)` gets the `ToolCall` too. A valid call left unrun because a sibling in the batch was invalid (an unknown tool) is answered `[not run: …; call it again]`
 - `message` (`+ message`), `suspend`, `complete` (`+ output`)
+- `schemaFallback` (`+ fallback` step name, `error: SchemaRejectedError`)
+- `reviewStart`, `reviewPass` (`+ output, attempt`), `reviewFeedback` (`+ output, feedback, attempt`)
 - `requestUsage`, `responseTokens`, `usage` (`+ usage`)
 
 ## Prompt with tools
@@ -173,7 +182,7 @@ A tool can `throw new PromptSuspend(...)` to stop the loop *without* writing a t
 ## Gotchas
 
 - Default `get` mode is `'result'`; pass the mode explicitly when streaming.
-- `schema` returning `false` disables structured output — output is the raw text string.
+- Without a `schema` the output is the raw text string; `schema: a.string()` (with checks) also returns the text, validated.
 - `config`/`retool` returning `false` marks the prompt incompatible with the context.
 - `toolsMax` is a soft cap unless `toolsOneAtATime` (request flag) is set — it stops *offering* tools after the threshold.
 - Validation errors (schema / JSON / `validate`) are truncated to `validationErrorMaxLength` before being shown to the model.

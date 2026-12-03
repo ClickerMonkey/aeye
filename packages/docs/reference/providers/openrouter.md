@@ -22,7 +22,7 @@ interface OpenRouterConfig extends Omit<OpenAIConfig, 'api'> {
       allowFallbacks?: boolean;
       requireParameters?: boolean;      // auto-on for strict json_schema when undefined
       dataCollection?: 'deny' | 'allow';
-      zdr?: boolean;
+      zdr?: boolean;                    // ZDR endpoints only, on every request kind; every call then requires ZDR
       enforceDistillableText?: boolean; // only providers that allow training on outputs
       only?: string[];
       ignore?: string[];
@@ -40,7 +40,7 @@ interface OpenRouterConfig extends Omit<OpenAIConfig, 'api'> {
 }
 ```
 
-`OpenRouterConfig` omits `OpenAIConfig`'s `api` option: requests always go through Chat Completions, where routing, plugins, server tools, and reasoning options work.
+`privacy` (from `OpenAIConfig`) takes `requireZDR`; `zdrAccount` doesn't apply, since OpenRouter's ZDR is per endpoint (`ModelInfo.privacy`, from `/endpoints/zdr`). `OpenRouterConfig` omits `OpenAIConfig`'s `api` option: requests always go through Chat Completions, where routing, plugins, server tools, and reasoning options work.
 
 Default models (`defaultModels`, from `OpenAIConfig`): `imageGenerate` / `imageEdit` `google/gemini-3.1-flash-image`, `imageAnalyze` `openai/gpt-5.4-mini`, `transcription` `openai/gpt-transcribe`, `embedding` `openai/text-embedding-3-small`, `rerank` `cohere/rerank-v3.5`, `decision` `typesafe/jev-1.14`. Speech has no default.
 
@@ -48,12 +48,12 @@ Default models (`defaultModels`, from `OpenAIConfig`): `imageGenerate` / `imageE
 
 | Method | Calls |
 |---|---|
-| `rerank(request, ctx, config?)` | `POST /rerank` (`top_n` from `topN`; `relevance_score` becomes `score`; `usage.cost` from the response) |
+| `rerank(request, ctx, config?)` | `POST /rerank` (`top_n` from `topN`; `relevance_score` becomes `score`; `usage.cost` is `openRouterCost` of the response) |
 | `decide(request, ctx, config?)` | `POST /api/alpha/decisions` (input as `state`; predicates go as `noul` questions, choices and levels as `criteria`) |
 | `submitBatch(requests, ctx, config?)` | `POST /batches` with the requests inline (always Chat Completions) |
 | `getBatch(job, ctx, config?)` | `GET /batches/{id}`; results are inline once complete; the batch's `usage` cost becomes `job.cost` |
 
-Rerank and decide run the provider's `hooks.rerank` and `hooks.decide`. The decide hooks receive System One parameters (`state`, and `questions` by name); on OpenAI they receive the Decisions API's (`input`, and a `questions` array), so check `'state' in params` to tell them apart.
+Rerank and decide run the provider's `hooks.rerank` and `hooks.decide`. Chat, embeddings (via `augmentEmbeddingResponse`), rerank and decisions report `usage.cost` as `openRouterCost(usage)`: OpenRouter's `cost`, plus `cost_details.upstream_inference_cost` under BYOK. The decide hooks receive System One parameters (`state`, and `questions` by name); on OpenAI they receive the Decisions API's (`input`, and a `questions` array), so check `'state' in params` to tell them apart.
 
 ### Tools
 
@@ -72,7 +72,7 @@ Dynamic model source for fetching available models:
 ```typescript
 class OpenRouterModelSource implements ModelSource {
   constructor(config?: { apiKey?: string; includeZDR?: boolean });
-  fetchModels(): Promise<ModelInfo[]>;
+  fetchModels(config?: OpenRouterSourceConfig): Promise<ModelInfo[]>;
 }
 ```
 
@@ -82,9 +82,21 @@ class OpenRouterModelSource implements ModelSource {
 
 Fetch available models from OpenRouter API, including speech, transcription, embedding, image, rerank, and decision models.
 
-### `fetchZDRModels(apiKey?)`
+### `fetchZDREndpoints(apiKey?)` / `fetchZDRModels(apiKey?)`
 
-Fetch models that support Zero Data Retention.
+The endpoints OpenRouter serves with Zero Data Retention (`/endpoints/zdr`), and the set of model ids they serve.
+
+### `zdrIndex(endpoints)` / `openRouterPrivacy(id, zdr)`
+
+Build each model's `ModelPrivacy` (`zdr`, `zdrEndpoints`, `safetyRetention`) from the ZDR endpoints, and read one model's.
+
+### `openRouterCost(usage)`
+
+The full cost of a call as OpenRouter reports it: `cost`, plus `cost_details.upstream_inference_cost` when `is_byok`. Undefined when no cost was reported.
+
+### `describedDimensions(description)`
+
+An embedding model's output size, read from its OpenRouter description.
 
 ### `fetchEndpointMetrics(modelId, apiKey?)`
 

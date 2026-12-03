@@ -22,17 +22,17 @@ Standalone prompts require you to provide an executor/streamer via context. See 
 ## Creating a Prompt
 
 ```typescript
-import z from 'zod';
+import { a } from '@aeye/core';
 
 const summarizer = ai.prompt({
   name: 'summarizer',
   description: 'Summarizes text',
   content: 'Summarize the following text in {{style}} style:\n\n{{text}}',
   input: (input: { text: string; style: string }) => input,
-  schema: z.object({
-    summary: z.string(),
-    keyPoints: z.array(z.string()),
-    wordCount: z.number(),
+  schema: a.object({
+    summary: a.string(),
+    keyPoints: a.array(a.string()),
+    wordCount: a.number(),
   }),
 });
 ```
@@ -45,12 +45,13 @@ const summarizer = ai.prompt({
 | `description` | `string` | required | What the prompt does |
 | `content` | `string` | required | Handlebars template for the system message |
 | `userTurn` | `string` | context's, then `'Begin.'` | The user message added when there's no conversation |
-| `input` | `(input) => object` | — | Template variables |
-| `schema` | `ZodType` or `(ctx) => ZodType \| false` | — | Output format schema |
+| `input` | `(input, ctx, encode) => object` | — | Template variables |
+| `schema` | `a` schema, or a bundle whose dynamic step takes `(ctx, input)` | — | Output schema ([`@aeye/schema`](/guides/schemas)); without one the output is the model's text |
+| `errorFormat` | `'summary' \| 'list' \| 'markers' \| 'full'` or options | `'full'` | How an answer that doesn't fit the schema is told to the model |
 | `strict` | `boolean \| number` | `1` | Strict output schema: `true` requires, `false` disables, a number is a preference priority |
 | `schemaDelivery` | `'auto' \| 'structured' \| 'json' \| 'prompt'` | `'auto'` | How the schema reaches the model ([details](../guides/structured-output.md#schema-delivery-and-fallbacks)) |
 | `schemaFallbacks` | `SchemaFallback[]` | `SCHEMA_FALLBACKS` | Steps taken when a provider rejects a schema |
-| `config` | `Partial<Request>` or `(ctx) => Partial<Request>` | — | Request overrides |
+| `config` | `Partial<Request>` or `(input, ctx) => Partial<Request> \| false` | — | Request overrides |
 | `tools` | `Tool[]` | — | Available tools |
 | `toolIterations` | `number` | `3` | Max rounds of tool calls |
 | `toolExecution` | `string` | `'immediate'` | Tool execution mode |
@@ -59,11 +60,15 @@ const summarizer = ai.prompt({
 | `toolsMax` | `number` | — | Max successful tool calls |
 | `outputRetries` | `number` | `2` | Retries for output parsing |
 | `forgetRetries` | `number` | `1` | Retries with context trimming |
-| `retool` | `(ctx) => Tool[] \| false` | — | Dynamic tool filtering |
+| `retool` | `(input, ctx) => (name \| Tool)[] \| false` | — | Dynamic tool selection; `false` means the prompt doesn't apply |
 | `reconfig` | `(stats, ctx) => PromptReconfig` | — | Runtime reconfiguration |
 | `dynamic` | `boolean` | `false` | Re-resolve prompt each iteration |
 | `excludeMessages` | `boolean` | `false` | Exclude context messages |
 | `validate` | `(output, ctx) => void` | — | Custom output validation |
+| `validationErrorMaxLength` | `number` | `4096` | Longest error message fed back to the model |
+| `onToolResult` | `(event) => unknown` | — | Transform a tool's result before the model sees it |
+| `onToolIntercept` | `(tool, args, ctx, call) => unknown \| false` | — | Observe, veto or mock a tool call before it runs |
+| `toolsComplete` | `boolean` | `true` | Answer every tool call (with a marker) even when the run was aborted or interrupted |
 | `review` | `(output, { input, request, ctx, attempt }) => PromptReview` | — | Review the valid output; feedback sends the model round again |
 | `reviewRetries` | `number` | `1` | Rounds the model gets to answer review feedback |
 | `applicable` | `(ctx) => boolean` | — | Availability check |
@@ -92,7 +97,7 @@ When tools are attached, a `{{tools}}` section is automatically appended with co
 
 ### `input` — Template Variables
 
-Maps your typed input to the Handlebars template variables:
+Maps your typed input to the Handlebars template variables. It gets `(input, ctx, encode)`; `encode(value)` writes a value of the output schema the way the chosen model writes it (see [Values in instructions](/guides/schemas#values-in-instructions)):
 
 ```typescript
 // Simple passthrough
@@ -122,7 +127,7 @@ const prompt = ai.prompt({
 
 ### `schema` — Structured Output
 
-Enforces that the AI returns data matching a Zod schema:
+Enforces that the AI returns data matching an [`@aeye/schema`](/guides/schemas) (`a`) schema. The result is always in your code's shape, whatever wire shape the model's dialect made it write:
 
 ```typescript
 // Static schema
@@ -130,11 +135,11 @@ const prompt = ai.prompt({
   name: 'classifier',
   content: 'Classify this support ticket: {{ticket}}',
   input: (input: { ticket: string }) => input,
-  schema: z.object({
-    category: z.enum(['billing', 'technical', 'account', 'other']),
-    priority: z.enum(['low', 'medium', 'high', 'critical']),
-    summary: z.string(),
-    suggestedAction: z.string(),
+  schema: a.object({
+    category: a.enum(['billing', 'technical', 'account', 'other']),
+    priority: a.enum(['low', 'medium', 'high', 'critical']),
+    summary: a.string(),
+    suggestedAction: a.string(),
   }),
 });
 
@@ -142,44 +147,46 @@ const result = await prompt.get('result', { ticket: 'I was double charged' });
 // result: { category: 'billing', priority: 'high', summary: '...', suggestedAction: '...' }
 ```
 
+A schema is one static instance, built once at module scope. A part that depends on the context or the input is a named type supplied by a **dynamic step**, which gets `(ctx, input)` and is bound per run (cached by `key`):
+
 ```typescript
-// Dynamic schema based on context
+// Dynamic schema based on context: the entity types come from the ctx
+const Extraction = a
+  .declare<{ EntityType: string }>()
+  .dynamic((ctx: { entityTypes: string[] }) => ({ EntityType: a.enum(ctx.entityTypes) }), {
+    key: (ctx) => ctx.entityTypes.join(),
+  })
+  .result(a.object({
+    summary: a.string(),
+    entities: a.array(a.object({ name: a.string(), type: a.ref('EntityType') })),
+  }));
+
 const prompt = ai.prompt({
   name: 'extractor',
   content: 'Extract data from: {{text}}',
   input: (input: { text: string }) => input,
-  schema: (ctx) => {
-    if (ctx.mode === 'simple') {
-      return z.object({ summary: z.string() });
-    }
-    if (ctx.mode === 'detailed') {
-      return z.object({
-        summary: z.string(),
-        entities: z.array(z.object({ name: z.string(), type: z.string() })),
-        sentiment: z.enum(['positive', 'negative', 'neutral']),
-      });
-    }
-    return false; // no structured output — free-form text
-  },
+  schema: Extraction,
 });
 ```
 
+A prompt that doesn't apply in some contexts uses `applicable`, never the schema. `schema: a.string()` (with checks such as `.min(5)`) means the answer is the model's text, checked against it; no response format is sent.
+
 ### `strict` — Schema Strictness
 
-Controls whether the output schema goes out in the model's strict dialect: `true` requires a strict-capable model, `false` forces lenient, and a number (default `1`) prefers strict where the model supports it. A schema too large for the strict limits is sent non-strict; on Anthropic, which compiles every structured output, such a schema (or one with `z.any()` / recursion) goes as prompt text under the default `schemaDelivery: 'auto'`. See the [Strict Mode guide](/guides/strict-mode):
+Controls whether the output schema goes out in the model's strict dialect: `true` requires a strict-capable model, `false` forces lenient, and a number (default `1`) prefers strict where the model supports it. A schema too large for the strict limits is sent non-strict; on Anthropic, which compiles every structured output, such a schema goes as prompt text under the default `schemaDelivery: 'auto'`. See the [Strict Mode guide](/guides/strict-mode):
 
 ```typescript
 // Require strict structured output
 const prompt = ai.prompt({
-  schema: z.object({ name: z.string(), age: z.number() }),
+  schema: a.object({ name: a.string(), age: a.number() }),
   strict: true,
 });
 
-// Non-strict — allows optional fields, more lenient parsing
+// Never strict — the model isn't constrained; the answer is still checked by the schema
 const prompt = ai.prompt({
-  schema: z.object({
-    name: z.string(),
-    nickname: z.string().optional(),
+  schema: a.object({
+    name: a.string(),
+    nickname: a.string().optional(),
   }),
   strict: false,
 });
@@ -202,12 +209,12 @@ const prompt = ai.prompt({
   },
 });
 
-// Dynamic config based on context or input
+// Dynamic config based on input or context
 const prompt = ai.prompt({
   name: 'adaptive',
   content: 'Answer: {{question}}',
   input: (input: { question: string }) => input,
-  config: (ctx) => ({
+  config: (input, ctx) => ({
     temperature: ctx.creative ? 0.8 : 0.2,
     maxTokens: ctx.verbose ? 4000 : 500,
   }),
@@ -239,9 +246,9 @@ When `true`, the prompt only generates tool calls, never text. Useful for extrac
 const entityExtractor = ai.tool({
   name: 'recordEntity',
   description: 'Record an extracted entity',
-  schema: z.object({
-    name: z.string(),
-    type: z.enum(['person', 'place', 'org', 'date']),
+  schema: a.object({
+    name: a.string(),
+    type: a.enum(['person', 'place', 'org', 'date']),
   }),
   call: async (entity) => entity,
 });
@@ -288,18 +295,18 @@ Under `parallel` and `immediate`, calls whose tools' `parallelClaims` conflict r
 
 ### `retool` — Dynamic Tool Filtering
 
-Change which tools are available each iteration:
+Change which tools are available each iteration. `retool` gets `(input, ctx)` and returns tool names (from `tools`) and/or tool objects (dynamic tools); `false` means the prompt can't run in this context:
 
 ```typescript
 const prompt = ai.prompt({
   name: 'phased',
   content: 'Complete the user task step by step.',
   tools: [planTool, searchTool, writeTool, reviewTool, submitTool],
-  retool: (ctx) => {
+  retool: (input, ctx) => {
     const messageCount = ctx.messages?.length ?? 0;
-    if (messageCount < 3) return [planTool, searchTool]; // planning phase
-    if (messageCount < 8) return [searchTool, writeTool, reviewTool]; // execution
-    return [reviewTool, submitTool]; // wrap up
+    if (messageCount < 3) return ['plan', 'search']; // planning phase
+    if (messageCount < 8) return ['search', 'write', 'review']; // execution
+    return ['review', 'submit']; // wrap up
   },
 });
 ```
@@ -359,30 +366,30 @@ const translator = ai.prompt({
   name: 'translate',
   content: 'Translate to {{lang}}:\n\n{{text}}',
   input: (input: { text: string; lang: string }) => input,
-  schema: z.object({ translation: z.string() }),
+  schema: a.object({ translation: a.string() }),
   excludeMessages: true, // ignore conversation history
 });
 ```
 
 ### `validate` — Custom Output Validation
 
-Run additional validation after schema parsing succeeds:
+Run additional validation after schema parsing succeeds. It gets the decoded output and the context (a rule that needs the input belongs in `review`; a rule about the value alone can also be a `.refine` on the schema):
 
 ```typescript
 const prompt = ai.prompt({
   name: 'quiz',
-  content: 'Generate a quiz with exactly {{count}} questions about {{topic}}.',
-  input: (input: { topic: string; count: number }) => input,
-  schema: z.object({
-    questions: z.array(z.object({
-      question: z.string(),
-      answer: z.string(),
+  content: 'Generate a quiz with exactly 5 questions about {{topic}}.',
+  input: (input: { topic: string }) => input,
+  schema: a.object({
+    questions: a.array(a.object({
+      question: a.string(),
+      answer: a.string(),
     })),
   }),
-  validate: (output, ctx) => {
-    if (output.questions.length !== ctx.count) {
+  validate: (output) => {
+    if (output.questions.length !== 5) {
       throw new Error(
-        `Expected ${ctx.count} questions but got ${output.questions.length}`
+        `Expected 5 questions but got ${output.questions.length}`
       );
     }
   },
@@ -400,14 +407,14 @@ const reviewer = ai.prompt({
   name: 'reviewer',
   content: 'Does this summary leave out anything from the text?\n\nText: {{text}}\n\nSummary: {{summary}}',
   input: (input: { text: string; summary: string }) => input,
-  schema: z.object({ pass: z.boolean(), feedback: z.string() }),
+  schema: a.object({ pass: a.boolean(), feedback: a.string() }),
 });
 
 const summarize = ai.prompt({
   name: 'summarize',
   content: 'Summarize: {{text}}',
   input: (input: { text: string }) => input,
-  schema: z.object({ summary: z.string() }),
+  schema: a.object({ summary: a.string() }),
   reviewRetries: 2,
   review: async ({ summary }, { input, ctx }) => {
     const verdict = await reviewer.get('result', { text: input.text, summary }, ctx);
@@ -430,7 +437,7 @@ const adminPrompt = ai.prompt({
   applicable: (ctx) => ctx.user?.role === 'admin',
 });
 
-// Returns undefined if not applicable
+// false when the prompt doesn't apply (running it then yields nothing)
 const available = await adminPrompt.applicable(ctx);
 ```
 
@@ -473,7 +480,7 @@ const prompt = ai.prompt({
   name: 'reliable',
   content: 'Parse this data: {{data}}',
   input: (input: { data: string }) => input,
-  schema: z.object({ /* ... */ }),
+  schema: a.object({ /* ... */ }),
 
   outputRetries: 3,  // retry up to 3 times if output doesn't match schema
   toolRetries: 2,    // retry up to 2 times if a tool call fails to parse
@@ -554,6 +561,7 @@ for await (const event of summarizer.run(input, ctx)) {
 | `moderation` | Moderation verdicts (when `moderate` is set) |
 | `toolParseName` | Tool name parsed from response |
 | `toolParseArguments` | Tool arguments being parsed |
+| `toolArgRepairAttempt` | A field sent as a JSON string was parsed back (`fields`, `success`) |
 | `toolStart` | Tool execution starting |
 | `toolOutput` | Tool completed successfully |
 | `toolInterrupt` | Tool was interrupted |
@@ -630,12 +638,12 @@ Filter or replace available tools each iteration:
 ```typescript
 const prompt = ai.prompt({
   tools: [tool1, tool2, tool3, tool4, tool5],
-  retool: (ctx) => {
-    // Return a subset, or false to keep current tools
-    if (ctx.messages?.length > 10) {
-      return [tool1, tool2]; // simplify for long conversations
+  retool: (input, ctx) => {
+    // Return the tools to offer (names or tool objects); false means the prompt doesn't apply
+    if ((ctx.messages?.length ?? 0) > 10) {
+      return [tool1.name, tool2.name]; // simplify for long conversations
     }
-    return false; // keep all tools
+    return [tool1, tool2, tool3, tool4, tool5].map(t => t.name); // keep all tools
   },
 });
 ```

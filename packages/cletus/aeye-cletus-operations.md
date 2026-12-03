@@ -11,7 +11,7 @@ const fileRead = ai.tool({
   name: 'file_read',                 // snake_case = the real wire name
   description: '...',
   instructions: '... {{modeInstructions}}',  // used for embedding + the model
-  schema: z.object({ /* ... */ }),
+  schema: a.object({ /* ... */ }),   // an @aeye/schema `a` schema
   input: getOperationInput('file_read'),     // injects modeInstructions
   call: async (input, _, ctx) => ctx.ops.handle({ type: 'file_read', input }, ctx),
 });
@@ -119,4 +119,4 @@ Operation messages fed back to the model are truncated past `CONSTS.OPERATION_ME
 
 - **clerk / artist / dba / librarian** call AI facades for summaries, image gen/analyze, and embeddings: `summarize`, `describe`, `transcribe` in `src/ai.ts` use `ai.chat.get` and `ai.image.analyze.get`; embeddings use the local `embed()` worker, not a provider.
 - **Model selection per call** uses `@aeye/ai` metadata: e.g. `summarize` passes `metadata.weights {cost, speed}` and `contextWindow.min` so the registry picks a capable model when the user hasn't pinned one (`config.user.models.summary`, etc.).
-- All tools are `@aeye/core` `Tool` components; context-aware schemas (`schema: (ctx) => ...`) and `instructionsFn` are resolved with `resolveFn`.
+- All tools are `@aeye/core` `Tool` components with `@aeye/schema` (`a`) argument schemas. Context-aware schemas are `a` bundles with a `.dynamic((ctx) => ...)` step, built once at module scope and bound per call (`architect`, `dba`, `utility`); tools that only make sense in some states set `applicable: (ctx) => ...` (e.g. only when custom types exist). `instructionsFn` is resolved with `resolveFn` (`src/tool-registry.ts`).

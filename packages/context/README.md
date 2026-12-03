@@ -39,4 +39,4 @@ Only files are written — nothing is deleted from the target.
 | Arg | Meaning |
 | --- | --- |
 | `[target-dir]` | Where to write the flat docs + index. Default: `docs`. |
-| `--help` | Show usage. |
+| `--help`, `-h` | Show usage. |

@@ -64,9 +64,9 @@ const solver = ai.prompt({
   config: {
     reason: { effort: 'high' },
   },
-  schema: z.object({
-    solution: z.string(),
-    confidence: z.number(),
+  schema: a.object({
+    solution: a.string(),
+    confidence: a.number(),
   }),
 });
 ```

@@ -11,11 +11,17 @@ class AWSBedrockProvider implements Provider<AWSBedrockConfig>
 ```typescript
 interface AWSBedrockConfig {
   region?: string;
+  // Zero data retention: requireZDR; zdrAccount = the data retention mode in this Region is `none`
+  privacy?: ProviderPrivacy;
   credentials?: {
     accessKeyId?: string;
     secretAccessKey?: string;
     sessionToken?: string;
   };
+  // Bedrock API key, sent as a bearer token; wins over credentials
+  apiKey?: string;
+  // HTTP handler for both Bedrock clients (a proxy, or a fake in tests)
+  requestHandler?: BedrockClientConfig['requestHandler'];
   // Inference profile prefix ('us.', 'eu.', 'global.', ...). Without one,
   // profile-only models use the region's geography profile, or the global one.
   modelPrefix?: string;

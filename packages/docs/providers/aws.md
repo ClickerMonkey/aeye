@@ -23,6 +23,7 @@ const aws = new AWSBedrockProvider({
     sessionToken: '...',  // for temporary credentials
   },
   modelPrefix: 'us.',   // optional, for cross-region inference
+  privacy: { zdrAccount: true }, // optional: the account's data retention mode in this Region is `none`
   latency: 'optimized', // optional, latency-optimized inference where offered
   guardrail: {          // optional, a guardrail on every chat request
     guardrailIdentifier: 'gr-abc123',
@@ -249,9 +250,10 @@ const image = await ai.image.generate.get({
   prompt: 'A mountain landscape',
 });
 
-// Embeddings with Titan
+// Embeddings with Titan; `task` adds the model's query/document prefixes when its data has them
 const embeddings = await ai.embed.get({
   texts: ['Hello world'],
+  task: 'query',
 });
 ```
 
@@ -272,6 +274,10 @@ throw `AWSRateLimitError`; rejected credentials (including `AccessDeniedExceptio
 throw `AWSAuthError`, as does a model the account can't use; prompts the
 model reports as too long (Claude's "prompt is too long", Nova's "Input Tokens
 Exceeded") throw `AWSContextWindowError`. Errors a stream reports mid-way are thrown the same way.
+
+## Zero Data Retention
+
+Bedrock keeps nothing when the account's (or project's) data retention mode in the Region is `none`. Say so with `privacy: { zdrAccount: true }`; without it, a call that requires zero data retention (`metadata.zdr`, `privacy.requireZDR`) is refused with `ZDRError`. Claude Fable and Mythos need retention for review and are refused. Keep model invocation logging off: it writes prompts to your S3 or CloudWatch.
 
 ## Model Access
 

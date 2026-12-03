@@ -39,7 +39,7 @@ const classify = ai.prompt({
   name: 'classify',
   content: 'Classify this text: {{text}}',
   input: (input: { text: string }) => input,
-  schema: z.object({ category: z.string(), confidence: z.number() }),
+  schema: a.object({ category: a.string(), confidence: a.number() }),
 });
 
 const respond = ai.prompt({
@@ -70,7 +70,7 @@ Use `applicable` to show different tools based on context:
 const adminDelete = ai.tool({
   name: 'deleteRecord',
   description: 'Delete a database record',
-  schema: z.object({ id: z.string() }),
+  schema: a.object({ id: a.string() }),
   applicable: (ctx) => ctx.user.role === 'admin',
   call: async ({ id }, _refs, ctx) => { /* ... */ },
 });
@@ -78,7 +78,7 @@ const adminDelete = ai.tool({
 const readRecord = ai.tool({
   name: 'readRecord',
   description: 'Read a database record',
-  schema: z.object({ id: z.string() }),
+  schema: a.object({ id: a.string() }),
   call: async ({ id }) => { /* ... */ },
 });
 
@@ -118,14 +118,14 @@ Tools can reference other components:
 ```typescript
 const fetchData = ai.tool({
   name: 'fetchData',
-  schema: z.object({ query: z.string() }),
+  schema: a.object({ query: a.string() }),
   call: async ({ query }) => { /* ... */ },
 });
 
 const analyzeData = ai.tool({
   name: 'analyzeData',
   description: 'Fetch and analyze data',
-  schema: z.object({ query: z.string(), depth: z.number() }),
+  schema: a.object({ query: a.string(), depth: a.number() }),
   refs: [fetchData] as const,
   call: async ({ query, depth }, [fetch], ctx) => {
     const data = await fetch.run({ query }, ctx);
@@ -147,7 +147,7 @@ const chatbot = ai.prompt({
 });
 
 // First turn
-const messages = [];
+const messages: Message[] = []; // import type { Message } from '@aeye/core'
 messages.push({ role: 'user', content: 'What is 2+2?' });
 
 for await (const event of chatbot.run({}, { messages })) {

@@ -109,6 +109,7 @@ Key shapes to internalize:
 | `createEngine(registry): Engine` | Evaluation / validation / inference / rendering. |
 | `Registry` | Implements `TypeBuilder` (`r.num()`, `r.list(...)`, ...) + parsing + registration. |
 | `Engine` | `run`, `validate`, `typeOf`, `toCode`, `toGinCode`, `toJSONCode`, `toTypeScript`, `validateValue`. |
+| `RunOptions`, `RunStoppedError`, `RunControl` | `engine.run(expr, extras, { signal, slice })`: a run that stops when `signal` aborts (loop rounds and fn calls are checkpoints) and yields to the event loop every `slice` ms (default 10). |
 | `toTypeScript`, `joinTypeScript`, `renderTypeScriptFile`, `renderTypeScriptTypes` | Compile programs to runnable TypeScript plus `type` declarations for every named type they reach — see [TypeScript export](./aeye-gin-typescript.md). |
 | `buildSchemas(registry, overrides?)`, `GinGrammar`, `ginValue(type)` | `@aeye/schema` schemas a model writes against: `.Type`, `.Expr` (bound), the grammar module to compose tools from, a value of a type — see [schema generation](./aeye-gin-registry.md#schema-generation-for-llms). |
 | `type.toA(opts?)` / `type.toNewA(opts?)`, `ValueSchemaOptions` | A value of the type / a `new` value slot, as `a`. The zod value schemas (`toValueSchema`, `buildZodSchemas`) are gone: check a value with `ginValue(type).render(LENIENT).parse(v)`. |
@@ -123,6 +124,10 @@ Key shapes to internalize:
 | `Problems`, `Problem` | Validation diagnostics bag. |
 | `Path`, `PathStep`, `walkPath` | Path-walking primitives. |
 | `registerBuiltinNatives(registry)` | (Re)register the built-in native impls. |
+| `typeSurface`, `disclose`, `missingArgs`, `argProblems`, `exprProblems` | Authoring aids for a model writing gin: a type printed compactly with the names it refers to, progressive disclosure of those names within a character budget, call-args checks, and an expression check against an expected type — each answering in words a model can act on. |
+| `didYouMean`, `nearest`, `editDistance`, `suggestionBudget` | The "did you mean" suggester behind gin's messages. |
+| `TYPE_NAME`, `isTypeName` | The one rule for a type name (namespaced with `/`: `fs/Entry`). |
+| `checkWireKeys`, `checkDefKeys`, `checkPathStep`, `TYPE_DEF_KEYS`, … | The strict-key checks `parse` runs on a `TypeDef`, its nested defs and a path step. |
 
 ## Read next
 

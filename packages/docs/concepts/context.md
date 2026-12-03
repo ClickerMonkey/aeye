@@ -55,7 +55,7 @@ Tools, prompts, and agents receive the full merged context:
 const myTool = ai.tool({
   name: 'getUserData',
   description: 'Fetch user data',
-  schema: z.object({ field: z.string() }),
+  schema: a.object({ field: a.string() }),
   call: async ({ field }, _refs, ctx) => {
     // ctx has full type safety: ctx.userId, ctx.db, ctx.logger
     return ctx.db.users.get(ctx.userId, field);
@@ -76,6 +76,8 @@ const myTool = ai.tool({
 | `execute` | `Executor` | Non-streaming execution function |
 | `stream` | `Streamer` | Streaming execution function |
 | `instance` | `Instance` | Component instance for event tracking |
+
+Components also read these optional fields, so they can be set for a whole run (for example in `defaultContext`): `outputRetries`, `forgetRetries`, `toolRetries`, `errorFormat` (how bad tool arguments and outputs are told to the model), `schemaFallbacks`, `userTurn`, `maxOutputTokens`, `contextWindow`, `estimateUsage`, `runner`, and `toolCallId` (set for a tool's own call).
 
 ## Metadata
 

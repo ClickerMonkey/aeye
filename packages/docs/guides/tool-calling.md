@@ -5,13 +5,13 @@ Tool calling lets AI models invoke functions in your application. @aeye handles 
 ## Quick Example
 
 ```typescript
-import z from 'zod';
+import { a } from '@aeye/core';
 
 const calculator = ai.tool({
   name: 'calculate',
   description: 'Perform a math calculation',
-  schema: z.object({
-    expression: z.string().describe('Math expression, e.g. "2 + 3 * 4"'),
+  schema: a.object({
+    expression: a.string().describe('Math expression, e.g. "2 + 3 * 4"'),
   }),
   call: async ({ expression }) => {
     return { result: eval(expression) };
@@ -31,7 +31,7 @@ const result = await mathBot.get('result', {});
 
 1. The prompt compiles tool schemas and sends them to the AI model
 2. The model decides to call tools and returns `ToolCall` objects
-3. @aeye parses and validates arguments against the Zod schema
+3. @aeye decodes and validates the arguments through the same schema rendering the model was sent, into your code's shape
 4. The tool's `call()` function is executed
 5. Results are sent back to the model as tool result messages
 6. The model generates its final response (or calls more tools)
@@ -118,7 +118,7 @@ Parallel calls are only safe when they don't touch the same things. A tool decla
 const editFile = ai.tool({
   name: 'editFile',
   description: 'Edit a file',
-  schema: z.object({ path: z.string(), patch: z.string() }),
+  schema: a.object({ path: a.string(), patch: a.string() }),
   // Worked out from the parsed args and the call's context (which has toolCallId).
   parallelClaims: (input, ctx) => [`file:${input.path}`],
   call: async (input) => applyPatch(input.path, input.patch),
@@ -127,7 +127,7 @@ const editFile = ai.tool({
 const migrate = ai.tool({
   name: 'migrate',
   description: 'Run the database migration',
-  schema: z.object({}),
+  schema: a.object({}),
   parallelClaims: ['*'], // runs alone
   call: async () => runMigration(),
 });
@@ -188,14 +188,14 @@ const tools = await prompt.get('tools', input);
 ```typescript
 const calc = ai.tool({
   name: 'calculate',
-  schema: z.object({ expression: z.string() }),
+  schema: a.object({ expression: a.string() }),
   // strict omitted → priority 1 (best-effort, default)
   call: async ({ expression }) => ({ result: eval(expression) }),
 });
 
 const critical = ai.tool({
   name: 'transfer',
-  schema: z.object({ amount: z.number(), to: z.string() }),
+  schema: a.object({ amount: a.number(), to: a.string() }),
   strict: true,  // hard requirement — selection rejects non-strict-capable models
   call: async ({ amount, to }) => { /* ... */ },
 });
@@ -261,7 +261,7 @@ An agent with many tools pays for every tool's definition on every request. Mark
 const exportReport = ai.tool({
   name: 'exportReport',
   description: 'Export a report as CSV, PDF, or XLSX',
-  schema: z.object({ reportId: z.string(), format: z.enum(['csv', 'pdf', 'xlsx']) }),
+  schema: a.object({ reportId: a.string(), format: a.enum(['csv', 'pdf', 'xlsx']) }),
   defer: true,
   call: async ({ reportId, format }) => reports.export(reportId, format),
 });
@@ -277,7 +277,7 @@ Mark a slow tool `async: true` to let the model keep working while it runs; its 
 const renderVideo = ai.tool({
   name: 'renderVideo',
   description: 'Render the storyboard to a video file',
-  schema: z.object({ storyboardId: z.string() }),
+  schema: a.object({ storyboardId: a.string() }),
   async: true,
   call: async ({ storyboardId }) => renderer.render(storyboardId),
 });
@@ -304,7 +304,7 @@ Tool errors are caught and reported back to the model, which can retry or adjust
 ```typescript
 const riskyTool = ai.tool({
   name: 'riskyOp',
-  schema: z.object({ id: z.string() }),
+  schema: a.object({ id: a.string() }),
   call: async ({ id }) => {
     const item = await db.find(id);
     if (!item) throw new Error(`Item ${id} not found`);
@@ -347,7 +347,7 @@ const response = await ai.chat.get({
   tools: [{
     name: 'getWeather',
     description: 'Get weather for a city',
-    parameters: z.object({ city: z.string() }),
+    parameters: a.object({ city: a.string() }).bind(),   // a bound schema; the provider renders it for the model
   }],
 });
 

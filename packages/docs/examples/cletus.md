@@ -14,7 +14,7 @@ npm i -g @aeye/cletus
 |---------|-------------------|
 | **Multi-provider** | Supports OpenAI, OpenRouter, Replicate, AWS Bedrock simultaneously |
 | **Adaptive tool selection** | 50+ tools with embedding-based relevance filtering per conversation |
-| **Structured output** | Custom data types with Zod schemas |
+| **Structured output** | Custom data types with `@aeye/schema` (`a`) schemas |
 | **Streaming** | Real-time streaming responses with React/Ink terminal UI |
 | **Context management** | User memories, chat history, knowledge base with vector search |
 | **Agents** | Specialized toolsets (planner, clerk, librarian, architect, artist, dba, internet) |
@@ -85,7 +85,7 @@ Each tool wraps an "operation" with analysis, approval, and execution phases —
 ```typescript
 const myTool = ai.tool({
   name: 'file_delete',
-  schema: z.object({ path: z.string() }),
+  schema: a.object({ path: a.string() }),
   call: async (input, _, ctx) =>
     ctx.ops.handle({ type: 'file_delete', input }, ctx),
 });
@@ -93,7 +93,7 @@ const myTool = ai.tool({
 
 ### Custom Data Types (`schemas.ts`)
 
-User-defined schemas validated with Zod — demonstrates how to build a dynamic type system on top of @aeye tools.
+User-defined types (stored as defined in `schemas.ts`) become `@aeye/schema` schemas at runtime (`helpers/type.ts`, a dynamic `a.declare().dynamic()` bundle) — demonstrates how to build a dynamic type system on top of @aeye tools.
 
 ## Screenshots
 

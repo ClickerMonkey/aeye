@@ -79,11 +79,11 @@ packages/docs/
 │   ├── agents.md
 │   └── composition.md
 ├── guides/                   # Task-oriented how-tos (chat, streaming,
-│   │                         #   tool-calling, structured-output, strict-mode,
+│   │                         #   tool-calling, schemas, structured-output, strict-mode,
 │   │                         #   image-generation, vision, speech,
 │   │                         #   transcription, embeddings, rerank,
 │   │                         #   decisions, batch, reasoning,
-│   │                         #   model-selection, budget, context-management,
+│   │                         #   model-selection, budget, zero-data-retention, context-management,
 │   │                         #   error-handling, custom-providers)
 │   └── *.md
 ├── gin/                      # @aeye/gin language docs
@@ -96,9 +96,11 @@ packages/docs/
 ├── providers/                # Per-provider usage guides
 │   ├── openai.md
 │   ├── openrouter.md
+│   ├── anthropic.md
 │   ├── ollama.md
 │   ├── replicate.md
 │   ├── aws.md
+│   ├── google.md
 │   └── custom.md
 ├── reference/                # API reference
 │   ├── core/                 # @aeye/core: types, tool, prompt, agent,
@@ -107,7 +109,7 @@ packages/docs/
 │   │                         #   speech-api, transcribe-api, embed-api,
 │   │                         #   rerank-api, decide-api, batch-api,
 │   │                         #   models-api, registry, types
-│   └── providers/            # openai, openrouter, replicate, aws
+│   └── providers/            # openai, openrouter, anthropic, replicate, aws, google
 └── examples/                 # End-to-end examples (basic-chat, weather-agent,
                               #   code-reviewer, todo-manager, knowledge-base,
                               #   budget-control, multi-provider, cletus, ginny)

@@ -5,8 +5,10 @@
 `gin` is part of the `@aeye` family but it isn't a provider, a component framework, or a wrapper around an LLM. It's the **runtime an LLM authors programs against** — a real type system with proper generics, structural compatibility, and extension-based inheritance, plus an expression language serialized as plain JSON.
 
 ```bash
-npm install @aeye/gin zod
+npm install @aeye/gin
 ```
+
+Its model-facing schemas are built with `@aeye/schema` (installed with it); gin does not use zod.
 
 ## Why a separate language?
 
@@ -36,7 +38,7 @@ The result: you can ship an LLM tool that writes a typed function, tests it, per
 `@aeye/gin` is consumed two ways:
 
 - **Standalone** — author programs from a TS host (or via an LLM elsewhere) and run them via `engine.run(expr)`.
-- **Through `@aeye/ai`** — register a tool whose schema is `buildSchemas(registry)` (the LLM-facing schema for ExprDefs) and let the LLM author programs as tool arguments. `ginny` does this.
+- **Through `@aeye/ai`** — register a tool whose schema is built from `GinGrammar` (the LLM-facing `@aeye/schema` grammar for ExprDefs, bound to your registry) and let the LLM author programs as tool arguments. `ginny` does this.
 
 ## Quick orientation
 
@@ -52,6 +54,6 @@ Three concepts to grasp:
 - [Expressions](./expressions.md) — the 12 kinds and what each carries.
 - [Registry](./registry.md) — registration patterns, native bindings, schema generation for LLMs.
 - [Built-in Types](./built-ins.md) — the catalog every program starts with.
-- [Diagnostics](./diagnostics.md) — `formatProblem` / `formatProblems` for compiler-style errors against gin or JSON output.
+- [Diagnostics](./diagnostics.md) — `code.formatProblem` / `code.formatProblems` for compiler-style errors against gin or JSON output.
 
 For a complete application built on gin, see [`@aeye/ginny`](../examples/ginny.md).

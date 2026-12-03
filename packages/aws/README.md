@@ -37,7 +37,7 @@ AWS Bedrock integration for the [@aeye](https://github.com/ClickerMonkey/aeye) f
 ## Installation
 
 ```bash
-npm install @aeye/aws @aeye/ai @aeye/core zod
+npm install @aeye/aws @aeye/ai @aeye/core
 ```
 
 ## Prerequisites
@@ -76,10 +76,12 @@ const ai = AI.with()
   .create();
 
 // Chat with Claude
-const response = await ai.chat.get([
-  { role: 'user', content: 'What is AWS Bedrock?' }
-], {
-  model: 'anthropic.claude-3-sonnet-20240229-v1:0'
+const response = await ai.chat.get({
+  messages: [
+    { role: 'user', content: 'What is AWS Bedrock?' }
+  ],
+}, {
+  metadata: { model: 'anthropic.claude-3-sonnet-20240229-v1:0' },
 });
 
 console.log(response.content);
@@ -89,10 +91,12 @@ console.log(response.content);
 
 ```typescript
 // Stream responses in real-time
-for await (const chunk of ai.chat.stream([
-  { role: 'user', content: 'Write a poem about AI' }
-], {
-  model: 'anthropic.claude-3-haiku-20240307-v1:0'
+for await (const chunk of ai.chat.stream({
+  messages: [
+    { role: 'user', content: 'Write a poem about AI' }
+  ],
+}, {
+  metadata: { model: 'anthropic.claude-3-haiku-20240307-v1:0' },
 })) {
   if (chunk.content) {
     process.stdout.write(chunk.content);
@@ -116,9 +120,9 @@ const ai = AI.with()
   .providers({ aws })
   .create();
 
-const result = await ai.image.generate({
+const result = await ai.image.generate.get({
   prompt: 'A serene mountain landscape at sunset',
-  size: { width: 1024, height: 1024 },
+  size: '1024x1024',
 });
 
 console.log('Image URL:', result.images[0].url);
@@ -139,11 +143,13 @@ const ai = AI.with()
   .create();
 
 const embeddings = await ai.embed.get({
-  input: 'AWS Bedrock is a fully managed service',
-  model: 'amazon.titan-embed-text-v1',
+  texts: ['AWS Bedrock is a fully managed service'],
+  task: 'document', // applies the model's task prefixes (ModelInfo.embedding.prefixes), if it has any
+}, {
+  metadata: { model: 'amazon.titan-embed-text-v1' },
 });
 
-console.log('Embedding dimensions:', embeddings.embeddings[0].length);
+console.log('Embedding dimensions:', embeddings.embeddings[0].embedding.length);
 ```
 
 ## Configuration
@@ -163,6 +169,12 @@ const config: AWSBedrockConfig = {
     secretAccessKey: process.env.AWS_SECRET_ACCESS_KEY!,
     sessionToken: process.env.AWS_SESSION_TOKEN, // Optional
   },
+
+  // Optional: Bedrock API key (sent as a bearer token; wins over credentials)
+  // apiKey: process.env.AWS_BEARER_TOKEN_BEDROCK,
+
+  // Optional: zero data retention (the account's data retention mode in this Region is `none`)
+  privacy: { zdrAccount: true },
   
   // Optional: Inference profile prefix. Without one, models served only
   // through inference profiles use the region's geography (or global) profile
@@ -204,15 +216,17 @@ const ai = AI.with()
       weights: {
         cost: 0.5,
         speed: 0.3,
-        quality: 0.2,
+        accuracy: 0.2,
       },
     },
   });
 
 // AI instance will automatically select the best model across AWS and OpenAI
-const response = await ai.chat.get([
-  { role: 'user', content: 'Hello!' }
-]);
+const response = await ai.chat.get({
+  messages: [
+    { role: 'user', content: 'Hello!' }
+  ],
+});
 ```
 
 ## Model IDs
@@ -293,33 +307,37 @@ const response = await ai.chat.get([
 ### Vision with Claude 3
 
 ```typescript
-const response = await ai.chat.get([
-  {
-    role: 'user',
-    content: [
-      { type: 'text', content: 'What do you see in this image?' },
-      { type: 'image', content: 'https://example.com/image.jpg' },
-    ],
-  },
-], {
-  model: 'anthropic.claude-3-sonnet-20240229-v1:0',
+const response = await ai.chat.get({
+  messages: [
+    {
+      role: 'user',
+      content: [
+        { type: 'text', content: 'What do you see in this image?' },
+        { type: 'image', content: 'https://example.com/image.jpg' },
+      ],
+    },
+  ],
+}, {
+  metadata: { model: 'anthropic.claude-3-sonnet-20240229-v1:0' },
 });
 ```
 
 ### Documents, Video, and S3
 
 ```typescript
-const response = await ai.chat.get([
-  {
-    role: 'user',
-    content: [
-      { type: 'text', content: 'Summarize the report and the clip.' },
-      { type: 'file', content: 's3://my-bucket/q3-report.pdf', name: 'Q3 report.pdf' },
-      { type: 'video', content: 's3://my-bucket/clip.mp4' },
-    ],
-  },
-], {
-  model: 'amazon.nova-pro-v1:0',
+const response = await ai.chat.get({
+  messages: [
+    {
+      role: 'user',
+      content: [
+        { type: 'text', content: 'Summarize the report and the clip.' },
+        { type: 'file', content: 's3://my-bucket/q3-report.pdf', name: 'Q3 report.pdf' },
+        { type: 'video', content: 's3://my-bucket/clip.mp4' },
+      ],
+    },
+  ],
+}, {
+  metadata: { model: 'amazon.nova-pro-v1:0' },
 });
 ```
 
@@ -329,11 +347,13 @@ format comes from `format`, the MIME type, or the file extension.
 ### Reasoning
 
 ```typescript
-const response = await ai.chat.get([
-  { role: 'user', content: 'Prove that there are infinitely many primes.' },
-], {
-  model: 'anthropic.claude-opus-4-7',
+const response = await ai.chat.get({
+  messages: [
+    { role: 'user', content: 'Prove that there are infinitely many primes.' },
+  ],
   reason: { effort: 'high' },
+}, {
+  metadata: { model: 'anthropic.claude-opus-4-7' },
 });
 
 console.log(response.reasoning?.content);
@@ -364,11 +384,13 @@ schema then goes in the prompt.
 ### Prompt Caching
 
 ```typescript
-const response = await ai.chat.get([
-  { role: 'system', content: [{ type: 'text', content: longInstructions, cacheBreakpoint: true }] },
-  { role: 'user', content: 'First question' },
-], {
-  model: 'anthropic.claude-sonnet-4-5-20250929-v1:0',
+const response = await ai.chat.get({
+  messages: [
+    { role: 'system', content: [{ type: 'text', content: longInstructions, cacheBreakpoint: true }] },
+    { role: 'user', content: 'First question' },
+  ],
+}, {
+  metadata: { model: 'anthropic.claude-sonnet-4-5-20250929-v1:0' },
 });
 
 console.log(response.usage?.text?.cached, response.usage?.text?.cacheWrite);
@@ -381,10 +403,10 @@ cache reads.
 ### Custom Request Parameters
 
 ```typescript
-const response = await ai.chat.get([
-  { role: 'user', content: 'Hello!' }
-], {
-  model: 'anthropic.claude-3-haiku-20240307-v1:0',
+const response = await ai.chat.get({
+  messages: [
+    { role: 'user', content: 'Hello!' }
+  ],
   temperature: 0.7,
   maxTokens: 2048,
   topP: 0.9,
@@ -392,6 +414,8 @@ const response = await ai.chat.get([
   serviceTier: 'flex',            // Converse serviceTier (fast → priority)
   metadata: { team: 'search' },   // Converse requestMetadata
   extra: { top_k: 50 },           // additionalModelRequestFields
+}, {
+  metadata: { model: 'anthropic.claude-3-haiku-20240307-v1:0' },
 });
 ```
 
@@ -433,9 +457,11 @@ import {
 } from '@aeye/aws';
 
 try {
-  const response = await ai.chat.get([
-    { role: 'user', content: 'Hello!' }
-  ]);
+  const response = await ai.chat.get({
+    messages: [
+      { role: 'user', content: 'Hello!' }
+    ],
+  });
 } catch (error) {
   if (error instanceof AWSAuthError) {
     console.error('Authentication failed. Check your AWS credentials.');

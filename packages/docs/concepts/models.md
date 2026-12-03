@@ -12,10 +12,10 @@ interface ModelInfo {
   provider: string;                    // e.g., 'openai', 'aws'
   name: string;                        // Human-readable name
   contextWindow: number;               // Max input tokens
-  maxOutputTokens: number;             // Max output tokens
+  maxOutputTokens?: number;            // Max output tokens
   tier: ModelTier;                     // 'flagship' | 'efficient' | 'legacy' | 'experimental'
   capabilities: Set<ModelCapability>;  // What the model can do
-  supportedParameters: Set<ModelParameter>;
+  supportedParameters?: Set<ModelParameter>;
   pricing: ModelPricing;               // Cost per million tokens
   metrics?: ModelMetrics;              // Performance benchmarks
   reasoningEfforts?: ReasoningEffort[]; // Efforts the model accepts, lowest to highest (all when omitted)
@@ -23,6 +23,9 @@ interface ModelInfo {
   schema?: ModelSchema;                // Its JSON Schema dialects, strictness and exact limits (see below)
   providerOptions?: ModelProviderOptions; // What only its provider reads, e.g. providerOptions.anthropic
   embedding?: ModelEmbedding;        // Embedding models: native dimensions, dimensionRange, task prefixes ({ document, query })
+  privacy?: ModelPrivacy;              // Zero data retention: zdr, zdrBy, reason, zdrEndpoints
+  maxQuestions?: number;               // Decision models: most questions per call
+  maxRequestBytes?: number;            // Decision models: most bytes per request
   metadata?: Record<string, any>;      // Provider-specific data
 }
 ```
@@ -48,9 +51,11 @@ Models declare their capabilities:
 | `image` | Image generation |
 | `audio` | Audio output: text-to-speech, or a chat model that speaks |
 | `embedding` | Text embeddings |
+| `imageEmbedding` | Image embeddings |
+| `crossModalEmbedding` | Text and image embeddings in one vector space |
 | `rerank` | Ordering documents by relevance to a query |
 | `decision` | Typed answers (probabilities, choices, scores) from decision models |
-| `zdr` | Zero Data Retention |
+| `zdr` | Can be called with [zero data retention](/guides/zero-data-retention) (`privacy.zdr`) |
 | `toolsStrict` | Strict tool inputs (in the model's data; also added by an explicit `strictFormat`) |
 
 Chat infers what a request needs from its content and output: image parts require `vision`, audio `hearing`, video `videoInput`, and `modalities` of image or audio require `image` or `audio`. File parts only prefer `files`, since registries rarely record document support. `seed`, `verbosity`, and `serviceTier` are preferred parameters, never filters.
@@ -117,6 +122,9 @@ const response = await ai.chat.get(
 
       // Custom weights for this request
       weights: { cost: 0.2, speed: 0.3, accuracy: 0.5 },
+
+      // Only models that can be called with zero data retention
+      zdr: true,
     },
   }
 );

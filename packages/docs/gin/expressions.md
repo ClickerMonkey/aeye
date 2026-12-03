@@ -10,6 +10,8 @@ A gin program is a tree of `Expr` JSON objects. Every node has `kind: '...'` plu
 
 If the type has `init`, `value` is parsed as `init.args` and the constructor runs. Otherwise `value` is parsed as `type` directly. With no `value`, returns `Value(type, type.create())` — the type's default.
 
+The payload is shaped by the type (an `obj` takes a field map, a `list` an element array, a `map` an entry array, a `tuple` a positional array), and **any slot may hold an `ExprDef` instead of a literal, at any depth** — it is evaluated at construction time, slots in authored order. `engine.validate` walks the payload too.
+
 ## `get` — read through a path
 
 ```json

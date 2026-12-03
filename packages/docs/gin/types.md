@@ -32,7 +32,7 @@ When `init` is defined, `{kind: 'new', type: T, value: <args>}` parses `<args>` 
 
 Without `init`, `new T(value)` just runs `T.parse(value)` directly. `duration` and `color` ship with `init` defined; the LLM can author `new color({r: 255, g: 0, b: 0})` and the constructor packs the channels into a 32-bit integer.
 
-The `value` slot of a `new` expression automatically reflects `init.args` in the LLM-facing schema — you don't need to write per-type `toNewSchema` overrides for that case.
+The `value` slot of a `new` expression automatically reflects `init.args` in the LLM-facing schema — you don't need to write per-type `toNewA` overrides for that case.
 
 ## Generics
 
@@ -105,7 +105,7 @@ r.augment('num', {
   },
   init: new Init({
     args: r.obj({ percent: { type: r.num({ min: 0, max: 100 }) } }),
-    run: { kind: 'native', id: 'num.fromPercent' },
+    run: r.nativeExpr('num.fromPercent'),
   }),
 });
 ```

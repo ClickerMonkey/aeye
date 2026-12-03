@@ -56,7 +56,7 @@ Credentials come from Application Default Credentials, or `googleAuthOptions`.
 | Image output | `modalities: ['image']` on image models; `ai.image.generate` / `edit` (and streaming) with Gemini image models; Imagen on Vertex AI |
 | Speech | `ai.speech` with Gemini TTS models (WAV or PCM; `instructions` and `speed` as the speaking style) |
 | Transcription | `ai.transcribe` with Gemini 3.5 Transcribe (languages, custom vocabulary, diarization, word timestamps, SRT/WebVTT), or any Gemini model |
-| Embeddings | `ai.embed` with `gemini-embedding-2` (text and images, one space) and `gemini-embedding-001`; `dimensions`; `extra.taskType` |
+| Embeddings | `ai.embed` with `gemini-embedding-2` (text and images, one space) and `gemini-embedding-001`; `dimensions`; `task: 'query' \| 'document'` as the task type (`gemini-embedding-001`) or the documented task prefix (`gemini-embedding-2`), the model data's prefixes first; `extra.taskType` wins over `task` |
 | Decisions | `ai.decide` with Gemini Decision 1 |
 | Batches | `ai.batch` (inlined requests, half price) |
 | Service tiers | `serviceTier: 'flex' \| 'fast' \| 'default'` as Flex, Priority and Standard inference |
@@ -78,7 +78,8 @@ Rerank isn't offered by Gemini, so the provider has no `rerank`.
 | `uploadThreshold` | Bytes above which a part goes through the Files API (default 20 MB) |
 | `explicitCaching` | `true` or `{ ttl }` to cache breakpoint prefixes explicitly |
 | `modelInfo` | The models' data (`googleModels`): what the provider reads per model, merged into `listModels` |
-| `defaultModels` | Models per operation |
+| `defaultModels` | Models per operation; defaults: `gemini-nano-banana-2.1` (images), `gemini-3.5-flash-lite` (image analysis), `gemini-3.5-transcribe`, `gemini-3.8-flash-lite-tts`, `gemini-embedding-2`, `gemini-decision-1`; no chat default |
+| `privacy` | Zero data retention: `requireZDR` (every call requires it), `zdrAccount` (a Vertex AI project set up for it). See [Zero data retention](#zero-data-retention) |
 
 Anything in `request.extra` goes into the request's `GenerateContentConfig` (for example `topK`, `mediaResolution`, `safetySettings`, `cachedContent`, `speechConfig`).
 

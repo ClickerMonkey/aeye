@@ -2,6 +2,17 @@
   "name": "@aeye/query",
   "version": "0.12.0",
   "description": "Query - An LLM-friendly relational query language, runtime & SQL converter",
+  "keywords": [
+    "llm",
+    "ai",
+    "query-language",
+    "sql",
+    "postgres",
+    "sqlite",
+    "sql-server",
+    "ddl",
+    "text-to-sql"
+  ],
   "type": "module",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",

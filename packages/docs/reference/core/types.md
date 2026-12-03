@@ -159,9 +159,10 @@ type FinishReason = 'stop' | 'length' | 'tool_calls' | 'content_filter' | 'refus
 
 ```typescript
 type ResponseFormat = 'text' | 'json' | {
-  type: z.ZodType;
+  type: Bound<any>;                  // the bound `a` output schema
   strict: boolean | number;          // true requires, false forces lenient, a number prefers
-  descriptor?: string;               // FormatDescriptor id, set by the provider
+  errorFormat?: ErrorFormatInput;    // how an answer that doesn't fit is told to the model
+  plan?: RenderedRequest;            // pinned by the provider's prepareRequest
   schemaDelivery?: SchemaDelivery;   // 'auto' | 'structured' | 'json' | 'prompt'
 };
 ```
@@ -194,9 +195,10 @@ Schema sent to AI models:
 interface ToolDefinition {
   name: string;
   description?: string;
-  parameters: z.ZodType<object>;
+  parameters: Bound<any>;          // the bound `a` schema (`schema.bind()`), not JSON Schema
   strict?: boolean | number;
-  descriptor?: string;       // set by the provider while building the request
+  errorFormat?: ErrorFormatInput;   // how bad arguments are told to the model
+  plan?: RenderedRequest;           // pinned by the provider's prepareRequest
   format?: ToolTextFormat;   // free-text input, arriving as `input`
   defer?: boolean;           // loaded only when the model searches for it
   async?: boolean;           // the model keeps working while the tool runs

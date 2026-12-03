@@ -51,6 +51,10 @@ The `@aeye/models` package includes adapters for hundreds of Replicate models.
 | Image Generation | SDXL, Flux, Stable Diffusion |
 | Transcription | Whisper |
 | Speech | Bark, etc. |
+| Embeddings | E5, CLIP (text and images in one space), etc. |
+| Image analysis and editing | BLIP, Kosmos, etc. |
+
+Each operation works only for models with a transformer for it. `listModels()` reads a few featured collections and gives each model the capabilities its collection says (`COLLECTION_CAPABILITIES`), never read from the model's name.
 
 ## Usage
 
@@ -70,10 +74,11 @@ Replicate models take no response format, so a schema `responseFormat` is delive
 
 ## Error Types
 
-```typescript
-// Replicate uses the common provider error types
-// Errors are caught and normalized in the adapter layer
-```
+Replicate has no error classes of its own: errors from the `replicate` SDK propagate after `hooks.<operation>.onError`, and calling a model without a transformer for the operation throws before anything is sent.
+
+## Zero data retention
+
+Replicate keeps every API prediction's inputs, outputs and logs for an hour and offers no zero data retention: a call that requires it (`metadata.zdr`, `privacy.requireZDR`) is refused with `ZDRError`.
 
 ## Version Pinning
 

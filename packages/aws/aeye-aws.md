@@ -113,6 +113,7 @@ const aws = new AWSBedrockProvider({ region: 'us-east-1', apiKey: process.env.AW
 | `modelFamilies` | `Record<string, ModelFamilyConfig>` | Per-family enable/disable and model-id mapping |
 | `defaultModels` | `{ chat?, imageGenerate?, embedding? }` | Fallback model per capability |
 | `hooks` | `AWSBedrockHooks` | `chat` / `imageGenerate` / `embed` with `beforeRequest` / `afterRequest` |
+| `privacy` | `ProviderPrivacy` | Zero data retention: `requireZDR` (every call requires it), `zdrAccount` (the account's or project's data retention mode in this Region is `none`) |
 
 Hooks receive the AWS SDK command object (e.g. `ConverseCommand`, `InvokeModelCommand`), so you can inspect/log the exact request.
 
@@ -201,6 +202,8 @@ import {
 - **Claude thinking and forced tools don't mix.** A turn that forces a tool is sent with thinking disabled. Claude that always thinks (`thinkingOff: false` in its data: Opus 5.5, Sonnet 5.5, Fable) is never sent `disabled`, and a model that rejects a forced tool choice (`forcedToolChoice: false`) is offered only the forced tools with an automatic choice.
 - Efforts are clamped to the model's `reasoningEfforts` (Claude 4.6 gets `high` for `xhigh`); Claude thinking clears `temperature`/`topP`, and Nova's `high` effort clears `maxTokens`.
 - **Embeddings make one InvokeModel call per input** (Cohere batches up to 96 texts, and one image per call); `embed` hooks run around each call. `extra` merges into every body (Nova: into `singleEmbeddingParams`, e.g. `embeddingPurpose`; Cohere: e.g. `input_type: 'search_query'`, though images always go as `image`). Titan Text refuses images with `ImageEmbeddingError`. Cohere and Nova report no token counts, so usage falls back to the estimate.
+- **Embedding `task`** (`'query' | 'document'`) puts the model's prefixes (`ModelInfo.embedding.prefixes`) before each text; how a model embeds comes from `providerOptions.aws.embedding`.
+- **Zero data retention**: Bedrock keeps nothing when the account's (or project's) data retention mode in the Region is `none`; say so with `privacy: { zdrAccount: true }`. Without it, a call that requires ZDR (`metadata.zdr`, `privacy.requireZDR`) is refused with `ZDRError`; Claude Fable and Mythos need retention for review and are refused. Keep model invocation logging off (it writes prompts to your S3 or CloudWatch).
 - **Model is always required** (no implicit default unless you set `defaultModels`); missing model throws `AWSError`.
 - Consecutive same-role messages are merged automatically (Converse requirement); an empty conversation gets a synthetic user message (`Perform the requested operation.`).
 - Image generation/embeddings use fixed defaults in the Stability payload (`cfg_scale: 7`, `steps: 30`); only `prompt`, `size`, and `seed` flow through.

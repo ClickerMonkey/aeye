@@ -30,14 +30,14 @@ Standalone components work the same way but require you to provide an executor/s
 ## Creating a Tool
 
 ```typescript
-import z from 'zod';
+import { a } from '@aeye/core';
 
 const getWeather = ai.tool({
   name: 'getWeather',
   description: 'Get current weather for a city',
-  schema: z.object({
-    city: z.string().describe('City name, e.g. "San Francisco"'),
-    units: z.enum(['celsius', 'fahrenheit']).default('celsius'),
+  schema: a.object({
+    city: a.string().describe('City name, e.g. "San Francisco"'),
+    units: a.enum(['celsius', 'fahrenheit']).default('celsius'),
   }),
   call: async ({ city, units }) => {
     const data = await fetchWeather(city, units);
@@ -52,18 +52,21 @@ const getWeather = ai.tool({
 |----------|------|-------------|
 | `name` | `string` | Unique identifier used by the AI model |
 | `description` | `string` | What the tool does (shown to the model) |
-| `schema` | `ZodType` or `(ctx) => ZodType` | Input validation schema |
+| `schema` | `a` schema, or a bundle whose dynamic step takes `ctx` | Argument schema ([`@aeye/schema`](/guides/schemas)); `call`'s input type is inferred from it |
 | `call` | `(input, refs, ctx) => output` | The function that runs when the tool is called |
 | `instructions` | `string` | Handlebars template with usage guidance |
-| `input` | `(ctx) => object` | Template variables for instructions |
+| `input` | `(ctx, encode) => object` | Template variables for instructions |
 | `strict` | `boolean \| number` | Strict tool inputs: `true` requires, `false` disables, a number is a preference priority (default: `1`) |
 | `refs` | `Component[]` | Other components this tool can use |
 | `validate` | `(input, ctx) => void` | Custom validation after schema parsing |
+| `errorFormat` | `'summary' \| 'list' \| 'markers' \| 'full'` or options | How bad arguments are told to the model (default `'full'`) |
+| `schemaDelivery` | `'auto' \| 'structured' \| 'prompt'` | How the argument schema reaches the model (default `'auto'`) |
+| `maxArgsLength` | `number` | Reject raw arguments longer than this before parsing |
 | `applicable` | `(ctx) => boolean` | Context-based availability |
 | `metadata` | `object` | Static metadata |
 | `metadataFn` | `(input, ctx) => object` | Dynamic metadata |
 | `descriptionFn` | `(ctx) => string` | Dynamic description |
-| `instructionsFn` | `(ctx) => string` | Dynamic instructions |
+| `instructionsFn` | `(ctx, encode) => string` | Dynamic instructions |
 | `format` | `ToolTextFormat` | Free-text input, optionally grammar-constrained; use `TEXT_TOOL_SCHEMA` as the schema. Providers without free-text tools send a one-field function with the grammar appended to its description (`describeTool`) |
 | `defer` | `boolean` | Load only when the model searches for it (OpenAI tool search) |
 | `async` | `boolean` | The model keeps working while the tool runs (OpenAI Responses) |
@@ -84,34 +87,42 @@ const searchFiles = ai.tool({
     pattern: ctx.searchPattern || '*',
     scope: ctx.workingDirectory || 'current',
   }),
-  schema: z.object({
-    pattern: z.string(),
-    directory: z.string().optional(),
+  schema: a.object({
+    pattern: a.string(),
+    directory: a.string().optional(),
   }),
   call: async ({ pattern, directory }) => { /* ... */ },
 });
 ```
 
+Instructions can also show values the way the chosen model writes them: <code v-pre>{{encode value}}</code> writes a value of the tool's arguments in this model's wire shape (records as pairs on OpenAI strict, an absent optional as `null`, …) and <code v-pre>{{schema}}</code> writes the arguments as TypeScript. `input` and `instructionsFn` get an `encode` function that does the same. See [Values in instructions](/guides/schemas#values-in-instructions).
+
 ## Dynamic Schema
 
-The schema can be a function that returns different schemas based on context:
+A schema is one static instance, built once at module scope. The parts that depend on the context are named types supplied by a **dynamic step**, which runs when the tool is bound for a call (cached by `key`):
 
 ```typescript
+const QueryArgs = a
+  .declare<{ Table: string }>()
+  .dynamic((ctx: { db: Database }) => ({ Table: a.enum(ctx.db.getTableNames()) }), {
+    key: (ctx) => ctx.db.version,
+  })
+  .result(a.object({
+    table: a.ref('Table'),
+    limit: a.number().max(100).default(10),
+  }));
+
 const queryData = ai.tool({
   name: 'queryData',
   description: 'Query the database',
-  schema: (ctx) => {
-    const tables = ctx.db.getTableNames();
-    return z.object({
-      table: z.enum(tables as [string, ...string[]]),
-      limit: z.number().max(100).default(10),
-    });
-  },
+  schema: QueryArgs,
   call: async ({ table, limit }, _refs, ctx) => {
     return ctx.db.query(`SELECT * FROM ${table} LIMIT ${limit}`);
   },
 });
 ```
+
+To leave a tool out in some contexts, use `applicable` (below), not the schema.
 
 ## Applicability
 
@@ -121,7 +132,7 @@ Control when a tool is available:
 const adminTool = ai.tool({
   name: 'deleteUser',
   description: 'Delete a user account',
-  schema: z.object({ userId: z.string() }),
+  schema: a.object({ userId: a.string() }),
   applicable: (ctx) => ctx.user.role === 'admin',
   call: async ({ userId }) => { /* ... */ },
 });
@@ -139,7 +150,7 @@ import { ToolInterrupt } from '@aeye/core';
 const deleteTool = ai.tool({
   name: 'deleteFile',
   description: 'Delete a file',
-  schema: z.object({ path: z.string() }),
+  schema: a.object({ path: a.string() }),
   call: async ({ path }, _refs, ctx) => {
     if (!ctx.confirmed) {
       throw new ToolInterrupt(`Delete ${path}?`);
@@ -160,7 +171,7 @@ import { PromptSuspend } from '@aeye/core';
 const askUser = ai.tool({
   name: 'askUser',
   description: 'Ask the user a question and wait for response',
-  schema: z.object({ question: z.string() }),
+  schema: a.object({ question: a.string() }),
   call: async ({ question }) => {
     throw new PromptSuspend(question);
   },
@@ -184,9 +195,12 @@ console.log(result.temperature);
 Tools compile their schema and instructions into the format expected by AI models:
 
 ```typescript
-const [instructions, definition] = await myTool.compile(ctx);
+const compiled = await myTool.compile(ctx); // undefined when the tool isn't applicable
+const [instructions, definition] = compiled!;
 // instructions: rendered Handlebars template
-// definition: { name, description, parameters, strict, format, defer, async }
+// definition: { name, description, parameters (the bound schema), strict, format, defer, async, ... }
 ```
+
+`parameters` is the bound `a` schema, not JSON Schema: the provider renders it in the chosen model's dialect when it plans the request.
 
 This is handled automatically when tools are attached to a [Prompt](/components/prompts).

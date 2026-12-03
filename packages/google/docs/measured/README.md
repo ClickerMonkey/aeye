@@ -10,7 +10,7 @@ Models: every model models.list returned that serves `generateContent` (chat), p
 
 Parameters:
 
-- `presencePenalty`, `frequencyPenalty`, `responseLogprobs`/`logprobs` and `candidateCount` are refused with 400 by every Gemini 3 and 4 model and by Gemma 4 ("Penalty is not enabled for this model", "Logprobs is not enabled", "Multiple candidates is not enabled"). `@aeye/google` lists penalties only for Gemini 2.x Flash.
+- `presencePenalty`, `frequencyPenalty`, `responseLogprobs`/`logprobs` and `candidateCount` are refused with 400 by every Gemini 3 and 4 model and by Gemma 4 ("Penalty is not enabled for this model", "Logprobs is not enabled", "Multiple candidates is not enabled"). `@aeye/models`' `googleModels` lists penalties (in `supportedParameters`) only for Gemini 2.x Flash.
 - `temperature`, `topP`, `topK`, `seed`, `stopSequences`, `maxOutputTokens`, JSON MIME type, `mediaResolution`, per-part media resolution, `safetySettings`, `includeThoughts` and `serviceTier: flex` are accepted everywhere they were tried. The reference says temperature, topP and topK are "silently ignored on Gemini 3.6 Flash and newer models" (https://aistudio.google.com/api-reference/generate-content), and the 3.6 / 3.5 Flash-Lite and Gemini 4 migration guides say to remove them (https://aistudio.google.com/docs/whats-new-gemini-3.6, /docs/whats-new-gemini-4-neon), so those models' `supportedParameters` leave them out and the ai layer doesn't send them.
 - Gemini 3.1 Pro answered 503 ("high demand") for part of the day, so its parameters were measured again once it recovered; a lasting 503 is now bisected like a 400.
 

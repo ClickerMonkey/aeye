@@ -1,6 +1,6 @@
 # Structured Output
 
-@aeye can enforce that AI responses conform to a Zod schema, giving you type-safe structured data instead of free-form text.
+@aeye can enforce that AI responses conform to an [`@aeye/schema`](/guides/schemas) (`a`) schema, giving you type-safe structured data instead of free-form text.
 
 ::: tip
 For classification, routing, and scoring (picking from a known set of answers), [Decisions](/guides/decisions) are about 10x faster and cheaper than structured output, and return probabilities.
@@ -9,17 +9,17 @@ For classification, routing, and scoring (picking from a known set of answers), 
 ## Basic Usage
 
 ```typescript
-import z from 'zod';
+import { a } from '@aeye/core';
 
 const analyzer = ai.prompt({
   name: 'analyzer',
   description: 'Analyze text sentiment',
   content: 'Analyze the sentiment of: {{text}}',
   input: (input: { text: string }) => ({ text: input.text }),
-  schema: z.object({
-    sentiment: z.enum(['positive', 'negative', 'neutral']),
-    confidence: z.number().min(0).max(1),
-    keywords: z.array(z.string()),
+  schema: a.object({
+    sentiment: a.enum(['positive', 'negative', 'neutral']),
+    confidence: a.number().min(0).max(1),
+    keywords: a.array(a.string()),
   }),
 });
 
@@ -33,11 +33,13 @@ const result = await analyzer.get('result', {
 
 ## How It Works
 
-1. The Zod schema is converted to JSON Schema
-2. Sent as `responseFormat` to the AI model
+1. The provider plans the request for the chosen model: the schema is rendered as JSON Schema in that model's dialect, fitted together with the request's tool schemas
+2. Sent as `responseFormat` to the AI model (or as prompt text, when the plan says so)
 3. The model generates JSON conforming to the schema
-4. @aeye parses and validates the response with Zod
-5. If validation fails, the prompt retries with an error message
+4. @aeye decodes and validates the response through the same rendering, back into your code's shape (records are records, an optional left out is absent)
+5. If validation fails, the prompt retries with an error message that echoes the model's JSON with a marker under each mistake
+
+`schema: a.string()` (with checks such as `.min(5)`) means the answer is the model's text, checked against it; no response format is sent.
 
 ## Strict Mode
 
@@ -51,19 +53,19 @@ const result = await analyzer.get('result', {
 
 ```typescript
 const prompt = ai.prompt({
-  schema: z.object({ /* ... */ }),
+  schema: a.object({ /* ... */ }),
   // strict omitted → priority 1 (best-effort, default)
 });
 
 const strictPrompt = ai.prompt({
-  schema: z.object({ /* ... */ }),
+  schema: a.object({ /* ... */ }),
   strict: true,  // require a strict-capable model
 });
 ```
 
 A schema the model can't express, or one a provider rejects, falls back on its own; see [Schema Delivery and Fallbacks](#schema-delivery-and-fallbacks).
 
-`@aeye` reconciles each provider's strict-mode dialect (OpenAI / Anthropic / Google / xAI) so the same Zod schema works everywhere — see the [Strict Mode guide](./strict-mode.md) for format families, per-request budgets, where each model's dialect and limits come from (`ModelInfo.schema`), and how to register a custom dialect.
+`@aeye` reconciles each provider's strict-mode dialect (OpenAI / Anthropic / Google / xAI) so the same schema works everywhere — see the [Strict Mode guide](./strict-mode.md) for format families, per-request budgets, where each model's dialect and limits come from (`ModelInfo.schema`), and how to register a custom dialect.
 
 ## Schema Delivery and Fallbacks
 
@@ -76,7 +78,7 @@ A schema the model can't express, or one a provider rejects, falls back on its o
 | `'json'` | JSON mode, with the schema in the prompt |
 | `'prompt'` | Plain text, with the schema in the prompt |
 
-"Can express" is `canExpress(schema, descriptor)`. Under Anthropic's strict dialect it's `false` for a schema with `z.any()`, `z.unknown()` or recursion, which Anthropic strict can't spell, and for one over the strict limits on its own (24 optional parameters, 16 unions), since Anthropic compiles every structured output whether or not it's flagged strict. Such a schema goes as prompt text rather than earning a 400.
+Which way an output goes is decided when the request is planned for the model (`prepareRequest`; see [Strict Mode](./strict-mode.md)). The output goes as prompt text when the model has no structured output (no `'json'` capability), when the provider takes no non-strict structured output (Bedrock), and on Claude, which compiles every structured output, when it doesn't fit the strict limits or asked for `strict: false`. Inside a schema, what a dialect can't spell (recursion or "any JSON value" on Anthropic strict) is written as JSON text and decoded back, so it doesn't force the whole output out of structured mode.
 
 The prompt's parsing and validation run the same way under every delivery. Providers map them to their own API: OpenAI and OpenRouter send `json_schema` (strict or not) or `json_object`; Bedrock Converse and Replicate have neither, so they always get the schema as prompt text.
 
@@ -117,37 +119,32 @@ Every step emits a `schemaFallback` event with the step's `fallback` name and th
 
 ## Dynamic Schema
 
-The schema can change based on context:
+A schema is one static instance, built at module scope. The parts that change with the context or the input are named types supplied by a **dynamic step**, which gets `(ctx, input)` and is bound for each run (cached by `key`):
 
 ```typescript
+const Extraction = a
+  .declare<{ EntityType: string }>()
+  .dynamic((ctx: { entityTypes: string[] }) => ({ EntityType: a.enum(ctx.entityTypes) }), {
+    key: (ctx) => ctx.entityTypes.join(),
+  })
+  .result(a.object({
+    summary: a.string(),
+    entities: a.array(a.object({
+      name: a.string(),
+      type: a.ref('EntityType'),
+    })),
+    dates: a.array(a.string()),
+  }));
+
 const dynamicPrompt = ai.prompt({
   name: 'extract',
   content: 'Extract data from: {{text}}',
   input: (input: { text: string }) => input,
-  schema: (ctx) => {
-    if (ctx.extractMode === 'simple') {
-      return z.object({ summary: z.string() });
-    }
-    return z.object({
-      summary: z.string(),
-      entities: z.array(z.object({
-        name: z.string(),
-        type: z.string(),
-      })),
-      dates: z.array(z.string()),
-    });
-  },
+  schema: Extraction,
 });
 ```
 
-Return `false` to disable structured output for that call:
-
-```typescript
-schema: (ctx) => {
-  if (ctx.freeform) return false;
-  return z.object({ /* ... */ });
-},
-```
+A prompt that shouldn't run in some contexts uses `applicable: (ctx) => boolean`; the schema never switches structured output off.
 
 ## Output Validation
 
@@ -155,9 +152,9 @@ Add custom validation beyond the schema:
 
 ```typescript
 const prompt = ai.prompt({
-  schema: z.object({
-    items: z.array(z.string()),
-    count: z.number(),
+  schema: a.object({
+    items: a.array(a.string()),
+    count: a.number(),
   }),
   validate: (output, ctx) => {
     if (output.items.length !== output.count) {
@@ -197,7 +194,7 @@ A [review](../components/prompts.md#review--reviewing-the-output) can then check
 
 ```typescript
 const prompt = ai.prompt({
-  schema: z.object({ /* ... */ }),
+  schema: a.object({ /* ... */ }),
   outputRetries: 3, // try up to 3 times
 });
 ```
@@ -215,16 +212,21 @@ const response = await ai.chat.get({
 const data = JSON.parse(response.content);
 ```
 
+## Errors for the model
+
+When an answer doesn't fit, the model is told in its own shape: its JSON echoed back, trimmed, with a marker under each mistake, "did you mean" for misspelt names, and the expected type, within a size cap. `errorFormat` on the prompt sets how much (`'summary'`, `'list'`, `'markers'` or `'full'`, the default, or `{ detail, maxErrors, maxChars, … }`); `ctx.errorFormat` sets it for a whole run.
+
 ## Schema Utilities
 
-@aeye provides utilities for working with Zod schemas and JSON Schema:
+The schema itself can render and decode without a prompt; see the [Schemas guide](./schemas.md) and [Schema Utilities](/reference/core/schema):
 
 ```typescript
-import { toJSONSchema, strictify } from '@aeye/core';
+import { a, profileFor } from '@aeye/core';
 
-// Convert Zod to JSON Schema
-const jsonSchema = toJSONSchema(myZodSchema);
+const Report = a.object({ title: a.string(), tags: a.record(a.string()) });
 
-// Make a schema strict-mode compatible
-const strictSchema = strictify(myZodSchema);
+const plan = profileFor(model).request([{ kind: 'output', schema: Report }]);
+const output = plan.get('output');
+output.jsonSchema;               // the JSON Schema this model is sent
+output.parseText(modelAnswer);   // { ok: true, value } | { ok: false, issues, message }
 ```

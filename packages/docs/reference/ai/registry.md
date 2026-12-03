@@ -12,14 +12,20 @@ interface ModelInfo<TProvider = string> {
   provider: TProvider;
   name: string;
   contextWindow: number;
-  maxOutputTokens: number;
+  maxOutputTokens?: number;
   tier: ModelTier;
   capabilities: Set<ModelCapability>;
-  supportedParameters: Set<ModelParameter>;
+  supportedParameters?: Set<ModelParameter>;
   pricing: ModelPricing;
   metrics?: ModelMetrics;
   tokenizer?: ModelTokenizer;
-  strictFormat?: DescriptorFamily | 'none';
+  strictFormat?: ProfileFamily | 'none';   // shorthand for schema: { base }
+  schema?: ModelSchema;                     // the schema dialects and limits it reads (@aeye/schema)
+  providerOptions?: ModelProviderOptions;   // what only one provider reads, under its name
+  embedding?: ModelEmbedding;               // vector size, dimensions, task prefixes
+  privacy?: ModelPrivacy;                   // zero data retention
+  maxQuestions?: number;                    // decision models: questions per request
+  maxRequestBytes?: number;
   reasoningEfforts?: ReasoningEffort[]; // accepted efforts, lowest to highest (all when omitted)
   retiresAt?: string;                   // YYYY-MM-DD; retired models are never selected
   metadata?: Record<string, any>;
@@ -32,7 +38,8 @@ interface ModelInfo<TProvider = string> {
 type ModelCapability =
   | 'chat' | 'tools' | 'vision' | 'files' | 'videoInput' | 'hearing'
   | 'json' | 'structured' | 'streaming' | 'reasoning'
-  | 'image' | 'audio' | 'embedding' | 'rerank' | 'decision' | 'zdr'
+  | 'image' | 'audio' | 'embedding' | 'imageEmbedding' | 'crossModalEmbedding'
+  | 'rerank' | 'decision' | 'zdr'
   | 'toolsStrict';
 ```
 

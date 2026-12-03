@@ -21,7 +21,7 @@ OpenRouter provider for the @aeye (AI TypeScript) framework. OpenRouter provides
 ## Installation
 
 ```bash
-npm install @aeye/openrouter @aeye/openai @aeye/ai @aeye/core openai zod
+npm install @aeye/openrouter @aeye/openai @aeye/ai @aeye/core @aeye/schema openai
 ```
 
 Requires Node >= 22 and the `openai` SDK v7.
@@ -47,14 +47,14 @@ const ai = AI.with()
   .create();
 
 // Make a request (OpenRouter picks the best provider)
-const response = await ai.chat.get([
-  { role: 'user', content: 'Explain TypeScript generics' }
-], {
+const response = await ai.chat.get({
+  messages: [{ role: 'user', content: 'Explain TypeScript generics' }],
+}, {
   metadata: { model: 'openai/gpt-5.4-mini' }
 });
 
 console.log(response.content);
-console.log('Cost:', response.usage.cost); // Actual cost from OpenRouter
+console.log('Cost:', response.usage?.cost); // Actual cost from OpenRouter
 ```
 
 ## Configuration
@@ -121,15 +121,15 @@ const provider = new OpenRouterProvider({
 ### Basic Chat with Cost Tracking
 
 ```typescript
-const response = await ai.chat.get([
-  { role: 'user', content: 'What is the capital of France?' }
-], {
+const response = await ai.chat.get({
+  messages: [{ role: 'user', content: 'What is the capital of France?' }],
+}, {
   metadata: { model: 'openai/gpt-5.4-nano' }
 });
 
 console.log(response.content);
-console.log('Tokens:', response.usage.totalTokens);
-console.log('Cost: $', response.usage.cost); // Actual cost from OpenRouter
+console.log('Tokens:', response.usage?.text);
+console.log('Cost: $', response.usage?.cost); // Actual cost from OpenRouter
 ```
 
 ### Using Multiple Models
@@ -137,23 +137,27 @@ console.log('Cost: $', response.usage.cost); // Actual cost from OpenRouter
 OpenRouter allows you to access models from different providers using the format `provider/model`:
 
 ```typescript
-// OpenAI GPT-4
-const gpt4 = await ai.chat.get(messages, {
+import type { Message } from '@aeye/core';
+
+const messages: Message[] = [{ role: 'user', content: 'Hello' }];
+
+// OpenAI
+const gpt = await ai.chat.get({ messages }, {
   metadata: { model: 'openai/gpt-5.4-mini' }
 });
 
 // Anthropic Claude
-const claude = await ai.chat.get(messages, {
+const claude = await ai.chat.get({ messages }, {
   metadata: { model: 'anthropic/claude-opus-4.5' }
 });
 
 // Google Gemini
-const gemini = await ai.chat.get(messages, {
-  metadata: { model: 'google/gemini-pro' }
+const gemini = await ai.chat.get({ messages }, {
+  metadata: { model: 'google/gemini-2.5-flash' }
 });
 
 // Meta Llama
-const llama = await ai.chat.get(messages, {
+const llama = await ai.chat.get({ messages }, {
   metadata: { model: 'meta-llama/llama-3-70b' }
 });
 ```
@@ -171,15 +175,15 @@ const ai = AI.with()
       weights: {
         speed: 0.3,
         cost: 0.4,
-        quality: 0.3,
+        accuracy: 0.3,
       },
     },
   });
 
 // OpenRouter will select the best model matching criteria
-const response = await ai.chat.get([
-  { role: 'user', content: 'Explain quantum computing' }
-]);
+const response = await ai.chat.get({
+  messages: [{ role: 'user', content: 'Explain quantum computing' }],
+});
 ```
 
 ### Provider Fallbacks
@@ -189,15 +193,15 @@ const response = await ai.chat.get([
 const provider = new OpenRouterProvider({
   apiKey: process.env.OPENROUTER_API_KEY!,
   defaultParams: {
-    allowFallbacks: true,
     providers: {
+      allowFallbacks: true,
       order: ['openai', 'anthropic', 'google'], // Try in this order
     },
   },
 });
 
 // If OpenAI is down, automatically tries Anthropic, then Google
-const response = await ai.chat.get(messages, {
+const response = await ai.chat.get({ messages }, {
   metadata: { model: 'openai/gpt-5.4-mini' }
 });
 ```
@@ -227,9 +231,9 @@ const provider = new OpenRouterProvider({ apiKey: process.env.OPENROUTER_API_KEY
 ```typescript
 let totalCost = 0;
 
-for await (const chunk of ai.chat.stream([
-  { role: 'user', content: 'Write a story about a robot' }
-], {
+for await (const chunk of ai.chat.stream({
+  messages: [{ role: 'user', content: 'Write a story about a robot' }],
+}, {
   metadata: { model: 'anthropic/claude-sonnet-4.5' }
 })) {
   if (chunk.content) {
@@ -261,7 +265,7 @@ const response = await ai.chat.get({
 
 console.log('Reasoning:', response.reasoning);
 console.log('Answer:', response.content);
-console.log('Cost:', response.usage.cost);
+console.log('Cost:', response.usage?.cost);
 ```
 
 Reasoning comes back with `reasoning.provider` set to `'openrouter'`. Keep it on the assistant message and it is replayed on that same message (with its text and tool calls) on the next turn; reasoning made by another provider, such as OpenAI directly or Bedrock, isn't replayed.
@@ -318,14 +322,14 @@ const job = await ai.batch.submit(requests, { metadata: { model: 'openai/gpt-5.4
 const done = await ai.batch.wait(job, {});
 ```
 
-Rerank and decision costs come back as `usage.cost`, and both run the provider's `hooks.rerank` / `hooks.decide`. Decisions use OpenRouter's alpha endpoint, outside the versioned API. Change the defaults with `defaultModels.rerank` and `defaultModels.decision`.
+Rerank, decision and embedding costs come back as `usage.cost`: OpenRouter's full cost, which under BYOK is its fee plus the upstream provider's bill (`openRouterCost(usage)`), as for chat. Rerank and decisions run the provider's `hooks.rerank` / `hooks.decide`. Decisions use OpenRouter's alpha endpoint, outside the versioned API. Change the defaults with `defaultModels.rerank` and `defaultModels.decision`.
 
 OpenRouter reports a batch's cost only for the whole batch: `job.cost` (with BYOK, its fee plus the provider's bill). Batch results carry token counts but no cost.
 
 ### Function Calling
 
 ```typescript
-import z from 'zod';
+import { a } from '@aeye/schema';
 
 const response = await ai.chat.get({
   messages: [{ role: 'user', content: 'What is the weather in Paris?' }],
@@ -333,10 +337,10 @@ const response = await ai.chat.get({
     {
       name: 'get_weather',
       description: 'Get current weather for a location',
-      parameters: z.object({
-        location: z.string(),
-        unit: z.enum(['celsius', 'fahrenheit']).optional(),
-      }),
+      parameters: a.object({
+        location: a.string(),
+        unit: a.enum(['celsius', 'fahrenheit']).optional(),
+      }).bind(),
     }
   ],
   toolChoice: 'auto',
@@ -367,7 +371,7 @@ const models = await source.fetchModels();
 
 models.forEach(model => {
   console.log(`${model.id}`);
-  console.log(`  Pricing: $${model.pricing.text.input}/1M input tokens`);
+  console.log(`  Pricing: $${model.pricing?.text?.input}/1M input tokens`);
   console.log(`  Context: ${model.contextWindow} tokens`);
   console.log(`  ZDR: ${model.capabilities.has('zdr')}`);
 });
@@ -376,15 +380,17 @@ models.forEach(model => {
 ### Automatic Model Registration
 
 ```typescript
-// Automatically fetch and register OpenRouter models
+import { OpenRouterModelSource } from '@aeye/openrouter';
+
+// Fetch and register OpenRouter's live model list
 const ai = AI.with()
   .providers({ openrouter })
   .create({
-    fetchOpenRouterModels: true, // Auto-fetch all available models
+    modelSources: [new OpenRouterModelSource({ apiKey: process.env.OPENROUTER_API_KEY })],
   });
 
 // Now all OpenRouter models are available for automatic selection
-const response = await ai.chat.get(messages);
+const response = await ai.chat.get({ messages: [{ role: 'user', content: 'Hello' }] });
 ```
 
 ## Configuration Options
@@ -398,6 +404,7 @@ Extends `OpenAIConfig` from `@aeye/openai`, minus its `api` option.
 | `apiKey` | `string` | Yes | OpenRouter API key |
 | `baseURL` | `string` | No | Custom base URL (defaults to https://openrouter.ai/api/v1) |
 | `defaultParams` | `object` | No | Default parameters for all requests |
+| `privacy` | `ProviderPrivacy` | No | `requireZDR: true` makes every call require zero data retention (like `defaultParams.providers.zdr`) |
 | `defaultModels` | `object` | No | Per-operation defaults; built in: `cohere/rerank-v3.5` (rerank), `typesafe/jev-1.14` (decision), plus the image, transcription, and embedding defaults above |
 
 ### defaultParams
@@ -419,7 +426,7 @@ Extends `OpenAIConfig` from `@aeye/openai`, minus its `api` option.
 | `allowFallbacks` | `boolean` | Fall back to other providers |
 | `requireParameters` | `boolean` | Only providers that support every parameter; auto-on for strict `json_schema` when unset |
 | `dataCollection` | `'deny' \| 'allow'` | Provider data collection |
-| `zdr` | `boolean` | Zero data retention endpoints only |
+| `zdr` | `boolean` | Zero data retention endpoints only, on every request kind; every call then requires ZDR (calls that can't keep it are refused) |
 | `enforceDistillableText` | `boolean` | Only providers that allow training on outputs |
 | `only` | `string[]` | Whitelist of providers |
 | `ignore` | `string[]` | Providers to skip |
@@ -434,20 +441,20 @@ Extends `OpenAIConfig` from `@aeye/openai`, minus its `api` option.
 OpenRouter includes actual cost information in every response:
 
 ```typescript
-const response = await ai.chat.get(messages, {
+const response = await ai.chat.get({ messages }, {
   metadata: { model: 'openai/gpt-5.4-mini' }
 });
 
 // Cost is automatically included
-console.log('Input tokens:', response.usage.text.input);
-console.log('Output tokens:', response.usage.text.output);
-console.log('Cost: $', response.usage.cost); // Actual USD cost
+console.log('Input tokens:', response.usage?.text?.input); // excludes cache reads and writes
+console.log('Output tokens:', response.usage?.text?.output);
+console.log('Cost: $', response.usage?.cost); // Actual USD cost
 
 // Cost calculation is skipped when provider returns cost
 // No need to manually calculate costs!
 ```
 
-The cost is provided by OpenRouter's API in the `total_cost` field and automatically extracted into the `usage.cost` field.
+The cost is read from OpenRouter's `usage.cost` and, for BYOK requests, `cost_details.upstream_inference_cost` is added (`openRouterCost`), so `usage.cost` is the full cost of the call. Chat, embeddings, rerank and decisions all report it this way.
 
 ## Model Format
 
@@ -470,38 +477,33 @@ See the [OpenRouter Models](https://openrouter.ai/models) page for the full list
 OpenRouter supports ZDR mode where your data is not stored:
 
 ```typescript
-// Require ZDR-compliant models
+// Require ZDR on every call
 const ai = AI.with()
   .providers({ openrouter })
   .create({
-    defaultMetadata: {
-      required: ['chat', 'zdr'],
-    },
+    defaultMetadata: { zdr: true },
   });
 
 // Or configure at provider level
 const provider = new OpenRouterProvider({
   apiKey: process.env.OPENROUTER_API_KEY!,
   defaultParams: {
-    dataCollection: 'deny',
-    providers: {
-      dataCollection: 'deny',
-    },
+    providers: { zdr: true, dataCollection: 'deny' },
   },
 });
 ```
 
-Models with ZDR support have the `zdr` capability tag.
+Models some ZDR endpoint serves have the `zdr` capability and `ModelInfo.privacy` (see [Zero Data Retention](#zero-data-retention-zdr) above).
 
 ## Error Handling
 
 OpenRouter uses the same error types as the OpenAI provider:
 
 ```typescript
-import { ProviderError, RateLimitError } from '@aeye/openrouter';
+import { ProviderError, RateLimitError } from '@aeye/openai';
 
 try {
-  const response = await ai.chat.get(messages, {
+  const response = await ai.chat.get({ messages }, {
     metadata: { model: 'openai/gpt-5.4-mini' }
   });
 } catch (error) {
@@ -526,7 +528,7 @@ try {
 
 2. **Use Cost Tracking**: Monitor costs with the built-in `usage.cost` field
    ```typescript
-   console.log('Cost: $', response.usage.cost);
+   console.log('Cost: $', response.usage?.cost);
    ```
 
 3. **Enable Fallbacks**: Use automatic fallbacks for reliability
@@ -557,7 +559,7 @@ try {
 
 6. **Monitor Model Availability**: OpenRouter's model list changes frequently
    ```typescript
-   fetchOpenRouterModels: true // Auto-fetch latest models
+   modelSources: [new OpenRouterModelSource()] // Fetch the live model list
    ```
 
 ## API Reference

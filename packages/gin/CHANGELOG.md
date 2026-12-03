@@ -3,7 +3,12 @@
 Releases before `0.4.0` are recorded in the git log (`chore(release): @aeye/gin <version>`
 commits); this file starts here and is the place to look from now on.
 
-## Unreleased
+## 0.10.1 – 0.12.0
+
+No changes to gin itself: `@aeye/*` packages are versioned in lockstep, so these
+releases only move the version and the `@aeye/schema` dependency.
+
+## 0.10.0
 
 ### gin's zod is gone
 
@@ -23,6 +28,15 @@ object lets an undeclared key through unless `unknownKeys: 'refuse'` (gin's
 `parse` drops it), and LENIENT decodes a JSON-encoded answer. A custom class's
 `static toSchema` → `static toA()`. The old zod path is frozen in
 `packages/schema/bench/legacy-gin` as a test baseline.
+
+### A text-keyed map's logical JSON is a record
+
+`map<text, V>` parses an object of values by key (and pairs, as before) and
+encodes its logical form as that object, so a value a model wrote against `toA`
+(a record) parses, and gin's own logical JSON passes its `toA` check. Envelopes
+and maps keyed by anything else keep pairs.
+
+## 0.9.0
 
 ### Model-facing schemas are `@aeye/schema` (`a`), not zod
 
@@ -57,6 +71,8 @@ Everything a model writes against is now an `a` schema: rendered per model
 - The zod grammar was `buildZodSchemas` (deprecated): it only backed
   `toValueSchema`; both are now gone (see "gin's zod is gone" above).
 
+## 0.8.0
+
 ### Export to runnable TypeScript
 
 `engine.toTypeScript(expr, options)` compiles a gin expression to a TypeScript
@@ -78,6 +94,56 @@ outputs with each type and helper once; `renderTypeScriptFile` /
 `types`, `includeComments`, `prelude`, `async` (`'always'` | `'auto'`), `export`,
 `scope`. Constructs with no TypeScript form throw `TypeScriptExportError` listing
 each. See [`aeye-gin-typescript.md`](./aeye-gin-typescript.md).
+
+### A type accepts a named extension where it accepts the extension's base
+
+`list<obj{key, value}>` takes a `list<api/HttpParam>` when `api/HttpParam`
+extends that `obj`: a named extension is compatible wherever its base is.
+
+### A plain field of a `new` value takes its value as is or an Expr
+
+A `text`, `num`, `enum`, `literal`, `date`, … field in a `new` payload accepts
+the literal value or any Expr that produces it.
+
+### `parseValue` reads `{ type, value }` as an envelope only when `type` is a TypeDef
+
+A record that happens to carry a `type` string (`{ type: 'graph', … }`) is data,
+not a value envelope.
+
+## 0.7.0
+
+From this release every `@aeye/*` package shares one version, published from a
+`v*` tag with npm trusted publishing (the `repository` field is set for
+provenance).
+
+### Stoppable runs
+
+`engine.run(expr, extras, { signal, slice })` (`RunOptions`): every loop round and
+fn call is a checkpoint (`RunControl`) that throws once `signal` aborts — its
+reason, else `RunStoppedError` — and a long run yields to the event loop every
+`slice` ms (default 10) so timers, I/O and the abort can land. Without options a
+run is never interrupted.
+
+### Authoring aids
+
+`typeSurface` (a type printed compactly, with the names it refers to),
+`disclose` (progressive disclosure of those names within a character budget),
+`missingArgs` / `argProblems` (call args against an `obj` args type) and
+`exprProblems` (an expression validated and checked against an expected type,
+with compiler-style pointers) — each answers in words a model can act on.
+
+### `typ<T>` and `fn<…>` values are checked strictly
+
+`typ.parse` refuses a TypeDef that names a type nothing resolves. The value
+schema of `typ<T>` is the strict TypeDef schema (the class schemas of compatible
+types, named refs by name, an inline extension), and of `fn<…>` a native id or
+the strict ExprDef schema. (These were zod schemas then; since 0.9.0 they are
+`toA`.)
+
+### Type-reference walks skip constants
+
+The reference walker no longer reads `enum` and `literal` values as type
+references.
 
 ### Namespaced type names
 
@@ -134,6 +200,9 @@ its single equivalent (`and<obj{a}, obj{b}>` → `obj{a, b}`) is.
 ### zod 4.6.7
 
 The `zod` dependency is `^4.6.7`; everything builds and tests against it.
+(gin dropped `zod` entirely in 0.10.0.)
+
+## 0.4.5
 
 References with arguments resolve like bare names, and types that share
 references stay linear. Found loading the dg-engine model (3,534 types) into a

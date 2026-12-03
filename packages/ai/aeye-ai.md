@@ -54,7 +54,7 @@ const openai = new OpenAIProvider({ apiKey: process.env.OPENAI_API_KEY! });
 const ai = AI.with<AppContext>()
   .providers({ openai })            // keys become provider identifiers ('openai')
   .create({
-    providedContext: async (ctx) => ({ user: await getUser(ctx.userId) }),
+    providedContext: async (ctx) => ({ user: await getUser(ctx.userId!) }),
     defaultWeights: { cost: 0.5, speed: 0.3, accuracy: 0.2 },
   });
 ```
@@ -74,6 +74,7 @@ Constructing `new AI(config)` directly is also valid but loses inference; prefer
 | `modelSources` | External `ModelSource[]` fetched on `models.refresh()`. |
 | `defaultWeights` / `weightProfiles` | Default and named scoring weights. |
 | `defaultCostPerMillionTokens` | Fallback price for unknown models (default `5.0`). |
+| `fallbackEstimate` | Dollars a call is estimated at when its model isn't free (or lists no prices) but the estimate came to $0, so a budget can still refuse it (default `DEFAULT_FALLBACK_ESTIMATE`, `0.01`). |
 | `tokens` | Token-estimation divisors per content type. |
 
 Hooks are not a config field: attach them with `ai.withHooks(...)`. Callbacks in the config (e.g. `providedContext`) are typed from `TContext`/`TMetadata`.
@@ -112,7 +113,7 @@ await ai.image.analyze.get({ prompt: 'describe this', images: ['https://...jpg']
 
 // Speech / Transcription
 const speech = await ai.speech.get({ text: 'Hello there', voice: 'alloy', speed: 1.0 });
-const text = await ai.transcribe.get({ audio: audioBuf, language: 'en' });
+const transcript = await ai.transcribe.get({ audio: audioBuf, language: 'en' });
 // Live: 16-bit mono PCM chunks in as they are recorded, text out as it is heard (`transcribeLive` models hear it
 // live; others get the whole clip as WAV at the end). transcriptionStreaming(model) says which: live | text | none.
 for await (const c of ai.transcribe.live.stream({ audio: { chunks: pcm, sampleRate: 24000 } })) process.stdout.write(c.delta ?? '');
@@ -155,12 +156,12 @@ await ai.models.refresh()                      // re-fetch from providers + mode
 `ai.tool()`, `ai.prompt()`, `ai.agent()` return enhanced `@aeye/core` `Tool`/`Prompt`/`Agent` instances with the AI executor/streamer/context auto-wired (you don't pass `types`). Every created component is pushed to `ai.components`.
 
 ```typescript
-import z from 'zod';
+import { a } from '@aeye/core';
 
 const searchKnowledge = ai.tool({
   name: 'searchKnowledge',
   description: 'Search the knowledge base',
-  schema: z.object({ query: z.string(), limit: z.number().optional() }),
+  schema: a.object({ query: a.string(), limit: a.number().optional() }),
   call: async ({ query, limit = 5 }, _refs, ctx) => ({ results: await search(query, limit) }),
 });
 
@@ -170,7 +171,7 @@ const assistant = ai.prompt({
   content: 'Use searchKnowledge then answer.\n\nQuestion: {{question}}',
   input: (i: { question: string }) => ({ question: i.question }),
   tools: [searchKnowledge],
-  schema: z.object({ answer: z.string(), sources: z.array(z.string()) }),
+  schema: a.object({ answer: a.string(), sources: a.array(a.string()) }),
 });
 
 const result = await assistant.get('result', { question: 'How does X work?' }, { userId: 'u1' });
@@ -195,7 +196,7 @@ Every callback given to `ai.prompt` (`input`, `schema`, `config`, `reconfig`, `r
   import { models } from '@aeye/models';
   const ai = AI.with().providers({ openai }).create({ models });
   ```
-- **`@aeye/core`** supplies the building blocks `@aeye/ai` re-exports (`Request`, `Response`, `Chunk`, `Message`, `Usage`, `Executor`, `Streamer`, `ToolInput`, `PromptInput`, `AgentInput`, `Component*`). Strict-mode descriptor mechanics live in core; `@aeye/ai` only wires the `strict` flag into selection (`true` → required `toolsStrict`, numeric/omitted → optional preference). Custom format families are registered in core via `registerDescriptor`.
+- **`@aeye/core`** supplies the building blocks `@aeye/ai` re-exports (`Request`, `Response`, `Chunk`, `Message`, `Usage`, `Executor`, `Streamer`, `ToolInput`, `PromptInput`, `AgentInput`, `Component*`). Strict-mode descriptor mechanics live in core; `@aeye/ai` only wires the `strict` flag into selection (`true` → required `toolsStrict`, numeric/omitted → optional preference). Custom dialects are registered with `registerProfile` from `@aeye/schema` (re-exported by core).
 
 ### Hooks
 
@@ -227,11 +228,20 @@ const chatAI = ai.extend<{ chatId: string }>({ defaultContext: {} });
 - `ModelRegistry` — the registry class (`getModel`, `registerModel(s)`, `listModels`, `providedModels`, `searchModels`, `selectModel`, `getProvider`, `getProviderCapabilities`, `getStrictFormat`, `refresh`). Accessible as `ai.registry`.
 - `getProviderCapabilities(provider)` → `Set<ModelCapability>` inferred from provider methods.
 - `resolveStrictFormat(model)` → strict dialect family or `undefined`, from the model's data only (`schema`, then `strictFormat`); never from its provider name or id.
-- `supportedRequest(request, model)` → the request without the optional settings the model's `supportedParameters` doesn't list (used by `forModel` and by every provider on the wire); `applyModelOverride` / `mergeData` → the deep merge `modelOverrides` uses for `schema`, `providerOptions`, `pricing`, `metadata`.
+- `supportedRequest(request, model)` → `{ request, dropped }`: the request without the optional settings (`OPTIONAL_REQUEST_PARAMETERS`) the model's `supportedParameters` doesn't list, and the names dropped; a model with no known parameters gets the request unchanged (used by `forModel` and by every provider on the wire); `providerOptionsOf(model, provider)` → `ModelInfo.providerOptions[provider]`; `applyModelOverride` / `mergeData` → the deep merge `modelOverrides` uses for `schema`, `providerOptions`, `pricing`, `metadata`.
 - `clampReasoningEffort(effort, accepted?)` — the accepted reasoning effort nearest the one asked for (unchanged when `accepted` is unknown).
 - `isModelInfo(input)` — type guard distinguishing a full `ModelInfo` from a model reference.
 - `detectTier(name)`, `detectCapabilitiesFromModality(modality, id)`, `detectZDRFromModeration(isModerated)` — heuristics used as fallbacks during refresh.
 - `ai.stats()` → `LibraryStats` (model counts, cumulative requests, average cost/latency).
+- Cost estimation: `pricingStatus(model)` (`'paid' | 'free' | 'unknown'`), `DEFAULT_FALLBACK_ESTIMATE`, `CHAT_OUTPUT_ESTIMATE`, `DECISION_PROMPT_OVERHEAD`, `RERANK_DOCUMENTS_PER_SEARCH`, `estimateEmbeddingUsage(inputs)`; decision limits: `checkDecisionLimits`, `DecisionLimitError`.
+- Embedding helpers: `embeddingInputs`, `embeddingTexts`, `singleEmbeddingInput`, `isEmbeddingImage`, `embeddingImageURL`, `embeddingImageBase64`, `embeddingTaskPrefix`, `withEmbeddingTask`, `ImageEmbeddingError`.
+- `INPUT_CAPABILITIES` / `OUTPUT_CAPABILITIES` — the capability a message content type / output modality requires.
+
+## Cost & usage
+
+`response.usage.cost` is the provider's reported cost when it gives one, else `ai.calculateCost(model, usage)` from `ModelInfo.pricing` (per 1M tokens). `Usage.text.input` excludes cache reads and writes: the prompt is `input + cached + cacheWrite + cacheWriteLong`, each priced at its own rate (`pricing.text.cached` / `cacheWrite` / `cacheWriteLong`, falling back to `cacheWrite`, then `input`). Embeddings with neither tokens nor cost reported are priced from the estimated tokens.
+
+The estimate passed to `beforeRequest` (and used by budgets): chat counts messages, tool definitions and the response schema, is cache-aware per `cacheKey` (the part the last request with that key sent is a cache read; without a key the whole prompt is priced at the higher of input and cache-write), and assumes `CHAT_OUTPUT_ESTIMATE` (1024) output tokens or `maxTokens` when lower; decisions add `DECISION_PROMPT_OVERHEAD` (300) input tokens; rerank prices the query read with every document plus `perRequest` once per `RERANK_DOCUMENTS_PER_SEARCH` (100) documents. A $0 estimate on a model that isn't free is raised to `config.fallbackEstimate` (default $0.01) and reported once per model and kind with `console.warn`.
 
 ## Gotchas
 
@@ -243,5 +253,3 @@ const chatAI = ai.extend<{ chatId: string }>({ defaultContext: {} });
 - **Selection without registered models fails** — with no `models`/`modelSources`/provider `listModels`, only an explicit `metadata.model` will resolve. Call `models.refresh()` or pass `config.models` first.
 - **`strict: true` is a hard filter**; numeric or omitted `strict` is only a scoring preference. Without `@aeye/models` data (or an explicit `schema` / `strictFormat`), a model gets its provider's declared default rules and no `'toolsStrict'` capability.
 - **Builder generics carry no runtime data** — `AI.with<Ctx, Meta>()` only types the instance; actual defaults come from `.create(config)`.
-</content>
-</invoke>

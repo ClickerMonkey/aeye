@@ -20,10 +20,14 @@ It is built for what LLM schemas need and zod doesn't have:
 - **One rendering for everything** — the JSON sent, decoding, error paths, examples and values
   in instructions all come from the same rendering, so they can't disagree.
 
-> `private: true` for now: built and tested in the monorepo, not yet published. `@aeye/core` takes
-> `a` schemas (step 1, done; core re-exports `a`); `@aeye/gin`, `@aeye/query` and the harness follow.
+> Published on npm since 0.9.0. `@aeye/core` takes `a` schemas (core re-exports `a`), and
+> `@aeye/gin` and `@aeye/query` produce them.
 
 ## Install / import
+
+```bash
+npm install @aeye/schema
+```
 
 ```ts
 import { a, profileFor } from '@aeye/schema';
@@ -147,12 +151,14 @@ a call site.
 | `OPENAI_STRICT` | pairs | `null` | `{"0":…}` | `anyOf` | JSON text | yes | all; basic regex; 9 formats | root object; 5,000 props / 10 levels / 120k chars / 1,000 enum values per schema; 128 tools |
 | `OPENAI_FINETUNED_STRICT` | pairs | `null` | `{"0":…}` | `anyOf` | JSON text | yes | none, no formats | fine-tunes reject every constraint keyword |
 | `OPENAI_NON_STRICT` | open | omit | prefixItems | type array | `{}` | yes | all | best effort |
-| `ANTHROPIC_STRICT` | pairs | omit | `items: anyOf` | type array | JSON text | **no** (JSON text) | none but `minItems` 0/1; basic regex; 10 formats | 20 strict tools, 24 optional, 16 union-typed params **per request**; output always strict |
+| `ANTHROPIC_STRICT` | pairs | omit | `items: anyOf` | type array | JSON text | **no** (JSON text) | none but `minItems` 0/1; basic regex; 10 formats | 20 strict tools, 24 optional, 16 union-typed params and 54 properties **per request**; 34 properties per object (measured grammar ceilings); output always strict |
+| `ANTHROPIC_STRICT_OUTPUT` | as `ANTHROPIC_STRICT` | | | | | | | | structured output (`anthropic-strict-output`): at most 12 optional properties per object (measured) |
 | `ANTHROPIC_NON_STRICT` | open | omit | prefixItems | type array | `{}` | yes | all | tool input_schema root is an object |
 | `GOOGLE_STRICT` | open | omit | prefixItems | type array | `{}` | guarded | range, items; no length, no pattern; date/time formats | enum cap 40 (measured) |
 | `GOOGLE_NON_STRICT` | open | omit | prefixItems | type array | `{}` | guarded | all | enum cap 40 |
 | `GOOGLE_OPENAPI` | pairs | omit | `items: anyOf` | `nullable: true` | JSON text | no (no `$defs`) | all; basic regex | Gemini `responseSchema`; `propertyOrdering` |
 | `XAI_STRICT` | **open** | omit | prefixItems | type array | flat `anyOf` | no (JSON text) | all; basic regex; 8 formats | tools are always strict |
+| `XAI_NON_STRICT` | as `XAI_STRICT` | | | | | | | | the `xai` loose profile |
 | `OLLAMA` | open | omit | prefixItems | type array | `{}` | yes | all | llama.cpp grammar; never sent `strict` |
 | `LENIENT` / `PEOPLE` | open | omit | prefixItems | type array | `{}` | yes | all | the code shape; `PEOPLE` shows people-only fields |
 | `MINIMAL` | pairs | `null` | `{"0":…}` | type array | JSON text | no | none | test dialect: no combinators (tagged unions), no `$defs`, depth 6, enum cap 8 |
@@ -176,7 +182,7 @@ outputs, OpenRouter structured outputs + provider routing, Ollama structured out
 ### `profileFor(model)`
 
 ```ts
-profileFor(model: ModelLike, opts?: { speaks?: ReadonlySet<string> }): ModelProfile
+profileFor(model: ModelLike, opts?: { speaks?: ReadonlySet<string>; defaults?: ModelSchema; nonStrictOutput?: boolean }): ModelProfile
 // ModelProfile { tool: Profile; output: Profile; outputDelivery: 'structured' | 'prompt'; request(items) }
 ```
 
@@ -240,6 +246,9 @@ as it is. Everything comes from data on the model; nothing is matched on its id 
   `delivery` says, else as prompt text when the strict output is always compiled (Anthropic), the
   provider has no non-strict output (`opts.nonStrictOutput: false`, Bedrock) or the model has no `'json'`.
 - `speaks`: families the provider can send; anything else is `lenient`.
+- Lower level: `modelSchemaOf(model, defaults?)`, `rulesFor(model, opts)` / `resolveModelSchema(schema)`
+  (the base chain merged), `familyOf(model)`, `mergeModelSchema(base, over)`, `getSchemaBase(name)` /
+  `schemaBases()`.
 - `applySchemaRules(profile, dialect, requestLimits, loose?)` gives the derived profile (memoized by what was applied, in a fixed key order; a rule equal to the profile's own value is no change).
 
 Custom dialects: `registerProfile(profile)` (lookup by id with `getProfile`, by family with
@@ -550,6 +559,9 @@ of a dynamic step.
   limits (a deep grammar can render past OpenAI's 10 levels on its own).
 - A record sent as an object (or a JSON string of one) where pairs were asked for is repaired:
   its values are read in the code shape.
+- `$defs` keys keep to `[A-Za-z0-9_.-]` (`defKeysOf`): a qualified name such as `api/HttpHeader`
+  becomes the key `api_HttpHeader` (a collision gets `_2`, `_3`, …), never a `~1`-escaped JSON
+  Pointer, which OpenAI refuses. The keys are fixed per env, the same for every profile.
 
 ## Migrating from zod
 
@@ -574,4 +586,4 @@ Core's `Tool` and `Prompt` take `a` schemas. Most code moves one-for-one:
 | a custom `parse` hook | `a.codec` / `.refine` on the schema (the hook still works, deprecated) |
 | `toJSONSchema(strictify(s, d), d)` in a provider | `await prepareRequest(request, model, { speaks })`, then `sentTools` / `sentOutput` (core) |
 
-Things that read differently on purpose: the value a tool receives is the code shape on every model (no `null` for left-out optionals, records are records); errors are the model's JSON with markers, not zod issue lists; `ToolDefinition.parameters` is a `Bound` (`schema.bind()`). Until @aeye/gin and @aeye/query produce `a` (step 2), core also accepts their zod schemas through a temporary bridge — new code shouldn't rely on it.
+Things that read differently on purpose: the value a tool receives is the code shape on every model (no `null` for left-out optionals, records are records); errors are the model's JSON with markers, not zod issue lists; `ToolDefinition.parameters` is a `Bound` (`schema.bind()`). Core no longer accepts zod schemas.

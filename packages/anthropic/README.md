@@ -74,6 +74,7 @@ const ai = AI.with().providers({ anthropic }).create({
 | `retry`, `retryEvents` | Retries (below) and their events. |
 | `hooks` | `chat`, `countTokens`, `batch`: `beforeRequest(request, params, ctx, metadata)`, `afterRequest(...)`, `onError(...)`. |
 | `defaultModels` | `chat`, `imageAnalyze` (default `claude-sonnet-5-5`). |
+| `privacy` | Zero data retention: `requireZDR` (every call requires it), `zdrAccount` (the organization has Anthropic's ZDR agreement). See [Zero data retention](#zero-data-retention). |
 
 ## How requests map
 

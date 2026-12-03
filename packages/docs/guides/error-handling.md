@@ -107,7 +107,7 @@ Tool errors are sent back to the model as error messages:
 ```typescript
 const tool = ai.tool({
   name: 'riskyOp',
-  schema: z.object({ id: z.string() }),
+  schema: a.object({ id: a.string() }),
   call: async ({ id }) => {
     const item = await db.find(id);
     if (!item) throw new Error(`Not found: ${id}`);
@@ -130,7 +130,7 @@ import { ToolInterrupt } from '@aeye/core';
 
 const tool = ai.tool({
   name: 'deleteItem',
-  schema: z.object({ id: z.string() }),
+  schema: a.object({ id: a.string() }),
   call: async ({ id }, _refs, ctx) => {
     if (!ctx.confirmed) {
       throw new ToolInterrupt('Confirm deletion?');
@@ -149,7 +149,7 @@ import { PromptSuspend } from '@aeye/core';
 
 const tool = ai.tool({
   name: 'askUser',
-  schema: z.object({ question: z.string() }),
+  schema: a.object({ question: a.string() }),
   call: async ({ question }) => {
     throw new PromptSuspend(question);
   },

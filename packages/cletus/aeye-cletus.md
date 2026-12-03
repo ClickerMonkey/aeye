@@ -96,7 +96,8 @@ Tool/operation names in source are **snake_case** (`file_read`, `web_search`, `t
 ## Key `@aeye` dependencies
 
 - **`@aeye/ai`** — `AI.with(...).providers(...).create(...)`; the chat/image/embedding facade, model registry search, hooks, context building. (`src/ai.ts`)
-- **`@aeye/core`** — `Tool`/`Prompt`/`Agent` types, `Usage`/`accumulateUsage`, `Message`, `toJSONSchema`, `ToolInterrupt`, `resolveFn`. Used throughout tools and the orchestrator.
+- **`@aeye/core`** — `Tool`/`Prompt`/`Agent` types, `Usage`/`accumulateUsage`/`getTotalTokens`, `Message`, `planRequest`, `getReasoningText`, `ToolInterrupt`, `resolveFn`. Used throughout tools and the orchestrator.
+- **`@aeye/schema`** — `a`, the schema builder every tool's arguments are written with (dynamic bundles for the per-chat type catalog); `LENIENT` / `RenderedRequest` where Cletus renders schemas itself. Cletus's own config and chat files are still validated with zod (`src/schemas.ts`).
 - **`@aeye/models`** — the `models` catalog, `strictSupport` overrides, `replicateTransformers`.
 - **`@aeye/openai` / `@aeye/openrouter` / `@aeye/replicate` / `@aeye/aws`** — provider implementations, only instantiated when enabled in config. (Note: these are in `devDependencies` because the published bundle is self-contained via esbuild.)
 

@@ -65,7 +65,7 @@ sent.plan;         // the RenderedRequest: entries, degradations, dispatcher, �
 
 `prepareRequest(request, model, opts)` (`model` is `@aeye/ai`'s `ModelInfo`, or any `{ id, provider, strictFormat?, capabilities? }`):
 
-1. **Plans** with `profileFor(model, { speaks }).request([...tools, output])`. The profiles come from the model's capabilities (`strictFormat`, the provider, an OpenRouter `vendor/` id prefix; `'toolsStrict'`, `'structured'`, `'json'`); a family the provider doesn't `speak` gets lenient schemas. Each schema takes the first rendering that fits its own and the request's limits: as is → optionals as `null` → large enums widened → deep nesting as JSON text → not strict. Past the tool cap the least wanted tools go behind **one dispatcher tool**, `run_tool({ tool, args })`, which the prompt decodes back to the original tool. Every compromise is recorded (`plan.degradations`, each entry's `adjustments` and `reasons`); nothing throws.
+1. **Plans** with `profileFor(model, { speaks, defaults, nonStrictOutput }).request([...tools, output])`. The profile comes from the model's data: its schema rules (`ModelInfo.schema`, filled by `@aeye/models`), else `strictFormat`, else the provider's declared default rules (`defaults`), and its capabilities (`'toolsStrict'`, `'structured'`, `'json'`); a family the provider doesn't `speak` gets lenient schemas. Each schema takes the first rendering that fits its own and the request's limits: as is → optionals as `null` → large enums widened → deep nesting as JSON text → not strict. Past the tool cap the least wanted tools go behind **one dispatcher tool**, `run_tool({ tool, args })`, which the prompt decodes back to the original tool. Every compromise is recorded (`plan.degradations`, each entry's `adjustments` and `reasons`); nothing throws.
 2. **Pins** the plan on each `ToolDefinition.plan` and on the response format's `plan`, so the prompt decodes each answer through the exact rendering the model was shown.
 3. **Renders templates** that show schema values (`{{encode}}`, `{{schema}}`, an encoder in a function-form instruction) for this model (see below).
 4. **Delivers an output as prompt text** when the plan says so (`schemaDelivery: 'json' | 'prompt'`, a model without structured output, Claude with `strict: false`): the system prompt gets `The response must be JSON of this type:` with the TypeScript-like shape and the family's JSON instruction, and the response format becomes JSON mode or plain text.
@@ -74,7 +74,9 @@ Without a provider that plans (a test executor), the prompt plans lenient: the c
 
 | Function | What |
 |---|---|
-| `prepareRequest(request, model, { speaks?, dispatcherName? })` | The request as a provider sends it (above). Async (templates may run instruction functions). |
+| `prepareRequest(request, model, { speaks?, defaults?, nonStrictOutput?, dispatcherName? })` | The request as a provider sends it (above), with deferred values filled. Async (templates may run instruction functions). `defaults`: the schema rules for a model with none; `nonStrictOutput: false`: the API has no non-strict structured output, so a non-strict output goes as prompt text. |
+| `fillRequest(request, plan)` | Writes the deferred values in the messages and tool descriptions through the plan (part of `prepareRequest`). |
+| `deferRequest(request, known?)` | For a relaying provider: renders the request's templates deferred, so the planning provider writes them. |
 | `planRequest(request, model?, opts?)` | Just the plan, pinned (sync). Without a model: lenient. |
 | `requestPlan(request)` | The pinned plan, or a lenient one. |
 | `sentTools(request)` / `sentOutput(request)` | What to put on the wire. |
@@ -136,4 +138,4 @@ Core takes no zod (its `zod` dependency is gone). The step-1 bridge that walked 
 - Build schemas at module scope. Renderings are memoized per schema instance and profile; a schema rebuilt per call renders per call. Give a dynamic step a `key`.
 - `ToolDefinition.parameters` / `ResponseFormat.type` are `Bound`s (`schema.bind()`), not JSON.
 - A request is re-planned on every send (cheap: renderings are memoized), so a schema fallback (`non-strict`, `json`, `text`) takes effect on the retry.
-- Per-package `tsc` resolves sibling packages through their built `dist`; until the stack is rebuilt (step 3), type-check against sources.
+- Per-package `tsc` resolves sibling packages through their built `dist`, so rebuild a sibling (`npm run build`) after changing it.

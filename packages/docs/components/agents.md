@@ -22,19 +22,19 @@ See [AI Instance](/concepts/ai-instance) for `ai` setup.
 ## Creating an Agent
 
 ```typescript
-import z from 'zod';
+import { a } from '@aeye/core';
 
 const searchFiles = ai.tool({
   name: 'searchFiles',
   description: 'Search for files',
-  schema: z.object({ pattern: z.string() }),
+  schema: a.object({ pattern: a.string() }),
   call: async ({ pattern }) => ({ files: ['src/index.ts', 'src/app.ts'] }),
 });
 
 const readFile = ai.tool({
   name: 'readFile',
   description: 'Read file contents',
-  schema: z.object({ path: z.string() }),
+  schema: a.object({ path: a.string() }),
   call: async ({ path }) => ({ content: `// ${path} contents` }),
 });
 
@@ -43,9 +43,9 @@ const summarize = ai.prompt({
   description: 'Summarize code',
   content: 'Summarize this code:\n\n{{code}}',
   input: (input: { code: string }) => input,
-  schema: z.object({
-    summary: z.string(),
-    exports: z.array(z.string()),
+  schema: a.object({
+    summary: a.string(),
+    exports: a.array(a.string()),
   }),
 });
 

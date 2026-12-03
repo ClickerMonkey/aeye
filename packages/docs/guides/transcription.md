@@ -97,8 +97,7 @@ for await (const chunk of ai.transcribe.live.stream(
   { metadata: { model: 'gpt-live-transcribe' } },
 )) {
   if (chunk.delta) process.stdout.write(chunk.delta);   // text as it is heard
-  if (chunk.segment) console.log('
-', chunk.segment.text); // a finished stretch of speech
+  if (chunk.segment) console.log('\n', chunk.segment.text); // a finished stretch of speech
   if (chunk.text !== undefined) console.log('all:', chunk.text);
 }
 ```

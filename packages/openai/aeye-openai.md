@@ -25,10 +25,15 @@ import {
   ProviderRateLimitError,
   ProviderQuotaError,
   ContextWindowError,
+  // per-model options and live transcription
+  type OpenAIModelOptions,
+  OPENAI_MODEL_DEFAULTS,
+  OPENAI_SCHEMA_DEFAULTS,
+  type RealtimeConnect,
 } from '@aeye/openai';
 ```
 
-`@aeye/ai` and `@aeye/core` are peer/runtime dependencies (they ship as `dependencies`). The `openai` SDK (v7) and `zod` are also dependencies. Requires Node >= 22.
+`@aeye/ai` and `@aeye/core` are runtime dependencies (they ship as `dependencies`), as is the `openai` SDK (v7). Tool and output schemas are `a` schemas from `@aeye/schema` (a dependency of `@aeye/core`). Requires Node >= 22.
 
 ## Register with an `@aeye/ai` instance
 
@@ -84,13 +89,14 @@ const res = await executor(
 | `baseURL` | `string` | Custom/compatible endpoint |
 | `organization` | `string` | Org ID |
 | `project` | `string` | Project ID |
-| `store` | `boolean` | Allow OpenAI to store call contents. Defaults to `false` |
+| `store` | `boolean` | Allow OpenAI to store call contents. Defaults to `false`; a call that requires zero data retention is never stored |
+| `privacy` | `ProviderPrivacy` | `requireZDR` (every call requires zero data retention), `zdrAccount` (the org/project has OpenAI's ZDR arrangement; without it a ZDR call is refused with `ZDRError` before sending) |
 | `api` | `'auto' \| 'chat' \| 'responses'` | Which API chat uses. `auto` (default) picks Responses for Responses-only models (`providerOptions.openai.responsesOnly` on the model's data; a model without data is not Responses-only), `hostedTools`, a tool with `format`/`defer`/`async`, `reason.mode`/`summary`/`context`, or tools with a reasoning `effort` other than `none` |
 | `retry` | `RetryConfig` | Per-provider retry (maxRetries, initialDelay, retryableStatuses, etc.) |
 | `retryEvents` | `RetryEvents` | Retry lifecycle callbacks (e.g. `onRetry`) |
 | `hooks` | `OpenAIHooks` | Per-operation `beforeRequest` / `afterRequest` / `onError` |
 | `connectWebSocket` | `RealtimeConnect` | Opens the WebSocket of a live transcription session (`transcribeLive`); Node's built-in `WebSocket` by default |
-| `defaultModels` | object | Fallback model per capability: `chat`, `imageGenerate`, `imageEdit`, `imageAnalyze`, `transcription`, `speech`, `embedding`. Built-in defaults (the protected `defaults` property, overridable by subclasses): `gpt-image-2`, `gpt-5.4-mini` (image analysis), `gpt-transcribe`, `gpt-4o-mini-tts`, `text-embedding-3-small`; no chat default |
+| `defaultModels` | object | Fallback model per capability: `chat`, `imageGenerate`, `imageEdit`, `imageAnalyze`, `transcription`, `speech`, `embedding`, `decision`, `rerank`. Built-in defaults (the protected `defaults` property, overridable by subclasses): `gpt-image-2` (generate, edit), `gpt-5.4-mini` (image analysis), `gpt-transcribe`, `gpt-4o-mini-tts`, `text-embedding-3-small`, `gpt-6-luna` (decision); no chat or rerank default |
 
 Retry config can also be overridden per request via `request.extra.retry` / `request.extra.retryEvents`.
 
@@ -114,9 +120,11 @@ Retry config can also be overridden per request via `request.extra.retry` / `req
 | Transcription (+ stream) | `ai.transcribe` (incl. `diarized_json` + `knownSpeakers`) | `gpt-transcribe`, `gpt-4o-transcribe-diarize`, `whisper-1` |
 | Live transcription | `ai.transcribe.live` (Realtime API transcription session over WebSocket: 24 kHz PCM16 in, deltas out; `providerOptions.openai.liveTurns` says whether the server hears pauses or the client commits; `request.extra.session` adds session fields) | `gpt-live-transcribe`, `gpt-realtime-whisper`, `gpt-4o-transcribe`, `gpt-4o-mini-transcribe`, `whisper-1` |
 | Speech / TTS | `ai.speech` (any voice, incl. custom voice ids) | `gpt-4o-mini-tts`, `tts-1`, `tts-1-hd` |
-| Embeddings | `ai.embed` | `text-embedding-3-small` / `-large` |
+| Embeddings | `ai.embed` (`task: 'query' \| 'document'` applies the model's `embedding.prefixes`; OpenAI has no task type) | `text-embedding-3-small` / `-large` |
+| Decisions | `ai.decide` (`/v1/decisions`) | `gpt-6-luna` |
+| Batches | `ai.batch` (JSONL upload, 24h window) | Chat and Responses models |
 
-Other request fields passed through: `seed`, `verbosity`, `serviceTier`, `metadata` (Chat Completions sends it only when `store` is on), `moderate` (inline `omni-moderation-latest`), `cacheBreakpoint` on content. Responses carry `citations`, `images`, `audio`, `moderation`, `serviceTier`; `usage` counts cache writes, audio, reasoning, and hosted tool calls once each.
+Other request fields passed through: `seed`, `verbosity`, `serviceTier`, `metadata` (Chat Completions sends it only when `store` is on), `moderate` (inline `omni-moderation-latest`), `cacheBreakpoint` on content. Responses carry `citations`, `images`, `audio`, `moderation`, `serviceTier`; `usage` counts cache writes, audio, reasoning, and hosted tool calls once each; `usage.text.input` excludes cache reads (`cached`) and writes (`cacheWrite`), and 12-hour cache writes are `cacheWriteLong` (priced apart from 30-minute writes).
 
 Through Responses, reasoning comes back encrypted (`include: reasoning.encrypted_content`, unless `store` is on) as `openai-responses-v1` reasoning details and is replayed from the assistant message's `reasoning` on later turns — only when that reasoning's `provider` is this provider's `name` or unset, so reasoning from OpenRouter or Bedrock is never sent to OpenAI.
 
@@ -131,7 +139,7 @@ The provider only emits OpenAI-shaped strict schemas (`supportedStrictFamilies =
 Everything the provider decides per model is read from `ModelInfo`, never from the id:
 
 - `supportedParameters`: an optional setting the model doesn't list (`temperature`, `topP`, penalties, `logitBias`, `logProbabilities`, `seed`, `stop`, `reason`, `verbosity`, `serviceTier`) is never sent, also when the provider is called directly (`supportedRequest` from `@aeye/ai`);
-- `providerOptions.openai` (`OpenAIModelOptions`): `responsesOnly`. Without data: `OPENAI_MODEL_DEFAULTS` (`{ responsesOnly: false }`);
+- `providerOptions.openai` (`OpenAIModelOptions`, mostly measured live): `responsesOnly` / `chatOnly`, `reasoningOffOnly` (sampling settings sent only while the model doesn't reason), `defaultEffort`, `chatEfforts` / `responsesEfforts`, `responsesRefuses`, `chatToolsWhileReasoning` (false: tool requests that reason go to Responses), `parallelToolCalls`, `serviceTiers`, `toolSearch`, `customTools`, `cacheBreakpoints`, `reasoningModes` / `reasoningContexts` / `reasoningSummaries`, `dimensions` (embeddings), `transcriptionFormats` / `transcriptionChunking`, `liveTurns` (`'vad'` or `'client'`), `transparentBackground` / `inputFidelity` / `partialImages` (images). Without data: `OPENAI_MODEL_DEFAULTS` (`{ responsesOnly: false }`), and a setting left unknown is sent as asked;
 - `schema`: the schema rules (above);
 - `reasoningEfforts`: efforts are clamped to them.
 
@@ -153,14 +161,14 @@ await ai.chat.get({
   }],
 });
 
-// Tools
-import { z } from 'zod';
+// Tools (`a` schemas from @aeye/schema, bound for the call)
+import { a } from '@aeye/schema';
 await ai.chat.get({
   messages: [{ role: 'user', content: 'Weather in SF?' }],
   tools: [{
     name: 'get_weather',
     description: 'Get current weather',
-    parameters: z.object({ location: z.string() }),
+    parameters: a.object({ location: a.string() }).bind(),
   }],
   toolChoice: 'auto',
 });
@@ -182,7 +190,7 @@ await ai.embed.get({ texts: ['Hello world'] });
 - `augmentChatRequest` / `augmentChatMessage` / `augmentChatContent` / `augmentChatChunk` / `augmentChatResponse` — inject provider-specific params and parse extra response fields.
 - `chatHeaders(params)` — extra HTTP headers per Chat Completions request (none by default).
 - `send` / `finish` — run a custom operation through the provider's hooks and retries.
-- `augmentImageGenerateRequest`, `augmentImageEditRequest`, `augmentTranscriptionRequest`, `augmentSpeechRequest`, `augmentEmbeddingRequest`.
+- `augmentImageGenerateRequest`, `augmentImageEditRequest`, `augmentTranscriptionRequest`, `augmentSpeechRequest`, `augmentEmbeddingRequest`, `augmentEmbeddingResponse` (read an endpoint's extra embedding fields, e.g. a reported cost).
 - `supportedStrictFamilies` — widen accepted strict descriptor families.
 - `usesResponses(request, modelId, config, model?)` — decide when chat goes to the Responses API.
 - `defaults` — the built-in default model id per operation.
@@ -204,3 +212,4 @@ class AzureProvider extends OpenAIProvider {
 - Context-window overflow is not thrown on the chat path — the executor/streamer returns a `Response` with `finishReason: 'length'` instead.
 - Streaming chat always sends `stream_options.include_usage: true` so usage arrives in trailing chunks.
 - Retry types (`RetryConfig`, `RetryEvents`) are accepted structurally via `OpenAIConfig` but are not re-exported from the package entry point.
+- Zero data retention: with `privacy.zdrAccount`, a call that requires it (`metadata.zdr` or `privacy.requireZDR`) goes with `store: false` (reasoning carried encrypted), and file search, code interpreter, MCP tools and batches are refused; without it the call is refused with `ZDRError`.

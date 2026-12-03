@@ -3,7 +3,20 @@
 Releases before `0.6.0` are recorded in the git log (`chore(release): @aeye/query <version>`
 commits); this file starts here and is the place to look from now on.
 
-## Unreleased — the model-facing grammar is `@aeye/schema`
+## 0.10.2 – 0.12.0
+
+No changes to query: `@aeye/*` packages are versioned in lockstep, so these releases only
+move the version and the `@aeye/*` dependency ranges. (0.10.0 had no user-facing query changes
+either.)
+
+## 0.10.1
+
+- **`parseQueryRequest` reads only a STRING `query` as prose.** A structured def is parsed and
+  checked whatever the Type count: the threshold (`max`) picks the schema a model is SHOWN, and
+  a database past `max` tables used to have every stored or generated def refused as prose
+  (`query.needs-structuring`).
+
+## 0.9.0 — the model-facing grammar is `@aeye/schema`
 
 `buildSchemas`, `querySchema` and `buildQueryTool` produce `@aeye/schema` (`a`) instead of zod
 (step 2 of the `@aeye/schema` integration; see `packages/schema/DESIGN.md`).
@@ -33,7 +46,34 @@ commits); this file starts here and is the place to look from now on.
 - **Fixed**: `buildSchemas` no longer leaks — the process-global `sharedIdRegistry` kept ~2.3 MB
   per call (build + render); now 0–0.004 MB per call (`npm run bench:leak`).
 
-## 0.6.6
+## 0.7.0
+
+From this release every `@aeye/*` package shares one version, published from a `v*` tag with npm
+trusted publishing (the `repository` field is set for provenance). 0.8.0 / 0.8.1 had no query
+changes.
+
+- **SQLite and SQL Server dialects** (`SqliteDialect`, `SqlServerDialect`, registered as `sqlite`
+  / `sqlserver`), with dialect hooks for paging with or without an order (`limitOffset`), `ORDER
+  BY` terms (`orderTerm`), boolean constants (`trueSql` / `falseSql`) and param encoding
+  (`encodeParam`). See *Dialects* in `aeye-query.md`.
+- **DDL** — `TableSpec` (zod) is the one table shape; `dialect.ddl` (`PostgresDdl`, `SqliteDdl`,
+  `SqlServerDdl`) gives native types both ways, `createTable` and ordered `alterTable` steps
+  marked irreversible for drops and narrowing changes (SQLite rebuilds the table when it must).
+- **Tables as types** — `tableToGinType` / `ginTypeToTable` (a row as a gin `obj` and back) and
+  `tableToQueryType` (the query `TypeDef`, foreign keys as `relation` fields).
+- **Generated table fns** — `tableFns(table, tables, options?)`: CRUD, column helpers and derived
+  fields (relation aggregates, parent fields, normalized comparisons), each a checked `QueryDef`
+  with gin args and a signature; `tableFnQuery`, `tableSchemaHash`, `ratio` / `canCompare`,
+  `derivedFieldType`, `TableFnError`.
+- **A query as a fn** — `queryArgsType`, `queryArgProblems`, `withArgDefaults`, `signatureText`,
+  `fieldTypeToGin`: the args a model is shown, the check a call goes through, and its one-line
+  signature, from one place.
+
+## 0.6.6 – 0.6.7
+
+0.6.6 (2026-08-18) shipped A20, A21 and the first items under *Also*; text casing, A22, the
+registered refinements, their options and comparison grammar, registered operators and
+`compareValues` shipped in 0.6.7 (2026-11-05).
 
 Two asks about the same thing from two directions: **a declared type should decide which values
 are allowed**, and until now it only did so on the way OUT (schemas, descriptions, cost) rather

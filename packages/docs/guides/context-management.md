@@ -61,7 +61,7 @@ const standalone = ai.prompt({
   content: 'Translate: {{text}}',
   input: (input: { text: string }) => input,
   excludeMessages: true, // ignores ctx.messages
-  schema: z.object({ translation: z.string() }),
+  schema: a.object({ translation: a.string() }),
 });
 ```
 

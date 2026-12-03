@@ -31,7 +31,7 @@ const ai = AI.with()
 const auto = await ai.chat.get({
   messages: [{ role: 'user', content: 'Hello' }],
 });
-console.log(`Auto-selected: ${auto.model?.id}`);
+console.log('Auto-selected:', typeof auto.model === 'string' ? auto.model : auto.model.id);
 
 // Provider-specific — force a provider
 const fromOpenAI = await ai.chat.get(
@@ -55,7 +55,7 @@ const withVision = await ai.chat.get(
 
 // Manual fallback — try providers in order
 async function chatWithFallback(messages: any[]) {
-  const providers = ['openai', 'openrouter', 'aws'];
+  const providers = ['openai', 'openrouter', 'aws'] as const;
 
   for (const provider of providers) {
     try {

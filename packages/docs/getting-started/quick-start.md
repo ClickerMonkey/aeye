@@ -5,7 +5,7 @@ This guide walks you through your first @aeye application.
 ## Setup
 
 ```bash
-npm install @aeye/ai @aeye/core @aeye/openai openai zod
+npm install @aeye/ai @aeye/core @aeye/openai
 ```
 
 ## Basic Chat
@@ -47,13 +47,13 @@ for await (const chunk of ai.chat.stream({
 ## Using Tools
 
 ```typescript
-import z from 'zod';
+import { a } from '@aeye/core';
 
 const getWeather = ai.tool({
   name: 'getWeather',
   description: 'Get current weather for a city',
-  schema: z.object({
-    city: z.string().describe('City name'),
+  schema: a.object({
+    city: a.string().describe('City name'),
   }),
   call: async ({ city }) => {
     return { temperature: 72, condition: 'sunny', city };
@@ -78,17 +78,17 @@ for await (const event of weatherBot.run({ })) {
 ## Structured Output
 
 ```typescript
-import z from 'zod';
+import { a } from '@aeye/core';
 
 const analyzer = ai.prompt({
   name: 'analyzer',
   description: 'Analyzes sentiment',
   content: 'Analyze the sentiment of: {{text}}',
   input: (input: { text: string }) => ({ text: input.text }),
-  schema: z.object({
-    sentiment: z.enum(['positive', 'negative', 'neutral']),
-    confidence: z.number().min(0).max(1),
-    reasoning: z.string(),
+  schema: a.object({
+    sentiment: a.enum(['positive', 'negative', 'neutral']),
+    confidence: a.number().min(0).max(1),
+    reasoning: a.string(),
   }),
 });
 

@@ -14,11 +14,12 @@ npm install @aeye/google
 import { AI } from '@aeye/ai';
 import { GoogleProvider } from '@aeye/google';
 import { googleModels } from '@aeye/models';
+import { HarmBlockThreshold, HarmCategory } from '@google/genai';
 
 const google = new GoogleProvider({
   apiKey: process.env.GEMINI_API_KEY,   // or GOOGLE_API_KEY, read when left out
   modelInfo: googleModels,              // what the provider reads per model; merged into listModels
-  safetySettings: [{ category: 'HARM_CATEGORY_HARASSMENT', threshold: 'BLOCK_ONLY_HIGH' }],
+  safetySettings: [{ category: HarmCategory.HARM_CATEGORY_HARASSMENT, threshold: HarmBlockThreshold.BLOCK_ONLY_HIGH }],
   retry: { maxRetries: 3 },
 });
 
@@ -62,7 +63,7 @@ Schemas are rendered by `@aeye/schema`'s Google profiles for the model: function
 
 ```typescript
 // Image generation with a Gemini image model
-const images = await ai.image.generate({ prompt: 'A lighthouse at dusk', size: '1920x1080' }, { metadata: { model: 'gemini-nano-banana-2.1' } });
+const images = await ai.image.generate.get({ prompt: 'A lighthouse at dusk', size: '1920x1080' }, { metadata: { model: 'gemini-nano-banana-2.1' } });
 
 // Speech (WAV or PCM)
 const speech = await ai.speech.get({ text: 'Hello!', voice: 'Kore', instructions: 'cheerful' }, { metadata: { model: 'gemini-3.8-flash-tts' } });
@@ -70,8 +71,8 @@ const speech = await ai.speech.get({ text: 'Hello!', voice: 'Kore', instructions
 // Transcription with diarization
 const transcript = await ai.transcribe.get({ audio, responseFormat: 'diarized_json' }, { metadata: { model: 'gemini-3.5-transcribe' } });
 
-// Embeddings: text and images in one space
-const vectors = await ai.embed.get({ inputs: ['a red square', { image: png }], dimensions: 768 }, { metadata: { model: 'gemini-embedding-2' } });
+// Embeddings: text and images in one space; `task` picks the task type or prefix
+const vectors = await ai.embed.get({ inputs: ['a red square', { image: png }], dimensions: 768, task: 'document' }, { metadata: { model: 'gemini-embedding-2' } });
 ```
 
 ## Caching and token counting
@@ -81,3 +82,7 @@ Gemini caches repeated prompt prefixes implicitly. With `explicitCaching: true` 
 ## Parameters per model
 
 Each model's `supportedParameters` (from `@aeye/models`) says what it takes, and neither the ai layer nor the provider sends the rest; what only Google reads (thinking style and levels, explicit caching, image sizes, voices, the Gemini 3 request features) is the model's `providerOptions.google`. Nothing is decided from the model id: the data lives in `@aeye/models` (`scraped/google.json` merged with `overrides/google.ts`), and a model without data gets the conservative `defaultGoogleModel`. Override a model's data per model with `modelOverrides` (`{ providerOptions: { google: { … } } }`). Gemini 3.5 Flash-Lite, 3.6 Flash and later, and Gemini 4 ignore `temperature`, `topP` and `topK`; Gemini 3 models refuse presence and frequency penalties. See the provider's measured support matrix in `packages/google/docs/measured/`.
+
+## Zero data retention
+
+The Gemini API offers no zero data retention (it logs prompts for abuse monitoring), so a call that requires it (`metadata.zdr`, `privacy.requireZDR`) is refused with `ZDRError`. On Vertex AI it is the project's setup (data caching off, an abuse-logging exception): say so with `privacy: { zdrAccount: true }`; grounding, explicit caching and Files API uploads are then refused.

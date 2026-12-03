@@ -52,6 +52,7 @@ interface AIBaseMetadata<TProviders> {
   weights?: ModelSelectionWeights;
   weightProfile?: string;
   tier?: ModelTier;
+  zdr?: boolean;           // require zero data retention (see the Zero Data Retention guide)
 }
 ```
 
@@ -120,10 +121,11 @@ Per-model overrides for the APIs. Besides `chat`, `imageGenerate`, `imageEdit`, 
 type ModelCapability =
   | 'chat' | 'tools' | 'vision' | 'files' | 'videoInput' | 'hearing'
   | 'json' | 'structured' | 'streaming' | 'reasoning'
-  | 'image' | 'audio' | 'embedding'
+  | 'image' | 'audio' | 'embedding' | 'imageEmbedding' | 'crossModalEmbedding'
   | 'rerank'      // orders documents by relevance to a query
   | 'decision'    // typed answers (probabilities, choices, scores) about an input
-  | 'zdr' | 'toolsStrict';
+  | 'zdr'         // can be called with zero data retention (ModelInfo.privacy)
+  | 'toolsStrict';
 ```
 
 `ai.rerank` requires `rerank` and `ai.decide` requires `decision`.

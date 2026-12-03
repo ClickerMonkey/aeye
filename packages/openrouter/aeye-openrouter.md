@@ -27,8 +27,15 @@ import {
   type OpenRouterSourceConfig,
   fetchModels,
   fetchZDRModels,
+  fetchZDREndpoints,
   fetchEndpointMetrics,
   convertOpenRouterModel,
+  // privacy, cost and model-data helpers
+  zdrIndex,
+  openRouterPrivacy,
+  openRouterCost,
+  describedDimensions,
+  OPENROUTER_SCHEMA_DEFAULTS,
 } from '@aeye/openrouter';
 ```
 
@@ -67,7 +74,7 @@ await ai.chat.get(
 
 ## Configuration (`OpenRouterConfig`)
 
-`OpenRouterConfig extends Omit<OpenAIConfig, 'api'>`, so the OpenAI fields apply (`apiKey`, `baseURL`, `organization`, `project`, `store`, `retry`, `retryEvents`, `hooks`, `defaultModels`) except `api`: requests always go through Chat Completions. It adds `defaultParams`:
+`OpenRouterConfig extends Omit<OpenAIConfig, 'api'>`, so the OpenAI fields apply (`apiKey`, `baseURL`, `organization`, `project`, `store`, `privacy`, `retry`, `retryEvents`, `hooks`, `defaultModels`) except `api`: requests always go through Chat Completions. It adds `defaultParams`:
 
 ```typescript
 const openrouter = new OpenRouterProvider({
@@ -149,7 +156,7 @@ const ai = AI.with()
 await ai.models.refresh();
 ```
 
-`fetchModels(apiKey?)`, `fetchZDRModels(apiKey?)`, and `fetchEndpointMetrics(modelId, apiKey?)` (best median latency in ms, throughput in tokens/s, and uptime across a model's providers) are exported for direct use.
+`fetchModels(apiKey?)`, `fetchZDREndpoints(apiKey?)` (`/endpoints/zdr`), `fetchZDRModels(apiKey?)`, and `fetchEndpointMetrics(modelId, apiKey?)` (best median latency in ms, throughput in tokens/s, and uptime across a model's providers) are exported for direct use.
 
 ## Supported capabilities
 
@@ -168,7 +175,7 @@ const response = await ai.chat.get({ messages });
 console.log(response.usage?.cost); // real cost reported by OpenRouter, including the upstream bill for BYOK requests
 ```
 
-(Available on both non-streaming responses and streamed usage chunks.)
+(Available on both non-streaming responses and streamed usage chunks.) `openRouterCost(usage)` adds `cost_details.upstream_inference_cost` to OpenRouter's fee under BYOK; chat, embeddings, rerank and decisions all report that full cost (embeddings no longer price tokens themselves when OpenRouter reports a cost).
 
 ## Gotchas
 
@@ -176,4 +183,5 @@ console.log(response.usage?.cost); // real cost reported by OpenRouter, includin
 - Model ids are `provider/model` slugs (e.g. `anthropic/claude-sonnet-4.5`), not raw OpenAI ids.
 - Strict/structured output behavior is inherited from `OpenAIProvider` (best-effort, silent fallback to the family's non-strict descriptor), but the accepted dialects are widened here: `supportedStrictFamilies = {'openai', 'anthropic', 'google', 'xai'}`, because the upstream that serves the request reads its own family's dialect. Which dialect a model reads is its data (`ModelInfo.schema`, set for each upstream family by `@aeye/models`' `overrides/openrouter.ts`), never the `family/…` prefix of its id; a model without data is planned with `OPENROUTER_SCHEMA_DEFAULTS` (`{ base: 'lenient' }`). Register `openrouterModels` from `@aeye/models` to get the strict dialects. Optional settings a model's `supportedParameters` don't list are never sent. This applies to **tool** schemas as well as `response_format`; before 0.4.x the inherited `{'openai'}` quietly forced every non-OpenAI model's tools through LENIENT.
 - Assistant reasoning rides on its own assistant message (with that turn's text and tool calls), once even when the message is split into parts; it is not split into a separate message.
-- ZDR (`zdr: true` / `dataCollection: 'deny'`) only constrains upstreams that honor it; combine with `only`/`ignore` for strict guarantees.
+- Zero data retention: a call that requires it (`metadata.zdr`, `privacy.requireZDR`, or `defaultParams.providers.zdr`) goes with `provider: { zdr: true, data_collection: 'deny' }` on every request kind; selection skips models no ZDR endpoint serves (`ModelInfo.privacy`, from `/endpoints/zdr`), a named one is refused with `ZDRError`, and server tools, the file-parser plugin, transcription and batches are refused. `defaultParams.providers` goes on decisions, rerank, embeddings and speech too, not just chat.
+- Embedding `task` (`'query' | 'document'`) is applied as the model's prefixes (`ModelInfo.embedding.prefixes`), as in `OpenAIProvider`; `describedDimensions(description)` reads an embedding model's size from its OpenRouter description.

@@ -21,7 +21,7 @@ See [AI Instance](/concepts/ai-instance) for detailed configuration.
 | `chat` | `ChatAPI` | Chat completions API |
 | `image` | `ImageAPI` | Image APIs (generate, edit, analyze) |
 | `speech` | `SpeechAPI` | Text-to-speech API |
-| `transcribe` | `TranscribeAPI` | Speech-to-text API |
+| `transcribe` | `TranscribeAPI` | Speech-to-text API (`get`, `stream`, and `live` for audio streamed in) |
 | `embed` | `EmbedAPI` | Embeddings API |
 | `rerank` | `RerankAPI` | Document reranking API |
 | `decide` | `DecideAPI` | Decisions API (probabilities, choices, scores) |
@@ -71,7 +71,7 @@ Create an AI-bound tool:
 const myTool = ai.tool({
   name: 'myTool',
   description: '...',
-  schema: z.object({ /* ... */ }),
+  schema: a.object({ /* ... */ }),
   call: async (input) => { /* ... */ },
 });
 ```

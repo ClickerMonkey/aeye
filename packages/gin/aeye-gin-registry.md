@@ -271,7 +271,7 @@ format (the model's JSON with markers, "did you mean").
 
 ```ts
 import { a } from '@aeye/schema';
-import { buildSchemas, GinGrammar } from '@aeye/gin';
+import { buildSchemas, GinGrammar, type Registry } from '@aeye/gin';
 
 buildSchemas(r).Expr;                       // Bound<GinShapes.ExprDef>: render(profile), parse(answer)
 buildSchemas(r, { newStrict: true }).Type;  // Bound<GinShapes.TypeDef>

@@ -95,7 +95,7 @@ const openrouter = new OpenRouterProvider({
 Enable ZDR for privacy-sensitive workloads. Every request kind (chat, images, embeddings, speech, rerank, decisions)
 is then routed to ZDR endpoints only (`provider.zdr: true`, `data_collection: 'deny'`), selection skips models no ZDR
 endpoint serves (`ModelInfo.privacy`), and server tools, the file-parser plugin, transcription and batches are refused.
-`metadata: { zdr: true }` asks for it per call. Every OpenRouter routing option in `defaultParams.providers` goes on
+`metadata: { zdr: true }` asks for it per call, and `privacy: { requireZDR: true }` on the provider (or `defaultParams.providers.zdr`) for every call. Every OpenRouter routing option in `defaultParams.providers` goes on
 every request kind too.
 
 ```typescript
@@ -148,10 +148,11 @@ const openrouter = new OpenRouterProvider({
 - Images generate and edit through chat with the image modality (default `google/gemini-3.1-flash-image`); `size` becomes an aspect ratio, and edit `image` + `references` are sent as input images. No image streaming.
 - Embeddings (default `openai/text-embedding-3-small`), speech, and transcription (default `openai/gpt-transcribe`) use OpenRouter's OpenAI-compatible endpoints. Speech has no default model. No transcription streaming.
 - Image analysis defaults to `openai/gpt-5.4-mini`.
+- An embeddings request's `task` (`'query' | 'document'`) is applied as the model's prefixes (`ModelInfo.embedding.prefixes`, e.g. E5 or Qwen3 models), and the cost OpenRouter reports is used as `usage.cost`.
 
 ### Reranking
 
-`ai.rerank` calls OpenRouter's `/rerank` endpoint, which serves Cohere, Voyage, Qwen, and NVIDIA Nemotron rerankers (default `cohere/rerank-v3.5`). The cost OpenRouter reports comes back as `usage.cost`. See [Reranking](/guides/rerank).
+`ai.rerank` calls OpenRouter's `/rerank` endpoint, which serves Cohere, Voyage, Qwen, and NVIDIA Nemotron rerankers (default `cohere/rerank-v3.5`). OpenRouter's full cost comes back as `usage.cost` (with BYOK, its fee plus the upstream bill), as for chat and embeddings. See [Reranking](/guides/rerank).
 
 ```typescript
 const { results } = await ai.rerank.get({ query: 'refund policy', documents, topN: 3 });
@@ -159,7 +160,7 @@ const { results } = await ai.rerank.get({ query: 'refund policy', documents, top
 
 ### Decisions
 
-`ai.decide` calls OpenRouter's alpha decisions endpoint (outside the versioned API). It serves System One models such as `typesafe/jev-1.14` (the default) and `jaredpalmer/kev-4b`, plus `openai/gpt-6-luna-decisions`, `liquid/d1`, the Perplexity deciders, and others. A conversation `input` is sent as chat messages, and the cost OpenRouter reports comes back as `usage.cost`. See [Decisions](/guides/decisions).
+`ai.decide` calls OpenRouter's alpha decisions endpoint (outside the versioned API). It serves System One models such as `typesafe/jev-1.14` (the default) and `jaredpalmer/kev-4b`, plus `openai/gpt-6-luna-decisions`, `liquid/d1`, the Perplexity deciders, and others. A conversation `input` is sent as chat messages, and OpenRouter's full cost (with BYOK, its fee plus the upstream bill) comes back as `usage.cost`. See [Decisions](/guides/decisions).
 
 ### Batches
 

@@ -10,6 +10,7 @@ import { OpenAIProvider } from '@aeye/openai';
 import { OpenRouterProvider } from '@aeye/openrouter';
 import { ReplicateProvider } from '@aeye/replicate';
 import { AWSBedrockProvider } from '@aeye/aws';
+// Also: AnthropicProvider from '@aeye/anthropic', GoogleProvider from '@aeye/google', OllamaProvider from '@aeye/ollama'
 
 const openai = new OpenAIProvider({
   apiKey: process.env.OPENAI_API_KEY!,

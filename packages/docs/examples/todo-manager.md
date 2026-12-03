@@ -5,7 +5,7 @@ A natural-language todo manager using typed context, multiple tools, and a promp
 ```typescript
 import { AI } from '@aeye/ai';
 import { OpenAIProvider } from '@aeye/openai';
-import z from 'zod';
+import { a } from '@aeye/core';
 
 interface AppContext {
   userId: string;
@@ -18,8 +18,8 @@ const ai = AI.with<AppContext>().providers({ openai }).create();
 const addTodo = ai.tool({
   name: 'addTodo',
   description: 'Add a new to-do item',
-  schema: z.object({
-    name: z.string().describe('The to-do item description'),
+  schema: a.object({
+    name: a.string().describe('The to-do item description'),
   }),
   call: async ({ name }, _refs, ctx) => {
     const id = crypto.randomUUID();
@@ -31,7 +31,7 @@ const addTodo = ai.tool({
 const listTodos = ai.tool({
   name: 'listTodos',
   description: 'List all to-do items',
-  schema: z.object({}),
+  schema: a.object({}),
   call: async (_input, _refs, ctx) => {
     return { todos: Array.from(ctx.db.todos.values()) };
   },
@@ -40,8 +40,8 @@ const listTodos = ai.tool({
 const markDone = ai.tool({
   name: 'markDone',
   description: 'Mark a to-do item as complete',
-  schema: z.object({
-    id: z.string().describe('The to-do item ID'),
+  schema: a.object({
+    id: a.string().describe('The to-do item ID'),
   }),
   call: async ({ id }, _refs, ctx) => {
     const todo = ctx.db.todos.get(id);

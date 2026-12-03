@@ -2,7 +2,7 @@ import { defineConfig } from 'vitepress'
 
 export default defineConfig({
   title: '@aeye',
-  description: 'Multi-provider AI library for TypeScript with intelligent model selection, type-safe context management, and comprehensive provider support for OpenAI, Anthropic, OpenRouter, Replicate, and AWS Bedrock.',
+  description: 'Multi-provider AI library for TypeScript with intelligent model selection, type-safe context management, and comprehensive provider support for OpenAI, Anthropic, Google Gemini, OpenRouter, Ollama, Replicate, and AWS Bedrock.',
   base: '/aeye/',
   lang: 'en-US',
   sitemap: {
@@ -72,6 +72,7 @@ export default defineConfig({
             { text: 'Chat Completions', link: '/guides/chat' },
             { text: 'Streaming', link: '/guides/streaming' },
             { text: 'Tool Calling', link: '/guides/tool-calling' },
+            { text: 'Schemas (@aeye/schema)', link: '/guides/schemas' },
             { text: 'Structured Output', link: '/guides/structured-output' },
             { text: 'Strict Mode', link: '/guides/strict-mode' },
             { text: 'Image Generation', link: '/guides/image-generation' },
@@ -85,6 +86,7 @@ export default defineConfig({
             { text: 'Reasoning Models', link: '/guides/reasoning' },
             { text: 'Model Selection', link: '/guides/model-selection' },
             { text: 'Budget & Cost Control', link: '/guides/budget' },
+            { text: 'Zero Data Retention', link: '/guides/zero-data-retention' },
             { text: 'Context Management', link: '/guides/context-management' },
             { text: 'Error Handling', link: '/guides/error-handling' },
             { text: 'Custom Providers', link: '/guides/custom-providers' },

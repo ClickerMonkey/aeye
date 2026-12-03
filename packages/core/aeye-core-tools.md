@@ -21,8 +21,8 @@ class Tool<TContext = {}, TMetadata = {}, TName extends string = string,
 | `description` | `string` | Shown to the model. |
 | `descriptionFn?` | `Fn<string, [ctx]>` | Refine description from context. |
 | `instructions?` | `string` | Handlebars usage instructions. Optional: a tool without them is still offered (from its description and schema) and adds nothing to the prompt's tools section. |
-| `instructionsFn?` | `Fn<string, [ctx]>` | Context-derived instructions. |
-| `input?` | `Fn<Record<string,any>, [ctx]>` | Variables for the instructions template. |
+| `instructionsFn?` | `Fn<string, [ctx, encode]>` | Context-derived instructions; `encode(value)` writes the tool's arguments the way the model writes them. |
+| `input?` | `Fn<Record<string,any>, [ctx, encode]>` | Variables for the instructions template. |
 | `schema` | `a` schema or bundle (`Bindable<TParams, [ctx]>`) | **Required.** One static schema; a bundle's dynamic step takes the ctx (cached by its `key`). `TParams` is inferred. Use `applicable` for "not here". |
 | `errorFormat?` | `ErrorFormatInput` | How bad arguments are told to the model (`'summary' \| 'list' \| 'markers' \| 'full'` or options). Wins over `ctx.errorFormat`. |
 | `strict?` | `boolean \| number` | Strict-mode policy, default `1`. See [schema doc](./aeye-core-schema.md). |
@@ -30,6 +30,9 @@ class Tool<TContext = {}, TMetadata = {}, TName extends string = string,
 | `call` | `(input: TParams, refs: TRefs, ctx) => TOutput` | **Required.** Implementation (sync or async). |
 | `validate?` | `(input, ctx) => void \| Promise<void>` | Runs after decoding; throw to re-prompt. |
 | `maxArgsLength?` | `number` | Reject raw args string over N chars before `JSON.parse` (guards against providers that corrupt large tool args). |
+| `format?` | `ToolTextFormat` | Take free text (`{ type: 'text' }`) or grammar-constrained text (`{ type: 'grammar', syntax: 'lark' \| 'regex', definition }`) as `input` instead of JSON; use `TEXT_TOOL_SCHEMA` as the schema. |
+| `defer?` | `boolean` | Load the tool only when the model searches for it (OpenAI tool search). |
+| `async?` | `boolean` | The model keeps working while the tool runs; its result can arrive on a later turn (OpenAI Responses). |
 | `applicable?` | `(ctx) => boolean \| Promise<boolean>` | Availability check. |
 | `metadata?` / `metadataFn?` | `TMetadata` / fn | Execution metadata. |
 | `parallelClaims?` | `Fn<ToolClaims \| undefined, [input, ctx]>` | What a call operates on (e.g. `` (i) => [`file:${i.path}`] ``), from the decoded input and the call's ctx (with `toolCallId`). Under `parallel`/`immediate`, a call whose claims conflict with an earlier call in the batch waits for it, then runs; others stay concurrent. Exact string equality; `'*'` (`ALL_CLAIMS`) runs alone; none ⇒ conflicts only with `'*'`. A throw fails that call (`ToolExecutionError`). The rule is exported as `claimsConflict` / `claimWaits` (`claims.ts`). |
@@ -38,8 +41,11 @@ class Tool<TContext = {}, TMetadata = {}, TName extends string = string,
 
 ```typescript
 run(input?: TParams, ctx?: Context): TOutput                 // call directly
-compile(ctx): Promise<readonly [string, ToolDefinition] | undefined>  // build AI tool def
-parse(ctx, args, schema?, descriptor?, onRepairAttempt?): Promise<...> // validate raw JSON args
+compile(ctx): Promise<readonly [string, ToolDefinition] | undefined>  // [instructions, tool def] (does not check applicable)
+definition(ctx): Promise<ToolDefinition>                     // the request's tool def (parameters = bound schema)
+parse(ctx, args, plan?, onRepairAttempt?, { name?, errorFormat? }?): Promise<TParams> // decode raw JSON args
+instructionsFor(ctx, plan): Promise<string>                  // instructions rendered for a plan
+encoder(ctx, plan?): Promise<Encoder<TParams>>               // value-only encoder
 applicable(ctx?): Promise<boolean>
 metadata(input?, ctx?): TMetadata | Promise<TMetadata>
 claims(input, ctx): Promise<ToolClaims>                      // resolve parallelClaims ([] when none)
@@ -53,7 +59,7 @@ A tool with `format` (free text, optionally grammar-constrained) takes `TEXT_TOO
 ### Basic tool
 
 ```typescript
-import { Tool } from '@aeye/core';
+import { a, Tool } from '@aeye/core';
 
 const getWeather = new Tool({
   name: 'getWeather',
@@ -70,7 +76,7 @@ const getWeather = new Tool({
 });
 
 // Direct invocation (no model needed):
-const w = await getWeather.run({ location: 'Paris' }, {});
+const w = await getWeather.run({ location: 'Paris', units: 'celsius' }, {});
 ```
 
 ### Context-aware schema & applicability
@@ -177,6 +183,6 @@ const out = await researchAgent.run({ topic: 'Quantum Computing' }, { execute, m
 
 - Pass `refs` `as const` to keep the tuple's element types (so destructuring is correctly typed).
 - An Agent does **no** AI on its own — any model calls come from the prompts/tools it invokes, which need `execute`/`stream` on the forwarded `ctx`.
-- Tool `schema` returning `undefined` (or `applicable` false) excludes the tool from `compile()` output, so the model never sees it for that context.
+- `applicable` returning false keeps the tool out of the prompt's request, so the model never sees it for that context. (`schema` is never a function; a context-dependent shape is a bundle with a `.dynamic()` step.)
 - `call` can be sync or async; `TOutput` flows through `Resolved<>` where the framework awaits it (e.g. tool results in prompt events).
 - A tool's return value is what the model sees by default (strings verbatim, otherwise `JSON.stringify`-d). To transform per-prompt what a tool result looks like to the model without changing the tool, use the prompt's [`onToolResult`](./aeye-core-prompts.md#tool-result-transformer) transformer (model-facing only; the raw result stays on `get('tools')`/`streamTools`).

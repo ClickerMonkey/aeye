@@ -3,7 +3,8 @@
 A static catalog of `ModelInfo` for the `@aeye` stack: OpenAI, OpenRouter, Replicate, AWS Bedrock,
 Anthropic and Google Gemini models with their prices, limits, capabilities, the parameters each
 takes, their JSON Schema rules (`schema`) and what their provider needs to know about them
-(`providerOptions`). Providers read only this data, so nothing about a model is decided by
+(`providerOptions`), whether a call can keep no data (`privacy`, zero data retention) and, for
+embedding models, their vector sizes and task prefixes (`embedding`). Providers read only this data, so nothing about a model is decided by
 matching its id at request time.
 
 ```ts
@@ -85,4 +86,8 @@ committed results, so it costs nothing.
 | `models:merge` | Regenerate `src/models/*.ts` from `scraped/` + `overrides/`, print the diff |
 | `models:check` | Exit 1 when `src/models` is out of date |
 | `models:measured -- <provider>` | Write a live matrix's results into `overrides/<provider>.ts`, then merge |
+| `models:privacy` | Refresh only OpenRouter's zero-data-retention data (`privacy`, the `zdr` capability) in `scraped/openrouter.json` from `/endpoints/zdr`; run `models:merge` after |
 | `scrape:<provider>` | One scraper (writes `scraped/<provider>.json`; run `models:merge` after) |
+
+`models:refresh`, `models:merge`, `models:measured` and `models:privacy` also run from the repo
+root (`npm run models:refresh -- --sources=anthropic`).

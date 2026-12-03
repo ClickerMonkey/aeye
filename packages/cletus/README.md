@@ -214,6 +214,8 @@ cletus
 ### Command Line Arguments
 
 - `--profile=NAME` or `--profile NAME` - Use a specific configuration profile
+- `--browser` - Start the browser UI server instead of the terminal UI
+- `--port=N` or `--port N` - Port for browser mode (default `3000`)
 
 ### Creating a Chat
 
@@ -440,7 +442,7 @@ packages/cletus/
 │   ├── config.ts        # Configuration handling
 │   ├── data.ts          # Data storage
 │   ├── knowledge.ts     # Knowledge base
-│   ├── schemas.ts       # Zod schemas
+│   ├── schemas.ts       # Zod schemas (config, chats, operation kinds)
 │   └── index.tsx        # Entry point
 ├── docs/                # Additional documentation
 ├── dist/                # Built files
@@ -469,8 +471,8 @@ const myNewTool = ai.tool({
   name: 'my_new_tool',
   description: 'Does something useful',
   instructions: `Use this to...`,
-  schema: z.object({
-    input: z.string().describe('The input'),
+  schema: a.object({                       // import { a } from '@aeye/schema'
+    input: a.string().describe('The input'),
   }),
   call: async (input, _, ctx) => 
     ctx.ops.handle({ type: 'my_new_tool', input }, ctx),
@@ -525,6 +527,7 @@ GPL-3.0 © ClickerMonkey
 - [@aeye/ai](../ai) - Core AI library
 - [@aeye/core](../core) - Shared utilities and types
 - [@aeye/models](../models) - Model registry and definitions
+- [@aeye/schema](../schema) - Schema builder for tool arguments
 - [@aeye/openai](../openai) - OpenAI provider
 - [@aeye/openrouter](../openrouter) - OpenRouter provider
 - [@aeye/replicate](../replicate) - Replicate provider

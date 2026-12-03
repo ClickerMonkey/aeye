@@ -91,7 +91,7 @@ const getWeather = new Tool({
     const response = await fetch(
       `https://api.weather.com/v1/${encodeURIComponent(input.location)}`
     );
-    const data = await response.json();
+    const data = await response.json() as { temp: number; condition: string; humidity: number };
     return {
       temperature: data.temp,
       condition: data.condition,
@@ -151,10 +151,10 @@ for await (const chunk of summarizer.get(
   process.stdout.write(chunk);
 }
 
-// Stream all events (including tool calls)
-for await (const event of summarizer.get(
+// Stream all events (including tool calls, for a prompt with tools)
+for await (const event of travelAdvisor.get(
   'stream',
-  { text: 'Long text...' },
+  { destination: 'Paris' },
   { stream: yourAIStreamer, messages: [] }
 )) {
   if (event.type === 'textPartial') {
@@ -280,6 +280,8 @@ Under `parallel` and `immediate`, a tool's `parallelClaims` (a list, or `(input,
 Tool schemas and applicability can depend on the current context:
 
 ```typescript
+import { a, Tool, type Context } from '@aeye/core';
+
 interface MyContext {
   userRole: 'admin' | 'viewer';
   isAuthenticated: boolean;
@@ -454,17 +456,23 @@ const answer = new Prompt({
 | `streaming` | Real-time response streaming |
 | `image` | Image generation |
 | `vision` | Image understanding |
-| `audio` | Text-to-speech |
-| `hearing` | Speech-to-text |
+| `files` | File (document) input |
+| `videoInput` | Video input |
+| `audio` | Audio output (text-to-speech, or a chat model that speaks) |
+| `hearing` | Audio input (speech-to-text, or a chat model that listens) |
 | `embedding` | Text embeddings |
+| `imageEmbedding` | Image embeddings |
+| `crossModalEmbedding` | Text and image embeddings in one vector space |
 | `rerank` | Ordering documents by relevance |
 | `decision` | Typed answers (probabilities, choices, scores) from decision models |
 | `tools` | Function/tool calling |
 | `json` | JSON output mode |
 | `structured` | Structured outputs with schemas |
-| `toolsStrict` | Strict-mode tool input schemas (auto-derived; see [Strict Mode](#strict-mode)) |
+| `toolsStrict` | Strict-mode tool input schemas (auto-derived; see [Schemas, strict mode and requests](#schemas-strict-mode-and-requests)) |
 | `reasoning` | Extended chain-of-thought reasoning |
-| `zdr` | Zero data retention |
+| `zdr` | Zero data retention: the model can be called with nothing kept (see `@aeye/ai`) |
+
+The capabilities, and model selection, belong to `@aeye/ai` (`ModelCapability`).
 
 ## Schemas, strict mode and requests
 
@@ -540,6 +548,14 @@ class Prompt<TContext, TMetadata, TName extends string, TInput extends object, T
 - `outputRetries?: number` - Retry count for invalid structured outputs
 - `schemaDelivery?: 'auto' | 'structured' | 'json' | 'prompt'` - How the output schema reaches the model (default: `'auto'`)
 - `schemaFallbacks?: readonly SchemaFallback[]` - Steps taken when a provider rejects a schema (default: the context's, then `SCHEMA_FALLBACKS`)
+- `runtimeSchemaFallback?: boolean` - Under `schemaDelivery: 'auto'`, retry once with the schema as prompt text when the answer is empty/unparseable or the request fails (default: `true`)
+- `reconfig?: (stats: PromptReconfigInput, ctx) => PromptReconfig` - Adjust config, iterations and retries after each iteration
+- `retool?: Fn<RetoolResult, [TInput?, ctx]>` - Choose the tools per call (by name or object), or `false` when incompatible
+- `dynamic?: boolean` - Re-resolve input, content, config, schema and tools every iteration
+- `toolsOnly?: boolean` / `toolsComplete?: boolean` - Only call tools; auto-pair unanswered tool calls (default `true`)
+- `onToolResult?: (event) => unknown` - Change what the model sees of a tool's successful result (the raw result stays on `get('tools')`)
+- `onToolIntercept?: (tool, args, ctx, call) => unknown | false` - Answer or skip a tool call before it runs
+- `excludeMessages?: boolean` - Leave `ctx.messages` out of the request
 - `metadata?: TMetadata` - Static metadata for this prompt
 - `validate?: (output: TOutput, ctx: Context<TContext, TMetadata>) => void | Promise<void>` - Post-parse validation
 - `review?: (output: TOutput, context: PromptReviewContext) => PromptReview | Promise<PromptReview>` - Review the valid output: `{ pass: true }` or `{ feedback }` for another round
@@ -562,6 +578,7 @@ class Tool<TContext, TMetadata, TName extends string, TParams extends object, TO
 **Constructor Options (`ToolInput`):**
 - `name: string` - Unique identifier (shown to the AI model)
 - `description: string` - What the tool does (shown to the AI model)
+- `descriptionFn?` / `instructionsFn?` / `input?` - Context-derived description, instructions, and template variables (the function forms get an `encode` for values)
 - `instructions?: string` - Handlebars template for usage instructions
 - `schema: Bindable<TParams, [ctx]>` - Argument schema: an `a` schema, or a bundle whose dynamic step takes the ctx (use `applicable` for "not available here")
 - `errorFormat?: ErrorFormatInput` - How bad arguments are told to the model
@@ -572,7 +589,10 @@ class Tool<TContext, TMetadata, TName extends string, TParams extends object, TO
 - `refs?: TRefs` - Referenced components
 - `call: (input: TParams, refs: TRefs, ctx: Context<TContext, TMetadata>) => TOutput` - Implementation
 - `validate?: (input: TParams, ctx: Context<TContext, TMetadata>) => void | Promise<void>` - Post-parse validation
+- `maxArgsLength?: number` - Reject a call whose raw arguments string is longer, before parsing
+- `parallelClaims?: Fn<ToolClaims | undefined, [TParams, ctx]>` - What a call operates on, so conflicting calls in a parallel batch run one after another
 - `applicable?: (ctx: Context<TContext, TMetadata>) => boolean | Promise<boolean>` - Availability check
+- `metadata?` / `metadataFn?` - Execution metadata
 
 **Methods:**
 - `run(input?: TParams, ctx?: Context<TContext, TMetadata>): TOutput` - Execute the tool directly
@@ -623,6 +643,10 @@ interface CoreContextFields {
   outputRetries?: number;
   // Number of context-trimming retries (default: 1)
   forgetRetries?: number;
+  // Number of retries for failed tool calls (default: 2)
+  toolRetries?: number;
+  // How bad tool arguments and outputs are told to the model (default: 'full'); a tool's or prompt's own wins
+  errorFormat?: ErrorFormatInput;
   // Steps a prompt takes when a provider rejects a schema (default: SCHEMA_FALLBACKS)
   schemaFallbacks?: readonly SchemaFallback[];
   // User message a prompt adds when there's no conversation (default: DEFAULT_USER_TURN, 'Begin.')
@@ -630,8 +654,11 @@ interface CoreContextFields {
 
   // Abort signal for cancellation
   signal?: AbortSignal;
-  // Event runner for tracking component lifecycle
-  runner?: Events;
+  // Component runner (build one with withEvents) for tracking component lifecycle
+  runner?: Runner;
+  // The running component's instance, and the id of the tool call being run (set by the prompt loop)
+  instance?: Instance<any>;
+  toolCallId?: string;
 }
 ```
 
@@ -651,9 +678,20 @@ interface Request {
   frequencyPenalty?: number;
   presencePenalty?: number;
   seed?: number;
-  // ... more options
+  cacheKey?: string;          // helps prompt-cache hits
+  verbosity?: 'low' | 'medium' | 'high';
+  serviceTier?: 'auto' | 'default' | 'flex' | 'fast' | 'scale';
+  modalities?: ('text' | 'image' | 'audio')[];
+  hostedTools?: HostedTool[]; // tools the provider runs itself, such as web search
+  // ... more options (see src/types.ts)
 }
 ```
+
+`ReasoningEffort` is one of `REASONING_EFFORTS`: `'none' | 'minimal' | 'low' | 'medium' | 'high' | 'xhigh' | 'max'`.
+
+## Usage
+
+`Usage` counts tokens per modality (`text`, `audio`, `image`, `reasoning`, `embeddings`), hosted tool calls (`tools`) and an optional `cost` in dollars. Each text token is counted once, in the category it is billed at: the prompt is `text.input + text.cached + text.cacheWrite (+ text.cacheWriteLong)`, so `text.input` is only the part neither read from nor written to the prompt cache. A prompt that is almost all cache reads has a tiny `input`. `getInputTokens(usage)` sums the `input` fields only (not `cached` or `cacheWrite`), so add those yourself for the prompt's full size.
 
 ## Best Practices
 

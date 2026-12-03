@@ -18,6 +18,7 @@ new AnthropicProvider(config?: AnthropicConfig)
 
 ```typescript
 interface AnthropicConfig {
+  privacy?: ProviderPrivacy;          // { requireZDR?, zdrAccount? }: zero data retention
   apiKey?: string;
   authToken?: string;
   baseURL?: string;
@@ -34,7 +35,8 @@ interface AnthropicConfig {
   retry?: RetryConfig;
   retryEvents?: RetryEvents;
   hooks?: AnthropicHooks;
-  defaultModels?: { chat?: ModelInput; imageAnalyze?: ModelInput };
+  models?: ModelInfo[];               // looked up for a bare model id (e.g. anthropicModels)
+  defaultModels?: { chat?: ModelInput; imageAnalyze?: ModelInput }; // imageAnalyze default 'claude-sonnet-5-5'
 }
 ```
 

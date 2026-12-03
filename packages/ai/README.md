@@ -7,7 +7,7 @@ The `@aeye/ai` package is the main AI library built on `@aeye/core`, providing a
 ```ts
 import { AI } from '@aeye/ai';
 import { OpenAIProvider } from '@aeye/openai';
-import z from 'zod';
+import { a } from '@aeye/core';
 
 const openai = new OpenAIProvider({ apiKey: process.env.OPENAI_API_KEY! });
 
@@ -49,7 +49,8 @@ myAgent.run(input, ctx?)
 - **Type-Safe Context**: Strongly-typed context and metadata with compiler validation
 - **Comprehensive APIs**: Chat, Image Generation/Analysis/Editing, Speech Synthesis, Transcription, Embeddings, Reranking, Decisions, Batches
 - **Lifecycle Hooks**: Intercept and modify operations at every stage
-- **Cost Tracking**: Automatic token usage and cost calculation
+- **Cost Tracking**: Automatic token usage and cost calculation, with estimates a budget can hold
+- **Zero Data Retention**: `metadata.zdr` selects only models that can be called with nothing kept
 - **Streaming Support**: Full streaming support across all compatible capabilities
 - **Model Registry**: Centralized model management with external sources (OpenRouter, etc.)
 - **Extensible**: Custom providers, model handlers, and transformers
@@ -75,6 +76,8 @@ myAgent.run(input, ctx?)
   - [Custom Context & Metadata](#custom-context--metadata)
   - [Lifecycle Hooks](#lifecycle-hooks)
   - [Model Selection](#model-selection)
+  - [Zero Data Retention](#zero-data-retention)
+  - [Cost Tracking & Estimates](#cost-tracking--estimates)
   - [Model Sources](#model-sources)
   - [Custom Providers](#custom-providers)
   - [Extending AI Instances](#extending-ai-instances)
@@ -161,7 +164,7 @@ const ai = AI.with<AppContext>()
   .providers({ openai })
   .create({
     providedContext: async (ctx) => ({
-      user: await db.users.findById(ctx.userId),
+      user: await db.users.findById(ctx.userId!),
       db,
     }),
   });
@@ -312,7 +315,6 @@ console.log(response.content);
 
 ```typescript
 import fs from 'fs';
-import { Readable } from 'stream';
 
 const response = await ai.speech.get({
   text: 'Hello, this is a text-to-speech example.',
@@ -320,9 +322,8 @@ const response = await ai.speech.get({
   speed: 1.0,
 });
 
-// Pipe the audio stream to a file
-const fileStream = fs.createWriteStream('output.mp3');
-Readable.fromWeb(response.audio).pipe(fileStream);
+// Write the audio stream to a file
+fs.writeFileSync('output.mp3', Buffer.from(await new Response(response.audio).arrayBuffer()));
 ```
 
 ### Transcribe API
@@ -340,6 +341,21 @@ const response = await ai.transcribe.get({
 console.log(response.text);
 ```
 
+**`transcribe.live.stream(request, ctx?)`** — Live transcription: 16-bit mono PCM chunks go in as they are recorded, text comes out as it is heard (`transcribe.live.get` waits for all of it).
+
+```typescript
+async function* microphone(): AsyncIterable<Uint8Array> { /* yield PCM16 chunks as they are recorded */ }
+
+for await (const chunk of ai.transcribe.live.stream({
+  audio: { chunks: microphone(), sampleRate: 24000 },
+  language: 'en',
+})) {
+  process.stdout.write(chunk.delta ?? '');
+}
+```
+
+A model that hears live audio (`transcribeLive` in its `supportedParameters`, e.g. OpenAI's realtime transcription models) gets the chunks as they arrive; any other transcription model gets the whole clip as WAV once the chunks end, and its text streams back if it streams. `transcriptionStreaming(model)` says which: `'live' | 'text' | 'none'`. Either way it is one request to the hooks. PCM helpers: `Pcm16Resampler`, `resamplePcm16`, `pcm16Wav`, `pcm16Seconds`.
+
 ### Embed API
 
 **`embed.get(request, ctx?)`** — Generate text embeddings.
@@ -355,7 +371,13 @@ const response = await ai.embed.get({
 response.embeddings.forEach(({ embedding, index }) => {
   console.log(`Text ${index}: ${embedding.length} dimensions`);
 });
+
+// Say what the inputs are for: the provider applies the model's task type,
+// or its task prefixes (ModelInfo.embedding.prefixes, e.g. E5's "query: ")
+const query = await ai.embed.get({ texts: ['how do I reset my password?'], task: 'query' });
 ```
+
+A request gives `texts` or `inputs` (texts and `{ image }` entries, for models with `imageEmbedding`), never both. `dimensions` asks for a size within the model's `ModelInfo.embedding.dimensionRange`; `ModelInfo.embedding.dimensions` is its native size.
 
 ### Rerank API
 
@@ -420,7 +442,7 @@ if (model) {
 
 // Search with selection criteria
 const results = ai.models.search({
-  capabilities: new Set(['chat', 'structured']),
+  required: ['chat', 'structured'],
   weights: { cost: 0.6, speed: 0.4 },
   providers: { allow: ['openai', 'openrouter'] },
   contextWindow: { min: 100000 },
@@ -438,15 +460,15 @@ Use `ai.tool()`, `ai.prompt()`, and `ai.agent()` to create components that are a
 ### Tool
 
 ```typescript
-import z from 'zod';
+import { a } from '@aeye/core';
 
 const searchKnowledge = ai.tool({
   name: 'searchKnowledge',
   description: 'Search the knowledge base for relevant information',
   instructions: 'Use this to find information relevant to the query: "{{query}}"',
-  schema: z.object({
-    query: z.string().describe('Search query'),
-    limit: z.number().int().min(1).max(20).optional().describe('Max results (default: 5)'),
+  schema: a.object({
+    query: a.string().describe('Search query'),
+    limit: a.int().min(1).max(20).optional().describe('Max results (default: 5)'),
   }),
   call: async ({ query, limit = 5 }, _refs, ctx) => {
     // ctx is the full AI context including your custom fields
@@ -466,9 +488,9 @@ const knowledgeAssistant = ai.prompt({
 Question: {{question}}`,
   input: (input: { question: string }) => ({ question: input.question }),
   tools: [searchKnowledge],
-  schema: z.object({
-    answer: z.string(),
-    sources: z.array(z.string()),
+  schema: a.object({
+    answer: a.string(),
+    sources: a.array(a.string()),
   }),
 });
 
@@ -490,7 +512,7 @@ const checked = ai.prompt({
   description: 'Answers, then checks the answer cites a source',
   content: 'Answer with a source: {{question}}',
   input: (input: { question: string }) => input,
-  schema: z.object({ answer: z.string(), sources: z.array(z.string()) }),
+  schema: a.object({ answer: a.string(), sources: a.array(a.string()) }),
   review: ({ sources }) => sources.length ? { pass: true } : { feedback: 'Cite at least one source.' },
 });
 ```
@@ -560,14 +582,14 @@ interface AppContext {
 
 interface AppMetadata {
   feature: 'chat' | 'analysis';
-  priority: 'low' | 'normal' | 'high';
+  priority?: 'low' | 'normal' | 'high';
 }
 
 const ai = AI.with<AppContext, AppMetadata>()
   .providers({ openai, openrouter })
   .create({
     providedContext: async (ctx) => {
-      const user = await db.users.findById(ctx.userId);
+      const user = await db.users.findById(ctx.userId!);
       return { user, db };
     },
     defaultMetadata: {
@@ -670,6 +692,22 @@ await ai.chat.get(
 );
 ```
 
+### Zero Data Retention
+
+Set `zdr: true` in the metadata (per call, or in `defaultMetadata`; once set, a call can't unset it) to use only models the provider can call keeping nothing:
+
+```typescript
+await ai.chat.get({ messages }, { metadata: { zdr: true } });
+```
+
+Selection then skips models that can't (`ModelInfo.privacy`, the `zdr` capability), a named model that can't is refused with `ZDRError` before anything is sent, batches are refused, and the provider sends what holds it on its API (OpenRouter `provider.zdr` and `data_collection: 'deny'`, OpenAI `store: false`). A provider configured to require it (`privacy.requireZDR`, or OpenRouter's `defaultParams.providers.zdr`) turns it on for every call. OpenAI, Anthropic, Bedrock and Vertex keep no data only for an account with that arrangement (`privacy.zdrAccount: true` in their config); the Gemini API and Replicate offer none; Ollama keeps nothing.
+
+### Cost Tracking & Estimates
+
+`response.usage` counts tokens per modality and `usage.cost` is the cost in dollars (the provider's reported cost where it gives one, else priced from `ModelInfo.pricing`, per 1M tokens). `usage.text.input` is only the prompt tokens neither read from nor written to the prompt cache; the prompt is `input + cached + cacheWrite (+ cacheWriteLong)`, each priced at its own rate.
+
+`beforeRequest` gets an estimate made before the call: chat counts the messages, tool definitions and response schema, prices the part of the prompt the last request with the same `cacheKey` sent as a cache read, and assumes `CHAT_OUTPUT_ESTIMATE` (1024) output tokens, or `maxTokens` when lower; decisions add `DECISION_PROMPT_OVERHEAD`; rerank prices the query with every document plus the per-request price per `RERANK_DOCUMENTS_PER_SEARCH` documents. An estimate that comes to $0 on a model that isn't free (or that lists no prices) is raised to `fallbackEstimate` (config, default $0.01), so a budget check still holds.
+
 ### Named Weight Profiles
 
 ```typescript
@@ -725,7 +763,7 @@ const ai = AI.with()
 
 ### Strict Mode
 
-Tool and Prompt schemas can ride the LLM's grammar-constrained strict mode for guaranteed type-safe output. Mechanics — descriptors, dialects, schema rewriting — live in [`@aeye/core`](../core/README.md#strict-mode). What `@aeye/ai` adds: model selection respects the `strict` flag (selection filters to strict-capable models when `strict: true`, scores them higher when `strict: <number>`).
+Tool and Prompt schemas can ride the LLM's grammar-constrained strict mode for guaranteed type-safe output. Mechanics — descriptors, dialects, schema rewriting — live in [`@aeye/core`](../core/README.md#schemas-strict-mode-and-requests). What `@aeye/ai` adds: model selection respects the `strict` flag (selection filters to strict-capable models when `strict: true`, scores them higher when `strict: <number>`).
 
 Which models have strict mode, and the exact dialect and limits of each, is data on the model: the `'toolsStrict'` / `'structured'` capabilities and `ModelInfo.schema`, which `@aeye/models` fills for every model it ships. Register its catalog and selection knows which models truly support strict:
 
@@ -750,7 +788,7 @@ The chat API sends each model only the optional settings its `supportedParameter
 
 ### Custom Providers
 
-Extend an existing provider or implement the `Provider<TConfig>` interface from `@aeye/core`:
+Extend an existing provider or implement the `Provider<TConfig>` interface from `@aeye/ai`:
 
 ```typescript
 import { OpenAIProvider, OpenAIConfig } from '@aeye/openai';
@@ -801,7 +839,7 @@ const response = await chatAI.chat.get(
 import { AI } from '@aeye/ai';
 import { OpenAIProvider } from '@aeye/openai';
 import { OpenRouterProvider } from '@aeye/openrouter';
-import z from 'zod';
+import { a } from '@aeye/core';
 
 interface User {
   id: string;
@@ -822,7 +860,7 @@ export const ai = AI.with<AppContext>()
   .providers({ openai, openrouter })
   .create({
     providedContext: async (ctx) => ({
-      user: await getUser(ctx.userId),
+      user: await getUser(ctx.userId!),
     }),
     defaultWeights: { cost: 0.5, speed: 0.3, accuracy: 0.2 },
   })
@@ -851,7 +889,7 @@ export const ai = AI.with<AppContext>()
 const webSearch = ai.tool({
   name: 'webSearch',
   description: 'Search the web for recent information',
-  schema: z.object({ query: z.string() }),
+  schema: a.object({ query: a.string() }),
   call: async ({ query }) => {
     // Integrate with a search API
     return { results: [`Result for: ${query}`] };
@@ -867,10 +905,10 @@ const researcher = ai.prompt({
 Topic: {{topic}}`,
   input: (input: { topic: string }) => ({ topic: input.topic }),
   tools: [webSearch],
-  schema: z.object({
-    summary: z.string(),
-    keyFindings: z.array(z.string()),
-    sources: z.array(z.string()),
+  schema: a.object({
+    summary: a.string(),
+    keyFindings: a.array(a.string()),
+    sources: a.array(a.string()),
   }),
 });
 

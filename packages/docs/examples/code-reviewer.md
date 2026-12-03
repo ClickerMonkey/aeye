@@ -5,7 +5,7 @@ An agent that finds TypeScript files, reads them, and produces summaries.
 ```typescript
 import { AI } from '@aeye/ai';
 import { OpenAIProvider } from '@aeye/openai';
-import z from 'zod';
+import { a } from '@aeye/core';
 
 const openai = new OpenAIProvider({ apiKey: process.env.OPENAI_API_KEY! });
 const ai = AI.with().providers({ openai }).create();
@@ -13,8 +13,8 @@ const ai = AI.with().providers({ openai }).create();
 const searchFiles = ai.tool({
   name: 'searchFiles',
   description: 'Search for files matching a glob pattern',
-  schema: z.object({
-    pattern: z.string().describe('Glob pattern, e.g. "**/*.ts"'),
+  schema: a.object({
+    pattern: a.string().describe('Glob pattern, e.g. "**/*.ts"'),
   }),
   call: async ({ pattern }) => {
     // In production, use a glob library
@@ -25,8 +25,8 @@ const searchFiles = ai.tool({
 const readFile = ai.tool({
   name: 'readFile',
   description: 'Read the contents of a file',
-  schema: z.object({
-    path: z.string().describe('File path to read'),
+  schema: a.object({
+    path: a.string().describe('File path to read'),
   }),
   call: async ({ path }) => {
     // In production, read from filesystem
@@ -39,10 +39,10 @@ const summarizeCode = ai.prompt({
   description: 'Summarizes TypeScript code',
   content: 'Summarize the following TypeScript code:\n\n{{code}}',
   input: (input: { code: string }) => ({ code: input.code }),
-  schema: z.object({
-    summary: z.string(),
-    exports: z.array(z.string()),
-    complexity: z.enum(['low', 'medium', 'high']),
+  schema: a.object({
+    summary: a.string(),
+    exports: a.array(a.string()),
+    complexity: a.enum(['low', 'medium', 'high']),
   }),
 });
 

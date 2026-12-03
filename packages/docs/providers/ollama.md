@@ -22,6 +22,7 @@ const ollama = new OllamaProvider({
   maxContextWindow: 8_192,            // the most window assumed when contextWindow is unset
   keepAlive: '10m',                   // how long a decision model stays loaded
   decisionModels: ['nimble'],         // decision models, for servers whose /api/show lists no capabilities
+  embeddingModels: { 'my-embedder': { prefixes: { query: 'query: ', document: 'passage: ' } } }, // task prefixes by library name
 });
 ```
 
@@ -70,4 +71,8 @@ Images go as base64, and `keepAlive` goes as `keep_alive` (a request's `extra: {
 
 ## Native API helpers
 
-`OllamaApi` (`tags`, `show`, `version`) and the helpers `servedWindow`, `numCtxOf`, `trainedLengthOf`, `unsetWindow`, `takesTools`, `reasons` and `capabilitiesOf` are exported for callers that probe a server themselves.
+`OllamaApi` (`tags`, `show`, `version`) and the helpers `servedWindow`, `numCtxOf`, `trainedLengthOf`, `unsetWindow`, `takesTools`, `reasons`, `capabilitiesOf`, `embeddingOf`, `embeddingLengthOf` and `libraryName` are exported for callers that probe a server themselves.
+
+## Zero data retention
+
+Ollama keeps nothing (a local server, or Ollama's cloud, which processes prompts transiently): calls that require zero data retention (`metadata.zdr`) go as they are.

@@ -12,10 +12,8 @@ const response = await ai.speech.get({
 
 // Save to file
 import fs from 'fs';
-import { Readable } from 'stream';
 
-const fileStream = fs.createWriteStream('output.mp3');
-Readable.fromWeb(response.audio).pipe(fileStream);
+fs.writeFileSync('output.mp3', Buffer.from(await new Response(response.audio).arrayBuffer()));
 ```
 
 ## Request Options

@@ -394,7 +394,7 @@ Key methods:
 | `register(type)` | Register a named Type instance (typically an Extension) — resolves to the INSTANCE, whose `toJSON()` inlines the definition |
 | `scope(bindings?)` | An overlay above the registry: names that resolve for one session and still serialize as `{name}`, without mutating the registry |
 | `lookup(name)` | Look up a Type by name (registered → built-in fallback) |
-| `setNative(id, impl)` | Wire a JS function as a gin native |
+| `setNative(id, impl, effects?)` | Wire a JS function as a gin native |
 | `getNative(id)` | Read it back |
 | `defineExpr(cls)` | Register an ExprClass (12 ship; you rarely add more) |
 | `extend(base, { name, ... })` | Create a named Extension |
@@ -403,15 +403,17 @@ Key methods:
 | `like(type)` | Pick a registered concrete type compatible with a constraint |
 
 The builder methods (`r.num()`, `r.text()`, `r.list(item)`, `r.obj({...})`,
-`r.fn(args, returns, throws?, generic?)`, `r.iface({...})`,
+`r.fn({ args, returns?, throws?, generic? })`, `r.iface({...})`,
 `r.method(args, returns, nativeId)`, `r.prop(type, nativeId)`, ...) are
 sugar for parse — they construct runtime types without going through
 JSON.
 
 `createEngine(registry)` builds an Engine that owns evaluation,
 validation, and type-inference walks. Programs run via `engine.run(expr,
-extras?)`; static analysis via `engine.validate(expr)` /
-`engine.typeOf(expr)`.
+extras?, options?)`; static analysis via `engine.validate(expr)` /
+`engine.typeOf(expr)`; rendering via `toCode` (a string) or `toGinCode` /
+`toJSONCode` (a `Code` with spans: `code.formatProblems(problems)`); and
+`engine.toTypeScript(expr)` compiles a program to runnable TypeScript.
 
 ---
 
@@ -682,7 +684,7 @@ r.augment('num', {
   },
   init: new Init({
     args: r.obj({ percent: { type: r.num({ min: 0, max: 100 }) } }) as any,
-    run: { kind: 'native', id: 'num.fromPercent' },
+    run: r.nativeExpr('num.fromPercent'),
   }),
 });
 

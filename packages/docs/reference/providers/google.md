@@ -13,14 +13,14 @@ class GoogleProvider<TConfig extends GoogleConfig = GoogleConfig> implements Pro
 | `editImage` / `editImageStream` | Edit or combine images with a prompt |
 | `speech` | Gemini TTS |
 | `transcribe` / `transcribeStream` | Gemini Transcribe, or any Gemini model |
-| `embed` | `gemini-embedding-2`, `gemini-embedding-001` |
+| `embed` | `gemini-embedding-2`, `gemini-embedding-001`; `task` → task type or task prefix |
 | `decide` | Gemini Decision 1 |
 | `submitBatch` / `getBatch` | The Batch API |
 | `analyzeImage` / `analyzeImageStream` | Image analysis as chat |
 | `listModels()` / `checkHealth()` | models.list, merged with `modelInfo` |
-| `countTokens(request)` | Prompt tokens of a request |
+| `countTokens(request, config?)` | Prompt tokens of a request (`totalTokens`, `cachedContentTokenCount`) |
 | `createCache(request, options)` / `deleteCache(name)` | Explicit context caches |
-| `uploadFile(data, mimeType)` / `deleteFile(name)` | The Files API |
+| `uploadFile(data, mimeType, run?, displayName?)` / `deleteFile(name)` | The Files API |
 
 ## GoogleConfig
 
@@ -38,7 +38,8 @@ class GoogleProvider<TConfig extends GoogleConfig = GoogleConfig> implements Pro
 | `uploadThreshold` | `number` | Files API above this many bytes (default 20 MB) |
 | `explicitCaching` | `boolean \| { ttl }` | Cache `cacheBreakpoint` prefixes explicitly |
 | `modelInfo` | `ModelInfo[]` | The models' data (`googleModels`): read per call, merged into `listModels` |
-| `defaultModels` | object | Models per operation |
+| `defaultModels` | object | Models per operation: `chat`, `imageGenerate` / `imageEdit` (default `gemini-nano-banana-2.1`), `imageAnalyze` (`gemini-3.5-flash-lite`), `transcription` (`gemini-3.5-transcribe`), `speech` (`gemini-3.8-flash-lite-tts`), `embedding` (`gemini-embedding-2`), `decision` (`gemini-decision-1`) |
+| `privacy` | `ProviderPrivacy` | Zero data retention: `requireZDR`; `zdrAccount` for a Vertex AI project set up for it (the Gemini API has none, so ZDR calls there are refused) |
 
 ## Errors
 

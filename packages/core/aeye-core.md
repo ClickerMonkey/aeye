@@ -25,7 +25,7 @@ import { a, Prompt, Tool, Agent, withEvents } from '@aeye/core';   // `a` is @ae
 ```
 
 - Single entry point: `@aeye/core` (no subpath exports).
-- There is a separate **browser** build (`./dist/browser.js`, auto-selected via the `browser` export condition) that excludes the Node-only resource helpers in `to.ts` (which depend on `fs`/`path`/`stream`). Everything else (`types`, `common`, `schema`, `tool`, `prompt`, `agent`) is available in both.
+- There is a separate **browser** build (`./dist/browser.js`, auto-selected via the `browser` export condition) that excludes the Node-only resource helpers in `to.ts` (which depend on `fs`/`path`/`stream`). The browser entry has `types`, `common`, `schema`, `claims`, `tool`, `prompt` and `agent`; it also leaves out `errors.ts` and `delivery.ts` (`PromptError` and its subclasses, `SchemaRejectedError`, `SCHEMA_FALLBACKS`, `schemaRejection`, `deliverSchema`), which only the Node entry exports.
 - Runtime deps: `@aeye/schema` (schemas) and `handlebars` (templates). No zod.
 
 ## Core concepts (read these first)
@@ -43,12 +43,12 @@ import { a, Prompt, Tool, Agent, withEvents } from '@aeye/core';   // `a` is @ae
 | [`aeye-core-types.md`](./aeye-core-types.md) | The shared type model: `Component`, `Context`, `Message`, `Request`, `Response`, `Chunk`, `Usage`, `Executor`/`Streamer`, `Instance`/`Events`, plus `common.ts` utilities and `withEvents`. |
 | [`aeye-core-prompts.md`](./aeye-core-prompts.md) | `Prompt` class, `PromptInput`, the `get()` modes, `PromptEvent` stream, tool execution, retries, reconfig, suspend/resume. |
 | [`aeye-core-tools.md`](./aeye-core-tools.md) | `Tool` and `Agent` classes, `ToolInput`/`AgentInput`, `call`/`validate`/`applicable`, context-aware schemas, `ToolInterrupt`/`PromptSuspend`. |
-| [`aeye-core-schema.md`](./aeye-core-schema.md) | Schemas on tools/prompts, the strict policy, `prepareRequest` / `sentTools` / `sentOutput`, the dispatcher, errors for the model (`errorFormat`), `{{encode}}` / `{{schema}}`. |
+| [`aeye-core-schema.md`](./aeye-core-schema.md) | Schemas on tools/prompts, the strict policy, `prepareRequest` / `sentTools` / `sentOutput`, the dispatcher, errors for the model (`errorFormat`), `{{encode}}` / `{{schema}}`, deferred values (`fillRequest` / `deferRequest`). |
 
 ## 60-second example
 
 ```typescript
-import { Prompt } from '@aeye/core';
+import { a, Prompt } from '@aeye/core';
 
 const summarizer = new Prompt({
   name: 'summarize',
@@ -80,7 +80,7 @@ console.log(result?.summary, result?.keyPoints);
 
 - **`@aeye/core` cannot call a model on its own.** Without `execute`/`stream` on the context, a `Prompt` produces nothing. Tools and Agents run fine standalone via `.run()`.
 - **`Prompt.get(mode, input?, ctx?)`** — modes `'result'` / `'tools'` return a `Promise`; `'stream'` / `'streamTools'` / `'streamContent'` return an `AsyncGenerator`. Default mode is `'result'`.
-- **`schema` and many fields accept a function** `(input, ctx) => ...` for context-dependent behavior. Returning `false` from a Prompt `schema` disables structured output (plain text).
+- **`schema` is an `a` schema (or a bundle whose `.dynamic()` step takes the ctx), not a function.** Leave it out for plain text output; use `applicable` to keep a tool or prompt out of a context. Fields such as `input`, `config`, `retool`, `descriptionFn` and `instructionsFn` do accept functions of the input and/or ctx.
 - **`strict` defaults to `1`** (prefer strict, allow lenient fallback), *not* `true`. Use `strict: true` only when strict is non-negotiable (it filters model selection in `@aeye/ai`).
 - **Tool results are auto-paired** by default (`toolsComplete: true`) so providers don't reject unpaired `tool_calls`. `PromptSuspend` is the deliberate exception used for human-in-the-loop.
 - The README at `packages/core/README.md` is the canonical narrative reference; full per-module API reference lives in `packages/docs/reference/core/`.

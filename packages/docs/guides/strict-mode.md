@@ -1,6 +1,6 @@
 # Strict Mode
 
-Strict mode is the LLM provider feature that grammar-constrains tool inputs and structured output to your JSON Schema — the model can't return malformed arguments or off-schema fields. `@aeye` reconciles each provider's flavor of strict (OpenAI, Anthropic, Google, xAI) under one config knob so the same Zod schema works everywhere.
+Strict mode is the LLM provider feature that grammar-constrains tool inputs and structured output to your JSON Schema — the model can't return malformed arguments or off-schema fields. Each provider's strict mode (OpenAI, Anthropic, Google, xAI) is its own JSON Schema dialect with its own limits. `@aeye` writes one [`@aeye/schema`](./schemas.md) (`a`) schema per tool or prompt and renders it for whichever model the request goes to, so the same schema works everywhere.
 
 ## The `strict` flag
 
@@ -8,134 +8,113 @@ Strict mode is the LLM provider feature that grammar-constrains tool inputs and 
 
 | Value | Meaning |
 |---|---|
-| `true` | **Require** strict. Selection filters out models that don't declare strict support — request fails if none qualify. |
-| `false` | **Force** lenient. Standard JSON Schema, no `strict: true` on the wire. |
-| `number > 0` (default `1`) | **Prefer** strict, accept fallback. The number is a priority — used when there are more strict-requesting items than the model's per-request budget allows. |
+| `true` | The strongest preference. Selection filters out models without strict support. In the request it is fitted first, but if the provider's limits still run out it goes non-strict (still validated) and the plan records why — requests never error. |
+| `false` | Not strict: the family's loose rendering, no `strict: true` on the wire. (Claude has no non-strict structured output, so a `strict: false` output goes as prompt text.) |
+| `number > 0` (default `1`) | **Prefer** strict, accept fallback. Higher numbers are fitted first when the request can't give every schema what it asks for. |
 | omitted | Treated as `1`. |
 
 ```typescript
-import { Tool } from '@aeye/core';
-import z from 'zod';
+import { a, Tool } from '@aeye/core';
 
 new Tool({
   name: 'lookup',
   description: 'Look up a record by id',
-  schema: z.object({ id: z.string() }),
+  schema: a.object({ id: a.string() }),
   // strict omitted → priority 1 (best-effort)
   call: async (args) => fetch(`/api/${args.id}`).then(r => r.json()),
 });
 
 new Tool({
   name: 'critical-action',
-  schema: z.object({ /* ... */ }),
-  strict: true,  // hard requirement
+  description: 'Must be grammar-constrained',
+  schema: a.object({ /* ... */ }),
+  strict: true,  // filters selection, fitted first
   call: async (args) => { /* ... */ },
 });
 
 new Tool({
   name: 'optional-tool',
-  schema: z.object({ /* ... */ }),
-  strict: 100,  // very high preference — wins budget allocation
+  description: 'Very much wanted strict',
+  schema: a.object({ /* ... */ }),
+  strict: 100,  // very high preference — wins the budget
   call: async (args) => { /* ... */ },
 });
 
 new Tool({
   name: 'experimental',
-  schema: z.object({ /* ... */ }).passthrough(),
-  strict: false,  // never strict; tolerate extra fields
+  description: 'Never strict; extra keys allowed',
+  schema: a.object({ /* ... */ }).rest(a.unknown()),
+  strict: false,
   call: async (args) => { /* ... */ },
 });
 ```
 
-The default of `1` means existing callers get strict where the chosen model supports it and lenient elsewhere — without changing anything. Set `true` only when strict is non-negotiable.
+A schema that isn't sent strict is still decoded and validated by the same schema; only the model isn't constrained. The default of `1` means callers get strict where the chosen model supports it and lenient elsewhere, without changing anything.
 
 ## How `strict: <number>` differs from `strict: true`
 
-`true` participates in **selection**: a request with `strict: true` on any tool will only run against a strict-tool-capable model. If you've configured a mix of strict-capable and non-strict-capable providers and selection picks the wrong one, `strict: true` is the corrective lever.
+`true` participates in **selection**: a request with `strict: true` on any tool only runs against a strict-tool-capable model. If you've configured a mix of strict-capable and non-strict-capable providers and selection picks the wrong one, `strict: true` is the corrective lever.
 
-`<number>` participates in **scoring** but never filters. Selection prefers strict-capable models but accepts any. At request build time, the chosen model determines the wire format:
+`<number>` participates in **scoring** but never filters. Selection prefers strict-capable models but accepts any. When the request is planned, the chosen model determines the wire format:
 
-- Model supports strict → emitted strict, with the number used as priority for slot allocation when budget is tight.
-- Model doesn't support strict → emitted lenient, silent fallback.
+- Model supports strict → emitted strict, with the number used as priority when the request's limits are tight.
+- Model doesn't support strict → emitted in its family's loose rendering, silently.
 
-For most apps `strict: 1` (the default) is correct. Reach for `strict: true` when a tool must validate, and for higher priority numbers when you have many strict-flagged tools and want to control which ones win the budget on a tight provider like Anthropic.
+## One request, planned as a whole
 
-## Per-request budgets
+Providers limit the **request**, not just each schema. Anthropic takes 20 strict tools, 24 optional parameters and 16 union-typed parameters per request (and each Claude model has measured property limits); OpenAI takes 128 tools and bounds each schema's size (5,000 properties, 10 levels of nesting, 120,000 characters, 1,000 enum values). So one schema's rendering depends on the others.
 
-Some providers cap the per-request strict load. Anthropic's documented limits:
+Each provider plans the request for its model (`prepareRequest(request, model, { speaks })` in `@aeye/core`): every tool schema and the output schema are fitted together. Items are fitted in priority order (`true` first, then higher numbers), and each takes the first rendering that fits its own limits **and** what is left of the request's:
 
-- 20 strict tools per request.
-- 24 total optional parameters across all strict schemas.
-- 16 union-type parameters across all strict schemas.
-
-When a request exceeds budget, `@aeye` walks tools in **descending priority order** (`true` → ∞, then numbers high-to-low) and degrades the over-budget tail silently — rather than failing the API call. A degraded item is emitted through its own family's **non-strict** descriptor (`OPENAI_NON_STRICT`, `GOOGLE_NON_STRICT`, …), never the family-blind `LENIENT`: some dialect rules outlive strict mode, and Google's `z.any()` encoding is one of them.
+1. the model's profile for its kind, as is;
+2. absent optionals written as `null` (on Anthropic this trades optional parameters for union types);
+3. large enums widened to a string listing the values (still enforced on decode);
+4. deep nesting written as JSON text;
+5. not strict: the family's loose profile — or, for an output on Claude, prompt-text delivery.
 
 ```typescript
 // 25 tools all wanting strict, against an Anthropic model:
 const tools = Array.from({ length: 25 }, (_, i) => new Tool({
   name: `tool-${i}`,
-  schema: z.object({ /* ... */ }),
+  description: `Tool ${i}`,
+  schema: a.object({ /* ... */ }),
   strict: i < 5 ? 100 : 1,   // first 5 high-priority, rest default
   call: async () => {/*...*/},
 }));
 
 // Wire result:
-// - Tools 0-4 (priority 100): all 5 ship strict.
-// - Tools 5-19 (priority 1): 15 more ship strict (budget = 20 total).
-// - Tools 20-24: ship lenient.
-// - API call succeeds; the lenient tools just don't have grammar enforcement.
+// - Tools 0-4 (priority 100): fitted first, sent strict.
+// - Then priority-1 tools fill the remaining strict slots (20 in all).
+// - The rest go non-strict, each with its reason recorded.
+// - The API call succeeds; the non-strict tools' answers are still validated.
 ```
 
-OpenAI doesn't publish hard caps, so its budget is unbounded. Google Gemini also has no documented per-request cap.
+More tools than the provider takes (OpenAI's 128): the highest-priority ones stay tools and the rest go behind **one dispatcher tool**, `run_tool({ tool, args })`. The prompt decodes a dispatcher call back to the original tool, so your tools never see it.
 
-A schema whose optional parameters or unions **alone** exceed the budget (say 30 optional fields against Anthropic's 24) can't fit however the rest of the request is allocated, so it degrades even when it asked for `strict: true`.
+Nothing is thrown by default. Every compromise is on the plan: `request.plan.degradations` (readable lines) and each entry's `adjustments` and `reasons`. Planning yourself, `profileFor(model).request(items, { failOnDegrade: true })` (or `plan.assertNoDegradation()`) throws a `RequestLimitError` instead.
 
-Tools and the structured output each keep their own dialect: the budget is built from the model's `'toolsStrict'` and `'structured'` capabilities separately, and only the slot counts are shared. A model with strict structured output but no strict tools (gpt-audio, for one) never gets `strict: true` tools, and the reverse.
+Tools and the structured output each keep their own dialect: tools are strict with the model's `'toolsStrict'` capability (or `schema.tools.strict`), the output with `'structured'` (or `schema.output.strict`). Only the request-wide totals are shared.
 
-## Per-schema size limits
+## What each dialect is sent
 
-Separate from the per-request budget, a dialect may bound how big ONE schema can be. OpenAI documents four such limits for Structured Outputs, and `OPENAI_STRICT` declares them (`FormatDescriptor.schemaSizeLimits`):
+The same schema renders differently per dialect (the full table is in `@aeye/schema`'s `aeye-schema.md`):
 
-| Bound | Limit |
-|---|---|
-| object properties, summed over every nesting level | 5,000 |
-| levels of nesting | 10 |
-| characters over all property names + enum values + const values | 120,000 |
-| enum values summed across every enum property | 1,000 |
-| characters of ONE enum's string values, when that enum has more than 250 | 15,000 |
+| Profile | Records | Optional | Any / recursion | Notes |
+|---|---|---|---|---|
+| OpenAI strict | `[{ key, value }]` pairs | `null` | "any" as JSON text; recursion yes | root object; size limits above; 128 tools |
+| Anthropic strict | pairs | omitted | both as JSON text | no constraints but `minItems` 0/1; 10 formats; request budgets; output always strict |
+| Google (Gemini) | open object | omitted | `{}`; recursion only through optional values | no string length or pattern; enum cap 40 |
+| xAI strict | open object | omitted | flat `anyOf`; no recursion (JSON text) | tools always strict |
+| Ollama / lenient | open object | omitted | `{}`; recursion yes | the code shape |
 
-Because each is a sum over a single schema, no other tool in the request can change the verdict — so an over-size tool is degraded on its own (to `OPENAI_NON_STRICT`) **even when it asked for `strict: true`**, and the rest of the request stays strict. `checkSchemaSizeLimits(schema, descriptor)` returns one line per bound broken, which is the answer to "why did my tool silently stop being strict?".
+Whatever the dialect made the model write, your `call` and the prompt's result get the **code shape**: records are records, an optional left out is absent, JSON text is parsed.
 
-Anthropic, Google, and xAI publish no equivalent size ceilings, so their descriptors declare none.
-
-## Anthropic: "any" and always-strict output
-
-Two Anthropic rules make some schemas unsendable strict, whatever their priority:
-
-- **No spelling for "any JSON value".** Anthropic strict rejects `{}`, a typeless schema, `additionalProperties: true` and a recursive `$defs/Any` alike, so `ANTHROPIC_STRICT` uses `anyEncoding: 'none'`. A schema with `z.any()`, `z.unknown()` or a recursion cycle can't be sent strict: a tool goes out non-strict, and a structured output goes as prompt text.
-- **Structured output is always compiled.** Anthropic (and OpenRouter, for any `json_schema` bound for Claude) compiles every output schema, strict flag or not, so `ANTHROPIC_STRICT` sets `structuredOutputAlwaysStrict`. An output that doesn't fit the strict limits on its own — size, 24 optional parameters, 16 unions — is sent as prompt text instead of as a "non-strict" schema the API would still reject.
-
-Both apply under the default `schemaDelivery: 'auto'`; `canExpress(schema, ANTHROPIC_STRICT)` tells you which way an output will go.
-
-## What every dialect emits
-
-- `z.nullable()` always admits `null`, as an `anyOf` branch where the dialect has `anyOf` (never dropped outside OpenAI, as it once was).
-- Only formats JSON Schema defines are emitted, filtered by the dialect's whitelist. Zod's `.regex()` records a `regex` format, which is never sent (grammar-compiling hosts answer `Unknown format: regex`); the `pattern` still is where the dialect allows it.
-- An open record with a plain string key leaves out `propertyNames`, which constrains nothing there and which DeepInfra and Cloudflare reject.
-- Schemas that name a definition with `.meta({ id })` work under every dialect.
-
-## Format families
-
-A model's strict-mode JSON Schema dialect is one of four families. Each provider's strict mode is its own beast — the dialects are NOT interchangeable:
-
-| Family | What's distinctive |
-|---|---|
-| `openai` | Records → array-of-pairs, tuples → numeric-key objects, `optional → T \| null`, all fields required. Numeric bounds (`minimum`/`maximum`/`exclusive*`/`multipleOf`), `minItems`/`maxItems`, and `minLength`/`maxLength` are kept. |
-| `anthropic` | Closed objects + all-required honored, but no recursive schemas, no length / numeric / item-count constraints, tuples collapse to `items: anyOf`, per-request slot budgets. Formats limited to `date-time`, `time`, `date`, `duration`, `email`, `hostname`, `uri`, `ipv4`, `ipv6`, `uuid`. No spelling for `z.any()` / `z.unknown()`, and structured output is always strict (see above). |
-| `google` | Standard `prefixItems`, `anyOf`, named `$defs`/`$ref` and `$ref: '#'` recursion, numeric and item-count bounds, `propertyOrdering` emitted, restricted format whitelist (date-time / date / time only). No `allOf`, `pattern`, or string lengths. `z.any()` still emits the empty schema `{}`: Gemini rejects a recursive `$defs/Any` as a ref loop through required values. |
-| `xai` | Grok 4+. `anyOf` and `oneOf`, non-circular `$defs`, `prefixItems` tuples, open records, formats including `uri`, `pattern`, and length / item / numeric bounds. No `allOf`; recursion goes through the cycle breaker and `z.any()` is a flat `anyOf`. |
-
-`@aeye/core` ships nine `FormatDescriptor` constants encoding all this: `OPENAI_STRICT`, `ANTHROPIC_STRICT`, `GOOGLE_STRICT`, `XAI_STRICT`, `LENIENT`, plus four non-strict family aliases. See the [`@aeye/core` README](https://github.com/ClickerMonkey/aeye/blob/main/packages/core/README.md#strict-mode) for the full descriptor table and how to register a custom one.
+```typescript
+const schema = a.object({ name: a.string(), tags: a.record(a.string()), note: a.string().optional() });
+// OpenAI strict sees  { name, tags: [{ key, value }], note: string | null }
+// Gemini sees         { name, tags: { [k]: string }, note?: string }
+// call() always gets  { name: string; tags: Record<string, string>; note?: string }
+```
 
 ## Where a model's dialect comes from
 
@@ -192,23 +171,22 @@ also adds the `'toolsStrict'` capability, and `'none'` removes it.
 
 ## Validation roundtrip
 
-When a strict-capable model returns its dialect's wire shape (e.g. an array-of-pairs record from OpenAI), the Prompt's validator needs to accept that shape. `@aeye` handles this transparently — the chosen descriptor id is pinned on the request before it's sent, and the same descriptor's `strictify` rewrite is applied to the schema during validation. The cache makes both calls hit the same Zod object reference.
-
-You don't have to do anything for this to work — but if you're authoring a custom Prompt validator or post-processing tool args yourself, use `strictify(schema, descriptor)` from `@aeye/core` to get the matching shape. See the [core README](https://github.com/ClickerMonkey/aeye/blob/main/packages/core/README.md#strict-mode) for the schema utility reference.
+The plan is pinned on the request's tool definitions and response format, and the prompt decodes every answer through that same plan (`plan.decodeCall`, `plan.output.parse`), so what was sent, how the answer is decoded and what an error says can't drift apart. You don't have to do anything for this to work. To decode yourself, plan with `profileFor(model).request([...])` and use the entry's `parse` / `parseText` (see [Schemas](./schemas.md)).
 
 ## When to override
 
 | Situation | What to do |
 |---|---|
-| You want every tool strict, no fallback. | `strict: true` on each tool, and add a strict-capable model to your config. |
-| You have many tools and Anthropic is in the mix. | Default `strict: 1` plus `strict: <higher>` on the most-important ones. The budget allocator picks the right ones to ship strict. |
-| You want NO strict on a tool that has a recursive schema. | `strict: false` — Anthropic strict can't represent recursion (or `z.any()`), and such a tool already degrades there; opt out explicitly to keep it non-strict everywhere. |
-| A model in your config supports strict but isn't in `strictSupport`. | Add a custom override: `{ provider, modelId, overrides: { strictFormat: 'openai' } }`. |
-| `strictSupport` marks a model as strict-capable but it's actually broken. | Override with `strictFormat: 'none'` to clear the capability. |
+| You want every tool strict, no fallback. | `strict: true` on each tool, add a strict-capable model to your config, and check `plan.degradations` (or plan with `failOnDegrade`). |
+| You have many tools and Anthropic is in the mix. | Default `strict: 1` plus `strict: <higher>` on the most important ones. The planner gives them the strict slots first. |
+| You want NO strict on a tool. | `strict: false`. |
+| A model in your config supports strict but its data doesn't say so. | Override it: `{ provider, modelId, overrides: { schema: { base: 'openai' }, capabilities: new Set([..., 'toolsStrict']) } }`, or `strictFormat: 'openai'`. |
+| A model's data marks it strict-capable but it's actually broken. | Override with `strictFormat: 'none'` to clear the capability. |
+| You need a dialect that isn't built in. | `registerProfile(profile)` from `@aeye/schema`; a model's `schema` can also say its whole dialect inline. |
 
 ## Related
 
-- [`@aeye/core` strict mode](https://github.com/ClickerMonkey/aeye/blob/main/packages/core/README.md#strict-mode) — the descriptor / schema-utility layer.
+- [Schemas guide](./schemas.md) — the `a` builder, dynamic types, decoding, errors for the model.
 - [Tool Calling guide](./tool-calling.md) — strict applies to tool input schemas.
 - [Structured Output guide](./structured-output.md) — strict applies to response schemas too.
-- [Models concept](../concepts/models.md) — `strictSupport` and the curated table.
+- [Models concept](../concepts/models.md) — `ModelInfo.schema` and capabilities.

@@ -54,7 +54,7 @@ ChatAPI automatically detects required capabilities from the request:
 | Audio in messages | `hearing` |
 | `request.reason` set | `reasoning` |
 | `responseFormat: 'json'` | `json` |
-| `responseFormat: { type: zodSchema }` | `structured` |
+| `responseFormat: { type: schema.bind() }` | `structured` |
 | `request.tools` present | `tools` |
 | Stream mode | `streaming` |
 

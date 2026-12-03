@@ -16,14 +16,18 @@ new Tool<TContext, TMetadata, TName, TParams, TOutput, TRefs>(input: ToolInput)
 |----------|------|----------|-------------|
 | `name` | `string` | Yes | Unique tool name |
 | `description` | `string` | Yes | Description shown to AI model |
-| `schema` | `ZodType \| (ctx) => ZodType` | Yes | Input parameter schema |
+| `schema` | `a` schema, or a bundle whose dynamic step takes `ctx` | Yes | Argument schema ([`@aeye/schema`](/guides/schemas)); `TParams` is inferred from it |
 | `call` | `(input, refs, ctx) => output` | Yes | Implementation function |
 | `instructions` | `string` | No | Handlebars template for usage guidance |
-| `instructionsFn` | `(ctx) => string` | No | Dynamic instructions |
-| `input` | `(ctx) => object` | No | Template variables for instructions |
+| `instructionsFn` | `(ctx, encode) => string` | No | Dynamic instructions; `encode(value)` writes arguments in the model's shape |
+| `input` | `(ctx, encode) => object` | No | Template variables for instructions |
 | `strict` | `boolean \| number` | No | Strict tool inputs: `true` requires, `false` disables, a number is a preference priority (default: `1`) |
 | `refs` | `Component[]` | No | Referenced components |
 | `validate` | `(input, ctx) => void` | No | Post-parse validation |
+| `errorFormat` | `ErrorFormatInput` | No | How bad arguments are told to the model: `'summary' \| 'list' \| 'markers' \| 'full'` (default) or options |
+| `schemaDelivery` | `SchemaDelivery` | No | `'auto'` (default), `'structured'` or `'prompt'` |
+| `maxArgsLength` | `number` | No | Reject raw arguments longer than this before parsing |
+| `parallelClaims` | `string[] \| (input, ctx) => string[] \| undefined` | No | What a call operates on; conflicting parallel calls run one after another |
 | `applicable` | `(ctx) => boolean` | No | Availability check |
 | `metadata` | `object` | No | Static metadata |
 | `metadataFn` | `(input, ctx) => object` | No | Dynamic metadata |
@@ -60,22 +64,26 @@ Check if the tool is available in the given context.
 const available = await tool.applicable(ctx);
 ```
 
-### `parse(ctx, args, schema?)`
+### `parse(ctx, args, plan?, onRepairAttempt?, { errorFormat }?)`
 
-Parse and validate raw arguments against the schema.
+Decode and validate raw arguments through the request's plan (a lenient plan when none is given), returning the code-shape value. Bad arguments throw a `ToolInputError` whose message is written for the model.
 
 ```typescript
 const parsed = await tool.parse(ctx, '{"city": "Paris"}');
 ```
+
+### `encoder(ctx, plan?)`
+
+A value-only encoder of the tool's arguments in the plan's wire shape (the code shape without a plan): `(await tool.encoder(ctx))({ city: 'Paris' })`.
 
 ### `compile(ctx)`
 
 Compile instructions and schema for AI model consumption.
 
 ```typescript
-const [instructions, definition] = await tool.compile(ctx);
+const [instructions, definition] = (await tool.compile(ctx))!;
 // instructions: rendered template string
-// definition: { name, description, parameters, strict, format, defer, async }
+// definition: { name, description, parameters (the bound schema), strict, errorFormat, format, defer, async }
 ```
 
 Returns `undefined` if `applicable()` returns `false`.
@@ -88,7 +96,7 @@ Get tool metadata (static or dynamic).
 
 ### `TEXT_TOOL_SCHEMA`
 
-The schema of a free-text tool, `z.object({ input: z.string() })`. A tool with `format` set receives its text as `input`:
+The schema of a free-text tool, `a.object({ input: a.string() })`. A tool with `format` set receives its text as `input`:
 
 ```typescript
 import { TEXT_TOOL_SCHEMA } from '@aeye/core';
@@ -107,7 +115,7 @@ const runShell = ai.tool({
 A `ToolDefinition`'s description for providers that send a free-text tool as an ordinary one-field function: for a `{ type: 'grammar' }` format, the grammar its input must match is appended, since the function can't carry it. Any other tool's description comes back unchanged.
 
 ```typescript
-describeTool({ name: 'calc', description: 'Evaluate', parameters: TEXT_TOOL_SCHEMA,
+describeTool({ name: 'calc', description: 'Evaluate', parameters: TEXT_TOOL_SCHEMA.bind(),
   format: { type: 'grammar', syntax: 'regex', definition: '[0-9+*/() -]+' } });
 // 'Evaluate\n\nThe input must match this regex grammar:\n[0-9+*/() -]+'
 ```

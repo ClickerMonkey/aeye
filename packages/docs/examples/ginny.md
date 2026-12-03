@@ -18,8 +18,8 @@ ginny "add 2 and 3"         # one-shot
 | **Multi-provider** | OpenAI + OpenRouter + AWS Bedrock; credentials probed via standard SDK chain (env, `aws sso login`, IAM role, `~/.aws/credentials`). |
 | **Sub-agents** | Five specialized agents (programmer / architect / designer / dba / researcher), each with their own toolset. The programmer recursively spins up new programmers when designing fn bodies. |
 | **Adaptive tool selection** | Catalog searches use embedding-based filtering when corpus size exceeds a threshold; small catalogs return everything. |
-| **Structured output** | Sub-agents produce typed gin `ExprDef` / `TypeDef` JSON via Zod schemas — the LLM literally cannot return invalid expressions. |
-| **Strict mode** | Wires in [`strictSupport`](../guides/strict-mode.md) from `@aeye/models` so gpt-4o / claude 4.5+ / gemini 2.0+ get grammar-constrained tool inputs. |
+| **Structured output** | Sub-agents produce typed gin `ExprDef` / `TypeDef` JSON via `@aeye/schema` (`a`) schemas built from gin's grammar — rendered strict per model, and decoded back into gin's types. |
+| **Strict mode** | Loads `models` from `@aeye/models`, whose per-model schema rules give gpt-4o / claude 4.5+ / gemini 2.0+ grammar-constrained tool inputs ([Strict Mode](../guides/strict-mode.md)). |
 | **Prompt files** | Loads `cletus.md` / `agents.md` / `claude.md` from the working directory as system context. |
 | **Context management** | Per-sub-agent context with run-state isolation; usage and cost accumulate across the session. |
 | **Hooks** | Provider-level request/response logging with payload-size tracking; AI-level model-selection logging. |
@@ -66,7 +66,7 @@ Filenames are identity. You can hand-edit any file between sessions; ginny picks
 
 ### AI wiring (`packages/ginny/src/ai.ts`)
 
-Multi-provider setup with `strictSupport` wired in so strict-capable model families auto-engage strict mode:
+Multi-provider setup with `@aeye/models` loaded, so strict-capable models engage strict mode from their schema rules (`strictSupport` is now an empty, deprecated array; splatting it changes nothing):
 
 ```typescript
 import { models, strictSupport } from '@aeye/models';
@@ -99,7 +99,7 @@ GIN_RESEARCHER_MODEL=...
 
 ### Strict tool schemas (`packages/gin/src/schemas.ts`)
 
-The build / test / finish loop schemas use `strict: true` because malformed gin expressions are unrecoverable — the agent must produce valid `ExprDef` JSON or fail loudly. With `strictSupport` wired in, selection only considers strict-capable models for these prompts.
+The build / test / finish loop schemas use `strict: true` because malformed gin expressions are unrecoverable — the agent must produce valid `ExprDef` JSON or fail loudly. Selection only considers strict-capable models for these prompts.
 
 ## When to look at ginny
 
@@ -123,4 +123,4 @@ npm run build              # bundled dist/index.js with shebang
 
 - [`@aeye/gin`](../gin/) — the typed-program runtime ginny is built on.
 - [Cletus example](./cletus.md) — another full-CLI agent built on `@aeye`, with adaptive tool selection.
-- [Strict Mode guide](../guides/strict-mode.md) — what `strictSupport` engages.
+- [Strict Mode guide](../guides/strict-mode.md) — how strict mode is chosen per model.

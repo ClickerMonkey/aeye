@@ -40,6 +40,8 @@ type Context<TContext, TMetadata> = TContext & {
   forgetRetries?: number;       // context-trim retries, default 1
   userTurn?: string;            // user message a prompt adds with no conversation; default DEFAULT_USER_TURN ('Begin.')
   toolRetries?: number;         // default 2
+  errorFormat?: ErrorFormatInput;              // how bad args/outputs are told to the model; default 'full'
+  schemaFallbacks?: readonly SchemaFallback[]; // steps when a provider rejects a schema; default SCHEMA_FALLBACKS
   instance?: Instance<any>;     // current execution instance
   runner?: Runner;              // override how components execute (see withEvents)
   toolCallId?: string;          // set by the prompt loop before a tool's call()
@@ -67,25 +69,36 @@ interface Message {
   tokens?: number;          // used for automatic context trimming
   name?: string;
   toolCallId?: string;      // role: 'tool' — links result to a ToolCall
+  failure?: ErrorKind;      // role: 'tool' — set on a failed result: 'model' | 'tool'
   toolCalls?: ToolCall[];   // role: 'assistant' — model wants to call tools
   refusal?: string;
-  reasoning?: Reasoning;
+  reasoning?: Reasoning;    // `reasoning.provider` names who produced it (replayed only to that provider)
   cache?: Record<string, any>;
 }
 
-interface MessageContent {           // type: 'text' | 'image' | 'file' | 'audio'
+interface MessageContent {           // type: 'text' | 'image' | 'file' | 'audio' | 'video'
   type: MessageContentType;
   content: Resource;                 // string | URL | Blob | Uint8Array | stream | ...
   format?: string;                   // 'png', 'mp3', 'pdf', ...
+  name?: string;                     // file name shown to the model
+  detail?: ContentDetail;            // 'auto' | 'low' | 'high' | 'original'
+  cacheBreakpoint?: boolean;         // end of a reusable prefix the provider should cache
 }
 
-interface ToolCall { id: string; name: string; arguments: string; } // arguments = JSON string
+interface ToolCall {
+  id: string; name: string;
+  arguments: string;                 // JSON string
+  invalid?: string;                  // set by a relaying provider that already found the args wrong
+}
 interface ToolDefinition {
   name: string; description?: string;
   parameters: Bound<unknown>;        // the bound `a` schema; rendered by the provider's plan
   strict?: boolean | number;
   errorFormat?: ErrorFormatInput;    // how bad args are told to the model
   plan?: RenderedRequest;            // pinned by prepareRequest; the prompt decodes through it
+  format?: ToolTextFormat;           // free text ({ type: 'text' }) or grammar-constrained text instead of JSON
+  defer?: boolean;                   // loaded only when the model searches for it
+  async?: boolean;                   // the model keeps working while the tool runs
 }
 ```
 
@@ -105,11 +118,22 @@ interface Request extends BaseRequest {   // BaseRequest: { model?: ModelInput; 
   logitBias?: Record<string, number>;
   tools?: ToolDefinition[];
   toolsOneAtATime?: boolean;
-  toolChoice?: ToolChoice;        // 'auto' | 'none' | 'required' | { tool: string }
+  toolChoice?: ToolChoice;        // 'auto' | 'none' | 'required' | { tool: string } | { allowed: string[]; required? }
   responseFormat?: ResponseFormat;// 'text' | 'json' | { type: Bound, strict, schemaDelivery?, errorFormat?, plan? }
-  reason?: { effort?: 'low'|'medium'|'high'; maxTokens?: number };
+  errorFormat?: ErrorFormatInput; // for every schema in the request (a tool's/prompt's own wins)
+  plan?: RenderedRequest;         // set by prepareRequest
+  templates?: RequestTemplates;   // text re-rendered for the plan once the model is known
+  reason?: Reason;                // { effort?: ReasoningEffort; maxTokens?; mode?: 'pro'; context?; summary?; exclude? }
   cacheKey?: string;
   userKey?: string;
+  seed?: number;
+  verbosity?: Verbosity;          // 'low' | 'medium' | 'high'
+  serviceTier?: ServiceTier;      // 'auto' | 'default' | 'flex' | 'fast' | 'scale'
+  metadata?: Record<string, string>; // tags the provider stores with the request
+  modalities?: OutputModality[];  // 'text' | 'image' | 'audio'
+  audio?: AudioOutput;            // voice and format when modalities includes audio
+  hostedTools?: HostedTool[];     // tools the provider runs itself (web search, ...)
+  moderate?: boolean;             // run the provider's moderation
 }
 
 interface Response extends BaseResponse {  // BaseResponse: { usage?, model, extra? }
@@ -118,6 +142,11 @@ interface Response extends BaseResponse {  // BaseResponse: { usage?, model, ext
   finishReason: FinishReason;     // 'stop' | 'length' | 'tool_calls' | 'content_filter' | 'refusal'
   refusal?: string;
   reasoning?: Reasoning;
+  citations?: Citation[];
+  images?: GeneratedImage[];
+  audio?: GeneratedAudio;
+  moderation?: Moderation;
+  serviceTier?: ServiceTier;
 }
 
 interface Chunk extends BaseChunk {        // streaming delta
@@ -128,12 +157,33 @@ interface Chunk extends BaseChunk {        // streaming delta
   finishReason?: FinishReason;
   refusal?: string;
   reasoning?: Reasoning;
+  citations?: Citation[];
+  images?: GeneratedImage[];
+  audio?: GeneratedAudio;         // partial; join with accumulateAudio
+  moderation?: Moderation;
+  serviceTier?: ServiceTier;
 }
 ```
 
+`REASONING_EFFORTS` lists the efforts, cheapest first: `'none' | 'minimal' | 'low' | 'medium' | 'high' | 'xhigh' | 'max'` (`ReasoningEffort`). Models accept different subsets; `@aeye/ai` clamps to what the model takes.
+
 ## Usage
 
-`Usage` mirrors model pricing for cost tracking — per-modality token counts (`text`, `audio`, `image`, `reasoning`, `embeddings`) plus an optional `cost` in dollars. See `src/types.ts` for the full shape.
+`Usage` mirrors model pricing for cost tracking — per-modality token counts (`text`, `audio`, `image`, `reasoning`, `embeddings`), hosted tool calls by type (`tools`), plus an optional `cost` in dollars.
+
+```typescript
+interface Usage {
+  text?: { input?; output?; cached?; cacheWrite?; cacheWriteLong? };
+  audio?: { input?; output?; seconds? };
+  image?: { input?; tokens?; output?: { quality; size: { width; height }; count }[] };
+  reasoning?: { input?; output?; cached? };
+  embeddings?: { count?; tokens?; images? };
+  tools?: Partial<Record<HostedToolType, number>>;
+  cost?: number;
+}
+```
+
+Each text token is counted once, in the category it is billed at. The prompt is `input + cached + cacheWrite + cacheWriteLong`, so **`text.input` is only the part neither read from nor written to the prompt cache**: a prompt that is almost all cache reads or writes has a tiny `input`. Providers whose APIs report prompt totals (OpenAI, OpenRouter) split them into these fields. `cacheWriteLong` is a longer-lived cache tier priced apart from `cacheWrite` (OpenAI's 12-hour writes) and is not counted in `cacheWrite`. `output` excludes reasoning tokens (those are `reasoning.output`).
 
 ## Instances & Events (lifecycle tracking)
 
@@ -170,11 +220,13 @@ await prompt.get('result', { text: 'hi' }, { execute, messages: [], runner });
 ## `common.ts` utilities
 
 - `resolveFn(fn, reprocess?)` — normalizes a `Fn<R, A>` (value | promise | function) into `(...args) => Promise<R>`. The pattern behind every `schema`/`config`/`input`/`*Fn` field.
-- Usage helpers: `accumulateUsage(target, add)`, `getInputTokens`, `getOutputTokens`, `getTotalTokens`, `accumulateReasoning`, `getReasoningText`.
+- Usage helpers: `accumulateUsage(target, add)`, `getInputTokens`, `getOutputTokens`, `getTotalTokens` (`getInputTokens` sums the `input` fields only, not `cached`/`cacheWrite`).
+- Reasoning/audio helpers: `accumulateReasoning`, `getReasoningText`, `replaysTo(reasoning, provider)` (whether a provider gets this reasoning back), `accumulateAudio`.
 - Conversion helpers: `getModel(input)`, `getResponseFromChunks(chunks, model?)`, `getChunksFromResponse(response)`.
+- JSON helpers: `extractJSONObject(text)`, `repairStringEncodedFields(...)` (top-level fields a model sent as JSON strings).
 - Async helpers: `isPromise`, `isAsyncGenerator`, `isSettled`, `resolve`, `yieldAll`, `consumeAll`.
 - `Fn<R, A>`, `FnResult`, `FnArgs`, `FnResolved`, `Resolved<T>` type helpers.
 
 ## `to.ts` resource helpers (Node only — excluded from the browser build)
 
-`getResourceFormat`, `toURL`, `toBase64`, `toText`, `toStream`, `toReadableStream`, `toFile` — convert a `Resource` (string, URL, Blob, Uint8Array, stream, file path, …) to the form a provider needs. Import these only in Node contexts; the browser entry omits them.
+`getResourceFormat`, `toURL`, `toBase64`, `toText`, `toStream`, `toReadableStream`, `toFile`, plus MIME helpers `normalizeMimeType`, `sniffMimeType(bytes)` (tells untyped bytes by their signature) and `mimeExtension` — convert a `Resource` (string, URL, Blob, Uint8Array, stream, file path, …) to the form a provider needs. Import these only in Node contexts; the browser entry omits them.

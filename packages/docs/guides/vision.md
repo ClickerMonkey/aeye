@@ -66,9 +66,9 @@ Process images within tool calls:
 const analyzeImage = ai.tool({
   name: 'analyzeImage',
   description: 'Analyze an image',
-  schema: z.object({
-    path: z.string(),
-    question: z.string(),
+  schema: a.object({
+    path: a.string(),
+    question: a.string(),
   }),
   call: async ({ path, question }, _refs, ctx) => {
     const response = await ctx.ai.image.analyze.get({

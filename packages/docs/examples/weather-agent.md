@@ -5,7 +5,7 @@ An AI assistant that checks the weather and gives clothing advice.
 ```typescript
 import { AI } from '@aeye/ai';
 import { OpenAIProvider } from '@aeye/openai';
-import z from 'zod';
+import { a } from '@aeye/core';
 
 const openai = new OpenAIProvider({ apiKey: process.env.OPENAI_API_KEY! });
 const ai = AI.with().providers({ openai }).create();
@@ -15,9 +15,9 @@ const getWeather = ai.tool({
   name: 'getWeather',
   description: 'Get current weather for a city',
   instructions: 'Use this tool to fetch current weather data for {{location}}.',
-  schema: z.object({
-    location: z.string().describe('City name, e.g. "San Francisco"'),
-    units: z.enum(['celsius', 'fahrenheit']).default('celsius'),
+  schema: a.object({
+    location: a.string().describe('City name, e.g. "San Francisco"'),
+    units: a.enum(['celsius', 'fahrenheit']).default('celsius'),
   }),
   call: async ({ location, units }) => {
     // In production, call a real weather API
@@ -42,10 +42,10 @@ The user is visiting {{destination}}.
 Check the weather and suggest what to wear.`,
   input: (input: { destination: string }) => ({ destination: input.destination }),
   tools: [getWeather],
-  schema: z.object({
-    suggestion: z.string().describe('Clothing and packing suggestion'),
-    temperature: z.number().describe('Current temperature'),
-    condition: z.string().describe('Weather condition'),
+  schema: a.object({
+    suggestion: a.string().describe('Clothing and packing suggestion'),
+    temperature: a.number().describe('Current temperature'),
+    condition: a.string().describe('Weather condition'),
   }),
 });
 

@@ -23,7 +23,8 @@ interface OpenAIConfig {
   baseURL?: string;
   organization?: string;
   project?: string;
-  store?: boolean;
+  store?: boolean;                     // default false; never on for a call that requires ZDR
+  privacy?: ProviderPrivacy;           // { requireZDR?, zdrAccount? }: zero data retention
   api?: 'auto' | 'chat' | 'responses'; // default 'auto'
   retry?: RetryConfig;
   retryEvents?: RetryEvents;
@@ -39,12 +40,21 @@ interface OpenAIConfig {
     rerank?: ModelInput;          // no default; used by subclasses with a /rerank endpoint (OpenRouter)
   };
   hooks?: OpenAIHooks;
+  connectWebSocket?: RealtimeConnect;  // opens a live transcription session's WebSocket; Node's WebSocket by default
 }
 ```
 
-With `api: 'auto'`, chat uses Chat Completions unless the model is Responses-only (`metadata.responsesOnly` in its registry entry, or by id: codex, pre-5.6 pro, deep-research, computer-use), the request has `hostedTools`, a tool sets `format`, `defer`, or `async`, `reason` sets `mode`, `summary`, or `context`, or the request has tools and a reasoning `effort` other than `none`; then it uses the Responses API.
+With `api: 'auto'`, chat uses Chat Completions unless the model is Responses-only (`providerOptions.openai.responsesOnly` in its `ModelInfo`; nothing is read from the id), the request has `hostedTools`, a tool sets `format`, `defer`, or `async`, `reason` sets `mode`, `summary`, or `context`, or the request has tools and a reasoning `effort` other than `none`; then it uses the Responses API.
 
 Subclasses can override the protected `defaults` property to supply their own default model ids.
+
+### `OpenAIModelOptions`
+
+Per-model behaviour, read from `ModelInfo.providerOptions.openai` (filled by `@aeye/models`, much of it measured against the live API): `responsesOnly`, `chatOnly`, `reasoningOffOnly`, `defaultEffort`, `chatEfforts`, `responsesEfforts`, `responsesRefuses`, `chatToolsWhileReasoning`, `parallelToolCalls`, `serviceTiers`, `toolSearch`, `customTools`, `cacheBreakpoints`, `reasoningModes`, `reasoningContexts`, `reasoningSummaries`, `dimensions`, `transcriptionFormats`, `transcriptionChunking`, `liveTurns` (`'vad' | 'client'`), `transparentBackground`, `inputFidelity`, `partialImages`. A model without data gets `OPENAI_MODEL_DEFAULTS` (`{ responsesOnly: false }`); a model without schema rules gets `OPENAI_SCHEMA_DEFAULTS` (`{ base: 'openai' }`). `openaiModelOptions(model, provider?)` reads them.
+
+### Live transcription
+
+`transcribeLive(request, ctx, config?)` runs a Realtime API transcription session (`wss://.../v1/realtime?intent=transcription`, PCM16 at `REALTIME_SAMPLE_RATE` 24000). Exported helpers: `realtimeTranscribe(options)`, `realtimeURL(baseURL)`, `connectWebSocket` (the default `RealtimeConnect`), and the `RealtimeSocket` / `RealtimeTranscription` types.
 
 ### `RetryConfig`
 
@@ -82,6 +92,7 @@ Image analysis runs as chat, so it reports through the `chat` (or `responses`) h
 | `chatHeaders(params)` | Extra HTTP headers for a Chat Completions request; none by default (`OpenRouterProvider` adds `x-anthropic-beta` for strict tools) |
 | `send(op, run, request, params, call)` | Runs an API call with retries inside the operation's `beforeRequest` / `onError` hooks; a context-window rejection becomes `ContextWindowError` |
 | `finish(op, run, request, params, response)` | Reports a response to the operation's `afterRequest` hook and returns it |
+| `augmentEmbeddingResponse?(result, response, config)` | Reads an OpenAI-compatible endpoint's extra embedding fields into the response (`OpenRouterProvider` reads its cost) |
 
 ### Decisions and Batches
 

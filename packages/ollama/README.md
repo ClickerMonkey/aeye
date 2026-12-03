@@ -28,7 +28,7 @@ import { OllamaProvider } from '@aeye/ollama';
 const ollama = new OllamaProvider({ keepAlive: '10m' });
 const ai = AI.with().providers({ ollama }).create();
 
-const response = await ai.chat.get([{ role: 'user', content: 'Hello!' }], { metadata: { model: 'qwen2.5:3b' } });
+const response = await ai.chat.get({ messages: [{ role: 'user', content: 'Hello!' }] }, { metadata: { model: 'qwen2.5:3b' } });
 
 const { answers } = await ai.decide.get({
   input: 'The printer is on fire.',

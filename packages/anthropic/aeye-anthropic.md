@@ -74,6 +74,7 @@ const ai = AI.with().providers({ anthropic }).create({
 | `retry`, `retryEvents` | Retries (below) and their events. |
 | `hooks` | `chat`, `countTokens`, `batch`: `beforeRequest(request, params, ctx, metadata)`, `afterRequest(...)`, `onError(...)`. |
 | `defaultModels` | `chat`, `imageAnalyze` (default `claude-sonnet-5-5`). |
+| `privacy` | Zero data retention: `requireZDR` (every call requires it), `zdrAccount` (the organization has Anthropic's ZDR agreement). See [Zero data retention](#zero-data-retention). |
 
 ## How requests map
 
@@ -103,6 +104,10 @@ Retries follow the API: `x-should-retry` decides when present; otherwise connect
 - `analyzeImage` / `analyzeImageStream` — vision as chat.
 
 Not offered (Claude has no such endpoints): embeddings, image generation and editing, speech, transcription, rerank, decisions.
+
+## Zero data retention
+
+Anthropic grants zero data retention per organization, by agreement; there is no request parameter. Say the organization has it with `privacy: { zdrAccount: true }`; a call that requires ZDR (`metadata.zdr`, or `privacy.requireZDR`) is then sent as it is, and code execution, the MCP connector, batches and file uploads are refused. Covered Models (Fable, Mythos) need 30-day retention and are refused. Without the flag, ZDR calls are refused with `ZDRError`.
 
 ## Live validation
 

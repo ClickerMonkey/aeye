@@ -14,13 +14,13 @@ hero:
 features:
   - icon: "\U0001F3AF"
     title: Multi-Provider
-    details: Single interface for OpenAI, Anthropic, OpenRouter, Replicate, AWS Bedrock, and custom OpenAI-compatible providers.
+    details: Single interface for OpenAI, Anthropic, Google Gemini, OpenRouter, Ollama, Replicate, AWS Bedrock, and custom OpenAI-compatible providers.
   - icon: "\U0001F916"
     title: Intelligent Model Selection
     details: Automatic model selection based on capabilities, cost, speed, and quality with weighted scoring.
   - icon: "\U0001F6E1\uFE0F"
     title: Type-Safe
-    details: Strongly-typed context and metadata with full compiler validation. Zod schemas for tool inputs and structured outputs.
+    details: Strongly-typed context and metadata with full compiler validation. @aeye/schema (`a`) schemas for tool inputs and structured outputs, rendered in each model's own strict dialect.
   - icon: "\U0001F9E9"
     title: Composable Components
     details: Build sophisticated AI workflows with Tools, Prompts, and Agents that compose together naturally.
@@ -40,7 +40,7 @@ features:
 ```typescript
 import { AI } from '@aeye/ai';
 import { OpenAIProvider } from '@aeye/openai';
-import z from 'zod';
+import { a } from '@aeye/core';
 
 const openai = new OpenAIProvider({ apiKey: process.env.OPENAI_API_KEY! });
 const ai = AI.with().providers({ openai }).create();
@@ -49,7 +49,7 @@ const ai = AI.with().providers({ openai }).create();
 const getWeather = ai.tool({
   name: 'getWeather',
   description: 'Get weather for a city',
-  schema: z.object({ city: z.string() }),
+  schema: a.object({ city: a.string() }),
   call: async ({ city }) => ({ temp: 72, condition: 'sunny' }),
 });
 
@@ -60,7 +60,7 @@ const advisor = ai.prompt({
   content: 'Check the weather in {{city}} and suggest what to wear.',
   input: (input: { city: string }) => input,
   tools: [getWeather],
-  schema: z.object({ suggestion: z.string() }),
+  schema: a.object({ suggestion: a.string() }),
 });
 
 const result = await advisor.get('result', { city: 'Paris' });
@@ -72,6 +72,7 @@ console.log(result?.suggestion);
 | Package | Description |
 |---------|-------------|
 | [`@aeye/core`](/reference/core/types) | Core primitives: Tool, Prompt, Agent, and shared types |
+| [`@aeye/schema`](/guides/schemas) | The schema builder (`a`): typed schemas rendered per model, request-wide budgets, errors for the model |
 | [`@aeye/ai`](/reference/ai/ai-class) | Main AI library with model selection, APIs (chat, images, speech, transcription, embeddings, reranking, decisions, batches), and hooks |
 | [`@aeye/openai`](/providers/openai) | OpenAI provider (chat, images, speech, transcription, embeddings, decisions, batches) |
 | [`@aeye/anthropic`](/providers/anthropic) | Anthropic provider (Claude Messages API: chat, tools, thinking, caching, server tools, batches, files) |
@@ -79,5 +80,9 @@ console.log(result?.suggestion);
 | [`@aeye/ollama`](/providers/ollama) | Ollama provider (chat, embeddings, System One decisions) |
 | [`@aeye/replicate`](/providers/replicate) | Replicate open-source model provider |
 | [`@aeye/aws`](/providers/aws) | AWS Bedrock provider (Converse API) |
+| [`@aeye/google`](/providers/google) | Google Gemini provider (Gemini API and Vertex AI) |
+| `@aeye/query` | LLM-friendly relational query language, runtime and SQL converter |
 | [`@aeye/gin`](/gin/) | JSON-based programming language and type system for LLM-authored programs |
 | `@aeye/models` | Auto-generated model registry with pricing and capabilities |
+| `@aeye/resources` | Document loading, conversion, parsing, sectioning and slicing for context |
+| `@aeye/context` | CLI that copies the agent-oriented `aeye-*.md` docs of installed packages into your repo |

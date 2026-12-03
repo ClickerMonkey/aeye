@@ -264,7 +264,7 @@ the programmer still has `web_get_page` (fetch + strip HTML).
 
 Each session writes a verbose timeline to `./ginny.log` (truncated on
 startup). Tool inputs and outputs, full validation problems, full
-zod parse errors, and stack traces all land in the log; the terminal
+schema parse errors, and stack traces all land in the log; the terminal
 view stays compact (one line per error, capped at 200–4096 chars
 depending on context). When something goes sideways, `ginny.log` is
 where to look.

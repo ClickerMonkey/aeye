@@ -125,7 +125,7 @@ Multi-Provider Integration
 - Check that OpenAI and OpenRouter both have API keys for multi-provider tests
 
 ### Tests timeout
-- Increase timeout in `jest.config.js` (default is 60s)
+- Increase timeout in `jest.config.cjs` (default is 60s)
 - Check your internet connection
 - Verify provider API status pages
 
