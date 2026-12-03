@@ -1987,8 +1987,9 @@ export class Prompt<
         msg.tokens = getTotalTokens(msgUsage);
       }
       messageTokens = request.messages.map(m => m.tokens!);
-    } else if (usage?.text?.input) {
-      const spreadTokens = usage.text.input;
+    } else if (getInputTokens(usage) > 0) {
+      // The whole prompt, cache reads and writes included (`text.input` alone leaves them out).
+      const spreadTokens = getInputTokens(usage);
       const perMessage = Math.floor(spreadTokens / request.messages.length);
       messageTokens = request.messages.map(() => perMessage);
     } else {

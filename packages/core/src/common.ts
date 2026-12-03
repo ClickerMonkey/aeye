@@ -270,18 +270,25 @@ export function accumulateUsage(target: Usage, add?: Usage) {
 }
 
 /**
- * Calculate total input tokens from a Usage object.
- * Includes tokens from text, audio, image, reasoning input, and embeddings.
- * 
+ * Calculate total input tokens from a Usage object: the whole prompt.
+ * Includes text input plus the prompt tokens read from or written to the
+ * prompt cache (`text.cached`, `text.cacheWrite`, `text.cacheWriteLong`,
+ * which `text.input` leaves out), audio, image and reasoning input, cached
+ * reasoning tokens, and embeddings.
+ *
  * @param usage - The Usage object to calculate input tokens from
  * @returns Total input tokens
  */
 export function getInputTokens(usage?: Usage): number {
   if (!usage) return 0;
-  return (usage.text?.input || 0) + 
-         (usage.audio?.input || 0) + 
+  return (usage.text?.input || 0) +
+         (usage.text?.cached || 0) +
+         (usage.text?.cacheWrite || 0) +
+         (usage.text?.cacheWriteLong || 0) +
+         (usage.audio?.input || 0) +
          (usage.image?.input || 0) +
          (usage.reasoning?.input || 0) +
+         (usage.reasoning?.cached || 0) +
          (usage.embeddings?.tokens || 0);
 }
 
@@ -301,25 +308,16 @@ export function getOutputTokens(usage?: Usage): number {
 }
 
 /**
- * Calculate total tokens from a Usage object.
- * Includes all tokens: input, output, cached from all modalities.
+ * Calculate total tokens from a Usage object: `getInputTokens` (the whole
+ * prompt, cache reads and writes included) plus `getOutputTokens`. Each
+ * token is counted once.
  * Note: image.output represents generated images (not tokens), so it's excluded.
- * 
+ *
  * @param usage - The Usage object to calculate total tokens from
  * @returns Total tokens
  */
 export function getTotalTokens(usage?: Usage): number {
-  if (!usage) return 0;
-  return (usage.text?.input || 0) + 
-         (usage.text?.output || 0) + 
-         (usage.text?.cached || 0) +
-         (usage.audio?.input || 0) + 
-         (usage.audio?.output || 0) +
-         (usage.image?.input || 0) +
-         (usage.reasoning?.input || 0) + 
-         (usage.reasoning?.output || 0) + 
-         (usage.reasoning?.cached || 0) +
-         (usage.embeddings?.tokens || 0);
+  return getInputTokens(usage) + getOutputTokens(usage);
 }
 
 /**

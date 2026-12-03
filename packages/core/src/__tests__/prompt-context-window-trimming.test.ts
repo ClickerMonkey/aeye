@@ -367,3 +367,39 @@ describe('Prompt Forget Function Coverage', () => {
     }
   });
 });
+
+describe('Prompt forget: cached prompt tokens count toward the context window', () => {
+  const prompt = new Prompt({ name: 'cached-forget', description: 'Cached forget', content: 'Test' });
+  const forget = (usage: any) => (prompt as any).forget(
+    {
+      model: { id: 'm', contextWindow: 3000 },
+      maxTokens: 500,
+      messages: [
+        { role: 'system', content: 'sys' },
+        { role: 'user', content: 'u1' },
+        { role: 'assistant', content: 'a1' },
+        { role: 'user', content: 'u2' },
+        { role: 'assistant', content: 'a2' },
+        { role: 'user', content: 'u3' },
+      ],
+    },
+    {},
+    usage,
+  ) as Message[];
+
+  it('trims a prompt that is mostly cache reads (text.input alone is tiny)', () => {
+    // 3000 prompt tokens, 2990 of them read from the cache: over the 2500 that fit.
+    const kept = forget({ text: { input: 10, cached: 2990 } });
+    expect(kept.length).toBeLessThan(6);
+    expect(kept[0].role).toBe('system');
+    expect(kept[kept.length - 1].content).toBe('u3');
+  });
+
+  it('trims a prompt that is mostly cache writes', () => {
+    expect(forget({ text: { input: 10, cacheWrite: 2000, cacheWriteLong: 990 } }).length).toBeLessThan(6);
+  });
+
+  it('keeps a prompt that fits', () => {
+    expect(forget({ text: { input: 10, cached: 1990 } }).length).toBe(6);
+  });
+});

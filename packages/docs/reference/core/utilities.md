@@ -64,7 +64,7 @@ accumulateUsage(total, response2.usage);
 
 ### `getInputTokens(usage?)`
 
-Get total input tokens across all modalities.
+Get the whole prompt's tokens across all modalities: `text.input` plus the prompt tokens read from or written to the cache (`text.cached`, `text.cacheWrite`, `text.cacheWriteLong`), which `text.input` leaves out.
 
 ### `getOutputTokens(usage?)`
 
@@ -72,7 +72,7 @@ Get total output tokens across all modalities.
 
 ### `getTotalTokens(usage?)`
 
-Get total tokens (input + output) across all modalities.
+Get total tokens: `getInputTokens` + `getOutputTokens`, each token counted once.
 
 ## Response Utilities
 

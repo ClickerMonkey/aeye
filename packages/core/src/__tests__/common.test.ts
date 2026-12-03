@@ -18,6 +18,9 @@ import {
   getModel,
   getResponseFromChunks,
   getChunksFromResponse,
+  getInputTokens,
+  getOutputTokens,
+  getTotalTokens,
   withEvents,
 } from '../common.js';
 import { Usage, Chunk, Reasoning, Response, Component, Context, Events } from '../types.js';
@@ -364,6 +367,34 @@ describe('Common Utilities', () => {
 
       const results = await consumeAll(gen());
       expect(results).toEqual([1, 'string', { value: 'object' }, null]);
+    });
+  });
+
+  describe('getInputTokens / getTotalTokens', () => {
+    it('count the whole prompt: cache reads and writes, which text.input leaves out', () => {
+      const usage: Usage = {
+        text: { input: 10, output: 40, cached: 900, cacheWrite: 80, cacheWriteLong: 10 },
+        audio: { input: 5, output: 6 },
+        image: { input: 7 },
+        reasoning: { input: 1, output: 20, cached: 2 },
+        embeddings: { tokens: 3 },
+      };
+      expect(getInputTokens(usage)).toBe(10 + 900 + 80 + 10 + 5 + 7 + 1 + 2 + 3);
+      expect(getOutputTokens(usage)).toBe(40 + 6 + 20);
+      // Each token once: total is input plus output, nothing counted twice.
+      expect(getTotalTokens(usage)).toBe(getInputTokens(usage) + getOutputTokens(usage));
+    });
+
+    it('a cache-only prompt is not zero', () => {
+      expect(getInputTokens({ text: { cached: 1200 } })).toBe(1200);
+      expect(getInputTokens({ text: { cacheWrite: 300 } })).toBe(300);
+      expect(getTotalTokens({ text: { cached: 1200, output: 5 } })).toBe(1205);
+    });
+
+    it('no usage is zero', () => {
+      expect(getInputTokens()).toBe(0);
+      expect(getTotalTokens(undefined)).toBe(0);
+      expect(getTotalTokens({})).toBe(0);
     });
   });
 
