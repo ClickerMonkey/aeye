@@ -60,7 +60,6 @@ const getWeather = ai.tool({
 | `refs` | `Component[]` | Other components this tool can use |
 | `validate` | `(input, ctx) => void` | Custom validation after schema parsing |
 | `errorFormat` | `'summary' \| 'list' \| 'markers' \| 'full'` or options | How bad arguments are told to the model (default `'full'`) |
-| `schemaDelivery` | `'auto' \| 'structured' \| 'prompt'` | How the argument schema reaches the model (default `'auto'`) |
 | `maxArgsLength` | `number` | Reject raw arguments longer than this before parsing |
 | `applicable` | `(ctx) => boolean` | Context-based availability |
 | `metadata` | `object` | Static metadata |

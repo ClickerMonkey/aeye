@@ -3,7 +3,7 @@ import { SchemaParseError, type DecodedCall, type Encoder, type ErrorFormatInput
 import { NO_CLAIMS, ToolClaims } from './claims.js';
 import { Fn, resolveFn } from './common.js';
 import { planRequest, renderTemplate, schemaSource, trackedEncoder, type RequestPlan, type TemplateTrack, type ToolSchema } from './schema.js';
-import { Component, ComponentCompatible, Context, OptionalParams, Request, SchemaDelivery, ToolChoice, ToolDefinition, ToolTextFormat, Tuple } from './types.js';
+import { Component, ComponentCompatible, Context, OptionalParams, Request, ToolChoice, ToolDefinition, ToolTextFormat, Tuple } from './types.js';
     
 /**
  * A tool's description for providers that send a free-text tool as an
@@ -120,15 +120,6 @@ export interface ToolInput<
    * explicitly when strict is non-negotiable.
    */
   strict?: boolean | number;
-  /**
-   * Schema-delivery policy for this tool's parameter schema. Tri-state,
-   * default `'auto'`. Mirrors `PromptInput.schemaDelivery` / `SchemaDelivery`:
-   * `'auto'` sends the schema as structured output when the selected model's
-   * dialect can express it and otherwise falls back to prompt text;
-   * `'structured'` always sends it structured; `'prompt'` always delivers it
-   * as prompt text.
-   */
-  schemaDelivery?: SchemaDelivery;
   /** References to other components (tools, prompts, agents) that this tool utilizes */
   refs?: TRefs;
   /** The function that implements the tool's behavior. Receives the DECODED

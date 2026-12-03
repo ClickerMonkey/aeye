@@ -25,7 +25,6 @@ new Tool<TContext, TMetadata, TName, TParams, TOutput, TRefs>(input: ToolInput)
 | `refs` | `Component[]` | No | Referenced components |
 | `validate` | `(input, ctx) => void` | No | Post-parse validation |
 | `errorFormat` | `ErrorFormatInput` | No | How bad arguments are told to the model: `'summary' \| 'list' \| 'markers' \| 'full'` (default) or options |
-| `schemaDelivery` | `SchemaDelivery` | No | `'auto'` (default), `'structured'` or `'prompt'` |
 | `maxArgsLength` | `number` | No | Reject raw arguments longer than this before parsing |
 | `parallelClaims` | `string[] \| (input, ctx) => string[] \| undefined` | No | What a call operates on; conflicting parallel calls run one after another |
 | `applicable` | `(ctx) => boolean` | No | Availability check |
