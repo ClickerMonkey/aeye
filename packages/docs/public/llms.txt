@@ -1,31 +1,37 @@
 # @aeye — Multi-Provider AI Library for TypeScript
 
-> A modern, type-safe AI library for Node.js and TypeScript. Unified interface for OpenAI, OpenRouter, Replicate, AWS Bedrock, and custom providers with automatic model selection, cost tracking, streaming, and composable AI components.
+> A modern, type-safe AI library for Node.js and TypeScript. Unified interface for OpenAI, OpenRouter, Anthropic, Google Gemini, Replicate, AWS Bedrock, and custom providers with automatic model selection, cost tracking, streaming, and composable AI components.
 
 ## Packages
 
-- @aeye/core: Core primitives — Tool, Prompt, Agent classes and shared types
+- @aeye/schema: `a`, the LLM-first schema builder — named, recursive and dynamic types, per-model rendering (strict dialects), request-wide budgets, decoding back to the code shape, errors written for the model
+- @aeye/core: Core primitives — Tool, Prompt, Agent classes and shared types; re-exports `a`
 - @aeye/ai: Main library — AI class, model registry, APIs, lifecycle hooks, cost tracking
 - @aeye/openai: OpenAI provider — chat, vision, images, speech, transcription, embeddings, decisions, batches, reasoning
+- @aeye/anthropic: Anthropic provider — Claude via the Messages API
 - @aeye/openrouter: OpenRouter provider — multi-provider gateway, routing, ZDR, reranking, decisions, batches, model source
 - @aeye/replicate: Replicate provider — open-source models with adapter/transformer system
 - @aeye/aws: AWS Bedrock provider — Converse API for Claude, Llama, Mistral, Titan, Stability AI
 - @aeye/google: Google Gemini provider — Gemini API and Vertex AI: chat, tools, thinking, grounding, images, speech, transcription, embeddings, decisions
 - @aeye/models: Auto-generated model registry with pricing, capabilities, and Replicate transformers
+- @aeye/resources: Resource loading, conversion, parsing, sectioning and slicing
+- @aeye/gin: A JSON-typed, executable type & expression language for LLM agents (ginny: CLI built on it)
+- @aeye/query: An LLM-authorable relational query language, in-memory runtime and SQL converter
+- @aeye/context: `npx @aeye/context` flattens every installed @aeye package's agent docs (aeye-*.md) into one folder
 
 ## Quick Start
 
 ```typescript
 import { AI } from '@aeye/ai';
 import { OpenAIProvider } from '@aeye/openai';
-import z from 'zod';
+import { a } from '@aeye/core'; // or '@aeye/schema'
 
 const ai = AI.with<MyContext>()
   .providers({ openai: new OpenAIProvider({ apiKey: '...' }) })
   .create();
 
-const myTool = ai.tool({ name: 'getWeather', description: '...', schema: z.object({ city: z.string() }), call: async ({ city }) => ({ temp: 72 }) });
-const myPrompt = ai.prompt({ name: 'advisor', content: 'Check weather in {{city}}.', input: (i: { city: string }) => i, tools: [myTool], schema: z.object({ suggestion: z.string() }) });
+const myTool = ai.tool({ name: 'getWeather', description: '...', schema: a.object({ city: a.string() }), call: async ({ city }) => ({ temp: 72 }) });
+const myPrompt = ai.prompt({ name: 'advisor', content: 'Check weather in {{city}}.', input: (i: { city: string }) => i, tools: [myTool], schema: a.object({ suggestion: a.string() }) });
 const myAgent = ai.agent({ name: 'reviewer', refs: [myTool, myPrompt] as const, call: async (input, [tool, prompt], ctx) => { /* orchestrate */ } });
 ```
 
@@ -52,11 +58,47 @@ Key behaviours:
 
 - Model selection: requests pick a model by required capabilities (vision, tools, structured, reasoning, rerank, decision, ...) and cost/speed/accuracy weights, or use `metadata.model`.
 - Hooks: `ai.withHooks({ beforeModelSelection, onModelSelected, beforeRequest, afterRequest, afterBatch, onError })` for budgets and logging; batches run them too.
-- Prompts: Handlebars `content` is the system message; without a conversation a `userTurn` (default 'Begin.') is added. Output is parsed (Zod or custom `parse`), validated, then optionally `review`ed with feedback rounds (`reviewRetries`).
+- Prompts: Handlebars `content` is the system message; without a conversation a `userTurn` (default 'Begin.') is added. Output is decoded through the request plan into the schema's code shape (`a` schema, `.refine` checks), validated, then optionally `review`ed with feedback rounds (`reviewRetries`).
+- Schemas: tool arguments and prompt outputs are `a` schemas. Each request is planned for its model (`prepareRequest`): every schema is rendered in that model's JSON Schema dialect (strict where supported, degraded to fit limits), and answers are decoded back to the code shape. Bad arguments/outputs are told to the model in its own shape (`errorFormat`).
 - Schema fallbacks: when a provider rejects a schema (`SchemaRejectedError`), prompts step down `SCHEMA_FALLBACKS` (non-strict → JSON mode → text) instead of failing.
 - Error kinds: `PromptError` and its subclasses carry `kind: 'model' | 'tool'`.
 - Reasoning: `reason: { effort }` is clamped to the model's accepted efforts without turning reasoning off; replayed reasoning goes only to the provider that produced it.
 - Batches: `ai.batch` runs chat requests at about half price, results within a day.
+- Usage & cost: `usage.text.input` excludes cache reads (`cached`) and cache writes (`cacheWrite`, `cacheWriteLong`); each token is counted once, in the category it is billed at. An estimate that comes to $0 on a paid model uses `AIConfig.fallbackEstimate`.
+- Zero data retention: `metadata.zdr: true` selects only models/routes that keep nothing (`ModelInfo.privacy`).
+
+---
+
+## @aeye/schema — `a`
+
+```typescript
+import { a, profileFor } from '@aeye/core'; // a is also exported by '@aeye/schema'
+
+const Budget = a.object({
+  owner: a.string().describe('Who owns the budget.'),
+  limits: a.record(a.number().min(0)),
+  period: a.enum(['week', 'month']).default('month'),
+  note: a.string().optional(),       // optional = key absent after decoding (never undefined/null)
+});
+type Budget = a.infer<typeof Budget>;
+
+// Builders: a.string() a.number() a.int() a.boolean() a.null() a.literal() a.enum([...]) a.unknown() a.json()
+//   a.object({...}) a.array(T) a.tuple([...]) a.record(V) a.record(K, V) a.union([...]) a.discriminatedUnion(key, [...])
+//   a.intersection([...]) a.optional(T) a.nullable(T) a.codec(wire, { decode, encode }) a.fromJSONSchema(json)
+// Named/recursive/dynamic: a.define({ Node: ... a.ref('Node') ... }).result('Node')
+//   a.declare<{ Field: string }>().dynamic((ctx) => ({ Field: a.enum(ctx.fields) }), { key }).result(...)
+// Modifiers: .describe(text | fn) .title() .example(...) .refine(fn, message?) .optional() .nullable() .default(v)
+//   .brand<'X'>() .forPeople() .forModels(narrower); string().min/max/pattern/format; number().int/min/max/gt/lt;
+//   array().min/max; object().strict() .extend(shape) .rest(V)
+
+// Planning and decoding by hand (providers and prompts do this for you):
+const plan = profileFor(model).request([{ kind: 'output', schema: Budget }]);
+const out = plan.get('output');
+out.jsonSchema; out.strict; out.promptText; out.encoder(value);
+const res = out.parseText(answer); // { ok: true, value, stats } | { ok: false, issues, message, stats }
+```
+
+A tool's dynamic step takes the tool's context; a prompt's takes `(ctx, input)`. `errorFormat`: `'summary' | 'list' | 'markers' | 'full'` (default) or `{ detail, maxErrors, maxChars, suggestions, expected, context, depth }`, set on a tool/prompt, `ctx.errorFormat`, or per parse. Templates (tool `instructions`, prompt `content`) get Handlebars helpers `{{encode value}}` (a value in the model's shape) and `{{schema}}` (the shape as TypeScript); function forms get an `encode` argument. Text written before planning uses `deferEncode(...)` from @aeye/schema. Errors: `SchemaParseError`, `SchemaDefinitionError`, `RequestLimitError`.
 
 ---
 
@@ -103,8 +145,10 @@ interface Message {
 interface ToolDefinition {
   name: string;
   description?: string;
-  parameters: z.ZodType<object>;
+  parameters: Bound<any>;  // the bound `a` schema (schema.bind()), not JSON Schema
   strict?: boolean | number;
+  errorFormat?: ErrorFormatInput;
+  plan?: RenderedRequest;  // pinned by prepareRequest
   format?: ToolTextFormat; // free-text input, arrives as { input } (TEXT_TOOL_SCHEMA); OpenAI Responses custom tool
   defer?: boolean;         // loaded via tool search (OpenAI Responses); ordinary tool elsewhere
   async?: boolean;         // model keeps working while it runs (OpenAI Responses); ordinary tool elsewhere
@@ -123,7 +167,7 @@ interface ToolCall {
 type ToolChoice = 'auto' | 'none' | 'required' | { tool: string }
   | { allowed: string[]; required?: boolean }; // OpenAI allowed_tools; OpenRouter/Bedrock send only the allowed tools
 
-// Helpers: TEXT_TOOL_SCHEMA = z.object({ input: z.string() }); forcesTool(choice); withAllowedTools(request)
+// Helpers: TEXT_TOOL_SCHEMA = a.object({ input: a.string() }); forcesTool(choice); withAllowedTools(request)
 ```
 
 ### Request / Response
@@ -153,7 +197,7 @@ type HostedTool =
   | { type: 'image_generation' }
   | { type: 'mcp'; label: string; url: string; headers?: Record<string, string>; allowedTools?: string[] };
 type FinishReason = 'stop' | 'length' | 'tool_calls' | 'content_filter' | 'refusal';
-type ResponseFormat = 'text' | 'json' | { type: z.ZodType<object, object>; strict: boolean | number; schemaDelivery?: SchemaDelivery };
+type ResponseFormat = 'text' | 'json' | { type: Bound<any>; strict: boolean | number; errorFormat?: ErrorFormatInput; plan?: RenderedRequest; schemaDelivery?: SchemaDelivery };
 type SchemaDelivery = 'auto' | 'structured' | 'json' | 'prompt'; // json/prompt: schema moves into the system prompt (JSON mode / text)
 type ModelInput = string | Model;
 
@@ -230,7 +274,7 @@ interface Chunk {
 
 ```typescript
 interface Usage {
-  text?: { input?: number; output?: number; cached?: number; cacheWrite?: number };
+  text?: { input?: number; output?: number; cached?: number; cacheWrite?: number; cacheWriteLong?: number }; // input excludes cached/cacheWrite
   audio?: { input?: number; output?: number; seconds?: number };
   image?: { input?: number; tokens?: number; output?: Array<{ quality: string; size: { width: number; height: number }; count: number }> };
   reasoning?: { input?: number; output?: number; cached?: number };
@@ -348,10 +392,13 @@ interface ToolInput<TContext, TMetadata, TName extends string, TParams extends o
   description: string;
   descriptionFn?: (ctx: Context<TContext, TMetadata>) => string;
   instructions?: string;
-  instructionsFn?: (ctx: Context<TContext, TMetadata>) => string;
-  input?: (ctx: Context<TContext, TMetadata>) => Record<string, any>;
-  schema: z.ZodType<TParams> | ((ctx: Context<TContext, TMetadata>) => z.ZodType<TParams> | undefined);
-  strict?: boolean | number;
+  instructionsFn?: (ctx: Context<TContext, TMetadata>, encode: Encoder<TParams>) => string;
+  input?: (ctx: Context<TContext, TMetadata>, encode: Encoder<TParams>) => Record<string, any>;
+  schema: ToolSchema<TParams, Context<TContext, TMetadata>>; // an `a` schema, or a bundle whose dynamic step takes ctx
+  errorFormat?: ErrorFormatInput;
+  strict?: boolean | number;  // true requires, false disables, a number is a preference priority (default 1)
+  maxArgsLength?: number;     // reject raw arguments longer than this before parsing
+  parallelClaims?: string[] | ((input: TParams, ctx) => string[] | undefined); // conflicting parallel calls run in turn
   format?: ToolTextFormat;
   defer?: boolean;
   async?: boolean;
@@ -382,7 +429,7 @@ class Tool<TContext, TMetadata, TName extends string, TParams extends object, TO
   run(...[input, ctx]): TOutput;
   applicable(...[ctx]): Promise<boolean>;
   metadata(input?, ctx?): TMetadata | Promise<TMetadata>;
-  parse(ctx: Context<TContext, TMetadata>, args: string, schema?: z.ZodType<TParams>): Promise<TParams>;
+  parse(ctx: Context<TContext, TMetadata>, args: string, plan?: RequestPlan, onRepairAttempt?, call?: { name?: string; errorFormat?: ErrorFormatInput }): Promise<TParams>; // throws SchemaParseError
   compile(ctx: Context<TContext, TMetadata>): Promise<readonly [string, ToolDefinition] | undefined>;
   static compileInstructions(instructions: string, hasInput: boolean): Function;
 }
@@ -412,9 +459,10 @@ interface PromptInput<TContext, TMetadata, TName extends string, TInput extends 
   name: TName;
   description: string;
   content: string;
-  input?: (input: TInput | undefined, ctx: Context<TContext, TMetadata>) => Record<string, any>;
-  schema?: z.ZodType<TOutput> | ((input: TInput | undefined, ctx: Context<TContext, TMetadata>) => z.ZodType<TOutput> | false);
-  strict?: boolean;
+  input?: (input: TInput | undefined, ctx: Context<TContext, TMetadata>, encode: Encoder<TOutput>) => Record<string, any>;
+  schema?: OutputSchema<TOutput, Context<TContext, TMetadata>, TInput>; // an `a` schema, or a bundle whose dynamic step takes (ctx, input)
+  errorFormat?: ErrorFormatInput;
+  strict?: boolean | number;
   config?: Partial<Request> | ((input: TInput | undefined, ctx: Context<TContext, TMetadata>) => Partial<Request> | false);
   reconfig?: (stats: PromptReconfigInput, ctx: Context<TContext, TMetadata>) => PromptReconfig | Promise<PromptReconfig>;
   tools?: TTools;
@@ -507,7 +555,8 @@ interface SchemaFallback { name: string; apply: (request: Request, target: Schem
 const SCHEMA_FALLBACKS: readonly SchemaFallback[]; // 'non-strict' → 'json' → 'text' (tools only go non-strict)
 const DEFAULT_USER_TURN = 'Begin.';
 function schemaRejection(request: Request, error: Error, message?: string): SchemaRejectedError | undefined; // providers classify 400s
-function deliverSchema(request: Request, descriptor?: FormatDescriptor, delivery?: SchemaDelivery): Request;
+function deliverSchema(request: Request, delivery?: SchemaDelivery): Request; // move the output schema into the system prompt ('json' | 'prompt')
+function structuredOutput(format?: ResponseFormat): Extract<ResponseFormat, object> | undefined;
 ```
 
 A prompt run without a conversation stays the system message and adds `userTurn` as the user message. Tool result messages carry `failure: 'model' | 'tool'`. When a provider rejects a schema, the prompt takes the first applicable fallback step, emits `schemaFallback`, and resends; the step stays on the request for the run.
@@ -562,8 +611,17 @@ function toStream(input: Resource, fallback?: string): Promise<Readable>;
 function toReadableStream(input: Resource, fallback?: string): Promise<ReadableStream>;
 function toFile(input: Resource, mimeType?: string, filename?: string): Promise<File>;
 function getResourceFormat(resource: Resource): 'url' | 'base64' | 'stream';
-function toJSONSchema(schema: z.ZodType, options?: { format?: 'openai' } | boolean): JSONSchema;
-function strictify<S extends z.ZodType>(schema: S): S;
+// Schema planning (providers call these; see @aeye/schema above)
+function prepareRequest(request: Request, model: ModelLike | undefined, opts?: { speaks?; defaults?; nonStrictOutput?; dispatcherName? }): Promise<Request>;
+function planRequest(request, model?, opts?): RequestPlan;
+function requestPlan(request): RequestPlan;
+function sentTools(request: Request): SentTool[];   // [{ name, description, parameters (JSON Schema), strict, definition, entry }]
+function sentOutput(request: Request): { schema: JsonSchema; strict: boolean; entry } | undefined;
+function fillRequest(request, plan): Pick<Request, 'messages' | 'tools'>;
+function deferRequest(request: Request, known?): Promise<Request>;
+function outputInstructions(entry): string;
+function hasStrictFamily(family: string): boolean;
+function mapSchemaArgs(schema, map): MappedSchema;
 function isPromise<T>(value: any): value is Promise<T>;
 function isAsyncGenerator(value: any): value is AsyncGenerator;
 ```
@@ -587,7 +645,7 @@ type ModelParameter =
   | 'embeddingDimensions' | 'transcribeStream' | 'transcribePrompt' | 'speechInstructions' | 'toolsStrict';
 
 interface ModelPricing {
-  text?: { input?: number; output?: number; cached?: number; cacheWrite?: number };
+  text?: { input?: number; output?: number; cached?: number; cacheWrite?: number; cacheWriteLong?: number };
   audio?: { input?: number; output?: number; perSecond?: number };
   image?: { input?: number; tokens?: number; output?: Array<{ quality: string; sizes: Array<{ width: number; height: number; cost: number }> }> };
   reasoning?: { input?: number; output?: number; cached?: number };
@@ -608,7 +666,10 @@ interface ModelInfo<TProvider extends string = string> {
   tokenizer: ModelTokenizer;
   supportedParameters: Set<ModelParameter>;
   metrics?: { timeToFirstToken?: number; tokensPerSecond?: number };
-  strictFormat?: 'openai' | 'anthropic' | 'google' | 'xai' | 'none' | (string & {});
+  strictFormat?: ProfileFamily | 'none';  // 'openai' | 'anthropic' | 'google' | 'xai' | ...
+  schema?: ModelSchema;                    // schema rules/limits for rendering
+  embedding?: ModelEmbedding;
+  privacy?: ModelPrivacy;                  // what a provider keeps of a call (zdr)
   reasoningEfforts?: ReasoningEffort[]; // accepted, lowest to highest; requests are clamped to them
   retiresAt?: string;                   // YYYY-MM-DD; retired models are never selected
   metadata?: Record<string, any>;
@@ -765,6 +826,7 @@ interface EmbeddingRequest {
   inputs?: EmbeddingInput[]; // images need 'imageEmbedding'; 'crossModalEmbedding' = one space with text
   texts?: string[];          // text-only shorthand; give inputs or texts
   dimensions?: number;
+  task?: 'document' | 'query'; // EmbeddingTask, for models that embed them differently
   encodingFormat?: 'float' | 'base64';
 }
 
@@ -848,6 +910,7 @@ interface AIBaseMetadata<TProviders> {
   weights?: ModelSelectionWeights;
   weightProfile?: string;
   tier?: ModelTier;
+  zdr?: boolean;           // only models/routes that keep nothing
 }
 
 interface AIBaseContext<T> {
@@ -894,6 +957,7 @@ interface AIConfig<TContext, TMetadata, TProviders> {
     audioDivisor?: number; audioBase64Divisor?: number; audioFallback?: number; audioMax?: number;
   };
   defaultCostPerMillionTokens?: number;
+  fallbackEstimate?: number; // estimate for a paid model whose estimate came to $0
 }
 
 interface LibraryStats {
