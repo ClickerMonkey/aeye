@@ -89,6 +89,8 @@ export class LambdaExpr extends Expr {
     const call = this.fnType.call();
     const child: Locals = new Map(scope);
     child.set('args', call?.args ?? engine.registry.any());
+    // `recurse` is the lambda itself, as evaluate binds it.
+    child.set('recurse', this.fnType);
     const bodyT = p.at('body', () =>
       walkValidate(engine, this.body, child, p, { ...ctx, inLambda: true }));
     // If the lambda declares a returns type, the body's inferred type must

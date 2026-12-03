@@ -1,6 +1,6 @@
 import { describe, test, expect } from 'vitest';
 import { primitives } from './_utils';
-import { createRegistry, Engine } from '../index';
+import { createRegistry, Engine, type ExprDef } from '../index';
 
 /**
  * `recurse` is a Fn Value in scope inside every callable body — lambda,
@@ -9,73 +9,95 @@ import { createRegistry, Engine } from '../index';
  * fresh args, enabling anonymous recursion.
  */
 
+/** `fact(5)` where `fact` is a lambda that calls itself through `recurse`. */
+const FACTORIAL: ExprDef = {
+  kind: 'define',
+  vars: [{
+    name: 'fact',
+    value: {
+      kind: 'lambda',
+      type: {
+        name: 'fn',
+        call: {
+          args: { name: 'obj', props: { n: { type: { name: 'num' } } } },
+          returns: { name: 'num' },
+        },
+      },
+      body: {
+        kind: 'if',
+        ifs: [{
+          condition: {
+            kind: 'get',
+            path: [
+              { prop: 'args' }, { prop: 'n' }, { prop: 'lte' },
+              { args: { other: { kind: 'new', type: { name: 'num' }, value: 1 } } },
+            ],
+          },
+          body: { kind: 'new', type: { name: 'num' }, value: 1 },
+        }],
+        else: {
+          kind: 'get',
+          path: [
+            { prop: 'args' }, { prop: 'n' }, { prop: 'mul' },
+            {
+              args: {
+                other: {
+                  kind: 'get',
+                  path: [
+                    { prop: 'recurse' },
+                    {
+                      args: {
+                        n: {
+                          kind: 'get',
+                          path: [
+                            { prop: 'args' }, { prop: 'n' }, { prop: 'sub' },
+                            { args: { other: { kind: 'new', type: { name: 'num' }, value: 1 } } },
+                          ],
+                        },
+                      },
+                    },
+                  ],
+                },
+              },
+            },
+          ],
+        },
+      },
+    },
+  }],
+  body: {
+    kind: 'get',
+    path: [
+      { prop: 'fact' },
+      { args: { n: { kind: 'new', type: { name: 'num' }, value: 5 } } },
+    ],
+  },
+};
+
 describe('recurse in lambda body', () => {
   test('factorial via anonymous recursion', async () => {
     const e = new Engine(createRegistry());
-    const v = await e.run({
-      kind: 'define',
-      vars: [{
-        name: 'fact',
-        value: {
-          kind: 'lambda',
-          type: {
-            name: 'fn',
-            call: {
-              args: { name: 'obj', props: { n: { type: { name: 'num' } } } },
-              returns: { name: 'num' },
-            },
-          },
-          body: {
-            kind: 'if',
-            ifs: [{
-              condition: {
-                kind: 'get',
-                path: [
-                  { prop: 'args' }, { prop: 'n' }, { prop: 'lte' },
-                  { args: { other: { kind: 'new', type: { name: 'num' }, value: 1 } } },
-                ],
-              },
-              body: { kind: 'new', type: { name: 'num' }, value: 1 },
-            }],
-            else: {
-              kind: 'get',
-              path: [
-                { prop: 'args' }, { prop: 'n' }, { prop: 'mul' },
-                {
-                  args: {
-                    other: {
-                      kind: 'get',
-                      path: [
-                        { prop: 'recurse' },
-                        {
-                          args: {
-                            n: {
-                              kind: 'get',
-                              path: [
-                                { prop: 'args' }, { prop: 'n' }, { prop: 'sub' },
-                                { args: { other: { kind: 'new', type: { name: 'num' }, value: 1 } } },
-                              ],
-                            },
-                          },
-                        },
-                      ],
-                    },
-                  },
-                },
-              ],
-            },
-          },
-        },
-      }],
-      body: {
-        kind: 'get',
-        path: [
-          { prop: 'fact' },
-          { args: { n: { kind: 'new', type: { name: 'num' }, value: 5 } } },
-        ],
-      },
-    });
+    const v = await e.run(FACTORIAL);
     expect(v.raw).toBe(120);
+  });
+
+  test('validate binds recurse in the body: no unknown-variable problem', () => {
+    const e = new Engine(createRegistry());
+    const problems = e.validate(FACTORIAL);
+    expect(problems.list.filter((p) => /recurse/.test(p.message))).toEqual([]);
+    expect(problems.list.filter((p) => p.severity === 'error')).toEqual([]);
+  });
+
+  test('recurse is typed as the lambda itself: calling it gives the declared returns', () => {
+    const e = new Engine(createRegistry());
+    const lambda = (FACTORIAL as { vars: Array<{ value: ExprDef }> }).vars[0]!.value;
+    // A body whose result is recurse(...) is a num, so it matches `returns: num` without a warning.
+    const body: ExprDef = {
+      kind: 'get',
+      path: [{ prop: 'recurse' }, { args: { n: { kind: 'new', type: { name: 'num' }, value: 1 } } }],
+    };
+    const problems = e.validate({ ...(lambda as object), body } as ExprDef);
+    expect(problems.list).toEqual([]);
   });
 });
 
