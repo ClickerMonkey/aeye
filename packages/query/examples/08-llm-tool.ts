@@ -3,7 +3,7 @@
  *
  * `buildQueryTool` returns a framework-neutral tool an agent can call: it
  * validates the LLM's query, builds a runnable `Query`, and (with `run`)
- * executes it. `buildSchemas(engine, { strict: true })` produces Zod schemas
+ * executes it. `buildSchemas(engine, { strict: true })` produces @aeye/schema schemas
  * whose Type-name / field positions are enum-locked, so an LLM literally
  * cannot reference a Type or field that doesn't exist.
  */

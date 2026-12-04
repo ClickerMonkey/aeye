@@ -5,7 +5,7 @@ import type { Tool } from '@aeye/core';
 import { OpenAIProvider } from '@aeye/openai';
 import { OpenRouterProvider } from '@aeye/openrouter';
 import { AWSBedrockProvider } from '@aeye/aws';
-import { models, strictSupport } from '@aeye/models';
+import { models } from '@aeye/models';
 import type { Ctx, Meta } from './context';
 import { bootstrap } from './registry';
 import { createStore } from './store';
@@ -25,7 +25,7 @@ loadConfig(process.cwd());
  * Provider-level hooks that log a SUMMARY of the wire payload. We used
  * to dump the full `params` and `responseComplete` objects via
  * `logger.logObject` — but ginny registers ~20 tools, each with a
- * deeply-recursive Zod schema, so a serialized request was easily
+ * deeply-recursive schema, so a serialized request was easily
  * 10–50 MB. Multiplied by the request fan-out a designer makes per
  * turn, JSON.stringify ate gigabytes of intermediate strings and V8
  * OOMed. The summary captures the load-bearing fields (model, message
@@ -271,17 +271,12 @@ export const ai = AI.with<Ctx, Meta>()
       providers: providersMeta,
     } as any,
     models,
-    // Curated strict-mode dialect declarations: opts strict-capable model
-    // families (gpt-4o+, claude 4.5+, gemini 2.0+) into the `'toolsStrict'`
-    // capability and pins their JSON-Schema dialect so providers emit the
-    // right wire shape. Without this, every model defaults to lenient.
-    modelOverrides: [...strictSupport],
   })
   .withHooks({
     // AI-level selection hook — captures which model was picked for each
     // request. The actual wire payload is logged by provider-level hooks
     // above (where `params` is the real OpenAI / AWS body — not the
-    // pre-serialized internal Request with Zod class instances in it).
+    // pre-serialized internal Request with schema class instances in it).
     onModelSelected: async (_ctx, _request, selected) => {
       logger.log(`── model selected: ${selected?.model?.id ?? 'unknown'} (provider=${selected?.model?.provider ?? '?'}) ──`);
       return selected;
