@@ -190,7 +190,7 @@ When output parsing or validation fails:
 2. The model tries again (up to `outputRetries` times, default: 2)
 3. If all retries fail, the prompt throws a `PromptError` (`kind: 'model'`) whose `cause` is the last `OutputValidationError`
 
-A [review](../components/prompts.md#review--reviewing-the-output) can then check an output that passed.
+A [review](../components/prompts.md#review-—-reviewing-the-output) can then check an output that passed.
 
 ```typescript
 const prompt = ai.prompt({

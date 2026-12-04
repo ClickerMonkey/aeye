@@ -53,6 +53,8 @@ Default models (`defaultModels`, from `OpenAIConfig`): `imageGenerate` / `imageE
 | `submitBatch(requests, ctx, config?)` | `POST /batches` with the requests inline (always Chat Completions) |
 | `getBatch(job, ctx, config?)` | `GET /batches/{id}`; results are inline once complete; the batch's `usage` cost becomes `job.cost` |
 
+`openRouterBatchVariant(id, endpoints?)` returns `{ batchOnly: true, batchOf }` for a model that runs only in batches (a `:batch` id, or one whose listed API routes are all `/batches`), and `undefined` otherwise. Such models are listed without the `streaming` capability.
+
 Rerank and decide run the provider's `hooks.rerank` and `hooks.decide`. Chat, embeddings (via `augmentEmbeddingResponse`), rerank and decisions report `usage.cost` as `openRouterCost(usage)`: OpenRouter's `cost`, plus `cost_details.upstream_inference_cost` under BYOK. The decide hooks receive System One parameters (`state`, and `questions` by name); on OpenAI they receive the Decisions API's (`input`, and a `questions` array), so check `'state' in params` to tell them apart.
 
 ### Tools

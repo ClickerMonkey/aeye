@@ -74,6 +74,7 @@ interface ParsedResource {
   mimeType?: string;
   modifiedAt?: number;        // epoch ms — for staleness/incremental rebuilds
   size?: number;
+  metadata?: Record<string, unknown>;
   defaultSlicer: string;      // slicer id chosen by the parser
   parts: ResourcePart[];
   links: ResourceLink[];

@@ -10,6 +10,8 @@ SQLite, SQL Server), auto-paginated, and **drilled down** (aggregate
 un-ravelling). From database tables it also writes DDL and generates a
 checked fn per table operation (see [Tables](#tables-ddl-gin-types-and-generated-fns)).
 
+Documentation: https://clickermonkey.github.io/aeye/query/
+
 It depends on `@aeye/schema` (the model-facing grammar), `zod` (its own
 value checks), `@aeye/gin` (tables and query signatures as gin types) and
 `@aeye/core` (the LLM tool); all install with it. It is obsessively type-safe: no
@@ -177,7 +179,7 @@ const cond = e.and(
 ```
 
 There is **one builder per expression kind**, grouped as: leaves (`value`/`lit`,
-`param`, `ref`, `path`, `output`, `excluded`, `filters`), arithmetic
+`param`, `ref`, `output`, `excluded`, `filters`), arithmetic
 (`add`/`sub`/`mul`/`div`/`mod`, `neg`/`pos`), comparison
 (`eq`/`neq`/`lt`/`lte`/`gt`/`gte`/`like`/`notLike`/`ilike`), logical
 (`and`/`or`/`not`), predicates (`isNull`/`notNull`, `between`/`notBetween`,
@@ -1397,9 +1399,8 @@ fields: name:text, city:text
 ```
 
 Under the hood each request runs the package's LLM surface: `selectTypes`
-narrows the schema when there are many Types, `buildQueryTool(engine).schema`
-constrains the model's output, and the tool's custom `parse`
-validates + parses it into a runnable `Query` — surfacing LLM-friendly
-`Problems` (as a `QueryToolError`) that drive a single automatic repair round
-before running.
+narrows the schema when there are many Types, and a prompt whose output schema
+is `queryToolSchema(engine, options)` decodes the model's answer into a runnable
+`Query`. Structural and semantic mistakes are told to the model, which retries
+(`outputRetries`) before the query runs.
 

@@ -67,6 +67,13 @@ const result = await advisor.get('result', { city: 'Paris' });
 console.log(result?.suggestion);
 ```
 
+## Languages for Models
+
+Two packages give a model something safer than free-form code to write: JSON that is validated against your own types before it runs.
+
+- [**gin**](/gin/): a typed program language. The model writes expressions against your type registry.
+- [**query**](/query/): a relational query language. The model writes queries against your data model; they run in memory or convert to SQL.
+
 ## Packages
 
 | Package | Description |
@@ -81,8 +88,8 @@ console.log(result?.suggestion);
 | [`@aeye/replicate`](/providers/replicate) | Replicate open-source model provider |
 | [`@aeye/aws`](/providers/aws) | AWS Bedrock provider (Converse API) |
 | [`@aeye/google`](/providers/google) | Google Gemini provider (Gemini API and Vertex AI) |
-| `@aeye/query` | LLM-friendly relational query language, runtime and SQL converter |
+| [`@aeye/query`](/query/) | LLM-friendly relational query language, runtime and SQL converter |
 | [`@aeye/gin`](/gin/) | JSON-based programming language and type system for LLM-authored programs |
-| `@aeye/models` | Auto-generated model registry with pricing and capabilities |
-| `@aeye/resources` | Document loading, conversion, parsing, sectioning and slicing for context |
-| `@aeye/context` | CLI that copies the agent-oriented `aeye-*.md` docs of installed packages into your repo |
+| [`@aeye/models`](/reference/packages/models) | Auto-generated model registry with pricing and capabilities |
+| [`@aeye/resources`](/reference/packages/resources) | Document loading, conversion, parsing, sectioning and slicing for context |
+| [`@aeye/context`](/reference/packages/context) | CLI that copies the agent-oriented `aeye-*.md` docs of installed packages into your repo |

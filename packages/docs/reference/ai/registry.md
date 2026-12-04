@@ -28,9 +28,13 @@ interface ModelInfo<TProvider = string> {
   maxRequestBytes?: number;
   reasoningEfforts?: ReasoningEffort[]; // accepted efforts, lowest to highest (all when omitted)
   retiresAt?: string;                   // YYYY-MM-DD; retired models are never selected
+  batchOnly?: boolean;                  // runs only in batches (ai.batch)
+  batchOf?: string;                     // the model a batchOnly model batches
   metadata?: Record<string, any>;
 }
 ```
+
+A `batchOnly` model is never selected. `providedModels(includeBatchOnly?)` leaves such models out unless asked, and `getBatchVariant({ id, provider })` finds the batch-only model whose `batchOf` is that model. See [batch-only models](../../guides/batch.md#batch-only-models).
 
 ### `ModelCapability`
 
@@ -53,7 +57,7 @@ type ModelTier = 'flagship' | 'efficient' | 'legacy' | 'experimental';
 
 ```typescript
 interface ModelPricing {
-  text?: { input?: number; output?: number; cached?: number; cacheWrite?: number };
+  text?: { input?: number; output?: number; cached?: number; cacheWrite?: number; cacheWriteLong?: number };
   audio?: { input?: number; output?: number; perSecond?: number };
   image?: {
     input?: number;
@@ -61,7 +65,7 @@ interface ModelPricing {
     output?: Array<{ quality: string; sizes: Array<{ width: number; height: number; cost: number }> }>; // per image
   };
   reasoning?: { input?: number; output?: number; cached?: number };
-  embeddings?: { cost?: number };
+  embeddings?: { cost?: number; perImage?: number };
   tools?: Partial<Record<HostedToolType, number>>; // per hosted tool call
   perRequest?: number;
 }
@@ -101,17 +105,20 @@ interface ModelSelectionWeights {
 interface ScoredModel<TProvider = string> {
   model: ModelInfo<TProvider>;
   score: number;
-  provider?: Provider;
+  matchedRequired: ModelCapability[];
+  matchedOptional: ModelCapability[];
+  missingRequired: ModelCapability[];
 }
 ```
 
 ### `SelectedModel`
 
 ```typescript
-interface SelectedModel<TProviders, TProviderName = string> {
+interface SelectedModel<TProviders, TProviderName> {
   model: ModelInfo<TProviderName>;
-  provider: Provider;
-  config?: Partial<Request>;
+  provider: TProviders[TProviderName];
+  providerConfig?: TProviders[TProviderName]['config'];
+  score: number;
 }
 ```
 
@@ -119,14 +126,17 @@ interface SelectedModel<TProviders, TProviderName = string> {
 
 ```typescript
 type ModelParameter =
-  | 'temperature' | 'maxTokens' | 'topP' | 'topK'
-  | 'frequencyPenalty' | 'presencePenalty' | 'stop'
-  | 'logProbabilities' | 'logitBias' | 'seed' | 'n'
-  | 'responseFormat' | 'toolChoice'
-  | 'speechVoice' | 'speechSpeed' | 'speechInstructions'
-  | 'transcribePrompt' | 'transcribeStream'
+  // chat
+  | 'maxTokens' | 'temperature' | 'topP' | 'frequencyPenalty' | 'presencePenalty'
+  | 'stop' | 'seed' | 'responseFormat' | 'structuredOutput'
+  | 'tools' | 'toolsStrict' | 'toolChoice' | 'logitBias' | 'logProbabilities'
+  | 'reason' | 'verbosity' | 'serviceTier'
+  // image
+  | 'imageBackground' | 'imageMultiple' | 'imageFormat' | 'imageStream' | 'imageStyle'
+  // embedding, transcription, speech
   | 'embeddingDimensions'
-  | 'imageMultiple' | 'imageBackground' | 'imageFormat' | 'imageStyle' | 'imageStream';
+  | 'transcribeStream' | 'transcribePrompt' | 'transcribeLive'
+  | 'speechInstructions';
 ```
 
 ### `ModelOverride`

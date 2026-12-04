@@ -18,7 +18,7 @@ console.log(response.text);
 
 ```typescript
 for await (const chunk of ai.transcribe.stream({ audio })) {
-  console.log(chunk.text);
+  console.log(chunk.delta ?? chunk.text);
 }
 ```
 
@@ -43,7 +43,9 @@ interface TranscriptionRequest {
   language?: string;
   prompt?: string;
   temperature?: number;
-  format?: string;
+  responseFormat?: 'json' | 'text' | 'srt' | 'vtt' | 'verbose_json' | 'diarized_json';
+  timestampGranularities?: Array<'word' | 'segment'>;
+  knownSpeakers?: Array<{ name: string; audio: Resource }>; // reference clips, for diarization
 }
 ```
 
@@ -52,12 +54,12 @@ interface TranscriptionRequest {
 ```typescript
 interface TranscriptionResponse {
   text: string;
-  language?: string;
-  duration?: number;
   segments?: Array<{
-    text: string;
-    start: number;
+    id: string;
+    start: number;    // seconds
     end: number;
+    text: string;
+    speaker?: string; // when diarized
   }>;
   usage?: Usage;
 }

@@ -4,13 +4,14 @@ Interface for searching, selecting, and managing the model registry.
 
 ## Methods
 
-### `list(providedOnly?)`
+### `list(providedOnly?, includeBatchOnly?)`
 
-List all registered models:
+List registered models. [Batch-only models](../../guides/batch.md#batch-only-models) are left out unless asked for:
 
 ```typescript
-const models = ai.models.list();        // all models
-const models = ai.models.list(true);    // only models with providers
+const all = ai.models.list();                   // all models
+const provided = ai.models.list(true);          // only models with providers
+const withBatch = ai.models.list(true, true);   // and batch-only ones
 ```
 
 ### `get(id)`
@@ -49,11 +50,11 @@ const selected = ai.models.select({
   tier: 'flagship',
 });
 
-console.log(selected.model.id);       // model ID
-console.log(selected.provider.name);  // provider name
+console.log(selected?.model.id);       // model ID
+console.log(selected?.provider.name);  // provider name
 ```
 
-Returns `SelectedModel` or throws if no model matches.
+Returns `SelectedModel`, or `undefined` when no model matches.
 
 ### `refresh()`
 

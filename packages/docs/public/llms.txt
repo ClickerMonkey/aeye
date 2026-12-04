@@ -16,7 +16,7 @@
 - @aeye/models: Auto-generated model registry with pricing, capabilities, and Replicate transformers
 - @aeye/resources: Resource loading, conversion, parsing, sectioning and slicing
 - @aeye/gin: A JSON-typed, executable type & expression language for LLM agents (ginny: CLI built on it)
-- @aeye/query: An LLM-authorable relational query language, in-memory runtime and SQL converter
+- @aeye/query: An LLM-authorable relational query language, in-memory runtime and SQL converter (https://clickermonkey.github.io/aeye/query/)
 - @aeye/context: `npx @aeye/context` flattens every installed @aeye package's agent docs (aeye-*.md) into one folder
 
 ## Quick Start
@@ -31,8 +31,8 @@ const ai = AI.with<MyContext>()
   .create();
 
 const myTool = ai.tool({ name: 'getWeather', description: '...', schema: a.object({ city: a.string() }), call: async ({ city }) => ({ temp: 72 }) });
-const myPrompt = ai.prompt({ name: 'advisor', content: 'Check weather in {{city}}.', input: (i: { city: string }) => i, tools: [myTool], schema: a.object({ suggestion: a.string() }) });
-const myAgent = ai.agent({ name: 'reviewer', refs: [myTool, myPrompt] as const, call: async (input, [tool, prompt], ctx) => { /* orchestrate */ } });
+const myPrompt = ai.prompt({ name: 'advisor', description: '...', content: 'Check weather in {{city}}.', input: (i: { city: string }) => i, tools: [myTool], schema: a.object({ suggestion: a.string() }) });
+const myAgent = ai.agent({ name: 'reviewer', description: '...', refs: [myTool, myPrompt] as const, call: async (input, [tool, prompt], ctx) => { /* orchestrate */ } });
 ```
 
 ## API Surface
@@ -48,9 +48,9 @@ ai.transcribe.get(request, ctx?) → TranscriptionResponse
 ai.embed.get(request, ctx?) → EmbeddingResponse
 ai.rerank.get({ query, documents, topN? }, ctx?) → RerankResponse   // OpenRouter
 ai.decide.get({ input, questions }, ctx?) → DecisionResponse       // OpenAI, OpenRouter
-ai.batch.submit(requests, ctx) → BatchJob                            // OpenAI, OpenRouter
+ai.batch.submit(requests, ctx) → BatchJob                            // OpenAI, OpenRouter, Anthropic, Google
 ai.batch.get(job, ctx) / ai.batch.wait(job, ctx, { interval?, signal? }?) → BatchJob
-ai.models.list() / .get(id) / .search(criteria) / .select(criteria) / .refresh()
+ai.models.list(providedOnly?, includeBatchOnly?) / .get(id) / .search(criteria) / .select(criteria) / .refresh()
 ai.tool({...}) / ai.prompt({...}) / ai.agent({...})
 ```
 
@@ -63,7 +63,7 @@ Key behaviours:
 - Schema fallbacks: when a provider rejects a schema (`SchemaRejectedError`), prompts step down `SCHEMA_FALLBACKS` (non-strict → JSON mode → text) instead of failing.
 - Error kinds: `PromptError` and its subclasses carry `kind: 'model' | 'tool'`.
 - Reasoning: `reason: { effort }` is clamped to the model's accepted efforts without turning reasoning off; replayed reasoning goes only to the provider that produced it.
-- Batches: `ai.batch` runs chat requests at about half price, results within a day.
+- Batches: `ai.batch` runs chat requests at about half price, results within a day. Batch-only models (`ModelInfo.batchOnly`, e.g. OpenRouter `:batch` variants; `batchOf` names the model they batch) are never selected and live calls that name one throw `BatchOnlyError`; `ai.batch.submit` may name one.
 - Usage & cost: `usage.text.input` excludes cache reads (`cached`) and cache writes (`cacheWrite`, `cacheWriteLong`); each token is counted once, in the category it is billed at. An estimate that comes to $0 on a paid model uses `AIConfig.fallbackEstimate`.
 - Zero data retention: `metadata.zdr: true` selects only models/routes that keep nothing (`ModelInfo.privacy`).
 
@@ -108,7 +108,7 @@ A tool's dynamic step takes the tool's context; a prompt's takes `(ctx, input)`.
 
 ```typescript
 type MessageRole = 'system' | 'user' | 'assistant' | 'tool';
-type MessageContentType = 'text' | 'image' | 'file' | 'audio';
+type MessageContentType = 'text' | 'image' | 'file' | 'audio' | 'video';
 
 type Resource =
   | string | AsyncIterable<Uint8Array> | Blob | Uint8Array | URL
@@ -118,7 +118,7 @@ type Resource =
   | { read(): Promise<ReadableStream> | ReadableStream };
 
 interface MessageContent {
-  type: MessageContentType; // 'text' | 'image' | 'file' | 'audio' | 'video'
+  type: MessageContentType;
   content: Resource;
   format?: string;
   name?: string;               // file name shown to the model
@@ -132,6 +132,7 @@ interface Message {
   tokens?: number;
   name?: string;
   toolCallId?: string;
+  failure?: ErrorKind;         // on a tool result that reports a failure
   toolCalls?: ToolCall[];
   refusal?: string;
   reasoning?: Reasoning;
@@ -162,6 +163,7 @@ interface ToolCall {
   id: string;
   name: string;
   arguments: string;
+  invalid?: string;            // set by a provider that found the arguments wrong: what the model is told
 }
 
 type ToolChoice = 'auto' | 'none' | 'required' | { tool: string }
@@ -408,6 +410,7 @@ interface ToolInput<TContext, TMetadata, TName extends string, TParams extends o
   applicable?: (ctx: Context<TContext, TMetadata>) => boolean | Promise<boolean>;
   metadata?: TMetadata;
   metadataFn?: (input: TParams, ctx: Context<TContext, TMetadata>) => TMetadata | Promise<TMetadata>;
+  types?: { params?; decoded?; output?; context?; metadata? }; // declare the component's types explicitly
 }
 
 class ToolInterrupt extends Error {
@@ -441,10 +444,15 @@ class Tool<TContext, TMetadata, TName extends string, TParams extends object, TO
 
 ```typescript
 interface PromptReconfigInput {
-  iterations: number;
+  iteration: number;
+  maxIterations: number;
+  toolParseErrors: number;
+  toolCallErrors: number;
+  tools: string[];          // names of tools called so far
+  toolSuccesses: number;
+  toolRetries: number;      // remaining
   outputRetries: number;
   forgetRetries: number;
-  toolRetries: number;
 }
 
 interface PromptReconfig {
@@ -469,6 +477,7 @@ interface PromptInput<TContext, TMetadata, TName extends string, TInput extends 
   toolExecution?: 'sequential' | 'parallel' | 'immediate';
   toolIterations?: number;
   toolRetries?: number;
+  validationErrorMaxLength?: number; // cap on the error text told to the model
   toolsOnly?: boolean;
   toolsMax?: number;
   outputRetries?: number;
@@ -489,6 +498,7 @@ interface PromptInput<TContext, TMetadata, TName extends string, TInput extends 
   applicable?: (ctx: Context<TContext, TMetadata>) => boolean | Promise<boolean>;
   metadata?: TMetadata;
   metadataFn?: (input: TInput, ctx: Context<TContext, TMetadata>) => TMetadata | Promise<TMetadata>;
+  types?: { input?; output?; decoded?; context?; metadata? };
 }
 
 type PromptReview = { pass: true } | { feedback: string };
@@ -574,6 +584,7 @@ interface AgentInput<TContext, TMetadata, TName extends string, TInput extends o
   applicable?: (ctx: Context<TContext, TMetadata>) => boolean | Promise<boolean>;
   metadata?: TMetadata;
   metadataFn?: (input: TInput, ctx: Context<TContext, TMetadata>) => TMetadata | Promise<TMetadata>;
+  types?: { input?; output?; context?; metadata? };
 }
 
 class Agent<TContext, TMetadata, TName extends string, TInput extends object, TOutput, TRefs> implements Component {
@@ -635,14 +646,14 @@ function isAsyncGenerator(value: any): value is AsyncGenerator;
 ```typescript
 type ModelCapability = 'chat' | 'tools' | 'vision' | 'files' | 'videoInput' | 'json' | 'structured' | 'streaming' | 'reasoning' | 'image' | 'audio' | 'hearing' | 'embedding' | 'imageEmbedding' | 'crossModalEmbedding' | 'rerank' | 'decision' | 'zdr' | 'toolsStrict';
 type ModelTier = 'flagship' | 'efficient' | 'legacy' | 'experimental';
-type ModelTokenizer = 'gpt3' | 'gpt35turbo' | 'gpt4' | 'cl100k' | 'claude' | 'llama2' | 'mistral' | 'other';
+type ModelTokenizer = 'Other' | 'GPT' | 'Mistral' | 'Llama3' | 'Qwen3' | 'Qwen' | 'Gemini' | 'Gemma' | 'DeepSeek' | 'Claude' | 'Grok' | 'Llama4' | 'Llama2' | 'Cohere' | 'Nova' | 'Router' | 'Media';
 
 type ModelParameter =
   | 'maxTokens' | 'temperature' | 'topP' | 'frequencyPenalty' | 'presencePenalty'
   | 'stop' | 'seed' | 'responseFormat' | 'structuredOutput' | 'tools' | 'toolChoice'
   | 'logitBias' | 'logProbabilities' | 'reason' | 'verbosity' | 'serviceTier'
   | 'imageBackground' | 'imageMultiple' | 'imageFormat' | 'imageStream' | 'imageStyle'
-  | 'embeddingDimensions' | 'transcribeStream' | 'transcribePrompt' | 'speechInstructions' | 'toolsStrict';
+  | 'embeddingDimensions' | 'transcribeStream' | 'transcribePrompt' | 'transcribeLive' | 'speechInstructions' | 'toolsStrict';
 
 interface ModelPricing {
   text?: { input?: number; output?: number; cached?: number; cacheWrite?: number; cacheWriteLong?: number };
@@ -663,15 +674,20 @@ interface ModelInfo<TProvider extends string = string> {
   pricing: ModelPricing;
   contextWindow: number;
   maxOutputTokens?: number;
-  tokenizer: ModelTokenizer;
-  supportedParameters: Set<ModelParameter>;
-  metrics?: { timeToFirstToken?: number; tokensPerSecond?: number };
+  tokenizer?: ModelTokenizer;
+  supportedParameters?: Set<ModelParameter>;
+  metrics?: ModelMetrics;
   strictFormat?: ProfileFamily | 'none';  // 'openai' | 'anthropic' | 'google' | 'xai' | ...
   schema?: ModelSchema;                    // schema rules/limits for rendering
   embedding?: ModelEmbedding;
   privacy?: ModelPrivacy;                  // what a provider keeps of a call (zdr)
   reasoningEfforts?: ReasoningEffort[]; // accepted, lowest to highest; requests are clamped to them
   retiresAt?: string;                   // YYYY-MM-DD; retired models are never selected
+  providerOptions?: ModelProviderOptions; // what only one provider reads, under its name
+  maxQuestions?: number;                // decision models: questions per call
+  maxRequestBytes?: number;
+  batchOnly?: boolean;                  // runs only in batches; never selected
+  batchOf?: string;                     // the model a batchOnly model batches
   metadata?: Record<string, any>;
 }
 
@@ -703,13 +719,16 @@ interface ModelSource {
 interface ScoredModel<TProvider extends string = string> {
   model: ModelInfo<TProvider>;
   score: number;
-  provider?: Provider;
+  matchedRequired: ModelCapability[];
+  matchedOptional: ModelCapability[];
+  missingRequired: ModelCapability[];
 }
 
 interface SelectedModel {
   model: ModelInfo;
   provider: Provider;
-  config?: Partial<Request>;
+  providerConfig?: any;
+  score: number;
 }
 ```
 
@@ -721,6 +740,8 @@ interface Provider<TConfig = any> {
   config: TConfig;
   priority?: number;
   defaultMetadata?: Partial<AIBaseMetadata<any>>;
+  zdrRefusal?(model: ModelInfo, config?: TConfig): string | undefined;
+  requiresZDR?(config?: TConfig): boolean;
   listModels?(config?: TConfig): Promise<ModelInfo[]>;
   checkHealth(config?: TConfig): Promise<boolean>;
   createExecutor?(config?: TConfig): Executor<any, any>;
@@ -728,10 +749,12 @@ interface Provider<TConfig = any> {
   generateImage?(request: ImageGenerationRequest, ctx: any, config?: TConfig): Promise<ImageGenerationResponse>;
   generateImageStream?(request: ImageGenerationRequest, ctx: any, config?: TConfig): AsyncIterable<ImageGenerationChunk>;
   editImage?(request: ImageEditRequest, ctx: any, config?: TConfig): Promise<ImageGenerationResponse>;
+  editImageStream?(request: ImageEditRequest, ctx: any, config?: TConfig): AsyncIterable<ImageGenerationChunk>;
   analyzeImage?(request: ImageAnalyzeRequest, ctx: any, config?: TConfig): Promise<Response>;
   analyzeImageStream?(request: ImageAnalyzeRequest, ctx: any, config?: TConfig): AsyncIterable<Chunk>;
   transcribe?(request: TranscriptionRequest, ctx: any, config?: TConfig): Promise<TranscriptionResponse>;
   transcribeStream?(request: TranscriptionRequest, ctx: any, config?: TConfig): AsyncIterable<TranscriptionChunk>;
+  transcribeLive?(request: LiveTranscriptionRequest, ctx: any, config?: TConfig): AsyncIterable<TranscriptionChunk>;
   speech?(request: SpeechRequest, ctx: any, config?: TConfig): Promise<SpeechResponse>;
   embed?(request: EmbeddingRequest, ctx: any, config?: TConfig): Promise<EmbeddingResponse>;
   rerank?(request: RerankRequest, ctx: any, config?: TConfig): Promise<RerankResponse>;
@@ -816,6 +839,7 @@ interface SpeechRequest {
 
 interface SpeechResponse {
   audio: ReadableStream<any>;
+  responseFormat?: AudioFormat;
   usage?: Usage;
   model: ModelInput;
 }
@@ -955,6 +979,7 @@ interface AIConfig<TContext, TMetadata, TProviders> {
     imageDivisor?: number; imageBase64Divisor?: number; imageFallback?: number; imageMax?: number;
     fileDivisor?: number; fileBase64Divisor?: number; fileFallback?: number; fileMax?: number;
     audioDivisor?: number; audioBase64Divisor?: number; audioFallback?: number; audioMax?: number;
+    videoDivisor?: number; videoBase64Divisor?: number; videoFallback?: number; videoMax?: number;
   };
   defaultCostPerMillionTokens?: number;
   fallbackEstimate?: number; // estimate for a paid model whose estimate came to $0
@@ -1022,10 +1047,10 @@ function clampReasoningEffort(effort: ReasoningEffort, accepted?: readonly Reaso
 
 ```typescript
 class ModelsAPI {
-  list(providedOnly?: boolean): ModelInfo[];
+  list(providedOnly?: boolean, includeBatchOnly?: boolean): ModelInfo[]; // batch-only models left out unless asked
   get(id: string): ModelInfo | undefined;
   search(criteria: AIBaseMetadata<any>): ScoredModel[];
-  select(criteria: AIBaseMetadata<any>): SelectedModel;
+  select(criteria: AIBaseMetadata<any>): SelectedModel | undefined;
   refresh(): Promise<void>;
 }
 ```
@@ -1038,10 +1063,16 @@ class ModelsAPI {
 class ModelRegistry {
   registerModel(model: ModelInfo): void;
   registerModels(models: ModelInfo[]): void;
+  addModelSources(sources: ModelSource[]): void;
   getModel(id: string): ModelInfo | undefined;
-  getProviderFor(id: string): Provider | undefined;
+  getProvider(name: string): Provider | undefined;
+  getProviderFor(id: string): [string, Provider] | [];
   listModels(): ModelInfo[];
-  providedModels(): Array<{ model: ModelInfo; provider: Provider }>;
+  providedModels(includeBatchOnly?: boolean): ModelInfo[];
+  getBatchVariant(model: { id: string; provider: string }): ModelInfo | undefined;
+  zdrRefusalFor(model: ModelInfo, required: boolean): string | undefined;
+  getProviderCapabilities(name: string): Set<ModelCapability> | undefined;
+  getStrictFormat(model: ModelInfo, requested: boolean): Profile;
   searchModels(metadata: AIBaseMetadata<any>): ScoredModel[];
   selectModel(criteria: AIBaseMetadata<any>): SelectedModel | undefined;
   registerHandler(handler: ModelHandler): void;
@@ -1061,6 +1092,8 @@ interface OpenAIConfig {
   organization?: string;
   project?: string;
   store?: boolean;
+  privacy?: ProviderPrivacy;           // { requireZDR?, zdrAccount? }
+  connectWebSocket?: RealtimeConnect;  // opens the socket live transcription uses
   api?: 'auto' | 'chat' | 'responses'; // auto: Responses for Responses-only models, hostedTools, tools with format/defer/async, tools with a reason.effort other than none, or reason.mode/summary/context
   retry?: {
     maxRetries?: number;
@@ -1069,6 +1102,7 @@ interface OpenAIConfig {
     backoffMultiplier?: number;
     jitter?: boolean;
     retryableStatuses?: number[];
+    retryableMessages?: RegExp[];
     timeout?: number;
   };
   retryEvents?: RetryEvents;
@@ -1140,6 +1174,7 @@ interface OpenRouterConfig extends Omit<OpenAIConfig, 'api'> {
 ```typescript
 interface ReplicateConfig {
   apiKey: string;
+  privacy?: ProviderPrivacy;  // Replicate offers no ZDR: requireZDR refuses every call
   baseUrl?: string;
   transformers?: Record<string, ReplicateTransformer>;
   hooks?: {
@@ -1161,6 +1196,11 @@ interface ReplicateConfig {
 ```typescript
 interface AWSBedrockConfig {
   region?: string;
+  privacy?: ProviderPrivacy;  // zdrAccount: the account's data retention mode in this Region is 'none'
+  apiKey?: string;            // Bedrock API key (bearer token); wins over credentials
+  requestHandler?: any;       // HTTP handler for both Bedrock clients
+  latency?: 'standard' | 'optimized';
+  guardrail?: GuardrailStreamConfiguration;
   credentials?: {
     accessKeyId?: string;
     secretAccessKey?: string;
@@ -1179,6 +1219,23 @@ interface AWSBedrockConfig {
     embed?: { beforeRequest?; afterRequest? };
   };
 }
+
+// AWSBedrockProvider also has:
+//   discoverModels({ registry?, signal? }) → { models, aliases }  // what this account can call in the region, each id as sent there
+//   zdrStatus({ signal? }) → { held, logging: 'on' | 'off' | 'unknown', retentionMode?, reason? }
+```
+
+---
+
+## @aeye/query
+
+A relational query language an LLM can author (plain JSON `QueryDef`), with a validator, an in-memory runtime, and a converter to Postgres, SQLite and SQL Server SQL. Docs: https://clickermonkey.github.io/aeye/query/
+
+```typescript
+// createRegistry() → registry.registerType(registry.parseType(typeDef)); registry.finalize()
+// new QueryEngine(registry): validateQuery(query, ...) · run(query, options) · toSQL(query, ...) · parameters(query) · cost(query)
+// buildQueryTool(engine, options) — a tool a model calls with a query; buildSchemas / querySchema for the schemas alone
+// describeEngine(engine) — what a model reads about the types, functions and operators
 ```
 
 ---

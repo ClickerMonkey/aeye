@@ -42,12 +42,20 @@ npm install @aeye/aws
 ## Other Packages (Optional)
 
 ```bash
+# gin: a typed program language for models (see /gin/)
+npm install @aeye/gin
+
+# query: a relational query language, runtime and SQL converter (see /query/)
+npm install @aeye/query
+
 # Load, convert, parse, section and slice documents (PDF, Word, Excel, HTML, …) into context
 npm install @aeye/resources
 
 # Copy the agent-oriented docs (aeye-*.md) of every installed @aeye package into your repo
 npx @aeye/context
 ```
+
+See the [gin](/gin/), [query](/query/), [resources](/reference/packages/resources) and [context](/reference/packages/context) pages.
 
 ## Model Registry (Optional)
 

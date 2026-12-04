@@ -18,8 +18,11 @@ interface Provider<TConfig = any> {
   createExecutor?(): Executor;     // Non-streaming chat
   createStreamer?(): Streamer;     // Streaming chat
   generateImage?(): Function;      // Image generation
+  generateImageStream?(): Function; // Image generation, streamed
   editImage?(): Function;          // Image editing
+  editImageStream?(): Function;    // Image editing, streamed
   analyzeImage?(): Function;       // Image analysis
+  analyzeImageStream?(): Function; // Image analysis, streamed
   speech?(): Function;             // Text-to-speech
   transcribe?(): Function;         // Speech-to-text
   transcribeStream?(): Function;   // Speech-to-text, text streamed out

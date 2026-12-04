@@ -66,6 +66,7 @@ interface RetryConfig {
   backoffMultiplier?: number;
   jitter?: boolean;
   retryableStatuses?: number[];
+  retryableMessages?: RegExp[];
   timeout?: number;
 }
 ```

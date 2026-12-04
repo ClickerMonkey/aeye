@@ -221,13 +221,18 @@ Example transformer (`black-forest-labs/flux-schnell`):
 
 ```ts
 import { AI } from '@aeye/ai';
+import { ReplicateProvider } from '@aeye/replicate';
 import { models, replicateTransformers } from '@aeye/models';
 
+const replicate = new ReplicateProvider({
+  apiKey: process.env.REPLICATE_API_TOKEN!,
+  transformers: replicateTransformers,     // adapt non-standard Replicate models
+});
+
 const ai = new AI({
-  providers: { /* openai, openrouter, replicate, aws ... */ },
+  providers: { replicate /* , openai, openrouter, aws ... */ },
   models,                                  // the catalog to select from
   modelOverrides: [/* your own, deep-merged */],
-  transformers: replicateTransformers,     // adapt non-standard Replicate models
 });
 ```
 

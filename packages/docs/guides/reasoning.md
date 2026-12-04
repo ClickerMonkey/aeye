@@ -102,6 +102,7 @@ interface ReasoningDetail {
   id?: string;
   type: string;        // e.g., 'thinking', 'summary'
   format: string;      // e.g., 'openai-responses-v1'
+  index?: number;      // position among the details
   text?: string;       // reasoning text content
   summary?: string;    // brief summary
   signature?: string;  // model signature

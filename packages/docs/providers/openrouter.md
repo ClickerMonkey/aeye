@@ -166,6 +166,8 @@ const { results } = await ai.rerank.get({ query: 'refund policy', documents, top
 
 `ai.batch.submit` posts the requests inline to `/batches` as Chat Completions calls; `ai.batch.get` returns the results inline once the batch completes, in request order. OpenRouter reports cost only for the whole batch, as `job.cost` (with BYOK, its fee plus the provider's bill); results carry token counts only. See [Batches](/guides/batch).
 
+OpenRouter lists a `:batch` variant of each model `/batches` takes, with the batch prices. The provider and model source mark these `batchOnly` (with `batchOf` and no `streaming`), so live calls never use them. Naming one in `ai.batch.submit` sends the model it batches. `openRouterBatchVariant(id, endpoints)` is the rule they apply. See [batch-only models](/guides/batch#batch-only-models).
+
 ### Model Source
 
 Use OpenRouter as a dynamic model registry:

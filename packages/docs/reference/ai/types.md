@@ -87,16 +87,24 @@ interface AIHooks<T extends AIBaseTypes> {
 
 ```typescript
 interface Provider<TConfig = any> {
-  readonly name: string;
-  readonly config: TConfig;
-  defaultMetadata?: any;
-  createExecutor?(): Executor;
-  createStreamer?(): Streamer;
+  name: string;
+  config: TConfig;
+  priority?: number;
+  defaultMetadata?: Partial<AIBaseMetadata>;
+  zdrRefusal?(model: ModelInfo, config?): string | undefined; // why a model can't be called with nothing kept
+  requiresZDR?(config?): boolean;                             // whether this config requires it
+  createExecutor?(config?): Executor;
+  createStreamer?(config?): Streamer;
   generateImage?(request, ctx, config?): Promise<ImageGenerationResponse>;
+  generateImageStream?(request, ctx, config?): AsyncIterable<ImageGenerationChunk>;
   editImage?(request, ctx, config?): Promise<ImageGenerationResponse>;
+  editImageStream?(request, ctx, config?): AsyncIterable<ImageGenerationChunk>;
   analyzeImage?(request, ctx, config?): Promise<Response>;
+  analyzeImageStream?(request, ctx, config?): AsyncIterable<Chunk>;
   speech?(request, ctx, config?): Promise<SpeechResponse>;
   transcribe?(request, ctx, config?): Promise<TranscriptionResponse>;
+  transcribeStream?(request, ctx, config?): AsyncIterable<TranscriptionChunk>;
+  transcribeLive?(request: LiveTranscriptionRequest, ctx, config?): AsyncIterable<TranscriptionChunk>;
   embed?(request, ctx, config?): Promise<EmbeddingResponse>;
   rerank?(request: RerankRequest, ctx, config?): Promise<RerankResponse>;
   decide?(request: DecisionRequest, ctx, config?): Promise<DecisionResponse>;
@@ -158,6 +166,7 @@ interface AIConfig<TContext, TMetadata, TProviders> {
   weightProfiles?: Record<string, ModelSelectionWeights>;
   tokens?: TokenConfig;
   defaultCostPerMillionTokens?: number;
+  fallbackEstimate?: number; // estimate for a paid or unpriced model that came to $0 (default $0.01)
 }
 ```
 

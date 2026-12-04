@@ -26,11 +26,15 @@ interface ModelInfo {
   privacy?: ModelPrivacy;              // Zero data retention: zdr, zdrBy, reason, zdrEndpoints
   maxQuestions?: number;               // Decision models: most questions per call
   maxRequestBytes?: number;            // Decision models: most bytes per request
+  tokenizer?: ModelTokenizer;          // Tokenizer family
+  strictFormat?: ResponseFormatType;   // Its strict tool inputs, overriding the provider's default
+  batchOnly?: boolean;                 // Runs only in batches (ai.batch); never selected
+  batchOf?: string;                    // For a batchOnly model, the id of the model it batches
   metadata?: Record<string, any>;      // Provider-specific data
 }
 ```
 
-Models whose `retiresAt` date has arrived are never selected. A requested reasoning effort the model doesn't list in `reasoningEfforts` is clamped to the nearest one it does.
+Models whose `retiresAt` date has arrived are never selected, and neither are [batch-only models](/guides/batch#batch-only-models). A requested reasoning effort the model doesn't list in `reasoningEfforts` is clamped to the nearest one it does.
 
 ## Capabilities
 

@@ -56,4 +56,6 @@ Three concepts to grasp:
 - [Built-in Types](./built-ins.md) — the catalog every program starts with.
 - [Diagnostics](./diagnostics.md) — `code.formatProblem` / `code.formatProblems` for compiler-style errors against gin or JSON output.
 
+For querying data rather than running programs, see [`@aeye/query`](../query/index.md), which shares gin types for its tables and query signatures.
+
 For a complete application built on gin, see [`@aeye/ginny`](../examples/ginny.md).

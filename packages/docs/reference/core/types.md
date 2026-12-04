@@ -15,10 +15,11 @@ interface Message {
   name?: string;
   tokens?: number;
   toolCallId?: string;
+  failure?: ErrorKind;               // on a tool result that reports a failure: 'model' | 'tool'
   toolCalls?: ToolCall[];
   refusal?: string;
   reasoning?: Reasoning;
-  cache?: boolean;
+  cache?: Record<string, any>;       // cache data passed along with the message
 }
 ```
 
@@ -79,6 +80,9 @@ interface Request {
   toolsOneAtATime?: boolean;
   toolChoice?: ToolChoice;
   responseFormat?: ResponseFormat;
+  errorFormat?: ErrorFormatInput;     // how bad answers are told to the model
+  plan?: RenderedRequest;             // set on the request a provider sends (prepareRequest)
+  templates?: RequestTemplates;       // text that shows schema values, re-rendered once the model is known
   reason?: Reason;
   cacheKey?: string;
   userKey?: string;
@@ -228,6 +232,7 @@ interface ToolCall {
   id: string;
   name: string;
   arguments: string; // JSON string
+  invalid?: string;  // set by a provider that found the arguments wrong: the message the model is told
 }
 ```
 

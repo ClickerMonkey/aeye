@@ -51,6 +51,8 @@ const openai = new OpenAIProvider({
 
 Without `zdrAccount`, account-based providers refuse calls that require ZDR.
 
+For Bedrock, [`zdrStatus()`](/providers/aws#zero-data-retention) reads the account's logging and data retention settings and says whether `zdrAccount` is warranted.
+
 ## Per-model data
 
 `ModelInfo.privacy` says what a provider keeps of a call to a model, and the `zdr` capability agrees with it:

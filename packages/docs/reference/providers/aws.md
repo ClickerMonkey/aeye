@@ -91,10 +91,48 @@ Chat requests go through Converse / ConverseStream. See the
 | `serviceTier` | `serviceTier.type` |
 | `finishReason` | `stopReason` (`guardrail_intervened` → `content_filter`) |
 
-A model id is sent with `modelPrefix` when set; otherwise a model the registry
-marks `metadata.inRegion: false` goes by its inference profile. When Bedrock
-answers "on-demand throughput isn't supported", the call is retried by profile
-and that model is called by profile from then on.
+A model id is sent with `modelPrefix` when set. Otherwise, once `listModels()` or
+`discoverModels()` has run, it goes by the id the client region listed; before
+that, a model the registry marks `metadata.inRegion: false` goes by its inference
+profile. When Bedrock answers "on-demand throughput isn't supported", the call is
+retried by profile and that model is called by profile from then on.
+
+## Region and account methods
+
+### `listModels(config?)`
+
+The models the client region can call, by base id, from ListFoundationModels and
+ListInferenceProfiles, each with `metadata.inRegion` (on demand) and
+`metadata.inferenceIds`. Provisioned-throughput-only models are left out. Without
+permission to list inference profiles, the foundation model listing alone.
+
+### `discoverModels(options?)`
+
+```typescript
+discoverModels(options?: { registry?: readonly ModelInfo[]; signal?: AbortSignal }): Promise<BedrockDiscovery>
+
+interface BedrockDiscovery {
+  models: BedrockRegionModel[];  // id = the id to send in this region
+  aliases: Map<string, string>;  // base and registry ids to that id
+}
+```
+
+`BedrockRegionModel` is a `ModelInfo` whose `metadata` has `modelId` (the base id),
+`onDemand`, `profiles`, `registryId?`, `inRegion: true` and `inferenceIds`. Throws
+`AWSError` when either listing fails.
+
+### `zdrStatus(options?)`
+
+```typescript
+zdrStatus(options?: { signal?: AbortSignal }): Promise<BedrockZDRStatus>
+
+interface BedrockZDRStatus {
+  held: boolean;                    // feed it to privacy.zdrAccount
+  logging: 'on' | 'off' | 'unknown';
+  retentionMode?: string;           // none, default, aws_review, provider_data_share, inherit
+  reason?: string;
+}
+```
 
 ## Error Types
 
@@ -107,6 +145,8 @@ and that model is called by profile from then on.
 | `AWSContextWindowError` | Context window exceeded (including Claude's "prompt is too long" and Nova's "Input Tokens Exceeded") |
 
 ## Utility Functions
+
+`regionGeographies(region)`, `pickProfile(id, region, profiles, regionListed?)`, `modelIdFromArn(arn)`, `withoutVariantSuffix(id)` and `regionEntries(region, summaries, profiles)` are the pieces of the region logic.
 
 ### `detectAWSFamily(modelId)`
 

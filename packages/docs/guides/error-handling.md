@@ -25,6 +25,10 @@ import { AWSError, AWSAuthError, AWSRateLimitError,
 
 A provider that rejects a schema it was sent (a 400 naming the response format or a tool's parameters) throws `SchemaRejectedError` from `@aeye/core` instead, with a `target` of `{ kind: 'output' }`, `{ kind: 'tool', name }`, or `{ kind: 'tools' }`. Prompts recover from it on their own; see [schema fallbacks](./structured-output.md#schema-delivery-and-fallbacks).
 
+### Batch-only models
+
+A live call that names a model that runs only in batches throws `BatchOnlyError` from `@aeye/ai` before anything is sent. Its `batchOf` is the model to name instead. See [batch-only models](./batch.md#batch-only-models).
+
 ### Model Mistakes vs Tool Failures
 
 Every prompt failure says who caused it, with `kind: 'model' | 'tool'`:
@@ -33,7 +37,7 @@ Every prompt failure says who caused it, with `kind: 'model' | 'tool'`:
 |-------|--------|-------|
 | `ToolInputError` | `model` | An unknown tool, or arguments that don't parse or match the tool's schema (`rawArgs` keeps them) |
 | `OutputValidationError` | `model` | Output that isn't JSON, fails the schema, or fails `validate` (`reason`, raw `output`) |
-| `ReviewRejectedError` | `model` | The [review](../components/prompts.md#review--reviewing-the-output) still had feedback after `reviewRetries` (`output`, `feedback`) |
+| `ReviewRejectedError` | `model` | The [review](../components/prompts.md#review-—-reviewing-the-output) still had feedback after `reviewRetries` (`output`, `feedback`) |
 | `ToolExecutionError` | `tool` | The tool's own code threw, or `onToolIntercept` / `onToolResult` did (`cause` is the thrown error) |
 | `PromptError` | either | What a prompt throws when it gives up; `cause` is the last failure above |
 

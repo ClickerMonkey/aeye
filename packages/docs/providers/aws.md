@@ -94,15 +94,39 @@ const aws = new AWSBedrockProvider({
 Without a prefix, a model the registry marks as served only through
 [inference profiles](https://docs.aws.amazon.com/bedrock/latest/userguide/cross-region-inference.html)
 (`metadata.inRegion: false`, with `metadata.inferenceIds`) is called by the
-profile for the client region's geography (`us.` in `us-east-1`, `eu.` in
-`eu-west-1`, `apac.` in `ap-*`), or by its `global.` profile when the geography
+profile for the client region's geography, the most local one first (`jp.` then
+`apac.` in Tokyo, `au.` in Sydney and Melbourne, `in.` in Mumbai and Hyderabad,
+`us.` in `us-*`, `eu.` in `eu-*`), or by its `global.` profile when the geography
 has none. Other models are called by their plain id.
 
 The registry's `inRegion` holds for the region it was gathered in, so a model
 can still need a profile elsewhere (Nova Micro does in `us-east-2`). When
 Bedrock answers that a model's "on-demand throughput isn't supported", the
 provider sends the request again by profile and calls that model by profile
-from then on.
+from then on. After `listModels()` or `discoverModels()` has run, calls send what
+the client region itself listed.
+
+### Discovering the region's models
+
+`discoverModels` reads ListFoundationModels and ListInferenceProfiles and returns
+the models this account can call in the client region, each under the id to send
+there (the base id on demand, else the region's own profile, else global):
+
+```typescript
+import { awsModels } from '@aeye/models';
+
+const { models, aliases } = await aws.discoverModels({ registry: awsModels });
+```
+
+`aliases` maps base and registry ids to the id sent. `registry` fills what the
+listings don't say, matched by id, else by id without a variant suffix such as
+`:128k`.
+
+`listModels()` lists the region's models by their base ids, including those served
+only through a profile, and leaves out ones offered only as provisioned
+throughput. Without permission to list inference profiles it returns the
+foundation model listing alone; `discoverModels()` needs both
+`bedrock:ListFoundationModels` and `bedrock:ListInferenceProfiles`.
 
 ## Chat Features
 
@@ -278,6 +302,15 @@ Exceeded") throw `AWSContextWindowError`. Errors a stream reports mid-way are th
 ## Zero Data Retention
 
 Bedrock keeps nothing when the account's (or project's) data retention mode in the Region is `none`. Say so with `privacy: { zdrAccount: true }`; without it, a call that requires zero data retention (`metadata.zdr`, `privacy.requireZDR`) is refused with `ZDRError`. Claude Fable and Mythos need retention for review and are refused. Keep model invocation logging off: it writes prompts to your S3 or CloudWatch.
+
+`zdrStatus()` asks Bedrock whether it holds:
+
+```typescript
+const status = await aws.zdrStatus();
+// { held, logging: 'on' | 'off' | 'unknown', retentionMode?, reason? }
+```
+
+Model invocation logging that delivers any data means it doesn't. A data retention mode of `none` (with logging off) means it does, any other mode means it doesn't, and `inherit` or anything that can't be read falls back to `privacy.zdrAccount`. Nothing changes on its own: feed `held` to `privacy.zdrAccount`. It needs `bedrock:GetModelInvocationLoggingConfiguration` and `bedrock:GetAccountDataRetention`.
 
 ## Model Access
 

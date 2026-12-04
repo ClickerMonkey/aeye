@@ -25,8 +25,13 @@ interface Chunk {
   finishReason?: FinishReason;       // stream complete
   refusal?: string;                  // refusal message
   reasoning?: Reasoning;            // reasoning fragment
+  citations?: Citation[];            // sources
+  images?: GeneratedImage[];         // images the model produced
+  audio?: GeneratedAudio;            // audio fragment (parts are joined in order)
+  moderation?: Moderation;           // moderation verdicts
+  serviceTier?: ServiceTier;         // tier serving the request
   usage?: Usage;                     // token usage (final chunk)
-  model?: Model;                     // model info
+  model?: ModelInput;                // model info
 }
 ```
 
@@ -134,9 +139,9 @@ for await (const chunk of ai.chat.stream(
 Usage information arrives in the final chunk:
 
 ```typescript
-import { accumulateUsage } from '@aeye/core';
+import { accumulateUsage, type Usage } from '@aeye/core';
 
-const usage = {};
+const usage: Usage = {};
 
 for await (const chunk of ai.chat.stream({ messages })) {
   if (chunk.usage) {

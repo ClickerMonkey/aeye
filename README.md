@@ -346,7 +346,7 @@ ginny
 - Works with any provider configured for `@aeye/ai` — OpenAI, OpenRouter, AWS Bedrock; web research via Tavily
 
 #### [@aeye/query](./packages/query)
-An LLM-authorable relational query language, in-memory runtime, and SQL converter. You register *Types* (table-like entities) with *Fields*; an LLM builds a typed, validated, runnable query (select / insert / update / delete / set-op / CTE) as plain JSON against a depth-graduated, capability-gated schema. Builds on `@aeye/core`, `@aeye/schema`, `@aeye/gin` and `zod` (all regular dependencies).
+An LLM-authorable relational query language, in-memory runtime, and SQL converter. You register *Types* (table-like entities) with *Fields*; an LLM builds a typed, validated, runnable query (select / insert / update / delete / set-op / CTE) as plain JSON against a depth-graduated, capability-gated schema. Builds on `@aeye/core`, `@aeye/schema`, `@aeye/gin` and `zod` (all regular dependencies). [Documentation](https://clickermonkey.github.io/aeye/query/).
 
 ```bash
 npm install @aeye/query

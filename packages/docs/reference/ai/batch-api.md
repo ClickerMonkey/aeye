@@ -6,7 +6,9 @@ Runs chat requests as one provider batch: about half the price, with results wit
 
 ### `submit(requests, ctx)`
 
-Submit chat requests to run as one batch on one model. The model is selected for the first request, so pin one with `metadata.model` when the requests differ in what they need. Throws when there are no requests, or when the selected model's provider doesn't offer batches.
+Submit chat requests to run as one batch on one model. The model is selected for the first request, so pin one with `metadata.model` when the requests differ in what they need. Throws when there are no requests, when the selected model's provider doesn't offer batches, or (`ZDRError`) when zero data retention is required.
+
+A [batch-only model](../../guides/batch.md#batch-only-models) (`ModelInfo.batchOnly`) may be named: the batch is sent as the model in its `batchOf`.
 
 ```typescript
 const job = await ai.batch.submit([
@@ -73,7 +75,15 @@ type BatchStatus = 'validating' | 'in_progress' | 'finalizing' | 'completed'
 
 ## Providers
 
-A provider offers batches by implementing `submitBatch(requests, ctx, config?)` and `getBatch(job, ctx, config?)`. `@aeye/openai` (JSONL upload, 24 hour window) and `@aeye/openrouter` (inline `/batches`) do.
+A provider offers batches by implementing `submitBatch(requests, ctx, config?)` and `getBatch(job, ctx, config?)`. `@aeye/openai` (JSONL upload, 24 hour window), `@aeye/openrouter` (inline `/batches`), `@aeye/anthropic` (Message Batches) and `@aeye/google` (batch jobs) do.
+
+## Errors
+
+```typescript
+import { BatchOnlyError, assertLiveModel } from '@aeye/ai';
+```
+
+A live call that names a batch-only model throws `BatchOnlyError` (`provider`, `model`, `batchOf?`). `assertLiveModel(model)` is the check a provider can run itself.
 
 ::: info
 `submit` runs `onModelSelected` once and `beforeRequest` for each request (at the batch price estimate). `get` and `wait` report a completed batch once to `afterBatch(ctx, job, usage, cost)`. `afterRequest` doesn't run for batched requests.

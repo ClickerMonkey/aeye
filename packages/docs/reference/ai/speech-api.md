@@ -28,7 +28,7 @@ interface SpeechRequest {
   text: string;
   voice?: string;
   speed?: number;
-  format?: string;
+  responseFormat?: AudioFormat;   // 'mp3' | 'opus' | 'aac' | 'flac' | 'wav' | 'pcm'
   instructions?: string;
 }
 ```
@@ -38,6 +38,7 @@ interface SpeechRequest {
 ```typescript
 interface SpeechResponse {
   audio: ReadableStream;
+  responseFormat?: AudioFormat;
   usage?: Usage;
 }
 ```

@@ -89,8 +89,13 @@ interface Response {
   finishReason: FinishReason;         // why the model stopped
   refusal?: string;                   // refusal message (if any)
   reasoning?: Reasoning;             // reasoning trace (if available)
+  citations?: Citation[];             // sources, from hosted tools and grounding
+  images?: GeneratedImage[];          // images the model produced
+  audio?: GeneratedAudio;             // audio the model produced
+  moderation?: Moderation;            // moderation verdicts, when requested
+  serviceTier?: ServiceTier;          // tier that served the request
   usage?: Usage;                      // token usage and cost
-  model?: Model;                      // model that was used
+  model: ModelInput;                  // model that was used
 }
 ```
 

@@ -22,17 +22,27 @@ Stream image generation progress.
 ### Request: `ImageGenerationRequest`
 
 ```typescript
-interface ImageGenerationRequest {
+interface ImageOutputOptions {          // shared by generation and editing
   prompt: string;
-  negativePrompt?: string;
-  size?: string;
-  quality?: string;
-  style?: string;
-  format?: string;
   n?: number;
-  background?: string;
+  size?: string;                        // WIDTHxHEIGHT; the nearest size the model supports is used
+  quality?: ImageQuality;               // 'auto' | 'low' | 'medium' | 'high' | 'xhigh' | 'max'
+  background?: 'transparent' | 'opaque' | 'auto';
+  outputFormat?: 'png' | 'jpeg' | 'webp';
+  outputCompression?: number;           // 0-100, for jpeg and webp
+  responseFormat?: 'url' | 'b64_json';
+  streamCount?: number;                 // partial images to stream
+  seed?: number;
+  userIdentifier?: string;
+}
+
+interface ImageGenerationRequest extends ImageOutputOptions {
+  style?: 'vivid' | 'natural';
+  moderation?: 'auto' | 'low';
 }
 ```
+
+Models accept different subsets of these.
 
 ### Response: `ImageGenerationResponse`
 
@@ -40,7 +50,7 @@ interface ImageGenerationRequest {
 interface ImageGenerationResponse {
   images: Array<{
     url?: string;
-    base64?: string;
+    b64_json?: string;
     revisedPrompt?: string;
   }>;
   usage?: Usage;
@@ -63,13 +73,11 @@ const response = await ai.image.edit.get({
 ### Request: `ImageEditRequest`
 
 ```typescript
-interface ImageEditRequest {
+interface ImageEditRequest extends ImageOutputOptions {
   image: Resource;
-  prompt: string;
-  mask?: Resource;
-  size?: string;
-  quality?: string;
-  n?: number;
+  references?: Resource[];              // more images to combine with or take reference from
+  mask?: Resource;                      // the region to edit
+  inputFidelity?: 'low' | 'high';
 }
 ```
 
@@ -88,8 +96,9 @@ const response = await ai.image.analyze.get({
 
 ```typescript
 interface ImageAnalyzeRequest {
-  images: Resource[];
   prompt: string;
-  maxCharacters?: number;
+  images: string[];                     // image URLs or base64 data
+  maxTokens?: number;
+  temperature?: number;
 }
 ```

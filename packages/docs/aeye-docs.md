@@ -93,6 +93,15 @@ packages/docs/
 │   ├── registry.md
 │   ├── built-ins.md
 │   └── diagnostics.md
+├── query/                    # @aeye/query docs
+│   ├── index.md              # Overview (URL: /query/)
+│   ├── types.md
+│   ├── queries.md
+│   ├── execution.md
+│   ├── backing.md
+│   ├── functions.md
+│   ├── tables.md
+│   └── llm.md
 ├── providers/                # Per-provider usage guides
 │   ├── openai.md
 │   ├── openrouter.md
@@ -109,7 +118,8 @@ packages/docs/
 │   │                         #   speech-api, transcribe-api, embed-api,
 │   │                         #   rerank-api, decide-api, batch-api,
 │   │                         #   models-api, registry, types
-│   └── providers/            # openai, openrouter, anthropic, replicate, aws, google
+│   ├── providers/            # openai, openrouter, anthropic, ollama, replicate, aws, google
+│   └── packages/             # models, resources, context
 └── examples/                 # End-to-end examples (basic-chat, weather-agent,
                               #   code-reviewer, todo-manager, knowledge-base,
                               #   budget-control, multi-provider, cletus, ginny)
@@ -127,12 +137,13 @@ Sidebars are keyed by URL prefix in `.vitepress/config.ts` under
 | `/components/`     | Components                       |
 | `/guides/`         | Guides                           |
 | `/gin/`            | gin — LLM-authorable runtime     |
+| `/query/`          | query — LLM relational queries   |
 | `/providers/`      | Providers                        |
-| `/reference/`      | @aeye/core, @aeye/ai, Providers  |
+| `/reference/`      | @aeye/core, @aeye/ai, Providers, Other packages |
 | `/examples/`       | Examples                         |
 
 The top nav (`themeConfig.nav`) links to: Guide, Components, Providers, Gin,
-API Reference, Examples.
+Query, API Reference, Examples.
 
 ## How to add or edit documentation
 

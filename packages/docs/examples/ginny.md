@@ -97,16 +97,16 @@ GIN_DBA_MODEL=gpt-4o-mini      # cheap, just file IO
 GIN_RESEARCHER_MODEL=...
 ```
 
-### Strict tool schemas (`packages/gin/src/schemas.ts`)
+### Tool schemas (`packages/ginny/src/schemas.ts`)
 
-The build / test / finish loop schemas use `strict: true` because malformed gin expressions are unrecoverable — the agent must produce valid `ExprDef` JSON or fail loudly. Selection only considers strict-capable models for these prompts.
+Ginny's tool schemas are `a` schemas. Those that take gin programs or types are built with gin's grammar and bound to the live registry, so a call is decoded against the types that exist at that moment. `schemas.ts` holds what they share: the context the grammar binds with, and the value schema of a TypeDef the model just wrote.
 
 ## When to look at ginny
 
 - **You're building a sub-agent system.** Ginny's recursive spin-up pattern (programmer asks designer asks programmer) is hard to find documented elsewhere.
 - **You want a CWD-relative typed catalog.** The types / fns / vars-as-files pattern is reusable; ginny's catalog code is small.
 - **You're integrating gin into your own tool.** Ginny is the reference embedding — everything it does is a thin layer of tool definitions over [`@aeye/gin`](../gin/).
-- **You want to see strict mode + multi-provider in production.** The `ai.ts` file is ~330 lines covering provider probing, retry/hook wiring, payload-size logging, and strict-support integration.
+- **You want to see strict mode + multi-provider in production.** The `ai.ts` file covers provider probing, retry/hook wiring, payload-size logging, and strict-support integration.
 
 ## Running from source
 
