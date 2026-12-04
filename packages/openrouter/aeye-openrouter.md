@@ -35,6 +35,7 @@ import {
   openRouterPrivacy,
   openRouterCost,
   describedDimensions,
+  openRouterBatchVariant,
   OPENROUTER_SCHEMA_DEFAULTS,
 } from '@aeye/openrouter';
 ```
@@ -133,7 +134,7 @@ If a request sets `request.reason`, the provider emits OpenRouter's `reasoning` 
 - A strict tool adds the `x-anthropic-beta: structured-outputs-2025-11-13` header (via `chatHeaders`), without which OpenRouter strips `strict` from tools bound for Anthropic.
 - A JSON or schema response format adds a `Respond in JSON.` system message when no message mentions JSON (Alibaba's Qwen rejects JSON mode otherwise).
 - Assistant turns of only tool calls are sent with no content (Qwen's upstream rejects empty text).
-- `rerank` (`/rerank`) and `decide` (alpha decisions endpoint, System One shape) run through `hooks.rerank` / `hooks.decide`. Batches go inline to `/batches`; the whole batch's cost comes back as `job.cost` (results carry token counts only).
+- `rerank` (`/rerank`) and `decide` (alpha decisions endpoint, System One shape) run through `hooks.rerank` / `hooks.decide`. Batches go inline to `/batches` under the model's own id; the whole batch's cost comes back as `job.cost` (results carry token counts only). The `:batch` variants OpenRouter lists (served by `/api/v1/batches` alone, at the batch prices) convert as `batchOnly` models with `batchOf` the model they batch and no `streaming` (`openRouterBatchVariant(id, endpoints)`): `@aeye/ai` never uses them for a live call, and `ai.batch` sends a batch that names one as its `batchOf`.
 
 ## Dynamic model registry (`OpenRouterModelSource`)
 

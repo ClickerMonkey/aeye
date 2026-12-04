@@ -325,6 +325,21 @@ export interface ModelInfo<TProvider extends string = string> extends Model {
   reasoningEfforts?: ReasoningEffort[];
   // ISO date (YYYY-MM-DD) the provider stops serving the model
   retiresAt?: string;
+  /**
+   * The model runs only in provider batches (`ai.batch`), never in a live
+   * call: an entry a provider lists for its batch price, such as
+   * OpenRouter's `:batch` variants. Selection never picks it, `ai.models`
+   * lists leave it out unless asked, and a live call (chat, embed, image,
+   * speech, transcribe, rerank, decide…) that names it is refused with
+   * `BatchOnlyError`. `ai.batch` runs a batch that names it on `batchOf`
+   * and prices the batch with this model's prices.
+   */
+  batchOnly?: boolean;
+  /**
+   * For a `batchOnly` model, the id of the model it batches (on the same
+   * provider): the id a batch is sent with.
+   */
+  batchOf?: string;
   // Additional provider-specific metadata
   metadata?: Record<string, unknown>;
 }

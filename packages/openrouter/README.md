@@ -326,6 +326,8 @@ Rerank, decision and embedding costs come back as `usage.cost`: OpenRouter's ful
 
 OpenRouter reports a batch's cost only for the whole batch: `job.cost` (with BYOK, its fee plus the provider's bill). Batch results carry token counts but no cost.
 
+A batch names the model itself (`openai/gpt-5.4-mini`). OpenRouter also lists a `:batch` variant of each model `/batches` takes (`openai/gpt-5.4-mini:batch`), at the batch prices and served by `/api/v1/batches` alone: these convert as `batchOnly` models with `batchOf` the model they batch, so selection never picks them, a live call that names one is refused with `BatchOnlyError`, and `ai.batch.submit` sends a batch that names one as its `batchOf`, priced at the variant's prices.
+
 ### Function Calling
 
 ```typescript

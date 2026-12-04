@@ -74,6 +74,8 @@ interface ModelInfo {
   privacy?: ModelPrivacy;             // zero data retention: whether and how a call keeps nothing (see below)
   reasoningEfforts?: ReasoningEffort[]; // efforts the model accepts, lowest to highest
   retiresAt?: string;                 // ISO date the provider stops serving it
+  batchOnly?: boolean;                // runs only in provider batches (OpenRouter's :batch variants; see below)
+  batchOf?: string;                   // for a batchOnly model, the id of the model it batches
   strictFormat?: string;              // legacy shorthand for schema: { base }; not in the generated data
   metadata?: Record<string, unknown>; // provider-specific extras (see per-provider notes)
 }
@@ -148,6 +150,13 @@ matching ids:
   endpoints from `/endpoints/zdr`, refreshed alone by `npm run models:privacy`). The others are documented facts in the
   overrides: OpenAI image models other than gpt-image-2/1.5/1-mini, Claude Fable and Mythos (Anthropic and Bedrock),
   every Gemini API model and every Replicate model can't (docs/plans/zdr-2026-11-30.md).
+
+- **`batchOnly`** / **`batchOf`**: a model that runs only in provider batches, and the id of the model it batches.
+  OpenRouter lists a `:batch` variant of every model its `/batches` endpoint takes, at the batch prices, served by
+  `/api/v1/batches` alone; the scrape marks each one `batchOnly` with `batchOf` the id without `:batch`, and leaves
+  `streaming` out of its capabilities (the others say what a batched request may carry). `@aeye/ai` never selects one
+  for a live call, refuses a live call that names one (`BatchOnlyError`), and runs `ai.batch` on `batchOf` priced at the
+  variant's prices.
 
 - **`embedding`** (`ModelEmbedding` from `@aeye/ai`) on embedding models: the vector size returned
   when no `dimensions` is asked (`dimensions`), the sizes `dimensions` may ask for (`dimensionRange`:
@@ -316,7 +325,8 @@ Source-specific notes:
 - **OpenRouter metrics**: from the endpoints API (`--metrics`, one request per model).
 - **OpenRouter**: pulls from OpenRouter API endpoints via `@aeye/openrouter` (`fetchModels`,
   `fetchZDREndpoints` / `zdrIndex`, `fetchEndpointMetrics`, `convertOpenRouterModel`). The upstream dialect of each model comes from the
-  rules in `overrides/openrouter.ts`.
+  rules in `overrides/openrouter.ts`. Batch variants are recognized by `openRouterBatchVariant` (served by
+  `/api/v1/batches` alone in the listing's `endpoints`, or a `:batch` id) and written `batchOnly` with `batchOf`.
 - **Replicate**: uses the `replicate` SDK + `openapi-typescript` to turn each model's OpenAPI schema
   into TS types, then generates a per-model transformer (LLM-assisted; the prompt template is
   `scripts/scrapers/extract.md`). Responses are cached under `cache/replicate/`.

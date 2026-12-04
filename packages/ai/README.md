@@ -426,10 +426,12 @@ for (const result of done.results ?? []) {
 }
 ```
 
+**Batch-only models.** A model with `batchOnly: true` (OpenRouter's `:batch` variants in `@aeye/models`) runs only in batches; `batchOf` names the model it batches. Selection never picks one, `ai.models.list()` leaves them out (`list(providedOnly, true)` includes them), and any live call (chat, image, speech, transcribe, embed, rerank, decide), whether it names one or an `onModelSelected` hook swaps one in, is refused with `BatchOnlyError` before anything is sent. `batch.submit` may name one: the batch goes to the provider as `batchOf`, the id its batch endpoint takes. A batch is priced at the prices of the model's batch variant when the catalog lists one, and at half the regular price otherwise.
+
 ### Models API
 
 ```typescript
-// List all registered models
+// List the registered models a live call can use (batch-only models left out)
 const models = ai.models.list();
 
 // Get a specific model

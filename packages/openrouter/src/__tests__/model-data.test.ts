@@ -57,7 +57,24 @@ const FIELDS: Record<string, string> = {
   logitBias: 'logit_bias', logProbabilities: 'logprobs', seed: 'seed', stop: 'stop', reason: 'reasoning', verbosity: 'verbosity', serviceTier: 'service_tier',
 };
 
-const chat = openrouterModels.filter(m => m.capabilities.has('chat') && m.capabilities.has('tools'));
+// Live chat models (batch-only variants are sent as the model they batch)
+const chat = openrouterModels.filter(m => !m.batchOnly && m.capabilities.has('chat') && m.capabilities.has('tools'));
+
+describe('batch variants', () => {
+  const variants = openrouterModels.filter(m => m.id.endsWith(':batch'));
+
+  it('are batch-only, batching the model their id names, and never stream', () => {
+    expect(variants.length).toBeGreaterThan(0);
+    for (const model of variants) {
+      expect([model.id, model.batchOnly, model.batchOf]).toEqual([model.id, true, model.id.slice(0, -':batch'.length)]);
+      expect([model.id, model.capabilities.has('streaming')]).toEqual([model.id, false]);
+    }
+  });
+
+  it('are the only batch-only models', () => {
+    expect(openrouterModels.filter(m => m.batchOnly).length).toBe(variants.length);
+  });
+});
 
 describe.each(chat.map(m => [m.id, m] as const))('%s', (_, model) => {
   it('is sent only its supported settings, its tools in the dialect its data names', async () => {

@@ -272,6 +272,24 @@ export function openRouterPrivacy(id: string, zdr: ReadonlySet<string> | Readonl
 }
 
 /**
+ * Whether an OpenRouter model runs only in batches, and the model it
+ * batches: OpenRouter lists a `:batch` variant of each model `/batches`
+ * takes, with the batch prices, served by `/api/v1/batches` alone (its
+ * `endpoints`). A batch names the model itself (the variant's id without
+ * `:batch`), so the variant is `batchOnly` with that id as `batchOf`.
+ *
+ * @param id The model id
+ * @param endpoints The API routes that serve it, when the listing says
+ */
+export function openRouterBatchVariant(id: string, endpoints?: readonly string[] | null): Pick<ModelInfo, 'batchOnly' | 'batchOf'> | undefined {
+  const batchRoutesOnly = !!endpoints?.length && endpoints.every(endpoint => /\/batches$/.test(endpoint));
+  if (!batchRoutesOnly && !id.endsWith(':batch')) {
+    return undefined;
+  }
+  return { batchOnly: true, batchOf: id.replace(/:batch$/, '') };
+}
+
+/**
  * Convert OpenRouter model to ModelInfo with full details
  */
 export function convertOpenRouterModel(
@@ -283,6 +301,11 @@ export function convertOpenRouterModel(
   const privacy = openRouterPrivacy(model.id, zdr);
   if (privacy?.zdr) {
     capabilities.add('zdr');
+  }
+  // A batch variant answers in batches only: nothing streams
+  const batch = openRouterBatchVariant(model.id, model.endpoints);
+  if (batch) {
+    capabilities.delete('streaming');
   }
   const { pricing } = model;
   const embeds = capabilities.has('embedding');
@@ -319,6 +342,7 @@ export function convertOpenRouterModel(
     supportedParameters: new Set(model.supported_parameters.flatMap(param => PARAMETERS[param] ?? [])),
     reasoningEfforts: supportedEfforts && REASONING_EFFORTS.filter(effort => supportedEfforts.includes(effort)),
     retiresAt: model.expiration_date?.slice(0, 10),
+    ...batch,
     privacy,
     embedding: dimensions ? { dimensions } : undefined,
     // Only emit metrics for FINITE values. A scraped page value that fails to

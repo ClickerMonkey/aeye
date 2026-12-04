@@ -42,9 +42,13 @@ export class ModelsAPI<TProviders extends Providers> {
   constructor(private registry: ModelRegistry<TProviders>) {}
 
   /**
-   * List all available models across all providers.
+   * List all available models across all providers. Models that run only
+   * in batches (`ModelInfo.batchOnly`) are left out unless asked for, so a
+   * list to choose a live model from never offers one.
    *
-   * @returns Array of all registered models
+   * @param providedOnly Only models whose provider is configured
+   * @param includeBatchOnly Also list models that run only in batches
+   * @returns Array of registered models
    *
    * @example
    * ```typescript
@@ -54,8 +58,10 @@ export class ModelsAPI<TProviders extends Providers> {
    * });
    * ```
    */
-  list(providedOnly: boolean = false): ModelInfo[] {
-    return providedOnly ? this.registry.providedModels() : this.registry.listModels();
+  list(providedOnly: boolean = false, includeBatchOnly: boolean = false): ModelInfo[] {
+    return providedOnly
+      ? this.registry.providedModels(includeBatchOnly)
+      : this.registry.listModels().filter(model => includeBatchOnly || !model.batchOnly);
   }
 
   /**

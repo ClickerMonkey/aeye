@@ -9,6 +9,7 @@ import { accumulateUsage, BaseChunk, BaseRequest, BaseResponse, getModel } from 
 import type { AI } from '../ai.js';
 import { isModelInfo } from '../common.js';
 import { assertZDR, zdrRequested } from '../privacy.js';
+import { assertLiveModel } from './batch.js';
 import type {
   AIBaseTypes,
   AIContext,
@@ -190,6 +191,9 @@ export abstract class BaseAPI<
       // Run onModelSelected hook
       const finalSelected = (await hooks.onModelSelected?.(fullCtx, request, selected)) || selected;
 
+      // A model that runs only in batches serves no live call
+      assertLiveModel(finalSelected.model);
+
       // Under zero data retention, refuse a model that can't keep it and tell the provider to hold it
       this.applyZDR(fullCtx, finalSelected);
 
@@ -271,6 +275,9 @@ export abstract class BaseAPI<
       const finalSelected = hooks.onModelSelected
         ? (await hooks.onModelSelected(fullCtx, request, selected)) || selected
         : selected;
+
+      // A model that runs only in batches serves no live call
+      assertLiveModel(finalSelected.model);
 
       // Under zero data retention, refuse a model that can't keep it and tell the provider to hold it
       this.applyZDR(fullCtx, finalSelected);

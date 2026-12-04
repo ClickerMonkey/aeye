@@ -530,12 +530,19 @@ export class ModelRegistry<
   }
 
   /**
-   * List models for which we have providers
+   * List models for which we have providers. Models that run only in
+   * batches (`ModelInfo.batchOnly`) are left out unless asked for: they
+   * can't serve a live call.
+   *
+   * @param includeBatchOnly Also list models that run only in batches
    */
-  providedModels(): ModelInfo<TProviderKey>[] {
+  providedModels(includeBatchOnly: boolean = false): ModelInfo<TProviderKey>[] {
     const seen = new Set<string>();
     return this.listModels().filter(model => {
       if (!this.providers.has(model.provider as TProviderKey)) {
+        return false;
+      }
+      if (model.batchOnly && !includeBatchOnly) {
         return false;
       }
       // Create unique key based on provider and model ID
@@ -549,7 +556,24 @@ export class ModelRegistry<
   }
 
   /**
-   * Search and score models based on criteria
+   * The batch-only model (`ModelInfo.batchOnly`) a provider lists for
+   * batches of a model, whose prices are the batch prices: its `batchOf`
+   * is the model's id, on the same provider.
+   *
+   * @param model The model a batch runs on
+   */
+  getBatchVariant(model: Pick<ModelInfo, 'id' | 'provider'>): ModelInfo<TProviderKey> | undefined {
+    for (const candidate of this.models.values()) {
+      if (candidate.batchOnly && candidate.batchOf === model.id && candidate.provider === model.provider) {
+        return candidate;
+      }
+    }
+    return undefined;
+  }
+
+  /**
+   * Search and score models based on criteria. Never returns a model that
+   * runs only in batches (`ModelInfo.batchOnly`).
    */
   searchModels(metadata: AIBaseMetadata<TProviders>): ScoredModel<TProviderKey>[] {
     // Filter list by models we have providers for
@@ -642,7 +666,9 @@ export class ModelRegistry<
   }
 
   /**
-   * Select best model based on criteria
+   * Select best model based on criteria. A model that runs only in batches
+   * (`ModelInfo.batchOnly`) is never selected, even by id: live calls can't
+   * use it (`ai.batch` resolves a model it names itself).
    */
   selectModel(criteria: AIBaseMetadata<TProviders>): SelectedModel<TProviders, TProviderKey> | undefined {
     // If model explicitly specified, use it
@@ -778,6 +804,11 @@ export class ModelRegistry<
     model: ModelInfo<TProviderKey>,
     criteria: AIBaseMetadata<TProviders>
   ): ModelApplicability | null {
+    // Batch-only models serve no live call
+    if (model.batchOnly) {
+      return null;
+    }
+
     // Retired models can no longer serve requests (ISO dates compare as strings)
     if (model.retiresAt && model.retiresAt <= new Date().toISOString().slice(0, 10)) {
       return null;

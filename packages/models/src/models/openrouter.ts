@@ -1464,7 +1464,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 128000,
   tier: 'flagship',
   tokenizer: 'Claude',
-  capabilities: new Set(['vision', 'files', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'toolsStrict']),
+  capabilities: new Set(['vision', 'files', 'chat', 'reasoning', 'json', 'structured', 'tools', 'toolsStrict']),
   supportedParameters: new Set(['reason', 'maxTokens', 'responseFormat', 'stop', 'structuredOutput', 'toolChoice', 'tools', 'verbosity']),
   pricing: {
     text: {
@@ -1478,6 +1478,8 @@ export const openrouterModels: ModelInfo[] = [{
     }
   },
   reasoningEfforts: ["low","medium","high","xhigh","max"],
+  batchOnly: true,
+  batchOf: 'anthropic/claude-fable-5.1',
   schema: {
     base: "anthropic"
   },
@@ -1539,7 +1541,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 128000,
   tier: 'flagship',
   tokenizer: 'Claude',
-  capabilities: new Set(['vision', 'files', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'toolsStrict']),
+  capabilities: new Set(['vision', 'files', 'chat', 'reasoning', 'json', 'structured', 'tools', 'toolsStrict']),
   supportedParameters: new Set(['reason', 'maxTokens', 'responseFormat', 'stop', 'structuredOutput', 'toolChoice', 'tools', 'verbosity']),
   pricing: {
     text: {
@@ -1553,6 +1555,8 @@ export const openrouterModels: ModelInfo[] = [{
     }
   },
   reasoningEfforts: ["low","medium","high","xhigh","max"],
+  batchOnly: true,
+  batchOf: 'anthropic/claude-fable-5.2',
   schema: {
     base: "anthropic"
   },
@@ -1662,7 +1666,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 128000,
   tier: 'efficient',
   tokenizer: 'Claude',
-  capabilities: new Set(['vision', 'files', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'toolsStrict']),
+  capabilities: new Set(['vision', 'files', 'chat', 'reasoning', 'json', 'structured', 'tools', 'toolsStrict']),
   supportedParameters: new Set(['reason', 'maxTokens', 'responseFormat', 'stop', 'structuredOutput', 'toolChoice', 'tools', 'verbosity']),
   pricing: {
     text: {
@@ -1676,6 +1680,8 @@ export const openrouterModels: ModelInfo[] = [{
     }
   },
   reasoningEfforts: ["none","low","medium","high","xhigh","max"],
+  batchOnly: true,
+  batchOf: 'anthropic/claude-haiku-5.5',
   schema: {
     base: "anthropic"
   },
@@ -1959,7 +1965,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 128000,
   tier: 'flagship',
   tokenizer: 'Claude',
-  capabilities: new Set(['vision', 'files', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'toolsStrict']),
+  capabilities: new Set(['vision', 'files', 'chat', 'reasoning', 'json', 'structured', 'tools', 'toolsStrict']),
   supportedParameters: new Set(['reason', 'maxTokens', 'responseFormat', 'stop', 'structuredOutput', 'toolChoice', 'tools', 'verbosity']),
   pricing: {
     text: {
@@ -1973,6 +1979,8 @@ export const openrouterModels: ModelInfo[] = [{
     }
   },
   reasoningEfforts: ["none","low","medium","high","xhigh","max"],
+  batchOnly: true,
+  batchOf: 'anthropic/claude-opus-5',
   schema: {
     base: "anthropic"
   },
@@ -2038,7 +2046,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 128000,
   tier: 'flagship',
   tokenizer: 'Claude',
-  capabilities: new Set(['vision', 'files', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'toolsStrict']),
+  capabilities: new Set(['vision', 'files', 'chat', 'reasoning', 'json', 'structured', 'tools', 'toolsStrict']),
   supportedParameters: new Set(['reason', 'maxTokens', 'responseFormat', 'stop', 'structuredOutput', 'toolChoice', 'tools', 'verbosity']),
   pricing: {
     text: {
@@ -2052,6 +2060,8 @@ export const openrouterModels: ModelInfo[] = [{
     }
   },
   reasoningEfforts: ["low","medium","high","xhigh","max"],
+  batchOnly: true,
+  batchOf: 'anthropic/claude-opus-5.5',
   schema: {
     base: "anthropic"
   },
@@ -2254,7 +2264,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 128000,
   tier: 'flagship',
   tokenizer: 'Claude',
-  capabilities: new Set(['vision', 'files', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'toolsStrict']),
+  capabilities: new Set(['vision', 'files', 'chat', 'reasoning', 'json', 'structured', 'tools', 'toolsStrict']),
   supportedParameters: new Set(['reason', 'maxTokens', 'responseFormat', 'stop', 'structuredOutput', 'toolChoice', 'tools', 'verbosity']),
   pricing: {
     text: {
@@ -2268,6 +2278,8 @@ export const openrouterModels: ModelInfo[] = [{
     }
   },
   reasoningEfforts: ["low","medium","high","xhigh","max"],
+  batchOnly: true,
+  batchOf: 'anthropic/claude-sonnet-5.5',
   schema: {
     base: "anthropic"
   },
@@ -5090,7 +5102,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 384000,
   tier: 'flagship',
   tokenizer: 'DeepSeek',
-  capabilities: new Set(['chat', 'reasoning', 'json', 'structured', 'tools', 'streaming']),
+  capabilities: new Set(['chat', 'reasoning', 'json', 'structured', 'tools']),
   supportedParameters: new Set(['frequencyPenalty', 'reason', 'logitBias', 'maxTokens', 'presencePenalty', 'responseFormat', 'seed', 'stop', 'structuredOutput', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
@@ -5100,6 +5112,8 @@ export const openrouterModels: ModelInfo[] = [{
     }
   },
   reasoningEfforts: ["none","low","high","max"],
+  batchOnly: true,
+  batchOf: 'deepseek/deepseek-v4-flash-0731',
   privacy: {
     zdr: false,
     reason: "no endpoint OpenRouter lists as zero data retention serves deepseek/deepseek-v4-flash-0731:batch"
@@ -5415,7 +5429,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 943718,
   tier: 'flagship',
   tokenizer: 'DeepSeek',
-  capabilities: new Set(['vision', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming']),
+  capabilities: new Set(['vision', 'chat', 'reasoning', 'json', 'structured', 'tools']),
   supportedParameters: new Set(['frequencyPenalty', 'reason', 'logitBias', 'logProbabilities', 'maxTokens', 'presencePenalty', 'responseFormat', 'seed', 'stop', 'structuredOutput', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
@@ -5425,6 +5439,8 @@ export const openrouterModels: ModelInfo[] = [{
     }
   },
   reasoningEfforts: ["none","low","high","max"],
+  batchOnly: true,
+  batchOf: 'deepseek/deepseek-v4.1-flash-1017',
   privacy: {
     zdr: false,
     reason: "no endpoint OpenRouter lists as zero data retention serves deepseek/deepseek-v4.1-flash-1017:batch"
@@ -5444,7 +5460,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 384000,
   tier: 'flagship',
   tokenizer: 'DeepSeek',
-  capabilities: new Set(['vision', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming']),
+  capabilities: new Set(['vision', 'chat', 'reasoning', 'json', 'structured', 'tools']),
   supportedParameters: new Set(['frequencyPenalty', 'reason', 'logitBias', 'logProbabilities', 'maxTokens', 'presencePenalty', 'responseFormat', 'seed', 'stop', 'structuredOutput', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
@@ -5454,6 +5470,8 @@ export const openrouterModels: ModelInfo[] = [{
     }
   },
   reasoningEfforts: ["none","low","high","max"],
+  batchOnly: true,
+  batchOf: 'deepseek/deepseek-v4.1-flash',
   privacy: {
     zdr: false,
     reason: "no endpoint OpenRouter lists as zero data retention serves deepseek/deepseek-v4.1-flash:batch"
@@ -6695,7 +6713,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 65536,
   tier: 'experimental',
   tokenizer: 'Gemini',
-  capabilities: new Set(['vision', 'files', 'hearing', 'videoInput', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'toolsStrict']),
+  capabilities: new Set(['vision', 'files', 'hearing', 'videoInput', 'chat', 'reasoning', 'json', 'structured', 'tools', 'toolsStrict']),
   supportedParameters: new Set(['reason', 'maxTokens', 'responseFormat', 'seed', 'stop', 'structuredOutput', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
@@ -6713,6 +6731,8 @@ export const openrouterModels: ModelInfo[] = [{
     }
   },
   reasoningEfforts: ["none","minimal","low","medium","high"],
+  batchOnly: true,
+  batchOf: 'google/gemini-3-flash-preview',
   schema: {
     base: "google"
   },
@@ -7078,7 +7098,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 65536,
   tier: 'efficient',
   tokenizer: 'Gemini',
-  capabilities: new Set(['vision', 'videoInput', 'files', 'hearing', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'toolsStrict']),
+  capabilities: new Set(['vision', 'videoInput', 'files', 'hearing', 'chat', 'reasoning', 'json', 'structured', 'tools', 'toolsStrict']),
   supportedParameters: new Set(['reason', 'maxTokens', 'responseFormat', 'seed', 'stop', 'structuredOutput', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
@@ -7097,6 +7117,8 @@ export const openrouterModels: ModelInfo[] = [{
     }
   },
   reasoningEfforts: ["none","minimal","low","medium","high"],
+  batchOnly: true,
+  batchOf: 'google/gemini-3.1-flash-lite',
   schema: {
     base: "google"
   },
@@ -7288,7 +7310,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 65536,
   tier: 'experimental',
   tokenizer: 'Gemini',
-  capabilities: new Set(['hearing', 'files', 'vision', 'videoInput', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'toolsStrict']),
+  capabilities: new Set(['hearing', 'files', 'vision', 'videoInput', 'chat', 'reasoning', 'json', 'structured', 'tools', 'toolsStrict']),
   supportedParameters: new Set(['reason', 'maxTokens', 'responseFormat', 'seed', 'stop', 'structuredOutput', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
@@ -7306,6 +7328,8 @@ export const openrouterModels: ModelInfo[] = [{
     }
   },
   reasoningEfforts: ["low","medium","high"],
+  batchOnly: true,
+  batchOf: 'google/gemini-3.1-pro-preview',
   schema: {
     base: "google"
   },
@@ -7441,7 +7465,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 65536,
   tier: 'efficient',
   tokenizer: 'Gemini',
-  capabilities: new Set(['vision', 'videoInput', 'files', 'hearing', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'toolsStrict']),
+  capabilities: new Set(['vision', 'videoInput', 'files', 'hearing', 'chat', 'reasoning', 'json', 'structured', 'tools', 'toolsStrict']),
   supportedParameters: new Set(['reason', 'maxTokens', 'responseFormat', 'seed', 'stop', 'structuredOutput', 'toolChoice', 'tools']),
   pricing: {
     text: {
@@ -7460,6 +7484,8 @@ export const openrouterModels: ModelInfo[] = [{
     }
   },
   reasoningEfforts: ["minimal","low","medium","high"],
+  batchOnly: true,
+  batchOf: 'google/gemini-3.5-flash-lite',
   schema: {
     base: "google"
   },
@@ -7481,7 +7507,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 65536,
   tier: 'efficient',
   tokenizer: 'Gemini',
-  capabilities: new Set(['vision', 'videoInput', 'files', 'hearing', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'toolsStrict']),
+  capabilities: new Set(['vision', 'videoInput', 'files', 'hearing', 'chat', 'reasoning', 'json', 'structured', 'tools', 'toolsStrict']),
   supportedParameters: new Set(['reason', 'maxTokens', 'responseFormat', 'seed', 'stop', 'structuredOutput', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
@@ -7500,6 +7526,8 @@ export const openrouterModels: ModelInfo[] = [{
     }
   },
   reasoningEfforts: ["minimal","low","medium","high"],
+  batchOnly: true,
+  batchOf: 'google/gemini-3.5-flash',
   schema: {
     base: "google"
   },
@@ -7607,7 +7635,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 65536,
   tier: 'efficient',
   tokenizer: 'Gemini',
-  capabilities: new Set(['vision', 'videoInput', 'files', 'hearing', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'toolsStrict']),
+  capabilities: new Set(['vision', 'videoInput', 'files', 'hearing', 'chat', 'reasoning', 'json', 'structured', 'tools', 'toolsStrict']),
   supportedParameters: new Set(['reason', 'maxTokens', 'responseFormat', 'seed', 'stop', 'structuredOutput', 'toolChoice', 'tools']),
   pricing: {
     text: {
@@ -7627,6 +7655,8 @@ export const openrouterModels: ModelInfo[] = [{
     }
   },
   reasoningEfforts: ["minimal","low","medium","high"],
+  batchOnly: true,
+  batchOf: 'google/gemini-3.6-flash',
   schema: {
     base: "google"
   },
@@ -7704,7 +7734,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 65536,
   tier: 'efficient',
   tokenizer: 'Gemini',
-  capabilities: new Set(['vision', 'videoInput', 'files', 'hearing', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'toolsStrict']),
+  capabilities: new Set(['vision', 'videoInput', 'files', 'hearing', 'chat', 'reasoning', 'json', 'structured', 'tools', 'toolsStrict']),
   supportedParameters: new Set(['reason', 'maxTokens', 'responseFormat', 'seed', 'stop', 'structuredOutput', 'toolChoice', 'tools']),
   pricing: {
     text: {
@@ -7724,6 +7754,8 @@ export const openrouterModels: ModelInfo[] = [{
     }
   },
   reasoningEfforts: ["low","medium","high"],
+  batchOnly: true,
+  batchOf: 'google/gemini-3.7-flash',
   schema: {
     base: "google"
   },
@@ -7935,7 +7967,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 65536,
   tier: 'efficient',
   tokenizer: 'Gemini',
-  capabilities: new Set(['vision', 'videoInput', 'files', 'hearing', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'toolsStrict']),
+  capabilities: new Set(['vision', 'videoInput', 'files', 'hearing', 'chat', 'reasoning', 'json', 'structured', 'tools', 'toolsStrict']),
   supportedParameters: new Set(['reason', 'maxTokens', 'responseFormat', 'seed', 'stop', 'structuredOutput', 'toolChoice', 'tools']),
   pricing: {
     text: {
@@ -7955,6 +7987,8 @@ export const openrouterModels: ModelInfo[] = [{
     }
   },
   reasoningEfforts: ["low","medium","high"],
+  batchOnly: true,
+  batchOf: 'google/gemini-3.8-flash',
   schema: {
     base: "google"
   },
@@ -8030,7 +8064,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 943718,
   tier: 'efficient',
   tokenizer: 'Gemini',
-  capabilities: new Set(['hearing', 'files', 'vision', 'videoInput', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'toolsStrict']),
+  capabilities: new Set(['hearing', 'files', 'vision', 'videoInput', 'chat', 'reasoning', 'json', 'structured', 'tools', 'toolsStrict']),
   supportedParameters: new Set(['reason', 'maxTokens', 'responseFormat', 'seed', 'stop', 'structuredOutput', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
@@ -8050,6 +8084,8 @@ export const openrouterModels: ModelInfo[] = [{
     }
   },
   reasoningEfforts: ["low","medium","high"],
+  batchOnly: true,
+  batchOf: 'google/gemini-4-argon',
   schema: {
     base: "google"
   },
@@ -8125,7 +8161,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 943718,
   tier: 'efficient',
   tokenizer: 'Gemini',
-  capabilities: new Set(['hearing', 'files', 'vision', 'videoInput', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'toolsStrict']),
+  capabilities: new Set(['hearing', 'files', 'vision', 'videoInput', 'chat', 'reasoning', 'json', 'structured', 'tools', 'toolsStrict']),
   supportedParameters: new Set(['reason', 'maxTokens', 'responseFormat', 'seed', 'stop', 'structuredOutput', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
@@ -8145,6 +8181,8 @@ export const openrouterModels: ModelInfo[] = [{
     }
   },
   reasoningEfforts: ["low","medium","high"],
+  batchOnly: true,
+  batchOf: 'google/gemini-4-carbon',
   schema: {
     base: "google"
   },
@@ -8220,7 +8258,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 943718,
   tier: 'efficient',
   tokenizer: 'Gemini',
-  capabilities: new Set(['hearing', 'files', 'vision', 'videoInput', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'toolsStrict']),
+  capabilities: new Set(['hearing', 'files', 'vision', 'videoInput', 'chat', 'reasoning', 'json', 'structured', 'tools', 'toolsStrict']),
   supportedParameters: new Set(['reason', 'maxTokens', 'responseFormat', 'seed', 'stop', 'structuredOutput', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
@@ -8240,6 +8278,8 @@ export const openrouterModels: ModelInfo[] = [{
     }
   },
   reasoningEfforts: ["low","medium","high","xhigh"],
+  batchOnly: true,
+  batchOf: 'google/gemini-4-hydrogen',
   schema: {
     base: "google"
   },
@@ -8315,7 +8355,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 943718,
   tier: 'efficient',
   tokenizer: 'Gemini',
-  capabilities: new Set(['hearing', 'files', 'vision', 'videoInput', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'toolsStrict']),
+  capabilities: new Set(['hearing', 'files', 'vision', 'videoInput', 'chat', 'reasoning', 'json', 'structured', 'tools', 'toolsStrict']),
   supportedParameters: new Set(['reason', 'maxTokens', 'responseFormat', 'seed', 'stop', 'structuredOutput', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
@@ -8335,6 +8375,8 @@ export const openrouterModels: ModelInfo[] = [{
     }
   },
   reasoningEfforts: ["low","medium","high","xhigh"],
+  batchOnly: true,
+  batchOf: 'google/gemini-4-neon',
   schema: {
     base: "google"
   },
@@ -8429,6 +8471,8 @@ export const openrouterModels: ModelInfo[] = [{
       cost: 0.075
     }
   },
+  batchOnly: true,
+  batchOf: 'google/gemini-embedding-001',
   embedding: {
     dimensions: 3072
   },
@@ -8530,6 +8574,8 @@ export const openrouterModels: ModelInfo[] = [{
       cost: 0.09999999999999999
     }
   },
+  batchOnly: true,
+  batchOf: 'google/gemini-embedding-2',
   embedding: {
     dimensions: 3072
   },
@@ -10756,7 +10802,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 16384,
   tier: 'flagship',
   tokenizer: 'Other',
-  capabilities: new Set(['vision', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming']),
+  capabilities: new Set(['vision', 'chat', 'reasoning', 'json', 'structured', 'tools']),
   supportedParameters: new Set(['frequencyPenalty', 'reason', 'logitBias', 'maxTokens', 'presencePenalty', 'responseFormat', 'seed', 'stop', 'structuredOutput', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
@@ -10766,6 +10812,8 @@ export const openrouterModels: ModelInfo[] = [{
     }
   },
   reasoningEfforts: ["low","medium","high","xhigh"],
+  batchOnly: true,
+  batchOf: 'meta/muse-glimmer-30b',
   privacy: {
     zdr: false,
     reason: "no endpoint OpenRouter lists as zero data retention serves meta/muse-glimmer-30b:batch"
@@ -11790,7 +11838,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 512000,
   tier: 'efficient',
   tokenizer: 'Other',
-  capabilities: new Set(['vision', 'videoInput', 'chat', 'reasoning', 'json', 'tools', 'streaming']),
+  capabilities: new Set(['vision', 'videoInput', 'chat', 'reasoning', 'json', 'tools']),
   supportedParameters: new Set(['frequencyPenalty', 'reason', 'logitBias', 'maxTokens', 'presencePenalty', 'responseFormat', 'seed', 'stop', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
@@ -11799,6 +11847,8 @@ export const openrouterModels: ModelInfo[] = [{
       cached: 0.0448
     }
   },
+  batchOnly: true,
+  batchOf: 'minimax/minimax-m3',
   privacy: {
     zdr: false,
     reason: "no endpoint OpenRouter lists as zero data retention serves minimax/minimax-m3:batch"
@@ -11907,7 +11957,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 204800,
   tier: 'flagship',
   tokenizer: 'Mistral',
-  capabilities: new Set(['files', 'chat', 'json', 'structured', 'tools', 'streaming']),
+  capabilities: new Set(['files', 'chat', 'json', 'structured', 'tools']),
   supportedParameters: new Set(['frequencyPenalty', 'maxTokens', 'presencePenalty', 'responseFormat', 'seed', 'stop', 'structuredOutput', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
@@ -11916,6 +11966,8 @@ export const openrouterModels: ModelInfo[] = [{
       cached: 0.015
     }
   },
+  batchOnly: true,
+  batchOf: 'mistralai/codestral-2508',
   privacy: {
     zdr: false,
     reason: "no endpoint OpenRouter lists as zero data retention serves mistralai/codestral-2508:batch"
@@ -12124,7 +12176,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 209715,
   tier: 'efficient',
   tokenizer: 'Mistral',
-  capabilities: new Set(['vision', 'chat', 'json', 'structured', 'tools', 'streaming']),
+  capabilities: new Set(['vision', 'chat', 'json', 'structured', 'tools']),
   supportedParameters: new Set(['frequencyPenalty', 'maxTokens', 'presencePenalty', 'responseFormat', 'seed', 'stop', 'structuredOutput', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
@@ -12133,6 +12185,8 @@ export const openrouterModels: ModelInfo[] = [{
       cached: 0.0075
     }
   },
+  batchOnly: true,
+  batchOf: 'mistralai/ministral-8b-2512',
   privacy: {
     zdr: false,
     reason: "no endpoint OpenRouter lists as zero data retention serves mistralai/ministral-8b-2512:batch"
@@ -12297,7 +12351,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 209715,
   tier: 'flagship',
   tokenizer: 'Mistral',
-  capabilities: new Set(['vision', 'files', 'chat', 'json', 'structured', 'tools', 'streaming']),
+  capabilities: new Set(['vision', 'files', 'chat', 'json', 'structured', 'tools']),
   supportedParameters: new Set(['frequencyPenalty', 'maxTokens', 'presencePenalty', 'responseFormat', 'seed', 'stop', 'structuredOutput', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
@@ -12306,6 +12360,8 @@ export const openrouterModels: ModelInfo[] = [{
       cached: 0.024999999999999998
     }
   },
+  batchOnly: true,
+  batchOf: 'mistralai/mistral-large-2512',
   privacy: {
     zdr: false,
     reason: "no endpoint OpenRouter lists as zero data retention serves mistralai/mistral-large-2512:batch"
@@ -12403,7 +12459,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 209715,
   tier: 'flagship',
   tokenizer: 'Mistral',
-  capabilities: new Set(['vision', 'files', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming']),
+  capabilities: new Set(['vision', 'files', 'chat', 'reasoning', 'json', 'structured', 'tools']),
   supportedParameters: new Set(['frequencyPenalty', 'reason', 'maxTokens', 'presencePenalty', 'responseFormat', 'seed', 'stop', 'structuredOutput', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
@@ -12412,6 +12468,8 @@ export const openrouterModels: ModelInfo[] = [{
     }
   },
   reasoningEfforts: ["none","high"],
+  batchOnly: true,
+  batchOf: 'mistralai/mistral-medium-3-5',
   privacy: {
     zdr: false,
     reason: "no endpoint OpenRouter lists as zero data retention serves mistralai/mistral-medium-3-5:batch"
@@ -12590,7 +12648,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 209715,
   tier: 'efficient',
   tokenizer: 'Mistral',
-  capabilities: new Set(['vision', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming']),
+  capabilities: new Set(['vision', 'chat', 'reasoning', 'json', 'structured', 'tools']),
   supportedParameters: new Set(['frequencyPenalty', 'reason', 'maxTokens', 'presencePenalty', 'responseFormat', 'seed', 'stop', 'structuredOutput', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
@@ -12600,6 +12658,8 @@ export const openrouterModels: ModelInfo[] = [{
     }
   },
   reasoningEfforts: ["none","high"],
+  batchOnly: true,
+  batchOf: 'mistralai/mistral-small-2603',
   privacy: {
     zdr: false,
     reason: "no endpoint OpenRouter lists as zero data retention serves mistralai/mistral-small-2603:batch"
@@ -13646,7 +13706,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 16384,
   tier: 'flagship',
   tokenizer: 'Other',
-  capabilities: new Set(['vision', 'videoInput', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming']),
+  capabilities: new Set(['vision', 'videoInput', 'chat', 'reasoning', 'json', 'structured', 'tools']),
   supportedParameters: new Set(['frequencyPenalty', 'reason', 'logitBias', 'maxTokens', 'presencePenalty', 'responseFormat', 'seed', 'stop', 'structuredOutput', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
@@ -13656,6 +13716,8 @@ export const openrouterModels: ModelInfo[] = [{
     }
   },
   reasoningEfforts: ["none","low","high","max"],
+  batchOnly: true,
+  batchOf: 'moonshotai/kimi-k3',
   privacy: {
     zdr: false,
     reason: "no endpoint OpenRouter lists as zero data retention serves moonshotai/kimi-k3:batch"
@@ -13743,7 +13805,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 943718,
   tier: 'flagship',
   tokenizer: 'Other',
-  capabilities: new Set(['vision', 'videoInput', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming']),
+  capabilities: new Set(['vision', 'videoInput', 'chat', 'reasoning', 'json', 'structured', 'tools']),
   supportedParameters: new Set(['frequencyPenalty', 'reason', 'logitBias', 'maxTokens', 'presencePenalty', 'responseFormat', 'seed', 'stop', 'structuredOutput', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
@@ -13753,6 +13815,8 @@ export const openrouterModels: ModelInfo[] = [{
     }
   },
   reasoningEfforts: ["none","low","high","max"],
+  batchOnly: true,
+  batchOf: 'moonshotai/kimi-k3.1-pro',
   privacy: {
     zdr: false,
     reason: "no endpoint OpenRouter lists as zero data retention serves moonshotai/kimi-k3.1-pro:batch"
@@ -13809,7 +13873,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 38000,
   tier: 'flagship',
   tokenizer: 'Other',
-  capabilities: new Set(['chat', 'streaming']),
+  capabilities: new Set(['chat']),
   supportedParameters: new Set(['maxTokens', 'stop', 'temperature']),
   pricing: {
     text: {
@@ -13817,6 +13881,8 @@ export const openrouterModels: ModelInfo[] = [{
       output: 0.6
     }
   },
+  batchOnly: true,
+  batchOf: 'morph/morph-v3-fast',
   privacy: {
     zdr: false,
     reason: "no endpoint OpenRouter lists as zero data retention serves morph/morph-v3-fast:batch"
@@ -13870,7 +13936,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 131072,
   tier: 'flagship',
   tokenizer: 'Other',
-  capabilities: new Set(['chat', 'json', 'structured', 'streaming']),
+  capabilities: new Set(['chat', 'json', 'structured']),
   supportedParameters: new Set(['logProbabilities', 'maxTokens', 'responseFormat', 'stop', 'structuredOutput', 'temperature']),
   pricing: {
     text: {
@@ -13878,6 +13944,8 @@ export const openrouterModels: ModelInfo[] = [{
       output: 0.95
     }
   },
+  batchOnly: true,
+  batchOf: 'morph/morph-v3-large',
   privacy: {
     zdr: false,
     reason: "no endpoint OpenRouter lists as zero data retention serves morph/morph-v3-large:batch"
@@ -14912,7 +14980,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 4096,
   tier: 'flagship',
   tokenizer: 'GPT',
-  capabilities: new Set(['vision', 'chat', 'json', 'structured', 'tools', 'streaming']),
+  capabilities: new Set(['vision', 'chat', 'json', 'structured', 'tools']),
   supportedParameters: new Set(['frequencyPenalty', 'logitBias', 'logProbabilities', 'maxTokens', 'presencePenalty', 'responseFormat', 'seed', 'stop', 'structuredOutput', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
@@ -14923,6 +14991,8 @@ export const openrouterModels: ModelInfo[] = [{
       web_search: 0.01
     }
   },
+  batchOnly: true,
+  batchOf: 'openai/gpt-4-turbo',
   privacy: {
     zdr: false,
     reason: "no endpoint OpenRouter lists as zero data retention serves openai/gpt-4-turbo:batch"
@@ -15028,7 +15098,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 32768,
   tier: 'efficient',
   tokenizer: 'GPT',
-  capabilities: new Set(['vision', 'files', 'chat', 'json', 'structured', 'tools', 'streaming', 'toolsStrict']),
+  capabilities: new Set(['vision', 'files', 'chat', 'json', 'structured', 'tools', 'toolsStrict']),
   supportedParameters: new Set(['maxTokens', 'responseFormat', 'seed', 'structuredOutput', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
@@ -15040,6 +15110,8 @@ export const openrouterModels: ModelInfo[] = [{
       web_search: 0.01
     }
   },
+  batchOnly: true,
+  batchOf: 'openai/gpt-4.1-mini',
   schema: {
     base: "openai"
   },
@@ -15106,7 +15178,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 32768,
   tier: 'flagship',
   tokenizer: 'GPT',
-  capabilities: new Set(['vision', 'files', 'chat', 'json', 'structured', 'tools', 'streaming', 'toolsStrict']),
+  capabilities: new Set(['vision', 'files', 'chat', 'json', 'structured', 'tools', 'toolsStrict']),
   supportedParameters: new Set(['maxTokens', 'responseFormat', 'seed', 'structuredOutput', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
@@ -15118,6 +15190,8 @@ export const openrouterModels: ModelInfo[] = [{
       web_search: 0.01
     }
   },
+  batchOnly: true,
+  batchOf: 'openai/gpt-4.1-nano',
   schema: {
     base: "openai"
   },
@@ -15141,7 +15215,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 32768,
   tier: 'flagship',
   tokenizer: 'GPT',
-  capabilities: new Set(['vision', 'files', 'chat', 'json', 'structured', 'tools', 'streaming', 'toolsStrict']),
+  capabilities: new Set(['vision', 'files', 'chat', 'json', 'structured', 'tools', 'toolsStrict']),
   supportedParameters: new Set(['maxTokens', 'responseFormat', 'seed', 'structuredOutput', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
@@ -15153,6 +15227,8 @@ export const openrouterModels: ModelInfo[] = [{
       web_search: 0.01
     }
   },
+  batchOnly: true,
+  batchOf: 'openai/gpt-4.1',
   schema: {
     base: "openai"
   },
@@ -15432,7 +15508,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 16384,
   tier: 'efficient',
   tokenizer: 'GPT',
-  capabilities: new Set(['vision', 'files', 'chat', 'json', 'structured', 'tools', 'streaming', 'toolsStrict']),
+  capabilities: new Set(['vision', 'files', 'chat', 'json', 'structured', 'tools', 'toolsStrict']),
   supportedParameters: new Set(['frequencyPenalty', 'logitBias', 'logProbabilities', 'maxTokens', 'presencePenalty', 'responseFormat', 'seed', 'stop', 'structuredOutput', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
@@ -15444,6 +15520,8 @@ export const openrouterModels: ModelInfo[] = [{
       web_search: 0.01
     }
   },
+  batchOnly: true,
+  batchOf: 'openai/gpt-4o-mini',
   schema: {
     base: "openai"
   },
@@ -15495,7 +15573,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 16384,
   tier: 'flagship',
   tokenizer: 'GPT',
-  capabilities: new Set(['vision', 'files', 'chat', 'json', 'structured', 'tools', 'streaming', 'toolsStrict']),
+  capabilities: new Set(['vision', 'files', 'chat', 'json', 'structured', 'tools', 'toolsStrict']),
   supportedParameters: new Set(['frequencyPenalty', 'logitBias', 'logProbabilities', 'maxTokens', 'presencePenalty', 'responseFormat', 'seed', 'stop', 'structuredOutput', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
@@ -15507,6 +15585,8 @@ export const openrouterModels: ModelInfo[] = [{
       web_search: 0.01
     }
   },
+  batchOnly: true,
+  batchOf: 'openai/gpt-4o',
   schema: {
     base: "openai"
   },
@@ -15704,7 +15784,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 128000,
   tier: 'efficient',
   tokenizer: 'GPT',
-  capabilities: new Set(['vision', 'files', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'toolsStrict']),
+  capabilities: new Set(['vision', 'files', 'chat', 'reasoning', 'json', 'structured', 'tools', 'toolsStrict']),
   supportedParameters: new Set(['reason', 'maxTokens', 'responseFormat', 'seed', 'structuredOutput', 'toolChoice', 'tools', 'verbosity']),
   pricing: {
     text: {
@@ -15718,6 +15798,8 @@ export const openrouterModels: ModelInfo[] = [{
   },
   reasoningEfforts: ["minimal","low","medium","high"],
   retiresAt: '2026-12-11',
+  batchOnly: true,
+  batchOf: 'openai/gpt-5-mini',
   schema: {
     base: "openai"
   },
@@ -15786,7 +15868,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 128000,
   tier: 'flagship',
   tokenizer: 'GPT',
-  capabilities: new Set(['vision', 'files', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'toolsStrict']),
+  capabilities: new Set(['vision', 'files', 'chat', 'reasoning', 'json', 'structured', 'tools', 'toolsStrict']),
   supportedParameters: new Set(['reason', 'maxTokens', 'responseFormat', 'seed', 'structuredOutput', 'toolChoice', 'tools', 'verbosity']),
   pricing: {
     text: {
@@ -15800,6 +15882,8 @@ export const openrouterModels: ModelInfo[] = [{
   },
   reasoningEfforts: ["minimal","low","medium","high"],
   retiresAt: '2026-12-11',
+  batchOnly: true,
+  batchOf: 'openai/gpt-5-nano',
   schema: {
     base: "openai"
   },
@@ -15863,7 +15947,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 128000,
   tier: 'flagship',
   tokenizer: 'GPT',
-  capabilities: new Set(['vision', 'files', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'toolsStrict']),
+  capabilities: new Set(['vision', 'files', 'chat', 'reasoning', 'json', 'structured', 'tools', 'toolsStrict']),
   supportedParameters: new Set(['reason', 'maxTokens', 'responseFormat', 'seed', 'structuredOutput', 'toolChoice', 'tools', 'verbosity']),
   pricing: {
     text: {
@@ -15876,6 +15960,8 @@ export const openrouterModels: ModelInfo[] = [{
   },
   reasoningEfforts: ["high"],
   retiresAt: '2026-12-11',
+  batchOnly: true,
+  batchOf: 'openai/gpt-5-pro',
   schema: {
     base: "openai"
   },
@@ -15899,7 +15985,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 128000,
   tier: 'flagship',
   tokenizer: 'GPT',
-  capabilities: new Set(['vision', 'files', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'toolsStrict']),
+  capabilities: new Set(['vision', 'files', 'chat', 'reasoning', 'json', 'structured', 'tools', 'toolsStrict']),
   supportedParameters: new Set(['reason', 'maxTokens', 'responseFormat', 'seed', 'structuredOutput', 'toolChoice', 'tools', 'verbosity']),
   pricing: {
     text: {
@@ -15913,6 +15999,8 @@ export const openrouterModels: ModelInfo[] = [{
   },
   reasoningEfforts: ["minimal","low","medium","high"],
   retiresAt: '2026-12-11',
+  batchOnly: true,
+  batchOf: 'openai/gpt-5',
   schema: {
     base: "openai"
   },
@@ -16106,7 +16194,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 128000,
   tier: 'flagship',
   tokenizer: 'GPT',
-  capabilities: new Set(['vision', 'files', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'toolsStrict']),
+  capabilities: new Set(['vision', 'files', 'chat', 'reasoning', 'json', 'structured', 'tools', 'toolsStrict']),
   supportedParameters: new Set(['reason', 'maxTokens', 'responseFormat', 'seed', 'structuredOutput', 'toolChoice', 'tools', 'verbosity']),
   pricing: {
     text: {
@@ -16119,6 +16207,8 @@ export const openrouterModels: ModelInfo[] = [{
     }
   },
   reasoningEfforts: ["none","low","medium","high"],
+  batchOnly: true,
+  batchOf: 'openai/gpt-5.1',
   schema: {
     base: "openai"
   },
@@ -16264,7 +16354,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 128000,
   tier: 'flagship',
   tokenizer: 'GPT',
-  capabilities: new Set(['vision', 'files', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'toolsStrict']),
+  capabilities: new Set(['vision', 'files', 'chat', 'reasoning', 'json', 'structured', 'tools', 'toolsStrict']),
   supportedParameters: new Set(['reason', 'maxTokens', 'responseFormat', 'seed', 'structuredOutput', 'toolChoice', 'tools', 'verbosity']),
   pricing: {
     text: {
@@ -16276,6 +16366,8 @@ export const openrouterModels: ModelInfo[] = [{
     }
   },
   reasoningEfforts: ["medium","high","xhigh"],
+  batchOnly: true,
+  batchOf: 'openai/gpt-5.2-pro',
   schema: {
     base: "openai"
   },
@@ -16298,7 +16390,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 128000,
   tier: 'flagship',
   tokenizer: 'GPT',
-  capabilities: new Set(['files', 'vision', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'toolsStrict']),
+  capabilities: new Set(['files', 'vision', 'chat', 'reasoning', 'json', 'structured', 'tools', 'toolsStrict']),
   supportedParameters: new Set(['reason', 'maxTokens', 'responseFormat', 'seed', 'structuredOutput', 'toolChoice', 'tools', 'verbosity']),
   pricing: {
     text: {
@@ -16311,6 +16403,8 @@ export const openrouterModels: ModelInfo[] = [{
     }
   },
   reasoningEfforts: ["none","low","medium","high","xhigh"],
+  batchOnly: true,
+  batchOf: 'openai/gpt-5.2',
   schema: {
     base: "openai"
   },
@@ -16506,7 +16600,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 128000,
   tier: 'efficient',
   tokenizer: 'GPT',
-  capabilities: new Set(['files', 'vision', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'toolsStrict']),
+  capabilities: new Set(['files', 'vision', 'chat', 'reasoning', 'json', 'structured', 'tools', 'toolsStrict']),
   supportedParameters: new Set(['reason', 'maxTokens', 'responseFormat', 'seed', 'structuredOutput', 'toolChoice', 'tools', 'verbosity']),
   pricing: {
     text: {
@@ -16519,6 +16613,8 @@ export const openrouterModels: ModelInfo[] = [{
     }
   },
   reasoningEfforts: ["none","low","medium","high","xhigh"],
+  batchOnly: true,
+  batchOf: 'openai/gpt-5.4-mini',
   schema: {
     base: "openai"
   },
@@ -16586,7 +16682,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 128000,
   tier: 'flagship',
   tokenizer: 'GPT',
-  capabilities: new Set(['files', 'vision', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'toolsStrict']),
+  capabilities: new Set(['files', 'vision', 'chat', 'reasoning', 'json', 'structured', 'tools', 'toolsStrict']),
   supportedParameters: new Set(['reason', 'maxTokens', 'responseFormat', 'seed', 'structuredOutput', 'toolChoice', 'tools', 'verbosity']),
   pricing: {
     text: {
@@ -16599,6 +16695,8 @@ export const openrouterModels: ModelInfo[] = [{
     }
   },
   reasoningEfforts: ["none","low","medium","high","xhigh"],
+  batchOnly: true,
+  batchOf: 'openai/gpt-5.4-nano',
   schema: {
     base: "openai"
   },
@@ -16663,7 +16761,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 128000,
   tier: 'flagship',
   tokenizer: 'GPT',
-  capabilities: new Set(['vision', 'files', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'toolsStrict']),
+  capabilities: new Set(['vision', 'files', 'chat', 'reasoning', 'json', 'structured', 'tools', 'toolsStrict']),
   supportedParameters: new Set(['reason', 'maxTokens', 'responseFormat', 'seed', 'structuredOutput', 'toolChoice', 'tools', 'verbosity']),
   pricing: {
     text: {
@@ -16675,6 +16773,8 @@ export const openrouterModels: ModelInfo[] = [{
     }
   },
   reasoningEfforts: ["medium","high","xhigh"],
+  batchOnly: true,
+  batchOf: 'openai/gpt-5.4-pro',
   schema: {
     base: "openai"
   },
@@ -16697,7 +16797,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 128000,
   tier: 'flagship',
   tokenizer: 'GPT',
-  capabilities: new Set(['vision', 'files', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'toolsStrict']),
+  capabilities: new Set(['vision', 'files', 'chat', 'reasoning', 'json', 'structured', 'tools', 'toolsStrict']),
   supportedParameters: new Set(['reason', 'maxTokens', 'responseFormat', 'seed', 'structuredOutput', 'toolChoice', 'tools', 'verbosity']),
   pricing: {
     text: {
@@ -16710,6 +16810,8 @@ export const openrouterModels: ModelInfo[] = [{
     }
   },
   reasoningEfforts: ["none","low","medium","high","xhigh"],
+  batchOnly: true,
+  batchOf: 'openai/gpt-5.4',
   schema: {
     base: "openai"
   },
@@ -16815,7 +16917,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 128000,
   tier: 'flagship',
   tokenizer: 'GPT',
-  capabilities: new Set(['files', 'vision', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'toolsStrict']),
+  capabilities: new Set(['files', 'vision', 'chat', 'reasoning', 'json', 'structured', 'tools', 'toolsStrict']),
   supportedParameters: new Set(['reason', 'maxTokens', 'responseFormat', 'seed', 'structuredOutput', 'toolChoice', 'tools', 'verbosity']),
   pricing: {
     text: {
@@ -16827,6 +16929,8 @@ export const openrouterModels: ModelInfo[] = [{
     }
   },
   reasoningEfforts: ["medium","high","xhigh"],
+  batchOnly: true,
+  batchOf: 'openai/gpt-5.5-pro',
   schema: {
     base: "openai"
   },
@@ -16850,7 +16954,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 128000,
   tier: 'flagship',
   tokenizer: 'GPT',
-  capabilities: new Set(['files', 'vision', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'toolsStrict']),
+  capabilities: new Set(['files', 'vision', 'chat', 'reasoning', 'json', 'structured', 'tools', 'toolsStrict']),
   supportedParameters: new Set(['reason', 'maxTokens', 'responseFormat', 'seed', 'structuredOutput', 'toolChoice', 'tools', 'verbosity']),
   pricing: {
     text: {
@@ -16863,6 +16967,8 @@ export const openrouterModels: ModelInfo[] = [{
     }
   },
   reasoningEfforts: ["none","low","medium","high","xhigh"],
+  batchOnly: true,
+  batchOf: 'openai/gpt-5.5',
   schema: {
     base: "openai"
   },
@@ -16974,7 +17080,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 128000,
   tier: 'flagship',
   tokenizer: 'GPT',
-  capabilities: new Set(['files', 'vision', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'toolsStrict']),
+  capabilities: new Set(['files', 'vision', 'chat', 'reasoning', 'json', 'structured', 'tools', 'toolsStrict']),
   supportedParameters: new Set(['reason', 'maxTokens', 'responseFormat', 'seed', 'structuredOutput', 'toolChoice', 'tools', 'verbosity']),
   pricing: {
     text: {
@@ -16987,6 +17093,8 @@ export const openrouterModels: ModelInfo[] = [{
     }
   },
   reasoningEfforts: ["none","low","medium","high","xhigh","max"],
+  batchOnly: true,
+  batchOf: 'openai/gpt-5.6-luna-pro',
   schema: {
     base: "openai"
   },
@@ -17009,7 +17117,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 128000,
   tier: 'flagship',
   tokenizer: 'GPT',
-  capabilities: new Set(['files', 'vision', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'toolsStrict']),
+  capabilities: new Set(['files', 'vision', 'chat', 'reasoning', 'json', 'structured', 'tools', 'toolsStrict']),
   supportedParameters: new Set(['reason', 'maxTokens', 'responseFormat', 'seed', 'structuredOutput', 'toolChoice', 'tools', 'verbosity']),
   pricing: {
     text: {
@@ -17022,6 +17130,8 @@ export const openrouterModels: ModelInfo[] = [{
     }
   },
   reasoningEfforts: ["none","low","medium","high","xhigh","max"],
+  batchOnly: true,
+  batchOf: 'openai/gpt-5.6-luna',
   schema: {
     base: "openai"
   },
@@ -17132,7 +17242,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 128000,
   tier: 'flagship',
   tokenizer: 'GPT',
-  capabilities: new Set(['files', 'vision', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'toolsStrict']),
+  capabilities: new Set(['files', 'vision', 'chat', 'reasoning', 'json', 'structured', 'tools', 'toolsStrict']),
   supportedParameters: new Set(['reason', 'maxTokens', 'responseFormat', 'seed', 'structuredOutput', 'toolChoice', 'tools', 'verbosity']),
   pricing: {
     text: {
@@ -17146,6 +17256,8 @@ export const openrouterModels: ModelInfo[] = [{
     }
   },
   reasoningEfforts: ["none","low","medium","high","xhigh","max"],
+  batchOnly: true,
+  batchOf: 'openai/gpt-5.6-sol-pro',
   schema: {
     base: "openai"
   },
@@ -17168,7 +17280,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 128000,
   tier: 'flagship',
   tokenizer: 'GPT',
-  capabilities: new Set(['files', 'vision', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'toolsStrict']),
+  capabilities: new Set(['files', 'vision', 'chat', 'reasoning', 'json', 'structured', 'tools', 'toolsStrict']),
   supportedParameters: new Set(['reason', 'maxTokens', 'responseFormat', 'seed', 'structuredOutput', 'toolChoice', 'tools', 'verbosity']),
   pricing: {
     text: {
@@ -17182,6 +17294,8 @@ export const openrouterModels: ModelInfo[] = [{
     }
   },
   reasoningEfforts: ["none","low","medium","high","xhigh","max"],
+  batchOnly: true,
+  batchOf: 'openai/gpt-5.6-sol',
   schema: {
     base: "openai"
   },
@@ -17292,7 +17406,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 128000,
   tier: 'flagship',
   tokenizer: 'GPT',
-  capabilities: new Set(['files', 'vision', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'toolsStrict']),
+  capabilities: new Set(['files', 'vision', 'chat', 'reasoning', 'json', 'structured', 'tools', 'toolsStrict']),
   supportedParameters: new Set(['reason', 'maxTokens', 'responseFormat', 'seed', 'structuredOutput', 'toolChoice', 'tools', 'verbosity']),
   pricing: {
     text: {
@@ -17305,6 +17419,8 @@ export const openrouterModels: ModelInfo[] = [{
     }
   },
   reasoningEfforts: ["none","low","medium","high","xhigh","max"],
+  batchOnly: true,
+  batchOf: 'openai/gpt-5.6-terra-pro',
   schema: {
     base: "openai"
   },
@@ -17327,7 +17443,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 128000,
   tier: 'flagship',
   tokenizer: 'GPT',
-  capabilities: new Set(['files', 'vision', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'toolsStrict']),
+  capabilities: new Set(['files', 'vision', 'chat', 'reasoning', 'json', 'structured', 'tools', 'toolsStrict']),
   supportedParameters: new Set(['reason', 'maxTokens', 'responseFormat', 'seed', 'structuredOutput', 'toolChoice', 'tools', 'verbosity']),
   pricing: {
     text: {
@@ -17340,6 +17456,8 @@ export const openrouterModels: ModelInfo[] = [{
     }
   },
   reasoningEfforts: ["none","low","medium","high","xhigh","max"],
+  batchOnly: true,
+  batchOf: 'openai/gpt-5.6-terra',
   schema: {
     base: "openai"
   },
@@ -17448,7 +17566,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 128000,
   tier: 'flagship',
   tokenizer: 'GPT',
-  capabilities: new Set(['files', 'vision', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'toolsStrict']),
+  capabilities: new Set(['files', 'vision', 'chat', 'reasoning', 'json', 'structured', 'tools', 'toolsStrict']),
   supportedParameters: new Set(['reason', 'maxTokens', 'responseFormat', 'seed', 'structuredOutput', 'toolChoice', 'tools', 'verbosity']),
   pricing: {
     text: {
@@ -17462,6 +17580,8 @@ export const openrouterModels: ModelInfo[] = [{
     }
   },
   reasoningEfforts: ["low","medium","high","xhigh","max"],
+  batchOnly: true,
+  batchOf: 'openai/gpt-6-astra-pro',
   schema: {
     base: "openai"
   },
@@ -17483,7 +17603,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 128000,
   tier: 'flagship',
   tokenizer: 'GPT',
-  capabilities: new Set(['files', 'vision', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'toolsStrict']),
+  capabilities: new Set(['files', 'vision', 'chat', 'reasoning', 'json', 'structured', 'tools', 'toolsStrict']),
   supportedParameters: new Set(['reason', 'maxTokens', 'responseFormat', 'seed', 'structuredOutput', 'toolChoice', 'tools', 'verbosity']),
   pricing: {
     text: {
@@ -17497,6 +17617,8 @@ export const openrouterModels: ModelInfo[] = [{
     }
   },
   reasoningEfforts: ["low","medium","high","xhigh","max"],
+  batchOnly: true,
+  batchOf: 'openai/gpt-6-astra',
   schema: {
     base: "openai"
   },
@@ -17639,7 +17761,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 128000,
   tier: 'flagship',
   tokenizer: 'GPT',
-  capabilities: new Set(['files', 'vision', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'toolsStrict']),
+  capabilities: new Set(['files', 'vision', 'chat', 'reasoning', 'json', 'structured', 'tools', 'toolsStrict']),
   supportedParameters: new Set(['reason', 'maxTokens', 'responseFormat', 'seed', 'structuredOutput', 'toolChoice', 'tools', 'verbosity']),
   pricing: {
     text: {
@@ -17653,6 +17775,8 @@ export const openrouterModels: ModelInfo[] = [{
     }
   },
   reasoningEfforts: ["none","low","medium","high","xhigh","max"],
+  batchOnly: true,
+  batchOf: 'openai/gpt-6-luna-pro',
   schema: {
     base: "openai"
   },
@@ -17674,7 +17798,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 128000,
   tier: 'flagship',
   tokenizer: 'GPT',
-  capabilities: new Set(['files', 'vision', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'toolsStrict']),
+  capabilities: new Set(['files', 'vision', 'chat', 'reasoning', 'json', 'structured', 'tools', 'toolsStrict']),
   supportedParameters: new Set(['reason', 'maxTokens', 'responseFormat', 'seed', 'structuredOutput', 'toolChoice', 'tools', 'verbosity']),
   pricing: {
     text: {
@@ -17688,6 +17812,8 @@ export const openrouterModels: ModelInfo[] = [{
     }
   },
   reasoningEfforts: ["none","low","medium","high","xhigh","max"],
+  batchOnly: true,
+  batchOf: 'openai/gpt-6-luna',
   schema: {
     base: "openai"
   },
@@ -17795,7 +17921,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 128000,
   tier: 'flagship',
   tokenizer: 'GPT',
-  capabilities: new Set(['files', 'vision', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'toolsStrict']),
+  capabilities: new Set(['files', 'vision', 'chat', 'reasoning', 'json', 'structured', 'tools', 'toolsStrict']),
   supportedParameters: new Set(['reason', 'maxTokens', 'responseFormat', 'seed', 'structuredOutput', 'toolChoice', 'tools', 'verbosity']),
   pricing: {
     text: {
@@ -17809,6 +17935,8 @@ export const openrouterModels: ModelInfo[] = [{
     }
   },
   reasoningEfforts: ["none","low","medium","high","xhigh","max"],
+  batchOnly: true,
+  batchOf: 'openai/gpt-6-sol-pro',
   schema: {
     base: "openai"
   },
@@ -17830,7 +17958,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 128000,
   tier: 'flagship',
   tokenizer: 'GPT',
-  capabilities: new Set(['files', 'vision', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'toolsStrict']),
+  capabilities: new Set(['files', 'vision', 'chat', 'reasoning', 'json', 'structured', 'tools', 'toolsStrict']),
   supportedParameters: new Set(['reason', 'maxTokens', 'responseFormat', 'seed', 'structuredOutput', 'toolChoice', 'tools', 'verbosity']),
   pricing: {
     text: {
@@ -17844,6 +17972,8 @@ export const openrouterModels: ModelInfo[] = [{
     }
   },
   reasoningEfforts: ["none","low","medium","high","xhigh","max"],
+  batchOnly: true,
+  batchOf: 'openai/gpt-6-sol',
   schema: {
     base: "openai"
   },
@@ -17951,7 +18081,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 128000,
   tier: 'flagship',
   tokenizer: 'GPT',
-  capabilities: new Set(['files', 'vision', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'toolsStrict']),
+  capabilities: new Set(['files', 'vision', 'chat', 'reasoning', 'json', 'structured', 'tools', 'toolsStrict']),
   supportedParameters: new Set(['reason', 'maxTokens', 'responseFormat', 'seed', 'structuredOutput', 'toolChoice', 'tools', 'verbosity']),
   pricing: {
     text: {
@@ -17965,6 +18095,8 @@ export const openrouterModels: ModelInfo[] = [{
     }
   },
   reasoningEfforts: ["low","medium","high","xhigh","max"],
+  batchOnly: true,
+  batchOf: 'openai/gpt-6.1-sol-pro',
   schema: {
     base: "openai"
   },
@@ -17986,7 +18118,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 128000,
   tier: 'flagship',
   tokenizer: 'GPT',
-  capabilities: new Set(['files', 'vision', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'toolsStrict']),
+  capabilities: new Set(['files', 'vision', 'chat', 'reasoning', 'json', 'structured', 'tools', 'toolsStrict']),
   supportedParameters: new Set(['reason', 'maxTokens', 'responseFormat', 'seed', 'structuredOutput', 'toolChoice', 'tools', 'verbosity']),
   pricing: {
     text: {
@@ -18000,6 +18132,8 @@ export const openrouterModels: ModelInfo[] = [{
     }
   },
   reasoningEfforts: ["low","medium","high","xhigh","max"],
+  batchOnly: true,
+  batchOf: 'openai/gpt-6.1-sol',
   schema: {
     base: "openai"
   },
@@ -18107,7 +18241,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 128000,
   tier: 'flagship',
   tokenizer: 'GPT',
-  capabilities: new Set(['files', 'vision', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'toolsStrict']),
+  capabilities: new Set(['files', 'vision', 'chat', 'reasoning', 'json', 'structured', 'tools', 'toolsStrict']),
   supportedParameters: new Set(['reason', 'maxTokens', 'responseFormat', 'seed', 'structuredOutput', 'toolChoice', 'tools', 'verbosity']),
   pricing: {
     text: {
@@ -18121,6 +18255,8 @@ export const openrouterModels: ModelInfo[] = [{
     }
   },
   reasoningEfforts: ["low","medium","high","xhigh","max"],
+  batchOnly: true,
+  batchOf: 'openai/gpt-6.1-terra-pro',
   schema: {
     base: "openai"
   },
@@ -18142,7 +18278,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 128000,
   tier: 'flagship',
   tokenizer: 'GPT',
-  capabilities: new Set(['files', 'vision', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'toolsStrict']),
+  capabilities: new Set(['files', 'vision', 'chat', 'reasoning', 'json', 'structured', 'tools', 'toolsStrict']),
   supportedParameters: new Set(['reason', 'maxTokens', 'responseFormat', 'seed', 'structuredOutput', 'toolChoice', 'tools', 'verbosity']),
   pricing: {
     text: {
@@ -18156,6 +18292,8 @@ export const openrouterModels: ModelInfo[] = [{
     }
   },
   reasoningEfforts: ["none","low","medium","high","xhigh","max"],
+  batchOnly: true,
+  batchOf: 'openai/gpt-6.1-terra',
   schema: {
     base: "openai"
   },
@@ -18263,7 +18401,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 128000,
   tier: 'flagship',
   tokenizer: 'GPT',
-  capabilities: new Set(['files', 'vision', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'toolsStrict']),
+  capabilities: new Set(['files', 'vision', 'chat', 'reasoning', 'json', 'structured', 'tools', 'toolsStrict']),
   supportedParameters: new Set(['reason', 'maxTokens', 'responseFormat', 'seed', 'structuredOutput', 'toolChoice', 'tools', 'verbosity']),
   pricing: {
     text: {
@@ -18277,6 +18415,8 @@ export const openrouterModels: ModelInfo[] = [{
     }
   },
   reasoningEfforts: ["low","medium","high","xhigh","max"],
+  batchOnly: true,
+  batchOf: 'openai/gpt-6.2-astra-pro',
   schema: {
     base: "openai"
   },
@@ -18298,7 +18438,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 128000,
   tier: 'flagship',
   tokenizer: 'GPT',
-  capabilities: new Set(['files', 'vision', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'toolsStrict']),
+  capabilities: new Set(['files', 'vision', 'chat', 'reasoning', 'json', 'structured', 'tools', 'toolsStrict']),
   supportedParameters: new Set(['reason', 'maxTokens', 'responseFormat', 'seed', 'structuredOutput', 'toolChoice', 'tools', 'verbosity']),
   pricing: {
     text: {
@@ -18312,6 +18452,8 @@ export const openrouterModels: ModelInfo[] = [{
     }
   },
   reasoningEfforts: ["low","medium","high","xhigh","max"],
+  batchOnly: true,
+  batchOf: 'openai/gpt-6.2-astra',
   schema: {
     base: "openai"
   },
@@ -18419,7 +18561,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 128000,
   tier: 'flagship',
   tokenizer: 'GPT',
-  capabilities: new Set(['files', 'vision', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'toolsStrict']),
+  capabilities: new Set(['files', 'vision', 'chat', 'reasoning', 'json', 'structured', 'tools', 'toolsStrict']),
   supportedParameters: new Set(['reason', 'maxTokens', 'responseFormat', 'seed', 'structuredOutput', 'toolChoice', 'tools', 'verbosity']),
   pricing: {
     text: {
@@ -18433,6 +18575,8 @@ export const openrouterModels: ModelInfo[] = [{
     }
   },
   reasoningEfforts: ["low","medium","high","xhigh","max"],
+  batchOnly: true,
+  batchOf: 'openai/gpt-6.2-sol-pro',
   schema: {
     base: "openai"
   },
@@ -18454,7 +18598,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 128000,
   tier: 'flagship',
   tokenizer: 'GPT',
-  capabilities: new Set(['files', 'vision', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'toolsStrict']),
+  capabilities: new Set(['files', 'vision', 'chat', 'reasoning', 'json', 'structured', 'tools', 'toolsStrict']),
   supportedParameters: new Set(['reason', 'maxTokens', 'responseFormat', 'seed', 'structuredOutput', 'toolChoice', 'tools', 'verbosity']),
   pricing: {
     text: {
@@ -18468,6 +18612,8 @@ export const openrouterModels: ModelInfo[] = [{
     }
   },
   reasoningEfforts: ["low","medium","high","xhigh","max"],
+  batchOnly: true,
+  batchOf: 'openai/gpt-6.2-sol',
   schema: {
     base: "openai"
   },
@@ -18928,7 +19074,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 117964,
   tier: 'flagship',
   tokenizer: 'GPT',
-  capabilities: new Set(['chat', 'reasoning', 'json', 'structured', 'tools', 'streaming']),
+  capabilities: new Set(['chat', 'reasoning', 'json', 'structured', 'tools']),
   supportedParameters: new Set(['frequencyPenalty', 'reason', 'logitBias', 'maxTokens', 'presencePenalty', 'responseFormat', 'seed', 'stop', 'structuredOutput', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
@@ -18937,6 +19083,8 @@ export const openrouterModels: ModelInfo[] = [{
     }
   },
   reasoningEfforts: ["low","medium","high"],
+  batchOnly: true,
+  batchOf: 'openai/gpt-oss-120b',
   schema: {
     base: "lenient"
   },
@@ -19009,7 +19157,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 117964,
   tier: 'flagship',
   tokenizer: 'GPT',
-  capabilities: new Set(['chat', 'reasoning', 'json', 'structured', 'tools', 'streaming']),
+  capabilities: new Set(['chat', 'reasoning', 'json', 'structured', 'tools']),
   supportedParameters: new Set(['frequencyPenalty', 'reason', 'logitBias', 'maxTokens', 'presencePenalty', 'responseFormat', 'seed', 'stop', 'structuredOutput', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
@@ -19018,6 +19166,8 @@ export const openrouterModels: ModelInfo[] = [{
     }
   },
   reasoningEfforts: ["low","medium","high"],
+  batchOnly: true,
+  batchOf: 'openai/gpt-oss-20b',
   schema: {
     base: "lenient"
   },
@@ -19147,7 +19297,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 100000,
   tier: 'efficient',
   tokenizer: 'GPT',
-  capabilities: new Set(['files', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'toolsStrict']),
+  capabilities: new Set(['files', 'chat', 'reasoning', 'json', 'structured', 'tools', 'toolsStrict']),
   supportedParameters: new Set(['reason', 'maxTokens', 'responseFormat', 'seed', 'structuredOutput', 'toolChoice', 'tools']),
   pricing: {
     text: {
@@ -19159,6 +19309,8 @@ export const openrouterModels: ModelInfo[] = [{
       web_search: 0.01
     }
   },
+  batchOnly: true,
+  batchOf: 'openai/o3-mini',
   schema: {
     base: "openai"
   },
@@ -19221,7 +19373,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 100000,
   tier: 'flagship',
   tokenizer: 'GPT',
-  capabilities: new Set(['vision', 'files', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'toolsStrict']),
+  capabilities: new Set(['vision', 'files', 'chat', 'reasoning', 'json', 'structured', 'tools', 'toolsStrict']),
   supportedParameters: new Set(['reason', 'maxTokens', 'responseFormat', 'seed', 'structuredOutput', 'toolChoice', 'tools']),
   pricing: {
     text: {
@@ -19234,6 +19386,8 @@ export const openrouterModels: ModelInfo[] = [{
     }
   },
   retiresAt: '2026-12-11',
+  batchOnly: true,
+  batchOf: 'openai/o3',
   schema: {
     base: "openai"
   },
@@ -19257,7 +19411,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 100000,
   tier: 'efficient',
   tokenizer: 'GPT',
-  capabilities: new Set(['vision', 'files', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'toolsStrict']),
+  capabilities: new Set(['vision', 'files', 'chat', 'reasoning', 'json', 'structured', 'tools', 'toolsStrict']),
   supportedParameters: new Set(['reason', 'maxTokens', 'responseFormat', 'seed', 'structuredOutput', 'toolChoice', 'tools']),
   pricing: {
     text: {
@@ -19269,6 +19423,8 @@ export const openrouterModels: ModelInfo[] = [{
       web_search: 0.01
     }
   },
+  batchOnly: true,
+  batchOf: 'openai/o4-mini',
   schema: {
     base: "openai"
   },
@@ -19330,6 +19486,8 @@ export const openrouterModels: ModelInfo[] = [{
       cost: 0.065
     }
   },
+  batchOnly: true,
+  batchOf: 'openai/text-embedding-3-large',
   embedding: {
     dimensions: 3072
   },
@@ -19390,6 +19548,8 @@ export const openrouterModels: ModelInfo[] = [{
       cost: 0.01
     }
   },
+  batchOnly: true,
+  batchOf: 'openai/text-embedding-3-small',
   embedding: {
     dimensions: 1536
   },
@@ -19447,6 +19607,8 @@ export const openrouterModels: ModelInfo[] = [{
       cost: 0.049999999999999996
     }
   },
+  batchOnly: true,
+  batchOf: 'openai/text-embedding-ada-002',
   embedding: {
     dimensions: 1536
   },
@@ -21993,7 +22155,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 131072,
   tier: 'flagship',
   tokenizer: 'Qwen',
-  capabilities: new Set(['vision', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming']),
+  capabilities: new Set(['vision', 'chat', 'reasoning', 'json', 'structured', 'tools']),
   supportedParameters: new Set(['frequencyPenalty', 'reason', 'logProbabilities', 'maxTokens', 'presencePenalty', 'responseFormat', 'seed', 'stop', 'structuredOutput', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
@@ -22001,6 +22163,8 @@ export const openrouterModels: ModelInfo[] = [{
       output: 0.9199999999999999
     }
   },
+  batchOnly: true,
+  batchOf: 'qwen/qwen3.7-plus',
   privacy: {
     zdr: false,
     reason: "no endpoint OpenRouter lists as zero data retention serves qwen/qwen3.7-plus:batch"
@@ -22121,7 +22285,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 235929,
   tier: 'flagship',
   tokenizer: 'Qwen',
-  capabilities: new Set(['vision', 'videoInput', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming']),
+  capabilities: new Set(['vision', 'videoInput', 'chat', 'reasoning', 'json', 'structured', 'tools']),
   supportedParameters: new Set(['frequencyPenalty', 'reason', 'logitBias', 'maxTokens', 'presencePenalty', 'responseFormat', 'seed', 'stop', 'structuredOutput', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
@@ -22131,6 +22295,8 @@ export const openrouterModels: ModelInfo[] = [{
     }
   },
   reasoningEfforts: ["none","low","medium","xhigh"],
+  batchOnly: true,
+  batchOf: 'qwen/qwen3.8-27b',
   privacy: {
     zdr: false,
     reason: "no endpoint OpenRouter lists as zero data retention serves qwen/qwen3.8-27b:batch"
@@ -22223,7 +22389,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 131072,
   tier: 'flagship',
   tokenizer: 'Qwen',
-  capabilities: new Set(['vision', 'videoInput', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming']),
+  capabilities: new Set(['vision', 'videoInput', 'chat', 'reasoning', 'json', 'structured', 'tools']),
   supportedParameters: new Set(['frequencyPenalty', 'reason', 'logProbabilities', 'maxTokens', 'presencePenalty', 'responseFormat', 'seed', 'stop', 'structuredOutput', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
@@ -22232,6 +22398,8 @@ export const openrouterModels: ModelInfo[] = [{
     }
   },
   reasoningEfforts: ["minimal","low","medium","high","xhigh"],
+  batchOnly: true,
+  batchOf: 'qwen/qwen3.8-max-0902',
   privacy: {
     zdr: false,
     reason: "no endpoint OpenRouter lists as zero data retention serves qwen/qwen3.8-max-0902:batch"
@@ -24667,7 +24835,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 262144,
   tier: 'efficient',
   tokenizer: 'Other',
-  capabilities: new Set(['vision', 'hearing', 'chat', 'reasoning', 'tools', 'streaming']),
+  capabilities: new Set(['vision', 'hearing', 'chat', 'reasoning', 'tools']),
   supportedParameters: new Set(['frequencyPenalty', 'reason', 'logitBias', 'maxTokens', 'presencePenalty', 'seed', 'stop', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
@@ -24677,6 +24845,8 @@ export const openrouterModels: ModelInfo[] = [{
     }
   },
   reasoningEfforts: ["none","minimal","low","medium","high","max"],
+  batchOnly: true,
+  batchOf: 'thinkingmachines/inkling-small',
   privacy: {
     zdr: false,
     reason: "no endpoint OpenRouter lists as zero data retention serves thinkingmachines/inkling-small:batch"
@@ -25260,7 +25430,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 900000,
   tier: 'flagship',
   tokenizer: 'Grok',
-  capabilities: new Set(['vision', 'files', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'toolsStrict']),
+  capabilities: new Set(['vision', 'files', 'chat', 'reasoning', 'json', 'structured', 'tools', 'toolsStrict']),
   supportedParameters: new Set(['reason', 'logProbabilities', 'maxTokens', 'responseFormat', 'seed', 'structuredOutput', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
@@ -25273,6 +25443,8 @@ export const openrouterModels: ModelInfo[] = [{
     }
   },
   reasoningEfforts: ["none","low","medium","high"],
+  batchOnly: true,
+  batchOf: 'x-ai/grok-4.3',
   schema: {
     base: "xai"
   },
@@ -25380,7 +25552,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 450000,
   tier: 'flagship',
   tokenizer: 'Grok',
-  capabilities: new Set(['vision', 'files', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'toolsStrict']),
+  capabilities: new Set(['vision', 'files', 'chat', 'reasoning', 'json', 'structured', 'tools', 'toolsStrict']),
   supportedParameters: new Set(['reason', 'logProbabilities', 'maxTokens', 'responseFormat', 'seed', 'structuredOutput', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
@@ -25393,6 +25565,8 @@ export const openrouterModels: ModelInfo[] = [{
     }
   },
   reasoningEfforts: ["low","medium","high","xhigh"],
+  batchOnly: true,
+  batchOf: 'x-ai/grok-4.6',
   schema: {
     base: "xai"
   },
@@ -25461,7 +25635,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 450000,
   tier: 'flagship',
   tokenizer: 'Grok',
-  capabilities: new Set(['vision', 'files', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming', 'toolsStrict']),
+  capabilities: new Set(['vision', 'files', 'chat', 'reasoning', 'json', 'structured', 'tools', 'toolsStrict']),
   supportedParameters: new Set(['reason', 'logProbabilities', 'maxTokens', 'responseFormat', 'seed', 'structuredOutput', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
@@ -25474,6 +25648,8 @@ export const openrouterModels: ModelInfo[] = [{
     }
   },
   reasoningEfforts: ["low","medium","high","xhigh"],
+  batchOnly: true,
+  batchOf: 'x-ai/grok-4.7',
   schema: {
     base: "xai"
   },
@@ -26263,7 +26439,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 943718,
   tier: 'flagship',
   tokenizer: 'Other',
-  capabilities: new Set(['chat', 'reasoning', 'json', 'structured', 'tools', 'streaming']),
+  capabilities: new Set(['chat', 'reasoning', 'json', 'structured', 'tools']),
   supportedParameters: new Set(['frequencyPenalty', 'reason', 'logitBias', 'logProbabilities', 'maxTokens', 'presencePenalty', 'responseFormat', 'seed', 'stop', 'structuredOutput', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
@@ -26273,6 +26449,8 @@ export const openrouterModels: ModelInfo[] = [{
     }
   },
   reasoningEfforts: ["none","high","xhigh"],
+  batchOnly: true,
+  batchOf: 'z-ai/glm-5.2',
   privacy: {
     zdr: false,
     reason: "no endpoint OpenRouter lists as zero data retention serves z-ai/glm-5.2:batch"
@@ -26449,7 +26627,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 943717,
   tier: 'flagship',
   tokenizer: 'Other',
-  capabilities: new Set(['vision', 'videoInput', 'chat', 'reasoning', 'json', 'structured', 'tools', 'streaming']),
+  capabilities: new Set(['vision', 'videoInput', 'chat', 'reasoning', 'json', 'structured', 'tools']),
   supportedParameters: new Set(['frequencyPenalty', 'reason', 'logitBias', 'logProbabilities', 'maxTokens', 'presencePenalty', 'responseFormat', 'seed', 'stop', 'structuredOutput', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
@@ -26459,6 +26637,8 @@ export const openrouterModels: ModelInfo[] = [{
     }
   },
   reasoningEfforts: ["low","high","max"],
+  batchOnly: true,
+  batchOf: 'z-ai/glm-5.3-flash',
   privacy: {
     zdr: false,
     reason: "no endpoint OpenRouter lists as zero data retention serves z-ai/glm-5.3-flash:batch"
@@ -26590,7 +26770,7 @@ export const openrouterModels: ModelInfo[] = [{
   maxOutputTokens: 943717,
   tier: 'flagship',
   tokenizer: 'Other',
-  capabilities: new Set(['chat', 'reasoning', 'json', 'structured', 'tools', 'streaming']),
+  capabilities: new Set(['chat', 'reasoning', 'json', 'structured', 'tools']),
   supportedParameters: new Set(['frequencyPenalty', 'reason', 'logitBias', 'logProbabilities', 'maxTokens', 'presencePenalty', 'responseFormat', 'seed', 'stop', 'structuredOutput', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
@@ -26600,6 +26780,8 @@ export const openrouterModels: ModelInfo[] = [{
     }
   },
   reasoningEfforts: ["low","high","max"],
+  batchOnly: true,
+  batchOf: 'z-ai/glm-5.3',
   privacy: {
     zdr: false,
     reason: "no endpoint OpenRouter lists as zero data retention serves z-ai/glm-5.3:batch"

@@ -107,6 +107,8 @@ export interface OpenRouterModel {
   // ISO date the model stops being served
   expiration_date?: string | null;
   knowledge_cutoff?: string | null;
+  // The API routes that serve the model: `/api/v1/batches` alone for a `:batch` variant
+  endpoints?: string[] | null;
 }
 
 /**

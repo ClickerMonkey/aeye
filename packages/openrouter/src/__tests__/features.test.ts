@@ -4,7 +4,7 @@
 
 import { AI, type AIContextAny, type Request } from '@aeye/ai';
 import { accumulateReasoning, TEXT_TOOL_SCHEMA, type Reasoning } from '@aeye/core';
-import { convertOpenRouterModel, describedDimensions, OpenRouterProvider } from '../openrouter.js';
+import { convertOpenRouterModel, describedDimensions, openRouterBatchVariant, OpenRouterProvider } from '../openrouter.js';
 import type { OpenRouterModel } from '../types.js';
 
 const mockCreate = jest.fn();
@@ -261,5 +261,28 @@ describe('convertOpenRouterModel', () => {
       .toEqual(['crossModalEmbedding', 'embedding', 'imageEmbedding', 'vision']);
     expect([...as({ ...model.architecture, input_modalities: ['image'], output_modalities: ['embeddings'] })].sort())
       .toEqual(['embedding', 'imageEmbedding', 'vision']);
+  });
+
+  it('marks a batch variant batch-only, batching the model it names, with nothing streamed', () => {
+    const batch = convertOpenRouterModel({ ...model, id: `${model.id}:batch`, name: `${model.name} (batch)`, endpoints: ['/api/v1/batches'] }, new Set());
+
+    expect(batch.batchOnly).toBe(true);
+    expect(batch.batchOf).toBe(model.id);
+    expect(batch.capabilities.has('streaming')).toBe(false);
+    expect(batch.capabilities.has('chat')).toBe(true);
+    expect(batch.capabilities.has('tools')).toBe(true);
+
+    const live = convertOpenRouterModel({ ...model, endpoints: ['/api/v1/chat/completions', '/api/v1/responses'] }, new Set());
+    expect(live.batchOnly).toBeUndefined();
+    expect(live.batchOf).toBeUndefined();
+    expect(live.capabilities.has('streaming')).toBe(true);
+  });
+
+  it('recognizes a batch variant by its endpoints or by its :batch id alone', () => {
+    expect(openRouterBatchVariant('x/model', ['/api/v1/batches'])).toEqual({ batchOnly: true, batchOf: 'x/model' });
+    expect(openRouterBatchVariant('x/model:batch')).toEqual({ batchOnly: true, batchOf: 'x/model' });
+    expect(openRouterBatchVariant('x/model', ['/api/v1/chat/completions', '/api/v1/batches'])).toBeUndefined();
+    expect(openRouterBatchVariant('x/model', [])).toBeUndefined();
+    expect(openRouterBatchVariant('x/model:free')).toBeUndefined();
   });
 });

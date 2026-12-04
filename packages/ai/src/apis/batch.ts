@@ -27,6 +27,7 @@ import type {
   AIContextRequired,
   BatchJob,
   BatchStatus,
+  ModelInfo,
   Request,
   Usage,
 } from '../types.js';
@@ -38,9 +39,42 @@ const FINAL: ReadonlySet<BatchStatus> = new Set<BatchStatus>(['completed', 'fail
 
 /**
  * Batch price as a share of the regular price, for providers that don't
- * report a batch's cost: OpenAI and OpenRouter bill batches at half price.
+ * report a batch's cost and models with no batch variant listed
+ * (`ModelInfo.batchOnly`): OpenAI and OpenRouter bill batches at about half
+ * price.
  */
 const BATCH_PRICE = 0.5;
+
+/**
+ * A live call (anything but `ai.batch`) named a model that runs only in
+ * batches (`ModelInfo.batchOnly`). Nothing was sent.
+ */
+export class BatchOnlyError extends Error {
+  override readonly name = 'BatchOnlyError';
+
+  constructor(
+    // The provider of the model
+    public readonly provider: string,
+    // The model asked for
+    public readonly model: string,
+    // The model it batches (`ModelInfo.batchOf`), which a live call can name instead
+    public readonly batchOf?: string,
+  ) {
+    super(`${model} on ${provider} runs only in batches (ai.batch)${batchOf ? `; name ${batchOf} for a live call` : ''}`);
+  }
+}
+
+/**
+ * Refuse a model that runs only in batches, for a live call.
+ *
+ * @param model The model the call would go to
+ * @throws {BatchOnlyError} When the model is `batchOnly`
+ */
+export function assertLiveModel(model: Pick<ModelInfo, 'id' | 'provider' | 'batchOnly' | 'batchOf'>): void {
+  if (model.batchOnly) {
+    throw new BatchOnlyError(model.provider, model.id, model.batchOf);
+  }
+}
 
 /**
  * Options for waiting on a batch.
@@ -70,6 +104,11 @@ export class BatchAPI<T extends AIBaseTypes> {
    * once, and beforeRequest runs for each request (so budget checks can
    * stop the batch) with the batch price estimate.
    *
+   * Selection picks regular models, as for chat. A batch-only model
+   * (`ModelInfo.batchOnly`, such as OpenRouter's `:batch` variants) may be
+   * named: the batch is sent as the model it batches (`batchOf`), which is
+   * the id a provider's batch endpoint takes, and priced at its prices.
+   *
    * @param requests - The chat requests, whose results come back in this order.
    * @param ctx - The context.
    */
@@ -91,14 +130,51 @@ export class BatchAPI<T extends AIBaseTypes> {
       || selected.provider.requiresZDR?.(selected.provider.config) === true) {
       throw new ZDRError(selected.model.provider, selected.model.id, 'a batch keeps its requests and results at the provider until they are collected');
     }
+    // A batch-only model is sent as the model it batches, the id a provider's batch takes
+    const model = this.batchTarget(selected.model);
     for (const request of requests) {
       const usage = this.ai.estimateRequestUsage(request);
-      await hooks.beforeRequest?.(fullCtx, request, selected, usage, this.ai.guardEstimate(selected.model, this.ai.calculateCost(selected.model, usage) * BATCH_PRICE, 'batch'));
+      await hooks.beforeRequest?.(fullCtx, request, { ...selected, model }, usage, this.ai.guardEstimate(model, this.batchCost(model, usage), 'batch'));
     }
 
     // The provider reads the selected model from the context, as for chat
-    const providerCtx: AIContextAny = { ...fullCtx, metadata: { ...fullCtx.metadata, model: selected.model } };
+    const providerCtx: AIContextAny = { ...fullCtx, metadata: { ...fullCtx.metadata, model } };
     return selected.provider.submitBatch(requests, providerCtx, selected.providerConfig);
+  }
+
+  /**
+   * The model a batch is sent with: a batch-only model's `batchOf` (the
+   * registered model, or the batch-only model under that id when the base
+   * isn't registered), any other model itself.
+   *
+   * @param model The selected model
+   */
+  private batchTarget<M extends ModelInfo>(model: M): M {
+    if (!model.batchOnly || !model.batchOf) {
+      return model;
+    }
+    const base = this.ai.registry.getModel(`${model.provider}/${model.batchOf}`);
+    if (base && base.provider === model.provider) {
+      return base as unknown as M;
+    }
+    const { batchOnly: _batchOnly, batchOf: _batchOf, ...rest } = model;
+    return { ...rest, id: model.batchOf, name: model.batchOf } as M;
+  }
+
+  /**
+   * What a batch's usage costs on a model: at the prices of the model's
+   * batch variant (`ModelInfo.batchOnly`, `batchOf` this model) when the
+   * provider lists one (or the model is one), else at the batch share of
+   * its regular prices.
+   *
+   * @param model The model the batch runs on
+   * @param usage The batch's usage
+   */
+  private batchCost(model: ModelInfo, usage: Usage): number {
+    const variant = model.batchOnly ? model : this.ai.registry.getBatchVariant(model);
+    return variant
+      ? this.ai.calculateCost(variant as Parameters<AI<T>['calculateCost']>[0], usage)
+      : this.ai.calculateCost(model as Parameters<AI<T>['calculateCost']>[0], usage) * BATCH_PRICE;
   }
 
   /**
@@ -134,8 +210,9 @@ export class BatchAPI<T extends AIBaseTypes> {
     for (const result of job.results ?? []) {
       accumulateUsage(usage, result.response?.usage);
     }
-    const model = this.ai.registry.getModel(job.model);
-    const cost = job.cost ?? usage.cost ?? (model ? this.ai.calculateCost(model, usage) * BATCH_PRICE : 0);
+    const registered = this.ai.registry.getModel(`${job.provider}/${job.model}`) ?? this.ai.registry.getModel(job.model);
+    const model = registered ?? this.ai.registry.getBatchVariant({ id: job.model, provider: job.provider });
+    const cost = job.cost ?? usage.cost ?? (model ? this.batchCost(model, usage) : 0);
     await this.ai.hooks.afterBatch?.(ctx, job, usage, cost);
   }
 
