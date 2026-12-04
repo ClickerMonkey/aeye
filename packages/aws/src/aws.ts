@@ -41,7 +41,13 @@ import {
 import {
   BedrockClient,
   BedrockClientConfig,
-  ListFoundationModelsCommand
+  type FoundationModelSummary,
+  GetAccountDataRetentionCommand,
+  GetModelInvocationLoggingConfigurationCommand,
+  type InferenceProfileSummary,
+  ListFoundationModelsCommand,
+  ListInferenceProfilesCommand,
+  type LoggingConfig,
 } from '@aws-sdk/client-bedrock';
 import {
   BedrockRuntimeClient,
@@ -57,6 +63,7 @@ import {
   ToolChoice as BedrockToolChoice,
 } from '@aws-sdk/client-bedrock-runtime';
 import { convertAWSModel } from './common.js';
+import { pickProfile, regionEntries, withoutVariantSuffix, type BedrockRegionEntry } from './region.js';
 import { awsEmbeddingCalls, awsEmbeddingFamily, parseAWSEmbeddings } from './embeddings.js';
 import { AWS_SCHEMA_DEFAULTS, awsModelOptions } from './models.js';
 import {
@@ -122,10 +129,78 @@ const CONTEXT_WINDOW_ERROR = /context (length|window)|token limit|too long|too m
 const PROFILE_REQUIRED = /on-demand throughput isn.t supported/i;
 
 /**
- * The inference profile geography for a region, as profile ids prefix it.
+ * A model as the client region serves it ({@link AWSBedrockProvider.discoverModels}).
  */
-function regionGeography(region: string): string {
-  return region.startsWith('us-gov') ? 'us-gov' : region.startsWith('ap-') ? 'apac' : region.split('-')[0];
+export interface BedrockRegionModel extends ModelInfo {
+  /** The id to send in this region: the base id on demand, else the region's own geography profile, else global. */
+  id: string;
+  metadata: {
+    [key: string]: unknown;
+    /** The model's own (base) id. */
+    modelId: string;
+    /** Callable by its base id. */
+    onDemand: boolean;
+    /** The system-defined, active inference profiles that serve it in this region. */
+    profiles: string[];
+    /** The registry model it was matched with (by id, else by id without a variant suffix such as `:128k`). */
+    registryId?: string;
+    /** Callable in this region, as sent by `id`. */
+    inRegion: true;
+    /** The same as `profiles`. */
+    inferenceIds: string[];
+  };
+}
+
+/**
+ * What {@link AWSBedrockProvider.discoverModels} found.
+ */
+export interface BedrockDiscovery {
+  /** The models this account can call in the client region. */
+  models: BedrockRegionModel[];
+  /** Base and registry ids to the id each is sent by in this region. */
+  aliases: Map<string, string>;
+}
+
+/**
+ * Whether zero data retention holds for the account in the client region
+ * ({@link AWSBedrockProvider.zdrStatus}).
+ */
+export interface BedrockZDRStatus {
+  /** Zero data retention holds: feed it to `privacy.zdrAccount`. */
+  held: boolean;
+  /** Model invocation logging: `on` when it delivers any data anywhere, `unknown` when it couldn't be read. */
+  logging: 'on' | 'off' | 'unknown';
+  /** The account's data retention mode (`none`, `default`, `aws_review`, `provider_data_share`, `inherit`), when it could be read. */
+  retentionMode?: string;
+  /** Why it doesn't hold, or what it rests on when it couldn't be checked. */
+  reason?: string;
+}
+
+/**
+ * Whether a model invocation logging configuration delivers data: a
+ * destination and any data type delivered (a destination with no data type
+ * stated counts as delivering).
+ */
+function loggingDelivers(config: LoggingConfig | undefined): boolean {
+  if (!config || !(config.cloudWatchConfig?.logGroupName || config.s3Config?.bucketName)) {
+    return false;
+  }
+  const delivered = [config.textDataDeliveryEnabled, config.imageDataDeliveryEnabled, config.embeddingDataDeliveryEnabled, config.videoDataDeliveryEnabled, config.audioDataDeliveryEnabled];
+  return delivered.some(d => d === true) || delivered.every(d => d === undefined);
+}
+
+/**
+ * Every page of a paginated Bedrock listing.
+ */
+async function allPages<T>(page: (nextToken: string | undefined) => Promise<{ items?: T[]; nextToken?: string }>): Promise<T[]> {
+  const items: T[] = [];
+  let token: string | undefined;
+  do {
+    const result = await page(token);
+    items.push(...(result.items ?? []));
+    token = result.nextToken;
+  } while (token);
+  return items;
 }
 
 /**
@@ -302,6 +377,8 @@ export class AWSBedrockProvider implements Provider<AWSBedrockConfig> {
   private bedrockRuntimeClient: BedrockRuntimeClient;
   // Models found to need an inference profile in this region
   private profileOnly = new Set<string>();
+  // Ids to the id the client region serves each by, from its listings
+  private regionIds = new Map<string, string>();
 
   constructor(config: AWSBedrockConfig) {
     this.config = config;
@@ -360,24 +437,186 @@ export class AWSBedrockProvider implements Provider<AWSBedrockConfig> {
   /**
    * List available models from AWS Bedrock
    */
+  /**
+   * List the models the client region can call, by their base ids (the
+   * registry's): ListFoundationModels plus the models served there only
+   * through an inference profile (ListInferenceProfiles), each with
+   * `metadata.inRegion` (on demand) and `metadata.inferenceIds` (its
+   * profiles there). Models listed only for provisioned throughput are left
+   * out. Calls then use what the region said, with no retry by profile.
+   * Without permission to list inference profiles, the foundation model
+   * listing alone is returned, as it stands.
+   */
   async listModels(config?: AWSBedrockConfig): Promise<ModelInfo[]> {
+    const own = !config || JSON.stringify(config) === JSON.stringify(this.config);
+    const client = own ? this.bedrockClient : new BedrockClient(AWSBedrockProvider.convertConfig(config!));
+    let summaries: FoundationModelSummary[];
     try {
-      const client = config && JSON.stringify(config) !== JSON.stringify(this.config)
-        ? new BedrockClient(AWSBedrockProvider.convertConfig(config)) 
-        : this.bedrockClient;
-      const command = new ListFoundationModelsCommand({});
-      const response = await client.send(command);
-      
-      if (!response.modelSummaries) {
-        return [];
-      }
-
-      return response.modelSummaries
-        .filter(m => m.modelId) // Filter out models without IDs
-        .map(m => convertAWSModel(m))
-        .filter(m => !!m);
+      summaries = await this.listFoundationModels(client);
     } catch (error) {
       throw new AWSError('Failed to list models', error as Error);
+    }
+    let profiles: InferenceProfileSummary[];
+    try {
+      profiles = await this.listInferenceProfiles(client);
+    } catch {
+      return summaries.map(m => convertAWSModel(m)).filter(m => !!m);
+    }
+    const entries = regionEntries(await client.config.region(), summaries, profiles);
+    if (own) {
+      this.learnRegion(entries);
+    }
+    return entries.map(entry => {
+      const listed = this.listedModel(entry);
+      return { ...listed, metadata: { ...listed.metadata, inRegion: entry.onDemand, inferenceIds: entry.profiles } };
+    });
+  }
+
+  /**
+   * The models this account can call in the client region, from
+   * ListFoundationModels + ListInferenceProfiles (system-defined, active; a
+   * profile's models from their ARNs), each by the id to send there (the
+   * base id on demand, else the region's own geography profile, else
+   * global), cross-referenced with `registry` (such as `awsModels` from
+   * `@aeye/models`) by id, else by id without a variant suffix
+   * (`:128k`). The registry's data fills what the listings don't say.
+   *
+   * Calls through this provider then send what the region said, by base or
+   * registry id too, with no retry by profile.
+   *
+   * @throws {AWSError} When the region can't be listed (both listings are needed)
+   */
+  async discoverModels(options?: { registry?: readonly ModelInfo[]; signal?: AbortSignal }): Promise<BedrockDiscovery> {
+    const signal = options?.signal;
+    let summaries: FoundationModelSummary[];
+    let profiles: InferenceProfileSummary[];
+    try {
+      [summaries, profiles] = await Promise.all([
+        this.listFoundationModels(this.bedrockClient, signal),
+        this.listInferenceProfiles(this.bedrockClient, signal),
+      ]);
+    } catch (error) {
+      throw new AWSError('Failed to discover models', error as Error);
+    }
+    const entries = regionEntries(await this.bedrockClient.config.region(), summaries, profiles);
+    const registry = new Map<string, ModelInfo>();
+    for (const model of options?.registry ?? []) {
+      registry.set(model.id, model);
+    }
+
+    const aliases = new Map<string, string>();
+    const models = entries.map((entry): BedrockRegionModel => {
+      const known = registry.get(entry.modelId) ?? registry.get(withoutVariantSuffix(entry.modelId));
+      const base = known ?? this.listedModel(entry);
+      aliases.set(entry.modelId, entry.sendId);
+      if (known && known.id !== entry.modelId && !aliases.has(known.id)) {
+        aliases.set(known.id, entry.sendId);
+      }
+      return {
+        ...base,
+        id: entry.sendId,
+        metadata: {
+          ...base.metadata,
+          modelId: entry.modelId,
+          onDemand: entry.onDemand,
+          profiles: entry.profiles,
+          registryId: known?.id,
+          inRegion: true,
+          inferenceIds: entry.profiles,
+        },
+      };
+    });
+    this.learnRegion(entries, aliases);
+    return { models, aliases };
+  }
+
+  /**
+   * Whether zero data retention holds for this account in the client
+   * region, as Bedrock answers it:
+   *
+   * - model invocation logging (GetModelInvocationLoggingConfiguration)
+   *   delivering any data anywhere: it doesn't;
+   * - the account's data retention mode (GetAccountDataRetention): `none`
+   *   holds, any other mode doesn't, and `inherit` or an unreadable mode
+   *   falls back to `privacy.zdrAccount`;
+   * - logging that can't be read with mode `none` falls back to
+   *   `privacy.zdrAccount` too.
+   *
+   * Nothing changes on its own: feed `held` to `privacy.zdrAccount`.
+   */
+  async zdrStatus(options?: { signal?: AbortSignal }): Promise<BedrockZDRStatus> {
+    const abortSignal = options?.signal;
+    const [logged, retained] = await Promise.allSettled([
+      this.bedrockClient.send(new GetModelInvocationLoggingConfigurationCommand({}), { abortSignal }),
+      this.bedrockClient.send(new GetAccountDataRetentionCommand({}), { abortSignal }),
+    ]);
+    abortSignal?.throwIfAborted();
+    const logging = logged.status === 'rejected' ? 'unknown' : loggingDelivers(logged.value.loggingConfig) ? 'on' : 'off';
+    const retentionMode = retained.status === 'fulfilled' ? retained.value.mode : undefined;
+    const attested = this.config.privacy?.zdrAccount === true;
+    const status = (held: boolean, reason?: string): BedrockZDRStatus => ({ held, logging, ...(retentionMode ? { retentionMode } : {}), ...(reason ? { reason } : {}) });
+
+    if (logging === 'on') {
+      return status(false, 'model invocation logging delivers prompts or outputs to CloudWatch or S3');
+    }
+    if (retentionMode && retentionMode !== 'none' && retentionMode !== 'inherit') {
+      return status(false, `the account's data retention mode is ${retentionMode}, not none`);
+    }
+    if (retentionMode === 'none' && logging === 'off') {
+      return status(true);
+    }
+    const unchecked = [
+      logging === 'unknown' ? 'the model invocation logging configuration could not be read' : undefined,
+      retentionMode === 'inherit' ? 'the data retention mode is inherited' : retentionMode ? undefined : 'the data retention mode could not be read',
+    ].filter(Boolean).join(' and ');
+    return status(attested, attested ? `${unchecked}; held on privacy.zdrAccount` : `${unchecked}, and privacy.zdrAccount is not set`);
+  }
+
+  /**
+   * Every foundation model the client region lists.
+   */
+  private async listFoundationModels(client: BedrockClient, abortSignal?: AbortSignal): Promise<FoundationModelSummary[]> {
+    const response = await client.send(new ListFoundationModelsCommand({}), { abortSignal });
+    return (response.modelSummaries ?? []).filter(m => m.modelId);
+  }
+
+  /**
+   * Every system-defined inference profile the client region lists.
+   */
+  private listInferenceProfiles(client: BedrockClient, abortSignal?: AbortSignal): Promise<InferenceProfileSummary[]> {
+    return allPages(async nextToken => {
+      const response = await client.send(new ListInferenceProfilesCommand({ typeEquals: 'SYSTEM_DEFINED', maxResults: 1000, nextToken }), { abortSignal });
+      return { items: response.inferenceProfileSummaries, nextToken: response.nextToken };
+    });
+  }
+
+  /**
+   * A region's model as listed: its ListFoundationModels entry, or, for a
+   * model served there only through profiles, just its id (the model data
+   * fills the rest).
+   */
+  private listedModel(entry: BedrockRegionEntry): ModelInfo {
+    return (entry.summary && convertAWSModel(entry.summary)) || {
+      provider: 'aws',
+      id: entry.modelId,
+      name: entry.modelId,
+      capabilities: new Set(),
+      tier: 'flagship',
+      contextWindow: 0,
+      pricing: {},
+      metadata: {},
+    };
+  }
+
+  /**
+   * Remember the ids the client region serves its models by.
+   */
+  private learnRegion(entries: readonly BedrockRegionEntry[], aliases?: ReadonlyMap<string, string>): void {
+    for (const entry of entries) {
+      this.regionIds.set(entry.modelId, entry.sendId);
+    }
+    for (const [id, sendId] of aliases ?? []) {
+      this.regionIds.set(id, sendId);
     }
   }
 
@@ -479,24 +718,28 @@ export class AWSBedrockProvider implements Provider<AWSBedrockConfig> {
 
   /**
    * The id to call a chat model by. A configured `modelPrefix` picks a
-   * cross-region inference profile; otherwise a model Bedrock serves only
-   * through inference profiles (per the registry, or as Bedrock answered an
-   * earlier call in this region) uses the profile for the client region's
-   * geography, or the global one when only that is listed.
+   * cross-region inference profile. Otherwise what the client region's
+   * listings said (`listModels` / `discoverModels`) wins; failing that, a
+   * model Bedrock serves only through inference profiles (per the registry,
+   * or as Bedrock answered an earlier call in this region) uses the profile
+   * for the client region's geography, most local first (`jp.` before
+   * `apac.` in Tokyo), or the global one.
    */
   private async resolveModelId(id: string, info: ModelInfo | undefined): Promise<string> {
     const prefix = this.config.modelPrefix;
     if (prefix) {
       return id.startsWith(prefix) ? id : `${prefix}${id}`;
     }
+    const known = this.regionIds.get(id);
+    if (known) {
+      return known;
+    }
     if (info?.metadata?.inRegion !== false && !this.profileOnly.has(id)) {
       return id;
     }
     const listed = info?.metadata?.inferenceIds;
     const profiles = Array.isArray(listed) ? listed.filter((p): p is string => typeof p === 'string') : [];
-    const geography = regionGeography(await this.bedrockRuntimeClient.config.region());
-    const candidates = [geography, 'global'].map(g => `${g}.${id}`);
-    return profiles.length ? candidates.find(profile => profiles.includes(profile)) ?? id : candidates[0];
+    return pickProfile(id, await this.bedrockRuntimeClient.config.region(), profiles);
   }
 
   /**
@@ -508,7 +751,7 @@ export class AWSBedrockProvider implements Provider<AWSBedrockConfig> {
     try {
       return await call();
     } catch (error) {
-      if (this.config.modelPrefix || this.profileOnly.has(id) || !(error instanceof Error && PROFILE_REQUIRED.test(error.message))) {
+      if (this.config.modelPrefix || this.profileOnly.has(id) || this.regionIds.has(id) || !(error instanceof Error && PROFILE_REQUIRED.test(error.message))) {
         throw error;
       }
       this.profileOnly.add(id);

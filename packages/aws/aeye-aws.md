@@ -124,7 +124,12 @@ const aws = new AWSBedrockProvider({ region: 'us-east-1', modelPrefix: 'us.' });
 // model 'anthropic.claude-...' is sent as 'us.anthropic.claude-...'
 ```
 
-Without a prefix, a model the registry marks `metadata.inRegion: false` is called by its inference profile for the client region's geography (`us.`, `eu.`, `apac.`), or `global.`. When Bedrock answers "on-demand throughput isn't supported" for a plain id, the request is retried by profile and that model is called by profile from then on.
+Without a prefix, a model the registry marks `metadata.inRegion: false` is called by its inference profile for the client region's geography (`us.`, `eu.`, `apac.`), most local first (`jp.`/`au.`/`in.` before `apac.`), or `global.`. When Bedrock answers "on-demand throughput isn't supported" for a plain id, the request is retried by profile and that model is called by profile from then on.
+
+The registry's `inRegion` holds for the region it was gathered in. After `listModels()` or `discoverModels()`, calls send what the client region's listings say (ListFoundationModels + ListInferenceProfiles), with no retry:
+
+- `listModels()`: the models the region can call by base id (profile-only ones included, provisioned-only ones left out), `metadata.inRegion` (on demand) and `metadata.inferenceIds` (its profiles there). Without `bedrock:ListInferenceProfiles`, the foundation model listing alone.
+- `discoverModels({ registry?, signal? })` → `{ models, aliases }`: each model by **the id to send** (base id on demand, else the region's geography profile, else global), matched with `registry` (e.g. `awsModels`) by id or by id without a variant suffix (`:128k`); `metadata` has `modelId`, `onDemand`, `profiles`, `registryId`. `aliases` maps base and registry ids to the id sent.
 
 ## Supported capabilities
 
@@ -203,7 +208,7 @@ import {
 - Efforts are clamped to the model's `reasoningEfforts` (Claude 4.6 gets `high` for `xhigh`); Claude thinking clears `temperature`/`topP`, and Nova's `high` effort clears `maxTokens`.
 - **Embeddings make one InvokeModel call per input** (Cohere batches up to 96 texts, and one image per call); `embed` hooks run around each call. `extra` merges into every body (Nova: into `singleEmbeddingParams`, e.g. `embeddingPurpose`; Cohere: e.g. `input_type: 'search_query'`, though images always go as `image`). Titan Text refuses images with `ImageEmbeddingError`. Cohere and Nova report no token counts, so usage falls back to the estimate.
 - **Embedding `task`** (`'query' | 'document'`) puts the model's prefixes (`ModelInfo.embedding.prefixes`) before each text; how a model embeds comes from `providerOptions.aws.embedding`.
-- **Zero data retention**: Bedrock keeps nothing when the account's (or project's) data retention mode in the Region is `none`; say so with `privacy: { zdrAccount: true }`. Without it, a call that requires ZDR (`metadata.zdr`, `privacy.requireZDR`) is refused with `ZDRError`; Claude Fable and Mythos need retention for review and are refused. Keep model invocation logging off (it writes prompts to your S3 or CloudWatch).
+- **Zero data retention**: Bedrock keeps nothing when the account's (or project's) data retention mode in the Region is `none`; say so with `privacy: { zdrAccount: true }`. Without it, a call that requires ZDR (`metadata.zdr`, `privacy.requireZDR`) is refused with `ZDRError`; Claude Fable and Mythos need retention for review and are refused. Keep model invocation logging off (it writes prompts to your S3 or CloudWatch). `zdrStatus()` checks both with Bedrock: `{ held, logging, retentionMode?, reason? }`; logging that delivers data or a mode other than `none` → not held; `inherit` or unreadable → falls back to `privacy.zdrAccount`. Feed `held` to `privacy.zdrAccount`.
 - **Model is always required** (no implicit default unless you set `defaultModels`); missing model throws `AWSError`.
 - Consecutive same-role messages are merged automatically (Converse requirement); an empty conversation gets a synthetic user message (`Perform the requested operation.`).
 - Image generation/embeddings use fixed defaults in the Stability payload (`cfg_scale: 7`, `steps: 30`); only `prompt`, `size`, and `seed` flow through.
