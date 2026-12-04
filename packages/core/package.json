@@ -1,6 +1,6 @@
 {
   "name": "@aeye/core",
-  "version": "0.13.0",
+  "version": "0.14.0",
   "description": "@aeye Core - Core primitives for AI components (agents, tools, prompts)",
   "type": "module",
   "main": "dist/index.js",
@@ -46,7 +46,7 @@
     "aeye-*.md"
   ],
   "dependencies": {
-    "@aeye/schema": "0.13.0",
+    "@aeye/schema": "0.14.0",
     "handlebars": "^4.7.0"
   },
   "devDependencies": {

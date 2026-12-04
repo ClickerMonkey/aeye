@@ -1,6 +1,6 @@
 {
   "name": "@aeye/anthropic",
-  "version": "0.13.0",
+  "version": "0.14.0",
   "description": "@aeye Anthropic - Claude (Anthropic Messages API) integration for @aeye",
   "type": "module",
   "main": "dist/index.js",
@@ -48,12 +48,12 @@
     "aeye-*.md"
   ],
   "dependencies": {
-    "@aeye/ai": "^0.13.0",
-    "@aeye/core": "^0.13.0",
+    "@aeye/ai": "^0.14.0",
+    "@aeye/core": "^0.14.0",
     "@anthropic-ai/sdk": "^1.14.0"
   },
   "devDependencies": {
-    "@aeye/schema": "^0.13.0",
+    "@aeye/schema": "^0.14.0",
     "@types/jest": "^30.0.0",
     "@types/node": "^24.10.1",
     "jest": "^30.2.0",
