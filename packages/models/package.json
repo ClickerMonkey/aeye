@@ -35,7 +35,10 @@
     "scrape:replicate:patch": "tsx scripts/patch-modelinfo.ts",
     "scrape:aws": "tsx scripts/scrapers/aws.ts",
     "scrape:anthropic": "tsx scripts/scrapers/anthropic.ts",
-    "scrape:google": "tsx scripts/scrapers/google.ts"
+    "scrape:google": "tsx scripts/scrapers/google.ts",
+    "models:feed": "tsx --tsconfig scripts/tsconfig.json scripts/daily/export.ts",
+    "models:guard": "tsx --tsconfig scripts/tsconfig.json scripts/daily/guard.ts",
+    "test": "tsx --tsconfig scripts/tsconfig.json --test scripts/daily/daily.test.ts"
   },
   "keywords": [
     "ai",

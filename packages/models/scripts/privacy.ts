@@ -32,4 +32,4 @@ for (const model of models) {
   }
 }
 console.log(`✓ ${endpoints.length} ZDR endpoints: ${zdr} of ${models.length} OpenRouter models can be called with zero data retention`);
-await writeScraped('openrouter', models);
+await writeScraped('openrouter', models, { carry: false });

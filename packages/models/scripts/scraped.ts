@@ -33,11 +33,43 @@ export function toJSON(models: readonly ModelInfo[]): string {
   }, 1) + '\n';
 }
 
-/** Write a provider's snapshot. */
-export async function writeScraped(provider: string, models: readonly ModelInfo[]): Promise<void> {
+/** Today as YYYY-MM-DD (UTC), or `MODELS_TODAY` when set (tests, backfills). */
+export function today(): string {
+  return process.env.MODELS_TODAY ?? new Date().toISOString().slice(0, 10);
+}
+
+/** Whether a model was carried over from an earlier scrape because its provider no longer lists it. */
+export function isMissing(model: ModelInfo): boolean {
+  return typeof model.metadata?.missingSince === 'string';
+}
+
+/**
+ * A scrape with the models an earlier snapshot had and this one lacks carried
+ * over, marked deprecated: `metadata.lifecycle: 'deprecated'` and
+ * `metadata.missingSince`, the day the provider first stopped listing it
+ * (kept from the earlier snapshot when it was already missing). A model is
+ * never dropped, so installed apps and saved choices that name it keep
+ * working. A model the provider lists again comes back as scraped, unmarked.
+ */
+export function carryMissing(previous: readonly ModelInfo[], scraped: readonly ModelInfo[], day = today()): ModelInfo[] {
+  const listed = new Set(scraped.map(m => m.id));
+  const carried = previous
+    .filter(m => !listed.has(m.id))
+    .map(m => isMissing(m) ? m : { ...m, metadata: { ...m.metadata, lifecycle: 'deprecated', missingSince: day } });
+  return [...scraped, ...carried];
+}
+
+/**
+ * Write a provider's snapshot. Models the previous snapshot had that this
+ * scrape lacks are kept, marked deprecated (`carryMissing`); pass
+ * `{ carry: false }` to write exactly what was given.
+ */
+export async function writeScraped(provider: string, models: readonly ModelInfo[], opts: { carry?: boolean } = {}): Promise<void> {
   await fs.mkdir(SCRAPED_DIR, { recursive: true });
-  await fs.writeFile(scrapedPath(provider), toJSON(models), 'utf-8');
-  console.log(`✓ Wrote scraped/${provider}.json (${models.length} models); run npm run models:merge to regenerate src/models/${provider}.ts`);
+  const out = opts.carry === false ? models : carryMissing(await readScraped(provider) ?? [], models);
+  const missing = out.length - models.length;
+  await fs.writeFile(scrapedPath(provider), toJSON(out), 'utf-8');
+  console.log(`✓ Wrote scraped/${provider}.json (${models.length} models${missing ? `, ${missing} no longer listed, kept as deprecated` : ''}); run npm run models:merge to regenerate src/models/${provider}.ts`);
 }
 
 /** JSON models back as `ModelInfo` (sets restored). */

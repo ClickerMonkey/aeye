@@ -13,3 +13,7 @@ node_modules/
 .env.local
 
 data/
+# The daily feed signing key (kept in the MODELS_SIGNING_KEY repo secret)
+.signing/
+# The daily feed output
+feed-out/
