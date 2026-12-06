@@ -9,9 +9,14 @@ name: Daily Model Scraper
 #
 # Safe to push only when (`npm run models:guard`):
 # - only the data files changed (packages/models/scraped, packages/models/src/models);
+#   otherwise nothing is pushed and an issue is opened;
 # - no source suddenly stopped listing more than 15% of its models (a broken
-#   scrape, not real removals): then nothing is pushed and an issue is opened;
-# - the build and the tests of the packages that read the catalog pass.
+#   scrape, not real removals). Such a source alone is held back (its files stay
+#   as they were) while the others are pushed and published, and an issue says
+#   which. A drop someone reviewed is taken by running this by hand with
+#   `accept_drop` set to the source;
+# - the build and the tests of the packages that read the catalog pass (again
+#   after a rebase, when main moved during the run).
 #
 # A model a source stops listing stays in the catalog, marked deprecated
 # (`metadata.lifecycle: 'deprecated'`, `metadata.missingSince`); the mark is
@@ -20,8 +25,9 @@ name: Daily Model Scraper
 on:
   schedule:
     # GitHub's cron is UTC. 12am Eastern is 05:00 UTC in standard time (EST) and
-    # 04:00 UTC in daylight time (EDT): both are scheduled, and the run whose
-    # Eastern hour isn't 0 stops at once ("Midnight Eastern?" below).
+    # 04:00 UTC in daylight time (EDT): both are scheduled. The first run of a New
+    # York day refreshes and the other stops ("Not yet published today?" below),
+    # so a late or failed first run is made up by the second.
     - cron: '0 4 * * *'
     - cron: '0 5 * * *'
   workflow_dispatch:
@@ -30,6 +36,10 @@ on:
         description: Push the refresh and publish the feed (off = scrape and check only)
         type: boolean
         default: true
+      accept_drop:
+        description: A source whose large drop you reviewed and found real (e.g. openai; comma-separated for several). Its missing models are kept as deprecated.
+        type: string
+        default: ''
 
 permissions:
   contents: write
@@ -48,30 +58,32 @@ defaults:
 jobs:
   scrape-models:
     runs-on: [self-hosted, Windows]
-    timeout-minutes: 120
+    timeout-minutes: 150
+
+    env:
+      # Push and publish: every scheduled run, and a manual run with `push` on, from main only
+      PUBLISH: ${{ github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || inputs.push) }}
 
     steps:
-      - name: Midnight Eastern?
-        id: gate
-        run: |
-          $hour = node -e "console.log(new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',hour:'2-digit',hourCycle:'h23'}).format(new Date()))"
-          if ('${{ github.event_name }}' -eq 'schedule' -and $hour -ne '00') {
-            Write-Output "It is $($hour)h in New York; the other schedule runs this one."
-            'run=false' | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
-          } else {
-            'run=true' | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
-          }
-
       - name: Checkout repository
-        if: steps.gate.outputs.run == 'true'
         uses: actions/checkout@v4
 
       - name: Set up Node.js
-        if: steps.gate.outputs.run == 'true'
         uses: actions/setup-node@v4
         with:
           node-version: '22'
           cache: 'npm'
+
+      # Run when no feed was published yet for today's New York date (a manual run always runs)
+      - name: Not yet published today?
+        id: gate
+        working-directory: packages/models
+        env:
+          REPO: ${{ github.repository }}
+          EVENT: ${{ github.event_name }}
+        run: |
+          node --experimental-strip-types scripts/daily/gate.ts "$env:REPO" "$env:EVENT"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
       - name: Install dependencies
         if: steps.gate.outputs.run == 'true'
@@ -100,34 +112,28 @@ jobs:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
 
+      # A source with a suspicious drop is put back as it was (listed in held.txt); the rest goes on
       - name: Safe to push?
         id: guard
         if: steps.gate.outputs.run == 'true'
         working-directory: packages/models
+        env:
+          MODELS_ACCEPT_DROP: ${{ inputs.accept_drop }}
         run: |
-          npm run models:guard -- "--report=$env:RUNNER_TEMP/report.md"
+          npm run models:guard -- "--report=$env:RUNNER_TEMP/report.md" "--held=$env:RUNNER_TEMP/held.txt"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $held = ''
+          if (Test-Path "$env:RUNNER_TEMP/held.txt") { $held = [IO.File]::ReadAllText("$env:RUNNER_TEMP/held.txt").Trim() }
+          "held=$held" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
+
+      - name: Build and test the packages that read the catalog
+        if: steps.gate.outputs.run == 'true'
+        run: |
+          & ./packages/models/scripts/daily/build-test.ps1
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
-      # The catalog and every package it is built on, in dependency order
-      - name: Build
-        if: steps.gate.outputs.run == 'true'
-        run: |
-          foreach ($p in 'schema', 'core', 'ai', 'openai', 'openrouter', 'anthropic', 'replicate', 'aws', 'google', 'models') {
-            npm run build -w "@aeye/$p"
-            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          }
-
-      - name: Test the packages that read the catalog
-        if: steps.gate.outputs.run == 'true'
-        run: |
-          foreach ($p in 'models', 'ai', 'openai', 'anthropic', 'google', 'openrouter', 'aws') {
-            Write-Output "=== @aeye/$p"
-            npm run test -w "@aeye/$p"
-            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          }
-
       - name: Push the refresh to main
-        if: steps.gate.outputs.run == 'true' && (github.event_name == 'schedule' || inputs.push)
+        if: steps.gate.outputs.run == 'true' && env.PUBLISH == 'true'
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
@@ -139,14 +145,23 @@ jobs:
           [IO.File]::WriteAllText($message, "chore(models): daily refresh $day`n`n" + [IO.File]::ReadAllText("$env:RUNNER_TEMP/report.md"))
           git commit -q -F $message
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          # main may have moved during the run: put the refresh on top (data files only, so it rarely conflicts)
-          git pull --rebase -q origin main
+          git fetch -q origin main
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          git merge-base --is-ancestor origin/main HEAD
+          if ($LASTEXITCODE -ne 0) {
+            # main moved during the run: put the refresh on top (data files only, so it rarely
+            # conflicts), then build and test what will actually be pushed
+            Write-Output 'main moved during the run: rebasing, then building and testing again.'
+            git rebase -q origin/main
+            if ($LASTEXITCODE -ne 0) { git rebase --abort; exit 1 }
+            & ./packages/models/scripts/daily/build-test.ps1
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
           git push origin HEAD:main
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
       - name: Sign the feed
-        if: steps.gate.outputs.run == 'true' && (github.event_name == 'schedule' || inputs.push)
+        if: steps.gate.outputs.run == 'true' && env.PUBLISH == 'true'
         working-directory: packages/models
         env:
           MODELS_SIGNING_KEY: ${{ secrets.MODELS_SIGNING_KEY }}
@@ -157,7 +172,7 @@ jobs:
       # The data first, then the manifest that vouches for it: a reader between the two sees a mismatch and keeps its
       # last good copy. Through the REST API (github-script), so the runner needs no GitHub CLI.
       - name: Publish the feed on the models-data release
-        if: steps.gate.outputs.run == 'true' && (github.event_name == 'schedule' || inputs.push)
+        if: steps.gate.outputs.run == 'true' && env.PUBLISH == 'true'
         uses: actions/github-script@v7
         with:
           script: |
@@ -184,12 +199,17 @@ jobs:
               core.info(`uploaded ${name} (${data.length} bytes)`);
             }
 
-      - name: Report a failed source, or open an issue
-        if: steps.gate.outputs.run == 'true' && (failure() || steps.scrape.outcome == 'failure')
+      - name: Report a failed or held-back source, a missed day, or open an issue
+        if: failure() || steps.scrape.outcome == 'failure' || steps.guard.outputs.held != '' || (steps.gate.outputs.missed != '' && steps.gate.outputs.missed != '0')
         uses: actions/github-script@v7
         env:
           GUARD: ${{ steps.guard.outcome }}
+          GATE: ${{ steps.gate.outcome }}
           FAILED: ${{ job.status }}
+          SCRAPE: ${{ steps.scrape.outcome }}
+          HELD: ${{ steps.guard.outputs.held }}
+          MISSED: ${{ steps.gate.outputs.missed }}
+          LAST: ${{ steps.gate.outputs.last }}
         with:
           script: |
             const fs = require('fs');
@@ -198,15 +218,20 @@ jobs:
             const read = (name) => { try { return fs.readFileSync(`${temp}/${name}`, 'utf8'); } catch { return ''; } };
             const run = `${context.serverUrl}/${owner}/${repo}/actions/runs/${context.runId}`;
             const failed = process.env.FAILED === 'failure';
-            const lead = !failed
-              ? `Some sources failed to scrape in [this run](${run}); the others were refreshed.`
-              : process.env.GUARD === 'failure'
-                ? `The daily model refresh was **not pushed** ([run](${run})): it looks like a broken scrape rather than real changes.`
-                : `The daily model refresh failed after the safety checks ([run](${run})); nothing after the failed step ran.`;
+            const held = (process.env.HELD || '').split(',').filter(Boolean);
+            const missed = Number(process.env.MISSED || '0');
+            const leads = [];
+            if (missed > 0) leads.push(`No feed was published for ${missed} day(s) before this run (the last was ${process.env.LAST || 'unknown'}); the scheduled runs were skipped or failed.`);
+            if (process.env.GATE === 'failure') leads.push(`The daily run couldn't tell whether today's feed was published ([run](${run})).`);
+            else if (failed && process.env.GUARD === 'failure') leads.push(`The daily model refresh was **not pushed** ([run](${run})): files outside the data files changed.`);
+            else if (failed) leads.push(`The daily model refresh failed after the safety checks ([run](${run})); nothing after the failed step ran.`);
+            if (held.length) leads.push(`Held back in [this run](${run}): ${held.join(', ')}. It looks like a broken scrape, so its models stay as they were; the other sources were refreshed. If the drop is real, run the workflow by hand with \`accept_drop\` set to the source.`);
+            if (process.env.SCRAPE === 'failure') leads.push(`Some sources failed to scrape in [this run](${run}); the others were refreshed.`);
             const log = read('scrape.log').split(String.fromCharCode(10)).filter((line) => /^(✓|✗|-) /.test(line)).slice(-40).join(String.fromCharCode(10));
-            const body = [lead, '', read('report.md'), log ? '```' + String.fromCharCode(10) + log + String.fromCharCode(10) + '```' : ''].join(String.fromCharCode(10));
+            const body = [leads.join(String.fromCharCode(10) + String.fromCharCode(10)), '', read('report.md'), log ? '```' + String.fromCharCode(10) + log + String.fromCharCode(10) + '```' : ''].join(String.fromCharCode(10));
             const label = 'models-refresh';
             try { await github.rest.issues.createLabel({ owner, repo, name: label, color: 'FBCA04', description: 'The daily model refresh needs a look' }); } catch {}
             const open = (await github.rest.issues.listForRepo({ owner, repo, labels: label, state: 'open', per_page: 1 })).data[0];
+            const title = failed ? 'Daily model refresh not pushed' : held.length ? `Daily model refresh: ${held.join(', ')} held back` : missed > 0 ? 'Daily model refresh: a day was missed' : 'Daily model scrape: a source failed';
             if (open) await github.rest.issues.createComment({ owner, repo, issue_number: open.number, body });
-            else await github.rest.issues.create({ owner, repo, title: failed ? 'Daily model refresh not pushed' : 'Daily model scrape: a source failed', labels: [label], body });
+            else await github.rest.issues.create({ owner, repo, title, labels: [label], body });

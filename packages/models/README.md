@@ -83,16 +83,23 @@ committed results, so it costs nothing.
 ## The daily refresh
 
 `.github/workflows/daily-scrape-models.yml` runs every night at 12am Eastern on the repo's
-self-hosted runner. It scrapes the unattended set (`scrape:auto`: OpenRouter with metrics, OpenAI,
-AWS Bedrock, Anthropic, Google), then pushes the refresh to main when it is safe:
+self-hosted runner. It is scheduled at 04:00 and 05:00 UTC; the first run of a New York day
+(no feed published yet for that date, `scripts/daily/gate.ts`) refreshes and the other stops, so
+a late or failed first run is made up by the second. It scrapes the unattended set
+(`scrape:auto`: OpenRouter with metrics, OpenAI, AWS Bedrock, Anthropic, Google), then pushes the
+refresh to main when it is safe:
 
-- `npm run models:guard` passes: only `scraped/` and `src/models/` changed, and no source
-  suddenly stopped listing more than 15% (`MODELS_DROP_LIMIT`) and more than 3 (`MODELS_DROP_MIN`)
-  of its models, which would point to a broken scrape rather than real removals;
-- the catalog and the packages it is built on build, and the tests of the packages that read it pass.
+- `npm run models:guard`: only `scraped/` and `src/models/` changed (otherwise nothing is pushed).
+  A source that suddenly stopped listing more than 15% (`MODELS_DROP_LIMIT`) and more than 3
+  (`MODELS_DROP_MIN`) of its models, which points to a broken scrape rather than real removals,
+  is held back alone: its files stay as they were while the others are pushed and published. When
+  the drop is real, run the workflow by hand with `accept_drop` set to the source
+  (`MODELS_ACCEPT_DROP`); its missing models are then kept as deprecated;
+- the catalog and the packages it is built on build, and the tests of the packages that read it
+  pass (`scripts/daily/build-test.ps1`; again after a rebase when main moved during the run).
 
-Otherwise nothing is pushed and the run opens (or comments on) an issue labelled
-`models-refresh`; a source that fails alone is reported the same way while the others are pushed.
+A refusal, a held-back or failed source, or a day with no feed opens (or comments on) an issue
+labelled `models-refresh`.
 
 After the push it publishes the whole catalog as one signed file on the `models-data` release
 (`npm run models:feed`, `scripts/daily/feed.ts`), which fnloom.com serves to installed apps:
@@ -113,9 +120,9 @@ The workflow needs the repo secrets `OPENROUTER_API_KEY`, `OPENAI_API_KEY`, `ANT
 | `models:check` | Exit 1 when `src/models` is out of date |
 | `models:measured -- <provider>` | Write a live matrix's results into `overrides/<provider>.ts`, then merge |
 | `models:privacy` | Refresh only OpenRouter's zero-data-retention data (`privacy`, the `zdr` capability) in `scraped/openrouter.json` from `/endpoints/zdr`; run `models:merge` after |
-| `models:guard` | Whether a refresh is safe to push (see The daily refresh); `--report=<file>` writes a summary |
+| `models:guard` | Whether a refresh is safe to push, holding back a source with a suspicious drop (see The daily refresh); `--report=<file>` writes a summary, `--held=<file>` the held-back sources |
 | `models:feed` | Write the signed feed to `feed-out/` (`MODELS_SIGNING_KEY` or `--key=<file>`) |
-| `test` | The daily refresh's tests (deprecated marks, the guard, the feed) |
+| `test` | The daily refresh's tests (deprecated marks, the guard, the gate, the feed) |
 | `scrape:<provider>` | One scraper (writes `scraped/<provider>.json`; run `models:merge` after) |
 
 `models:refresh`, `models:merge`, `models:measured` and `models:privacy` also run from the repo

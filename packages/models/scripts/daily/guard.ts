@@ -1,15 +1,23 @@
 /**
  * `npm run models:guard`: whether a daily refresh is safe to push. It compares
  * each `scraped/<provider>.json` in the working tree with the one at a git
- * revision (HEAD by default) and refuses when:
+ * revision (HEAD by default):
  *
- * - a file outside the data files changed (`scraped/`, `src/models/`), or
+ * - a file outside the data files changed (`scraped/`, `src/models/`): the
+ *   whole refresh is refused (exit 1);
  * - a source suddenly stopped listing more than its share of its models
  *   (`MODELS_DROP_LIMIT`, 15% by default, and more than `MODELS_DROP_MIN`, 3),
- *   which points to a broken scrape rather than real removals.
+ *   which points to a broken scrape rather than real removals: that source
+ *   alone is held back (its `scraped/` and `src/models/` files are put back as
+ *   they were at the revision) and the others go on. Its name goes to
+ *   `--held=<file>` so the workflow opens an issue.
+ *
+ * A drop someone reviewed and found real is accepted by naming its source in
+ * `MODELS_ACCEPT_DROP` (comma-separated; the workflow's `accept_drop` input):
+ * its models are then kept as deprecated like any other removal.
  *
  * It writes a Markdown summary to `--report=<file>` either way (the commit
- * message on success, the issue body on refusal) and exits 1 on refusal.
+ * message, and the issue body when something was held back or refused).
  */
 
 import { execFileSync } from 'child_process';
@@ -61,6 +69,31 @@ export function dropProblem(change: SourceChange, limit = 0.15, min = 3): string
   return undefined;
 }
 
+/** What happens to each source with a suspicious drop: held back, or accepted because someone reviewed it. */
+export interface SourcePlan {
+  readonly held: { provider: string; problem: string }[];
+  readonly accepted: { provider: string; problem: string }[];
+}
+
+/** Which sources to hold back, given the ones whose drop was reviewed and accepted. */
+export function planSources(changes: readonly SourceChange[], accept: readonly string[] = [], limit = 0.15, min = 3): SourcePlan {
+  const plan: SourcePlan = { held: [], accepted: [] };
+  for (const change of changes) {
+    const problem = dropProblem(change, limit, min);
+    if (!problem) continue;
+    (accept.includes(change.provider) ? plan.accepted : plan.held).push({ provider: change.provider, problem });
+  }
+  return plan;
+}
+
+/** The sources named in `MODELS_ACCEPT_DROP`; a name that isn't a source is an error (a typo must not pass silently). */
+export function acceptedSources(value: string | undefined, sources: readonly string[]): string[] {
+  const names = (value ?? '').split(',').map(name => name.trim()).filter(Boolean);
+  const unknown = names.filter(name => !sources.includes(name));
+  if (unknown.length) throw new Error(`MODELS_ACCEPT_DROP names no source: ${unknown.join(', ')} (sources: ${sources.join(', ')})`);
+  return names;
+}
+
 /** Changed paths outside the data files. */
 export function strayPaths(changed: readonly string[], allowed: readonly string[] = DATA_PATHS): string[] {
   return changed.filter(file => !allowed.some(prefix => file.startsWith(prefix)));
@@ -68,10 +101,12 @@ export function strayPaths(changed: readonly string[], allowed: readonly string[
 
 const list = (ids: readonly string[], limit = 30) => ids.length ? `${ids.slice(0, limit).map(id => `\`${id}\``).join(', ')}${ids.length > limit ? `, … (${ids.length - limit} more)` : ''}` : '';
 
-/** A Markdown summary of the changes. */
-export function summary(changes: readonly SourceChange[], problems: readonly string[]): string {
+/** A Markdown summary of the changes (a held-back source's changes are listed under it, not as made). */
+export function summary(changes: readonly SourceChange[], problems: readonly string[], plan: SourcePlan = { held: [], accepted: [] }): string {
   const lines: string[] = [];
+  const held = new Set(plan.held.map(h => h.provider));
   for (const c of changes) {
+    if (held.has(c.provider)) continue;
     if (!c.added.length && !c.dropped.length && !c.back.length) continue;
     lines.push(`- **${c.provider}** (${c.now} listed): +${c.added.length} new, ${c.dropped.length} no longer listed (kept, deprecated), ${c.back.length} back`);
     if (c.added.length) lines.push(`  - new: ${list(c.added)}`);
@@ -79,6 +114,12 @@ export function summary(changes: readonly SourceChange[], problems: readonly str
     if (c.back.length) lines.push(`  - back: ${list(c.back)}`);
   }
   if (!lines.length) lines.push('- No models added or removed; prices, limits and other details may have changed.');
+  if (plan.accepted.length) lines.push('', 'Accepted after review (`accept_drop`):', ...plan.accepted.map(a => `- ${a.problem}`));
+  if (plan.held.length) {
+    lines.push('', 'Held back (kept as they were; the other sources went on):', ...plan.held.map(h => `- ${h.problem}`));
+    for (const c of changes.filter(c => held.has(c.provider))) if (c.dropped.length) lines.push(`  - ${c.provider} would have deprecated: ${list(c.dropped)}`);
+    lines.push('', 'If the drop is real, run the workflow by hand with `accept_drop` set to the source to take it.');
+  }
   if (problems.length) lines.unshift('Refused:', ...problems.map(p => `- ${p}`), '', 'Changes the scrape would have made:');
   return lines.join('\n') + '\n';
 }
@@ -93,6 +134,7 @@ if (process.argv[1]?.endsWith('guard.ts')) {
   const arg = (name: string) => args.find(a => a.startsWith(`--${name}=`))?.slice(name.length + 3);
   const rev = arg('rev') ?? 'HEAD';
   const report = arg('report');
+  const heldFile = arg('held');
   const limit = Number(process.env.MODELS_DROP_LIMIT ?? 0.15);
   const min = Number(process.env.MODELS_DROP_MIN ?? 3);
 
@@ -107,7 +149,9 @@ if (process.argv[1]?.endsWith('guard.ts')) {
   if (stray.length) problems.push(`files outside the data files changed: ${stray.join(', ')}`);
 
   const changes: SourceChange[] = [];
-  for (const file of (await fs.readdir(path.join(PACKAGE, 'scraped'))).filter(f => f.endsWith('.json')).sort()) {
+  const files = (await fs.readdir(path.join(PACKAGE, 'scraped'))).filter(f => f.endsWith('.json')).sort();
+  const accept = acceptedSources(process.env.MODELS_ACCEPT_DROP, files.map(f => f.replace(/\.json$/, '')));
+  for (const file of files) {
     const provider = file.replace(/\.json$/, '');
     const rel = path.relative(root, path.join(PACKAGE, 'scraped', file)).replace(/\\/g, '/');
     let before: ModelInfo[] = [];
@@ -117,18 +161,28 @@ if (process.argv[1]?.endsWith('guard.ts')) {
       before = [];
     }
     const after = fromJSON(JSON.parse(await fs.readFile(path.join(PACKAGE, 'scraped', file), 'utf-8')));
-    const change = sourceChange(provider, before, after);
-    changes.push(change);
-    const problem = dropProblem(change, limit, min);
-    if (problem) problems.push(problem);
+    changes.push(sourceChange(provider, before, after));
   }
 
-  const text = summary(changes, problems);
+  const plan = planSources(changes, accept, limit, min);
+  // a held-back source's snapshot and generated file go back to how they were (the others' stay)
+  if (!problems.length) {
+    for (const { provider } of plan.held) {
+      const paths = [`scraped/${provider}.json`, `src/models/${provider}.ts`].filter(p => {
+        try { git(['cat-file', '-e', `${rev}:./${p}`]); return true; } catch { return false; }
+      });
+      if (paths.length) git(['checkout', rev, '--', ...paths]);
+    }
+  }
+  const text = summary(changes, problems, plan);
   if (report) await fs.writeFile(report, text, 'utf-8');
+  if (heldFile) await fs.writeFile(heldFile, plan.held.map(h => h.provider).join(','), 'utf-8');
   console.log(text);
   if (problems.length) {
     console.error('✗ Refused: the refresh is not pushed');
     process.exitCode = 1;
+  } else if (plan.held.length) {
+    console.log(`✓ Safe to push the rest; held back: ${plan.held.map(h => h.provider).join(', ')}`);
   } else {
     console.log('✓ Safe to push');
   }

@@ -8,7 +8,8 @@ import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import type { ModelInfo } from '@aeye/ai';
 import { carryMissing, isMissing } from '../scraped.js';
-import { dropProblem, sourceChange, strayPaths, summary } from './guard.js';
+import { acceptedSources, dropProblem, planSources, sourceChange, strayPaths, summary } from './guard.js';
+import { decide, newYorkDate } from './gate.js';
 import { feedBytes, feedProblem, isDeprecated, signFeed, type FeedManifest } from './feed.js';
 
 const model = (id: string, extra: Partial<ModelInfo> = {}): ModelInfo => ({
@@ -106,5 +107,65 @@ describe('the signed feed', () => {
     const forged: FeedManifest = { ...manifest, sha256: manifest.sha256.replace(/^./, c => c === '0' ? '1' : '0') };
     assert.ok(feedProblem(bytes, forged, pub));
     assert.match(feedProblem(bytes, { ...manifest, bytes: 1 }, pub) ?? '', /bytes/);
+  });
+});
+
+describe('holding back one source', () => {
+  const before = Array.from({ length: 20 }, (_, i) => model(`m${i}`));
+  const broken = sourceChange('openai', before, carryMissing(before, before.slice(10), '2026-12-06'));
+  const fine = sourceChange('google', before, carryMissing(before, [...before, model('new')], '2026-12-06'));
+
+  it('holds back only the source with a suspicious drop', () => {
+    const plan = planSources([broken, fine]);
+    assert.deepEqual(plan.held.map(h => h.provider), ['openai']);
+    assert.deepEqual(plan.accepted, []);
+    const text = summary([broken, fine], [], plan);
+    assert.match(text, /Held back/);
+    assert.match(text, /\*\*google\*\*/);
+    assert.doesNotMatch(text, /\*\*openai\*\*/);
+    assert.match(text, /accept_drop/);
+  });
+
+  it('takes a drop someone reviewed', () => {
+    const plan = planSources([broken, fine], acceptedSources('openai', ['openai', 'google']));
+    assert.deepEqual(plan.held, []);
+    assert.deepEqual(plan.accepted.map(a => a.provider), ['openai']);
+    assert.match(summary([broken, fine], [], plan), /Accepted after review/);
+  });
+
+  it('refuses an accept_drop that names no source', () => {
+    assert.deepEqual(acceptedSources(undefined, ['openai']), []);
+    assert.deepEqual(acceptedSources(' openai , ', ['openai']), ['openai']);
+    assert.throws(() => acceptedSources('opneai', ['openai']), /names no source: opneai/);
+  });
+});
+
+describe('the daily gate', () => {
+  it('reads the New York date across daylight saving', () => {
+    assert.equal(newYorkDate(Date.parse('2026-12-07T04:00:00Z')), '2026-12-06'); // 11pm EST
+    assert.equal(newYorkDate(Date.parse('2026-07-02T04:00:00Z')), '2026-07-02'); // midnight EDT
+  });
+
+  it('runs the first slot of a New York day and stops the other', () => {
+    // EST: 04:00 UTC is 11pm the day before, already published at its midnight
+    assert.equal(decide(Date.parse('2026-12-07T04:00:00Z'), '2026-12-06T05:03:00.000Z').run, false);
+    assert.equal(decide(Date.parse('2026-12-07T05:00:00Z'), '2026-12-06T05:03:00.000Z').run, true);
+    // EDT: 04:00 UTC is midnight
+    assert.equal(decide(Date.parse('2026-07-02T04:00:00Z'), '2026-07-01T04:05:00.000Z').run, true);
+    assert.equal(decide(Date.parse('2026-07-02T05:00:00Z'), '2026-07-02T04:20:00.000Z').run, false);
+  });
+
+  it('makes up a late or failed first slot with the second', () => {
+    // the 05:00 UTC run was delayed to 1:10am New York: it still runs (the old hour gate stopped it)
+    assert.equal(decide(Date.parse('2026-12-07T06:10:00Z'), '2026-12-06T05:03:00.000Z').run, true);
+    // EDT: midnight's run failed, so nothing was published today: 1am's run refreshes
+    assert.equal(decide(Date.parse('2026-07-02T05:00:00Z'), '2026-07-01T04:05:00.000Z').run, true);
+  });
+
+  it('counts the days that had no feed, and always runs by hand or with no feed', () => {
+    assert.equal(decide(Date.parse('2026-12-09T05:00:00Z'), '2026-12-06T05:03:00.000Z').missed, 2);
+    assert.equal(decide(Date.parse('2026-12-07T05:00:00Z'), '2026-12-06T05:03:00.000Z').missed, 0);
+    assert.equal(decide(Date.parse('2026-12-07T04:00:00Z'), undefined).run, true);
+    assert.equal(decide(Date.parse('2026-12-07T04:00:00Z'), '2026-12-06T05:03:00.000Z', 'workflow_dispatch').run, true);
   });
 });
