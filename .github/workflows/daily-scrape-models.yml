@@ -43,10 +43,6 @@ defaults:
   run:
     shell: bash
 
-env:
-  GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-  ISSUE_LABEL: models-refresh
-
 jobs:
   scrape-models:
     runs-on: [self-hosted, Windows]
@@ -133,38 +129,66 @@ jobs:
           git pull --rebase -q origin main
           git push origin HEAD:main
 
-      - name: Publish the signed feed
+      - name: Sign the feed
         if: steps.gate.outputs.run == 'true' && (github.event_name == 'schedule' || inputs.push)
         working-directory: packages/models
         env:
           MODELS_SIGNING_KEY: ${{ secrets.MODELS_SIGNING_KEY }}
-        run: |
-          npm run models:feed
-          if ! gh release view models-data >/dev/null 2>&1; then
-            gh release create models-data --target main --prerelease --latest=false --title 'Models data (daily)' \
-              --notes 'The daily @aeye/models catalog as one signed JSON file, replaced each night by .github/workflows/daily-scrape-models.yml. models-v1.json is the catalog; models-v1.manifest.json carries its size, SHA-256 and an Ed25519 signature of "aeye-models-v1:<sha256>" (public key in packages/models/scripts/daily/feed.ts).'
-          fi
-          # the data first, then the manifest that vouches for it: a reader between the two sees a mismatch and keeps its last good copy
-          gh release upload models-data feed-out/models-v1.json --clobber
-          gh release upload models-data feed-out/models-v1.manifest.json --clobber
+        run: npm run models:feed
 
-      - name: Report a failed source
-        if: steps.gate.outputs.run == 'true' && steps.scrape.outcome == 'failure' && success()
-        run: |
-          { echo "Some sources failed to scrape in [this run](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}); the others were refreshed and pushed."; echo; echo '```'; grep -E '^(✓|✗|-) ' "$RUNNER_TEMP/scrape.log" | tail -n 40; echo '```'; } > "$RUNNER_TEMP/issue.md"
-          bash .github/scripts/models-issue.sh "Daily model scrape: a source failed" "$RUNNER_TEMP/issue.md"
+      # The data first, then the manifest that vouches for it: a reader between the two sees a mismatch and keeps its
+      # last good copy. Through the REST API (github-script), so the runner needs no GitHub CLI.
+      - name: Publish the feed on the models-data release
+        if: steps.gate.outputs.run == 'true' && (github.event_name == 'schedule' || inputs.push)
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const path = require('path');
+            const { owner, repo } = context.repo;
+            const tag = 'models-data';
+            let release;
+            try {
+              release = (await github.rest.repos.getReleaseByTag({ owner, repo, tag })).data;
+            } catch (error) {
+              if (error.status !== 404) throw error;
+              release = (await github.rest.repos.createRelease({
+                owner, repo, tag_name: tag, target_commitish: 'main', name: 'Models data (daily)', prerelease: true, make_latest: 'false',
+                body: 'The daily @aeye/models catalog as one signed JSON file, replaced each night by .github/workflows/daily-scrape-models.yml. models-v1.json is the catalog; models-v1.manifest.json carries its size, SHA-256 and an Ed25519 signature of "aeye-models-v1:<sha256>" (public key in packages/models/scripts/daily/feed.ts).',
+              })).data;
+            }
+            const assets = await github.paginate(github.rest.repos.listReleaseAssets, { owner, repo, release_id: release.id });
+            for (const name of ['models-v1.json', 'models-v1.manifest.json']) {
+              const old = assets.find((asset) => asset.name === name);
+              if (old) await github.rest.repos.deleteReleaseAsset({ owner, repo, asset_id: old.id });
+              const data = fs.readFileSync(path.join('packages/models/feed-out', name));
+              await github.rest.repos.uploadReleaseAsset({ owner, repo, release_id: release.id, name, data, headers: { 'content-type': 'application/json', 'content-length': data.length } });
+              core.info(`uploaded ${name} (${data.length} bytes)`);
+            }
 
-      - name: Open an issue
-        if: steps.gate.outputs.run == 'true' && failure()
-        run: |
-          {
-            if [ "${{ steps.guard.outcome }}" = "failure" ]; then
-              echo "The daily model refresh was **not pushed**: it looks like a broken scrape rather than real changes."
-            else
-              echo "The daily model refresh failed after the safety checks; nothing after the failed step ran."
-            fi
-            echo; echo "[Run](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }})"; echo
-            [ -f "$RUNNER_TEMP/report.md" ] && cat "$RUNNER_TEMP/report.md"
-            if [ -f "$RUNNER_TEMP/scrape.log" ]; then echo; echo '```'; grep -E '^(✓|✗|-) ' "$RUNNER_TEMP/scrape.log" | tail -n 40; echo '```'; fi
-          } > "$RUNNER_TEMP/issue.md"
-          bash .github/scripts/models-issue.sh "Daily model refresh not pushed" "$RUNNER_TEMP/issue.md"
+      - name: Report a failed source, or open an issue
+        if: steps.gate.outputs.run == 'true' && (failure() || steps.scrape.outcome == 'failure')
+        uses: actions/github-script@v7
+        env:
+          GUARD: ${{ steps.guard.outcome }}
+          FAILED: ${{ job.status }}
+        with:
+          script: |
+            const fs = require('fs');
+            const { owner, repo } = context.repo;
+            const temp = process.env.RUNNER_TEMP;
+            const read = (name) => { try { return fs.readFileSync(`${temp}/${name}`, 'utf8'); } catch { return ''; } };
+            const run = `${context.serverUrl}/${owner}/${repo}/actions/runs/${context.runId}`;
+            const failed = process.env.FAILED === 'failure';
+            const lead = !failed
+              ? `Some sources failed to scrape in [this run](${run}); the others were refreshed and pushed.`
+              : process.env.GUARD === 'failure'
+                ? `The daily model refresh was **not pushed** ([run](${run})): it looks like a broken scrape rather than real changes.`
+                : `The daily model refresh failed after the safety checks ([run](${run})); nothing after the failed step ran.`;
+            const log = read('scrape.log').split(String.fromCharCode(10)).filter((line) => /^(✓|✗|-) /.test(line)).slice(-40).join(String.fromCharCode(10));
+            const body = [lead, '', read('report.md'), log ? '```' + String.fromCharCode(10) + log + String.fromCharCode(10) + '```' : ''].join(String.fromCharCode(10));
+            const label = 'models-refresh';
+            try { await github.rest.issues.createLabel({ owner, repo, name: label, color: 'FBCA04', description: 'The daily model refresh needs a look' }); } catch {}
+            const open = (await github.rest.issues.listForRepo({ owner, repo, labels: label, state: 'open', per_page: 1 })).data[0];
+            if (open) await github.rest.issues.createComment({ owner, repo, issue_number: open.number, body });
+            else await github.rest.issues.create({ owner, repo, title: failed ? 'Daily model refresh not pushed' : 'Daily model scrape: a source failed', labels: [label], body });
