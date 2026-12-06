@@ -34,8 +34,10 @@ src/models/<provider>.ts    the generated catalog (committed; don't edit)
 4. `measured`: exact ids, over everything: what a live matrix measured, written between the `// <measured>` markers by `npm run models:measured`. Don't edit that block by hand.
 
 A rescrape only rewrites `scraped/`, so overrides are never lost. A model that drops out of the
-scrape drops out of the catalog, and `models:merge` lists its overrides as stale (and any rule
-that matches nothing) so you can delete them.
+scrape stays in its snapshot and the catalog, marked deprecated: `metadata.lifecycle: 'deprecated'`
+and `metadata.missingSince`, the day its source first stopped listing it. Apps and saved choices
+that name it keep working, and the mark is lifted when the source lists it again. `models:merge`
+lists rules that match nothing so you can delete them.
 
 ## When models come out (or go away)
 
@@ -78,6 +80,30 @@ Replicate isn't in `models:refresh` (its scrape generates transformers with an L
 `npm run models:measured -- <provider>` can be run on its own at any time: it reads the
 committed results, so it costs nothing.
 
+## The daily refresh
+
+`.github/workflows/daily-scrape-models.yml` runs every night at 12am Eastern on the repo's
+self-hosted runner. It scrapes the unattended set (`scrape:auto`: OpenRouter with metrics, OpenAI,
+AWS Bedrock, Anthropic, Google), then pushes the refresh to main when it is safe:
+
+- `npm run models:guard` passes: only `scraped/` and `src/models/` changed, and no source
+  suddenly stopped listing more than 15% (`MODELS_DROP_LIMIT`) and more than 3 (`MODELS_DROP_MIN`)
+  of its models, which would point to a broken scrape rather than real removals;
+- the catalog and the packages it is built on build, and the tests of the packages that read it pass.
+
+Otherwise nothing is pushed and the run opens (or comments on) an issue labelled
+`models-refresh`; a source that fails alone is reported the same way while the others are pushed.
+
+After the push it publishes the whole catalog as one signed file on the `models-data` release
+(`npm run models:feed`, `scripts/daily/feed.ts`), which fnloom.com serves to installed apps:
+
+- `models-v1.json`: `{ format: 1, generatedAt, aeyeVersion, commit, counts, models }`;
+- `models-v1.manifest.json`: its size, SHA-256, and an Ed25519 signature of `aeye-models-v1:<sha256>`.
+
+The workflow needs the repo secrets `OPENROUTER_API_KEY`, `OPENAI_API_KEY`, `ANTHROPIC_API_KEY`,
+`GEMINI_API_KEY` and `MODELS_SIGNING_KEY` (the PEM private key whose public half is
+`FEED_PUBLIC_KEY` in `scripts/daily/feed.ts`). AWS Bedrock needs none.
+
 ## Scripts
 
 | Script | What it does |
@@ -87,6 +113,9 @@ committed results, so it costs nothing.
 | `models:check` | Exit 1 when `src/models` is out of date |
 | `models:measured -- <provider>` | Write a live matrix's results into `overrides/<provider>.ts`, then merge |
 | `models:privacy` | Refresh only OpenRouter's zero-data-retention data (`privacy`, the `zdr` capability) in `scraped/openrouter.json` from `/endpoints/zdr`; run `models:merge` after |
+| `models:guard` | Whether a refresh is safe to push (see The daily refresh); `--report=<file>` writes a summary |
+| `models:feed` | Write the signed feed to `feed-out/` (`MODELS_SIGNING_KEY` or `--key=<file>`) |
+| `test` | The daily refresh's tests (deprecated marks, the guard, the feed) |
 | `scrape:<provider>` | One scraper (writes `scraped/<provider>.json`; run `models:merge` after) |
 
 `models:refresh`, `models:merge`, `models:measured` and `models:privacy` also run from the repo

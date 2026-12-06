@@ -313,7 +313,7 @@ regenerates everything offline; `npm run models:check` fails when `src/models` i
 | `npm run models:measured -- <provider>` | Write a live matrix's results into `overrides/<provider>.ts`, then merge |
 | `npm run models:privacy` | Refresh only OpenRouter's `privacy` / `zdr` in `scraped/openrouter.json` from `/endpoints/zdr` (run `models:merge` after) |
 | `npm run scrape` | Every scraper including Replicate, then merge |
-| `npm run scrape:auto` | The unattended set the weekly workflow runs |
+| `npm run scrape:auto` | The unattended set the daily workflow runs (see README.md § The daily refresh) |
 | `npm run scrape:openai` | OpenAI only (reads the Markdown versions of OpenAI's docs pages) |
 | `npm run scrape:openrouter` | OpenRouter only (API via `@aeye/openrouter`); `:full` adds metrics |
 | `npm run scrape:replicate` | Replicate models via the `replicate` npm SDK (`:models`, `:chunk`, `:test`, `:patch` variants) |
