@@ -199,7 +199,7 @@ jobs:
             const run = `${context.serverUrl}/${owner}/${repo}/actions/runs/${context.runId}`;
             const failed = process.env.FAILED === 'failure';
             const lead = !failed
-              ? `Some sources failed to scrape in [this run](${run}); the others were refreshed and pushed.`
+              ? `Some sources failed to scrape in [this run](${run}); the others were refreshed.`
               : process.env.GUARD === 'failure'
                 ? `The daily model refresh was **not pushed** ([run](${run})): it looks like a broken scrape rather than real changes.`
                 : `The daily model refresh failed after the safety checks ([run](${run})); nothing after the failed step ran.`;

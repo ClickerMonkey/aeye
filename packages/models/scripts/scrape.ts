@@ -34,6 +34,12 @@ interface ScraperOptions {
  * Run all model scrapers
  */
 export async function scrapeAllModels(options: ScraperOptions = {}): Promise<string[]> {
+  // A key pasted with a byte-order mark or a trailing newline (as PowerShell can write one) is refused by fetch
+  // ("Cannot convert argument to a ByteString"): read keys without them
+  for (const name of ['OPENROUTER_API_KEY', 'OPENAI_API_KEY', 'ANTHROPIC_API_KEY', 'GEMINI_API_KEY', 'GOOGLE_API_KEY']) {
+    const value = process.env[name];
+    if (value !== undefined) process.env[name] = value.replace(/^\uFEFF/, '').trim();
+  }
   const outputDir = options.outputDir || path.join(__dirname, '../data');
   const cacheDir = options.cacheDir || path.join(__dirname, '../cache');
   const sources = options.sources || SOURCES;
