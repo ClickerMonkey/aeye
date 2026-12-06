@@ -39,9 +39,11 @@ concurrency:
   group: daily-scrape-models
   cancel-in-progress: false
 
+# Windows PowerShell: the runner's `bash` is WSL's, which isn't set up there. Each
+# native command's exit code is checked (PowerShell doesn't stop on one by itself).
 defaults:
   run:
-    shell: bash
+    shell: powershell
 
 jobs:
   scrape-models:
@@ -52,13 +54,13 @@ jobs:
       - name: Midnight Eastern?
         id: gate
         run: |
-          hour=$(node -e "console.log(new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',hour:'2-digit',hourCycle:'h23'}).format(new Date()))")
-          if [ "${{ github.event_name }}" = "schedule" ] && [ "$hour" != "00" ]; then
-            echo "It is ${hour}h in New York; the other schedule runs this one."
-            echo "run=false" >> "$GITHUB_OUTPUT"
-          else
-            echo "run=true" >> "$GITHUB_OUTPUT"
-          fi
+          $hour = node -e "console.log(new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',hour:'2-digit',hourCycle:'h23'}).format(new Date()))"
+          if ('${{ github.event_name }}' -eq 'schedule' -and $hour -ne '00') {
+            Write-Output "It is $($hour)h in New York; the other schedule runs this one."
+            'run=false' | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
+          } else {
+            'run=true' | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
+          }
 
       - name: Checkout repository
         if: steps.gate.outputs.run == 'true'
@@ -73,7 +75,9 @@ jobs:
 
       - name: Install dependencies
         if: steps.gate.outputs.run == 'true'
-        run: npm ci --no-audit --no-fund
+        run: |
+          npm ci --no-audit --no-fund
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
       # The scrapers run from source (tsx resolves @aeye/* through the tsconfig
       # paths), so no package build is needed. A source that fails leaves its
@@ -83,7 +87,13 @@ jobs:
         if: steps.gate.outputs.run == 'true'
         continue-on-error: true
         working-directory: packages/models
-        run: npm run scrape:auto 2>&1 | tee "$RUNNER_TEMP/scrape.log"; exit "${PIPESTATUS[0]}"
+        run: |
+          $ErrorActionPreference = 'Continue'
+          npm run scrape:auto 2>&1 | ForEach-Object { "$_" } | Tee-Object -Variable lines
+          $code = $LASTEXITCODE
+          # UTF-8 for the issue step (Tee-Object would write UTF-16)
+          [IO.File]::WriteAllLines("$env:RUNNER_TEMP/scrape.log", [string[]]$lines)
+          exit $code
         env:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
@@ -94,23 +104,27 @@ jobs:
         id: guard
         if: steps.gate.outputs.run == 'true'
         working-directory: packages/models
-        run: npm run models:guard -- "--report=$RUNNER_TEMP/report.md"
+        run: |
+          npm run models:guard -- "--report=$env:RUNNER_TEMP/report.md"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
       # The catalog and every package it is built on, in dependency order
       - name: Build
         if: steps.gate.outputs.run == 'true'
         run: |
-          for p in schema core ai openai openrouter anthropic replicate aws google models; do
+          foreach ($p in 'schema', 'core', 'ai', 'openai', 'openrouter', 'anthropic', 'replicate', 'aws', 'google', 'models') {
             npm run build -w "@aeye/$p"
-          done
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
 
       - name: Test the packages that read the catalog
         if: steps.gate.outputs.run == 'true'
         run: |
-          for p in models ai openai anthropic google openrouter aws; do
-            echo "=== @aeye/$p"
+          foreach ($p in 'models', 'ai', 'openai', 'anthropic', 'google', 'openrouter', 'aws') {
+            Write-Output "=== @aeye/$p"
             npm run test -w "@aeye/$p"
-          done
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
 
       - name: Push the refresh to main
         if: steps.gate.outputs.run == 'true' && (github.event_name == 'schedule' || inputs.push)
@@ -118,23 +132,27 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add packages/models/scraped packages/models/src/models
-          if git diff --cached --quiet; then
-            echo "Nothing changed."
-            exit 0
-          fi
-          day=$(date -u +%F)
-          { echo "chore(models): daily refresh $day"; echo; cat "$RUNNER_TEMP/report.md"; } > "$RUNNER_TEMP/message.txt"
-          git commit -q -F "$RUNNER_TEMP/message.txt"
+          git diff --cached --quiet
+          if ($LASTEXITCODE -eq 0) { Write-Output 'Nothing changed.'; exit 0 }
+          $day = (Get-Date).ToUniversalTime().ToString('yyyy-MM-dd')
+          $message = "$env:RUNNER_TEMP/message.txt"
+          [IO.File]::WriteAllText($message, "chore(models): daily refresh $day`n`n" + [IO.File]::ReadAllText("$env:RUNNER_TEMP/report.md"))
+          git commit -q -F $message
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           # main may have moved during the run: put the refresh on top (data files only, so it rarely conflicts)
           git pull --rebase -q origin main
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           git push origin HEAD:main
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
       - name: Sign the feed
         if: steps.gate.outputs.run == 'true' && (github.event_name == 'schedule' || inputs.push)
         working-directory: packages/models
         env:
           MODELS_SIGNING_KEY: ${{ secrets.MODELS_SIGNING_KEY }}
-        run: npm run models:feed
+        run: |
+          npm run models:feed
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
       # The data first, then the manifest that vouches for it: a reader between the two sees a mismatch and keeps its
       # last good copy. Through the REST API (github-script), so the runner needs no GitHub CLI.
