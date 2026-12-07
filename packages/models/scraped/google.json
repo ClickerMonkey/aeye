@@ -352,25 +352,7 @@
    "reason",
    "serviceTier"
   ],
-  "pricing": {
-   "text": {
-    "input": 0.3,
-    "output": 2.5,
-    "cached": 0.03
-   },
-   "image": {
-    "input": 0.3
-   },
-   "audio": {
-    "input": 1
-   },
-   "reasoning": {
-    "output": 2.5
-   },
-   "tools": {
-    "web_search": 0.035
-   }
-  },
+  "pricing": {},
   "providerOptions": {
    "google": {
     "kind": "chat",
@@ -399,19 +381,6 @@
    "fileSearch": true,
    "googleMaps": true,
    "batch": true,
-   "cacheStoragePerHour": 1,
-   "batchPricing": {
-    "input": 0.15,
-    "output": 1.25
-   },
-   "flexPricing": {
-    "input": 0.15,
-    "output": 1.25
-   },
-   "priorityPricing": {
-    "input": 0.54,
-    "output": 4.5
-   },
    "docs": "https://aistudio.google.com/docs/models/gemini-2.5-flash"
   },
   "retiresAt": "2026-12-01"
@@ -666,25 +635,7 @@
    "reason",
    "serviceTier"
   ],
-  "pricing": {
-   "text": {
-    "input": 1.25,
-    "output": 10,
-    "cached": 0.125
-   },
-   "image": {
-    "input": 1.25
-   },
-   "audio": {
-    "input": 1.25
-   },
-   "reasoning": {
-    "output": 10
-   },
-   "tools": {
-    "web_search": 0.035
-   }
-  },
+  "pricing": {},
   "providerOptions": {
    "google": {
     "kind": "chat",
@@ -713,25 +664,6 @@
    "fileSearch": true,
    "googleMaps": true,
    "batch": true,
-   "cacheStoragePerHour": 4.5,
-   "longContextPricing": {
-    "above": 200000,
-    "input": 2.5,
-    "output": 15,
-    "cached": 0.25
-   },
-   "batchPricing": {
-    "input": 0.625,
-    "output": 5
-   },
-   "flexPricing": {
-    "input": 0.625,
-    "output": 5
-   },
-   "priorityPricing": {
-    "input": 2.25,
-    "output": 18
-   },
    "docs": "https://aistudio.google.com/docs/models/gemini-2.5-pro"
   },
   "retiresAt": "2026-12-01"
@@ -2341,18 +2273,18 @@
   ],
   "pricing": {
    "text": {
-    "input": 2,
-    "output": 10,
-    "cached": 0.1
+    "input": 4,
+    "output": 20,
+    "cached": 0.2
    },
    "image": {
-    "input": 2
+    "input": 4
    },
    "audio": {
-    "input": 2
+    "input": 4
    },
    "reasoning": {
-    "output": 10
+    "output": 20
    },
    "tools": {
     "web_search": 0.014
@@ -2389,26 +2321,21 @@
    "googleMaps": true,
    "computerUse": true,
    "batch": true,
-   "scheduledPricing": {
-    "from": "2026-12-01",
-    "input": 4,
-    "output": 20
-   },
    "batchPricing": {
-    "input": 1,
-    "output": 5
+    "input": 2,
+    "output": 10
    },
    "flexPricing": {
-    "input": 1,
-    "output": 5
+    "input": 2,
+    "output": 10
    },
    "priorityPricing": {
-    "input": 3.6,
-    "output": 18
+    "input": 7.2,
+    "output": 36
    },
    "contributorPricing": {
-    "input": 1,
-    "output": 5
+    "input": 2,
+    "output": 10
    },
    "docs": "https://aistudio.google.com/docs/models/gemini-4-argon"
   },
@@ -2416,7 +2343,8 @@
    "low",
    "medium",
    "high"
-  ]
+  ],
+  "retiresAt": "2026-12-15"
  },
  {
   "id": "gemini-4-carbon",
@@ -2452,18 +2380,18 @@
   ],
   "pricing": {
    "text": {
-    "input": 2,
-    "output": 10,
-    "cached": 0.1
+    "input": 4,
+    "output": 20,
+    "cached": 0.2
    },
    "image": {
-    "input": 2
+    "input": 4
    },
    "audio": {
-    "input": 2
+    "input": 4
    },
    "reasoning": {
-    "output": 10
+    "output": 20
    },
    "tools": {
     "web_search": 0.014
@@ -2500,22 +2428,17 @@
    "googleMaps": true,
    "computerUse": true,
    "batch": true,
-   "scheduledPricing": {
-    "from": "2026-12-01",
-    "input": 4,
-    "output": 20
-   },
    "batchPricing": {
-    "input": 1,
-    "output": 5
+    "input": 2,
+    "output": 10
    },
    "flexPricing": {
-    "input": 1,
-    "output": 5
+    "input": 2,
+    "output": 10
    },
    "priorityPricing": {
-    "input": 3.6,
-    "output": 18
+    "input": 7.2,
+    "output": 36
    },
    "docs": "https://aistudio.google.com/docs/models/gemini-4-carbon"
   },
@@ -2822,7 +2745,6 @@
    "defaults": {},
    "docs": "https://aistudio.google.com/docs/models/gemini-embedding-001"
   },
-  "retiresAt": "2028-05-14",
   "embedding": {
    "dimensions": 3072,
    "dimensionRange": {
@@ -2834,7 +2756,8 @@
      3072
     ]
    }
-  }
+  },
+  "retiresAt": "2028-05-14"
  },
  {
   "id": "gemini-embedding-2",
@@ -2945,7 +2868,6 @@
    "defaults": {},
    "docs": "https://aistudio.google.com/docs/models/gemini-embedding-2-preview"
   },
-  "retiresAt": "2026-11-06",
   "embedding": {
    "dimensions": 3072,
    "dimensionRange": {
@@ -2957,7 +2879,8 @@
      3072
     ]
    }
-  }
+  },
+  "retiresAt": "2026-11-06"
  },
  {
   "id": "gemini-flash-latest",

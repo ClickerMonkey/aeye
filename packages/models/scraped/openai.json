@@ -73,7 +73,10 @@
    }
   },
   "retiresAt": "2026-12-01",
-  "metadata": {},
+  "metadata": {
+   "lifecycle": "deprecated",
+   "missingSince": "2026-12-07"
+  },
   "providerOptions": {
    "openai": {
     "responsesOnly": false
@@ -2112,9 +2115,10 @@
   "maxOutputTokens": 128000,
   "pricing": {
    "text": {
-    "input": 4,
-    "output": 20,
-    "cached": 0.4
+    "input": 5,
+    "output": 30,
+    "cached": 0.5,
+    "cacheWrite": 6.25
    }
   },
   "reasoningEfforts": [
@@ -2741,7 +2745,10 @@
    }
   },
   "retiresAt": "2026-12-01",
-  "metadata": {},
+  "metadata": {
+   "lifecycle": "deprecated",
+   "missingSince": "2026-12-07"
+  },
   "providerOptions": {
    "openai": {
     "responsesOnly": false
@@ -2775,7 +2782,10 @@
    }
   },
   "retiresAt": "2026-12-01",
-  "metadata": {},
+  "metadata": {
+   "lifecycle": "deprecated",
+   "missingSince": "2026-12-07"
+  },
   "providerOptions": {
    "openai": {
     "responsesOnly": false
@@ -3031,6 +3041,7 @@
   "tier": "flagship",
   "contextWindow": 0,
   "pricing": {},
+  "retiresAt": "2027-06-01",
   "metadata": {
    "knowledgeCutoff": "Jul 31, 2025"
   },
@@ -3160,6 +3171,7 @@
     "input": 5
    }
   },
+  "retiresAt": "2027-06-01",
   "metadata": {
    "knowledgeCutoff": "Sep 30, 2024"
   },

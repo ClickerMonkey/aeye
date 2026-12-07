@@ -597,14 +597,10 @@ export const anthropicModels: ModelInfo[] = [{
       thinkingOff: "disabled",
       forcedToolChoice: true,
       midConversationSystem: true,
-      fastMode: "beta",
       pricing: {
-        cacheWrite1h: 10,
-        fast: {
-          input: 10,
-          output: 50
-        }
-      }
+        cacheWrite1h: 10
+      },
+      fastMode: "beta"
     }
   },
   privacy: {
@@ -821,7 +817,8 @@ export const anthropicModels: ModelInfo[] = [{
     batch: true,
     citations: true,
     webSearch: true,
-    codeExecution: true
+    codeExecution: true,
+    missingSince: "2026-12-07"
   }
 }, {
   id: 'claude-sonnet-4-6',

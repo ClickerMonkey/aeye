@@ -435,8 +435,8 @@ export const awsModels: ModelInfo[] = [{
   capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision', 'reasoning', 'toolsStrict']),
   pricing: {
     text: {
-      input: 10,
       output: 50,
+      input: 10,
       cached: 0.25,
       cacheWrite: 12.5
     }
@@ -477,8 +477,8 @@ export const awsModels: ModelInfo[] = [{
     text: {
       cacheWrite: 10,
       cached: 0.2,
-      input: 8,
-      output: 40
+      output: 40,
+      input: 8
     }
   },
   schema: {
@@ -515,10 +515,10 @@ export const awsModels: ModelInfo[] = [{
   capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision', 'reasoning', 'zdr', 'toolsStrict']),
   pricing: {
     text: {
-      cacheWrite: 1.25,
       input: 1,
       cached: 0.1,
-      output: 5
+      output: 5,
+      cacheWrite: 1.25
     }
   },
   schema: {
@@ -558,8 +558,8 @@ export const awsModels: ModelInfo[] = [{
     text: {
       cacheWrite: 0.125,
       cached: 0.01,
-      output: 0.5,
-      input: 0.1
+      input: 0.1,
+      output: 0.5
     }
   },
   schema: {
@@ -597,9 +597,9 @@ export const awsModels: ModelInfo[] = [{
   capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision', 'reasoning', 'toolsStrict']),
   pricing: {
     text: {
-      input: 10,
       cached: 0.25,
       output: 50,
+      input: 10,
       cacheWrite: 12.5
     }
   },
@@ -677,9 +677,9 @@ export const awsModels: ModelInfo[] = [{
   capabilities: new Set(['chat', 'tools', 'streaming', 'vision', 'reasoning', 'zdr']),
   pricing: {
     text: {
-      input: 15,
       cached: 1.5,
       output: 75,
+      input: 15,
       cacheWrite: 18.75
     }
   },
@@ -715,9 +715,9 @@ export const awsModels: ModelInfo[] = [{
   pricing: {
     text: {
       output: 25,
-      input: 5,
       cached: 0.5,
-      cacheWrite: 6.25
+      cacheWrite: 6.25,
+      input: 5
     }
   },
   retiresAt: '2027-05-23',
@@ -793,10 +793,10 @@ export const awsModels: ModelInfo[] = [{
   capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision', 'reasoning', 'zdr', 'toolsStrict']),
   pricing: {
     text: {
-      cacheWrite: 6.25,
       cached: 0.5,
-      output: 25,
-      input: 5
+      input: 5,
+      cacheWrite: 6.25,
+      output: 25
     }
   },
   schema: {
@@ -913,9 +913,9 @@ export const awsModels: ModelInfo[] = [{
   capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision', 'reasoning', 'zdr', 'toolsStrict']),
   pricing: {
     text: {
+      output: 20,
       input: 4,
       cached: 0.2,
-      output: 20,
       cacheWrite: 5
     }
   },
@@ -995,10 +995,10 @@ export const awsModels: ModelInfo[] = [{
   capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision', 'reasoning', 'zdr', 'toolsStrict']),
   pricing: {
     text: {
-      cached: 0.3,
-      input: 3,
       cacheWrite: 3.75,
-      output: 15
+      output: 15,
+      cached: 0.3,
+      input: 3
     }
   },
   retiresAt: '2027-04-08',
@@ -1037,9 +1037,9 @@ export const awsModels: ModelInfo[] = [{
   pricing: {
     text: {
       cacheWrite: 3.75,
+      output: 15,
       input: 3,
-      cached: 0.3,
-      output: 15
+      cached: 0.3
     }
   },
   reasoningEfforts: ["low","medium","high","max"],
@@ -1078,8 +1078,8 @@ export const awsModels: ModelInfo[] = [{
   pricing: {
     text: {
       cacheWrite: 2.5,
-      output: 10,
       input: 2,
+      output: 10,
       cached: 0.2
     }
   },
@@ -1117,9 +1117,9 @@ export const awsModels: ModelInfo[] = [{
   capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision', 'reasoning', 'zdr', 'toolsStrict']),
   pricing: {
     text: {
-      input: 2,
       cacheWrite: 2.5,
       cached: 0.1,
+      input: 2,
       output: 10
     }
   },
@@ -2528,6 +2528,40 @@ export const awsModels: ModelInfo[] = [{
     ]
   }
 }, {
+  id: 'openai.gpt-6-cyber',
+  provider: 'aws',
+  name: 'Daybreak Red: GPT-6 Cyber',
+  contextWindow: 1050000,
+  maxOutputTokens: 128000,
+  tier: 'efficient',
+  capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision', 'zdr']),
+  pricing: {
+    text: {
+      input: 20,
+      cached: 2,
+      cacheWrite: 25,
+      output: 100
+    }
+  },
+  providerOptions: {
+    aws: {
+      reasoning: "effort"
+    }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
+  },
+  metadata: {
+    providerName: "OpenAI",
+    knowledgeCutoff: "April 30, 2026",
+    inRegion: false,
+    inferenceIds: [
+      "us.openai.gpt-6-cyber",
+      "global.openai.gpt-6-cyber"
+    ]
+  }
+}, {
   id: 'openai.gpt-6-luna',
   provider: 'aws',
   name: 'GPT-6 Luna',
@@ -2757,6 +2791,74 @@ export const awsModels: ModelInfo[] = [{
     inferenceIds: [
       "us.openai.gpt-daybreak-blue-5.6-sol",
       "global.openai.gpt-daybreak-blue-5.6-sol"
+    ]
+  }
+}, {
+  id: 'openai.gpt-daybreak-blue-6-luna',
+  provider: 'aws',
+  name: 'Daybreak Blue: GPT-6 Luna',
+  contextWindow: 1050000,
+  maxOutputTokens: 128000,
+  tier: 'efficient',
+  capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision', 'zdr']),
+  pricing: {
+    text: {
+      cached: 0.01,
+      cacheWrite: 0.125,
+      input: 0.1,
+      output: 0.5
+    }
+  },
+  providerOptions: {
+    aws: {
+      reasoning: "effort"
+    }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
+  },
+  metadata: {
+    providerName: "OpenAI",
+    knowledgeCutoff: "May 18, 2026",
+    inRegion: false,
+    inferenceIds: [
+      "us.openai.gpt-daybreak-blue-6-luna",
+      "global.openai.gpt-daybreak-blue-6-luna"
+    ]
+  }
+}, {
+  id: 'openai.gpt-daybreak-blue-6-sol',
+  provider: 'aws',
+  name: 'Daybreak Blue: GPT-6 Sol',
+  contextWindow: 1050000,
+  maxOutputTokens: 128000,
+  tier: 'efficient',
+  capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision', 'zdr']),
+  pricing: {
+    text: {
+      output: 10,
+      cacheWrite: 2.5,
+      input: 2,
+      cached: 0.2
+    }
+  },
+  providerOptions: {
+    aws: {
+      reasoning: "effort"
+    }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
+  },
+  metadata: {
+    providerName: "OpenAI",
+    knowledgeCutoff: "April 20, 2026",
+    inRegion: false,
+    inferenceIds: [
+      "us.openai.gpt-daybreak-blue-6-sol",
+      "global.openai.gpt-daybreak-blue-6-sol"
     ]
   }
 }, {
@@ -3428,8 +3530,8 @@ export const awsModels: ModelInfo[] = [{
   capabilities: new Set(['chat', 'tools', 'streaming', 'zdr']),
   pricing: {
     text: {
-      output: 6,
-      input: 0.6
+      input: 0.6,
+      output: 6
     }
   },
   retiresAt: '2027-03-21',
@@ -3583,6 +3685,33 @@ export const awsModels: ModelInfo[] = [{
     inferenceIds: [
       "us.zai.glm-5.3",
       "global.zai.glm-5.3"
+    ]
+  }
+}, {
+  id: 'zai.glm-5.4',
+  provider: 'aws',
+  name: 'GLM 5.4',
+  contextWindow: 1000000,
+  maxOutputTokens: 128000,
+  tier: 'efficient',
+  capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'reasoning', 'zdr']),
+  pricing: {
+    text: {
+      input: 1.4,
+      output: 4.4
+    }
+  },
+  reasoningEfforts: ["low","high"],
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
+  },
+  metadata: {
+    providerName: "Z.AI",
+    inRegion: false,
+    inferenceIds: [
+      "us.zai.glm-5.4",
+      "global.zai.glm-5.4"
     ]
   }
 }];

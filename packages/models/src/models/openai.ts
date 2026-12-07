@@ -102,7 +102,10 @@ export const openaiModels: ModelInfo[] = [{
     zdrBy: "account",
     reason: "OpenAI lists only gpt-image-2, gpt-image-1.5 and gpt-image-1-mini as image models eligible for zero data retention"
   },
-  metadata: {}
+  metadata: {
+    lifecycle: "deprecated",
+    missingSince: "2026-12-07"
+  }
 }, {
   id: 'gpt-4.1',
   provider: 'openai',
@@ -2109,9 +2112,10 @@ export const openaiModels: ModelInfo[] = [{
   supportedParameters: new Set(['maxTokens', 'serviceTier', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason', 'verbosity', 'temperature', 'topP', 'frequencyPenalty', 'presencePenalty', 'logProbabilities', 'seed']),
   pricing: {
     text: {
-      input: 4,
-      output: 20,
-      cached: 0.4
+      input: 5,
+      output: 30,
+      cached: 0.5,
+      cacheWrite: 6.25
     }
   },
   reasoningEfforts: ["none","low","medium","high","xhigh","max"],
@@ -2963,7 +2967,10 @@ export const openaiModels: ModelInfo[] = [{
     zdr: true,
     zdrBy: "account"
   },
-  metadata: {}
+  metadata: {
+    lifecycle: "deprecated",
+    missingSince: "2026-12-07"
+  }
 }, {
   id: 'gpt-image-1.5',
   provider: 'openai',
@@ -2999,7 +3006,10 @@ export const openaiModels: ModelInfo[] = [{
     zdr: true,
     zdrBy: "account"
   },
-  metadata: {}
+  metadata: {
+    lifecycle: "deprecated",
+    missingSince: "2026-12-07"
+  }
 }, {
   id: 'gpt-image-2',
   provider: 'openai',
@@ -3261,6 +3271,7 @@ export const openaiModels: ModelInfo[] = [{
   tier: 'flagship',
   capabilities: new Set(['zdr']),
   pricing: {},
+  retiresAt: '2027-06-01',
   schema: {
     base: "openai"
   },
@@ -3421,6 +3432,7 @@ export const openaiModels: ModelInfo[] = [{
       input: 5
     }
   },
+  retiresAt: '2027-06-01',
   schema: {
     base: "openai"
   },
