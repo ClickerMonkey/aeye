@@ -6,7 +6,7 @@
  * interchangeably (e.g., using OpenAI models through OpenRouter).
  */
 
-import type { ModelCapability, ModelTier } from './types.js';
+import type { ModelCapability, ModelInfo, ModelTier } from './types.js';
 
 /**
  * Model metadata for capability detection
@@ -16,6 +16,22 @@ export interface ModelMetadata {
   name: string;
   modality?: string;
   capabilities?: string[];
+}
+
+/** `metadata.lifecycle` values that mark a model deprecated. */
+const DEPRECATED_LIFECYCLES = new Set(['deprecated', 'retired']);
+
+/**
+ * Whether a model is deprecated: its `metadata.lifecycle` is `'deprecated'`
+ * (or `'retired'`), as Anthropic's Models API reports and as the daily model
+ * scrape marks a model its source stopped listing, or it carries the
+ * scrape's `metadata.missingSince`. Automatic selection skips deprecated
+ * models while any other model qualifies; a model named by id still works.
+ */
+export function isDeprecated(model: Pick<ModelInfo, 'metadata'>): boolean {
+  const lifecycle = model.metadata?.lifecycle;
+  return (typeof lifecycle === 'string' && DEPRECATED_LIFECYCLES.has(lifecycle.toLowerCase()))
+    || typeof model.metadata?.missingSince === 'string';
 }
 
 /**

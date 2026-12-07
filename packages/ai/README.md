@@ -428,6 +428,8 @@ for (const result of done.results ?? []) {
 
 **Batch-only models.** A model with `batchOnly: true` (OpenRouter's `:batch` variants in `@aeye/models`) runs only in batches; `batchOf` names the model it batches. Selection never picks one, `ai.models.list()` leaves them out (`list(providedOnly, true)` includes them), and any live call (chat, image, speech, transcribe, embed, rerank, decide), whether it names one or an `onModelSelected` hook swaps one in, is refused with `BatchOnlyError` before anything is sent. `batch.submit` may name one: the batch goes to the provider as `batchOf`, the id its batch endpoint takes. A batch is priced at the prices of the model's batch variant when the catalog lists one, and at half the regular price otherwise.
 
+**Deprecated models.** A model whose `metadata.lifecycle` is `'deprecated'` (or `'retired'`), as Anthropic's Models API reports and as the daily model scrape marks a model its source stopped listing (with `metadata.missingSince`), is deprecated: `isDeprecated(model)` says so. Automatic selection (`ai.models.select`/`search`, and every call that names no model) skips deprecated models while any other model meets the request. When only deprecated models do, it uses them rather than fail: the result has `deprecated: true` (also on the `SelectedModel` an `onModelSelected` hook receives) and a warning is logged once per model. A call that names a deprecated model still runs on it.
+
 ### Models API
 
 ```typescript

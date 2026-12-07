@@ -7,7 +7,7 @@
 
 import { getModel, LENIENT, rulesFamily, rulesFor, sideProfiles, type Profile, type ProfileFamily } from '@aeye/core';
 import { applyModelOverride, mergeData } from './common.js';
-import { detectTier } from './modelDetection.js';
+import { detectTier, isDeprecated } from './modelDetection.js';
 import type {
   AIBaseMetadata,
   ModelCapability,
@@ -574,21 +574,64 @@ export class ModelRegistry<
   /**
    * Search and score models based on criteria. Never returns a model that
    * runs only in batches (`ModelInfo.batchOnly`).
+   *
+   * Deprecated models (`isDeprecated`) are left out while any other model
+   * qualifies. When only deprecated models qualify, they are returned
+   * rather than nothing, each flagged `deprecated: true`, and a warning is
+   * logged once per model.
    */
   searchModels(metadata: AIBaseMetadata<TProviders>): ScoredModel<TProviderKey>[] {
     // Filter list by models we have providers for
     const providedModels = this.providedModels();
 
-    // Step 1: Filter to applicable models
-    const applicableModels: Array<{ model: ModelInfo<TProviderKey>; applicability: ModelApplicability }> = [];
-    
+    // Step 1: Filter to applicable models, current and deprecated apart
+    const current: Array<{ model: ModelInfo<TProviderKey>; applicability: ModelApplicability }> = [];
+    const deprecated: Array<{ model: ModelInfo<TProviderKey>; applicability: ModelApplicability }> = [];
+
     for (const model of providedModels) {
       const applicability = this.isModelApplicable(model, metadata);
       if (applicability) {
-        applicableModels.push({ model, applicability });
+        (isDeprecated(model) ? deprecated : current).push({ model, applicability });
       }
     }
 
+    const scored = this.scoreApplicable(current, metadata);
+    if (scored.length > 0 || deprecated.length === 0) {
+      return scored;
+    }
+
+    // Only deprecated models qualify: use them rather than fail, flagged
+    const fallback = this.scoreApplicable(deprecated, metadata);
+    for (const result of fallback) {
+      result.deprecated = true;
+    }
+    if (fallback.length > 0) {
+      this.warnDeprecatedFallback(fallback[0].model);
+    }
+    return fallback;
+  }
+
+  // Models already warned about being picked although deprecated
+  private deprecatedWarned = new Set<string>();
+
+  /** Warn, once per model, that automatic selection fell back to a deprecated model. */
+  private warnDeprecatedFallback(model: ModelInfo<TProviderKey>): void {
+    const key = `${model.provider}/${model.id}`;
+    if (this.deprecatedWarned.has(key)) {
+      return;
+    }
+    this.deprecatedWarned.add(key);
+    console.warn(`@aeye/ai: no current model meets the request, so the deprecated ${key} was selected`);
+  }
+
+  /**
+   * Score applicable models against each other and the criteria, best first;
+   * models scoring 0 are left out.
+   */
+  private scoreApplicable(
+    applicableModels: Array<{ model: ModelInfo<TProviderKey>; applicability: ModelApplicability }>,
+    metadata: AIBaseMetadata<TProviders>
+  ): ScoredModel<TProviderKey>[] {
     // If no applicable models, return empty
     if (applicableModels.length === 0) {
       return [];
@@ -717,6 +760,7 @@ export class ModelRegistry<
       provider,
       providerConfig: provider.config,
       score: best.score,
+      ...(best.deprecated ? { deprecated: true } : {}),
     };
   }
 

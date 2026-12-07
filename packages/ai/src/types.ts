@@ -519,6 +519,8 @@ export interface ScoredModel<TProvider extends string = string> {
   matchedOptional: ModelCapability[];
   // Required capabilities that were missing
   missingRequired: ModelCapability[];
+  // Set when the model is deprecated (`isDeprecated`) and listed only because no current model qualified
+  deprecated?: boolean;
 }
 
 /**
@@ -540,6 +542,8 @@ export interface SelectedModel<
   providerConfig?: TProviders[TProviderName]['config'];
   // Selection score
   score: number;
+  // Set when automatic selection fell back to a deprecated model (`isDeprecated`) because no current model qualified
+  deprecated?: boolean;
 }
 
 export type SelectedModelFor<T extends AIBaseTypes> = SelectedModel<AIProviders<T>, AIProviderNames<T>>;
