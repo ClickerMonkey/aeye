@@ -1,6 +1,6 @@
 {
   "name": "@aeye/models",
-  "version": "0.14.0",
+  "version": "0.14.1",
   "description": "Static model information scraped from OpenAI, OpenRouter, Replicate, AWS Bedrock, Anthropic, and Google Gemini",
   "type": "module",
   "main": "dist/src/index.js",
@@ -61,12 +61,12 @@
     "directory": "packages/models"
   },
   "dependencies": {
-    "@aeye/ai": "0.14.0",
-    "@aeye/aws": "0.14.0",
-    "@aeye/core": "0.14.0",
-    "@aeye/google": "0.14.0",
-    "@aeye/openrouter": "0.14.0",
-    "@aeye/replicate": "0.14.0"
+    "@aeye/ai": "0.14.1",
+    "@aeye/aws": "0.14.1",
+    "@aeye/core": "0.14.1",
+    "@aeye/google": "0.14.1",
+    "@aeye/openrouter": "0.14.1",
+    "@aeye/replicate": "0.14.1"
   },
   "devDependencies": {
     "@types/node": "^20.12.7",
