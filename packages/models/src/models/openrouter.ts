@@ -1019,8 +1019,8 @@ export const openrouterModels: ModelInfo[] = [{
     reason: "no endpoint OpenRouter lists as zero data retention serves aion-labs/aion-2.0"
   },
   metrics: {
-    timeToFirstToken: 705,
-    tokensPerSecond: 55
+    timeToFirstToken: 948,
+    tokensPerSecond: 52
   },
   metadata: {
     description: "Aion-2.0 is a variant of DeepSeek V3.2 optimized for immersive roleplaying and storytelling. It is particularly strong at introducing tension, crises, and conflict into stories, making narratives feel more engaging....",
@@ -1051,8 +1051,8 @@ export const openrouterModels: ModelInfo[] = [{
     reason: "no endpoint OpenRouter lists as zero data retention serves aion-labs/aion-3.0"
   },
   metrics: {
-    timeToFirstToken: 1211,
-    tokensPerSecond: 43.5
+    timeToFirstToken: 1251,
+    tokensPerSecond: 43
   },
   metadata: {
     description: "Aion-3.0 is a multi-model roleplaying and storytelling system from AionLabs, built on the GLM family of models. It uses a collaborative generation process in which multiple specialized models each contribute...",
@@ -1083,14 +1083,15 @@ export const openrouterModels: ModelInfo[] = [{
     reason: "no endpoint OpenRouter lists as zero data retention serves aion-labs/aion-3.0-mini"
   },
   metrics: {
-    timeToFirstToken: 810.5,
-    tokensPerSecond: 59
+    timeToFirstToken: 647,
+    tokensPerSecond: 55
   },
   metadata: {
     description: "Aion-3.0 Mini is a multi-model roleplaying and storytelling system from AionLabs, built on the DeepSeek family of models. It uses a collaborative generation process in which multiple specialized models each...",
     defaultParameters: {},
     canonicalSlug: "aion-labs/aion-3.0-mini-20260707",
-    created: 1783443096
+    created: 1783443096,
+    uptime: 100
   }
 }, {
   id: 'aion-labs/aion-3.5',
@@ -1115,8 +1116,8 @@ export const openrouterModels: ModelInfo[] = [{
     reason: "no endpoint OpenRouter lists as zero data retention serves aion-labs/aion-3.5"
   },
   metrics: {
-    timeToFirstToken: 1691.5,
-    tokensPerSecond: 50
+    timeToFirstToken: 1785,
+    tokensPerSecond: 51
   },
   metadata: {
     description: "Aion 3.5 is a multi-model roleplaying and storytelling system from AionLabs, built on the GLM family of models. It uses a collaborative generation process in which multiple specialized models each...",
@@ -1148,8 +1149,8 @@ export const openrouterModels: ModelInfo[] = [{
     reason: "no endpoint OpenRouter lists as zero data retention serves aion-labs/aion-3.5-mini"
   },
   metrics: {
-    timeToFirstToken: 1697,
-    tokensPerSecond: 55
+    timeToFirstToken: 1726,
+    tokensPerSecond: 55.5
   },
   metadata: {
     description: "Aion 3.5 Mini is a multi-model roleplaying and storytelling system from AionLabs, built on the GLM family of models. It is the smaller, lower-cost sibling of Aion 3.5 and uses...",
@@ -1179,8 +1180,8 @@ export const openrouterModels: ModelInfo[] = [{
     reason: "no endpoint OpenRouter lists as zero data retention serves aion-labs/aion-rp-llama-3.1-8b"
   },
   metrics: {
-    timeToFirstToken: 1165,
-    tokensPerSecond: 30
+    timeToFirstToken: 1179.5,
+    tokensPerSecond: 24
   },
   metadata: {
     description: "Aion-RP-Llama-3.1-8B ranks the highest in the character evaluation portion of the RPBench-Auto benchmark, a roleplaying-specific variant of Arena-Hard-Auto, where LLMs evaluate each other’s responses. It is a fine-tuned base model...",
@@ -1231,7 +1232,7 @@ export const openrouterModels: ModelInfo[] = [{
     reason: "no endpoint OpenRouter lists as zero data retention serves alibaba/happyhorse-1.1"
   },
   metrics: {
-    timeToFirstToken: 107512,
+    timeToFirstToken: 95140,
     tokensPerSecond: 0
   },
   metadata: {
@@ -1258,7 +1259,7 @@ export const openrouterModels: ModelInfo[] = [{
     reason: "no endpoint OpenRouter lists as zero data retention serves alibaba/wan-3.0"
   },
   metrics: {
-    timeToFirstToken: 141649,
+    timeToFirstToken: 102642,
     tokensPerSecond: 0
   },
   metadata: {
@@ -1266,7 +1267,7 @@ export const openrouterModels: ModelInfo[] = [{
     defaultParameters: {},
     canonicalSlug: "alibaba/wan-3.0-20260824",
     created: 1787603856,
-    uptime: 66.66666666666666
+    uptime: 100
   }
 }, {
   id: 'alibaba/wan-3.0-prime',
@@ -1286,7 +1287,7 @@ export const openrouterModels: ModelInfo[] = [{
     reason: "no endpoint OpenRouter lists as zero data retention serves alibaba/wan-3.0-prime"
   },
   metrics: {
-    timeToFirstToken: 84679,
+    timeToFirstToken: 206357,
     tokensPerSecond: 0
   },
   metadata: {
@@ -1332,8 +1333,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 531,
-    tokensPerSecond: 150
+    timeToFirstToken: 489,
+    tokensPerSecond: 137
   },
   metadata: {
     description: "Amazon Ergo is an open-weight agentic reasoning model built for enterprise agent and software development work. It is a mixture-of-experts transformer with 1.1T total and 55B active parameters. The weights...",
@@ -1367,8 +1368,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 743,
-    tokensPerSecond: 92
+    timeToFirstToken: 586,
+    tokensPerSecond: 99
   },
   metadata: {
     description: "Nova 2 Lite is a fast, cost-effective reasoning model for everyday workloads that can process text, images, and videos to generate text. Nova 2 Lite demonstrates standout capabilities in processing...",
@@ -1402,8 +1403,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 783,
-    tokensPerSecond: 103
+    timeToFirstToken: 524,
+    tokensPerSecond: 115
   },
   metadata: {
     description: "Amazon Nova Lite 1.0 is a very low-cost multimodal model from Amazon that focused on fast processing of image, video, and text inputs to generate text output. Amazon Nova Lite...",
@@ -1438,8 +1439,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 314,
-    tokensPerSecond: 219
+    timeToFirstToken: 333,
+    tokensPerSecond: 204
   },
   metadata: {
     description: "Amazon Nova Micro 1.0 is a text-only model that delivers the lowest latency responses in the Amazon Nova family of models at a very low cost. With a context length...",
@@ -1505,8 +1506,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 411,
-    tokensPerSecond: 133
+    timeToFirstToken: 378.5,
+    tokensPerSecond: 118
   },
   metadata: {
     description: "Amazon Nova Pro 1.0 is a capable multimodal model from Amazon focused on providing a combination of accuracy, speed, and cost for a wide range of tasks. As of December...",
@@ -1541,7 +1542,8 @@ export const openrouterModels: ModelInfo[] = [{
     description: "Amazon Rerank 1.0 is a text reranking model from Amazon. Given a query and a list of documents, it scores each document for relevance so search and retrieval-augmented generation pipelines...",
     defaultParameters: {},
     canonicalSlug: "amazon/rerank-v1-20261203",
-    created: 1796337036
+    created: 1796337036,
+    uptime: 100
   }
 }, {
   id: 'amazon/titan-embed-image-v1',
@@ -1631,8 +1633,7 @@ export const openrouterModels: ModelInfo[] = [{
     description: "Amazon Titan Text Embeddings V2 is a text embedding model for retrieval, search, and clustering. It accepts up to 8,192 tokens per input and returns normalized vectors of 1,024 dimensions...",
     defaultParameters: {},
     canonicalSlug: "amazon/titan-embed-text-v2-20261026",
-    created: 1793044722,
-    uptime: 100
+    created: 1793044722
   }
 }, {
   id: 'antdigital/lingdt-decision-fast-1.0:free',
@@ -1651,7 +1652,7 @@ export const openrouterModels: ModelInfo[] = [{
     reason: "no endpoint OpenRouter lists as zero data retention serves antdigital/lingdt-decision-fast-1.0:free"
   },
   metrics: {
-    timeToFirstToken: 861,
+    timeToFirstToken: 528.5,
     tokensPerSecond: 0
   },
   metadata: {
@@ -1730,8 +1731,8 @@ export const openrouterModels: ModelInfo[] = [{
     reason: "no endpoint OpenRouter lists as zero data retention serves anthropic/claude-fable-5"
   },
   metrics: {
-    timeToFirstToken: 2923.5,
-    tokensPerSecond: 73
+    timeToFirstToken: 1629,
+    tokensPerSecond: 58.5
   },
   metadata: {
     description: "Claude Fable 5 is a Mythos-class model from Anthropic, built for autonomous knowledge work and coding. It supports text, image, and file inputs with text output, with reasoning support and...",
@@ -1770,8 +1771,8 @@ export const openrouterModels: ModelInfo[] = [{
     reason: "no endpoint OpenRouter lists as zero data retention serves anthropic/claude-fable-5.1"
   },
   metrics: {
-    timeToFirstToken: 1550.5,
-    tokensPerSecond: 55
+    timeToFirstToken: 1730,
+    tokensPerSecond: 66
   },
   metadata: {
     description: "Claude Fable 5.1 improves on Claude Fable 5 across the board, with the biggest gains in agentic coding, long-running agentic workflows, and knowledge work: long code refactors, front-end and visual...",
@@ -1847,8 +1848,8 @@ export const openrouterModels: ModelInfo[] = [{
     reason: "no endpoint OpenRouter lists as zero data retention serves anthropic/claude-fable-5.2"
   },
   metrics: {
-    timeToFirstToken: 4249.5,
-    tokensPerSecond: 182
+    timeToFirstToken: 4595,
+    tokensPerSecond: 78
   },
   metadata: {
     description: "Claude Fable 5.2 is Anthropic's most capable model for the most demanding technical work, with gains over Fable 5.1 in coding, reasoning, and vision. In prerelease testing it completed otherwise-infeasible...",
@@ -1927,8 +1928,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 401,
-    tokensPerSecond: 110
+    timeToFirstToken: 357,
+    tokensPerSecond: 117
   },
   metadata: {
     description: "Claude Haiku 4.5 is Anthropic’s fastest and most efficient model, delivering near-frontier intelligence at a fraction of the cost and latency of larger Claude models. Matching Claude Sonnet 4’s performance...",
@@ -1972,8 +1973,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 724,
-    tokensPerSecond: 174
+    timeToFirstToken: 751,
+    tokensPerSecond: 165
   },
   metadata: {
     description: "Claude Haiku 5.5 is Anthropic's small, fast model for high-volume, cost-sensitive work such as summarization, subagents, and browser use. It succeeds Claude Haiku 4.5 with stronger coding, computer use, and...",
@@ -2048,8 +2049,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 3862,
-    tokensPerSecond: 16
+    timeToFirstToken: 3627,
+    tokensPerSecond: 13.5
   },
   metadata: {
     description: "Claude Opus 4.1 is an updated version of Anthropic’s flagship model, offering improved performance in coding, reasoning, and agentic tasks. It achieves 74.5% on SWE-bench Verified and shows notable gains...",
@@ -2092,8 +2093,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 758,
-    tokensPerSecond: 65.5
+    timeToFirstToken: 722,
+    tokensPerSecond: 61.5
   },
   metadata: {
     description: "Claude Opus 4.5 is Anthropic’s frontier reasoning model optimized for complex software engineering, agentic workflows, and long-horizon computer use. It offers strong multimodal capabilities, competitive performance across real-world coding and...",
@@ -2137,8 +2138,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 1216,
-    tokensPerSecond: 55
+    timeToFirstToken: 1001.5,
+    tokensPerSecond: 65
   },
   metadata: {
     description: "Opus 4.6 is Anthropic’s strongest model for coding and long-running professional tasks. It is built for agents that operate across entire workflows rather than single prompts, making it especially effective...",
@@ -2182,8 +2183,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 469.5,
-    tokensPerSecond: 59
+    timeToFirstToken: 469,
+    tokensPerSecond: 60
   },
   metadata: {
     description: "Opus 4.7 is the next generation of Anthropic's Opus family, built for long-running, asynchronous agents. Building on the coding and agentic strengths of Opus 4.6, it delivers stronger performance on...",
@@ -2226,8 +2227,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 787.5,
-    tokensPerSecond: 67.5
+    timeToFirstToken: 739,
+    tokensPerSecond: 85
   },
   metadata: {
     description: "Claude Opus 4.8 is Anthropic's most capable generally available model in the Opus family. It supports text, image, and file inputs with text output, with reasoning support and a 1M-token...",
@@ -2270,8 +2271,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 993,
-    tokensPerSecond: 198
+    timeToFirstToken: 1236.5,
+    tokensPerSecond: 135
   },
   metadata: {
     description: "Claude Opus 5 is Anthropic’s flagship model for demanding reasoning, coding, and long-horizon agentic work. It is particularly strong at end-to-end software tasks, code review and bug finding, visual analysis...",
@@ -2351,8 +2352,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 1154.5,
-    tokensPerSecond: 212
+    timeToFirstToken: 2010.5,
+    tokensPerSecond: 198
   },
   metadata: {
     description: "Claude Opus 5.5 is Anthropic's flagship model for demanding reasoning, coding, and long-horizon agentic work, succeeding Claude Opus 5. It is particularly strong at multi-step changes in large codebases, code...",
@@ -2430,8 +2431,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 967,
-    tokensPerSecond: 50
+    timeToFirstToken: 985,
+    tokensPerSecond: 49
   },
   metadata: {
     description: "Claude Sonnet 4.5 is Anthropic’s most advanced Sonnet model to date, optimized for real-world agents and coding workflows. It delivers state-of-the-art performance on coding benchmarks such as SWE-bench Verified, with...",
@@ -2479,8 +2480,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 631,
-    tokensPerSecond: 83
+    timeToFirstToken: 583,
+    tokensPerSecond: 85
   },
   metadata: {
     description: "Sonnet 4.6 is Anthropic's most capable Sonnet-class model yet, with frontier performance across coding, agents, and professional work. It excels at iterative development, complex codebase navigation, end-to-end project management with...",
@@ -2524,8 +2525,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 817,
-    tokensPerSecond: 82
+    timeToFirstToken: 875.5,
+    tokensPerSecond: 80
   },
   metadata: {
     description: "Sonnet 5 is Anthropic's most capable Sonnet-class model, with frontier performance across coding, agents, and professional work. It supports adaptive thinking with selectable reasoning effort levels (low, medium, high, max,...",
@@ -2568,8 +2569,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 940,
-    tokensPerSecond: 119
+    timeToFirstToken: 1108,
+    tokensPerSecond: 113
   },
   metadata: {
     description: "Claude Sonnet 5.5 is Anthropic's Sonnet-class model for well-scoped everyday work, succeeding Claude Sonnet 5 as a direct upgrade. It is especially strong at building features, fixing bugs, and producing...",
@@ -2784,7 +2785,8 @@ export const openrouterModels: ModelInfo[] = [{
     defaultParameters: {},
     canonicalSlug: "baai/bge-large-en-v1.5-20251117",
     huggingFaceId: "BAAI/bge-large-en-v1.5",
-    created: 1763431087
+    created: 1763431087,
+    uptime: 100
   }
 }, {
   id: 'baai/bge-m3',
@@ -2842,8 +2844,8 @@ export const openrouterModels: ModelInfo[] = [{
     reason: "no endpoint OpenRouter lists as zero data retention serves baidu/ernie-5.5-flash-preview"
   },
   metrics: {
-    timeToFirstToken: 614.5,
-    tokensPerSecond: 158
+    timeToFirstToken: 1464,
+    tokensPerSecond: 126.5
   },
   metadata: {
     description: "ERNIE 5.5 Flash Preview is the latest foundation model in the ERNIE family, with comprehensive improvements in coding, agentic capabilities, knowledge work, and deep research. It has 280 billion total...",
@@ -2908,15 +2910,14 @@ export const openrouterModels: ModelInfo[] = [{
     reason: "no endpoint OpenRouter lists as zero data retention serves baidu/ernie-light-dt-1.0-intl"
   },
   metrics: {
-    timeToFirstToken: 975,
-    tokensPerSecond: 69
+    timeToFirstToken: 887,
+    tokensPerSecond: 46
   },
   metadata: {
     description: "ERNIE-Light-DT-1.0 is based on open-source GLM models and includes research findings from Baidu Search's Lightning large model. It features Baidu Sparse Attention (BSA), a unique sparse attention mechanism developed by...",
     defaultParameters: {},
     canonicalSlug: "baidu/ernie-light-dt-1.0-intl-20261110",
-    created: 1794331260,
-    uptime: 100
+    created: 1794331260
   }
 }, {
   id: 'baseten/bison-1',
@@ -2940,7 +2941,7 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 231,
+    timeToFirstToken: 233,
     tokensPerSecond: 0
   },
   metadata: {
@@ -2973,7 +2974,7 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 82,
+    timeToFirstToken: 81,
     tokensPerSecond: 0
   },
   metadata: {
@@ -3006,7 +3007,7 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 147,
+    timeToFirstToken: 259,
     tokensPerSecond: 0
   },
   metadata: {
@@ -3039,7 +3040,7 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 126.5,
+    timeToFirstToken: 92.5,
     tokensPerSecond: 0
   },
   metadata: {
@@ -3072,7 +3073,7 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 198,
+    timeToFirstToken: 329,
     tokensPerSecond: 0
   },
   metadata: {
@@ -3105,7 +3106,7 @@ export const openrouterModels: ModelInfo[] = [{
     reason: "no endpoint OpenRouter lists as zero data retention serves black-forest-labs/flux-3-1-image"
   },
   metrics: {
-    timeToFirstToken: 9800,
+    timeToFirstToken: 8576.5,
     tokensPerSecond: 0
   },
   metadata: {
@@ -3137,7 +3138,7 @@ export const openrouterModels: ModelInfo[] = [{
     reason: "no endpoint OpenRouter lists as zero data retention serves black-forest-labs/flux-3-image"
   },
   metrics: {
-    timeToFirstToken: 15461,
+    timeToFirstToken: 14506,
     tokensPerSecond: 0
   },
   metadata: {
@@ -3169,7 +3170,7 @@ export const openrouterModels: ModelInfo[] = [{
     reason: "no endpoint OpenRouter lists as zero data retention serves black-forest-labs/flux-3-image-klein"
   },
   metrics: {
-    timeToFirstToken: 5409,
+    timeToFirstToken: 6235.5,
     tokensPerSecond: 0
   },
   metadata: {
@@ -3195,10 +3196,6 @@ export const openrouterModels: ModelInfo[] = [{
     zdr: false,
     reason: "no endpoint OpenRouter lists as zero data retention serves black-forest-labs/flux-3-video"
   },
-  metrics: {
-    timeToFirstToken: 103502,
-    tokensPerSecond: 0
-  },
   metadata: {
     description: "FLUX.3 Video is a video generation model from Black Forest Labs. It supports text-to-video, image-guided generation with opening and closing keyframes, and video continuation workflows, making it suited for controlled...",
     defaultParameters: {},
@@ -3222,7 +3219,7 @@ export const openrouterModels: ModelInfo[] = [{
     reason: "no endpoint OpenRouter lists as zero data retention serves black-forest-labs/flux-video-edit"
   },
   metrics: {
-    timeToFirstToken: 41618.5,
+    timeToFirstToken: 33069.5,
     tokensPerSecond: 0
   },
   metadata: {
@@ -3246,10 +3243,6 @@ export const openrouterModels: ModelInfo[] = [{
   privacy: {
     zdr: false,
     reason: "no endpoint OpenRouter lists as zero data retention serves black-forest-labs/flux-video-upscale"
-  },
-  metrics: {
-    timeToFirstToken: 86614,
-    tokensPerSecond: 0
   },
   metadata: {
     description: "FLUX Video Upscale is a video upscaling model from Black Forest Labs. It enlarges a single source video by 1.5× to 3× while preserving its duration, with an optional prompt...",
@@ -3277,10 +3270,6 @@ export const openrouterModels: ModelInfo[] = [{
   privacy: {
     zdr: false,
     reason: "no endpoint OpenRouter lists as zero data retention serves black-forest-labs/flux.2-flex"
-  },
-  metrics: {
-    timeToFirstToken: 16453,
-    tokensPerSecond: 0
   },
   metadata: {
     description: "FLUX.2 [flex] excels at rendering complex text, typography, and fine details, and supports multi-reference editing in the same unified architecture. Pricing is as follows, [per the docs](https://bfl.ai/pricing?category=flux.2): We charge $0.06...",
@@ -3310,7 +3299,7 @@ export const openrouterModels: ModelInfo[] = [{
     reason: "no endpoint OpenRouter lists as zero data retention serves black-forest-labs/flux.2-klein-4b"
   },
   metrics: {
-    timeToFirstToken: 5147,
+    timeToFirstToken: 4252,
     tokensPerSecond: 0
   },
   metadata: {
@@ -3369,7 +3358,7 @@ export const openrouterModels: ModelInfo[] = [{
     reason: "no endpoint OpenRouter lists as zero data retention serves black-forest-labs/flux.2-pro"
   },
   metrics: {
-    timeToFirstToken: 15209,
+    timeToFirstToken: 15184,
     tokensPerSecond: 0
   },
   metadata: {
@@ -3377,8 +3366,7 @@ export const openrouterModels: ModelInfo[] = [{
     defaultParameters: {},
     canonicalSlug: "black-forest-labs/flux.2-pro",
     huggingFaceId: "",
-    created: 1764030274,
-    uptime: 100
+    created: 1764030274
   }
 }, {
   id: 'bytedance-seed/seed-2-1-turbo',
@@ -3401,8 +3389,8 @@ export const openrouterModels: ModelInfo[] = [{
     reason: "no endpoint OpenRouter lists as zero data retention serves bytedance-seed/seed-2-1-turbo"
   },
   metrics: {
-    timeToFirstToken: 1908,
-    tokensPerSecond: 50
+    timeToFirstToken: 1132,
+    tokensPerSecond: 43
   },
   metadata: {
     description: "Seed 2.1 Turbo is a multimodal model from ByteDance Seed for coding and long-horizon agent workflows. It is suited for end-to-end software delivery, multi-step task execution, and understanding visual and...",
@@ -3433,8 +3421,8 @@ export const openrouterModels: ModelInfo[] = [{
     reason: "no endpoint OpenRouter lists as zero data retention serves bytedance-seed/seed-2.0-lite"
   },
   metrics: {
-    timeToFirstToken: 3154,
-    tokensPerSecond: 24
+    timeToFirstToken: 3445,
+    tokensPerSecond: 21
   },
   metadata: {
     description: "Seed-2.0-Lite is a versatile, cost‑efficient enterprise workhorse that delivers strong multimodal and agent capabilities while offering noticeably lower latency, making it a practical default choice for most production workloads across...",
@@ -3465,8 +3453,8 @@ export const openrouterModels: ModelInfo[] = [{
     reason: "no endpoint OpenRouter lists as zero data retention serves bytedance-seed/seed-2.0-mini"
   },
   metrics: {
-    timeToFirstToken: 533,
-    tokensPerSecond: 74.5
+    timeToFirstToken: 489.5,
+    tokensPerSecond: 54
   },
   metadata: {
     description: "Seed-2.0-mini targets latency-sensitive, high-concurrency, and cost-sensitive scenarios, emphasizing fast response and flexible inference deployment. It delivers performance comparable to ByteDance-Seed-1.6, supports 256k context, four reasoning effort modes (minimal/low/medium/high), multimodal understanding,...",
@@ -3705,8 +3693,7 @@ export const openrouterModels: ModelInfo[] = [{
       "Irinae",
       "Amelia",
       "Silas"
-    ],
-    uptime: 100
+    ]
   }
 }, {
   id: 'bytedance-seed/seed-tts-3-0',
@@ -4259,7 +4246,7 @@ export const openrouterModels: ModelInfo[] = [{
     reason: "no endpoint OpenRouter lists as zero data retention serves bytedance-seed/seedream-4.5"
   },
   metrics: {
-    timeToFirstToken: 13440,
+    timeToFirstToken: 20546,
     tokensPerSecond: 0
   },
   metadata: {
@@ -4292,7 +4279,7 @@ export const openrouterModels: ModelInfo[] = [{
     reason: "no endpoint OpenRouter lists as zero data retention serves bytedance-seed/seedream-5-0-flash"
   },
   metrics: {
-    timeToFirstToken: 13759,
+    timeToFirstToken: 13981,
     tokensPerSecond: 0
   },
   metadata: {
@@ -4324,7 +4311,7 @@ export const openrouterModels: ModelInfo[] = [{
     reason: "no endpoint OpenRouter lists as zero data retention serves bytedance-seed/seedream-5-0-lite"
   },
   metrics: {
-    timeToFirstToken: 36380,
+    timeToFirstToken: 31888,
     tokensPerSecond: 0
   },
   metadata: {
@@ -4355,7 +4342,7 @@ export const openrouterModels: ModelInfo[] = [{
     reason: "no endpoint OpenRouter lists as zero data retention serves bytedance-seed/seedream-5-0-pro"
   },
   metrics: {
-    timeToFirstToken: 63588,
+    timeToFirstToken: 74184,
     tokensPerSecond: 0
   },
   metadata: {
@@ -4386,7 +4373,7 @@ export const openrouterModels: ModelInfo[] = [{
     reason: "no endpoint OpenRouter lists as zero data retention serves bytedance-seed/seedream-5-5"
   },
   metrics: {
-    timeToFirstToken: 22804,
+    timeToFirstToken: 23753,
     tokensPerSecond: 0
   },
   metadata: {
@@ -4414,7 +4401,7 @@ export const openrouterModels: ModelInfo[] = [{
     reason: "no endpoint OpenRouter lists as zero data retention serves bytedance/seedance-2.0"
   },
   metrics: {
-    timeToFirstToken: 136754,
+    timeToFirstToken: 170828,
     tokensPerSecond: 0
   },
   metadata: {
@@ -4441,15 +4428,14 @@ export const openrouterModels: ModelInfo[] = [{
     reason: "no endpoint OpenRouter lists as zero data retention serves bytedance/seedance-2.0-fast"
   },
   metrics: {
-    timeToFirstToken: 119887.5,
+    timeToFirstToken: 108961.5,
     tokensPerSecond: 0
   },
   metadata: {
     description: "Seedance 2.0 Fast is a video generation model from ByteDance. It supports text-to-video, image-to-video with first and last frame control, and multimodal reference-to-video. It prioritizes generation speed and lower cost...",
     defaultParameters: {},
     canonicalSlug: "bytedance/seedance-2.0-fast-20260414",
-    created: 1776211362,
-    uptime: 100
+    created: 1776211362
   }
 }, {
   id: 'bytedance/seedance-2.0-mini',
@@ -4469,14 +4455,15 @@ export const openrouterModels: ModelInfo[] = [{
     reason: "no endpoint OpenRouter lists as zero data retention serves bytedance/seedance-2.0-mini"
   },
   metrics: {
-    timeToFirstToken: 97301,
+    timeToFirstToken: 100407,
     tokensPerSecond: 0
   },
   metadata: {
     description: "Seedance 2.0 Mini is a video generation model from ByteDance. It supports text-to-video, image-to-video with first and last frame control, and multimodal reference-to-video with image, video, and audio inputs. It...",
     defaultParameters: {},
     canonicalSlug: "bytedance/seedance-2.0-mini-20260811",
-    created: 1786552600
+    created: 1786552600,
+    uptime: 100
   }
 }, {
   id: 'bytedance/seedance-2.5',
@@ -4496,15 +4483,14 @@ export const openrouterModels: ModelInfo[] = [{
     reason: "no endpoint OpenRouter lists as zero data retention serves bytedance/seedance-2.5"
   },
   metrics: {
-    timeToFirstToken: 167642,
+    timeToFirstToken: 179002,
     tokensPerSecond: 0
   },
   metadata: {
     description: "Seedance 2.5 is a video generation model from ByteDance. It is suited for long-form storytelling, multimodal reference-based generation, video editing, and video extension. It supports first-frame and first-and-last-frame control, up...",
     defaultParameters: {},
     canonicalSlug: "bytedance/seedance-2.5-20260807",
-    created: 1786141253,
-    uptime: 100
+    created: 1786141253
   }
 }, {
   id: 'bytedance/seedance-2.5-flash',
@@ -4524,7 +4510,7 @@ export const openrouterModels: ModelInfo[] = [{
     reason: "no endpoint OpenRouter lists as zero data retention serves bytedance/seedance-2.5-flash"
   },
   metrics: {
-    timeToFirstToken: 55885.5,
+    timeToFirstToken: 54434,
     tokensPerSecond: 0
   },
   metadata: {
@@ -4656,7 +4642,7 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 299,
+    timeToFirstToken: 293,
     tokensPerSecond: 0
   },
   metadata: {
@@ -4724,7 +4710,7 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 974.5,
+    timeToFirstToken: 658,
     tokensPerSecond: 0
   },
   metadata: {
@@ -4759,8 +4745,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 930.5,
-    tokensPerSecond: 75
+    timeToFirstToken: 806,
+    tokensPerSecond: 81
   },
   metadata: {
     description: "Venice Uncensored Dolphin Mistral 24B Venice Edition is a fine-tuned variant of Mistral-Small-24B-Instruct-2501, developed by dphn.ai in collaboration with Venice.ai. This model is designed as an “uncensored” instruct-tuned LLM, preserving...",
@@ -4792,8 +4778,8 @@ export const openrouterModels: ModelInfo[] = [{
     reason: "no endpoint OpenRouter lists as zero data retention serves cohere/command-a"
   },
   metrics: {
-    timeToFirstToken: 236,
-    tokensPerSecond: 94
+    timeToFirstToken: 402.5,
+    tokensPerSecond: 76
   },
   metadata: {
     description: "Command A is an open-weights 111B parameter model with a 256k context window focused on delivering great performance across agentic, multilingual, and coding use cases. Compared to other leading proprietary...",
@@ -4828,8 +4814,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 192,
-    tokensPerSecond: 135.5
+    timeToFirstToken: 857,
+    tokensPerSecond: 110
   },
   metadata: {
     description: "Command A+ is Cohere's flagship model for enterprise agentic workflows. It accepts text and image inputs with a 192K context window, supports native tool calling with strict tool schemas, structured...",
@@ -4860,8 +4846,8 @@ export const openrouterModels: ModelInfo[] = [{
     reason: "no endpoint OpenRouter lists as zero data retention serves cohere/command-r-08-2024"
   },
   metrics: {
-    timeToFirstToken: 399,
-    tokensPerSecond: 9
+    timeToFirstToken: 486.5,
+    tokensPerSecond: 6
   },
   metadata: {
     description: "command-r-08-2024 is an update of the [Command R](/models/cohere/command-r) with improved performance for multilingual retrieval-augmented generation (RAG) and tool use. More broadly, it is better at math, code and reasoning and...",
@@ -4869,7 +4855,8 @@ export const openrouterModels: ModelInfo[] = [{
     canonicalSlug: "cohere/command-r-08-2024",
     huggingFaceId: "CohereLabs/c4ai-command-r-08-2024",
     created: 1724976000,
-    knowledgeCutoff: "2024-03-31"
+    knowledgeCutoff: "2024-03-31",
+    uptime: 100
   }
 }, {
   id: 'cohere/command-r-plus-08-2024',
@@ -4890,6 +4877,10 @@ export const openrouterModels: ModelInfo[] = [{
   privacy: {
     zdr: false,
     reason: "no endpoint OpenRouter lists as zero data retention serves cohere/command-r-plus-08-2024"
+  },
+  metrics: {
+    timeToFirstToken: 1198,
+    tokensPerSecond: 15
   },
   metadata: {
     description: "command-r-plus-08-2024 is an update of the [Command R+](/models/cohere/command-r-plus) with roughly 50% higher throughput and 25% lower latencies as compared to the previous Command R+ version, while keeping the hardware footprint...",
@@ -4920,8 +4911,8 @@ export const openrouterModels: ModelInfo[] = [{
     reason: "no endpoint OpenRouter lists as zero data retention serves cohere/command-r7b-12-2024"
   },
   metrics: {
-    timeToFirstToken: 288,
-    tokensPerSecond: 69
+    timeToFirstToken: 253,
+    tokensPerSecond: 70
   },
   metadata: {
     description: "Command R7B (12-2024) is a small, fast update of the Command R+ model, delivered in December 2024. It excels at RAG, tool use, agents, and similar tasks requiring complex reasoning...",
@@ -5016,7 +5007,8 @@ export const openrouterModels: ModelInfo[] = [{
     description: "Embed English v3 is Cohere's English-language text embedding model. It returns 1,024-dimension vectors for semantic search, retrieval-augmented generation, classification, and clustering. Each input is limited to 512 tokens, and a...",
     defaultParameters: {},
     canonicalSlug: "cohere/embed-english-v3.0-20261203",
-    created: 1796337031
+    created: 1796337031,
+    uptime: 100
   }
 }, {
   id: 'cohere/embed-multilingual-v3.0',
@@ -5074,7 +5066,8 @@ export const openrouterModels: ModelInfo[] = [{
     defaultParameters: {},
     canonicalSlug: "cohere/embed-v4.0",
     huggingFaceId: "",
-    created: 1763233654
+    created: 1763233654,
+    uptime: 100
   }
 }, {
   id: 'cohere/rerank-4-fast',
@@ -5558,8 +5551,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 433,
-    tokensPerSecond: 45
+    timeToFirstToken: 467,
+    tokensPerSecond: 33
   },
   metadata: {
     description: "DeepSeek-V3 is the latest model from the DeepSeek team, building upon the instruction following and coding abilities of the previous versions. Pre-trained on nearly 15 trillion tokens, the reported evaluations...",
@@ -5591,7 +5584,7 @@ export const openrouterModels: ModelInfo[] = [{
     reason: "no endpoint OpenRouter lists as zero data retention serves deepseek/deepseek-chat-v3-0324"
   },
   metrics: {
-    timeToFirstToken: 1471,
+    timeToFirstToken: 1507,
     tokensPerSecond: 22
   },
   metadata: {
@@ -5629,8 +5622,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 259,
-    tokensPerSecond: 86
+    timeToFirstToken: 275,
+    tokensPerSecond: 83
   },
   metadata: {
     description: "DeepSeek-V3.1 is a large hybrid reasoning model (671B parameters, 37B active) that supports both thinking and non-thinking modes via prompt templates. It extends the DeepSeek-V3 base with a two-phase long-context...",
@@ -5667,8 +5660,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 393,
-    tokensPerSecond: 38
+    timeToFirstToken: 454,
+    tokensPerSecond: 35
   },
   metadata: {
     description: "May 28th update to the [original DeepSeek R1](/deepseek/deepseek-r1) Performance on par with [OpenAI o1](/openai/o1), but open-sourced and with fully open reasoning tokens. It's 671B parameters in size, with 37B active...",
@@ -5700,8 +5693,8 @@ export const openrouterModels: ModelInfo[] = [{
     reason: "no endpoint OpenRouter lists as zero data retention serves deepseek/deepseek-v3.1-terminus"
   },
   metrics: {
-    timeToFirstToken: 1404,
-    tokensPerSecond: 20
+    timeToFirstToken: 1130.5,
+    tokensPerSecond: 19
   },
   metadata: {
     description: "DeepSeek-V3.1 Terminus is an update to [DeepSeek V3.1](/deepseek/deepseek-chat-v3.1) that maintains the model's original capabilities while addressing issues reported by users, including language consistency and agent capabilities, further optimizing the model's...",
@@ -5739,8 +5732,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 1946,
-    tokensPerSecond: 16
+    timeToFirstToken: 1718.5,
+    tokensPerSecond: 18
   },
   metadata: {
     description: "DeepSeek-V3.2 is a large language model designed to harmonize high computational efficiency with strong reasoning and agentic tool-use performance. It introduces DeepSeek Sparse Attention (DSA), a fine-grained sparse attention mechanism...",
@@ -5774,8 +5767,8 @@ export const openrouterModels: ModelInfo[] = [{
     reason: "no endpoint OpenRouter lists as zero data retention serves deepseek/deepseek-v3.2-exp"
   },
   metrics: {
-    timeToFirstToken: 2673,
-    tokensPerSecond: 19
+    timeToFirstToken: 2920,
+    tokensPerSecond: 17
   },
   metadata: {
     description: "DeepSeek-V3.2-Exp is an experimental large language model released by DeepSeek as an intermediate step between V3.1 and future architectures. It introduces DeepSeek Sparse Attention (DSA), a fine-grained sparse attention mechanism...",
@@ -5822,8 +5815,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 366,
-    tokensPerSecond: 268
+    timeToFirstToken: 400,
+    tokensPerSecond: 260
   },
   metadata: {
     description: "DeepSeek V4 Flash is an efficiency-optimized Mixture-of-Experts model from DeepSeek with 284B total parameters and 13B activated parameters, supporting a 1M-token context window. It is designed for fast inference and...",
@@ -5875,8 +5868,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 221,
-    tokensPerSecond: 180
+    timeToFirstToken: 213,
+    tokensPerSecond: 198
   },
   metadata: {
     description: "DeepSeek V4 Flash 0731 is a sparse mixture-of-experts model from DeepSeek, with 13B active parameters out of 284B total. This re-post-trained revision is suited for coding, reasoning, and agent workflows....",
@@ -5945,8 +5938,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 752.5,
-    tokensPerSecond: 76.5
+    timeToFirstToken: 923,
+    tokensPerSecond: 70
   },
   metadata: {
     description: "DeepSeek V4 Flash Vision Exp is an experimental vision-enabled version of [DeepSeek V4 Flash 0731](https://openrouter.ai/deepseek/deepseek-v4-flash-0731) from DeepSeek, adding image understanding while matching the base model on text capabilities including agents,...",
@@ -5987,8 +5980,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 659,
-    tokensPerSecond: 75
+    timeToFirstToken: 621,
+    tokensPerSecond: 85
   },
   metadata: {
     description: "DeepSeek V4 Pro is a large-scale Mixture-of-Experts model from DeepSeek with 1.6T total parameters and 49B activated parameters, supporting a 1M-token context window. It is designed for advanced reasoning, coding,...",
@@ -6041,8 +6034,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 368.5,
-    tokensPerSecond: 89
+    timeToFirstToken: 337,
+    tokensPerSecond: 90
   },
   metadata: {
     description: "DeepSeek V4 Pro 0813 is a large-scale mixture-of-experts model from DeepSeek. This is the GA release of DeepSeek V4 Pro.",
@@ -6113,8 +6106,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 163,
-    tokensPerSecond: 302
+    timeToFirstToken: 167,
+    tokensPerSecond: 281.5
   },
   metadata: {
     description: "DeepSeek V4.1 Flash is a sparse mixture-of-experts model from DeepSeek, and the first built on the company's Causal Encoder-Decoder (CED) architecture. It activates 8B parameters on input and 16B on...",
@@ -6201,8 +6194,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 276,
-    tokensPerSecond: 680
+    timeToFirstToken: 254,
+    tokensPerSecond: 742
   },
   metadata: {
     description: "DeepSeek V4.1 Flash 1017 is the October 17, 2026 snapshot of DeepSeek V4.1 Flash, served by DeepSeek under the `deepseek-flash` API model name. V4.1 Flash is a sparse mixture-of-experts model...",
@@ -6269,8 +6262,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 2698,
-    tokensPerSecond: 60
+    timeToFirstToken: 3220,
+    tokensPerSecond: 47
   },
   metadata: {
     description: "DeepSeek V4.1 Flash 1017 is the October 17, 2026 snapshot of DeepSeek V4.1 Flash, served by DeepSeek under the `deepseek-flash` API model name. V4.1 Flash is a sparse mixture-of-experts model...",
@@ -6359,8 +6352,7 @@ export const openrouterModels: ModelInfo[] = [{
       "river",
       "roger",
       "will"
-    ],
-    uptime: 100
+    ]
   }
 }, {
   id: 'elevenlabs/eleven-flash-v2.5',
@@ -6461,8 +6453,7 @@ export const openrouterModels: ModelInfo[] = [{
       "river",
       "roger",
       "will"
-    ],
-    uptime: 100
+    ]
   }
 }, {
   id: 'elevenlabs/eleven-turbo-v2',
@@ -6664,8 +6655,7 @@ export const openrouterModels: ModelInfo[] = [{
       "river",
       "roger",
       "will"
-    ],
-    uptime: 100
+    ]
   }
 }, {
   id: 'elevenlabs/eleven-v4',
@@ -6822,8 +6812,7 @@ export const openrouterModels: ModelInfo[] = [{
     description: "ElevenLabs Scribe v2 Medical is a speech-to-text model tuned for clinical and medical terminology, with word-level timestamps, optional speaker diarization, and audio-event tagging.",
     defaultParameters: {},
     canonicalSlug: "elevenlabs/scribe-v2-medical-20260929",
-    created: 1791385619,
-    uptime: 100
+    created: 1791385619
   }
 }, {
   id: 'elorian/glimpse',
@@ -6850,15 +6839,14 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 151,
-    tokensPerSecond: 207
+    timeToFirstToken: 237.5,
+    tokensPerSecond: 115.5
   },
   metadata: {
     description: "Glimpse is a multimodal visual reasoning model from Elorian, built for visual understanding and complex visual reasoning in the physical world. It reasons directly over images and video rather than...",
     defaultParameters: {},
     canonicalSlug: "elorian/glimpse-20261016",
-    created: 1792206629,
-    uptime: 100
+    created: 1792206629
   }
 }, {
   id: 'fireworks/ember-1',
@@ -6886,8 +6874,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 441,
-    tokensPerSecond: 71
+    timeToFirstToken: 561,
+    tokensPerSecond: 76
   },
   metadata: {
     description: "Ember-1 is a specialized reasoning model from Fireworks Research, built on [Kimi K3](https://openrouter.ai/moonshotai/kimi-k3). It is designed to make every token go further: it produces shorter reasoning traces, using roughly 40%...",
@@ -7063,8 +7051,7 @@ export const openrouterModels: ModelInfo[] = [{
     description: "Transcribe 1 is a speech-to-text model from Fish Audio. It is suited for audio transcription with automatic language detection and can return timestamped word-level segments when alignment details are requested.",
     defaultParameters: {},
     canonicalSlug: "fish-audio/transcribe-1-20260729",
-    created: 1785353735,
-    uptime: 100
+    created: 1785353735
   }
 }, {
   id: 'fish-audio/transcribe-1-pro',
@@ -7238,7 +7225,7 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 11338.5,
+    timeToFirstToken: 11097,
     tokensPerSecond: 0
   },
   metadata: {
@@ -7285,8 +7272,8 @@ export const openrouterModels: ModelInfo[] = [{
     reason: "no endpoint OpenRouter lists as zero data retention serves google/gemini-2.5-flash-lite"
   },
   metrics: {
-    timeToFirstToken: 465,
-    tokensPerSecond: 318
+    timeToFirstToken: 461,
+    tokensPerSecond: 313
   },
   metadata: {
     description: "Gemini 2.5 Flash-Lite is a lightweight reasoning model in the Gemini 2.5 family, optimized for ultra-low latency and cost efficiency. It offers improved throughput, faster token generation, and better performance...",
@@ -7574,8 +7561,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 923,
-    tokensPerSecond: 117
+    timeToFirstToken: 919,
+    tokensPerSecond: 114.5
   },
   metadata: {
     description: "Gemini 3 Flash Preview is a high speed, high value thinking model designed for agentic workflows, multi turn chat, and coding assistance. It delivers near Pro level reasoning and tool...",
@@ -7671,7 +7658,7 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 19901,
+    timeToFirstToken: 14828,
     tokensPerSecond: 0
   },
   metadata: {
@@ -7679,7 +7666,7 @@ export const openrouterModels: ModelInfo[] = [{
     defaultParameters: {},
     canonicalSlug: "google/gemini-3-pro-image-20260528",
     created: 1781754054,
-    uptime: 100
+    uptime: 92.5925925925926
   }
 }, {
   id: 'google/gemini-3-pro-image-preview',
@@ -7719,7 +7706,7 @@ export const openrouterModels: ModelInfo[] = [{
     reason: "no endpoint OpenRouter lists as zero data retention serves google/gemini-3-pro-image-preview"
   },
   metrics: {
-    timeToFirstToken: 12833,
+    timeToFirstToken: 18650.5,
     tokensPerSecond: 0
   },
   metadata: {
@@ -7767,7 +7754,7 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 7262,
+    timeToFirstToken: 9456,
     tokensPerSecond: 0
   },
   metadata: {
@@ -7808,7 +7795,7 @@ export const openrouterModels: ModelInfo[] = [{
     reason: "no endpoint OpenRouter lists as zero data retention serves google/gemini-3.1-flash-image-preview"
   },
   metrics: {
-    timeToFirstToken: 17198,
+    timeToFirstToken: 14677,
     tokensPerSecond: 0
   },
   metadata: {
@@ -7865,8 +7852,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 376,
-    tokensPerSecond: 205
+    timeToFirstToken: 356,
+    tokensPerSecond: 223
   },
   metadata: {
     description: "Gemini 3.1 Flash Lite is Google’s GA high-efficiency multimodal model optimized for low-latency, high-volume workloads. It supports text, image, video, audio, and PDF inputs, and is designed for lightweight agentic...",
@@ -7912,7 +7899,7 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 4796,
+    timeToFirstToken: 3373.5,
     tokensPerSecond: 0
   },
   metadata: {
@@ -7959,8 +7946,8 @@ export const openrouterModels: ModelInfo[] = [{
     reason: "no endpoint OpenRouter lists as zero data retention serves google/gemini-3.1-flash-lite-preview"
   },
   metrics: {
-    timeToFirstToken: 518.5,
-    tokensPerSecond: 182
+    timeToFirstToken: 433,
+    tokensPerSecond: 184
   },
   metadata: {
     description: "Gemini 3.1 Flash Lite Preview is Google's high-efficiency model optimized for high-volume use cases. It outperforms Gemini 2.5 Flash Lite on overall quality and approaches Gemini 2.5 Flash performance across...",
@@ -8125,8 +8112,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 2926,
-    tokensPerSecond: 162
+    timeToFirstToken: 2908,
+    tokensPerSecond: 169
   },
   metadata: {
     description: "Gemini 3.1 Pro Preview is Google’s frontier reasoning model, delivering enhanced software engineering performance, improved agentic reliability, and more efficient token usage across complex workflows. Building on the multimodal foundation...",
@@ -8172,8 +8159,8 @@ export const openrouterModels: ModelInfo[] = [{
     reason: "no endpoint OpenRouter lists as zero data retention serves google/gemini-3.1-pro-preview-customtools"
   },
   metrics: {
-    timeToFirstToken: 3501,
-    tokensPerSecond: 79
+    timeToFirstToken: 3089,
+    tokensPerSecond: 176
   },
   metadata: {
     description: "Gemini 3.1 Pro Preview Custom Tools is a variant of Gemini 3.1 Pro that improves tool selection behavior by preventing overuse of a general bash tool when more efficient third-party...",
@@ -8269,8 +8256,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 1209,
-    tokensPerSecond: 161
+    timeToFirstToken: 1114,
+    tokensPerSecond: 188
   },
   metadata: {
     description: "Gemini 3.5 Flash is Google's high-efficiency multimodal model, bringing near-Pro level coding and reasoning at Flash-tier cost and speed. It is highly optimized for coding proficiency and parallel agentic execution...",
@@ -8326,8 +8313,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 637,
-    tokensPerSecond: 237
+    timeToFirstToken: 642,
+    tokensPerSecond: 235
   },
   metadata: {
     description: "Gemini 3.5 Flash Lite is a high-efficiency model from Google with upgraded agentic capabilities. It is suited for subagents that execute focused tasks within complex, multi-agent workflows.",
@@ -8496,8 +8483,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 1159,
-    tokensPerSecond: 138
+    timeToFirstToken: 1143,
+    tokensPerSecond: 159
   },
   metadata: {
     description: "Gemini 3.6 Flash is a high-efficiency model from Google for coding, agentic workflows, and web and app development. It is designed to produce polished outputs with fewer unnecessary edits and...",
@@ -8595,8 +8582,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 1968.5,
-    tokensPerSecond: 88
+    timeToFirstToken: 2223,
+    tokensPerSecond: 121
   },
   metadata: {
     description: "Gemini 3.7 Flash is a multimodal model from Google for fast agentic workflows, coding, and complex multi-step reasoning. It is designed for tasks that require responsive performance and reliable multi-step...",
@@ -8694,8 +8681,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 1924,
-    tokensPerSecond: 113
+    timeToFirstToken: 1743.5,
+    tokensPerSecond: 94
   },
   metadata: {
     description: "Gemini 3.8 Flash is Google's most intelligent Flash model with significant gains from 3.7 Flash across software engineering, agentic tasks, and multi-step reasoning.",
@@ -8925,7 +8912,7 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 5031,
+    timeToFirstToken: 5591,
     tokensPerSecond: 38
   },
   metadata: {
@@ -9022,8 +9009,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 5570,
-    tokensPerSecond: 49
+    timeToFirstToken: 6037,
+    tokensPerSecond: 53
   },
   metadata: {
     description: "Gemini 4 Carbon is a frontier Gemini 4 model from Google for coding, agentic and complex reasoning work. It takes text, image, audio, video and file input, supports long decode...",
@@ -9119,8 +9106,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 2355,
-    tokensPerSecond: 125
+    timeToFirstToken: 2063,
+    tokensPerSecond: 146
   },
   metadata: {
     description: "Gemini 4 Hydrogen is the high-efficiency workhorse model of the Gemini 4 family from Google, built for high-throughput agentic workflows, coding and multi-model routing at lower cost and latency than...",
@@ -9216,8 +9203,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 3998,
-    tokensPerSecond: 91
+    timeToFirstToken: 4310,
+    tokensPerSecond: 80
   },
   metadata: {
     description: "Gemini 4 Neon is a fast, mid-priced model in the Gemini 4 family from Google, built for coding and agentic work. It is suited for repository and terminal coding, web...",
@@ -9291,7 +9278,7 @@ export const openrouterModels: ModelInfo[] = [{
     reason: "no endpoint OpenRouter lists as zero data retention serves google/gemini-decision-1"
   },
   metrics: {
-    timeToFirstToken: 181,
+    timeToFirstToken: 179,
     tokensPerSecond: 0
   },
   metadata: {
@@ -9502,7 +9489,7 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 15288,
+    timeToFirstToken: 15465,
     tokensPerSecond: 0
   },
   metadata: {
@@ -9536,10 +9523,6 @@ export const openrouterModels: ModelInfo[] = [{
     zdr: false,
     reason: "no endpoint OpenRouter lists as zero data retention serves google/gemini-omni-1.1-flash"
   },
-  metrics: {
-    timeToFirstToken: 41227.5,
-    tokensPerSecond: 0
-  },
   metadata: {
     description: "Gemini Omni 1.1 Flash is Google's native multimodal video generation and editing model, the generally available successor to Gemini Omni Flash Preview. It is suited for text-to-video, image-to-video, first and...",
     defaultParameters: {},
@@ -9569,10 +9552,6 @@ export const openrouterModels: ModelInfo[] = [{
   privacy: {
     zdr: false,
     reason: "no endpoint OpenRouter lists as zero data retention serves google/gemini-omni-1.2-flash"
-  },
-  metrics: {
-    timeToFirstToken: 97111,
-    tokensPerSecond: 0
   },
   metadata: {
     description: "Gemini Omni 1.2 Flash is Google's native multimodal video generation and editing model, the successor to Gemini Omni 1.1 Flash. It generates clips up to 15 seconds long with native...",
@@ -9606,10 +9585,6 @@ export const openrouterModels: ModelInfo[] = [{
     zdrEndpoints: [
       "nextbit/int4"
     ]
-  },
-  metrics: {
-    timeToFirstToken: 355.5,
-    tokensPerSecond: 49
   },
   metadata: {
     description: "Gemma 2 27B by Google is an open model built from the same research and technology used to create the [Gemini models](/models?q=gemini). Gemma models are well-suited for a variety of...",
@@ -9649,8 +9624,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 460,
-    tokensPerSecond: 60
+    timeToFirstToken: 432,
+    tokensPerSecond: 66
   },
   metadata: {
     description: "Gemma 3 introduces multimodality, supporting vision-language input and text outputs. It handles context windows up to 128k tokens, understands over 140 languages, and offers improved math, reasoning, and chat capabilities,...",
@@ -9693,8 +9668,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 580.5,
-    tokensPerSecond: 30
+    timeToFirstToken: 796,
+    tokensPerSecond: 27
   },
   metadata: {
     description: "Gemma 3 introduces multimodality, supporting vision-language input and text outputs. It handles context windows up to 128k tokens, understands over 140 languages, and offers improved math, reasoning, and chat capabilities,...",
@@ -9735,7 +9710,7 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 793,
+    timeToFirstToken: 659.5,
     tokensPerSecond: 94
   },
   metadata: {
@@ -9790,8 +9765,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 199,
-    tokensPerSecond: 154
+    timeToFirstToken: 200,
+    tokensPerSecond: 146
   },
   metadata: {
     description: "Gemma 4 26B A4B IT is an instruction-tuned Mixture-of-Experts (MoE) model from Google DeepMind. Despite 25.2B total parameters, only 3.8B activate per token during inference — delivering near-31B quality at...",
@@ -9826,7 +9801,7 @@ export const openrouterModels: ModelInfo[] = [{
     reason: "no endpoint OpenRouter lists as zero data retention serves google/gemma-4-26b-a4b-it:free"
   },
   metrics: {
-    timeToFirstToken: 798,
+    timeToFirstToken: 805,
     tokensPerSecond: 44
   },
   metadata: {
@@ -9881,8 +9856,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 313,
-    tokensPerSecond: 179
+    timeToFirstToken: 316,
+    tokensPerSecond: 186.5
   },
   metadata: {
     description: "Gemma 4 31B Instruct is Google DeepMind's 30.7B dense multimodal model supporting text and image input with text output. Features a 256K token context window, configurable thinking/reasoning mode, native function...",
@@ -9917,8 +9892,8 @@ export const openrouterModels: ModelInfo[] = [{
     reason: "no endpoint OpenRouter lists as zero data retention serves google/gemma-4-31b-it:free"
   },
   metrics: {
-    timeToFirstToken: 1275,
-    tokensPerSecond: 28
+    timeToFirstToken: 1332,
+    tokensPerSecond: 27
   },
   metadata: {
     description: "Gemma 4 31B Instruct is Google DeepMind's 30.7B dense multimodal model supporting text and image input with text output. Features a 256K token context window, configurable thinking/reasoning mode, native function...",
@@ -9949,7 +9924,7 @@ export const openrouterModels: ModelInfo[] = [{
     reason: "no endpoint OpenRouter lists as zero data retention serves google/lyria-3-clip-preview"
   },
   metrics: {
-    timeToFirstToken: 2298.5,
+    timeToFirstToken: 2636,
     tokensPerSecond: 9
   },
   metadata: {
@@ -9976,15 +9951,14 @@ export const openrouterModels: ModelInfo[] = [{
     reason: "no endpoint OpenRouter lists as zero data retention serves google/lyria-3-pro-preview"
   },
   metrics: {
-    timeToFirstToken: 7045,
-    tokensPerSecond: 12
+    timeToFirstToken: 5308,
+    tokensPerSecond: 8.5
   },
   metadata: {
     description: "Full-length songs are priced at $0.08 per song. Lyria 3 is Google's family of music generation models, available through the Gemini API. With Lyria 3, you can generate high-quality, 48kHz...",
     defaultParameters: {},
     canonicalSlug: "google/lyria-3-pro-preview-20260330",
-    created: 1774907286,
-    uptime: 0
+    created: 1774907286
   }
 }, {
   id: 'google/veo-3.1',
@@ -10004,7 +9978,7 @@ export const openrouterModels: ModelInfo[] = [{
     reason: "no endpoint OpenRouter lists as zero data retention serves google/veo-3.1"
   },
   metrics: {
-    timeToFirstToken: 86462,
+    timeToFirstToken: 94545,
     tokensPerSecond: 0
   },
   metadata: {
@@ -10031,15 +10005,14 @@ export const openrouterModels: ModelInfo[] = [{
     reason: "no endpoint OpenRouter lists as zero data retention serves google/veo-3.1-fast"
   },
   metrics: {
-    timeToFirstToken: 43952,
+    timeToFirstToken: 63643,
     tokensPerSecond: 0
   },
   metadata: {
     description: "Google's mid-tier video generation model balancing speed and quality. Veo 3.1 Fast generates high-quality video from text or image prompts with native synchronized audio, offering faster turnaround than Veo 3.1...",
     defaultParameters: {},
     canonicalSlug: "google/veo-3.1-fast-20260320",
-    created: 1776994666,
-    uptime: 100
+    created: 1776994666
   }
 }, {
   id: 'google/veo-3.1-lite',
@@ -10059,7 +10032,7 @@ export const openrouterModels: ModelInfo[] = [{
     reason: "no endpoint OpenRouter lists as zero data retention serves google/veo-3.1-lite"
   },
   metrics: {
-    timeToFirstToken: 46679,
+    timeToFirstToken: 55739.5,
     tokensPerSecond: 0
   },
   metadata: {
@@ -10093,8 +10066,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 453,
-    tokensPerSecond: 42
+    timeToFirstToken: 451.5,
+    tokensPerSecond: 43
   },
   metadata: {
     description: "One of the highest performing and most popular fine-tunes of Llama 2 13B, with rich descriptions and roleplay. #merge",
@@ -10207,15 +10180,14 @@ export const openrouterModels: ModelInfo[] = [{
     reason: "no endpoint OpenRouter lists as zero data retention serves heygen/avatar-iv"
   },
   metrics: {
-    timeToFirstToken: 70996.5,
+    timeToFirstToken: 63640,
     tokensPerSecond: 0
   },
   metadata: {
     description: "HeyGen: Avatar IV is an image-to-video model that animates a single photo into an expressive, lip-synced talking-head video. Rather than only matching mouth shapes to words, it interprets the vocal...",
     defaultParameters: {},
     canonicalSlug: "heygen/avatar-iv-20260625",
-    created: 1787595728,
-    uptime: 100
+    created: 1787595728
   }
 }, {
   id: 'heygen/heygen-avatar-6',
@@ -10234,7 +10206,7 @@ export const openrouterModels: ModelInfo[] = [{
     reason: "no endpoint OpenRouter lists as zero data retention serves heygen/heygen-avatar-6"
   },
   metrics: {
-    timeToFirstToken: 157206,
+    timeToFirstToken: 40544,
     tokensPerSecond: 0
   },
   metadata: {
@@ -10260,7 +10232,7 @@ export const openrouterModels: ModelInfo[] = [{
     reason: "no endpoint OpenRouter lists as zero data retention serves heygen/heygen-avatar-6-turbo"
   },
   metrics: {
-    timeToFirstToken: 36170,
+    timeToFirstToken: 37450,
     tokensPerSecond: 0
   },
   metadata: {
@@ -10288,7 +10260,7 @@ export const openrouterModels: ModelInfo[] = [{
     reason: "no endpoint OpenRouter lists as zero data retention serves heygen/heygen-decision-1"
   },
   metrics: {
-    timeToFirstToken: 3229,
+    timeToFirstToken: 389,
     tokensPerSecond: 0
   },
   metadata: {
@@ -10317,7 +10289,7 @@ export const openrouterModels: ModelInfo[] = [{
     reason: "no endpoint OpenRouter lists as zero data retention serves heygen/heygen-decision-1-turbo"
   },
   metrics: {
-    timeToFirstToken: 716,
+    timeToFirstToken: 728,
     tokensPerSecond: 0
   },
   metadata: {
@@ -10344,7 +10316,7 @@ export const openrouterModels: ModelInfo[] = [{
     reason: "no endpoint OpenRouter lists as zero data retention serves heygen/heygen-video-1"
   },
   metrics: {
-    timeToFirstToken: 21528.5,
+    timeToFirstToken: 12831,
     tokensPerSecond: 0
   },
   metadata: {
@@ -10515,8 +10487,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 63,
-    tokensPerSecond: 113
+    timeToFirstToken: 61,
+    tokensPerSecond: 125
   },
   metadata: {
     description: "Granite 4.2 8B is a dense reasoning model from IBM. It is suited for mathematics, code generation, multilingual dialogue, and agentic workflows that need multi-step reasoning. It supports full, low-effort,...",
@@ -10554,8 +10526,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 387,
-    tokensPerSecond: 119
+    timeToFirstToken: 538,
+    tokensPerSecond: 123
   },
   metadata: {
     description: "*Ling-3.0-flash* is a *124B-parameter Mixture-of-Experts (MoE) model*, with approximately *5.1B parameters activated per token*. The model is designed with *token efficiency and production-scale agentic inference* as key priorities, enabling developers...",
@@ -10590,8 +10562,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 1111,
-    tokensPerSecond: 91
+    timeToFirstToken: 639.5,
+    tokensPerSecond: 81
   },
   metadata: {
     description: "Ling 3.0 Flash VL builds on Ling 3.0 Flash (124B total / 5.5B active MoE from InclusionAI), further strengthening its language capabilities while adding native visual perception and advanced visual...",
@@ -10662,8 +10634,8 @@ export const openrouterModels: ModelInfo[] = [{
     reason: "no endpoint OpenRouter lists as zero data retention serves inclusionai/ling-3.1-flash"
   },
   metrics: {
-    timeToFirstToken: 1792,
-    tokensPerSecond: 61
+    timeToFirstToken: 1231,
+    tokensPerSecond: 68
   },
   metadata: {
     description: "Ling 3.1 Flash is a hybrid reasoning mixture-of-experts model from inclusionAI, with 25B active parameters out of 560B total.",
@@ -10698,16 +10670,15 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 1184,
-    tokensPerSecond: 99
+    timeToFirstToken: 1739,
+    tokensPerSecond: 63
   },
   metadata: {
     description: "Ling-3.2-air is an open-weight, native multimodal model from inclusionAI designed to combine computational efficiency with strong reasoning, workflow automation, and professional document understanding. It employs a hybrid-linear Mixture-of-Experts (MoE) architecture...",
     defaultParameters: {},
     canonicalSlug: "inclusionai/ling-3.2-air-20261125",
     huggingFaceId: "inclusionAI/Ling-3.2-air",
-    created: 1795589560,
-    uptime: 100
+    created: 1795589560
   }
 }, {
   id: 'inclusionai/ling-3.2-flash',
@@ -10769,8 +10740,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 243,
-    tokensPerSecond: 177
+    timeToFirstToken: 283,
+    tokensPerSecond: 180
   },
   metadata: {
     description: "LingSante 3.1 Air VL is inclusionAI's medical vision-language model, a 124B total / 5.5B active MoE. It takes text and up to 16 images (scans, skin and meal photos, lab...",
@@ -10806,16 +10777,15 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 101,
-    tokensPerSecond: 127.5
+    timeToFirstToken: 203,
+    tokensPerSecond: 172.5
   },
   metadata: {
     description: "Schematron V2 Small is a 3B-parameter HTML-to-JSON extraction model from Inference.net. It prioritizes extraction quality for complex schemas and long pages. Extraction instructions must be supplied through a JSON schema...",
     defaultParameters: {},
     canonicalSlug: "inference-net/schematron-v2-small-20260902",
     huggingFaceId: "inference-net/schematron-v2-llama-3.2-3b",
-    created: 1789176933,
-    uptime: 100
+    created: 1789176933
   }
 }, {
   id: 'inference-net/schematron-v2-turbo',
@@ -10843,16 +10813,15 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 128,
-    tokensPerSecond: 252
+    timeToFirstToken: 136,
+    tokensPerSecond: 339
   },
   metadata: {
     description: "Schematron V2 Turbo is a 3B-parameter HTML-to-JSON extraction model from Inference.net. It prioritizes throughput for high-volume extraction workloads. Extraction instructions must be supplied through a JSON schema in response_format rather...",
     defaultParameters: {},
     canonicalSlug: "inference-net/schematron-v2-turbo-20260902",
     huggingFaceId: "inference-net/schematron-v2-granite-4.0-h-micro",
-    created: 1789176949,
-    uptime: 100
+    created: 1789176949
   }
 }, {
   id: 'intfloat/e5-base-v2',
@@ -10922,8 +10891,7 @@ export const openrouterModels: ModelInfo[] = [{
     defaultParameters: {},
     canonicalSlug: "intfloat/e5-large-v2-20251117",
     huggingFaceId: "intfloat/e5-large-v2",
-    created: 1763433432,
-    uptime: 100
+    created: 1763433432
   }
 }, {
   id: 'intfloat/multilingual-e5-large',
@@ -10980,7 +10948,7 @@ export const openrouterModels: ModelInfo[] = [{
     reason: "no endpoint OpenRouter lists as zero data retention serves jaredpalmer/kev-4b"
   },
   metrics: {
-    timeToFirstToken: 4233,
+    timeToFirstToken: 790,
     tokensPerSecond: 0
   },
   metadata: {
@@ -11015,7 +10983,7 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 15807,
+    timeToFirstToken: 17570,
     tokensPerSecond: 0
   },
   metadata: {
@@ -11048,7 +11016,7 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 27110,
+    timeToFirstToken: 26552,
     tokensPerSecond: 0
   },
   metadata: {
@@ -11081,7 +11049,7 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 18039.5,
+    timeToFirstToken: 19770,
     tokensPerSecond: 0
   },
   metadata: {
@@ -11114,7 +11082,7 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 6753,
+    timeToFirstToken: 16548.5,
     tokensPerSecond: 0
   },
   metadata: {
@@ -11145,15 +11113,14 @@ export const openrouterModels: ModelInfo[] = [{
     reason: "no endpoint OpenRouter lists as zero data retention serves kt/midm-k-3.0-pro"
   },
   metrics: {
-    timeToFirstToken: 403.5,
-    tokensPerSecond: 151
+    timeToFirstToken: 240.5,
+    tokensPerSecond: 144
   },
   metadata: {
     description: "Mi:dm K 3.0 Pro is a Mixture-of-Experts reasoning model from KT, with 120B total and 12B active parameters. It uses a hybrid architecture that mixes Mamba, MoE and attention layers.",
     defaultParameters: {},
     canonicalSlug: "kt/midm-k-3.0-pro",
-    created: 1793897701,
-    uptime: 100
+    created: 1793897701
   }
 }, {
   id: 'liquid/d1-ultra',
@@ -11178,7 +11145,7 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 305,
+    timeToFirstToken: 280,
     tokensPerSecond: 0
   },
   metadata: {
@@ -11210,7 +11177,7 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 188,
+    timeToFirstToken: 161,
     tokensPerSecond: 0
   },
   metadata: {
@@ -11242,7 +11209,7 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 184,
+    timeToFirstToken: 202,
     tokensPerSecond: 0
   },
   metadata: {
@@ -11274,7 +11241,7 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 314,
+    timeToFirstToken: 268,
     tokensPerSecond: 0
   },
   metadata: {
@@ -11282,7 +11249,7 @@ export const openrouterModels: ModelInfo[] = [{
     defaultParameters: {},
     canonicalSlug: "liquid/d1.3-ultra-20261130",
     created: 1796082265,
-    uptime: 100
+    uptime: 93.33333333333333
   }
 }, {
   id: 'liquid/lfm-2.5-24b-a2b',
@@ -11309,8 +11276,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 149.5,
-    tokensPerSecond: 356
+    timeToFirstToken: 211.5,
+    tokensPerSecond: 217.5
   },
   metadata: {
     description: "LFM2.5-24B-A2B is a mixture-of-experts reasoning model from Liquid AI with 24B total and 2.45B active parameters. It always reasons before answering and is built for agents that call tools. Liquid...",
@@ -11349,8 +11316,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 123.5,
-    tokensPerSecond: 367.5
+    timeToFirstToken: 199,
+    tokensPerSecond: 187
   },
   metadata: {
     description: "A compact 1.7B-parameter text model with a 256K-token context, post-trained for agents, tool calling, and structured outputs. It reasons before it answers. Prompts and outputs may be retained and used...",
@@ -11382,8 +11349,8 @@ export const openrouterModels: ModelInfo[] = [{
     reason: "no endpoint OpenRouter lists as zero data retention serves liquid/lfm-3-1.7b:free"
   },
   metrics: {
-    timeToFirstToken: 481,
-    tokensPerSecond: 154
+    timeToFirstToken: 426.5,
+    tokensPerSecond: 165
   },
   metadata: {
     description: "A compact 1.7B-parameter text model with a 256K-token context, post-trained for agents, tool calling, and structured outputs. It reasons before it answers. Prompts and outputs may be retained and used...",
@@ -11458,8 +11425,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 348.5,
-    tokensPerSecond: 71.5
+    timeToFirstToken: 345,
+    tokensPerSecond: 72
   },
   metadata: {
     description: "Meta's latest class of model (Llama 3.1) launched with a variety of sizes & flavors. This 70B instruct-tuned version is optimized for high quality dialogue usecases. It has demonstrated strong...",
@@ -11498,8 +11465,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 149,
-    tokensPerSecond: 446.5
+    timeToFirstToken: 123.5,
+    tokensPerSecond: 482
   },
   metadata: {
     description: "Meta's latest class of model (Llama 3.1) launched with a variety of sizes & flavors. This 8B instruct-tuned version is fast and efficient. It has demonstrated strong performance compared to...",
@@ -11534,8 +11501,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 362,
-    tokensPerSecond: 97
+    timeToFirstToken: 343,
+    tokensPerSecond: 92
   },
   metadata: {
     description: "Llama 3.2 3B is a 3-billion-parameter multilingual large language model, optimized for advanced natural language processing tasks like dialogue generation, reasoning, and summarization. Designed with the latest transformer architecture, it...",
@@ -11577,7 +11544,7 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 133,
+    timeToFirstToken: 131,
     tokensPerSecond: 202
   },
   metadata: {
@@ -11614,8 +11581,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 386,
-    tokensPerSecond: 66
+    timeToFirstToken: 394,
+    tokensPerSecond: 68
   },
   metadata: {
     description: "Llama 4 Maverick 17B Instruct (128E) is a high-capacity multimodal language model from Meta, built on a mixture-of-experts (MoE) architecture with 128 experts and 17 billion active parameters per forward...",
@@ -11652,8 +11619,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 428,
-    tokensPerSecond: 71
+    timeToFirstToken: 419,
+    tokensPerSecond: 62
   },
   metadata: {
     description: "Llama 4 Scout 17B Instruct (16E) is a mixture-of-experts (MoE) language model developed by Meta, activating 17 billion parameters out of a total of 109B. It supports native multimodal input...",
@@ -11727,8 +11694,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 1519,
-    tokensPerSecond: 152
+    timeToFirstToken: 1736,
+    tokensPerSecond: 171
   },
   metadata: {
     description: "Muse Ember is the smallest and most efficient model from Meta that’s designed for complex reasoning execution and the work agents repeat all day: tool calls, coding agent subtasks, routing,...",
@@ -11765,8 +11732,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 121,
-    tokensPerSecond: 130
+    timeToFirstToken: 148,
+    tokensPerSecond: 142
   },
   metadata: {
     description: "Muse Glimmer 30B is a dense, open-weight multimodal model from Meta Superintelligence Labs, distilled from Muse Spark and optimized for autonomous agents on consumer hardware. It is suited for long-horizon...",
@@ -11837,7 +11804,7 @@ export const openrouterModels: ModelInfo[] = [{
     reason: "no endpoint OpenRouter lists as zero data retention serves meta/muse-image"
   },
   metrics: {
-    timeToFirstToken: 17796,
+    timeToFirstToken: 17541,
     tokensPerSecond: 0
   },
   metadata: {
@@ -11873,14 +11840,15 @@ export const openrouterModels: ModelInfo[] = [{
     reason: "no endpoint OpenRouter lists as zero data retention serves meta/muse-spark-1.1"
   },
   metrics: {
-    timeToFirstToken: 2592,
-    tokensPerSecond: 252.5
+    timeToFirstToken: 1828,
+    tokensPerSecond: 230
   },
   metadata: {
     description: "Muse Spark 1.1 is a multimodal reasoning model from Meta, built for agentic tasks. It accepts text, images, video, and PDF documents and returns text, with a 1M-token context window....",
     defaultParameters: {},
     canonicalSlug: "meta/muse-spark-1.1-20260709",
-    created: 1784215741
+    created: 1784215741,
+    uptime: 100
   }
 }, {
   id: 'meta/muse-spark-1.2',
@@ -11908,8 +11876,8 @@ export const openrouterModels: ModelInfo[] = [{
     reason: "no endpoint OpenRouter lists as zero data retention serves meta/muse-spark-1.2"
   },
   metrics: {
-    timeToFirstToken: 2647,
-    tokensPerSecond: 179.5
+    timeToFirstToken: 2199,
+    tokensPerSecond: 147
   },
   metadata: {
     description: "Muse Spark 1.2 is a reasoning model from Meta, designed for complex agentic tasks. It accepts text, images, video, and PDF documents, returns text, and offers a 1M-token context window....",
@@ -11947,8 +11915,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 1712,
-    tokensPerSecond: 179
+    timeToFirstToken: 1677,
+    tokensPerSecond: 172
   },
   metadata: {
     description: "Muse Spark 1.3 is a multimodal reasoning model from Meta for long-running agentic, multi-agent, and coding workflows. It is designed to keep track of information across extended tasks, work through...",
@@ -11987,8 +11955,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 307,
-    tokensPerSecond: 286.5
+    timeToFirstToken: 352,
+    tokensPerSecond: 276
   },
   metadata: {
     description: "Muse Spark Open is a coding-optimized open-weight model. Trained specifically for agentic coding workflows, it delivers higher first-attempt accuracy, reliable tool calling, and deep codebase understanding across the repos developers...",
@@ -12054,8 +12022,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 1381,
-    tokensPerSecond: 101
+    timeToFirstToken: 1298,
+    tokensPerSecond: 105
   },
   metadata: {
     description: "Muse Wonder is a frontier reasoning model from Meta, designed for complex personal and professional agentic tasks. It accepts text, images, video, audio, and PDF documents and returns text, with...",
@@ -12115,14 +12083,15 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 25165,
+    timeToFirstToken: 22015.5,
     tokensPerSecond: 0
   },
   metadata: {
     description: "MAI-Image-2.6 is an image generation and editing model from Microsoft AI, the precision tier of the MAI-Image-2.6 family alongside the faster [MAI-Image-2.6 Flash](/microsoft/mai-image-2.6-flash). It is suited for design-ready visuals and...",
     defaultParameters: {},
     canonicalSlug: "microsoft/mai-image-2.6-20260904",
-    created: 1788550742
+    created: 1788550742,
+    uptime: 100
   }
 }, {
   id: 'microsoft/mai-image-2.6-flash',
@@ -12151,14 +12120,15 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 9183,
+    timeToFirstToken: 8726.5,
     tokensPerSecond: 0
   },
   metadata: {
     description: "MAI-Image-2.6 Flash is the lower-latency, lower-cost member of the [MAI-Image-2.6](/microsoft/mai-image-2.6) family from Microsoft AI, built for latency-sensitive, high-throughput production image generation and editing at comparable quality to the precision tier....",
     defaultParameters: {},
     canonicalSlug: "microsoft/mai-image-2.6-flash-20260904",
-    created: 1788550735
+    created: 1788550735,
+    uptime: 100
   }
 }, {
   id: 'microsoft/mai-image-2.7',
@@ -12187,7 +12157,7 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 24393,
+    timeToFirstToken: 25896,
     tokensPerSecond: 0
   },
   metadata: {
@@ -12223,7 +12193,7 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 13627,
+    timeToFirstToken: 14984.5,
     tokensPerSecond: 0
   },
   metadata: {
@@ -12384,8 +12354,7 @@ export const openrouterModels: ModelInfo[] = [{
       "es-MX-Valeria:MAI-Voice-2",
       "fr-FR-Soleil:MAI-Voice-2",
       "de-DE-Klaus:MAI-Voice-2"
-    ],
-    uptime: 100
+    ]
   }
 }, {
   id: 'microsoft/mai-voice-2.1',
@@ -12511,7 +12480,8 @@ export const openrouterModels: ModelInfo[] = [{
       "zh-CN-Lan:MAI-Voice-2.1",
       "zh-CN-Mei:MAI-Voice-2.1",
       "zh-CN-Wei:MAI-Voice-2.1"
-    ]
+    ],
+    uptime: 100
   }
 }, {
   id: 'microsoft/mai-voice-2.1-flash',
@@ -12662,7 +12632,7 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 330,
+    timeToFirstToken: 335,
     tokensPerSecond: 0
   },
   metadata: {
@@ -12694,7 +12664,7 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 162,
+    timeToFirstToken: 157,
     tokensPerSecond: 0
   },
   metadata: {
@@ -12730,8 +12700,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 127,
-    tokensPerSecond: 85
+    timeToFirstToken: 109,
+    tokensPerSecond: 94
   },
   metadata: {
     description: "[Microsoft Research](/microsoft) Phi-4 is designed to perform well in complex reasoning tasks and can operate efficiently in situations with limited memory or where quick responses are needed. At 14 billion...",
@@ -12783,7 +12753,7 @@ export const openrouterModels: ModelInfo[] = [{
     reason: "no endpoint OpenRouter lists as zero data retention serves minimax/hailuo-3"
   },
   metrics: {
-    timeToFirstToken: 365055,
+    timeToFirstToken: 229071.5,
     tokensPerSecond: 0
   },
   metadata: {
@@ -12810,7 +12780,7 @@ export const openrouterModels: ModelInfo[] = [{
     reason: "no endpoint OpenRouter lists as zero data retention serves minimax/hailuo-3-max"
   },
   metrics: {
-    timeToFirstToken: 17072.5,
+    timeToFirstToken: 23156,
     tokensPerSecond: 0
   },
   metadata: {
@@ -12843,7 +12813,7 @@ export const openrouterModels: ModelInfo[] = [{
     reason: "no endpoint OpenRouter lists as zero data retention serves minimax/minimax-h3-image"
   },
   metrics: {
-    timeToFirstToken: 22612.5,
+    timeToFirstToken: 14903.5,
     tokensPerSecond: 0
   },
   metadata: {
@@ -12877,15 +12847,14 @@ export const openrouterModels: ModelInfo[] = [{
     reason: "no endpoint OpenRouter lists as zero data retention serves minimax/minimax-h3-image-highspeed"
   },
   metrics: {
-    timeToFirstToken: 12254,
+    timeToFirstToken: 11486,
     tokensPerSecond: 0
   },
   metadata: {
     description: "MiniMax H3 Image Highspeed is the faster version of MiniMax's H3 Image model. It takes the same inputs and limits as MiniMax H3 Image: it creates images from text prompts...",
     defaultParameters: {},
     canonicalSlug: "minimax/minimax-h3-image-highspeed-20261110",
-    created: 1794363447,
-    uptime: 100
+    created: 1794363447
   }
 }, {
   id: 'minimax/minimax-m2.5',
@@ -12912,8 +12881,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 804,
-    tokensPerSecond: 55
+    timeToFirstToken: 846,
+    tokensPerSecond: 54
   },
   metadata: {
     description: "MiniMax-M2.5 is a SOTA large language model designed for real-world productivity. Trained in a diverse range of complex real-world digital working environments, M2.5 builds upon the coding expertise of M2.1...",
@@ -12950,8 +12919,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 439,
-    tokensPerSecond: 237.5
+    timeToFirstToken: 1948.5,
+    tokensPerSecond: 234
   },
   metadata: {
     description: "MiniMax-M2.7 is a next-generation large language model designed for autonomous, real-world productivity and continuous improvement. Built to actively participate in its own evolution, M2.7 integrates advanced agentic capabilities through multi-agent...",
@@ -12994,8 +12963,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 566,
-    tokensPerSecond: 203
+    timeToFirstToken: 594.5,
+    tokensPerSecond: 198
   },
   metadata: {
     description: "MiniMax-M3 is a multimodal foundation model from MiniMax. It supports text, image, and video inputs with text output, a 1M-token context window, and is suited for long-horizon agentic work, coding,...",
@@ -13076,8 +13045,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 309,
-    tokensPerSecond: 255
+    timeToFirstToken: 359,
+    tokensPerSecond: 261
   },
   metadata: {
     description: "MiniMax-M3.1-Flash is a multimodal model from MiniMax. Compared with M3, it delivers significant improvements across multiple benchmarks, particularly in complex agentic tasks, coding, and cybersecurity. It is built for complex,...",
@@ -13110,8 +13079,8 @@ export const openrouterModels: ModelInfo[] = [{
     reason: "no endpoint OpenRouter lists as zero data retention serves minimax/minimax-m4"
   },
   metrics: {
-    timeToFirstToken: 1601.5,
-    tokensPerSecond: 79
+    timeToFirstToken: 1744,
+    tokensPerSecond: 78
   },
   metadata: {
     description: "MiniMax M4 is a flagship open-weight multimodal reasoning model from MiniMax, with 66B active / 2.74T total parameters. It is suited for demanding agentic workloads, including complex software engineering, long-horizon...",
@@ -13190,8 +13159,7 @@ export const openrouterModels: ModelInfo[] = [{
       "English_Jovialman",
       "English_WhimsicalGirl",
       "English_Kind-heartedGirl"
-    ],
-    uptime: 100
+    ]
   }
 }, {
   id: 'minimax/speech-2.8-turbo',
@@ -13289,8 +13257,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 327.5,
-    tokensPerSecond: 119.5
+    timeToFirstToken: 672,
+    tokensPerSecond: 116
   },
   metadata: {
     description: "Mistral's cutting-edge language model for coding released end of July 2025. Codestral specializes in low-latency, high-frequency tasks such as fill-in-the-middle (FIM), code correction and test generation.\n\n[Blog Post](https://mistral.ai/news/codestral-25-08)",
@@ -13365,7 +13333,8 @@ export const openrouterModels: ModelInfo[] = [{
     defaultParameters: {},
     canonicalSlug: "mistralai/codestral-embed-2505",
     huggingFaceId: "",
-    created: 1761864460
+    created: 1761864460,
+    uptime: 100
   }
 }, {
   id: 'mistralai/devstral-2512',
@@ -13432,8 +13401,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 337,
-    tokensPerSecond: 71
+    timeToFirstToken: 326,
+    tokensPerSecond: 79
   },
   metadata: {
     description: "The largest model in the Ministral 3 family, Ministral 3 14B offers frontier capabilities and performance comparable to its larger Mistral Small 3.2 24B counterpart. A powerful and efficient language...",
@@ -13470,8 +13439,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 300,
-    tokensPerSecond: 151
+    timeToFirstToken: 298,
+    tokensPerSecond: 138
   },
   metadata: {
     description: "The smallest model in the Ministral 3 family, Ministral 3 3B is a powerful, efficient tiny language model with vision capabilities.",
@@ -13508,8 +13477,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 316,
-    tokensPerSecond: 98
+    timeToFirstToken: 306,
+    tokensPerSecond: 101
   },
   metadata: {
     description: "A balanced model in the Ministral 3 family, Ministral 3 8B is a powerful, efficient tiny language model with vision capabilities.",
@@ -13686,8 +13655,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 554,
-    tokensPerSecond: 89
+    timeToFirstToken: 582,
+    tokensPerSecond: 70
   },
   metadata: {
     description: "Mistral Large 3 2512 is Mistral’s most capable model to date, featuring a sparse mixture-of-experts architecture with 41B active parameters (675B total), and released under the Apache 2.0 license.",
@@ -13757,8 +13726,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 1073.5,
-    tokensPerSecond: 100
+    timeToFirstToken: 735,
+    tokensPerSecond: 146
   },
   metadata: {
     description: "Mistral Large 4 is a frontier multimodal (text and image input) model from Mistral AI built for reasoning, coding, and agentic workloads. It offers a 1M-token context window with up...",
@@ -13794,8 +13763,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 888,
-    tokensPerSecond: 74
+    timeToFirstToken: 759.5,
+    tokensPerSecond: 115
   },
   metadata: {
     description: "Mistral Medium 3.5 is a dense 128B instruction-following model from Mistral AI. It supports text and image inputs with text output, and is designed for agentic workflows, coding, and complex...",
@@ -13864,8 +13833,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 438,
-    tokensPerSecond: 63
+    timeToFirstToken: 448,
+    tokensPerSecond: 55
   },
   metadata: {
     description: "A 12B parameter model with a 128k token context length built by Mistral in collaboration with NVIDIA. The model is multilingual, supporting English, French, German, Spanish, Italian, Portuguese, Chinese, Japanese,...",
@@ -13943,8 +13912,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 214,
-    tokensPerSecond: 76
+    timeToFirstToken: 237,
+    tokensPerSecond: 72
   },
   metadata: {
     description: "Mistral Small 3 is a 24B-parameter language model optimized for low-latency performance across common AI tasks. Released under the Apache 2.0 license, it features both pre-trained and instruction-tuned versions designed...",
@@ -13983,8 +13952,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 443,
-    tokensPerSecond: 109
+    timeToFirstToken: 420,
+    tokensPerSecond: 105
   },
   metadata: {
     description: "Mistral Small 4 is the next major release in the Mistral Small family, unifying the capabilities of several flagship Mistral models into a single system. It combines strong reasoning from...",
@@ -14049,8 +14018,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 423,
-    tokensPerSecond: 55
+    timeToFirstToken: 391,
+    tokensPerSecond: 57
   },
   metadata: {
     description: "Mistral Small 3.1 24B Instruct is an upgraded variant of Mistral Small 3 (2501), featuring 24 billion parameters with advanced multimodal capabilities. It provides state-of-the-art performance in text-based reasoning and...",
@@ -14091,8 +14060,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 343,
-    tokensPerSecond: 38
+    timeToFirstToken: 327,
+    tokensPerSecond: 49
   },
   metadata: {
     description: "Mistral-Small-3.2-24B-Instruct-2506 is an updated 24B parameter model from Mistral optimized for instruction following, repetition reduction, and improved function calling. Compared to the 3.1 release, version 3.2 significantly improves accuracy on...",
@@ -14168,6 +14137,10 @@ export const openrouterModels: ModelInfo[] = [{
     zdrEndpoints: [
       "amazon-bedrock"
     ]
+  },
+  metrics: {
+    timeToFirstToken: 444,
+    tokensPerSecond: 69
   },
   metadata: {
     description: "Pixtral Large 2502 is the February 2025 version of Mistral AI's large multimodal model, following [Pixtral Large 2411](https://openrouter.ai/mistralai/pixtral-large-2411). It accepts text and image input, including documents, charts, and natural images,...",
@@ -14442,8 +14415,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 702,
-    tokensPerSecond: 61
+    timeToFirstToken: 877,
+    tokensPerSecond: 59
   },
   metadata: {
     description: "Voxtral Small is an enhancement of Mistral Small 3, incorporating state-of-the-art audio input capabilities while retaining best-in-class text performance. It excels at speech transcription, translation and audio understanding. Input audio...",
@@ -14903,7 +14876,7 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 677.5,
+    timeToFirstToken: 658,
     tokensPerSecond: 83
   },
   metadata: {
@@ -14947,8 +14920,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 313,
-    tokensPerSecond: 91
+    timeToFirstToken: 311,
+    tokensPerSecond: 106.5
   },
   metadata: {
     description: "Kimi K2.6 is Moonshot AI's next-generation multimodal model, designed for long-horizon coding, coding-driven UI/UX generation, and multi-agent orchestration. It handles complex end-to-end coding tasks across Python, Rust, and Go, and...",
@@ -14984,8 +14957,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 567,
-    tokensPerSecond: 129
+    timeToFirstToken: 587,
+    tokensPerSecond: 108
   },
   metadata: {
     description: "MoonshotAI: Kimi K2.7 Code is a coding-focused model in Moonshot AI's Kimi K2 family, built to complete end-to-end programming tasks reliably over long contexts. It uses a native multimodal mixture-of-experts...",
@@ -15045,8 +15018,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 443.5,
-    tokensPerSecond: 154
+    timeToFirstToken: 517,
+    tokensPerSecond: 147
   },
   metadata: {
     description: "Kimi K3 is a 2.8T parameter open-weight multimodal reasoning model from Moonshot AI. It is suited for complex coding, knowledge work, and long-horizon agentic workflows, and is particularly strong at...",
@@ -15145,8 +15118,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 335,
-    tokensPerSecond: 111.5
+    timeToFirstToken: 546,
+    tokensPerSecond: 116
   },
   metadata: {
     description: "Kimi K3.1 Pro is Moonshot AI's flagship open-weight multimodal reasoning model and a post-trained successor to Kimi K3, with a 1M-token context window. It is built for long-horizon coding, 3D...",
@@ -15215,15 +15188,16 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 180,
-    tokensPerSecond: 3730
+    timeToFirstToken: 59.5,
+    tokensPerSecond: 9397
   },
   metadata: {
     description: "Morph's fastest apply model for code edits. ~10,500 tokens/sec with 96% accuracy for rapid code transformations. The model requires the prompt to be in the following format: <instruction>{instruction}</instruction> <code>{initial_code}</code> <update>{edit_snippet}</update>...",
     defaultParameters: {},
     canonicalSlug: "morph/morph-v3-fast",
     huggingFaceId: "",
-    created: 1751910002
+    created: 1751910002,
+    uptime: 100
   }
 }, {
   id: 'morph/morph-v3-fast:batch',
@@ -15277,12 +15251,17 @@ export const openrouterModels: ModelInfo[] = [{
       "morph/fp8"
     ]
   },
+  metrics: {
+    timeToFirstToken: 150,
+    tokensPerSecond: 168
+  },
   metadata: {
     description: "Morph's high-accuracy apply model for complex code edits. ~4,500 tokens/sec with 98% accuracy for precise code transformations. The model requires the prompt to be in the following format: <instruction>{instruction}</instruction> <code>{initial_code}</code>...",
     defaultParameters: {},
     canonicalSlug: "morph/morph-v3-large",
     huggingFaceId: "",
-    created: 1751910858
+    created: 1751910858,
+    uptime: 100
   }
 }, {
   id: 'morph/morph-v3-large:batch',
@@ -15336,7 +15315,7 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 280,
+    timeToFirstToken: 594,
     tokensPerSecond: 0
   },
   metadata: {
@@ -15368,8 +15347,8 @@ export const openrouterModels: ModelInfo[] = [{
     reason: "no endpoint OpenRouter lists as zero data retention serves motif-technologies/motif-3"
   },
   metrics: {
-    timeToFirstToken: 265.5,
-    tokensPerSecond: 96
+    timeToFirstToken: 274,
+    tokensPerSecond: 83
   },
   metadata: {
     description: "Motif 3 is a Mixture-of-Experts language model from Motif Technologies, with 314B total and 13.2B active parameters. It is a general-purpose multilingual model for English and Korean, particularly strong at...",
@@ -15402,7 +15381,7 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 571,
+    timeToFirstToken: 176,
     tokensPerSecond: 0
   },
   metadata: {
@@ -15435,7 +15414,7 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 850,
+    timeToFirstToken: 657,
     tokensPerSecond: 0
   },
   metadata: {
@@ -15467,7 +15446,7 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 273,
+    timeToFirstToken: 2172.5,
     tokensPerSecond: 0
   },
   metadata: {
@@ -15500,7 +15479,7 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 328,
+    timeToFirstToken: 199,
     tokensPerSecond: 0
   },
   metadata: {
@@ -15655,8 +15634,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 389,
-    tokensPerSecond: 38
+    timeToFirstToken: 380,
+    tokensPerSecond: 40
   },
   metadata: {
     description: "Hermes 4 is a large-scale reasoning model built on Meta-Llama-3.1-405B and released by Nous Research. It introduces a hybrid reasoning mode, where the model can choose to deliberate internally with...",
@@ -15715,8 +15694,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 408,
-    tokensPerSecond: 231
+    timeToFirstToken: 413,
+    tokensPerSecond: 163
   },
   metadata: {
     description: "NVIDIA Nemotron 3 Nano 30B A3B is a small language MoE model with highest compute efficiency and accuracy for developers to build specialized agentic AI systems. The model is fully...",
@@ -15744,8 +15723,8 @@ export const openrouterModels: ModelInfo[] = [{
     reason: "no endpoint OpenRouter lists as zero data retention serves nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free"
   },
   metrics: {
-    timeToFirstToken: 563.5,
-    tokensPerSecond: 96
+    timeToFirstToken: 529,
+    tokensPerSecond: 94
   },
   metadata: {
     description: "NVIDIA Nemotron™ 3 Nano Omni is a 30B-A3B open multimodal model designed to function as a perception and context sub-agent in enterprise agent systems. It accepts text, image, video, and...",
@@ -15785,8 +15764,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 578,
-    tokensPerSecond: 130
+    timeToFirstToken: 655.5,
+    tokensPerSecond: 118
   },
   metadata: {
     description: "NVIDIA Nemotron 3 Super is a 120B-parameter open hybrid MoE model, activating just 12B parameters for maximum compute efficiency and accuracy in complex multi-agent applications. Built on a hybrid Mamba-Transformer...",
@@ -15831,8 +15810,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 162,
-    tokensPerSecond: 261
+    timeToFirstToken: 170,
+    tokensPerSecond: 242
   },
   metadata: {
     description: "NVIDIA Nemotron 3 Ultra is an open frontier-reasoning and orchestration model from NVIDIA, with 55B active parameters out of 550B total (MoE). Built on a hybrid Transformer-Mamba mixture-of-experts architecture, it...",
@@ -15864,8 +15843,8 @@ export const openrouterModels: ModelInfo[] = [{
     reason: "no endpoint OpenRouter lists as zero data retention serves nvidia/nemotron-3-ultra-550b-a55b:free"
   },
   metrics: {
-    timeToFirstToken: 1432,
-    tokensPerSecond: 40
+    timeToFirstToken: 1482,
+    tokensPerSecond: 39
   },
   metadata: {
     description: "NVIDIA Nemotron 3 Ultra is an open frontier-reasoning and orchestration model from NVIDIA, with 55B active parameters out of 550B total (MoE). Built on a hybrid Transformer-Mamba mixture-of-experts architecture, it...",
@@ -16015,8 +15994,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 189,
-    tokensPerSecond: 376.5
+    timeToFirstToken: 190,
+    tokensPerSecond: 348
   },
   metadata: {
     description: "NVIDIA Nemotron 3.5 Lightning is an open mixture-of-experts model from NVIDIA, with 3B active parameters out of 30B total. It is suited for high-throughput agentic workloads and specialized tasks that...",
@@ -16044,8 +16023,8 @@ export const openrouterModels: ModelInfo[] = [{
     reason: "no endpoint OpenRouter lists as zero data retention serves nvidia/nemotron-3.5-lightning:free"
   },
   metrics: {
-    timeToFirstToken: 566,
-    tokensPerSecond: 112
+    timeToFirstToken: 568,
+    tokensPerSecond: 109
   },
   metadata: {
     description: "NVIDIA Nemotron 3.5 Lightning is an open mixture-of-experts model from NVIDIA, with 3B active parameters out of 30B total. It is suited for high-throughput agentic workloads and specialized tasks that...",
@@ -16114,7 +16093,7 @@ export const openrouterModels: ModelInfo[] = [{
   },
   metrics: {
     timeToFirstToken: 146,
-    tokensPerSecond: 458
+    tokensPerSecond: 448
   },
   metadata: {
     description: "NVIDIA Nemotron 3.5 Super VL is an open multimodal mixture-of-experts model from NVIDIA, with 12B active parameters out of 120B total. It takes text, images, documents, GUI screenshots, and video...",
@@ -16142,8 +16121,8 @@ export const openrouterModels: ModelInfo[] = [{
     reason: "no endpoint OpenRouter lists as zero data retention serves nvidia/nemotron-3.5-super-vl:free"
   },
   metrics: {
-    timeToFirstToken: 1092.5,
-    tokensPerSecond: 107
+    timeToFirstToken: 1018,
+    tokensPerSecond: 104
   },
   metadata: {
     description: "NVIDIA Nemotron 3.5 Super VL is an open multimodal mixture-of-experts model from NVIDIA, with 12B active parameters out of 120B total. It takes text, images, documents, GUI screenshots, and video...",
@@ -16412,8 +16391,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 874,
-    tokensPerSecond: 128
+    timeToFirstToken: 879,
+    tokensPerSecond: 121
   },
   metadata: {
     description: "GPT-4.1 is a flagship large language model optimized for advanced instruction following, real-world software engineering, and long-context reasoning. It supports a 1 million token context window and outperforms GPT-4o and...",
@@ -16459,8 +16438,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 859,
-    tokensPerSecond: 82
+    timeToFirstToken: 835,
+    tokensPerSecond: 68
   },
   metadata: {
     description: "GPT-4.1 Mini is a mid-sized model delivering performance competitive with GPT-4o at substantially lower latency and cost. It retains a 1 million token context window and scores 45.1% on hard...",
@@ -16536,8 +16515,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 1065,
-    tokensPerSecond: 57
+    timeToFirstToken: 1019.5,
+    tokensPerSecond: 61
   },
   metadata: {
     description: "For tasks that demand low latency, GPT‑4.1 nano is the fastest and cheapest model in the GPT-4.1 series. It delivers exceptional performance at a small size with its 1 million...",
@@ -16656,8 +16635,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 492,
-    tokensPerSecond: 96
+    timeToFirstToken: 542,
+    tokensPerSecond: 97
   },
   metadata: {
     description: "GPT-4o (\"o\" for \"omni\") is OpenAI's latest AI model, supporting both text and image inputs with text outputs. It maintains the intelligence level of [GPT-4 Turbo](/models/openai/gpt-4-turbo) while being twice as...",
@@ -16694,8 +16673,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 1154,
-    tokensPerSecond: 58
+    timeToFirstToken: 1476.5,
+    tokensPerSecond: 57
   },
   metadata: {
     description: "GPT-4o (\"o\" for \"omni\") is OpenAI's latest AI model, supporting both text and image inputs with text outputs. It maintains the intelligence level of [GPT-4 Turbo](/models/openai/gpt-4-turbo) while being twice as...",
@@ -16737,8 +16716,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 482,
-    tokensPerSecond: 126.5
+    timeToFirstToken: 479,
+    tokensPerSecond: 256
   },
   metadata: {
     description: "The 2024-08-06 version of GPT-4o offers improved performance in structured outputs, with the ability to supply a JSON schema in the respone_format. Read more [here](https://openai.com/index/introducing-structured-outputs-in-the-api/). GPT-4o (\"o\" for \"omni\") is...",
@@ -16779,8 +16758,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 523.5,
-    tokensPerSecond: 117.5
+    timeToFirstToken: 590,
+    tokensPerSecond: 90
   },
   metadata: {
     description: "The 2024-11-20 version of GPT-4o offers a leveled-up creative writing ability with more natural, engaging, and tailored writing to improve relevance & readability. It’s also better at working with uploaded...",
@@ -16823,8 +16802,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 497,
-    tokensPerSecond: 81
+    timeToFirstToken: 516,
+    tokensPerSecond: 75
   },
   metadata: {
     description: "GPT-4o mini is OpenAI's newest model after [GPT-4 Omni](/models/openai/gpt-4o), supporting both text and image inputs with text outputs. As their most advanced small model, it is many multiples more affordable...",
@@ -16865,8 +16844,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 508,
-    tokensPerSecond: 68
+    timeToFirstToken: 487,
+    tokensPerSecond: 65
   },
   metadata: {
     description: "GPT-4o mini is OpenAI's newest model after [GPT-4 Omni](/models/openai/gpt-4o), supporting both text and image inputs with text outputs. As their most advanced small model, it is many multiples more affordable...",
@@ -17037,8 +17016,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 2795,
-    tokensPerSecond: 95
+    timeToFirstToken: 2678,
+    tokensPerSecond: 78
   },
   metadata: {
     description: "GPT-5 is OpenAI’s most advanced model, offering major improvements in reasoning, code quality, and user experience. It is optimized for complex tasks that require step-by-step reasoning, instruction following, and accuracy...",
@@ -17081,7 +17060,7 @@ export const openrouterModels: ModelInfo[] = [{
     reason: "no endpoint OpenRouter lists as zero data retention serves openai/gpt-5-image"
   },
   metrics: {
-    timeToFirstToken: 22687,
+    timeToFirstToken: 49264,
     tokensPerSecond: 0
   },
   metadata: {
@@ -17175,8 +17154,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 1187,
-    tokensPerSecond: 122
+    timeToFirstToken: 1079,
+    tokensPerSecond: 110
   },
   metadata: {
     description: "GPT-5 Mini is a compact version of GPT-5, designed to handle lighter-weight reasoning tasks. It provides the same instruction-following and safety-tuning benefits as GPT-5, but with reduced latency and cost....",
@@ -17265,8 +17244,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 1361,
-    tokensPerSecond: 153
+    timeToFirstToken: 1334,
+    tokensPerSecond: 165
   },
   metadata: {
     description: "GPT-5-Nano is the smallest and fastest variant in the GPT-5 system, optimized for developer tools, rapid interactions, and ultra-low latency environments. While limited in reasoning depth compared to its larger...",
@@ -17351,8 +17330,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 474,
-    tokensPerSecond: 4
+    timeToFirstToken: 13915,
+    tokensPerSecond: 8
   },
   metadata: {
     description: "GPT-5 Pro is OpenAI’s most advanced model, offering major improvements in reasoning, code quality, and user experience. It is optimized for complex tasks that require step-by-step reasoning, instruction following, and...",
@@ -17479,8 +17458,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 448,
-    tokensPerSecond: 168
+    timeToFirstToken: 502,
+    tokensPerSecond: 162
   },
   metadata: {
     description: "GPT-5.1 is the latest frontier-grade model in the GPT-5 series, offering stronger general-purpose reasoning, improved instruction adherence, and a more natural conversational style compared to GPT-5. It uses adaptive reasoning...",
@@ -17519,8 +17498,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 2589,
-    tokensPerSecond: 79
+    timeToFirstToken: 6074.5,
+    tokensPerSecond: 91
   },
   metadata: {
     description: "GPT-5.1-Codex is a specialized version of GPT-5.1 optimized for software engineering and coding workflows. It is designed for both interactive development sessions and long, independent execution of complex engineering tasks....",
@@ -17558,15 +17537,16 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 2906,
-    tokensPerSecond: 89
+    timeToFirstToken: 1991,
+    tokensPerSecond: 56
   },
   metadata: {
     description: "GPT-5.1-Codex-Max is OpenAI’s latest agentic coding model, designed for long-running, high-context software development tasks. It is based on an updated version of the 5.1 reasoning stack and trained on agentic...",
     defaultParameters: {},
     canonicalSlug: "openai/gpt-5.1-codex-max-20251204",
     huggingFaceId: "",
-    created: 1764878934
+    created: 1764878934,
+    uptime: 100
   }
 }, {
   id: 'openai/gpt-5.1-codex-mini',
@@ -17597,8 +17577,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 3110.5,
-    tokensPerSecond: 83
+    timeToFirstToken: 1859,
+    tokensPerSecond: 49
   },
   metadata: {
     description: "GPT-5.1-Codex-Mini is a smaller and faster version of GPT-5.1-Codex",
@@ -17685,8 +17665,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 1029,
-    tokensPerSecond: 60
+    timeToFirstToken: 1022,
+    tokensPerSecond: 92.5
   },
   metadata: {
     description: "GPT-5.2 is the latest frontier-grade model in the GPT-5 series, offering stronger agentic and long context perfomance compared to GPT-5.1. It uses adaptive reasoning to allocate computation dynamically, responding quickly...",
@@ -17725,15 +17705,16 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 1391,
-    tokensPerSecond: 41
+    timeToFirstToken: 1626,
+    tokensPerSecond: 65
   },
   metadata: {
     description: "GPT-5.2-Codex is an upgraded version of GPT-5.1-Codex optimized for software engineering and coding workflows. It is designed for both interactive development sessions and long, independent execution of complex engineering tasks....",
     defaultParameters: {},
     canonicalSlug: "openai/gpt-5.2-codex-20260114",
     huggingFaceId: "",
-    created: 1768409315
+    created: 1768409315,
+    uptime: 100
   }
 }, {
   id: 'openai/gpt-5.2-pro',
@@ -17768,16 +17749,13 @@ export const openrouterModels: ModelInfo[] = [{
       "openai"
     ]
   },
-  metrics: {
-    timeToFirstToken: 4560.5,
-    tokensPerSecond: 18.5
-  },
   metadata: {
     description: "GPT-5.2 Pro is OpenAI’s most advanced model, offering major improvements in agentic coding and long context performance over GPT-5 Pro. It is optimized for complex tasks that require step-by-step reasoning,...",
     defaultParameters: {},
     canonicalSlug: "openai/gpt-5.2-pro-20251211",
     huggingFaceId: "",
-    created: 1765389780
+    created: 1765389780,
+    uptime: 100
   }
 }, {
   id: 'openai/gpt-5.2-pro:batch',
@@ -17890,8 +17868,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 2505.5,
-    tokensPerSecond: 76
+    timeToFirstToken: 1842.5,
+    tokensPerSecond: 71
   },
   metadata: {
     description: "GPT-5.3-Codex is OpenAI’s most advanced agentic coding model, combining the frontier software engineering performance of GPT-5.2-Codex with the broader reasoning and professional knowledge capabilities of GPT-5.2. It achieves state-of-the-art results...",
@@ -17941,8 +17919,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 954,
-    tokensPerSecond: 109
+    timeToFirstToken: 725,
+    tokensPerSecond: 70
   },
   metadata: {
     description: "GPT-5.4 is OpenAI’s latest frontier model, unifying the Codex and GPT lines into a single system. It features a 1M+ token context window (922K input, 128K output) with support for...",
@@ -17984,7 +17962,7 @@ export const openrouterModels: ModelInfo[] = [{
     reason: "no endpoint OpenRouter lists as zero data retention serves openai/gpt-5.4-image-2"
   },
   metrics: {
-    timeToFirstToken: 26733,
+    timeToFirstToken: 48452,
     tokensPerSecond: 0
   },
   metadata: {
@@ -18035,8 +18013,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 638.5,
-    tokensPerSecond: 229
+    timeToFirstToken: 651,
+    tokensPerSecond: 151
   },
   metadata: {
     description: "GPT-5.4 mini brings the core capabilities of GPT-5.4 to a faster, more efficient model optimized for high-throughput workloads. It supports text and image inputs with strong performance across reasoning, coding,...",
@@ -18123,8 +18101,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 644.5,
-    tokensPerSecond: 105
+    timeToFirstToken: 756,
+    tokensPerSecond: 126
   },
   metadata: {
     description: "GPT-5.4 nano is the most lightweight and cost-efficient variant of the GPT-5.4 family, optimized for speed-critical and high-volume tasks. It supports text and image inputs and is designed for low-latency...",
@@ -18208,8 +18186,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 6402.5,
-    tokensPerSecond: 10.5
+    timeToFirstToken: 5583,
+    tokensPerSecond: 18
   },
   metadata: {
     description: "GPT-5.4 Pro is OpenAI's most advanced model, building on GPT-5.4's unified architecture with enhanced reasoning capabilities for complex, high-stakes tasks. It features a 1M+ token context window (922K input, 128K...",
@@ -18331,8 +18309,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 2099.5,
-    tokensPerSecond: 87
+    timeToFirstToken: 2105,
+    tokensPerSecond: 68
   },
   metadata: {
     description: "GPT-5.5 is OpenAI’s frontier model designed for complex professional workloads, building on GPT-5.4 with stronger reasoning, higher reliability, and improved token efficiency on hard tasks. It features a 1M+ token...",
@@ -18377,8 +18355,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 4254.5,
-    tokensPerSecond: 32.5
+    timeToFirstToken: 5393,
+    tokensPerSecond: 14
   },
   metadata: {
     description: "GPT-5.5 Pro is OpenAI’s high-capability model optimized for deep reasoning and accuracy on complex, high-stakes workloads. It features a 1M+ token context window (922K input, 128K output) with support for...",
@@ -18386,7 +18364,8 @@ export const openrouterModels: ModelInfo[] = [{
     canonicalSlug: "openai/gpt-5.5-pro-20260423",
     huggingFaceId: "",
     created: 1777051896,
-    knowledgeCutoff: "2025-12-01"
+    knowledgeCutoff: "2025-12-01",
+    uptime: 100
   }
 }, {
   id: 'openai/gpt-5.5-pro:batch',
@@ -18504,8 +18483,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 495,
-    tokensPerSecond: 166
+    timeToFirstToken: 466.5,
+    tokensPerSecond: 165
   },
   metadata: {
     description: "GPT-5.6 Luna is a fast, cost-efficient model in OpenAI's GPT-5.6 series. It is suited for high-volume, latency-sensitive tasks such as chat, classification, and lightweight agentic workflows, providing capable reasoning for...",
@@ -18556,8 +18535,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 7605,
-    tokensPerSecond: 120
+    timeToFirstToken: 5482,
+    tokensPerSecond: 371
   },
   metadata: {
     description: "GPT-5.6 Luna Pro is the same underlying model as [GPT-5.6 Luna](https://openrouter.ai/openai/gpt-5.6-luna), served with `reasoning.mode` set to `pro` for higher-quality responses on complex tasks. **Cost note:** pro mode spends far more...",
@@ -18682,8 +18661,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 683.5,
-    tokensPerSecond: 156.5
+    timeToFirstToken: 1039,
+    tokensPerSecond: 145.5
   },
   metadata: {
     description: "GPT-5.6 Sol is the flagship model in OpenAI's GPT-5.6 series. It is suited for complex reasoning, coding, and agentic workflows, and is particularly strong at command-line and multi-step coding tasks...",
@@ -18734,7 +18713,7 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 6375,
+    timeToFirstToken: 5512,
     tokensPerSecond: 89.5
   },
   metadata: {
@@ -18862,8 +18841,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 802,
-    tokensPerSecond: 111
+    timeToFirstToken: 1070,
+    tokensPerSecond: 116
   },
   metadata: {
     description: "GPT-5.6 Terra is a balanced model in OpenAI's GPT-5.6 series, positioned between the flagship Sol tier and the cost-efficient Luna tier. It is suited for everyday coding, reasoning, and agentic...",
@@ -18914,8 +18893,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 2321,
-    tokensPerSecond: 98
+    timeToFirstToken: 2075.5,
+    tokensPerSecond: 87
   },
   metadata: {
     description: "GPT-5.6 Terra Pro is the same underlying model as [GPT-5.6 Terra](https://openrouter.ai/openai/gpt-5.6-terra), served with `reasoning.mode` set to `pro` for higher-quality responses on complex tasks. **Cost note:** pro mode spends far more...",
@@ -19042,8 +19021,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 1098,
-    tokensPerSecond: 56
+    timeToFirstToken: 2496.5,
+    tokensPerSecond: 40
   },
   metadata: {
     description: "GPT-6 Astra is OpenAI's flagship model for demanding end-to-end work. It is suited for advanced analysis, software engineering, deep research, scientific work, and document creation, with particular strengths in long-horizon...",
@@ -19095,8 +19074,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 3187,
-    tokensPerSecond: 40
+    timeToFirstToken: 3062,
+    tokensPerSecond: 71
   },
   metadata: {
     description: "GPT-6 Astra Pro is the same underlying model as [GPT-6 Astra](https://openrouter.ai/openai/gpt-6-astra), served with `reasoning.mode` set to `pro` for higher-quality responses on complex tasks. **Cost note:** pro mode spends far more...",
@@ -19220,8 +19199,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 247,
-    tokensPerSecond: 152
+    timeToFirstToken: 260,
+    tokensPerSecond: 162
   },
   metadata: {
     description: "GPT-6 Luna is the fast, cost-efficient model in OpenAI's GPT-6 series, positioned below GPT-6 Sol. It is suited for high-volume and latency-sensitive workloads such as chat, classification, and lightweight agentic...",
@@ -19258,7 +19237,7 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 190,
+    timeToFirstToken: 192,
     tokensPerSecond: 0
   },
   metadata: {
@@ -19309,8 +19288,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 3999,
-    tokensPerSecond: 189
+    timeToFirstToken: 4715,
+    tokensPerSecond: 183.5
   },
   metadata: {
     description: "GPT-6 Luna Pro is the same underlying model as [GPT-6 Luna](https://openrouter.ai/openai/gpt-6-luna), served with `reasoning.mode` set to `pro` for higher-quality responses on complex tasks. **Cost note:** pro mode spends far more...",
@@ -19434,8 +19413,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 963,
-    tokensPerSecond: 119.5
+    timeToFirstToken: 1113,
+    tokensPerSecond: 113.5
   },
   metadata: {
     description: "GPT-6 Sol is the cost-efficient high-end model in OpenAI's GPT-6 series, positioned below the flagship GPT-6 Astra and above the fast GPT-6 Luna tier. It is suited for demanding professional...",
@@ -19485,15 +19464,14 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 2671,
-    tokensPerSecond: 42
+    timeToFirstToken: 2610,
+    tokensPerSecond: 80
   },
   metadata: {
     description: "GPT-6 Sol Pro is the same underlying model as [GPT-6 Sol](https://openrouter.ai/openai/gpt-6-sol), served with `reasoning.mode` set to `pro` for higher-quality responses on complex tasks. **Cost note:** pro mode spends far more...",
     defaultParameters: {},
     canonicalSlug: "openai/gpt-6-sol-pro-20260922",
-    created: 1790100781,
-    uptime: 100
+    created: 1790100781
   }
 }, {
   id: 'openai/gpt-6-sol-pro:batch',
@@ -19612,8 +19590,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 824,
-    tokensPerSecond: 187.5
+    timeToFirstToken: 797,
+    tokensPerSecond: 69
   },
   metadata: {
     description: "GPT-6.1 Sol is an upgrade to GPT-6 Sol from OpenAI, positioned below the flagship GPT-6 Astra in the GPT-6 series. It is suited for agentic coding, computer use, document-heavy professional...",
@@ -19665,8 +19643,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 2755.5,
-    tokensPerSecond: 57
+    timeToFirstToken: 2432.5,
+    tokensPerSecond: 47
   },
   metadata: {
     description: "GPT-6.1 Sol Pro is the same underlying model as [GPT-6.1 Sol](https://openrouter.ai/openai/gpt-6.1-sol), served with `reasoning.mode` set to `pro` for higher-quality responses on complex tasks. **Cost note:** pro mode spends far more...",
@@ -19790,8 +19768,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 780,
-    tokensPerSecond: 95
+    timeToFirstToken: 736,
+    tokensPerSecond: 92
   },
   metadata: {
     description: "GPT-6.1 Terra is the mid-tier model in OpenAI's GPT-6.1 series, priced below GPT-6.1 Sol. It is suited for everyday agentic, coding, and writing work, is particularly strong at understanding screenshots...",
@@ -19841,8 +19819,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 3059,
-    tokensPerSecond: 72.5
+    timeToFirstToken: 2891,
+    tokensPerSecond: 83
   },
   metadata: {
     description: "GPT-6.1 Terra Pro is the same underlying model as [GPT-6.1 Terra](https://openrouter.ai/openai/gpt-6.1-terra), served with `reasoning.mode` set to `pro` for higher-quality responses on complex tasks. **Cost note:** pro mode spends far more...",
@@ -19966,8 +19944,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 1715,
-    tokensPerSecond: 39
+    timeToFirstToken: 747.5,
+    tokensPerSecond: 89
   },
   metadata: {
     description: "GPT-6.2 Astra is the flagship model in the GPT-6.2 series from OpenAI, built for the hardest projects. It is suited for real-world engineering, professional work and scientific research, with stronger...",
@@ -20017,8 +19995,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 11522,
-    tokensPerSecond: 39
+    timeToFirstToken: 6735,
+    tokensPerSecond: 33.5
   },
   metadata: {
     description: "GPT-6.2 Astra Pro is the same underlying model as [GPT-6.2 Astra](https://openrouter.ai/openai/gpt-6.2-astra), served with `reasoning.mode` set to `pro` for higher-quality responses on complex tasks. **Cost note:** pro mode spends far more...",
@@ -20142,8 +20120,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 1337,
-    tokensPerSecond: 114
+    timeToFirstToken: 846,
+    tokensPerSecond: 152
   },
   metadata: {
     description: "GPT-6.2 Sol is an upgrade to GPT-6.1 Sol from OpenAI, positioned below the flagship GPT-6.2 Astra in the GPT-6.2 series. It is an efficient, versatile model for everyday work, suited...",
@@ -20193,8 +20171,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 4492,
-    tokensPerSecond: 77
+    timeToFirstToken: 2551,
+    tokensPerSecond: 64
   },
   metadata: {
     description: "GPT-6.2 Sol Pro is the same underlying model as [GPT-6.2 Sol](https://openrouter.ai/openai/gpt-6.2-sol), served with `reasoning.mode` set to `pro` for higher-quality responses on complex tasks. **Cost note:** pro mode spends far more...",
@@ -20302,8 +20280,8 @@ export const openrouterModels: ModelInfo[] = [{
     reason: "no endpoint OpenRouter lists as zero data retention serves openai/gpt-audio"
   },
   metrics: {
-    timeToFirstToken: 443,
-    tokensPerSecond: 97
+    timeToFirstToken: 366.5,
+    tokensPerSecond: 100.5
   },
   metadata: {
     description: "The gpt-audio model is OpenAI's first generally available audio model. The new snapshot features an upgraded decoder for more natural sounding voices and maintains better voice consistency. Audio is priced...",
@@ -20338,8 +20316,8 @@ export const openrouterModels: ModelInfo[] = [{
     reason: "no endpoint OpenRouter lists as zero data retention serves openai/gpt-audio-mini"
   },
   metrics: {
-    timeToFirstToken: 487,
-    tokensPerSecond: 125
+    timeToFirstToken: 581,
+    tokensPerSecond: 131
   },
   metadata: {
     description: "A cost-efficient version of GPT Audio. The new snapshot features an upgraded decoder for more natural sounding voices and maintains better voice consistency. Input is priced at $0.60 per million...",
@@ -20383,8 +20361,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 888,
-    tokensPerSecond: 101
+    timeToFirstToken: 709.5,
+    tokensPerSecond: 109
   },
   metadata: {
     description: "GPT Chat Latest points to OpenAI's stable API alias `chat-latest` that always resolves to the latest Instant chat model used in ChatGPT. As OpenAI rolls out new Instant model updates...",
@@ -20495,7 +20473,7 @@ export const openrouterModels: ModelInfo[] = [{
     reason: "no endpoint OpenRouter lists as zero data retention serves openai/gpt-image-2"
   },
   metrics: {
-    timeToFirstToken: 20062,
+    timeToFirstToken: 17355,
     tokensPerSecond: 0
   },
   metadata: {
@@ -20530,7 +20508,7 @@ export const openrouterModels: ModelInfo[] = [{
     reason: "no endpoint OpenRouter lists as zero data retention serves openai/gpt-image-2.5-flare"
   },
   metrics: {
-    timeToFirstToken: 10944.5,
+    timeToFirstToken: 10883,
     tokensPerSecond: 0
   },
   metadata: {
@@ -20565,7 +20543,7 @@ export const openrouterModels: ModelInfo[] = [{
     reason: "no endpoint OpenRouter lists as zero data retention serves openai/gpt-image-2.5-sunburst"
   },
   metrics: {
-    timeToFirstToken: 17808.5,
+    timeToFirstToken: 17635,
     tokensPerSecond: 0
   },
   metadata: {
@@ -20601,7 +20579,7 @@ export const openrouterModels: ModelInfo[] = [{
     reason: "no endpoint OpenRouter lists as zero data retention serves openai/gpt-image-2.6-flare"
   },
   metrics: {
-    timeToFirstToken: 8254,
+    timeToFirstToken: 8202,
     tokensPerSecond: 0
   },
   metadata: {
@@ -20637,7 +20615,7 @@ export const openrouterModels: ModelInfo[] = [{
     reason: "no endpoint OpenRouter lists as zero data retention serves openai/gpt-image-2.6-sunburst"
   },
   metrics: {
-    timeToFirstToken: 28456,
+    timeToFirstToken: 29945.5,
     tokensPerSecond: 0
   },
   metadata: {
@@ -20697,8 +20675,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 160,
-    tokensPerSecond: 981
+    timeToFirstToken: 137,
+    tokensPerSecond: 1031
   },
   metadata: {
     description: "gpt-oss-120b is an open-weight, 117B-parameter Mixture-of-Experts (MoE) language model from OpenAI designed for high-reasoning, agentic, and general-purpose production use cases. It activates 5.1B parameters per forward pass and is optimized...",
@@ -20780,8 +20758,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 135,
-    tokensPerSecond: 492
+    timeToFirstToken: 157,
+    tokensPerSecond: 471
   },
   metadata: {
     description: "gpt-oss-20b is an open-weight 21B parameter model released by OpenAI under the Apache 2.0 license. It uses a Mixture-of-Experts (MoE) architecture with 3.6B active parameters per forward pass, optimized for...",
@@ -20855,8 +20833,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 181,
-    tokensPerSecond: 435
+    timeToFirstToken: 196,
+    tokensPerSecond: 388
   },
   metadata: {
     description: "gpt-oss-safeguard-20b is a safety reasoning model from OpenAI built upon gpt-oss-20b. This open-weight, 21B-parameter Mixture-of-Experts (MoE) model offers lower latency for safety tasks like content classification, LLM filtering, and trust...",
@@ -20926,8 +20904,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 1906,
-    tokensPerSecond: 72
+    timeToFirstToken: 3434,
+    tokensPerSecond: 79
   },
   metadata: {
     description: "o3 is a well-rounded and powerful model across domains. It sets a new standard for math, science, coding, and visual reasoning tasks. It also excels at technical writing and instruction-following....",
@@ -21009,6 +20987,10 @@ export const openrouterModels: ModelInfo[] = [{
     safetyRetention: [
       "openai"
     ]
+  },
+  metrics: {
+    timeToFirstToken: 5744,
+    tokensPerSecond: 13
   },
   metadata: {
     description: "The o-series of models are trained with reinforcement learning to think before they answer and perform complex reasoning. The o3-pro model uses more compute to think harder and provide consistently...",
@@ -21542,7 +21524,7 @@ export const openrouterModels: ModelInfo[] = [{
     reason: "no endpoint OpenRouter lists as zero data retention serves parallel/decisions-fast"
   },
   metrics: {
-    timeToFirstToken: 760,
+    timeToFirstToken: 730,
     tokensPerSecond: 0
   },
   metadata: {
@@ -21578,8 +21560,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 254,
-    tokensPerSecond: 301.5
+    timeToFirstToken: 224,
+    tokensPerSecond: 251
   },
   metadata: {
     description: "Particle-1 is a token-efficient agentic coding model from Particle AI, post-trained on DeepSeek V4.1 Flash. It is suited for software engineering work such as terminal workflows, codebase changes, and data...",
@@ -21607,8 +21589,8 @@ export const openrouterModels: ModelInfo[] = [{
     reason: "no endpoint OpenRouter lists as zero data retention serves particle-ai/particle-1:free"
   },
   metrics: {
-    timeToFirstToken: 5729,
-    tokensPerSecond: 37
+    timeToFirstToken: 6110,
+    tokensPerSecond: 34.5
   },
   metadata: {
     description: "Particle-1 is a token-efficient agentic coding model from Particle AI, post-trained on DeepSeek V4.1 Flash. It is suited for software engineering work such as terminal workflows, codebase changes, and data...",
@@ -21641,8 +21623,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 702,
-    tokensPerSecond: 29
+    timeToFirstToken: 651,
+    tokensPerSecond: 32.5
   },
   metadata: {
     description: "Perceptron Mk1 (Mark One) is Perceptron's highest-quality vision-language model for video and embodied reasoning.** It accepts image and video inputs paired with natural language queries, and produces detailed visual understanding...",
@@ -21676,8 +21658,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 673,
-    tokensPerSecond: 129
+    timeToFirstToken: 368.5,
+    tokensPerSecond: 112
   },
   metadata: {
     description: "Perceptron Mk1.5 is Perceptron's embodied reasoning model for physical agents. It accepts text, image, video, and audio input, and answers with text plus optional structured annotations: points, boxes, polygons, tracks,...",
@@ -21708,7 +21690,7 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 375,
+    timeToFirstToken: 124,
     tokensPerSecond: 0
   },
   metadata: {
@@ -21739,7 +21721,7 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 279,
+    timeToFirstToken: 302,
     tokensPerSecond: 0
   },
   metadata: {
@@ -21771,7 +21753,7 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 293,
+    timeToFirstToken: 337,
     tokensPerSecond: 0
   },
   metadata: {
@@ -21961,8 +21943,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 858,
-    tokensPerSecond: 127
+    timeToFirstToken: 1379,
+    tokensPerSecond: 106
   },
   metadata: {
     description: "Sonar is lightweight, affordable, fast, and simple to use — now featuring citations and the ability to customize sources. It is designed for companies seeking to integrate lightweight question-and-answer features...",
@@ -22002,8 +21984,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 130117.5,
-    tokensPerSecond: 49
+    timeToFirstToken: 53971,
+    tokensPerSecond: 0
   },
   metadata: {
     description: "Sonar Deep Research is a research-focused model designed for multi-step retrieval, synthesis, and reasoning across complex topics. It autonomously searches, reads, and evaluates sources, refining its approach as it gathers...",
@@ -22039,8 +22021,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 1837,
-    tokensPerSecond: 102
+    timeToFirstToken: 963,
+    tokensPerSecond: 138
   },
   metadata: {
     description: "Note: Sonar Pro pricing includes Perplexity search pricing. See [details here](https://docs.perplexity.ai/guides/pricing#detailed-pricing-breakdown-for-sonar-reasoning-pro-and-sonar-pro) For enterprises seeking more advanced capabilities, the Sonar Pro API can handle in-depth, multi-step queries with added extensibility, like...",
@@ -22077,8 +22059,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 7949,
-    tokensPerSecond: 58
+    timeToFirstToken: 7173,
+    tokensPerSecond: 62
   },
   metadata: {
     description: "Exclusively available on the OpenRouter API, Sonar Pro's new Pro Search mode is Perplexity's most advanced agentic search system. It is designed for deeper reasoning and analysis. Pricing is based...",
@@ -22115,8 +22097,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 21082,
-    tokensPerSecond: 8
+    timeToFirstToken: 33401.5,
+    tokensPerSecond: 10
   },
   metadata: {
     description: "Note: Sonar Pro pricing includes Perplexity search pricing. See [details here](https://docs.perplexity.ai/guides/pricing#detailed-pricing-breakdown-for-sonar-reasoning-pro-and-sonar-pro) Sonar Reasoning Pro is a premier reasoning model powered by DeepSeek R1 with Chain of Thought (CoT). Designed for...",
@@ -22149,8 +22131,8 @@ export const openrouterModels: ModelInfo[] = [{
     reason: "no endpoint OpenRouter lists as zero data retention serves prism-ml/ternary-bonsai-2-27b"
   },
   metrics: {
-    timeToFirstToken: 675.5,
-    tokensPerSecond: 21
+    timeToFirstToken: 423,
+    tokensPerSecond: 36
   },
   metadata: {
     description: "Bonsai 2 27B is a 27B-parameter reasoning model from PrismML derived from Qwen3.8-27B. It supports coding, mathematics, tool calling, and image understanding with a 262K-token context window. Ternary compression shrinks...",
@@ -22161,8 +22143,7 @@ export const openrouterModels: ModelInfo[] = [{
     },
     canonicalSlug: "prism-ml/ternary-bonsai-2-27b-20260918",
     huggingFaceId: "prism-ml/Ternary-Bonsai-2-27B-gguf",
-    created: 1789754046,
-    uptime: 100
+    created: 1789754046
   }
 }, {
   id: 'prism-ml/ternary-bonsai-2-9b',
@@ -22186,8 +22167,8 @@ export const openrouterModels: ModelInfo[] = [{
     reason: "no endpoint OpenRouter lists as zero data retention serves prism-ml/ternary-bonsai-2-9b"
   },
   metrics: {
-    timeToFirstToken: 402,
-    tokensPerSecond: 93
+    timeToFirstToken: 412,
+    tokensPerSecond: 57
   },
   metadata: {
     description: "Ternary Bonsai 2 9B is PrismML’s compact, open-weight language model for conversational AI, reasoning, and tool use. Built on Qwen3.5, it uses ternary weights packed into 2 bits for efficient...",
@@ -22198,8 +22179,7 @@ export const openrouterModels: ModelInfo[] = [{
     },
     canonicalSlug: "prism-ml/ternary-bonsai-2-9b-20261015",
     huggingFaceId: "prism-ml/Ternary-Bonsai-2-9B-gguf",
-    created: 1792130995,
-    uptime: 100
+    created: 1792130995
   }
 }, {
   id: 'qwen/qwen-2.5-72b-instruct',
@@ -22226,8 +22206,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 244,
-    tokensPerSecond: 37
+    timeToFirstToken: 435,
+    tokensPerSecond: 31
   },
   metadata: {
     description: "Qwen2.5 72B is the latest series of Qwen large language models. Qwen2.5 brings the following improvements upon Qwen2: - Significantly more knowledge and has greatly improved capabilities in coding and...",
@@ -22262,8 +22242,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 402,
-    tokensPerSecond: 43
+    timeToFirstToken: 336,
+    tokensPerSecond: 42
   },
   metadata: {
     description: "Qwen2.5-Coder is the latest series of Code-Specific Qwen large language models (formerly known as CodeQwen). Qwen2.5-Coder brings the following improvements upon CodeQwen1.5: - Significantly improvements in **code generation**, **code reasoning**...",
@@ -22310,7 +22290,8 @@ export const openrouterModels: ModelInfo[] = [{
       "longchuanshu_v3.6",
       "loongmary",
       "loongeva_v3.6"
-    ]
+    ],
+    uptime: 100
   }
 }, {
   id: 'qwen/qwen-audio-3.0-tts-plus',
@@ -22338,8 +22319,7 @@ export const openrouterModels: ModelInfo[] = [{
     voices: [
       "longanlingxin",
       "longanlufeng"
-    ],
-    uptime: 100
+    ]
   }
 }, {
   id: 'qwen/qwen-audio-3.1-tts-flash',
@@ -22519,8 +22499,7 @@ export const openrouterModels: ModelInfo[] = [{
       "qwen-audio-3.1-tts-flash-bayu_ms",
       "qwen-audio-3.1-tts-flash-sailom_th",
       "qwen-audio-3.1-tts-flash-hiraya_tl"
-    ],
-    uptime: 100
+    ]
   }
 }, {
   id: 'qwen/qwen-audio-3.1-tts-plus',
@@ -22574,6 +22553,10 @@ export const openrouterModels: ModelInfo[] = [{
     zdr: false,
     reason: "no endpoint OpenRouter lists as zero data retention serves qwen/qwen-image-2.1-pro"
   },
+  metrics: {
+    timeToFirstToken: 40277,
+    tokensPerSecond: 0
+  },
   metadata: {
     description: "Qwen Image 2.1 Pro is an image generation and editing model from Qwen, the higher-quality tier of the Qwen Image 2.1 series. Choose it over Qwen Image 2.1 Turbo when...",
     defaultParameters: {},
@@ -22602,7 +22585,7 @@ export const openrouterModels: ModelInfo[] = [{
     reason: "no endpoint OpenRouter lists as zero data retention serves qwen/qwen-image-2.1-turbo"
   },
   metrics: {
-    timeToFirstToken: 15637,
+    timeToFirstToken: 20144.5,
     tokensPerSecond: 0
   },
   metadata: {
@@ -22634,7 +22617,7 @@ export const openrouterModels: ModelInfo[] = [{
     reason: "no endpoint OpenRouter lists as zero data retention serves qwen/qwen-image-3"
   },
   metrics: {
-    timeToFirstToken: 58505.5,
+    timeToFirstToken: 86520,
     tokensPerSecond: 0
   },
   metadata: {
@@ -22665,7 +22648,7 @@ export const openrouterModels: ModelInfo[] = [{
     reason: "no endpoint OpenRouter lists as zero data retention serves qwen/qwen-image-3-pro"
   },
   metrics: {
-    timeToFirstToken: 150348,
+    timeToFirstToken: 189617,
     tokensPerSecond: 0
   },
   metadata: {
@@ -22697,8 +22680,8 @@ export const openrouterModels: ModelInfo[] = [{
     reason: "no endpoint OpenRouter lists as zero data retention serves qwen/qwen-plus"
   },
   metrics: {
-    timeToFirstToken: 551,
-    tokensPerSecond: 123
+    timeToFirstToken: 578,
+    tokensPerSecond: 91
   },
   metadata: {
     description: "Qwen-Plus, based on the Qwen2.5 foundation model, is a 131K context model with a balanced performance, speed, and cost combination.",
@@ -22734,8 +22717,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 806,
-    tokensPerSecond: 39
+    timeToFirstToken: 828,
+    tokensPerSecond: 25
   },
   metadata: {
     description: "Qwen2.5-VL is proficient in recognizing common objects such as flowers, birds, fish, and insects. It is also highly capable of analyzing texts, charts, icons, graphics, and layouts within images.",
@@ -22773,8 +22756,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 861,
-    tokensPerSecond: 71
+    timeToFirstToken: 810,
+    tokensPerSecond: 72
   },
   metadata: {
     description: "Qwen3-14B is a dense 14.8B parameter causal language model from the Qwen3 series, designed for both complex reasoning and efficient dialogue. It supports seamless switching between a \"thinking\" mode for...",
@@ -22814,8 +22797,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 442,
-    tokensPerSecond: 42
+    timeToFirstToken: 455,
+    tokensPerSecond: 47
   },
   metadata: {
     description: "Qwen3-235B-A22B-Instruct-2507 is a multilingual, instruction-tuned mixture-of-experts language model based on the Qwen3-235B architecture, with 22B active parameters per forward pass. It is optimized for general-purpose text generation, including instruction following,...",
@@ -22852,8 +22835,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 407,
-    tokensPerSecond: 121.5
+    timeToFirstToken: 298,
+    tokensPerSecond: 113
   },
   metadata: {
     description: "Qwen3, the latest generation in the Qwen large language model series, features both dense and mixture-of-experts (MoE) architectures to excel in reasoning, multilingual support, and advanced agent tasks. Its unique...",
@@ -22889,8 +22872,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 340,
-    tokensPerSecond: 57
+    timeToFirstToken: 313,
+    tokensPerSecond: 59
   },
   metadata: {
     description: "Qwen3-30B-A3B-Instruct-2507 is a 30.5B-parameter mixture-of-experts language model from Qwen, with 3.3B active parameters per inference. It operates in non-thinking mode and is designed for high-quality instruction following, multilingual understanding, and...",
@@ -22899,7 +22882,7 @@ export const openrouterModels: ModelInfo[] = [{
     huggingFaceId: "Qwen/Qwen3-30B-A3B-Instruct-2507",
     created: 1753806965,
     knowledgeCutoff: "2025-06-30",
-    uptime: 86.66666666666667
+    uptime: 100
   }
 }, {
   id: 'qwen/qwen3-32b',
@@ -22928,8 +22911,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 306,
-    tokensPerSecond: 50
+    timeToFirstToken: 352,
+    tokensPerSecond: 42
   },
   metadata: {
     description: "Qwen3-32B is a dense 32.8B parameter causal language model from the Qwen3 series, optimized for both complex reasoning and efficient dialogue. It supports seamless switching between a \"thinking\" mode for...",
@@ -23026,8 +23009,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 529,
-    tokensPerSecond: 126
+    timeToFirstToken: 522.5,
+    tokensPerSecond: 80
   },
   metadata: {
     description: "Qwen3-Coder-480B-A35B-Instruct is a Mixture-of-Experts (MoE) code generation model developed by the Qwen team. It is optimized for agentic coding tasks such as function calling, tool use, and long-context reasoning over...",
@@ -23062,8 +23045,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 551.5,
-    tokensPerSecond: 147
+    timeToFirstToken: 545,
+    tokensPerSecond: 100
   },
   metadata: {
     description: "Qwen3-Coder-30B-A3B-Instruct is a 30.5B parameter Mixture-of-Experts (MoE) model with 128 experts (8 active per forward pass), designed for advanced code generation, repository-scale understanding, and agentic tool use. Built on the...",
@@ -23097,8 +23080,8 @@ export const openrouterModels: ModelInfo[] = [{
     reason: "no endpoint OpenRouter lists as zero data retention serves qwen/qwen3-coder-flash"
   },
   metrics: {
-    timeToFirstToken: 850,
-    tokensPerSecond: 66
+    timeToFirstToken: 809,
+    tokensPerSecond: 68
   },
   metadata: {
     description: "Qwen3 Coder Flash is Alibaba's fast and cost efficient version of their proprietary Qwen3 Coder Plus. It is a powerful coding agent model specializing in autonomous programming via tool calling...",
@@ -23134,8 +23117,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 915,
-    tokensPerSecond: 41
+    timeToFirstToken: 635,
+    tokensPerSecond: 37
   },
   metadata: {
     description: "Qwen3-Coder-Next is an open-weight causal language model optimized for coding agents and local development workflows. It uses a sparse MoE design with 80B total parameters and only 3B activated per...",
@@ -23249,8 +23232,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 208,
-    tokensPerSecond: 122
+    timeToFirstToken: 211,
+    tokensPerSecond: 174.5
   },
   metadata: {
     description: "Qwen3-Next-80B-A3B-Instruct is an instruction-tuned chat model in the Qwen3-Next series optimized for fast, stable responses without “thinking” traces. It targets complex tasks across reasoning, code generation, knowledge QA, and multilingual...",
@@ -23287,7 +23270,8 @@ export const openrouterModels: ModelInfo[] = [{
     defaultParameters: {},
     canonicalSlug: "qwen/qwen3-reranker-0.6b",
     huggingFaceId: "Qwen/Qwen3-Reranker-0.6B",
-    created: 1787717855
+    created: 1787717855,
+    uptime: 100
   }
 }, {
   id: 'qwen/qwen3-reranker-8b',
@@ -23355,8 +23339,7 @@ export const openrouterModels: ModelInfo[] = [{
       "aiden",
       "ono_anna",
       "sohee"
-    ],
-    uptime: 100
+    ]
   }
 }, {
   id: 'qwen/qwen3-vl-235b-a22b-instruct',
@@ -23385,8 +23368,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 869,
-    tokensPerSecond: 33
+    timeToFirstToken: 927,
+    tokensPerSecond: 37
   },
   metadata: {
     description: "Qwen3-VL-235B-A22B Instruct is an open-weight multimodal model that unifies strong text generation with visual understanding across images and video. The Instruct model targets general vision-language use (VQA, document parsing, chart/table...",
@@ -23424,8 +23407,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 399,
-    tokensPerSecond: 40
+    timeToFirstToken: 328,
+    tokensPerSecond: 58
   },
   metadata: {
     description: "Qwen3-VL-30B-A3B-Instruct is a multimodal model that unifies strong text generation with visual understanding for images and videos. Its Instruct variant optimizes instruction-following for general multimodal tasks. It excels in perception...",
@@ -23466,8 +23449,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 637,
-    tokensPerSecond: 48
+    timeToFirstToken: 630,
+    tokensPerSecond: 57
   },
   metadata: {
     description: "Qwen3-VL-8B-Instruct is a multimodal vision-language model from the Qwen3-VL series, built for high-fidelity understanding and reasoning across text, images, and video. It features improved multimodal fusion with Interleaved-MRoPE for long-horizon...",
@@ -23501,8 +23484,8 @@ export const openrouterModels: ModelInfo[] = [{
     reason: "no endpoint OpenRouter lists as zero data retention serves qwen/qwen3.5-122b-a10b"
   },
   metrics: {
-    timeToFirstToken: 511,
-    tokensPerSecond: 110
+    timeToFirstToken: 714,
+    tokensPerSecond: 109
   },
   metadata: {
     description: "The Qwen3.5 122B-A10B native vision-language model is built on a hybrid architecture that integrates a linear attention mechanism with a sparse mixture-of-experts model, achieving higher inference efficiency. In terms of...",
@@ -23542,7 +23525,7 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 275,
+    timeToFirstToken: 393,
     tokensPerSecond: 77
   },
   metadata: {
@@ -23585,8 +23568,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 473.5,
-    tokensPerSecond: 130
+    timeToFirstToken: 468,
+    tokensPerSecond: 169
   },
   metadata: {
     description: "The Qwen3.5 Series 35B-A3B is a native vision-language model designed with a hybrid architecture that integrates linear attention mechanisms and a sparse mixture-of-experts model, achieving higher inference efficiency. Its overall...",
@@ -23629,8 +23612,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 632,
-    tokensPerSecond: 70
+    timeToFirstToken: 502,
+    tokensPerSecond: 62
   },
   metadata: {
     description: "The Qwen3.5 series 397B-A17B native vision-language model is built on a hybrid architecture that integrates a linear attention mechanism with a sparse mixture-of-experts model, achieving higher inference efficiency. It delivers...",
@@ -23658,7 +23641,7 @@ export const openrouterModels: ModelInfo[] = [{
     text: {
       input: 0.08499999999999999,
       output: 0.125,
-      cached: 0.0765
+      cached: 0.07600000000000001
     }
   },
   privacy: {
@@ -23676,8 +23659,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 189,
-    tokensPerSecond: 186
+    timeToFirstToken: 150,
+    tokensPerSecond: 208
   },
   metadata: {
     description: "Qwen3.5-9B is a multimodal foundation model from the Qwen3.5 family, designed to deliver strong reasoning, coding, and visual understanding in an efficient 9B-parameter architecture. It uses a unified vision-language design...",
@@ -23708,8 +23691,8 @@ export const openrouterModels: ModelInfo[] = [{
     reason: "no endpoint OpenRouter lists as zero data retention serves qwen/qwen3.5-flash-02-23"
   },
   metrics: {
-    timeToFirstToken: 619,
-    tokensPerSecond: 83
+    timeToFirstToken: 474,
+    tokensPerSecond: 88
   },
   metadata: {
     description: "The Qwen3.5 native vision-language Flash models are built on a hybrid architecture that integrates a linear attention mechanism with a sparse mixture-of-experts model, achieving higher inference efficiency. Compared to the...",
@@ -23739,7 +23722,7 @@ export const openrouterModels: ModelInfo[] = [{
     reason: "no endpoint OpenRouter lists as zero data retention serves qwen/qwen3.5-plus-02-15"
   },
   metrics: {
-    timeToFirstToken: 1409.5,
+    timeToFirstToken: 1050,
     tokensPerSecond: 52
   },
   metadata: {
@@ -23772,8 +23755,8 @@ export const openrouterModels: ModelInfo[] = [{
     reason: "no endpoint OpenRouter lists as zero data retention serves qwen/qwen3.5-plus-20260420"
   },
   metrics: {
-    timeToFirstToken: 1647,
-    tokensPerSecond: 69
+    timeToFirstToken: 728,
+    tokensPerSecond: 60
   },
   metadata: {
     description: "Qwen3.5 Plus (April 2026) is a large-scale multimodal language model from Alibaba. It accepts text, image, and video input and produces text output, with a 1M token context window. This...",
@@ -23812,7 +23795,7 @@ export const openrouterModels: ModelInfo[] = [{
   },
   metrics: {
     timeToFirstToken: 251,
-    tokensPerSecond: 76
+    tokensPerSecond: 116
   },
   metadata: {
     description: "Qwen3.6 27B is a dense 27-billion-parameter language model from the Qwen Team at Alibaba, released in April 2026. It features hybrid multimodal capabilities — accepting text, image, and video inputs...",
@@ -23834,9 +23817,9 @@ export const openrouterModels: ModelInfo[] = [{
   supportedParameters: new Set(['frequencyPenalty', 'reason', 'logitBias', 'logProbabilities', 'maxTokens', 'presencePenalty', 'responseFormat', 'seed', 'stop', 'structuredOutput', 'temperature', 'toolChoice', 'tools', 'topP']),
   pricing: {
     text: {
-      input: 0.12,
-      output: 0.8999999999999999,
-      cached: 0.108
+      input: 0.117,
+      output: 0.878,
+      cached: 0.105
     }
   },
   privacy: {
@@ -23855,8 +23838,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 299,
-    tokensPerSecond: 290
+    timeToFirstToken: 295,
+    tokensPerSecond: 434
   },
   metadata: {
     description: "Qwen3.6-35B-A3B is an open-weight multimodal model from Alibaba Cloud with 35 billion total parameters and 3 billion active parameters per token. It uses a hybrid sparse mixture-of-experts architecture combining Gated...",
@@ -23892,8 +23875,8 @@ export const openrouterModels: ModelInfo[] = [{
     reason: "no endpoint OpenRouter lists as zero data retention serves qwen/qwen3.6-flash"
   },
   metrics: {
-    timeToFirstToken: 609,
-    tokensPerSecond: 96
+    timeToFirstToken: 569.5,
+    tokensPerSecond: 81
   },
   metadata: {
     description: "Qwen3.6 Flash is a fast, efficient language model from Alibaba's Qwen 3.6 series. It supports text, image, and video input with a 1M token context window. Tiered pricing kicks in...",
@@ -23924,8 +23907,8 @@ export const openrouterModels: ModelInfo[] = [{
     reason: "no endpoint OpenRouter lists as zero data retention serves qwen/qwen3.6-plus"
   },
   metrics: {
-    timeToFirstToken: 1347,
-    tokensPerSecond: 45
+    timeToFirstToken: 1334,
+    tokensPerSecond: 37
   },
   metadata: {
     description: "Qwen 3.6 Plus builds on a hybrid architecture that combines efficient linear attention with sparse mixture-of-experts routing, enabling strong scalability and high-performance inference. Compared to the 3.5 series, it delivers...",
@@ -23958,8 +23941,8 @@ export const openrouterModels: ModelInfo[] = [{
     reason: "no endpoint OpenRouter lists as zero data retention serves qwen/qwen3.7-flash"
   },
   metrics: {
-    timeToFirstToken: 586,
-    tokensPerSecond: 74
+    timeToFirstToken: 580,
+    tokensPerSecond: 77
   },
   metadata: {
     description: "Qwen3.7 Flash is a vision-language reasoning model from Alibaba. It is suited for multimodal agents, visual coding, search, and computer interaction, with strengths in object recognition, spatial understanding, and real-world...",
@@ -23991,8 +23974,8 @@ export const openrouterModels: ModelInfo[] = [{
     reason: "no endpoint OpenRouter lists as zero data retention serves qwen/qwen3.7-max"
   },
   metrics: {
-    timeToFirstToken: 1059,
-    tokensPerSecond: 68
+    timeToFirstToken: 1046,
+    tokensPerSecond: 47.5
   },
   metadata: {
     description: "Qwen3.7-Max is the flagship model in Alibaba's Qwen3.7 series. It supports text input and output and is designed for agent-centric workloads, with particular strengths in coding, office and productivity tasks,...",
@@ -24024,7 +24007,7 @@ export const openrouterModels: ModelInfo[] = [{
     reason: "no endpoint OpenRouter lists as zero data retention serves qwen/qwen3.7-plus"
   },
   metrics: {
-    timeToFirstToken: 1221,
+    timeToFirstToken: 1207,
     tokensPerSecond: 42
   },
   metadata: {
@@ -24089,8 +24072,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 790,
-    tokensPerSecond: 124
+    timeToFirstToken: 792,
+    tokensPerSecond: 126
   },
   metadata: {
     description: "Qwen3.8 2.4T A95B is an open-weight sparse mixture-of-experts model from Qwen and the open-weight variant of [Qwen3.8 Max](/qwen/qwen3.8-max), with 95 billion active parameters out of 2.4 trillion total. It is...",
@@ -24147,8 +24130,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 219,
-    tokensPerSecond: 855
+    timeToFirstToken: 196,
+    tokensPerSecond: 866.5
   },
   metadata: {
     description: "Qwen3.8 27B is an open-weight dense vision-language model from Qwen. It is suited for coding, professional workflows, research, multimodal interaction, and long-running agent tasks, with flexible thinking that can be...",
@@ -24219,8 +24202,8 @@ export const openrouterModels: ModelInfo[] = [{
     reason: "no endpoint OpenRouter lists as zero data retention serves qwen/qwen3.8-flash"
   },
   metrics: {
-    timeToFirstToken: 728,
-    tokensPerSecond: 76
+    timeToFirstToken: 727,
+    tokensPerSecond: 78
   },
   metadata: {
     description: "Qwen3.8 Flash is a multimodal reasoning model from Alibaba. It is suited for coding assistance, agentic workflows, visual understanding, document and codebase analysis, desktop interaction, chart analysis, and long-video analysis.",
@@ -24253,8 +24236,8 @@ export const openrouterModels: ModelInfo[] = [{
     reason: "no endpoint OpenRouter lists as zero data retention serves qwen/qwen3.8-max-0902"
   },
   metrics: {
-    timeToFirstToken: 1699,
-    tokensPerSecond: 37
+    timeToFirstToken: 1754.5,
+    tokensPerSecond: 35
   },
   metadata: {
     description: "Qwen3.8 Max 0902 is an updated snapshot of Qwen3.8 Max from Alibaba's Qwen team. It is a 2.4-trillion-parameter mixture-of-experts model that accepts text, image, and video input and returns text,...",
@@ -24315,8 +24298,8 @@ export const openrouterModels: ModelInfo[] = [{
     reason: "no endpoint OpenRouter lists as zero data retention serves qwen/qwen3.8-max-prime"
   },
   metrics: {
-    timeToFirstToken: 1550,
-    tokensPerSecond: 69
+    timeToFirstToken: 1309.5,
+    tokensPerSecond: 71
   },
   metadata: {
     description: "Qwen3.8 Max Prime is a higher-throughput variant of Qwen3.8 Max from Alibaba's Qwen team, served as a separate SKU at a higher price point. It accepts text, image, and video...",
@@ -24347,8 +24330,8 @@ export const openrouterModels: ModelInfo[] = [{
     reason: "no endpoint OpenRouter lists as zero data retention serves qwen/qwen3.8-omni-flash"
   },
   metrics: {
-    timeToFirstToken: 1452,
-    tokensPerSecond: 65
+    timeToFirstToken: 1842,
+    tokensPerSecond: 54
   },
   metadata: {
     description: "Qwen3.8 Omni Flash is an omni-modal reasoning model from Alibaba, the first Qwen model built around agentic capabilities with native audio-video understanding. It is suited for audio-video analysis and summarization,...",
@@ -24390,8 +24373,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 295,
-    tokensPerSecond: 239
+    timeToFirstToken: 293,
+    tokensPerSecond: 220
   },
   metadata: {
     description: "Qwen4-35B-A3B is an open-weight multimodal model from Alibaba's Qwen team, built on the same architecture as Qwen4 Max. It is suited for coding, tool-driven agents, and long-running knowledge work, and...",
@@ -24429,8 +24412,8 @@ export const openrouterModels: ModelInfo[] = [{
     reason: "no endpoint OpenRouter lists as zero data retention serves qwen/qwen4-max"
   },
   metrics: {
-    timeToFirstToken: 1770,
-    tokensPerSecond: 65
+    timeToFirstToken: 1725,
+    tokensPerSecond: 61
   },
   metadata: {
     description: "Qwen4 Max is the flagship model in Alibaba's Qwen4 series. It accepts text, image, and video input and returns text, with a 1M-token context window and reasoning enabled by default....",
@@ -24465,8 +24448,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 735,
-    tokensPerSecond: 140
+    timeToFirstToken: 445,
+    tokensPerSecond: 85
   },
   metadata: {
     description: "DaisyRose 27B is an open-weight multimodal reasoning model from RadixArk, trained from [Qwen3.8 27B](https://openrouter.ai/qwen/qwen3.8-27b) using reinforcement learning only on long-horizon agent tasks, with no supervised fine-tuning or distillation. It is...",
@@ -24477,8 +24460,7 @@ export const openrouterModels: ModelInfo[] = [{
     },
     canonicalSlug: "radixark/daisyrose-27b-20261120",
     huggingFaceId: "RadixArk/DaisyRose-27B",
-    created: 1795222188,
-    uptime: 100
+    created: 1795222188
   }
 }, {
   id: 'recraft/recraft-v2',
@@ -24501,7 +24483,7 @@ export const openrouterModels: ModelInfo[] = [{
     reason: "no endpoint OpenRouter lists as zero data retention serves recraft/recraft-v2"
   },
   metrics: {
-    timeToFirstToken: 5199.5,
+    timeToFirstToken: 3908.5,
     tokensPerSecond: 0
   },
   metadata: {
@@ -24531,7 +24513,7 @@ export const openrouterModels: ModelInfo[] = [{
     reason: "no endpoint OpenRouter lists as zero data retention serves recraft/recraft-v3"
   },
   metrics: {
-    timeToFirstToken: 5714,
+    timeToFirstToken: 3856,
     tokensPerSecond: 0
   },
   metadata: {
@@ -24561,7 +24543,7 @@ export const openrouterModels: ModelInfo[] = [{
     reason: "no endpoint OpenRouter lists as zero data retention serves recraft/recraft-v4"
   },
   metrics: {
-    timeToFirstToken: 6403.5,
+    timeToFirstToken: 3230,
     tokensPerSecond: 0
   },
   metadata: {
@@ -24589,6 +24571,10 @@ export const openrouterModels: ModelInfo[] = [{
   privacy: {
     zdr: false,
     reason: "no endpoint OpenRouter lists as zero data retention serves recraft/recraft-v4-pro"
+  },
+  metrics: {
+    timeToFirstToken: 3520,
+    tokensPerSecond: 0
   },
   metadata: {
     description: "Recraft V4 Pro is an image generation model from Recraft. It supports text and image inputs with image output at ~2K resolution across multiple aspect ratios, double the resolution of...",
@@ -24642,6 +24628,10 @@ export const openrouterModels: ModelInfo[] = [{
     zdr: false,
     reason: "no endpoint OpenRouter lists as zero data retention serves recraft/recraft-v4-styles"
   },
+  metrics: {
+    timeToFirstToken: 20497,
+    tokensPerSecond: 0
+  },
   metadata: {
     description: "Recraft V4 Styles is a style-consistent image generation model from Recraft. Every request requires at least one style reference image and generates a new image that reproduces the reference's rendering...",
     defaultParameters: {},
@@ -24667,6 +24657,10 @@ export const openrouterModels: ModelInfo[] = [{
   privacy: {
     zdr: false,
     reason: "no endpoint OpenRouter lists as zero data retention serves recraft/recraft-v4-styles-pro"
+  },
+  metrics: {
+    timeToFirstToken: 28113.5,
+    tokensPerSecond: 0
   },
   metadata: {
     description: "Recraft V4 Styles Pro is a style-consistent image generation model from Recraft. Every request requires at least one style reference image and generates a new image that reproduces the reference's...",
@@ -24720,6 +24714,10 @@ export const openrouterModels: ModelInfo[] = [{
     zdr: false,
     reason: "no endpoint OpenRouter lists as zero data retention serves recraft/recraft-v4-styles-vector"
   },
+  metrics: {
+    timeToFirstToken: 20008,
+    tokensPerSecond: 0
+  },
   metadata: {
     description: "Recraft V4 Styles Vector is a style-consistent image generation model from Recraft. Every request requires at least one style reference image and generates a new image that reproduces the reference's...",
     defaultParameters: {},
@@ -24772,6 +24770,10 @@ export const openrouterModels: ModelInfo[] = [{
     zdr: false,
     reason: "no endpoint OpenRouter lists as zero data retention serves recraft/recraft-v4.1"
   },
+  metrics: {
+    timeToFirstToken: 3953,
+    tokensPerSecond: 0
+  },
   metadata: {
     description: "Recraft V4.1 is an image generation model from Recraft tuned for high aesthetics. It supports text and image inputs with image output at ~1K resolution across multiple aspect ratios, with...",
     defaultParameters: {},
@@ -24799,14 +24801,15 @@ export const openrouterModels: ModelInfo[] = [{
     reason: "no endpoint OpenRouter lists as zero data retention serves recraft/recraft-v4.1-flash"
   },
   metrics: {
-    timeToFirstToken: 1138,
+    timeToFirstToken: 1256,
     tokensPerSecond: 0
   },
   metadata: {
     description: "Recraft V4.1 Flash is a text-to-image model from Recraft, the speed and cost tier of the V4.1 family. It generates ~1K raster images in about 1.5 seconds end to end,...",
     defaultParameters: {},
     canonicalSlug: "recraft/recraft-v4.1-flash-20260923",
-    created: 1790177946
+    created: 1790177946,
+    uptime: 100
   }
 }, {
   id: 'recraft/recraft-v4.1-flash-v2',
@@ -24829,7 +24832,7 @@ export const openrouterModels: ModelInfo[] = [{
     reason: "no endpoint OpenRouter lists as zero data retention serves recraft/recraft-v4.1-flash-v2"
   },
   metrics: {
-    timeToFirstToken: 910,
+    timeToFirstToken: 885,
     tokensPerSecond: 0
   },
   metadata: {
@@ -24859,6 +24862,10 @@ export const openrouterModels: ModelInfo[] = [{
     zdr: false,
     reason: "no endpoint OpenRouter lists as zero data retention serves recraft/recraft-v4.1-pro"
   },
+  metrics: {
+    timeToFirstToken: 3308.5,
+    tokensPerSecond: 0
+  },
   metadata: {
     description: "Recraft V4.1 Pro is an image generation model from Recraft tuned for high aesthetics. It supports text and image inputs with image output at ~2K resolution across multiple aspect ratios...",
     defaultParameters: {},
@@ -24886,7 +24893,7 @@ export const openrouterModels: ModelInfo[] = [{
     reason: "no endpoint OpenRouter lists as zero data retention serves recraft/recraft-v4.1-pro-vector"
   },
   metrics: {
-    timeToFirstToken: 7702.5,
+    timeToFirstToken: 4228,
     tokensPerSecond: 0
   },
   metadata: {
@@ -24915,6 +24922,10 @@ export const openrouterModels: ModelInfo[] = [{
     zdr: false,
     reason: "no endpoint OpenRouter lists as zero data retention serves recraft/recraft-v4.1-utility"
   },
+  metrics: {
+    timeToFirstToken: 12088.5,
+    tokensPerSecond: 0
+  },
   metadata: {
     description: "Recraft V4.1 Utility is a general-purpose image generation model from Recraft. It supports text and image inputs with image output at ~1K resolution across multiple aspect ratios, with typical generation...",
     defaultParameters: {},
@@ -24942,7 +24953,7 @@ export const openrouterModels: ModelInfo[] = [{
     reason: "no endpoint OpenRouter lists as zero data retention serves recraft/recraft-v4.1-utility-pro"
   },
   metrics: {
-    timeToFirstToken: 13698.5,
+    timeToFirstToken: 6909,
     tokensPerSecond: 0
   },
   metadata: {
@@ -24972,7 +24983,7 @@ export const openrouterModels: ModelInfo[] = [{
     reason: "no endpoint OpenRouter lists as zero data retention serves recraft/recraft-v4.1-vector"
   },
   metrics: {
-    timeToFirstToken: 6193.5,
+    timeToFirstToken: 6850,
     tokensPerSecond: 0
   },
   metadata: {
@@ -25030,7 +25041,7 @@ export const openrouterModels: ModelInfo[] = [{
     reason: "no endpoint OpenRouter lists as zero data retention serves recursive/flint-v1.1:free"
   },
   metrics: {
-    timeToFirstToken: 1006,
+    timeToFirstToken: 1017,
     tokensPerSecond: 23
   },
   metadata: {
@@ -25072,8 +25083,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 114,
-    tokensPerSecond: 612
+    timeToFirstToken: 180,
+    tokensPerSecond: 395
   },
   metadata: {
     description: "Beam 1.0 is Reflection's open-weight reasoning model for coding and long-horizon agentic workflows. It uses a sparse mixture-of-experts architecture with 501B total and 23B active parameters per token, and a...",
@@ -25107,6 +25118,10 @@ export const openrouterModels: ModelInfo[] = [{
       "reka"
     ]
   },
+  metrics: {
+    timeToFirstToken: 266,
+    tokensPerSecond: 72
+  },
   metadata: {
     description: "Reka Edge is an extremely efficient 7B multimodal vision-language model that accepts image/video+text inputs and generates text outputs. This model is optimized specifically to deliver industry-leading performance in image understanding,...",
     defaultParameters: {},
@@ -25137,13 +25152,18 @@ export const openrouterModels: ModelInfo[] = [{
       "reka"
     ]
   },
+  metrics: {
+    timeToFirstToken: 273,
+    tokensPerSecond: 158
+  },
   metadata: {
     description: "Reka Flash 3 is a general-purpose, instruction-tuned large language model with 21 billion parameters, developed by Reka. It excels at general chat, coding tasks, instruction-following, and function calling. Featuring a...",
     defaultParameters: {},
     canonicalSlug: "rekaai/reka-flash-3",
     huggingFaceId: "RekaAI/reka-flash-3",
     created: 1741812813,
-    knowledgeCutoff: "2025-01-31"
+    knowledgeCutoff: "2025-01-31",
+    uptime: 88.88888888888889
   }
 }, {
   id: 'relace/relace-apply-3',
@@ -25199,8 +25219,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 1114,
-    tokensPerSecond: 103
+    timeToFirstToken: 1130.5,
+    tokensPerSecond: 80.5
   },
   metadata: {
     description: "The relace-search model uses 4-12 `view_file` and `grep` tools in parallel to explore a codebase and return relevant files to the user request. In contrast to RAG, relace-search performs agentic...",
@@ -25227,7 +25247,7 @@ export const openrouterModels: ModelInfo[] = [{
     reason: "no endpoint OpenRouter lists as zero data retention serves respan/span-01"
   },
   metrics: {
-    timeToFirstToken: 233,
+    timeToFirstToken: 223,
     tokensPerSecond: 0
   },
   metadata: {
@@ -25253,7 +25273,7 @@ export const openrouterModels: ModelInfo[] = [{
     reason: "no endpoint OpenRouter lists as zero data retention serves respan/span-01-lite"
   },
   metrics: {
-    timeToFirstToken: 371,
+    timeToFirstToken: 243,
     tokensPerSecond: 0
   },
   metadata: {
@@ -25261,7 +25281,7 @@ export const openrouterModels: ModelInfo[] = [{
     defaultParameters: {},
     canonicalSlug: "respan/span-01-lite-20260925",
     created: 1790387542,
-    uptime: 33.33333333333333
+    uptime: 100
   }
 }, {
   id: 'respan/span-01-lite:free',
@@ -25280,14 +25300,15 @@ export const openrouterModels: ModelInfo[] = [{
     reason: "no endpoint OpenRouter lists as zero data retention serves respan/span-01-lite:free"
   },
   metrics: {
-    timeToFirstToken: 402,
+    timeToFirstToken: 381,
     tokensPerSecond: 0
   },
   metadata: {
     description: "Span-01 Lite is the free, lighter tier of Span-01, a behavior scoring model from Respan. It returns, for each plain-language behavior you define, the probability that the behavior is present...",
     defaultParameters: {},
     canonicalSlug: "respan/span-01-lite-20260925",
-    created: 1790387542
+    created: 1790387542,
+    uptime: 88.88888888888889
   }
 }, {
   id: 'respan/span-02',
@@ -25308,7 +25329,7 @@ export const openrouterModels: ModelInfo[] = [{
     reason: "no endpoint OpenRouter lists as zero data retention serves respan/span-02"
   },
   metrics: {
-    timeToFirstToken: 145,
+    timeToFirstToken: 127,
     tokensPerSecond: 0
   },
   metadata: {
@@ -25316,7 +25337,7 @@ export const openrouterModels: ModelInfo[] = [{
     defaultParameters: {},
     canonicalSlug: "respan/span-02-20261015",
     created: 1792108973,
-    uptime: 86.66666666666667
+    uptime: 96.66666666666667
   }
 }, {
   id: 'ricursiveai/ripple-65b-preview',
@@ -25343,16 +25364,15 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 259,
-    tokensPerSecond: 119
+    timeToFirstToken: 320,
+    tokensPerSecond: 67
   },
   metadata: {
     description: "Ripple-65B-Preview by ricursiveAI, a 65B model with native tool calling, served in BF16.",
     defaultParameters: {},
     canonicalSlug: "ricursiveai/ripple-65b-preview-20261104",
     huggingFaceId: "ricursiveAI/Ripple-65B-Preview",
-    created: 1793818990,
-    uptime: 100
+    created: 1793818990
   }
 }, {
   id: 'runway/aleph-2',
@@ -25424,15 +25444,14 @@ export const openrouterModels: ModelInfo[] = [{
     reason: "no endpoint OpenRouter lists as zero data retention serves sakana/fugu-max"
   },
   metrics: {
-    timeToFirstToken: 2809,
-    tokensPerSecond: 25.5
+    timeToFirstToken: 2662.5,
+    tokensPerSecond: 40
   },
   metadata: {
     description: "Fugu Max is the cost-performance model in Sakana AI's Fugu family. Rather than a single monolithic model, Fugu is a learned multi-agent orchestration system: a language model trained to route...",
     defaultParameters: {},
     canonicalSlug: "sakana/fugu-max-20260911",
-    created: 1789104771,
-    uptime: 100
+    created: 1789104771
   }
 }, {
   id: 'sakana/fugu-ultra',
@@ -25460,8 +25479,8 @@ export const openrouterModels: ModelInfo[] = [{
     reason: "no endpoint OpenRouter lists as zero data retention serves sakana/fugu-ultra"
   },
   metrics: {
-    timeToFirstToken: 5417.5,
-    tokensPerSecond: 12.5
+    timeToFirstToken: 7317,
+    tokensPerSecond: 10
   },
   metadata: {
     description: "Fugu Ultra is the higher-performance model in Sakana AI's Fugu family. Rather than a single monolithic model, Fugu is a learned multi-agent orchestration system: a language model trained to route...",
@@ -25495,8 +25514,8 @@ export const openrouterModels: ModelInfo[] = [{
     reason: "no endpoint OpenRouter lists as zero data retention serves sakana/fugu-ultra-v2"
   },
   metrics: {
-    timeToFirstToken: 6596,
-    tokensPerSecond: 15
+    timeToFirstToken: 12434,
+    tokensPerSecond: 52
   },
   metadata: {
     description: "Fugu Ultra v2 is the higher-performance model in Sakana AI's Fugu family. Rather than a single monolithic model, Fugu is a learned multi-agent orchestration system: a language model trained to...",
@@ -25529,7 +25548,7 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 565,
+    timeToFirstToken: 589,
     tokensPerSecond: 110
   },
   metadata: {
@@ -25602,7 +25621,7 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 325,
+    timeToFirstToken: 812,
     tokensPerSecond: 0
   },
   metadata: {
@@ -25635,8 +25654,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 1135,
-    tokensPerSecond: 107
+    timeToFirstToken: 1623.5,
+    tokensPerSecond: 146
   },
   metadata: {
     description: "Extract is a description-driven entity extraction model from ScaleDown. Instead of a fixed set of entity types, callers describe the fields they want in plain English through `provider.options.scaledown.entities`, and the...",
@@ -25668,8 +25687,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 801,
-    tokensPerSecond: 93
+    timeToFirstToken: 877,
+    tokensPerSecond: 86
   },
   metadata: {
     description: "Summarize is an abstractive summarization model from ScaleDown. It condenses long text and documents into a fluent, faithful rewrite rather than lifting sentences from the source, and is suited for...",
@@ -25699,15 +25718,15 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 1812,
-    tokensPerSecond: 83
+    timeToFirstToken: 1583,
+    tokensPerSecond: 92
   },
   metadata: {
     description: "Toolcall is a Constrained Decoding Model (CDM) from ScaleDown. ScaleDown Toolcall is constrained to the tools you supply, so it never generates text or content: it only returns the tool...",
     defaultParameters: {},
     canonicalSlug: "scaledown/toolcall-20261201",
     created: 1796133865,
-    uptime: 86.66666666666667
+    uptime: 93.33333333333333
   }
 }, {
   id: 'sentence-transformers/all-minilm-l12-v2',
@@ -25950,10 +25969,6 @@ export const openrouterModels: ModelInfo[] = [{
     zdr: false,
     reason: "no endpoint OpenRouter lists as zero data retention serves sourceful/riverflow-v2-pro"
   },
-  metrics: {
-    timeToFirstToken: 78484.5,
-    tokensPerSecond: 0
-  },
   metadata: {
     description: "Riverflow V2 Pro is the most powerful variant of Sourceful's Riverflow 2.0 lineup, best for top-tier control and perfect text rendering. The Riverflow 2.0 series represents SOTA performance on image...",
     defaultParameters: {},
@@ -25984,7 +25999,7 @@ export const openrouterModels: ModelInfo[] = [{
     reason: "no endpoint OpenRouter lists as zero data retention serves sourceful/riverflow-v2.5-fast"
   },
   metrics: {
-    timeToFirstToken: 28661,
+    timeToFirstToken: 29149,
     tokensPerSecond: 0
   },
   metadata: {
@@ -26015,6 +26030,10 @@ export const openrouterModels: ModelInfo[] = [{
     zdr: false,
     reason: "no endpoint OpenRouter lists as zero data retention serves sourceful/riverflow-v2.5-pro"
   },
+  metrics: {
+    timeToFirstToken: 47429,
+    tokensPerSecond: 0
+  },
   metadata: {
     description: "Riverflow V2.5 Pro is the most powerful variant of Sourceful's Riverflow 2.5 lineup, best for top-tier control and quality-sensitive outputs. The Riverflow 2.5 series is a unified text-to-image and image-to-image...",
     defaultParameters: {},
@@ -26044,14 +26063,15 @@ export const openrouterModels: ModelInfo[] = [{
     reason: "no endpoint OpenRouter lists as zero data retention serves sourceful/riverflow-v2.6-pro"
   },
   metrics: {
-    timeToFirstToken: 82029,
+    timeToFirstToken: 71570.5,
     tokensPerSecond: 0
   },
   metadata: {
     description: "Riverflow 2.6 Pro is the flagship model of Sourceful's Riverflow 2.6 lineup, a unified text-to-image and image-to-image family that treats generation as a production workflow: an integrated reasoning model plans...",
     defaultParameters: {},
     canonicalSlug: "sourceful/riverflow-v2.6-pro-20261029",
-    created: 1793289528
+    created: 1793289528,
+    uptime: 100
   }
 }, {
   id: 'speechify/simba-3.5',
@@ -26121,8 +26141,8 @@ export const openrouterModels: ModelInfo[] = [{
     reason: "no endpoint OpenRouter lists as zero data retention serves stealth/tinsel-alpha"
   },
   metrics: {
-    timeToFirstToken: 20142.5,
-    tokensPerSecond: 25
+    timeToFirstToken: 3315.5,
+    tokensPerSecond: 49
   },
   metadata: {
     description: "Tinsel Alpha is a small model for high-volume coding and tool-use tasks. Use it for focused code edits, tool calls, and pulling key information from documents. In a larger workflow,...",
@@ -26154,8 +26174,8 @@ export const openrouterModels: ModelInfo[] = [{
     reason: "no endpoint OpenRouter lists as zero data retention serves stepfun/step-3.7-flash"
   },
   metrics: {
-    timeToFirstToken: 3903,
-    tokensPerSecond: 60
+    timeToFirstToken: 3182,
+    tokensPerSecond: 47
   },
   metadata: {
     description: "Step 3.7 Flash is StepFun's latest high-efficiency multimodal Mixture-of-Experts model. It pairs a 196B-parameter language backbone with a vision encoder for native image and video understanding, activating roughly 11B parameters...",
@@ -26191,8 +26211,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 491,
-    tokensPerSecond: 169
+    timeToFirstToken: 447,
+    tokensPerSecond: 177.5
   },
   metadata: {
     description: "Step 5 is StepFun’s latest flagship model for agentic work, built on a sparse Mixture-of-Experts (MoE) architecture with 27B active and 600B total parameters. Compared with Step 5 Preview, it...",
@@ -26259,7 +26279,7 @@ export const openrouterModels: ModelInfo[] = [{
     reason: "no endpoint OpenRouter lists as zero data retention serves tbc/mischief-1"
   },
   metrics: {
-    timeToFirstToken: 16561,
+    timeToFirstToken: 12673,
     tokensPerSecond: 0
   },
   metadata: {
@@ -26290,7 +26310,7 @@ export const openrouterModels: ModelInfo[] = [{
     reason: "no endpoint OpenRouter lists as zero data retention serves tencent/hy-image-v3.5-preview"
   },
   metrics: {
-    timeToFirstToken: 21098.5,
+    timeToFirstToken: 19511,
     tokensPerSecond: 0
   },
   metadata: {
@@ -26321,8 +26341,8 @@ export const openrouterModels: ModelInfo[] = [{
     reason: "no endpoint OpenRouter lists as zero data retention serves tencent/hy-mt2-1.8b"
   },
   metrics: {
-    timeToFirstToken: 556,
-    tokensPerSecond: 99
+    timeToFirstToken: 549,
+    tokensPerSecond: 179
   },
   metadata: {
     description: "Hy-MT2-1.8B is a compact 1.8B-parameter translation model from Tencent. It supports 33 language pairs and five Chinese dialect and minority-language pairs, with workflows for structured, delimiter-based, contextual, glossary-based, and style-guided...",
@@ -26353,8 +26373,8 @@ export const openrouterModels: ModelInfo[] = [{
     reason: "no endpoint OpenRouter lists as zero data retention serves tencent/hy-mt2-30b-a3b"
   },
   metrics: {
-    timeToFirstToken: 546,
-    tokensPerSecond: 64
+    timeToFirstToken: 667.5,
+    tokensPerSecond: 111
   },
   metadata: {
     description: "Hy-MT2-30B-A3B is Tencent's flagship translation model in the Hy-MT2 family. It supports 33 language pairs and five Chinese dialect and minority-language pairs, with workflows for structured, delimiter-based, contextual, glossary-based, and...",
@@ -26385,8 +26405,8 @@ export const openrouterModels: ModelInfo[] = [{
     reason: "no endpoint OpenRouter lists as zero data retention serves tencent/hy-mt2-7b"
   },
   metrics: {
-    timeToFirstToken: 546,
-    tokensPerSecond: 57
+    timeToFirstToken: 615.5,
+    tokensPerSecond: 52
   },
   metadata: {
     description: "Hy-MT2-7B is a 7B-parameter translation model from Tencent. It supports 33 language pairs and five Chinese dialect and minority-language pairs, with workflows for structured, delimiter-based, contextual, glossary-based, and style-guided translation.",
@@ -26445,8 +26465,8 @@ export const openrouterModels: ModelInfo[] = [{
     reason: "no endpoint OpenRouter lists as zero data retention serves tencent/hy3"
   },
   metrics: {
-    timeToFirstToken: 1297.5,
-    tokensPerSecond: 56
+    timeToFirstToken: 1405.5,
+    tokensPerSecond: 59
   },
   metadata: {
     description: "Hy3 is a 295B-parameter Mixture-of-Experts model from Tencent (21B active, 192 experts with top-8 routing) built for reasoning, agentic workflows, and real-world production use. It supports a configurable reasoning effort:...",
@@ -26486,8 +26506,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 1354,
-    tokensPerSecond: 75
+    timeToFirstToken: 1510,
+    tokensPerSecond: 94.5
   },
   metadata: {
     description: "The official release of Hy4 delivers comprehensive and substantial improvements over Hy4 Preview, with particularly strong gains in agentic capabilities and performance across a wide range of long-horizon, real-world productivity...",
@@ -26524,8 +26544,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 481,
-    tokensPerSecond: 148
+    timeToFirstToken: 565,
+    tokensPerSecond: 165
   },
   metadata: {
     description: "Hy4 flash is a cost-efficient variant of [Hy4](https://openrouter.ai/tencent/hy4) from Tencent, served with roughly a quarter of the flagship's parameter count for lower latency and cost. It targets code assistance, agent...",
@@ -26558,8 +26578,8 @@ export const openrouterModels: ModelInfo[] = [{
     reason: "no endpoint OpenRouter lists as zero data retention serves tencent/hy4-preview"
   },
   metrics: {
-    timeToFirstToken: 747,
-    tokensPerSecond: 55
+    timeToFirstToken: 953,
+    tokensPerSecond: 46
   },
   metadata: {
     description: "Tencent: Hy4 preview is a mixture-of-experts model from Tencent, with 49B active parameters out of 770B total. It is designed for coding agents, complex tool-use workflows, and productivity tasks that...",
@@ -26594,8 +26614,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 931,
-    tokensPerSecond: 25
+    timeToFirstToken: 778,
+    tokensPerSecond: 32
   },
   metadata: {
     description: "Uncensored and creative writing model based on Mistral Small 3.2 24B with good recall, prompt adherence, and intelligence.",
@@ -26631,7 +26651,7 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 498,
+    timeToFirstToken: 488.5,
     tokensPerSecond: 52
   },
   metadata: {
@@ -26667,7 +26687,7 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 420,
+    timeToFirstToken: 465,
     tokensPerSecond: 38
   },
   metadata: {
@@ -26769,8 +26789,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 174.5,
-    tokensPerSecond: 130
+    timeToFirstToken: 128.5,
+    tokensPerSecond: 124
   },
   metadata: {
     description: "Inkling is an open-weight multimodal mixture-of-experts model from Thinking Machines Lab, with 41B active parameters out of 975B total. It is designed for general-purpose reasoning, coding, agentic and tool-use systems,...",
@@ -26811,8 +26831,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 242,
-    tokensPerSecond: 288
+    timeToFirstToken: 280,
+    tokensPerSecond: 217
   },
   metadata: {
     description: "Inkling 2 Mini is an open-weight multimodal looped transformer from Thinking Machines Lab, with 3.4B active parameters out of 26.4B total (MoE). Its middle layers run three times with shared...",
@@ -26856,8 +26876,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 258,
-    tokensPerSecond: 190
+    timeToFirstToken: 204.5,
+    tokensPerSecond: 269
   },
   metadata: {
     description: "Inkling 2 Small is an open-weight multimodal mixture-of-experts reasoning model from Thinking Machines Lab, with 17B active parameters out of 594B total. It is the first model in the second...",
@@ -26893,8 +26913,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 442,
-    tokensPerSecond: 192
+    timeToFirstToken: 297,
+    tokensPerSecond: 118
   },
   metadata: {
     description: "Inkling Small is an open-weight multimodal mixture-of-experts model from Thinking Machines Lab, with 12B active parameters out of 276B total. It is positioned as the smaller, more efficient member of...",
@@ -26960,8 +26980,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 1432,
-    tokensPerSecond: 31
+    timeToFirstToken: 1331,
+    tokensPerSecond: 30
   },
   metadata: {
     description: "DeepSeek-TNG-R1T2-Chimera is the second-generation Chimera model from TNG Tech. It is a 671 B-parameter mixture-of-experts text-generation model assembled from DeepSeek-AI’s R1-0528, R1, and V3-0324 checkpoints with an Assembly-of-Experts merge. The...",
@@ -26993,7 +27013,7 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 905,
+    timeToFirstToken: 362,
     tokensPerSecond: 0
   },
   metadata: {
@@ -27001,8 +27021,7 @@ export const openrouterModels: ModelInfo[] = [{
     defaultParameters: {},
     canonicalSlug: "togethercomputer/tev1-4b-experimental-20260923",
     huggingFaceId: "togethercomputer/Tev1-4B-experimental",
-    created: 1790795429,
-    uptime: 100
+    created: 1790795429
   }
 }, {
   id: 'typesafe/jev-1.13',
@@ -27027,7 +27046,7 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 97,
+    timeToFirstToken: 100,
     tokensPerSecond: 0
   },
   metadata: {
@@ -27060,7 +27079,7 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 74,
+    timeToFirstToken: 76,
     tokensPerSecond: 0
   },
   metadata: {
@@ -27155,15 +27174,14 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 7988.5,
+    timeToFirstToken: 861,
     tokensPerSecond: 0
   },
   metadata: {
     description: "Solar Decide is Upstage's structured decision model, served as a System One endpoint on Solar Mini 4. Send a state along with typed questions, and it returns a choice, a...",
     defaultParameters: {},
     canonicalSlug: "upstage/solar-decide-20260928",
-    created: 1790592657,
-    uptime: 100
+    created: 1790592657
   }
 }, {
   id: 'upstage/solar-decide-flash',
@@ -27188,14 +27206,15 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 528,
+    timeToFirstToken: 2807.5,
     tokensPerSecond: 0
   },
   metadata: {
     description: "Solar Decide Flash is Upstage's low-latency structured decision model, a faster variant of [Solar Decide](/upstage/solar-decide) built on Solar Mini 4 and served through the System One (`/v1/systemone`) API. Instead of...",
     defaultParameters: {},
     canonicalSlug: "upstage/solar-decide-flash-20261008",
-    created: 1791419983
+    created: 1791419983,
+    uptime: 100
   }
 }, {
   id: 'upstage/solar-mini-4-5',
@@ -27223,8 +27242,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 989.5,
-    tokensPerSecond: 123
+    timeToFirstToken: 566,
+    tokensPerSecond: 116
   },
   metadata: {
     description: "Solar Mini 4.5 is Upstage's compact language model, built on a proprietary mixture-of-experts architecture with 34B total and 3B active parameters and a 524K context window. It is a step...",
@@ -27294,8 +27313,8 @@ export const openrouterModels: ModelInfo[] = [{
     reason: "no endpoint OpenRouter lists as zero data retention serves upstage/solar-pro-4-contributor"
   },
   metrics: {
-    timeToFirstToken: 513,
-    tokensPerSecond: 84
+    timeToFirstToken: 964,
+    tokensPerSecond: 71
   },
   metadata: {
     description: "Solar Pro 4 Contributor is the same Solar Pro 4 model from Upstage, offered at a lower rate in exchange for allowing Upstage to use interaction data to improve its...",
@@ -27330,8 +27349,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 801,
-    tokensPerSecond: 92
+    timeToFirstToken: 870,
+    tokensPerSecond: 86
   },
   metadata: {
     description: "Solar Pro 4 is Upstage's cost-efficient large language model, featuring a 524K context window. It is built for long-horizon tasks and agentic workflows, with strong capabilities in office productivity, document-intensive...",
@@ -27364,8 +27383,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 314,
-    tokensPerSecond: 75
+    timeToFirstToken: 308,
+    tokensPerSecond: 64
   },
   metadata: {
     description: "Palmyra X5 is Writer's most advanced model, purpose-built for building and scaling AI agents across the enterprise. It delivers industry-leading speed and efficiency on context windows up to 1 million...",
@@ -27406,8 +27425,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 606,
-    tokensPerSecond: 112
+    timeToFirstToken: 464.5,
+    tokensPerSecond: 110
   },
   metadata: {
     description: "Grok 4.20 is a reasoning model from SpaceXSI with industry-leading speed and agentic tool calling capabilities. It combines the lowest hallucination rate on the market with strict prompt adherance, delivering...",
@@ -27451,8 +27470,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 2821.5,
-    tokensPerSecond: 532
+    timeToFirstToken: 4240,
+    tokensPerSecond: 1446
   },
   metadata: {
     description: "Grok 4.20 Multi-Agent is a variant of SpaceXSI’s Grok 4.20 designed for collaborative, agent-based workflows. Multiple agents operate in parallel to conduct deep research, coordinate tool use, and synthesize information...",
@@ -27495,8 +27514,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 410,
-    tokensPerSecond: 75
+    timeToFirstToken: 541,
+    tokensPerSecond: 86
   },
   metadata: {
     description: "Grok 4.3 is a reasoning model from SpaceXSI. It accepts text and image inputs with text output, and is suited for agentic workflows, instruction-following tasks, and applications requiring high factual...",
@@ -27574,8 +27593,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 1151,
-    tokensPerSecond: 85
+    timeToFirstToken: 1477.5,
+    tokensPerSecond: 76
   },
   metadata: {
     description: "Grok 4.5 is a model from SpaceXSI with frontier performance on coding, knowledge work, and STEM.",
@@ -27617,8 +27636,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 1316,
-    tokensPerSecond: 84
+    timeToFirstToken: 1649,
+    tokensPerSecond: 76
   },
   metadata: {
     description: "Grok 4.6 is a model from SpaceXSI with frontier performance on coding, knowledge work, and STEM. It is succeeded by [Grok 4.7](/x-ai/grok-4.7).",
@@ -27697,8 +27716,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 874,
-    tokensPerSecond: 171
+    timeToFirstToken: 970.5,
+    tokensPerSecond: 136.5
   },
   metadata: {
     description: "Grok 4.7 is SpaceXSI's flagship model for coding, agentic tasks, and knowledge work, succeeding Grok 4.6. It is particularly strong at long-running software engineering tasks, verifying its own work, and...",
@@ -27771,7 +27790,7 @@ export const openrouterModels: ModelInfo[] = [{
     reason: "no endpoint OpenRouter lists as zero data retention serves x-ai/grok-imagine-image-2.0"
   },
   metrics: {
-    timeToFirstToken: 22591.5,
+    timeToFirstToken: 17003,
     tokensPerSecond: 0
   },
   metadata: {
@@ -27799,7 +27818,7 @@ export const openrouterModels: ModelInfo[] = [{
     reason: "no endpoint OpenRouter lists as zero data retention serves x-ai/grok-imagine-video"
   },
   metrics: {
-    timeToFirstToken: 44168,
+    timeToFirstToken: 11305,
     tokensPerSecond: 0
   },
   metadata: {
@@ -27826,7 +27845,7 @@ export const openrouterModels: ModelInfo[] = [{
     reason: "no endpoint OpenRouter lists as zero data retention serves x-ai/grok-imagine-video-1.5"
   },
   metrics: {
-    timeToFirstToken: 22119.5,
+    timeToFirstToken: 42970.5,
     tokensPerSecond: 0
   },
   metadata: {
@@ -27853,7 +27872,7 @@ export const openrouterModels: ModelInfo[] = [{
     reason: "no endpoint OpenRouter lists as zero data retention serves x-ai/grok-imagine-video-1.5-lite"
   },
   metrics: {
-    timeToFirstToken: 22617,
+    timeToFirstToken: 22642,
     tokensPerSecond: 0
   },
   metadata: {
@@ -27949,8 +27968,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 419,
-    tokensPerSecond: 366
+    timeToFirstToken: 388,
+    tokensPerSecond: 336
   },
   metadata: {
     description: "MiMo-V2.6-Flash is an open-source foundation model developed by Xiaomi. Built on a Mixture-of-Experts architecture with 309B total parameters and 15B activated per token, it employs a hybrid attention mechanism for...",
@@ -27989,8 +28008,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 1807,
-    tokensPerSecond: 126.5
+    timeToFirstToken: 1737,
+    tokensPerSecond: 136
   },
   metadata: {
     description: "MiMo-V2.6-Flash-MOPD is an updated checkpoint of Xiaomi's MiMo-V2.6-Flash, a Mixture-of-Experts model with 309B total and 15B active parameters, a 1M-token context window, and native multimodal input. It adds a multi-teacher...",
@@ -28002,7 +28021,7 @@ export const openrouterModels: ModelInfo[] = [{
     canonicalSlug: "xiaomi/mimo-v2.6-flash-mopd-20260927",
     huggingFaceId: "XiaomiMiMo/MiMo-V2.6-Flash-MOPD",
     created: 1795456634,
-    uptime: 100
+    uptime: 94.11764705882352
   }
 }, {
   id: 'xiaomi/mimo-v2.6-pro',
@@ -28030,8 +28049,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 581,
-    tokensPerSecond: 148
+    timeToFirstToken: 595,
+    tokensPerSecond: 161
   },
   metadata: {
     description: "MiMo-V2.6-Pro is the flagship foundation model developed by Xiaomi. Built at a scale of over 1T parameters, it is designed to push the ceiling of capability for the most demanding...",
@@ -28067,8 +28086,8 @@ export const openrouterModels: ModelInfo[] = [{
     reason: "no endpoint OpenRouter lists as zero data retention serves xiaomi/mimo-v2.6-pro-ultraspeed"
   },
   metrics: {
-    timeToFirstToken: 1244,
-    tokensPerSecond: 91.5
+    timeToFirstToken: 1236,
+    tokensPerSecond: 98
   },
   metadata: {
     description: "MiMo-V2.6-Pro-UltraSpeed is the fast speed edition of Xiaomi's flagship foundation model, MiMo-V2.6-Pro. Built from the same 1T MiMo-V2.6-Pro checkpoint, it matches the original model in quality while delivering roughly 10x...",
@@ -28104,8 +28123,8 @@ export const openrouterModels: ModelInfo[] = [{
     reason: "no endpoint OpenRouter lists as zero data retention serves z-ai/glm-4.5"
   },
   metrics: {
-    timeToFirstToken: 810.5,
-    tokensPerSecond: 51
+    timeToFirstToken: 1005,
+    tokensPerSecond: 44
   },
   metadata: {
     description: "GLM-4.5 is our latest flagship foundation model, purpose-built for agent-based applications. It leverages a Mixture-of-Experts (MoE) architecture and supports a context length of up to 128k tokens. GLM-4.5 delivers significantly...",
@@ -28140,8 +28159,8 @@ export const openrouterModels: ModelInfo[] = [{
     reason: "no endpoint OpenRouter lists as zero data retention serves z-ai/glm-4.5-air"
   },
   metrics: {
-    timeToFirstToken: 562.5,
-    tokensPerSecond: 72
+    timeToFirstToken: 521.5,
+    tokensPerSecond: 88
   },
   metadata: {
     description: "GLM-4.5-Air is the lightweight variant of our latest flagship model family, also purpose-built for agent-centric applications. Like GLM-4.5, it adopts the Mixture-of-Experts (MoE) architecture but with a more compact parameter...",
@@ -28177,8 +28196,8 @@ export const openrouterModels: ModelInfo[] = [{
     reason: "no endpoint OpenRouter lists as zero data retention serves z-ai/glm-4.5v"
   },
   metrics: {
-    timeToFirstToken: 1074,
-    tokensPerSecond: 24
+    timeToFirstToken: 815,
+    tokensPerSecond: 30
   },
   metadata: {
     description: "GLM-4.5V is a vision-language foundation model for multimodal agent applications. Built on a Mixture-of-Experts (MoE) architecture with 106B parameters and 12B activated parameters, it achieves state-of-the-art results in video understanding,...",
@@ -28188,8 +28207,7 @@ export const openrouterModels: ModelInfo[] = [{
     canonicalSlug: "z-ai/glm-4.5v",
     huggingFaceId: "zai-org/GLM-4.5V",
     created: 1754922288,
-    knowledgeCutoff: "2024-12-31",
-    uptime: 100
+    knowledgeCutoff: "2024-12-31"
   }
 }, {
   id: 'z-ai/glm-4.6',
@@ -28218,8 +28236,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 1022.5,
-    tokensPerSecond: 70
+    timeToFirstToken: 959.5,
+    tokensPerSecond: 64
   },
   metadata: {
     description: "Compared with GLM-4.5, this generation brings several key improvements: Longer context window: The context window has been expanded from 128K to 200K tokens, enabling the model to handle more complex...",
@@ -28254,8 +28272,8 @@ export const openrouterModels: ModelInfo[] = [{
     reason: "no endpoint OpenRouter lists as zero data retention serves z-ai/glm-4.6v"
   },
   metrics: {
-    timeToFirstToken: 1790,
-    tokensPerSecond: 43
+    timeToFirstToken: 2070,
+    tokensPerSecond: 37
   },
   metadata: {
     description: "GLM-4.6V is a large multimodal model designed for high-fidelity visual understanding and long-context reasoning across images, documents, and mixed media. It supports up to 128K tokens, processes complex page layouts...",
@@ -28295,8 +28313,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 899,
-    tokensPerSecond: 51
+    timeToFirstToken: 855,
+    tokensPerSecond: 56
   },
   metadata: {
     description: "GLM-4.7 is Z.ai’s latest flagship model, featuring upgrades in two key areas: enhanced programming capabilities and more stable multi-step reasoning/execution. It demonstrates significant improvements in executing complex agent tasks while...",
@@ -28333,8 +28351,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 462,
-    tokensPerSecond: 58
+    timeToFirstToken: 496,
+    tokensPerSecond: 63
   },
   metadata: {
     description: "As a 30B-class SOTA model, GLM-4.7-Flash offers a new option that balances performance and efficiency. It is further optimized for agentic coding use cases, strengthening coding capabilities, long-horizon task planning,...",
@@ -28372,8 +28390,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 723,
-    tokensPerSecond: 115
+    timeToFirstToken: 883.5,
+    tokensPerSecond: 117
   },
   metadata: {
     description: "GLM-5 is Z.ai’s flagship open-source foundation model engineered for complex systems design and long-horizon agent workflows. Built for expert developers, it delivers production-grade performance on large-scale programming tasks, rivaling leading...",
@@ -28408,8 +28426,8 @@ export const openrouterModels: ModelInfo[] = [{
     reason: "no endpoint OpenRouter lists as zero data retention serves z-ai/glm-5-turbo"
   },
   metrics: {
-    timeToFirstToken: 831.5,
-    tokensPerSecond: 55
+    timeToFirstToken: 981,
+    tokensPerSecond: 46
   },
   metadata: {
     description: "GLM-5 Turbo is a new model from Z.ai designed for fast inference and strong performance in agent-driven environments such as OpenClaw scenarios. It is deeply optimized for real-world agent workflows...",
@@ -28444,7 +28462,7 @@ export const openrouterModels: ModelInfo[] = [{
     reason: "no endpoint OpenRouter lists as zero data retention serves z-ai/glm-5.1"
   },
   metrics: {
-    timeToFirstToken: 850.5,
+    timeToFirstToken: 882,
     tokensPerSecond: 64
   },
   metadata: {
@@ -28501,8 +28519,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 206,
-    tokensPerSecond: 364
+    timeToFirstToken: 248,
+    tokensPerSecond: 317
   },
   metadata: {
     description: "GLM 5.2 is a large-scale reasoning model from Z.ai. It supports text input and output with a 1M-token context window, and is suited for long-horizon agent workflows, project-level software engineering,...",
@@ -28619,8 +28637,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 220,
-    tokensPerSecond: 268.5
+    timeToFirstToken: 230.5,
+    tokensPerSecond: 195
   },
   metadata: {
     description: "GLM-5.3 is a large-scale reasoning model from Z.ai, built for complex software engineering and long-horizon agent tasks. It supports text input and output with a 1M-token context window, and improves...",
@@ -28690,8 +28708,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 314,
-    tokensPerSecond: 239
+    timeToFirstToken: 280,
+    tokensPerSecond: 225
   },
   metadata: {
     description: "GLM-5.3-Flash is a native multimodal model from Z.ai. It is suited for efficient coding and long-horizon agent tasks. Its hybrid sparse and linear attention architecture maintains accurate long-context behavior while...",
@@ -28764,8 +28782,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 1161.5,
-    tokensPerSecond: 79
+    timeToFirstToken: 1117.5,
+    tokensPerSecond: 66
   },
   metadata: {
     description: "GLM-5.3-Flash is a native multimodal model from Z.ai. It is suited for efficient coding and long-horizon agent tasks. Its hybrid sparse and linear attention architecture maintains accurate long-context behavior while...",
@@ -28801,8 +28819,8 @@ export const openrouterModels: ModelInfo[] = [{
     reason: "no endpoint OpenRouter lists as zero data retention serves z-ai/glm-5.3-flashx"
   },
   metrics: {
-    timeToFirstToken: 1291,
-    tokensPerSecond: 82
+    timeToFirstToken: 1147.5,
+    tokensPerSecond: 89
   },
   metadata: {
     description: "GLM-5.3-FlashX is the high-speed variant of Z.ai's GLM-5.3-Flash, a native multimodal model delivering inference speeds of up to 200 tokens/s. Built on the same hybrid sparse and linear attention architecture...",
@@ -28838,8 +28856,8 @@ export const openrouterModels: ModelInfo[] = [{
     reason: "no endpoint OpenRouter lists as zero data retention serves z-ai/glm-5.3-flashx-legal"
   },
   metrics: {
-    timeToFirstToken: 771,
-    tokensPerSecond: 79
+    timeToFirstToken: 892,
+    tokensPerSecond: 99.5
   },
   metadata: {
     description: "GLM-5.3-FlashX-Legal (GLM-Legal) is Z.ai's legal-domain variant of GLM-5.3-FlashX, a native multimodal model that accepts text, image, and video input and produces text. It adds legal-domain mid-training and post-training with reinforcement...",
@@ -28874,8 +28892,8 @@ export const openrouterModels: ModelInfo[] = [{
     reason: "no endpoint OpenRouter lists as zero data retention serves z-ai/glm-5.3-prime"
   },
   metrics: {
-    timeToFirstToken: 1054,
-    tokensPerSecond: 75
+    timeToFirstToken: 793,
+    tokensPerSecond: 87
   },
   metadata: {
     description: "GLM-5.3-Prime is the high-speed variant of Z.ai's GLM-5.3, inheriting its full capabilities while delivering 1.5–2× the output throughput through inference acceleration. It supports text input and output with a 1M-token...",
@@ -28952,8 +28970,8 @@ export const openrouterModels: ModelInfo[] = [{
     ]
   },
   metrics: {
-    timeToFirstToken: 374,
-    tokensPerSecond: 276
+    timeToFirstToken: 520,
+    tokensPerSecond: 185
   },
   metadata: {
     description: "GLM-5.4 is Z.ai's first flagship model with native vision capabilities, featuring Z.ai's first Loop Transformer architecture with enhanced reasoning and generalized coding capabilities.",
@@ -28988,8 +29006,8 @@ export const openrouterModels: ModelInfo[] = [{
     reason: "no endpoint OpenRouter lists as zero data retention serves z-ai/glm-5v-turbo"
   },
   metrics: {
-    timeToFirstToken: 3457,
-    tokensPerSecond: 17
+    timeToFirstToken: 3396.5,
+    tokensPerSecond: 23
   },
   metadata: {
     description: "GLM-5V-Turbo is Z.ai’s first native multimodal agent foundation model, built for vision-based coding and agent-driven tasks. It natively handles image, video, and text inputs, excels at long-horizon planning, complex coding,...",
