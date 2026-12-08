@@ -1146,6 +1146,7 @@ export const awsModels: ModelInfo[] = [{
       "ca.anthropic.claude-sonnet-5-5",
       "eu.anthropic.claude-sonnet-5-5",
       "au.anthropic.claude-sonnet-5-5",
+      "jp.anthropic.claude-sonnet-5-5",
       "global.anthropic.claude-sonnet-5-5"
     ]
   }
@@ -3694,7 +3695,7 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 1000000,
   maxOutputTokens: 128000,
   tier: 'efficient',
-  capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'reasoning', 'zdr']),
+  capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision', 'videoInput', 'reasoning', 'zdr']),
   pricing: {
     text: {
       input: 1.4,
