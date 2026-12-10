@@ -122,6 +122,10 @@ for (const name of order.filter(name => needed.has(name))) {
 console.log('\n=== check plain Node ESM');
 if (!run(`node scripts/check-esm.mjs ${unpublished.join(' ')}`)) fail('A built package does not load under plain Node: nothing was published.');
 
+// No raw NUL bytes in source or built output: registries and tools read such a file as binary
+console.log('\n=== check for raw NUL bytes');
+if (!run('node scripts/check-nul.mjs --built')) fail('Raw NUL bytes: nothing was published.');
+
 for (const name of unpublished) {
   console.log(`\n=== publish ${name}@${version(name)}`);
   const result = spawnSync(`npm publish -w ${name} --access public${ci ? ' --provenance' : ''}${dryRun ? ' --dry-run' : ''}`, {

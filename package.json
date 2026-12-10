@@ -40,7 +40,9 @@
     "models:refresh": "npm run models:refresh -w @aeye/models --",
     "models:merge": "npm run models:merge -w @aeye/models --",
     "models:measured": "npm run models:measured -w @aeye/models --",
-    "models:privacy": "npm run models:privacy -w @aeye/models --"
+    "models:privacy": "npm run models:privacy -w @aeye/models --",
+    "prepare": "node scripts/check-nul.mjs --install",
+    "check:nul": "node scripts/check-nul.mjs"
   },
   "keywords": [
     "ai",
