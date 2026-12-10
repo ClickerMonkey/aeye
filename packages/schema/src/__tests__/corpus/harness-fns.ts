@@ -1,5 +1,5 @@
 /**
- * CORPUS: the harness's fn schemas (E:\GitHub\harness, read-only), ported to `a`.
+ * CORPUS: the harness's fn schemas (E:\GitHub\fnloom, read-only), ported to `a`.
  *
  * Sources:
  * - core/src/primitives.ts (QualifiedName, SystemName, InstanceName, LocalName, Audience);
