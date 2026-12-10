@@ -1,5 +1,5 @@
 /**
- * CORPUS: the schedule system (E:\GitHub\harness\systems\schedule), ported to `a`.
+ * CORPUS: the schedule system (E:\GitHub\fnloom\systems\schedule), ported to `a`.
  *
  * Sources:
  * - shared/types.ts: LocalDay, ClockTime, OccurrenceKey (patterned, branded), Zone (refined with Intl, branded),

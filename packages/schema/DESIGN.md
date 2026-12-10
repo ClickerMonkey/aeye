@@ -119,7 +119,7 @@ Nothing model-facing is zod: core takes no zod, and no provider path builds JSON
 
 > Phil: "Then after that's good we'll integrate it with gin and query and test it. Then harness."
 
-**The harness (E:\GitHub\harness; reviewed and committed there by the main session).** Everything a model sees is `a`; zod stays where ayepi needs it (API and link wire, config, stored records).
+**The harness (E:\GitHub\fnloom; reviewed and committed there by the main session).** Everything a model sees is `a`; zod stays where ayepi needs it (API and link wire, config, stored records).
 
 - **gin types → `a`**, in harness core `gin-a.ts`: `HarnessGrammar` is `GinGrammarStatic` + gin's `grammarDefs` + a `FnName` named type, bound `(registry, names?, overrides?)`, 4 binds per result. A fn-name field (`g.fnName()`, a text of `FN_NAME_PATTERN`) maps to `a.ref('FnName')` through gin's new `toA({ override })`: a codec over the prompt's `ModelFnNames` (the model writes `fs__read`, code gets `fs/read`). With no names it is the plain text, for code and people. `ginBundle(type, opts)` is a type's bundle; `checkGinValue` / `ginValueCheck` (LENIENT) replace every `toValueSchema().safeParse`. The harness's `record<V>` type gives `static toA` / `valueA` / `toNewA`.
 - **Open question 3 (async codecs), settled for the harness**: codecs stay sync. The registry's async lookup (`learn`) runs before core decodes: the agent loop wraps the prompt's streamer and waits on `names.learn` for each finished tool call before yielding it.

@@ -1,5 +1,5 @@
 /**
- * CORPUS: the database system (E:\GitHub\harness\systems\database), ported to `a`.
+ * CORPUS: the database system (E:\GitHub\fnloom\systems\database), ported to `a`.
  *
  * Sources:
  * - shared/shapes.ts:261 `TableArgs` (create_table / alter_table: a table's row type as gin's `typ<obj>`,
