@@ -111,6 +111,8 @@ export const overrides: ProviderOverrides = {
     'gemini-3.1-flash-image-preview': { reasoningEfforts: ['minimal', 'high'], providerOptions: { google: { kind: 'image', image: { aspectRatios: WIDE_RATIOS, sizes: ['512', ...SIZES] } } } },
     'gemini-3.1-flash-lite-image': { reasoningEfforts: ['minimal', 'high'], providerOptions: { google: { image: { aspectRatios: RATIOS, sizes: SIZES } } } },
     'gemini-nano-banana-2.1': { reasoningEfforts: ['minimal', 'high'], providerOptions: { google: { image: { aspectRatios: WIDE_RATIOS, sizes: SIZES } } } },
+    // Nano Banana 3 also outputs 8K, which @aeye/google doesn't send yet (its imageSize stops at 4K)
+    'gemini-nano-banana-3': { reasoningEfforts: ['minimal', 'medium', 'high'], providerOptions: { google: { image: { aspectRatios: WIDE_RATIOS, sizes: SIZES } } } },
 
     // Robotics-ER 2: the Gemini 3 request features the matrix doesn't probe (thought signatures, media in function
     // responses, server-side tool invocations) stay off; what it measured (per-part media resolution, functions with a
