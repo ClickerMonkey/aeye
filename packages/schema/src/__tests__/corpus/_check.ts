@@ -137,6 +137,16 @@ export function dialectProblems(json: JsonSchema, profile: Profile): string[] {
     if (typeof n.format === 'string' && p.formats !== 'all' && !p.formats.has(n.format)) out.push(`${path}: format ${n.format} unsupported`);
     if (Array.isArray(n.enum) && p.maxEnumValues !== undefined && n.enum.length > p.maxEnumValues) out.push(`${path}: enum of ${n.enum.length} over the cap ${p.maxEnumValues}`);
     if (Array.isArray(n.enum) && n.enum.length === 0) out.push(`${path}: empty enum`);
+    // Every enum value is of a type its node declares (every dialect), and Anthropic refuses an enum beside a type
+    // array even when it does ("Enum value 'question' does not match declared type '['string', 'null']'").
+    if (Array.isArray(n.enum) && n.type !== undefined) {
+      const declared = (Array.isArray(n.type) ? n.type : [n.type]) as string[];
+      for (const v of n.enum) {
+        const t = typeOf(v);
+        if (!declared.includes(t) && !(t === 'integer' && declared.includes('number'))) out.push(`${path}: enum value ${JSON.stringify(v)} is not of its declared type ${JSON.stringify(n.type)}`);
+      }
+      if (p.family === 'anthropic' && Array.isArray(n.type)) out.push(`${path}: enum beside a type array (Anthropic refuses it)`);
+    }
     if (Array.isArray(n.anyOf) && n.anyOf.length === 0) out.push(`${path}: empty anyOf`);
   });
   // Anthropic's grammar-size ceilings (measured 2026-11-29) are the request

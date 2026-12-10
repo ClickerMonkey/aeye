@@ -180,12 +180,13 @@ describe('shared between tools and the output (core:schema-budget.test.ts:201-23
     expect(req.get('output').profile).toBe(ANTHROPIC_STRICT);
   });
 
-  it('(was GAP) an optional-NULLABLE field under the optional-as-null variant is anyOf around a type array (two unions where one is needed)', () => {
+  it('(was GAP) an optional-NULLABLE field under the optional-as-null variant is one nullable union, not two (was: anyOf around a type array)', () => {
     const r = claude.request([
       { kind: 'tool', name: 'w1', schema: S.Wide13, strict: 5 },
       { kind: 'tool', name: 'mix', schema: a.object({ ...S.Wide13.shape, z: a.string().nullable().optional() }), strict: 5 },
     ]).get('mix');
-    expect((r.jsonSchema!.properties as Record<string, unknown>).z).toEqual({ type: ['string', 'null'], description: 'Write null to leave it out.' });
+    // Anthropic spells nullable as anyOf (an enum beside a type array is refused): still one union, not anyOf around anyOf.
+    expect((r.jsonSchema!.properties as Record<string, unknown>).z).toEqual({ anyOf: [{ type: 'string' }, { type: 'null' }], description: 'Write null to leave it out.' });
   });
 });
 

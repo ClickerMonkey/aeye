@@ -231,13 +231,18 @@ describe('nullable vs optional (core:schema.test.ts:320-491, :989-1103, :1821-18
 
   it('per dialect: null is admitted for nullable, optional goes to required[] (core:schema.test.ts:1821-1835)', () => {
     // core: `anyOf:[string,null]` under ANTHROPIC_STRICT and LENIENT too.
-    // DELIBERATE: `a` spells null per profile — anyOf only where a type array is rejected (OpenAI strict, o3);
-    // a type array elsewhere, `nullable: true` on Gemini's OpenAPI subset. Every spelling admits null.
+    // DELIBERATE: `a` spells null per profile — anyOf where a type array is rejected (OpenAI strict, o3; Anthropic,
+    // which refuses an enum beside a type array); a type array elsewhere, `nullable: true` on Gemini's OpenAPI subset.
+    // Every spelling admits null.
     expect(props(render(S.NoteTag, OPENAI_STRICT))).toEqual({
       note: { anyOf: [{ type: 'string' }, { type: 'null' }] },
       tag: { anyOf: [{ type: 'string' }, { type: 'null' }], description: 'Write null to leave it out.' },
     });
-    for (const p of [ANTHROPIC_STRICT, LENIENT, XAI_STRICT, GOOGLE_STRICT]) {
+    const anthropic = render(S.NoteTag, ANTHROPIC_STRICT);
+    expect(props(anthropic)).toEqual({ note: { anyOf: [{ type: 'string' }, { type: 'null' }] }, tag: { type: 'string' } });
+    expect(anthropic.required).toEqual(['note']);
+    expect(validate(anthropic, { note: null })).toEqual([]);
+    for (const p of [LENIENT, XAI_STRICT, GOOGLE_STRICT]) {
       const js = render(S.NoteTag, p);
       expect(props(js)).toEqual({ note: { type: ['string', 'null'] }, tag: { type: 'string' } });
       expect(js.required).toEqual(['note']);

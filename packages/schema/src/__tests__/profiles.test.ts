@@ -90,11 +90,12 @@ describe('each profile spells the rest of the shape its own way', () => {
     for (const p of [XAI_STRICT, GOOGLE_STRICT, LENIENT]) expect(field(p, 'at').prefixItems).toHaveLength(2);
   });
 
-  it('nullable: anyOf (OpenAI strict), type array (Anthropic, xAI, Gemini), nullable keyword (Gemini OpenAPI)', () => {
+  it('nullable: anyOf (OpenAI strict, Anthropic), type array (xAI, Gemini), nullable keyword (Gemini OpenAPI)', () => {
     const N = a.object({ x: a.string().nullable() });
     const x = (p: Profile) => (N.render(p).jsonSchema.properties as any).x;
     expect(x(OPENAI_STRICT)).toEqual({ anyOf: [{ type: 'string' }, { type: 'null' }] });
-    expect(x(ANTHROPIC_STRICT)).toEqual({ type: ['string', 'null'] });
+    expect(x(ANTHROPIC_STRICT)).toEqual({ anyOf: [{ type: 'string' }, { type: 'null' }] });
+    expect(x(ANTHROPIC_NON_STRICT)).toEqual({ anyOf: [{ type: 'string' }, { type: 'null' }] });
     expect(x(XAI_STRICT)).toEqual({ type: ['string', 'null'] });
     expect(x(GOOGLE_STRICT)).toEqual({ type: ['string', 'null'] });
     expect(x(GOOGLE_OPENAPI)).toEqual({ type: 'string', nullable: true });

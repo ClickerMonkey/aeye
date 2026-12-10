@@ -311,11 +311,16 @@ export const OPENAI_FINETUNED_STRICT: Profile = Object.freeze({
 
 // ---- Anthropic ---------------------------------------------------------------
 
-/** Anthropic non-strict tools: any JSON Schema, not grammar-enforced [ANT-SO]. Tool `input_schema` must be an object. */
+/**
+ * Anthropic non-strict tools: any JSON Schema, not grammar-enforced [ANT-SO]. Tool `input_schema` must be an object.
+ * Nullable is spelled `anyOf`, as in the strict dialect ({@link ANTHROPIC_STRICT}), so a nullable enum is never an
+ * enum beside a type array here either.
+ */
 export const ANTHROPIC_NON_STRICT: Profile = Object.freeze({
   ...LENIENT,
   id: 'anthropic',
   family: 'anthropic',
+  nulls: 'anyOf',
   rootObject: true,
 });
 
@@ -330,7 +335,14 @@ export const ANTHROPIC_NON_STRICT: Profile = Object.freeze({
  * and `additionalProperties: true` are all rejected, measured 2026-11-04) —
  * JSON text instead. Limits across EVERY strict schema in the request: 20
  * strict tools, 24 optional parameters, 16 parameters with union types
- * (`anyOf` or type arrays). Structured output is always compiled (OpenRouter
+ * (`anyOf` or type arrays). Nullable is spelled `anyOf` with `{type: "null"}`,
+ * never a type array: Anthropic refuses an enum beside a type array
+ * (`{type: ["string", "null"], enum: ["question", null]}` → 400 "Enum value
+ * 'question' does not match declared type '['string', 'null']'", 2026-12-09),
+ * which every optional enum became once a request had more than 24 optional
+ * fields and they were written required-and-null. Both spellings count once
+ * against the 16 union-typed parameters (`measure.ts` counts either), so no
+ * tool loses strictness for it. Structured output is always compiled (OpenRouter
  * adds the beta header for every `json_schema` bound for Claude), so an
  * output that doesn't fit goes as prompt text.
  *
@@ -356,7 +368,7 @@ const ANTHROPIC_STRICT_TOOLS: Profile = {
   records: 'pairs',
   tuples: 'array',
   unions: 'anyOf',
-  nulls: 'type-array',
+  nulls: 'anyOf',
   allOf: false,
   conditionals: false,
   patternProperties: false,
