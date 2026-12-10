@@ -1,6 +1,6 @@
 {
   "name": "@aeye/openai",
-  "version": "0.14.1",
+  "version": "0.14.2",
   "description": "@aeye OpenAI - OpenAI integration for @aeye",
   "type": "module",
   "main": "dist/index.js",
@@ -47,13 +47,13 @@
     "aeye-*.md"
   ],
   "dependencies": {
-    "@aeye/ai": "^0.14.1",
-    "@aeye/core": "^0.14.1",
+    "@aeye/ai": "^0.14.2",
+    "@aeye/core": "^0.14.2",
     "openai": "^7.45.1"
   },
   "devDependencies": {
-    "@aeye/models": "^0.14.1",
-    "@aeye/schema": "^0.14.1",
+    "@aeye/models": "^0.14.2",
+    "@aeye/schema": "^0.14.2",
     "@types/jest": "^30.0.0",
     "@types/node": "^24.10.1",
     "jest": "^30.2.0",
