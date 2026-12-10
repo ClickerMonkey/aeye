@@ -1855,7 +1855,7 @@ export const awsModels: ModelInfo[] = [{
   name: 'Ministral 14B 3.0',
   contextWindow: 128000,
   maxOutputTokens: 8000,
-  tier: 'efficient',
+  tier: 'legacy',
   capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision', 'zdr']),
   pricing: {
     text: {
@@ -1863,6 +1863,7 @@ export const awsModels: ModelInfo[] = [{
       output: 0.2
     }
   },
+  retiresAt: '2027-04-25',
   privacy: {
     zdr: true,
     zdrBy: "account"
@@ -1877,7 +1878,7 @@ export const awsModels: ModelInfo[] = [{
   name: 'Ministral 3B',
   contextWindow: 128000,
   maxOutputTokens: 8000,
-  tier: 'efficient',
+  tier: 'legacy',
   capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision', 'zdr']),
   pricing: {
     text: {
@@ -1885,6 +1886,7 @@ export const awsModels: ModelInfo[] = [{
       input: 0.1
     }
   },
+  retiresAt: '2027-04-25',
   privacy: {
     zdr: true,
     zdrBy: "account"
@@ -1899,7 +1901,7 @@ export const awsModels: ModelInfo[] = [{
   name: 'Ministral 3 8B',
   contextWindow: 128000,
   maxOutputTokens: 8000,
-  tier: 'efficient',
+  tier: 'legacy',
   capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision', 'zdr']),
   pricing: {
     text: {
@@ -1907,6 +1909,7 @@ export const awsModels: ModelInfo[] = [{
       input: 0.15
     }
   },
+  retiresAt: '2027-04-25',
   privacy: {
     zdr: true,
     zdrBy: "account"
@@ -2121,7 +2124,7 @@ export const awsModels: ModelInfo[] = [{
   name: 'Kimi K2.5',
   contextWindow: 256000,
   maxOutputTokens: 16000,
-  tier: 'efficient',
+  tier: 'legacy',
   capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision', 'zdr']),
   pricing: {
     text: {
@@ -2129,6 +2132,7 @@ export const awsModels: ModelInfo[] = [{
       input: 0.6
     }
   },
+  retiresAt: '2027-04-25',
   privacy: {
     zdr: true,
     zdrBy: "account"
@@ -3650,7 +3654,7 @@ export const awsModels: ModelInfo[] = [{
   name: 'GLM 5',
   contextWindow: 200000,
   maxOutputTokens: 128000,
-  tier: 'efficient',
+  tier: 'legacy',
   capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'zdr']),
   pricing: {
     text: {
@@ -3658,6 +3662,7 @@ export const awsModels: ModelInfo[] = [{
       output: 3.2
     }
   },
+  retiresAt: '2027-04-25',
   privacy: {
     zdr: true,
     zdrBy: "account"

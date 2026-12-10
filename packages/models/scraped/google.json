@@ -3106,6 +3106,80 @@
   }
  },
  {
+  "id": "gemini-nano-banana-3",
+  "provider": "google",
+  "name": "Nano Banana 3",
+  "contextWindow": 131072,
+  "maxOutputTokens": 65536,
+  "tokenizer": "Gemini",
+  "capabilities": [
+   "chat",
+   "streaming",
+   "vision",
+   "image",
+   "json",
+   "reasoning",
+   "videoInput"
+  ],
+  "supportedParameters": [
+   "maxTokens",
+   "stop",
+   "seed",
+   "responseFormat",
+   "imageMultiple",
+   "reason"
+  ],
+  "pricing": {
+   "text": {
+    "input": 1.5,
+    "output": 7.5
+   },
+   "image": {
+    "input": 1.5,
+    "tokens": 30
+   },
+   "reasoning": {
+    "output": 7.5
+   },
+   "tools": {
+    "web_search": 0.014
+   }
+  },
+  "providerOptions": {
+   "google": {
+    "kind": "image",
+    "explicitCaching": false
+   }
+  },
+  "metadata": {
+   "version": "3.0",
+   "description": "Gemini Nano Banana 3.",
+   "methods": [
+    "generateContent",
+    "countTokens",
+    "batchGenerateContent"
+   ],
+   "thinking": true,
+   "defaults": {
+    "temperature": 1,
+    "topP": 0.95,
+    "topK": 64,
+    "maxTemperature": 1
+   },
+   "googleSearch": true,
+   "codeExecution": false,
+   "urlContext": false,
+   "fileSearch": false,
+   "googleMaps": false,
+   "batch": true,
+   "batchPricing": {
+    "input": 0.75,
+    "output": 3.75
+   },
+   "docs": "https://aistudio.google.com/docs/models/gemini-nano-banana-3"
+  }
+ },
+ {
   "id": "gemini-omni-1.1-flash",
   "provider": "google",
   "name": "Gemini Omni 1.1 Flash",

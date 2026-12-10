@@ -2876,6 +2876,104 @@ export const googleModels: ModelInfo[] = [{
     docs: "https://aistudio.google.com/docs/models/gemini-nano-banana-2.1"
   }
 }, {
+  id: 'gemini-nano-banana-3',
+  provider: 'google',
+  name: 'Nano Banana 3',
+  contextWindow: 131072,
+  maxOutputTokens: 65536,
+  tier: 'efficient',
+  tokenizer: 'Gemini',
+  capabilities: new Set(['chat', 'streaming', 'vision', 'image', 'json', 'reasoning', 'videoInput']),
+  supportedParameters: new Set(['maxTokens', 'stop', 'seed', 'responseFormat', 'imageMultiple', 'reason', 'temperature', 'topP']),
+  pricing: {
+    text: {
+      input: 1.5,
+      output: 7.5
+    },
+    image: {
+      input: 1.5,
+      tokens: 30
+    },
+    reasoning: {
+      output: 7.5
+    },
+    tools: {
+      web_search: 0.014
+    }
+  },
+  reasoningEfforts: ["minimal","medium","high"],
+  schema: {
+    base: "google"
+  },
+  providerOptions: {
+    google: {
+      thinking: {
+        style: "level"
+      },
+      partMediaResolution: true,
+      functionResponseParts: true,
+      thoughtSignatures: true,
+      serverToolInvocations: true,
+      toolsWithOutput: true,
+      kind: "image",
+      explicitCaching: false,
+      image: {
+        aspectRatios: [
+          "1:1",
+          "2:3",
+          "3:2",
+          "3:4",
+          "4:3",
+          "4:5",
+          "5:4",
+          "9:16",
+          "16:9",
+          "21:9",
+          "1:4",
+          "4:1",
+          "1:8",
+          "8:1"
+        ],
+        sizes: [
+          "1K",
+          "2K",
+          "4K"
+        ]
+      }
+    }
+  },
+  privacy: {
+    zdr: false,
+    reason: "the Gemini API logs prompts and responses for abuse monitoring and offers no zero data retention (Vertex AI does)"
+  },
+  metadata: {
+    version: "3.0",
+    description: "Gemini Nano Banana 3.",
+    methods: [
+      "generateContent",
+      "countTokens",
+      "batchGenerateContent"
+    ],
+    thinking: true,
+    defaults: {
+      temperature: 1,
+      topP: 0.95,
+      topK: 64,
+      maxTemperature: 1
+    },
+    googleSearch: true,
+    codeExecution: false,
+    urlContext: false,
+    fileSearch: false,
+    googleMaps: false,
+    batch: true,
+    batchPricing: {
+      input: 0.75,
+      output: 3.75
+    },
+    docs: "https://aistudio.google.com/docs/models/gemini-nano-banana-3"
+  }
+}, {
   id: 'gemini-pro-latest',
   provider: 'google',
   name: 'Gemini Pro Latest',
