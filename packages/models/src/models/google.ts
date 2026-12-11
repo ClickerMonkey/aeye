@@ -3122,6 +3122,61 @@ export const googleModels: ModelInfo[] = [{
     docs: "https://aistudio.google.com/docs/models/gemini-robotics-er-2-preview"
   }
 }, {
+  id: 'gemini-transcribe-1',
+  provider: 'google',
+  name: 'Gemini Transcribe 1',
+  contextWindow: 1048576,
+  maxOutputTokens: 262144,
+  tier: 'efficient',
+  tokenizer: 'Gemini',
+  capabilities: new Set(['hearing']),
+  supportedParameters: new Set(['transcribePrompt', 'transcribeStream']),
+  pricing: {
+    audio: {
+      input: 1.25
+    },
+    text: {
+      output: 7.5
+    }
+  },
+  schema: {
+    base: "google"
+  },
+  providerOptions: {
+    google: {
+      thinking: {
+        style: "none"
+      },
+      partMediaResolution: true,
+      functionResponseParts: true,
+      thoughtSignatures: true,
+      serverToolInvocations: true,
+      toolsWithOutput: true,
+      kind: "transcribe",
+      explicitCaching: false
+    }
+  },
+  privacy: {
+    zdr: false,
+    reason: "the Gemini API logs prompts and responses for abuse monitoring and offers no zero data retention (Vertex AI does)"
+  },
+  metadata: {
+    version: "gemini-transcribe-1",
+    description: "Gemini Transcribe 1",
+    methods: [
+      "generateContent",
+      "countTokens"
+    ],
+    defaults: {
+      temperature: 1,
+      topP: 0.95,
+      topK: 64,
+      maxTemperature: 2
+    },
+    batch: false,
+    docs: "https://aistudio.google.com/docs/models/gemini-transcribe-1"
+  }
+}, {
   id: 'gemma-4-26b-a4b-it',
   provider: 'google',
   name: 'Gemma 4 26B A4B IT',

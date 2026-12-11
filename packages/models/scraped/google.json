@@ -3210,21 +3210,7 @@
    "toolsStrict",
    "reason"
   ],
-  "pricing": {
-   "text": {
-    "input": 1.5,
-    "output": 9
-   },
-   "image": {
-    "input": 1.5
-   },
-   "audio": {
-    "input": 1.5
-   },
-   "reasoning": {
-    "output": 9
-   }
-  },
+  "pricing": {},
   "providerOptions": {
    "google": {
     "kind": "chat",
@@ -3233,7 +3219,7 @@
   },
   "metadata": {
    "version": "001",
-   "description": "Gemini Omni 1.1 Flash ",
+   "description": "Gemini Omni 1.1 Flash",
    "methods": [
     "generateContent",
     "countTokens"
@@ -3246,7 +3232,7 @@
     "maxTemperature": 2
    }
   },
-  "retiresAt": "2026-12-03"
+  "retiresAt": "2026-12-10"
  },
  {
   "id": "gemini-omni-1.2-flash",
@@ -3527,6 +3513,54 @@
     "output": 2.5
    },
    "docs": "https://aistudio.google.com/docs/models/gemini-robotics-er-2-preview"
+  }
+ },
+ {
+  "id": "gemini-transcribe-1",
+  "provider": "google",
+  "name": "Gemini Transcribe 1",
+  "contextWindow": 1048576,
+  "maxOutputTokens": 262144,
+  "tokenizer": "Gemini",
+  "capabilities": [
+   "hearing"
+  ],
+  "supportedParameters": [
+   "transcribePrompt",
+   "transcribeStream"
+  ],
+  "pricing": {
+   "audio": {
+    "input": 1.25
+   },
+   "text": {
+    "output": 7.5
+   }
+  },
+  "providerOptions": {
+   "google": {
+    "kind": "transcribe",
+    "explicitCaching": false,
+    "thinking": {
+     "style": "none"
+    }
+   }
+  },
+  "metadata": {
+   "version": "gemini-transcribe-1",
+   "description": "Gemini Transcribe 1",
+   "methods": [
+    "generateContent",
+    "countTokens"
+   ],
+   "defaults": {
+    "temperature": 1,
+    "topP": 0.95,
+    "topK": 64,
+    "maxTemperature": 2
+   },
+   "batch": false,
+   "docs": "https://aistudio.google.com/docs/models/gemini-transcribe-1"
   }
  },
  {
