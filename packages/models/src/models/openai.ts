@@ -806,7 +806,9 @@ export const openaiModels: ModelInfo[] = [{
     zdrBy: "account"
   },
   metadata: {
-    knowledgeCutoff: "Sep 30, 2024"
+    knowledgeCutoff: "Sep 30, 2024",
+    lifecycle: "deprecated",
+    missingSince: "2026-12-12"
   }
 }, {
   id: 'gpt-5-2025-08-07',
@@ -839,7 +841,9 @@ export const openaiModels: ModelInfo[] = [{
     zdrBy: "account"
   },
   metadata: {
-    knowledgeCutoff: "Sep 30, 2024"
+    knowledgeCutoff: "Sep 30, 2024",
+    lifecycle: "deprecated",
+    missingSince: "2026-12-12"
   }
 }, {
   id: 'gpt-5-mini',
@@ -896,7 +900,9 @@ export const openaiModels: ModelInfo[] = [{
     zdrBy: "account"
   },
   metadata: {
-    knowledgeCutoff: "May 31, 2024"
+    knowledgeCutoff: "May 31, 2024",
+    lifecycle: "deprecated",
+    missingSince: "2026-12-12"
   }
 }, {
   id: 'gpt-5-mini-2025-08-07',
@@ -929,7 +935,9 @@ export const openaiModels: ModelInfo[] = [{
     zdrBy: "account"
   },
   metadata: {
-    knowledgeCutoff: "May 31, 2024"
+    knowledgeCutoff: "May 31, 2024",
+    lifecycle: "deprecated",
+    missingSince: "2026-12-12"
   }
 }, {
   id: 'gpt-5-nano',
@@ -986,7 +994,9 @@ export const openaiModels: ModelInfo[] = [{
     zdrBy: "account"
   },
   metadata: {
-    knowledgeCutoff: "May 31, 2024"
+    knowledgeCutoff: "May 31, 2024",
+    lifecycle: "deprecated",
+    missingSince: "2026-12-12"
   }
 }, {
   id: 'gpt-5-nano-2025-08-07',
@@ -1019,7 +1029,9 @@ export const openaiModels: ModelInfo[] = [{
     zdrBy: "account"
   },
   metadata: {
-    knowledgeCutoff: "May 31, 2024"
+    knowledgeCutoff: "May 31, 2024",
+    lifecycle: "deprecated",
+    missingSince: "2026-12-12"
   }
 }, {
   id: 'gpt-5-pro',
@@ -1073,7 +1085,9 @@ export const openaiModels: ModelInfo[] = [{
     zdrBy: "account"
   },
   metadata: {
-    knowledgeCutoff: "Sep 30, 2024"
+    knowledgeCutoff: "Sep 30, 2024",
+    lifecycle: "deprecated",
+    missingSince: "2026-12-12"
   }
 }, {
   id: 'gpt-5-pro-2025-10-06',
@@ -1104,7 +1118,9 @@ export const openaiModels: ModelInfo[] = [{
     zdrBy: "account"
   },
   metadata: {
-    knowledgeCutoff: "Sep 30, 2024"
+    knowledgeCutoff: "Sep 30, 2024",
+    lifecycle: "deprecated",
+    missingSince: "2026-12-12"
   }
 }, {
   id: 'gpt-5.1',
@@ -2744,6 +2760,38 @@ export const openaiModels: ModelInfo[] = [{
     knowledgeCutoff: "Jun 01, 2026"
   }
 }, {
+  id: 'gpt-6.3-astra',
+  provider: 'openai',
+  name: 'GPT-6.3 Astra',
+  contextWindow: 1050000,
+  maxOutputTokens: 128000,
+  tier: 'flagship',
+  capabilities: new Set(['chat', 'streaming', 'tools', 'structured', 'json', 'vision', 'hearing', 'reasoning', 'toolsStrict', 'zdr']),
+  supportedParameters: new Set(['maxTokens', 'serviceTier', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason', 'verbosity']),
+  pricing: {
+    text: {
+      input: 8,
+      output: 40,
+      cached: 0.4,
+      cacheWrite: 10
+    }
+  },
+  schema: {
+    base: "openai"
+  },
+  providerOptions: {
+    openai: {
+      responsesOnly: false
+    }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
+  },
+  metadata: {
+    knowledgeCutoff: "May 18, 2026"
+  }
+}, {
   id: 'gpt-audio',
   provider: 'openai',
   name: 'GPT-Audio',
@@ -3766,7 +3814,9 @@ export const openaiModels: ModelInfo[] = [{
     zdrBy: "account"
   },
   metadata: {
-    knowledgeCutoff: "Jun 01, 2024"
+    knowledgeCutoff: "Jun 01, 2024",
+    lifecycle: "deprecated",
+    missingSince: "2026-12-12"
   }
 }, {
   id: 'o3-2025-04-16',
@@ -3799,7 +3849,9 @@ export const openaiModels: ModelInfo[] = [{
     zdrBy: "account"
   },
   metadata: {
-    knowledgeCutoff: "Jun 01, 2024"
+    knowledgeCutoff: "Jun 01, 2024",
+    lifecycle: "deprecated",
+    missingSince: "2026-12-12"
   }
 }, {
   id: 'o3-pro',
@@ -3852,7 +3904,9 @@ export const openaiModels: ModelInfo[] = [{
     zdrBy: "account"
   },
   metadata: {
-    knowledgeCutoff: "Jun 01, 2024"
+    knowledgeCutoff: "Jun 01, 2024",
+    lifecycle: "deprecated",
+    missingSince: "2026-12-12"
   }
 }, {
   id: 'o3-pro-2025-06-10',
@@ -3883,7 +3937,9 @@ export const openaiModels: ModelInfo[] = [{
     zdrBy: "account"
   },
   metadata: {
-    knowledgeCutoff: "Jun 01, 2024"
+    knowledgeCutoff: "Jun 01, 2024",
+    lifecycle: "deprecated",
+    missingSince: "2026-12-12"
   }
 }, {
   id: 'omni-moderation-latest',

@@ -3145,9 +3145,10 @@ export const awsModels: ModelInfo[] = [{
   provider: 'aws',
   name: 'Stable Diffusion 3.5 Large',
   contextWindow: 0,
-  tier: 'efficient',
+  tier: 'legacy',
   capabilities: new Set(['image', 'zdr']),
   pricing: {},
+  retiresAt: '2027-05-09',
   privacy: {
     zdr: true,
     zdrBy: "account"
@@ -3161,9 +3162,10 @@ export const awsModels: ModelInfo[] = [{
   provider: 'aws',
   name: 'Stable Image Conservative Upscale',
   contextWindow: 0,
-  tier: 'efficient',
+  tier: 'legacy',
   capabilities: new Set(['image', 'zdr']),
   pricing: {},
+  retiresAt: '2027-05-09',
   privacy: {
     zdr: true,
     zdrBy: "account"
@@ -3180,9 +3182,10 @@ export const awsModels: ModelInfo[] = [{
   provider: 'aws',
   name: 'Stable Image Creative Upscale',
   contextWindow: 0,
-  tier: 'efficient',
+  tier: 'legacy',
   capabilities: new Set(['image', 'zdr']),
   pricing: {},
+  retiresAt: '2027-05-09',
   privacy: {
     zdr: true,
     zdrBy: "account"
@@ -3199,9 +3202,10 @@ export const awsModels: ModelInfo[] = [{
   provider: 'aws',
   name: 'Stable Image Fast Upscale',
   contextWindow: 0,
-  tier: 'efficient',
+  tier: 'legacy',
   capabilities: new Set(['image', 'zdr']),
   pricing: {},
+  retiresAt: '2027-05-09',
   privacy: {
     zdr: true,
     zdrBy: "account"
@@ -3218,9 +3222,10 @@ export const awsModels: ModelInfo[] = [{
   provider: 'aws',
   name: 'Stable Image Control Sketch',
   contextWindow: 0,
-  tier: 'efficient',
+  tier: 'legacy',
   capabilities: new Set(['image', 'zdr']),
   pricing: {},
+  retiresAt: '2027-05-09',
   privacy: {
     zdr: true,
     zdrBy: "account"
@@ -3237,9 +3242,10 @@ export const awsModels: ModelInfo[] = [{
   provider: 'aws',
   name: 'Stable Image Control Structure',
   contextWindow: 0,
-  tier: 'efficient',
+  tier: 'legacy',
   capabilities: new Set(['image', 'zdr']),
   pricing: {},
+  retiresAt: '2027-05-09',
   privacy: {
     zdr: true,
     zdrBy: "account"
@@ -3256,9 +3262,10 @@ export const awsModels: ModelInfo[] = [{
   provider: 'aws',
   name: 'Stable Image Core 1.0',
   contextWindow: 0,
-  tier: 'efficient',
+  tier: 'legacy',
   capabilities: new Set(['image', 'zdr']),
   pricing: {},
+  retiresAt: '2027-05-09',
   privacy: {
     zdr: true,
     zdrBy: "account"
@@ -3272,9 +3279,10 @@ export const awsModels: ModelInfo[] = [{
   provider: 'aws',
   name: 'Stable Image Erase Object',
   contextWindow: 0,
-  tier: 'efficient',
+  tier: 'legacy',
   capabilities: new Set(['image', 'zdr']),
   pricing: {},
+  retiresAt: '2027-05-09',
   privacy: {
     zdr: true,
     zdrBy: "account"
@@ -3291,9 +3299,10 @@ export const awsModels: ModelInfo[] = [{
   provider: 'aws',
   name: 'Stable Image Inpaint',
   contextWindow: 0,
-  tier: 'efficient',
+  tier: 'legacy',
   capabilities: new Set(['image', 'zdr']),
   pricing: {},
+  retiresAt: '2027-05-09',
   privacy: {
     zdr: true,
     zdrBy: "account"
@@ -3310,9 +3319,10 @@ export const awsModels: ModelInfo[] = [{
   provider: 'aws',
   name: 'Stable Image Remove Background',
   contextWindow: 0,
-  tier: 'efficient',
+  tier: 'legacy',
   capabilities: new Set(['image', 'zdr']),
   pricing: {},
+  retiresAt: '2027-05-09',
   privacy: {
     zdr: true,
     zdrBy: "account"
@@ -3329,9 +3339,10 @@ export const awsModels: ModelInfo[] = [{
   provider: 'aws',
   name: 'Stable Image Search and Recolor',
   contextWindow: 0,
-  tier: 'efficient',
+  tier: 'legacy',
   capabilities: new Set(['image', 'zdr']),
   pricing: {},
+  retiresAt: '2027-05-09',
   privacy: {
     zdr: true,
     zdrBy: "account"
@@ -3348,9 +3359,10 @@ export const awsModels: ModelInfo[] = [{
   provider: 'aws',
   name: 'Stable Image Search and Replace',
   contextWindow: 0,
-  tier: 'efficient',
+  tier: 'legacy',
   capabilities: new Set(['image', 'zdr']),
   pricing: {},
+  retiresAt: '2027-05-09',
   privacy: {
     zdr: true,
     zdrBy: "account"
@@ -3367,9 +3379,10 @@ export const awsModels: ModelInfo[] = [{
   provider: 'aws',
   name: 'Stable Image Style Guide',
   contextWindow: 0,
-  tier: 'efficient',
+  tier: 'legacy',
   capabilities: new Set(['image', 'zdr']),
   pricing: {},
+  retiresAt: '2027-05-09',
   privacy: {
     zdr: true,
     zdrBy: "account"
@@ -3386,9 +3399,10 @@ export const awsModels: ModelInfo[] = [{
   provider: 'aws',
   name: 'Stable Image Ultra 1.0',
   contextWindow: 0,
-  tier: 'efficient',
+  tier: 'legacy',
   capabilities: new Set(['image', 'zdr']),
   pricing: {},
+  retiresAt: '2027-05-09',
   privacy: {
     zdr: true,
     zdrBy: "account"
@@ -3402,9 +3416,10 @@ export const awsModels: ModelInfo[] = [{
   provider: 'aws',
   name: 'Stable Image Outpaint',
   contextWindow: 0,
-  tier: 'efficient',
+  tier: 'legacy',
   capabilities: new Set(['image', 'zdr']),
   pricing: {},
+  retiresAt: '2027-05-09',
   privacy: {
     zdr: true,
     zdrBy: "account"
@@ -3421,9 +3436,10 @@ export const awsModels: ModelInfo[] = [{
   provider: 'aws',
   name: 'Stable Image Style Transfer',
   contextWindow: 0,
-  tier: 'efficient',
+  tier: 'legacy',
   capabilities: new Set(['image', 'zdr']),
   pricing: {},
+  retiresAt: '2027-05-09',
   privacy: {
     zdr: true,
     zdrBy: "account"
@@ -3707,7 +3723,7 @@ export const awsModels: ModelInfo[] = [{
       output: 4.4
     }
   },
-  reasoningEfforts: ["low","high"],
+  reasoningEfforts: ["low","high","max"],
   privacy: {
     zdr: true,
     zdrBy: "account"

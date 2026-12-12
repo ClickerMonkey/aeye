@@ -800,7 +800,9 @@
   ],
   "retiresAt": "2026-12-11",
   "metadata": {
-   "knowledgeCutoff": "Sep 30, 2024"
+   "knowledgeCutoff": "Sep 30, 2024",
+   "lifecycle": "deprecated",
+   "missingSince": "2026-12-12"
   },
   "providerOptions": {
    "openai": {
@@ -850,7 +852,9 @@
   ],
   "retiresAt": "2026-12-11",
   "metadata": {
-   "knowledgeCutoff": "Sep 30, 2024"
+   "knowledgeCutoff": "Sep 30, 2024",
+   "lifecycle": "deprecated",
+   "missingSince": "2026-12-12"
   },
   "providerOptions": {
    "openai": {
@@ -900,7 +904,9 @@
   ],
   "retiresAt": "2026-12-11",
   "metadata": {
-   "knowledgeCutoff": "May 31, 2024"
+   "knowledgeCutoff": "May 31, 2024",
+   "lifecycle": "deprecated",
+   "missingSince": "2026-12-12"
   },
   "providerOptions": {
    "openai": {
@@ -950,7 +956,9 @@
   ],
   "retiresAt": "2026-12-11",
   "metadata": {
-   "knowledgeCutoff": "May 31, 2024"
+   "knowledgeCutoff": "May 31, 2024",
+   "lifecycle": "deprecated",
+   "missingSince": "2026-12-12"
   },
   "providerOptions": {
    "openai": {
@@ -1000,7 +1008,9 @@
   ],
   "retiresAt": "2026-12-11",
   "metadata": {
-   "knowledgeCutoff": "May 31, 2024"
+   "knowledgeCutoff": "May 31, 2024",
+   "lifecycle": "deprecated",
+   "missingSince": "2026-12-12"
   },
   "providerOptions": {
    "openai": {
@@ -1050,7 +1060,9 @@
   ],
   "retiresAt": "2026-12-11",
   "metadata": {
-   "knowledgeCutoff": "May 31, 2024"
+   "knowledgeCutoff": "May 31, 2024",
+   "lifecycle": "deprecated",
+   "missingSince": "2026-12-12"
   },
   "providerOptions": {
    "openai": {
@@ -1093,7 +1105,9 @@
   },
   "retiresAt": "2026-12-11",
   "metadata": {
-   "knowledgeCutoff": "Sep 30, 2024"
+   "knowledgeCutoff": "Sep 30, 2024",
+   "lifecycle": "deprecated",
+   "missingSince": "2026-12-12"
   },
   "providerOptions": {
    "openai": {
@@ -1136,7 +1150,9 @@
   },
   "retiresAt": "2026-12-11",
   "metadata": {
-   "knowledgeCutoff": "Sep 30, 2024"
+   "knowledgeCutoff": "Sep 30, 2024",
+   "lifecycle": "deprecated",
+   "missingSince": "2026-12-12"
   },
   "providerOptions": {
    "openai": {
@@ -2492,6 +2508,50 @@
  },
  {
   "provider": "openai",
+  "id": "gpt-6.3-astra",
+  "name": "GPT-6.3 Astra",
+  "capabilities": [
+   "chat",
+   "streaming",
+   "tools",
+   "structured",
+   "json",
+   "vision",
+   "hearing",
+   "reasoning"
+  ],
+  "supportedParameters": [
+   "maxTokens",
+   "serviceTier",
+   "tools",
+   "toolChoice",
+   "responseFormat",
+   "structuredOutput",
+   "reason",
+   "verbosity"
+  ],
+  "tier": "flagship",
+  "contextWindow": 1050000,
+  "maxOutputTokens": 128000,
+  "pricing": {
+   "text": {
+    "input": 8,
+    "output": 40,
+    "cached": 0.4,
+    "cacheWrite": 10
+   }
+  },
+  "metadata": {
+   "knowledgeCutoff": "May 18, 2026"
+  },
+  "providerOptions": {
+   "openai": {
+    "responsesOnly": false
+   }
+  }
+ },
+ {
+  "provider": "openai",
   "id": "gpt-audio",
   "name": "GPT-Audio",
   "capabilities": [
@@ -3434,7 +3494,9 @@
   ],
   "retiresAt": "2026-12-11",
   "metadata": {
-   "knowledgeCutoff": "Jun 01, 2024"
+   "knowledgeCutoff": "Jun 01, 2024",
+   "lifecycle": "deprecated",
+   "missingSince": "2026-12-12"
   },
   "providerOptions": {
    "openai": {
@@ -3483,7 +3545,9 @@
   ],
   "retiresAt": "2026-12-11",
   "metadata": {
-   "knowledgeCutoff": "Jun 01, 2024"
+   "knowledgeCutoff": "Jun 01, 2024",
+   "lifecycle": "deprecated",
+   "missingSince": "2026-12-12"
   },
   "providerOptions": {
    "openai": {
@@ -3524,7 +3588,9 @@
   },
   "retiresAt": "2026-12-11",
   "metadata": {
-   "knowledgeCutoff": "Jun 01, 2024"
+   "knowledgeCutoff": "Jun 01, 2024",
+   "lifecycle": "deprecated",
+   "missingSince": "2026-12-12"
   },
   "providerOptions": {
    "openai": {
@@ -3565,7 +3631,9 @@
   },
   "retiresAt": "2026-12-11",
   "metadata": {
-   "knowledgeCutoff": "Jun 01, 2024"
+   "knowledgeCutoff": "Jun 01, 2024",
+   "lifecycle": "deprecated",
+   "missingSince": "2026-12-12"
   },
   "providerOptions": {
    "openai": {

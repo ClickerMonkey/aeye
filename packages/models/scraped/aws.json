@@ -3151,9 +3151,10 @@
   "capabilities": [
    "image"
   ],
-  "tier": "efficient",
+  "tier": "legacy",
   "contextWindow": 0,
   "pricing": {},
+  "retiresAt": "2027-05-09",
   "metadata": {
    "providerName": "Stability AI",
    "inRegion": true
@@ -3166,9 +3167,10 @@
   "capabilities": [
    "image"
   ],
-  "tier": "efficient",
+  "tier": "legacy",
   "contextWindow": 0,
   "pricing": {},
+  "retiresAt": "2027-05-09",
   "metadata": {
    "providerName": "Stability AI",
    "inRegion": true,
@@ -3184,9 +3186,10 @@
   "capabilities": [
    "image"
   ],
-  "tier": "efficient",
+  "tier": "legacy",
   "contextWindow": 0,
   "pricing": {},
+  "retiresAt": "2027-05-09",
   "metadata": {
    "providerName": "Stability AI",
    "inRegion": true,
@@ -3202,9 +3205,10 @@
   "capabilities": [
    "image"
   ],
-  "tier": "efficient",
+  "tier": "legacy",
   "contextWindow": 0,
   "pricing": {},
+  "retiresAt": "2027-05-09",
   "metadata": {
    "providerName": "Stability AI",
    "inRegion": true,
@@ -3220,9 +3224,10 @@
   "capabilities": [
    "image"
   ],
-  "tier": "efficient",
+  "tier": "legacy",
   "contextWindow": 0,
   "pricing": {},
+  "retiresAt": "2027-05-09",
   "metadata": {
    "providerName": "Stability AI",
    "inRegion": true,
@@ -3238,9 +3243,10 @@
   "capabilities": [
    "image"
   ],
-  "tier": "efficient",
+  "tier": "legacy",
   "contextWindow": 0,
   "pricing": {},
+  "retiresAt": "2027-05-09",
   "metadata": {
    "providerName": "Stability AI",
    "inRegion": true,
@@ -3256,9 +3262,10 @@
   "capabilities": [
    "image"
   ],
-  "tier": "efficient",
+  "tier": "legacy",
   "contextWindow": 0,
   "pricing": {},
+  "retiresAt": "2027-05-09",
   "metadata": {
    "providerName": "Stability AI",
    "inRegion": true
@@ -3271,9 +3278,10 @@
   "capabilities": [
    "image"
   ],
-  "tier": "efficient",
+  "tier": "legacy",
   "contextWindow": 0,
   "pricing": {},
+  "retiresAt": "2027-05-09",
   "metadata": {
    "providerName": "Stability AI",
    "inRegion": true,
@@ -3289,9 +3297,10 @@
   "capabilities": [
    "image"
   ],
-  "tier": "efficient",
+  "tier": "legacy",
   "contextWindow": 0,
   "pricing": {},
+  "retiresAt": "2027-05-09",
   "metadata": {
    "providerName": "Stability AI",
    "inRegion": true,
@@ -3307,9 +3316,10 @@
   "capabilities": [
    "image"
   ],
-  "tier": "efficient",
+  "tier": "legacy",
   "contextWindow": 0,
   "pricing": {},
+  "retiresAt": "2027-05-09",
   "metadata": {
    "providerName": "Stability AI",
    "inRegion": true,
@@ -3325,9 +3335,10 @@
   "capabilities": [
    "image"
   ],
-  "tier": "efficient",
+  "tier": "legacy",
   "contextWindow": 0,
   "pricing": {},
+  "retiresAt": "2027-05-09",
   "metadata": {
    "providerName": "Stability AI",
    "inRegion": true,
@@ -3343,9 +3354,10 @@
   "capabilities": [
    "image"
   ],
-  "tier": "efficient",
+  "tier": "legacy",
   "contextWindow": 0,
   "pricing": {},
+  "retiresAt": "2027-05-09",
   "metadata": {
    "providerName": "Stability AI",
    "inRegion": true,
@@ -3361,9 +3373,10 @@
   "capabilities": [
    "image"
   ],
-  "tier": "efficient",
+  "tier": "legacy",
   "contextWindow": 0,
   "pricing": {},
+  "retiresAt": "2027-05-09",
   "metadata": {
    "providerName": "Stability AI",
    "inRegion": true,
@@ -3379,9 +3392,10 @@
   "capabilities": [
    "image"
   ],
-  "tier": "efficient",
+  "tier": "legacy",
   "contextWindow": 0,
   "pricing": {},
+  "retiresAt": "2027-05-09",
   "metadata": {
    "providerName": "Stability AI",
    "inRegion": true
@@ -3394,9 +3408,10 @@
   "capabilities": [
    "image"
   ],
-  "tier": "efficient",
+  "tier": "legacy",
   "contextWindow": 0,
   "pricing": {},
+  "retiresAt": "2027-05-09",
   "metadata": {
    "providerName": "Stability AI",
    "inRegion": true,
@@ -3412,9 +3427,10 @@
   "capabilities": [
    "image"
   ],
-  "tier": "efficient",
+  "tier": "legacy",
   "contextWindow": 0,
   "pricing": {},
+  "retiresAt": "2027-05-09",
   "metadata": {
    "providerName": "Stability AI",
    "inRegion": true,
@@ -3739,7 +3755,8 @@
   },
   "reasoningEfforts": [
    "low",
-   "high"
+   "high",
+   "max"
   ],
   "metadata": {
    "providerName": "Z.AI",
