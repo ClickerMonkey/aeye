@@ -1,6 +1,6 @@
 {
   "name": "@aeye/gin",
-  "version": "0.14.2",
+  "version": "0.15.0",
   "description": "Gin - A type & expression system for LLM agents",
   "keywords": [
     "llm",
@@ -41,13 +41,13 @@
     "test:types": "tsc -p tsconfig.typetest.json"
   },
   "dependencies": {
-    "@aeye/schema": "0.14.2"
+    "@aeye/schema": "0.15.0"
   },
   "devDependencies": {
-    "@aeye/ai": "^0.14.2",
-    "@aeye/core": "^0.14.2",
-    "@aeye/models": "^0.14.2",
-    "@aeye/openrouter": "^0.14.2",
+    "@aeye/ai": "^0.15.0",
+    "@aeye/core": "^0.15.0",
+    "@aeye/models": "^0.15.0",
+    "@aeye/openrouter": "^0.15.0",
     "tsup": "^8.0.0",
     "tsx": "^4.19.0",
     "vitest": "^3.0.0",
