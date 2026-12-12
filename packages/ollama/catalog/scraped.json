@@ -1,0 +1,1421 @@
+{
+  "qwen3.5": {
+    "summary": "Qwen 3.5 is a family of open-source multimodal models that delivers exceptional utility and performance.",
+    "capabilities": [
+      "vision",
+      "tools",
+      "thinking"
+    ],
+    "sizes": [
+      "0.8b",
+      "2b",
+      "4b",
+      "9b",
+      "27b",
+      "35b",
+      "122b"
+    ],
+    "latestDigest": "fdf5fd4cd409",
+    "tags": {
+      "0.8b": {
+        "digest": "6a061203ed02",
+        "contextLength": 262144,
+        "inputs": [
+          "Text",
+          "Image"
+        ],
+        "size": 1322069043,
+        "family": "qwen35",
+        "parameters": "752.39M",
+        "quantization": "Q8_0"
+      },
+      "27b": {
+        "digest": "1476e7035481",
+        "contextLength": 262144,
+        "inputs": [
+          "Text",
+          "Image"
+        ],
+        "size": 17478556413,
+        "family": "qwen35",
+        "parameters": "26.9B",
+        "quantization": "Q4_K_M"
+      },
+      "2b": {
+        "digest": "0b28bbb3449d",
+        "contextLength": 262144,
+        "inputs": [
+          "Text",
+          "Image"
+        ],
+        "size": 2683396637,
+        "family": "qwen35",
+        "parameters": "1.9B",
+        "quantization": "Q8_0"
+      },
+      "35b": {
+        "digest": "154688af885e",
+        "contextLength": 262144,
+        "inputs": [
+          "Text",
+          "Image"
+        ],
+        "size": 22069591997,
+        "family": "qwen35moe",
+        "parameters": "34.7B",
+        "quantization": "Q4_K_M"
+      },
+      "4b": {
+        "digest": "492e37dc6907",
+        "contextLength": 262144,
+        "inputs": [
+          "Text",
+          "Image"
+        ],
+        "size": 3324173757,
+        "family": "qwen35",
+        "parameters": "4.2B",
+        "quantization": "Q4_K_M"
+      },
+      "9b": {
+        "digest": "fdf5fd4cd409",
+        "contextLength": 262144,
+        "inputs": [
+          "Text",
+          "Image"
+        ],
+        "size": 6550825373,
+        "family": "qwen35",
+        "parameters": "9.0B",
+        "quantization": "Q4_K_M"
+      }
+    }
+  },
+  "gemma4": {
+    "summary": "Gemma 4 models are designed to deliver frontier-level performance at each size. They are well-suited for reasoning, agentic workflows, coding, and multimodal understanding.",
+    "capabilities": [
+      "vision",
+      "tools",
+      "thinking",
+      "audio"
+    ],
+    "sizes": [
+      "e2b",
+      "e4b",
+      "12b",
+      "26b",
+      "31b"
+    ],
+    "latestDigest": "009acb0d7fe1",
+    "tags": {
+      "12b": {
+        "digest": "312246b09fab",
+        "contextLength": 262144,
+        "inputs": [
+          "Text",
+          "Image"
+        ],
+        "size": 8021618699,
+        "family": "gemma4",
+        "parameters": "11.9B",
+        "quantization": "Q4_K_M"
+      },
+      "26b": {
+        "digest": "ed3c4359df98",
+        "contextLength": 262144,
+        "inputs": [
+          "Text",
+          "Image"
+        ],
+        "size": 18731025387,
+        "family": "gemma4",
+        "parameters": "25.2B",
+        "quantization": "Q4_K_M"
+      },
+      "31b": {
+        "digest": "70d0e663aeb9",
+        "contextLength": 262144,
+        "inputs": [
+          "Text",
+          "Image"
+        ],
+        "size": 20385457992,
+        "family": "gemma4",
+        "parameters": "30.7B",
+        "quantization": "Q4_K_M"
+      },
+      "e2b": {
+        "digest": "862c9e801351",
+        "contextLength": 131072,
+        "inputs": [
+          "Text",
+          "Image"
+        ],
+        "size": 4587156264,
+        "family": "gemma4",
+        "parameters": "4.6B",
+        "quantization": "Q4_K_M"
+      },
+      "e4b": {
+        "digest": "009acb0d7fe1",
+        "contextLength": 131072,
+        "inputs": [
+          "Text",
+          "Image"
+        ],
+        "size": 6583656264,
+        "family": "gemma4",
+        "parameters": "7.5B",
+        "quantization": "Q4_K_M"
+      }
+    }
+  },
+  "qwen3": {
+    "summary": "Qwen3 is the latest generation of large language models in Qwen series, offering a comprehensive suite of dense and mixture-of-experts (MoE) models.",
+    "capabilities": [
+      "tools",
+      "thinking"
+    ],
+    "sizes": [
+      "0.6b",
+      "1.7b",
+      "4b",
+      "8b",
+      "14b",
+      "30b",
+      "32b",
+      "235b"
+    ],
+    "latestDigest": "500a1f067a9f",
+    "tags": {
+      "0.6b": {
+        "digest": "7df6b6e09427",
+        "contextLength": 40960,
+        "inputs": [
+          "Text"
+        ],
+        "size": 522653277,
+        "family": "qwen3",
+        "parameters": "751.63M",
+        "quantization": "Q4_K_M"
+      },
+      "1.7b": {
+        "digest": "8f68893c685c",
+        "contextLength": 40960,
+        "inputs": [
+          "Text"
+        ],
+        "size": 1359292957,
+        "family": "qwen3",
+        "parameters": "2.0B",
+        "quantization": "Q4_K_M"
+      },
+      "14b": {
+        "digest": "bdbd181c33f2",
+        "contextLength": 40960,
+        "inputs": [
+          "Text"
+        ],
+        "size": 9276198077,
+        "family": "qwen3",
+        "parameters": "14.8B",
+        "quantization": "Q4_K_M"
+      },
+      "30b": {
+        "digest": "ad815644918f",
+        "contextLength": 262144,
+        "inputs": [
+          "Text"
+        ],
+        "size": 18556698820,
+        "family": "qwen3moe",
+        "parameters": "30.5B",
+        "quantization": "Q4_K_M"
+      },
+      "32b": {
+        "digest": "030ee887880f",
+        "contextLength": 40960,
+        "inputs": [
+          "Text"
+        ],
+        "size": 20201253341,
+        "family": "qwen3",
+        "parameters": "32.8B",
+        "quantization": "Q4_K_M"
+      },
+      "4b": {
+        "digest": "359d7dd4bcda",
+        "contextLength": 262144,
+        "inputs": [
+          "Text"
+        ],
+        "size": 2497293444,
+        "family": "qwen3",
+        "parameters": "4.0B",
+        "quantization": "Q4_K_M"
+      },
+      "8b": {
+        "digest": "500a1f067a9f",
+        "contextLength": 40960,
+        "inputs": [
+          "Text"
+        ],
+        "size": 5225387677,
+        "family": "qwen3",
+        "parameters": "8.2B",
+        "quantization": "Q4_K_M"
+      }
+    }
+  },
+  "llama3.2": {
+    "summary": "Meta's Llama 3.2 goes small with 1B and 3B models.",
+    "capabilities": [
+      "tools"
+    ],
+    "sizes": [
+      "1b",
+      "3b"
+    ],
+    "latestDigest": "a80c4f17acd5",
+    "tags": {
+      "1b": {
+        "digest": "baf6a787fdff",
+        "contextLength": 131072,
+        "inputs": [
+          "Text"
+        ],
+        "size": 1321097844,
+        "family": "llama",
+        "parameters": "1.2B",
+        "quantization": "Q8_0"
+      },
+      "3b": {
+        "digest": "a80c4f17acd5",
+        "contextLength": 131072,
+        "inputs": [
+          "Text"
+        ],
+        "size": 2019392628,
+        "family": "llama",
+        "parameters": "3.2B",
+        "quantization": "Q4_K_M"
+      }
+    }
+  },
+  "gpt-oss": {
+    "summary": "OpenAI’s open-weight models designed for powerful reasoning, agentic tasks, and versatile developer use cases.",
+    "capabilities": [
+      "tools",
+      "thinking"
+    ],
+    "sizes": [
+      "20b",
+      "120b"
+    ],
+    "latestDigest": "f38aa0c53da5",
+    "tags": {
+      "120b": {
+        "digest": "714d86958b6e",
+        "contextLength": 131072,
+        "inputs": [
+          "Text"
+        ],
+        "size": 65369819443,
+        "family": "gpt-oss",
+        "parameters": "116.8B",
+        "quantization": "MXFP4"
+      },
+      "20b": {
+        "digest": "f38aa0c53da5",
+        "contextLength": 131072,
+        "inputs": [
+          "Text"
+        ],
+        "size": 13793441427,
+        "family": "gpt-oss",
+        "parameters": "20.9B",
+        "quantization": "MXFP4"
+      }
+    }
+  },
+  "ministral-3": {
+    "summary": "The Ministral 3 family is designed for edge deployment, capable of running on a wide range of hardware.",
+    "capabilities": [
+      "vision",
+      "tools"
+    ],
+    "sizes": [
+      "3b",
+      "8b",
+      "14b"
+    ],
+    "latestDigest": "1922accd5827",
+    "tags": {
+      "14b": {
+        "digest": "4760c35aeb9d",
+        "contextLength": 262144,
+        "inputs": [
+          "Text",
+          "Image"
+        ],
+        "size": 9082537031,
+        "family": "mistral3",
+        "parameters": "13.9B",
+        "quantization": "Q4_K_M"
+      },
+      "3b": {
+        "digest": "f04aa1c738f6",
+        "contextLength": 262144,
+        "inputs": [
+          "Text",
+          "Image"
+        ],
+        "size": 2953840294,
+        "family": "mistral3",
+        "parameters": "3.8B",
+        "quantization": "Q4_K_M"
+      },
+      "8b": {
+        "digest": "1922accd5827",
+        "contextLength": 262144,
+        "inputs": [
+          "Text",
+          "Image"
+        ],
+        "size": 6022236102,
+        "family": "mistral3",
+        "parameters": "8.9B",
+        "quantization": "Q4_K_M"
+      }
+    }
+  },
+  "mistral-small3.2": {
+    "summary": "An update to Mistral Small that improves on function calling, instruction following, and less repetition errors.",
+    "capabilities": [
+      "vision",
+      "tools"
+    ],
+    "sizes": [
+      "24b"
+    ],
+    "latestDigest": "5a408ab55df5",
+    "tags": {
+      "24b": {
+        "digest": "5a408ab55df5",
+        "contextLength": 131072,
+        "inputs": [
+          "Text",
+          "Image"
+        ],
+        "size": 15177384294,
+        "family": "mistral3",
+        "parameters": "24.0B",
+        "quantization": "Q4_K_M"
+      }
+    }
+  },
+  "granite4": {
+    "summary": "Granite 4 features improved instruction following (IF) and tool-calling capabilities, making them more effective in enterprise applications.",
+    "capabilities": [
+      "tools"
+    ],
+    "sizes": [
+      "350m",
+      "1b",
+      "3b"
+    ],
+    "latestDigest": "4235724a127c",
+    "tags": {
+      "1b": {
+        "digest": "26e4cb132798",
+        "contextLength": 131072,
+        "inputs": [
+          "Text"
+        ],
+        "size": 3267419912,
+        "family": "granite",
+        "parameters": "1.6B",
+        "quantization": "BF16"
+      },
+      "350m": {
+        "digest": "5eee845b49c4",
+        "contextLength": 32768,
+        "inputs": [
+          "Text"
+        ],
+        "size": 708457896,
+        "family": "granite",
+        "parameters": "352.38M",
+        "quantization": "BF16"
+      },
+      "3b": {
+        "digest": "89962fcc7523",
+        "contextLength": 131072,
+        "inputs": [
+          "Text"
+        ],
+        "size": 2099520968,
+        "family": "granite",
+        "parameters": "3.4B",
+        "quantization": "Q4_K_M"
+      }
+    }
+  },
+  "phi4-mini": {
+    "summary": "Phi-4-mini brings significant enhancements in multilingual support, reasoning, and mathematics, and now, the long-awaited function calling feature is finally supported.",
+    "capabilities": [
+      "tools"
+    ],
+    "sizes": [
+      "3.8b"
+    ],
+    "latestDigest": "78fad5d182a7",
+    "tags": {
+      "3.8b": {
+        "digest": "78fad5d182a7",
+        "contextLength": 131072,
+        "inputs": [
+          "Text"
+        ],
+        "size": 2491876363,
+        "family": "phi3",
+        "parameters": "3.8B",
+        "quantization": "Q4_K_M"
+      }
+    }
+  },
+  "lfm3": {
+    "summary": "LFM3-1.7B is a tri-hybrid model for local agents and specialized applications.",
+    "capabilities": [
+      "tools",
+      "thinking"
+    ],
+    "sizes": [
+      "1.7b"
+    ],
+    "latestDigest": "df5fd9016d22",
+    "tags": {
+      "1.7b": {
+        "digest": "df5fd9016d22",
+        "contextLength": 262144,
+        "inputs": [
+          "Text"
+        ],
+        "size": 1099638463,
+        "family": "lfm3",
+        "parameters": "1.7B",
+        "quantization": "Q4_K_M"
+      }
+    }
+  },
+  "deepseek-r1": {
+    "summary": "DeepSeek-R1 is a family of open reasoning models with performance approaching that of leading models, such as O3 and Gemini 2.5 Pro.",
+    "capabilities": [
+      "tools",
+      "thinking"
+    ],
+    "sizes": [
+      "1.5b",
+      "7b",
+      "8b",
+      "14b",
+      "32b",
+      "70b",
+      "671b"
+    ],
+    "latestDigest": "6995872bfe4c",
+    "tags": {
+      "1.5b": {
+        "digest": "e0979632db5a",
+        "contextLength": 131072,
+        "inputs": [
+          "Text"
+        ],
+        "size": 1117322281,
+        "family": "qwen2",
+        "parameters": "1.8B",
+        "quantization": "Q4_K_M"
+      },
+      "14b": {
+        "digest": "c333b7232bdb",
+        "contextLength": 131072,
+        "inputs": [
+          "Text"
+        ],
+        "size": 8988111721,
+        "family": "qwen2",
+        "parameters": "14.8B",
+        "quantization": "Q4_K_M"
+      },
+      "32b": {
+        "digest": "edba8017331d",
+        "contextLength": 131072,
+        "inputs": [
+          "Text"
+        ],
+        "size": 19851337321,
+        "family": "qwen2",
+        "parameters": "32.8B",
+        "quantization": "Q4_K_M"
+      },
+      "70b": {
+        "digest": "d37b54d01a76",
+        "contextLength": 131072,
+        "inputs": [
+          "Text"
+        ],
+        "size": 42520397385,
+        "family": "llama",
+        "parameters": "70.6B",
+        "quantization": "Q4_K_M"
+      },
+      "7b": {
+        "digest": "755ced02ce7b",
+        "contextLength": 131072,
+        "inputs": [
+          "Text"
+        ],
+        "size": 4683074953,
+        "family": "qwen2",
+        "parameters": "7.6B",
+        "quantization": "Q4_K_M"
+      },
+      "8b": {
+        "digest": "6995872bfe4c",
+        "contextLength": 131072,
+        "inputs": [
+          "Text"
+        ],
+        "size": 5225375560,
+        "family": "qwen3",
+        "parameters": "8.2B",
+        "quantization": "Q4_K_M"
+      }
+    }
+  },
+  "qwen3.8": {
+    "summary": "Qwen3.8 delivers substantial gains across coding, professional work, research, and long-horizon agentic tasks.",
+    "capabilities": [
+      "vision",
+      "tools",
+      "thinking"
+    ],
+    "sizes": [
+      "27b"
+    ],
+    "latestDigest": "e118e4d12a70",
+    "tags": {
+      "27b": {
+        "digest": "e118e4d12a70",
+        "contextLength": 262144,
+        "inputs": [
+          "Text",
+          "Image"
+        ],
+        "size": 17741871939,
+        "family": "qwen35",
+        "parameters": "27.3B",
+        "quantization": "Q4_K_M"
+      }
+    }
+  },
+  "qwen4": {
+    "summary": "Qwen 4 is Alibaba's newest open model, is fast and efficient, built for long, multi-step work like coding, agents and everyday knowledge tasks.",
+    "capabilities": [
+      "vision",
+      "tools",
+      "thinking"
+    ],
+    "sizes": [],
+    "latestDigest": "459a8d86cc84",
+    "tags": {
+      "35b-a3b": {
+        "digest": "459a8d86cc84",
+        "contextLength": 1048576,
+        "inputs": [
+          "Text",
+          "Image"
+        ],
+        "size": 36981025185,
+        "family": "qwen4exp",
+        "parameters": "56.4B",
+        "quantization": "Q4_K_M"
+      }
+    }
+  },
+  "qwen2.5-coder": {
+    "summary": "The latest series of Code-Specific Qwen models, with significant improvements in code generation, code reasoning, and code fixing.",
+    "capabilities": [
+      "tools"
+    ],
+    "sizes": [
+      "0.5b",
+      "1.5b",
+      "3b",
+      "7b",
+      "14b",
+      "32b"
+    ],
+    "latestDigest": "dae161e27b0e",
+    "tags": {
+      "0.5b": {
+        "digest": "4ff64a7f502a",
+        "contextLength": 32768,
+        "inputs": [
+          "Text"
+        ],
+        "size": 397821026,
+        "family": "qwen2",
+        "parameters": "494.03M",
+        "quantization": "Q4_K_M"
+      },
+      "1.5b": {
+        "digest": "d7372fd82851",
+        "contextLength": 32768,
+        "inputs": [
+          "Text"
+        ],
+        "size": 986061602,
+        "family": "qwen2",
+        "parameters": "1.5B",
+        "quantization": "Q4_K_M"
+      },
+      "14b": {
+        "digest": "9ec8897f747e",
+        "contextLength": 32768,
+        "inputs": [
+          "Text"
+        ],
+        "size": 8988123810,
+        "family": "qwen2",
+        "parameters": "14.8B",
+        "quantization": "Q4_K_M"
+      },
+      "32b": {
+        "digest": "b92d6a0bd47e",
+        "contextLength": 32768,
+        "inputs": [
+          "Text"
+        ],
+        "size": 19851349410,
+        "family": "qwen2",
+        "parameters": "32.8B",
+        "quantization": "Q4_K_M"
+      },
+      "3b": {
+        "digest": "f72c60cabf62",
+        "contextLength": 32768,
+        "inputs": [
+          "Text"
+        ],
+        "size": 1929912139,
+        "family": "qwen2",
+        "parameters": "3.1B",
+        "quantization": "Q4_K_M"
+      },
+      "7b": {
+        "digest": "dae161e27b0e",
+        "contextLength": 32768,
+        "inputs": [
+          "Text"
+        ],
+        "size": 4683087074,
+        "family": "qwen2",
+        "parameters": "7.6B",
+        "quantization": "Q4_K_M"
+      }
+    }
+  },
+  "qwen3-coder": {
+    "summary": "Alibaba's performant long context models for agentic and coding tasks.",
+    "capabilities": [
+      "tools"
+    ],
+    "sizes": [
+      "30b",
+      "480b"
+    ],
+    "latestDigest": "06c1097efce0",
+    "tags": {
+      "30b": {
+        "digest": "06c1097efce0",
+        "contextLength": 262144,
+        "inputs": [
+          "Text"
+        ],
+        "size": 18556700222,
+        "family": "qwen3moe",
+        "parameters": "30.5B",
+        "quantization": "Q4_K_M"
+      }
+    }
+  },
+  "qwen3-coder-next": {
+    "summary": "Qwen3-Coder-Next is a coding-focused language model from Alibaba's Qwen team, optimized for agentic coding workflows and local development.",
+    "capabilities": [
+      "tools"
+    ],
+    "sizes": [],
+    "latestDigest": "ca06e9e4087c",
+    "tags": {
+      "latest": {
+        "digest": "ca06e9e4087c",
+        "contextLength": 262144,
+        "inputs": [
+          "Text"
+        ],
+        "size": 51741611333,
+        "family": "qwen3next",
+        "parameters": "79.7B",
+        "quantization": "Q4_K_M"
+      }
+    }
+  },
+  "devstral-small-2": {
+    "summary": "24B model that excels at using tools to explore codebases, editing multiple files and power software engineering agents.",
+    "capabilities": [
+      "vision",
+      "tools"
+    ],
+    "sizes": [
+      "24b"
+    ],
+    "latestDigest": "24277f07f62d",
+    "tags": {
+      "24b": {
+        "digest": "24277f07f62d",
+        "contextLength": 393216,
+        "inputs": [
+          "Text",
+          "Image"
+        ],
+        "size": 15177373679,
+        "family": "mistral3",
+        "parameters": "24.0B",
+        "quantization": "Q4_K_M"
+      }
+    }
+  },
+  "deepseek-coder-v2": {
+    "summary": "An open-source Mixture-of-Experts code language model that achieves performance comparable to GPT4-Turbo in code-specific tasks.",
+    "capabilities": [],
+    "sizes": [
+      "16b",
+      "236b"
+    ],
+    "latestDigest": "63fb193b3a9b",
+    "tags": {
+      "16b": {
+        "digest": "63fb193b3a9b",
+        "contextLength": 163840,
+        "inputs": [
+          "Text"
+        ],
+        "size": 8905125553,
+        "family": "deepseek2",
+        "parameters": "15.7B",
+        "quantization": "Q4_0"
+      }
+    }
+  },
+  "codegemma": {
+    "summary": "CodeGemma is a collection of powerful, lightweight models that can perform a variety of coding tasks like fill-in-the-middle code completion, code generation, natural language understanding, mathematical reasoning, and instruction following.",
+    "capabilities": [],
+    "sizes": [
+      "2b",
+      "7b"
+    ],
+    "latestDigest": "0c96700aaada",
+    "tags": {
+      "2b": {
+        "digest": "926331004170",
+        "contextLength": 8192,
+        "inputs": [
+          "Text"
+        ],
+        "size": 1551198008,
+        "family": "gemma",
+        "parameters": "3B",
+        "quantization": "Q4_0"
+      },
+      "7b": {
+        "digest": "0c96700aaada",
+        "contextLength": 8192,
+        "inputs": [
+          "Text"
+        ],
+        "size": 5011852326,
+        "family": "gemma",
+        "parameters": "9B",
+        "quantization": "Q4_0"
+      }
+    }
+  },
+  "qwen3-vl": {
+    "summary": "The most powerful vision-language model in the Qwen model family to date.",
+    "capabilities": [
+      "vision",
+      "tools",
+      "thinking"
+    ],
+    "sizes": [
+      "2b",
+      "4b",
+      "8b",
+      "30b",
+      "32b",
+      "235b"
+    ],
+    "latestDigest": "9cf69da2b16d",
+    "tags": {
+      "2b": {
+        "digest": "0635d9d857d4",
+        "contextLength": 262144,
+        "inputs": [
+          "Text",
+          "Image"
+        ],
+        "size": 1889519136,
+        "family": "qwen3vl",
+        "parameters": "2.1B",
+        "quantization": "Q4_K_M"
+      },
+      "30b": {
+        "digest": "eda0be100877",
+        "contextLength": 262144,
+        "inputs": [
+          "Text",
+          "Image"
+        ],
+        "size": 19595409504,
+        "family": "qwen3vlmoe",
+        "parameters": "31.1B",
+        "quantization": "Q4_K_M"
+      },
+      "32b": {
+        "digest": "ff2e46876908",
+        "contextLength": 262144,
+        "inputs": [
+          "Text",
+          "Image"
+        ],
+        "size": 20910297248,
+        "family": "qwen3vl",
+        "parameters": "33.4B",
+        "quantization": "Q4_K_M"
+      },
+      "4b": {
+        "digest": "a1b29c246319",
+        "contextLength": 262144,
+        "inputs": [
+          "Text",
+          "Image"
+        ],
+        "size": 3336618981,
+        "family": "qwen3vl",
+        "parameters": "4.0B",
+        "quantization": "Q4_K_M"
+      },
+      "8b": {
+        "digest": "9cf69da2b16d",
+        "contextLength": 262144,
+        "inputs": [
+          "Text",
+          "Image"
+        ],
+        "size": 6190971493,
+        "family": "qwen3vl",
+        "parameters": "8.2B",
+        "quantization": "Q4_K_M"
+      }
+    }
+  },
+  "gemma3": {
+    "summary": "The current, most capable model that runs on a single GPU.",
+    "capabilities": [
+      "vision"
+    ],
+    "sizes": [
+      "270m",
+      "1b",
+      "4b",
+      "12b",
+      "27b"
+    ],
+    "latestDigest": "68ceab7e468a",
+    "tags": {
+      "12b": {
+        "digest": "b92b218582c5",
+        "contextLength": 131072,
+        "inputs": [
+          "Text",
+          "Image"
+        ],
+        "size": 8164039587,
+        "family": "gemma3",
+        "parameters": "11.8B",
+        "quantization": "Q4_K_M"
+      },
+      "1b": {
+        "digest": "97558784bdc9",
+        "contextLength": 32768,
+        "inputs": [
+          "Text"
+        ],
+        "size": 806067267,
+        "family": "gemma3",
+        "parameters": "999.89M",
+        "quantization": "Q4_K_M"
+      },
+      "270m": {
+        "digest": "e7d36fb2c3b3",
+        "contextLength": 32768,
+        "inputs": [
+          "Text"
+        ],
+        "size": 291554440,
+        "family": "gemma3",
+        "parameters": "268.10M",
+        "quantization": "Q8_0"
+      },
+      "27b": {
+        "digest": "6be2e2ba6843",
+        "contextLength": 131072,
+        "inputs": [
+          "Text",
+          "Image"
+        ],
+        "size": 17413409507,
+        "family": "gemma3",
+        "parameters": "27.0B",
+        "quantization": "Q4_K_M"
+      },
+      "4b": {
+        "digest": "68ceab7e468a",
+        "contextLength": 131072,
+        "inputs": [
+          "Text",
+          "Image"
+        ],
+        "size": 3350272259,
+        "family": "gemma3",
+        "parameters": "3.9B",
+        "quantization": "Q4_K_M"
+      }
+    }
+  },
+  "qwen2.5vl": {
+    "summary": "Flagship vision-language model of Qwen and also a significant leap from the previous Qwen2-VL.",
+    "capabilities": [
+      "vision"
+    ],
+    "sizes": [
+      "3b",
+      "7b",
+      "32b",
+      "72b"
+    ],
+    "latestDigest": "5ced39dfa4ba",
+    "tags": {
+      "32b": {
+        "digest": "3edc3a52fe98",
+        "contextLength": 128000,
+        "inputs": [
+          "Text",
+          "Image"
+        ],
+        "size": 21159310089,
+        "family": "qwen25vl",
+        "parameters": "33.5B",
+        "quantization": "Q4_K_M"
+      },
+      "3b": {
+        "digest": "fb90415cde1e",
+        "contextLength": 128000,
+        "inputs": [
+          "Text",
+          "Image"
+        ],
+        "size": 3200626601,
+        "family": "qwen25vl",
+        "parameters": "3.8B",
+        "quantization": "Q4_K_M"
+      },
+      "7b": {
+        "digest": "5ced39dfa4ba",
+        "contextLength": 128000,
+        "inputs": [
+          "Text",
+          "Image"
+        ],
+        "size": 5969245289,
+        "family": "qwen25vl",
+        "parameters": "8.3B",
+        "quantization": "Q4_K_M"
+      }
+    }
+  },
+  "llama3.2-vision": {
+    "summary": "Llama 3.2 Vision is a collection of instruction-tuned image reasoning generative models in 11B and 90B sizes.",
+    "capabilities": [
+      "vision"
+    ],
+    "sizes": [
+      "11b",
+      "90b"
+    ],
+    "latestDigest": "6f2f9757ae97",
+    "tags": {
+      "11b": {
+        "digest": "6f2f9757ae97",
+        "contextLength": 131072,
+        "inputs": [
+          "Text",
+          "Image"
+        ],
+        "size": 7816588622,
+        "family": "mllama",
+        "parameters": "10.7B",
+        "quantization": "Q4_K_M"
+      }
+    }
+  },
+  "minicpm-v": {
+    "summary": "A series of multimodal LLMs (MLLMs) designed for vision-language understanding.",
+    "capabilities": [
+      "vision"
+    ],
+    "sizes": [
+      "8b"
+    ],
+    "latestDigest": "c92bfad01205",
+    "tags": {
+      "8b": {
+        "digest": "c92bfad01205",
+        "contextLength": 32768,
+        "inputs": [
+          "Text",
+          "Image"
+        ],
+        "size": 5473837900,
+        "family": "qwen2",
+        "parameters": "7.6B",
+        "quantization": "Q4_0"
+      }
+    }
+  },
+  "embeddinggemma": {
+    "summary": "EmbeddingGemma is a 300M parameter embedding model from Google.",
+    "capabilities": [
+      "embedding"
+    ],
+    "sizes": [
+      "300m"
+    ],
+    "latestDigest": "85462619ee72",
+    "tags": {
+      "300m": {
+        "digest": "85462619ee72",
+        "contextLength": 2048,
+        "inputs": [
+          "Text"
+        ],
+        "size": 621875501,
+        "family": "gemma3",
+        "parameters": "307.58M",
+        "quantization": "BF16"
+      }
+    }
+  },
+  "embeddinggemma-2": {
+    "summary": "EmbeddingGemma 2 is a multimodal embedding model from Google built on the Gemma 4 architecture.",
+    "capabilities": [
+      "vision",
+      "embedding",
+      "audio"
+    ],
+    "sizes": [
+      "270m",
+      "440m",
+      "570m",
+      "740m"
+    ],
+    "latestDigest": "1f30cabe5af7",
+    "tags": {
+      "270m": {
+        "digest": "ff630aa67948",
+        "contextLength": 262144,
+        "inputs": [
+          "Text"
+        ],
+        "size": 303957280,
+        "family": "gemma-embedding2",
+        "parameters": "271.00M",
+        "quantization": "Q8_0"
+      },
+      "440m": {
+        "digest": "b750e83c282e",
+        "contextLength": 262144,
+        "inputs": [
+          "Text",
+          "Image"
+        ],
+        "size": 671046624,
+        "family": "gemma-embedding2",
+        "parameters": "271.00M",
+        "quantization": "Q8_0"
+      },
+      "570m": {
+        "digest": "74f652944b2b",
+        "contextLength": 262144,
+        "inputs": [
+          "Text"
+        ],
+        "size": 917764032,
+        "family": "gemma-embedding2",
+        "parameters": "271.00M",
+        "quantization": "Q8_0"
+      },
+      "740m": {
+        "digest": "1f30cabe5af7",
+        "contextLength": 262144,
+        "inputs": [
+          "Text",
+          "Image"
+        ],
+        "size": 1284852512,
+        "family": "gemma-embedding2",
+        "parameters": "271.00M",
+        "quantization": "Q8_0"
+      }
+    }
+  },
+  "nomic-embed-text": {
+    "summary": "A high-performing open embedding model with a large token context window.",
+    "capabilities": [
+      "embedding"
+    ],
+    "sizes": [],
+    "latestDigest": "0a109f422b47",
+    "tags": {
+      "latest": {
+        "digest": "0a109f422b47",
+        "contextLength": 2048,
+        "inputs": [
+          "Text"
+        ],
+        "size": 274302030,
+        "family": "nomic-bert",
+        "parameters": "137M",
+        "quantization": "F16"
+      }
+    }
+  },
+  "nomic-embed-text-v2-moe": {
+    "summary": "nomic-embed-text-v2-moe is a multilingual MoE text embedding model that excels at multilingual retrieval.",
+    "capabilities": [
+      "embedding"
+    ],
+    "sizes": [],
+    "latestDigest": "ff9c2f10ef5e",
+    "tags": {
+      "latest": {
+        "digest": "ff9c2f10ef5e",
+        "contextLength": 512,
+        "inputs": [
+          "Text"
+        ],
+        "size": 957680480,
+        "family": "nomic-bert-moe",
+        "parameters": "475.29M",
+        "quantization": "F16"
+      }
+    }
+  },
+  "mxbai-embed-large": {
+    "summary": "State-of-the-art large embedding model from mixedbread.ai",
+    "capabilities": [
+      "embedding"
+    ],
+    "sizes": [
+      "335m"
+    ],
+    "latestDigest": "468836162de7",
+    "tags": {
+      "335m": {
+        "digest": "468836162de7",
+        "contextLength": 512,
+        "inputs": [
+          "Text"
+        ],
+        "size": 669615085,
+        "family": "bert",
+        "parameters": "334M",
+        "quantization": "F16"
+      }
+    }
+  },
+  "bge-m3": {
+    "summary": "BGE-M3 is a new model from BAAI distinguished for its versatility in Multi-Functionality, Multi-Linguality, and Multi-Granularity.",
+    "capabilities": [
+      "embedding"
+    ],
+    "sizes": [
+      "567m"
+    ],
+    "latestDigest": "790764642607",
+    "tags": {
+      "567m": {
+        "digest": "790764642607",
+        "contextLength": 8192,
+        "inputs": [
+          "Text"
+        ],
+        "size": 1157672268,
+        "family": "bert",
+        "parameters": "566.70M",
+        "quantization": "F16"
+      }
+    }
+  },
+  "snowflake-arctic-embed2": {
+    "summary": "Snowflake's frontier embedding model. Arctic Embed 2.0 adds multilingual support without sacrificing English performance or scalability.",
+    "capabilities": [
+      "embedding"
+    ],
+    "sizes": [
+      "568m"
+    ],
+    "latestDigest": "5de93a84837d",
+    "tags": {
+      "568m": {
+        "digest": "5de93a84837d",
+        "contextLength": 8192,
+        "inputs": [
+          "Text"
+        ],
+        "size": 1160296381,
+        "family": "bert",
+        "parameters": "566.70M",
+        "quantization": "F16"
+      }
+    }
+  },
+  "qwen3-embedding": {
+    "summary": "Building upon the foundational models of the Qwen3 series, Qwen3 Embedding provides a comprehensive range of text embeddings models in various sizes",
+    "capabilities": [
+      "embedding"
+    ],
+    "sizes": [
+      "0.6b",
+      "4b",
+      "8b"
+    ],
+    "latestDigest": "64b933495768",
+    "tags": {
+      "0.6b": {
+        "digest": "ac6da0dfba84",
+        "contextLength": 32768,
+        "inputs": [
+          "Text"
+        ],
+        "size": 639150592,
+        "family": "qwen3",
+        "parameters": "595.78M",
+        "quantization": "Q8_0"
+      },
+      "4b": {
+        "digest": "df5bd2e3c74c",
+        "contextLength": 40960,
+        "inputs": [
+          "Text"
+        ],
+        "size": 2496703776,
+        "family": "qwen3",
+        "parameters": "4.0B",
+        "quantization": "Q4_K_M"
+      },
+      "8b": {
+        "digest": "64b933495768",
+        "contextLength": 40960,
+        "inputs": [
+          "Text"
+        ],
+        "size": 4676804928,
+        "family": "qwen3",
+        "parameters": "7.6B",
+        "quantization": "Q4_K_M"
+      }
+    }
+  },
+  "granite-embedding": {
+    "summary": "The IBM Granite Embedding 30M and 278M models models are text-only dense biencoder embedding models, with 30M available in English only and 278M serving multilingual use cases.",
+    "capabilities": [
+      "embedding"
+    ],
+    "sizes": [
+      "30m",
+      "278m"
+    ],
+    "latestDigest": "eb4c533ba6f7",
+    "tags": {
+      "278m": {
+        "digest": "1a37926bf842",
+        "contextLength": 512,
+        "inputs": [
+          "Text"
+        ],
+        "size": 562776964,
+        "family": "bert",
+        "parameters": "277.45M",
+        "quantization": "F16"
+      },
+      "30m": {
+        "digest": "eb4c533ba6f7",
+        "contextLength": 512,
+        "inputs": [
+          "Text"
+        ],
+        "size": 62534468,
+        "family": "bert",
+        "parameters": "30.15M",
+        "quantization": "F16"
+      }
+    }
+  },
+  "all-minilm": {
+    "summary": "Embedding models on very large sentence level datasets.",
+    "capabilities": [
+      "embedding"
+    ],
+    "sizes": [
+      "22m",
+      "33m"
+    ],
+    "latestDigest": "1b226e2802db",
+    "tags": {
+      "22m": {
+        "digest": "1b226e2802db",
+        "contextLength": 512,
+        "inputs": [
+          "Text"
+        ],
+        "size": 45960589,
+        "family": "bert",
+        "parameters": "23M",
+        "quantization": "F16"
+      },
+      "33m": {
+        "digest": "4f5da3bd944d",
+        "contextLength": 512,
+        "inputs": [
+          "Text"
+        ],
+        "size": 67319501,
+        "family": "bert",
+        "parameters": "33M",
+        "quantization": "F16"
+      }
+    }
+  }
+}

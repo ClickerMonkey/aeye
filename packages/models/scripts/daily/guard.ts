@@ -3,7 +3,7 @@
  * each `scraped/<provider>.json` in the working tree with the one at a git
  * revision (HEAD by default):
  *
- * - a file outside the data files changed (`scraped/`, `src/models/`): the
+ * - a file outside the data files changed (`scraped/`, `src/models/`, the Ollama catalog's data): the
  *   whole refresh is refused (exit 1);
  * - a source suddenly stopped listing more than its share of its models
  *   (`MODELS_DROP_LIMIT`, 15% by default, and more than `MODELS_DROP_MIN`, 3),
@@ -30,8 +30,11 @@ import { fromJSON, isMissing } from '../scraped.js';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PACKAGE = path.join(__dirname, '../..');
 
-/** The paths (from the repo root) a daily refresh may change. */
-export const DATA_PATHS = ['packages/models/scraped/', 'packages/models/src/models/'];
+/**
+ * The paths (from the repo root) a daily refresh may change: the catalog's data, and the Ollama catalog's snapshot and
+ * generated file (`npm run catalog:refresh -w @aeye/ollama`; its list and code are not data).
+ */
+export const DATA_PATHS = ['packages/models/scraped/', 'packages/models/src/models/', 'packages/ollama/catalog/scraped.json', 'packages/ollama/src/catalog-data.ts'];
 
 /** One source's change between two snapshots. */
 export interface SourceChange {

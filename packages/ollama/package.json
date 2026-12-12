@@ -12,6 +12,13 @@
         "default": "./dist/index.js"
       },
       "default": "./dist/index.js"
+    },
+    "./catalog": {
+      "import": {
+        "types": "./dist/catalog.d.ts",
+        "default": "./dist/catalog.js"
+      },
+      "default": "./dist/catalog.js"
     }
   },
   "scripts": {
@@ -22,7 +29,10 @@
     "test:coverage": "jest --coverage --testPathIgnorePatterns=__integration__",
     "test:watch": "jest --watch",
     "clean": "rimraf dist tsconfig.tsbuildinfo",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit && tsc -p scripts/tsconfig.json",
+    "catalog:refresh": "tsx scripts/catalog.ts refresh",
+    "catalog:generate": "tsx scripts/catalog.ts generate",
+    "catalog:check": "tsx scripts/catalog.ts check"
   },
   "keywords": [
     "ai",
@@ -54,7 +64,8 @@
     "@types/jest": "^30.0.0",
     "jest": "^30.2.0",
     "ts-jest": "^29.4.5",
-    "typescript": "^5.9.3"
+    "typescript": "^5.9.3",
+    "tsx": "^4.7.0"
   },
   "publishConfig": {
     "access": "public"
