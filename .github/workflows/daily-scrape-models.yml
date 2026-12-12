@@ -68,12 +68,12 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Set up Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
-          node-version: '22'
+          node-version: '24'
           cache: 'npm'
 
       # Run when no feed was published yet for today's New York date (a manual run always runs)
@@ -194,7 +194,7 @@ jobs:
       # last good copy. Through the REST API (github-script), so the runner needs no GitHub CLI.
       - name: Publish the feed on the models-data release
         if: steps.gate.outputs.run == 'true' && env.PUBLISH == 'true'
-        uses: actions/github-script@v7
+        uses: actions/github-script@v9
         with:
           script: |
             const fs = require('fs');
@@ -222,7 +222,7 @@ jobs:
 
       - name: Report a failed or held-back source, a missed day, or open an issue
         if: failure() || steps.scrape.outcome == 'failure' || steps.ollama.outcome == 'failure' || steps.guard.outputs.held != '' || (steps.gate.outputs.missed != '' && steps.gate.outputs.missed != '0')
-        uses: actions/github-script@v7
+        uses: actions/github-script@v9
         env:
           GUARD: ${{ steps.guard.outcome }}
           GATE: ${{ steps.gate.outcome }}
