@@ -1,0 +1,20 @@
+{
+  "extends": "../../../tsconfig.base.json",
+  "compilerOptions": {
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "noEmit": true,
+    "composite": false,
+    "incremental": false,
+    "types": ["node"],
+    "baseUrl": "../../..",
+    "paths": {
+      "@aeye/schema": ["./packages/schema/src"],
+      "@aeye/core": ["./packages/core/src"],
+      "@aeye/ai": ["./packages/ai/src"],
+      "@aeye/openai": ["./packages/openai/src"]
+    }
+  },
+  "include": ["./**/*", "../catalog/**/*"],
+  "exclude": ["node_modules"]
+}

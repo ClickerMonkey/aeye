@@ -86,10 +86,11 @@ committed results, so it costs nothing.
 self-hosted runner. It is scheduled at 04:00 and 05:00 UTC; the first run of a New York day
 (no feed published yet for that date, `scripts/daily/gate.ts`) refreshes and the other stops, so
 a late or failed first run is made up by the second. It scrapes the unattended set
-(`scrape:auto`: OpenRouter with metrics, OpenAI, AWS Bedrock, Anthropic, Google), then pushes the
-refresh to main when it is safe:
+(`scrape:auto`: OpenRouter with metrics, OpenAI, AWS Bedrock, Anthropic, Google) and the Ollama catalog
+(`npm run catalog:refresh -w @aeye/ollama`: sizes, digests and abilities of the models its maintained list names, from
+Ollama's library and registry; see packages/ollama/README.md), then pushes the refresh to main when it is safe:
 
-- `npm run models:guard`: only `scraped/` and `src/models/` changed (otherwise nothing is pushed).
+- `npm run models:guard`: only `scraped/` and `src/models/` changed (and the Ollama catalog's `catalog/scraped.json` and `src/catalog-data.ts`) (otherwise nothing is pushed).
   A source that suddenly stopped listing more than 15% (`MODELS_DROP_LIMIT`) and more than 3
   (`MODELS_DROP_MIN`) of its models, which points to a broken scrape rather than real removals,
   is held back alone: its files stay as they were while the others are pushed and published. When

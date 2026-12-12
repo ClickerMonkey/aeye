@@ -73,6 +73,8 @@ describe('the push guard', () => {
 
   it('allows only the data files to change', () => {
     assert.deepEqual(strayPaths(['packages/models/scraped/openai.json', 'packages/models/src/models/openai.ts', 'package.json']), ['package.json']);
+    // the Ollama catalog's snapshot and generated data are data too; its list and code are not
+    assert.deepEqual(strayPaths(['packages/ollama/catalog/scraped.json', 'packages/ollama/src/catalog-data.ts', 'packages/ollama/catalog/models.ts', 'packages/ollama/src/catalog.ts']), ['packages/ollama/catalog/models.ts', 'packages/ollama/src/catalog.ts']);
   });
 
   it('summarizes the changes', () => {
