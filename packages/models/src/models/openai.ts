@@ -477,13 +477,13 @@ export const openaiModels: ModelInfo[] = [{
   capabilities: new Set(['hearing', 'zdr']),
   supportedParameters: new Set(['transcribeStream', 'transcribePrompt', 'transcribeLive']),
   pricing: {
-    audio: {
-      input: 3,
-      output: 0
-    },
     text: {
       input: 1.25,
       output: 5
+    },
+    audio: {
+      input: 3,
+      output: 0
     }
   },
   retiresAt: '2027-02-26',
@@ -518,13 +518,13 @@ export const openaiModels: ModelInfo[] = [{
   capabilities: new Set(['hearing', 'zdr']),
   supportedParameters: new Set(['transcribeStream', 'transcribePrompt']),
   pricing: {
-    audio: {
-      input: 3,
-      output: 0
-    },
     text: {
       input: 1.25,
       output: 5
+    },
+    audio: {
+      input: 3,
+      output: 0
     }
   },
   retiresAt: '2027-01-20',
@@ -553,13 +553,13 @@ export const openaiModels: ModelInfo[] = [{
   capabilities: new Set(['hearing', 'zdr']),
   supportedParameters: new Set(['transcribeStream', 'transcribePrompt', 'transcribeLive']),
   pricing: {
-    audio: {
-      input: 3,
-      output: 0
-    },
     text: {
       input: 1.25,
       output: 5
+    },
+    audio: {
+      input: 3,
+      output: 0
     }
   },
   retiresAt: '2027-02-26',
@@ -679,13 +679,13 @@ export const openaiModels: ModelInfo[] = [{
   capabilities: new Set(['hearing', 'zdr']),
   supportedParameters: new Set(['transcribeStream', 'transcribePrompt', 'transcribeLive']),
   pricing: {
-    audio: {
-      input: 6,
-      output: 0
-    },
     text: {
       input: 2.5,
       output: 10
+    },
+    audio: {
+      input: 6,
+      output: 0
     }
   },
   retiresAt: '2027-02-26',
@@ -720,13 +720,13 @@ export const openaiModels: ModelInfo[] = [{
   capabilities: new Set(['hearing', 'zdr']),
   supportedParameters: new Set(['transcribeStream']),
   pricing: {
-    audio: {
-      input: 6,
-      output: 0
-    },
     text: {
       input: 2.5,
       output: 10
+    },
+    audio: {
+      input: 6,
+      output: 0
     }
   },
   retiresAt: '2027-02-26',

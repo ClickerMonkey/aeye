@@ -577,7 +577,7 @@ export const awsModels: ModelInfo[] = [{
   metadata: {
     providerName: "Anthropic",
     knowledgeCutoff: "June 2026",
-    inRegion: false,
+    inRegion: true,
     inferenceIds: [
       "us.anthropic.claude-haiku-5-5",
       "ca.anthropic.claude-haiku-5-5",
@@ -1140,7 +1140,7 @@ export const awsModels: ModelInfo[] = [{
   metadata: {
     providerName: "Anthropic",
     knowledgeCutoff: "June 2026",
-    inRegion: false,
+    inRegion: true,
     inferenceIds: [
       "us.anthropic.claude-sonnet-5-5",
       "ca.anthropic.claude-sonnet-5-5",

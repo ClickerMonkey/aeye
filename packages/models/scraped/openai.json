@@ -538,12 +538,7 @@
   "tier": "efficient",
   "contextWindow": 16000,
   "maxOutputTokens": 2000,
-  "pricing": {
-   "audio": {
-    "input": 1.25,
-    "output": 5
-   }
-  },
+  "pricing": {},
   "retiresAt": "2027-02-26",
   "metadata": {
    "knowledgeCutoff": "Jun 01, 2024"
@@ -568,12 +563,7 @@
   "tier": "efficient",
   "contextWindow": 16000,
   "maxOutputTokens": 2000,
-  "pricing": {
-   "audio": {
-    "input": 1.25,
-    "output": 5
-   }
-  },
+  "pricing": {},
   "retiresAt": "2027-01-20",
   "metadata": {
    "knowledgeCutoff": "Jun 01, 2024"
@@ -598,12 +588,7 @@
   "tier": "efficient",
   "contextWindow": 16000,
   "maxOutputTokens": 2000,
-  "pricing": {
-   "audio": {
-    "input": 1.25,
-    "output": 5
-   }
-  },
+  "pricing": {},
   "retiresAt": "2027-02-26",
   "metadata": {
    "knowledgeCutoff": "Jun 01, 2024"
@@ -712,12 +697,7 @@
   "tier": "flagship",
   "contextWindow": 16000,
   "maxOutputTokens": 2000,
-  "pricing": {
-   "audio": {
-    "input": 2.5,
-    "output": 10
-   }
-  },
+  "pricing": {},
   "retiresAt": "2027-02-26",
   "metadata": {
    "knowledgeCutoff": "Jun 01, 2024"
@@ -742,12 +722,7 @@
   "tier": "flagship",
   "contextWindow": 16000,
   "maxOutputTokens": 2000,
-  "pricing": {
-   "audio": {
-    "input": 2.5,
-    "output": 10
-   }
-  },
+  "pricing": {},
   "retiresAt": "2027-02-26",
   "metadata": {
    "knowledgeCutoff": "Jun 01, 2024"
