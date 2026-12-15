@@ -52,6 +52,7 @@ interface AIBaseMetadata<TProviders> {
   weights?: ModelSelectionWeights;
   weightProfile?: string;
   tier?: ModelTier;
+  fallbackModels?: ModelInput[]; // tried in turn when the chosen model is unavailable (a provider's 404)
   zdr?: boolean;           // require zero data retention (see the Zero Data Retention guide)
 }
 ```
@@ -166,6 +167,7 @@ interface AIConfig<TContext, TMetadata, TProviders> {
   weightProfiles?: Record<string, ModelSelectionWeights>;
   tokens?: TokenConfig;
   defaultCostPerMillionTokens?: number;
+  maxOutputTokens?: boolean | number; // always send an output token limit: the model's, or this many (default off)
   fallbackEstimate?: number; // estimate for a paid or unpriced model that came to $0 (default $0.01)
 }
 ```

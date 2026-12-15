@@ -64,9 +64,9 @@ describe('Prompt Additional Coverage', () => {
 
       const executor = createMockExecutor({
         response: {
-          content: 'Too long',
+          content: '',
           finishReason: 'length',
-          // No usage provided
+          usage: undefined
         }
       });
 

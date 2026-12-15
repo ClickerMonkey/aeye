@@ -755,7 +755,7 @@ export class AnthropicProvider implements Provider<AnthropicConfig> {
       }
     } catch (e) {
       if (!(e instanceof ContextWindowError)) throw e;
-      return this.finish('chat', run, request, params, { content: '', toolCalls: [], finishReason: 'length', model: run.model, usage: { text: { input: e.contextWindow } } });
+      return this.finish('chat', run, request, params, { content: '', toolCalls: [], finishReason: 'length', lengthReason: 'context', model: run.model, usage: { text: { input: e.contextWindow } } });
     }
     return this.finish('chat', run, request, params, getResponseFromChunks(chunks, run.model));
   }
@@ -788,7 +788,7 @@ export class AnthropicProvider implements Provider<AnthropicConfig> {
           stream = await this.send('chat', run, request, body, (signal) => run.client.messages.create({ ...body, stream: true }, { signal, headers }));
         } catch (e) {
           if (e instanceof ContextWindowError && continuation === 0) {
-            response = { content: '', toolCalls: [], finishReason: 'length', model: run.model, usage: { text: { input: e.contextWindow } } };
+            response = { content: '', toolCalls: [], finishReason: 'length', lengthReason: 'context', model: run.model, usage: { text: { input: e.contextWindow } } };
             await this.finish('chat', run, request, params, response);
             return response;
           }

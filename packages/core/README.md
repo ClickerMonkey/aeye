@@ -643,6 +643,8 @@ interface CoreContextFields {
   outputRetries?: number;
   // Number of context-trimming retries (default: 1)
   forgetRetries?: number;
+  // Times a text answer cut off at the output token limit is continued (default: 0, the cut-off text is the answer)
+  continueRetries?: number;
   // Number of retries for failed tool calls (default: 2)
   toolRetries?: number;
   // How bad tool arguments and outputs are told to the model (default: 'full'); a tool's or prompt's own wins

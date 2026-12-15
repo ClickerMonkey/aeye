@@ -5,6 +5,7 @@
  * and flexible configuration for handling transient failures.
  */
 
+import { ModelUnavailableError } from "@aeye/core";
 import { APIError } from "openai";
 
 /**
@@ -103,7 +104,7 @@ export interface ContextWindowInfo {
 export function isContextWindowError(error: any): boolean {
   if (!error) return false;
 
-  const status = error.status || error.statusCode;
+  const status = errorStatus(error);
   // OpenAI answers an overlong prompt with a 400 (code context_length_exceeded), measured 2026-11-29
   if (status === 400 && error.code === 'context_length_exceeded') return true;
   if (status !== 413 && status !== 429 && status !== 400) return false;
@@ -148,6 +149,18 @@ export function parseContextWindowError(error: any): ContextWindowInfo | null {
 }
 
 /**
+ * An error's HTTP status, or 0 when it has none (a network failure). An
+ * error the API reports inside a 200 answer or a stream carries its status
+ * as a numeric `code` instead (OpenRouter).
+ */
+export function errorStatus(error: any): number {
+  const status = error?.status || error?.statusCode;
+  if (status) return Number(status);
+  const code = Number(error?.code);
+  return Number.isInteger(code) && code >= 400 && code < 600 ? code : 0;
+}
+
+/**
  * Checks if an error should trigger a retry based on status code and message patterns.
  *
  * @param error - The error to check
@@ -162,8 +175,13 @@ export function isRetryableError(error: any, config: RetryConfig): boolean {
     return false;
   }
 
+  // A model the provider doesn't serve stays unserved: another model is the answer, not another try
+  if (error instanceof ModelUnavailableError) {
+    return false;
+  }
+
   // Check status code
-  const status = error.status || error.statusCode || 0;
+  const status = errorStatus(error);
   const retryableStatuses = config.retryableStatuses || DEFAULT_RETRY_CONFIG.retryableStatuses;
 
   if (retryableStatuses.includes(status)) {

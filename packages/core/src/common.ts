@@ -351,6 +351,9 @@ export function getResponseFromChunks(chunks: Chunk[], model: ModelInput = 'unkn
     if (chunk.finishReason) {
       resp.finishReason = chunk.finishReason;
     }
+    if (chunk.lengthReason) {
+      resp.lengthReason = chunk.lengthReason;
+    }
     if (chunk.reasoning) {
       resp.reasoning = accumulateReasoning(resp.reasoning, chunk.reasoning);
     }
@@ -528,6 +531,7 @@ export function getChunksFromResponse(response: Response): Chunk[] {
   chunks.push({
     content: response.content,
     finishReason: response.finishReason,
+    lengthReason: response.lengthReason,
     usage: response.usage,
     model: response.model,
     citations: response.citations,

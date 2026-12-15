@@ -788,6 +788,7 @@ export function endChunk(message: Pick<Anthropic.Messages.Message, 'stop_reason'
     : undefined;
   return {
     finishReason: toFinishReason(message.stop_reason),
+    lengthReason: message.stop_reason === 'max_tokens' ? 'output' : message.stop_reason === 'model_context_window_exceeded' ? 'context' : undefined,
     refusal,
     usage: toUsage(message.usage),
     serviceTier: toServiceTier(message.usage),

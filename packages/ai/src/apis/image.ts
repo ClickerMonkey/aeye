@@ -396,6 +396,12 @@ class ImageAnalyzeAPI<T extends AIBaseTypes = AIBaseTypes> extends BaseAPI<
     };
   }
 
+  /** Adds the output token limit `AIConfig.maxOutputTokens` asks for. */
+  protected forModel(request: ImageAnalyzeRequest, selected: SelectedModelFor<T>): ImageAnalyzeRequest {
+    const { maxTokens } = this.ai.chat.withMaxTokens(this.convertToChatRequest(request), selected.model);
+    return maxTokens === request.maxTokens ? request : { ...request, maxTokens };
+  }
+
   protected estimateRequestUsage(request: ImageAnalyzeRequest, selected: SelectedModelFor<T>): Usage {
     const chatRequest = this.convertToChatRequest(request);
     return this.ai.estimateRequestUsage(chatRequest);

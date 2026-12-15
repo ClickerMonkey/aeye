@@ -140,6 +140,7 @@ interface Response extends BaseResponse {  // BaseResponse: { usage?, model, ext
   content: string;
   toolCalls?: ToolCall[];
   finishReason: FinishReason;     // 'stop' | 'length' | 'tool_calls' | 'content_filter' | 'refusal'
+  lengthReason?: LengthReason;    // which limit a 'length' finish hit: 'output' | 'context', when the provider says
   refusal?: string;
   reasoning?: Reasoning;
   citations?: Citation[];

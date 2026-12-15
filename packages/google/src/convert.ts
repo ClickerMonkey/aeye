@@ -522,6 +522,7 @@ export function endChunk(state: ResponseState, parts: Part[] = []): Chunk {
   const finishReason = toFinishReason(state.finish, state.calledTools);
   return {
     finishReason,
+    lengthReason: finishReason === 'length' ? 'output' : undefined,
     refusal: finishReason === 'content_filter' ? `The response was blocked (${state.finish})${state.finishMessage ? `: ${state.finishMessage}` : ''}` : undefined,
     usage: merged,
     citations: toCitations(state.grounding?.groundingMetadata, state.text),

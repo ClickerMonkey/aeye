@@ -5,7 +5,7 @@
  * Implements the template method pattern to eliminate code duplication.
  */
 
-import { accumulateUsage, BaseChunk, BaseRequest, BaseResponse, getModel } from '@aeye/core';
+import { accumulateUsage, BaseChunk, BaseRequest, BaseResponse, getModel, isModelUnavailable, type ModelInput } from '@aeye/core';
 import type { AI } from '../ai.js';
 import { isModelInfo } from '../common.js';
 import { assertZDR, zdrRequested } from '../privacy.js';
@@ -14,6 +14,7 @@ import type {
   AIBaseTypes,
   AIContext,
   AIContextRequired,
+  AIMetadataAny,
   AIMetadataRequired,
   AIProviderNames,
   ModelCapability,
@@ -24,6 +25,24 @@ import type {
   SelectedModelFor,
   Usage
 } from '../types.js';
+
+/** How many other models selection offers in turn when the ones it picked are unavailable. */
+const SELECTION_FALLBACKS = 3;
+
+/** What a call has tried, for falling back from an unavailable model. */
+interface ModelFallback<T extends AIBaseTypes, TRequest> {
+  // The request as the caller sent it
+  readonly request: TRequest;
+  readonly forStreaming: boolean;
+  // Models that were unavailable, as `provider/id`
+  readonly tried: Set<string>;
+  // The named fallbacks left
+  models?: ModelInput[];
+  // How many more models selection may offer
+  selections: number;
+  // The model the last attempt used (onModelSelected may have replaced the chosen one)
+  used?: SelectedModelFor<T>;
+}
 
 /**
  * Abstract base class for all API implementations
@@ -45,13 +64,24 @@ export abstract class BaseAPI<
   constructor(protected ai: AI<T>) {}
 
   /**
+   * Whether an unavailable model that selection picked is replaced by the
+   * next best one. Off where another model's results can't stand in for the
+   * first's (embeddings); `fallbackModels` still applies.
+   */
+  protected get selectsFallback(): boolean {
+    return true;
+  }
+
+  /**
    * Gets the selected model for a given request and context.
    * 
    * @param request - The request to get the model for
    * @param ctx - The AI context
+   * @param forStreaming - Whether the response streams
+   * @param exclude - Models selection leaves out, as `provider/id`
    * @returns 
    */
-  async getModelFor<TRuntimeContext extends AIContext<T>>(request: TRequest, ctx: TRuntimeContext, forStreaming: boolean): Promise<SelectedModelFor<T> | null> {
+  async getModelFor<TRuntimeContext extends AIContext<T>>(request: TRequest, ctx: TRuntimeContext, forStreaming: boolean, exclude?: ReadonlySet<string>): Promise<SelectedModelFor<T> | null> {
     const { hooks, registry } = this.ai;
 
     // Check if model is already specified
@@ -123,7 +153,7 @@ export abstract class BaseAPI<
         : metadata;
 
       // Select model
-      const dynamicSelection = registry.selectModel(enrichedMetadata);
+      const dynamicSelection = registry.selectModel(enrichedMetadata, exclude);
       if (!dynamicSelection) {
         return null;
       }
@@ -160,6 +190,45 @@ export abstract class BaseAPI<
   }
 
   /**
+   * The model a request goes to next when the chosen one is unavailable
+   * (`isModelUnavailable`: a 404, which no retry helps): the next of
+   * `fallbackModels`, else the next best by selection when no model was
+   * named. Undefined when the error is another kind or nothing is left.
+   *
+   * @param fallback - The call's fallback state
+   * @param ctx - The call's context, its metadata as it was before a model was chosen
+   * @param selected - The model that was chosen
+   * @param error - What it failed with
+   */
+  private async nextModel(fallback: ModelFallback<T, TRequest>, ctx: AIContext<T>, selected: SelectedModelFor<T>, error: unknown): Promise<SelectedModelFor<T> | undefined> {
+    if (!isModelUnavailable(error) || ctx.signal?.aborted) {
+      return undefined;
+    }
+    const key = ({ model }: SelectedModelFor<T>) => `${model.provider}/${model.id}`;
+    const { request, forStreaming, tried } = fallback;
+    const unavailable = fallback.used ?? selected;
+    tried.add(key(selected)).add(key(unavailable));
+
+    const defaults = this.ai.config.defaultMetadata as AIMetadataAny | undefined;
+    const metadata = ctx.metadata as AIMetadataAny | undefined;
+    fallback.models ??= [...metadata?.fallbackModels ?? defaults?.fallbackModels ?? []];
+    let next: SelectedModelFor<T> | null = null;
+    while (!next && fallback.models.length > 0) {
+      const found = await this.getModelFor({ ...request, model: fallback.models.shift() }, ctx, forStreaming);
+      if (found && !tried.has(key(found))) next = found;
+    }
+    if (!next && this.selectsFallback && fallback.selections > 0 && !getModel(request.model || metadata?.model)) {
+      fallback.selections--;
+      next = await this.getModelFor(request, ctx, forStreaming, tried);
+    }
+    if (!next) {
+      return undefined;
+    }
+    await this.ai.hooks.onModelFallback?.(ctx, request, unavailable, next, error as Error);
+    return next;
+  }
+
+  /**
    * Execute a non-streaming request
    *
    * Single optional context parameter pattern
@@ -177,55 +246,25 @@ export abstract class BaseAPI<
       latestCtx = fullCtx;
 
       // Get model for request
-      const selected = await this.getModelFor(request, fullCtx, false);
-      if (!selected) {
+      const chosen = await this.getModelFor(request, fullCtx, false);
+      if (!chosen) {
         throw new Error(this.getNoModelFoundError());
       }
-    
-      // Inject selected model into context for provider access
-      fullCtx.metadata = {
-        ...fullCtx.metadata,
-        model: selected.model,
-      } as typeof fullCtx.metadata;
 
-      // Run onModelSelected hook
-      const finalSelected = (await hooks.onModelSelected?.(fullCtx, request, selected)) || selected;
-
-      // A model that runs only in batches serves no live call
-      assertLiveModel(finalSelected.model);
-
-      // Under zero data retention, refuse a model that can't keep it and tell the provider to hold it
-      this.applyZDR(fullCtx, finalSelected);
-
-      // Send only what the chosen model accepts (its `supportedParameters`): optional settings it doesn't list go.
-      request = this.forModel(request, finalSelected);
-
-      // Estimate usage
-      const estimatedUsage = this.estimateRequestUsage(request, finalSelected);
-      const estimatedCost = this.ai.guardEstimate(finalSelected.model, this.estimateRequestCost(estimatedUsage, finalSelected), this.getErrorType('request').replace(/-failed$/, ''));
-
-      // Run beforeRequest hook (hook can override provider config)
-      await hooks.beforeRequest?.(fullCtx, request, finalSelected, estimatedUsage, estimatedCost);
-
-      // Get handler if available
-      const handler = registry.getHandler(finalSelected.model.provider, finalSelected.model.id);
-
-      // Execute request with fallback logic
-      const response = await this.executeRequestWithFallback(
-        request,
-        finalSelected,
-        fullCtx,
-        handler
-      );
-
-      // Calculate cost and extract usage
-      const usage = this.extractUsage(response, estimatedUsage);
-      const cost = this.calculateResponseCost(response, finalSelected, estimatedUsage);
-
-      // Run afterRequest hook
-      await hooks.afterRequest?.(fullCtx, request, response, true, finalSelected, usage, cost);
-
-      return response;
+      let selected: SelectedModelFor<T> = chosen;
+      const { metadata } = fullCtx;
+      const fallback: ModelFallback<T, TRequest> = { request, forStreaming: false, tried: new Set(), selections: SELECTION_FALLBACKS };
+      for (;;) {
+        try {
+          return await this.getFrom(request, fullCtx, selected, fallback);
+        } catch (error) {
+          fullCtx.metadata = metadata;
+          const next = await this.nextModel(fallback, fullCtx, selected, error);
+          if (!next) throw error;
+          selected = next;
+          request = { ...fallback.request, model: undefined };
+        }
+      }
     } catch (error) {
       hooks.onError?.(
         this.getErrorType('request'),
@@ -236,6 +275,58 @@ export abstract class BaseAPI<
       );
       throw error;
     }
+  }
+
+  /** One `get` from one model. */
+  private async getFrom(request: TRequest, fullCtx: AIContext<T>, selected: SelectedModelFor<T>, fallback: ModelFallback<T, TRequest>): Promise<TResponse> {
+    const { hooks, registry } = this.ai;
+
+    // Inject selected model into context for provider access
+    fullCtx.metadata = {
+      ...fullCtx.metadata,
+      model: selected.model,
+    } as typeof fullCtx.metadata;
+
+    // Run onModelSelected hook
+    const finalSelected = (await hooks.onModelSelected?.(fullCtx, request, selected)) || selected;
+
+    fallback.used = finalSelected;
+
+    // A model that runs only in batches serves no live call
+    assertLiveModel(finalSelected.model);
+
+    // Under zero data retention, refuse a model that can't keep it and tell the provider to hold it
+    this.applyZDR(fullCtx, finalSelected);
+
+    // Send only what the chosen model accepts (its `supportedParameters`): optional settings it doesn't list go.
+    request = this.forModel(request, finalSelected);
+
+    // Estimate usage
+    const estimatedUsage = this.estimateRequestUsage(request, finalSelected);
+    const estimatedCost = this.ai.guardEstimate(finalSelected.model, this.estimateRequestCost(estimatedUsage, finalSelected), this.getErrorType('request').replace(/-failed$/, ''));
+
+    // Run beforeRequest hook (hook can override provider config)
+    await hooks.beforeRequest?.(fullCtx, request, finalSelected, estimatedUsage, estimatedCost);
+
+    // Get handler if available
+    const handler = registry.getHandler(finalSelected.model.provider, finalSelected.model.id);
+
+    // Execute request with fallback logic
+    const response = await this.executeRequestWithFallback(
+      request,
+      finalSelected,
+      fullCtx,
+      handler
+    );
+
+    // Calculate cost and extract usage
+    const usage = this.extractUsage(response, estimatedUsage);
+    const cost = this.calculateResponseCost(response, finalSelected, estimatedUsage);
+
+    // Run afterRequest hook
+    await hooks.afterRequest?.(fullCtx, request, response, true, finalSelected, usage, cost);
+
+    return response;
   }
 
   /**
@@ -256,70 +347,29 @@ export abstract class BaseAPI<
       latestCtx = fullCtx;
 
       // Get model for request
-      const selected = await this.getModelFor(request, fullCtx, true);
-      if (!selected) {
+      const chosen = await this.getModelFor(request, fullCtx, true);
+      if (!chosen) {
         throw new Error(this.getNoModelFoundErrorForStreaming());
       }
 
-      // Inject the FULL selected ModelInfo (symmetric with the non-streaming
-      // get() path ~line 158). Previously streaming passed only `.id`, so
-      // `pickModelInfo` couldn't resolve capabilities and structured-output
-      // strict mode was silently dropped for streaming. Opt out of strict per
-      // request via the component's `strict` policy, not by starving this.
-      fullCtx.metadata = {
-        ...fullCtx.metadata,
-        model: selected.model,
-      } as typeof fullCtx.metadata;
-
-      // Run onModelSelected hook
-      const finalSelected = hooks.onModelSelected
-        ? (await hooks.onModelSelected(fullCtx, request, selected)) || selected
-        : selected;
-
-      // A model that runs only in batches serves no live call
-      assertLiveModel(finalSelected.model);
-
-      // Under zero data retention, refuse a model that can't keep it and tell the provider to hold it
-      this.applyZDR(fullCtx, finalSelected);
-
-      // Send only what the chosen model accepts (its `supportedParameters`): optional settings it doesn't list go.
-      request = this.forModel(request, finalSelected);
-
-      // Estimate usage
-      const estimatedUsage = this.estimateRequestUsage(request, finalSelected);
-      const estimatedCost = this.ai.guardEstimate(finalSelected.model, this.estimateRequestCost(estimatedUsage, finalSelected), this.getErrorType('request').replace(/-failed$/, ''));
-
-      // Run beforeRequest hook
-      await hooks.beforeRequest?.(fullCtx, request, finalSelected, estimatedUsage, estimatedCost);
-
-      // Get handler if available
-      const handler = registry.getHandler(finalSelected.model.provider, finalSelected.model.id);
-
-      // Stream request and accumulate usage
-      const accumulatedUsage: Usage = {};
-      const chunks: TChunk[] = [];
-      let finished = false;
-
-      try {
-        for await (const chunk of this.streamRequestWithFallback(request, finalSelected, fullCtx, handler)) {
-          const usage = chunk.usage;
-          if (usage) {
-            accumulateUsage(accumulatedUsage, usage);
+      let selected: SelectedModelFor<T> = chosen;
+      const { metadata } = fullCtx;
+      const fallback: ModelFallback<T, TRequest> = { request, forStreaming: true, tried: new Set(), selections: SELECTION_FALLBACKS };
+      for (;;) {
+        let started = false;
+        try {
+          for await (const chunk of this.streamFrom(request, fullCtx, selected, fallback)) {
+            started = true;
+            yield chunk;
           }
-          chunks.push(chunk);
-          yield chunk;
+          return;
+        } catch (error) {
+          fullCtx.metadata = metadata;
+          const next = started ? undefined : await this.nextModel(fallback, fullCtx, selected, error);
+          if (!next) throw error;
+          selected = next;
+          request = { ...fallback.request, model: undefined };
         }
-        
-        finished = true
-      } finally {
-          // Calculate cost
-        const cost = this.calculateStreamCost(accumulatedUsage, finalSelected);
-
-        // Build response from chunks
-        const response = this.chunksToResponse(chunks, finalSelected);
-
-        // Run afterRequest hook
-        await hooks.afterRequest?.(fullCtx, request, response, finished, finalSelected, accumulatedUsage, cost);
       }
     } catch (error) {
       hooks.onError?.(
@@ -330,6 +380,74 @@ export abstract class BaseAPI<
         request,
       );
       throw error;
+    }
+  }
+
+  /** One `stream` from one model. */
+  private async *streamFrom(request: TRequest, fullCtx: AIContext<T>, selected: SelectedModelFor<T>, fallback: ModelFallback<T, TRequest>): AsyncIterable<TChunk> {
+    const { hooks, registry } = this.ai;
+
+    // Inject the FULL selected ModelInfo (symmetric with the non-streaming
+    // get() path ~line 158). Previously streaming passed only `.id`, so
+    // `pickModelInfo` couldn't resolve capabilities and structured-output
+    // strict mode was silently dropped for streaming. Opt out of strict per
+    // request via the component's `strict` policy, not by starving this.
+    fullCtx.metadata = {
+      ...fullCtx.metadata,
+      model: selected.model,
+    } as typeof fullCtx.metadata;
+
+    // Run onModelSelected hook
+    const finalSelected = hooks.onModelSelected
+      ? (await hooks.onModelSelected(fullCtx, request, selected)) || selected
+      : selected;
+
+    fallback.used = finalSelected;
+
+    // A model that runs only in batches serves no live call
+    assertLiveModel(finalSelected.model);
+
+    // Under zero data retention, refuse a model that can't keep it and tell the provider to hold it
+    this.applyZDR(fullCtx, finalSelected);
+
+    // Send only what the chosen model accepts (its `supportedParameters`): optional settings it doesn't list go.
+    request = this.forModel(request, finalSelected);
+
+    // Estimate usage
+    const estimatedUsage = this.estimateRequestUsage(request, finalSelected);
+    const estimatedCost = this.ai.guardEstimate(finalSelected.model, this.estimateRequestCost(estimatedUsage, finalSelected), this.getErrorType('request').replace(/-failed$/, ''));
+
+    // Run beforeRequest hook
+    await hooks.beforeRequest?.(fullCtx, request, finalSelected, estimatedUsage, estimatedCost);
+
+    // Get handler if available
+    const handler = registry.getHandler(finalSelected.model.provider, finalSelected.model.id);
+
+    // Stream request and accumulate usage
+    const accumulatedUsage: Usage = {};
+    const chunks: TChunk[] = [];
+    let finished = false;
+
+    try {
+      for await (const chunk of this.streamRequestWithFallback(request, finalSelected, fullCtx, handler)) {
+        const usage = chunk.usage;
+        if (usage) {
+          accumulateUsage(accumulatedUsage, usage);
+        }
+        chunks.push(chunk);
+        yield chunk;
+      }
+      
+      finished = true
+    } finally {
+        // Calculate cost
+      const cost = this.calculateStreamCost(accumulatedUsage, finalSelected);
+
+      // Build response from chunks
+      const response = this.chunksToResponse(chunks, finalSelected);
+
+      // Run afterRequest hook
+      await hooks.afterRequest?.(fullCtx, request, response, finished, finalSelected, accumulatedUsage, cost);
     }
   }
 

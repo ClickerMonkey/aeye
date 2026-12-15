@@ -595,6 +595,15 @@ export class OpenRouterProvider extends OpenAIProvider<OpenRouterConfig> impleme
   }
 
   /**
+   * Every OpenRouter 404 on a call is about routing: the model is gone, or no
+   * endpoint for it fits the request ("No endpoints found that support…", or
+   * that match the account's data policy). An id it doesn't know is a 400.
+   */
+  protected override isUnavailable(error: Error, status: number): boolean {
+    return status === 404 || (status === 400 && /not a valid model id/i.test(error.message));
+  }
+
+  /**
    * OpenRouter reports an upstream's rejection as "Provider returned error",
    * with the upstream's own message in `metadata.raw`.
    */

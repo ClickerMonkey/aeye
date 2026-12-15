@@ -25,6 +25,36 @@ import { AWSError, AWSAuthError, AWSRateLimitError,
 
 A provider that rejects a schema it was sent (a 400 naming the response format or a tool's parameters) throws `SchemaRejectedError` from `@aeye/core` instead, with a `target` of `{ kind: 'output' }`, `{ kind: 'tool', name }`, or `{ kind: 'tools' }`. Prompts recover from it on their own; see [schema fallbacks](./structured-output.md#schema-delivery-and-fallbacks).
 
+### Unavailable models
+
+A provider that can't serve a model answers 404: the model is gone, or (OpenRouter's "No endpoints found…") nothing that serves it takes what the request needs. Trying again can't help, so it's never retried. OpenAI-compatible providers, OpenRouter included, throw `ModelUnavailableError` from `@aeye/core` (`provider`, `model`, `status`), also when OpenRouter reports it inside a 200 answer or a stream. `isModelUnavailable(error)` recognizes it, and the other providers' 404s about a model.
+
+`ai` then moves the call to another model:
+
+1. each of `fallbackModels` (metadata, per call or in `defaultMetadata`), in order;
+2. the next best by selection, up to three, when no model was named. Embeddings skip this: another model's vectors don't compare with the ones already stored.
+
+```typescript
+await ai.chat.get({ messages }, {
+  metadata: { model: 'x/new-model', fallbackModels: ['anthropic/claude-sonnet-5.5'] },
+});
+```
+
+The `onModelFallback` hook sees each move; `onModelSelected` and `beforeRequest` run again for the new model. A stream that has already sent something isn't moved. OpenRouter's own `defaultParams.fallbackModels` is separate: OpenRouter applies it on its side.
+
+### Answers cut off at the output limit
+
+Some providers cap a reply at a small default when the request has no `maxTokens`. Set `maxOutputTokens` once on the AI config to always send a limit:
+
+```typescript
+const ai = AI.with().providers({ openrouter }).create({
+  maxOutputTokens: true,     // the chosen model's own limit
+  // maxOutputTokens: 16000, // or this many, or the model's limit when lower
+});
+```
+
+It's lowered when the prompt leaves less room in the context window, and a request's own `maxTokens` wins. Some providers count the whole limit against rate limits or credit until the reply ends; use a number there. When a prompt's answer is still cut off, it emits `textTruncated` and keeps the text (`continueRetries` continues it instead).
+
 ### Batch-only models
 
 A live call that names a model that runs only in batches throws `BatchOnlyError` from `@aeye/ai` before anything is sent. Its `batchOf` is the model to name instead. See [batch-only models](./batch.md#batch-only-models).

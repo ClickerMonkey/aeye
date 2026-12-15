@@ -165,6 +165,7 @@ export function responseEndChunk(response: OpenAI.Responses.Response): Chunk {
       : incomplete === 'max_output_tokens' ? 'length'
       : incomplete === 'content_filter' ? 'content_filter'
       : 'stop',
+    lengthReason: incomplete === 'max_output_tokens' ? 'output' : undefined,
     usage: response.usage && responsesUsage(response.usage),
     serviceTier: toServiceTier(response.service_tier),
     moderation: response.moderation ? toModeration(response.moderation) : undefined,

@@ -647,7 +647,7 @@ export class GoogleProvider<TConfig extends GoogleConfig = GoogleConfig> impleme
     } catch (e) {
       if (e instanceof GoogleContextWindowError || isContextWindowError(e)) {
         const window = e instanceof GoogleContextWindowError ? e.contextWindow : undefined;
-        const overflow: Response = { content: '', toolCalls: [], finishReason: 'length', model: run.model, usage: { text: { input: window } } };
+        const overflow: Response = { content: '', toolCalls: [], finishReason: 'length', lengthReason: 'context', model: run.model, usage: { text: { input: window } } };
         return { overflow: await this.finish('chat', run, request, params, overflow) };
       }
       const status = (e as { status?: number }).status;

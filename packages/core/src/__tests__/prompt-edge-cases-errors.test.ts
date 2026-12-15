@@ -217,7 +217,7 @@ describe('Prompt Final Coverage Lines', () => {
   });
 
   describe('Length Finish Reason Without Usage Info', () => {
-    it('should error when length finish reason has no usage info', async () => {
+    it('should error when the context overflowed and nothing says by how much', async () => {
       const prompt = new Prompt({
         name: 'length-no-usage',
         description: 'Length no usage',
@@ -226,9 +226,9 @@ describe('Prompt Final Coverage Lines', () => {
 
       const executor = createMockExecutor({
         response: {
-          content: 'Response',
-          finishReason: 'length'
-          // No usage provided
+          content: '',
+          finishReason: 'length',
+          usage: undefined
         }
       });
 

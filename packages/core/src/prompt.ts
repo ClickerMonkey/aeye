@@ -4,7 +4,7 @@ import { LENIENT, mergeErrorFormats, SchemaParseError, type Bound, type Encoder,
 import { ALL_CLAIMS, claimsConflict, NO_CLAIMS, ToolClaims } from './claims.js';
 import { accumulateReasoning, accumulateUsage, extractJSONObject, Fn, getChunksFromResponse, getInputTokens, getModel, getOutputTokens, getTotalTokens, resolve, Resolved, resolveFn, yieldAll } from "./common.js";
 import { AnyTool, forcesTool, Tool, ToolCompatible, ToolInterrupt, PromptSuspend } from "./tool.js";
-import { Citation, Component, Context, Events, Executor, FinishReason, GeneratedAudio, GeneratedImage, Message, Moderation, Names, OptionalParams, Reasoning, Request, RequiredKeys, ResponseFormat, SchemaDelivery, SchemaFallback, SchemaTarget, Streamer, ToolCall, ToolDefinition, Tuple, Usage } from "./types.js";
+import { Citation, Component, Context, Events, Executor, FinishReason, GeneratedAudio, GeneratedImage, LengthReason, Message, Moderation, Names, OptionalParams, Reasoning, Request, RequiredKeys, ResponseFormat, SchemaDelivery, SchemaFallback, SchemaTarget, Streamer, ToolCall, ToolDefinition, Tuple, Usage } from "./types.js";
 import { isTextOutput, planRequest, renderTemplate, requestPlan, schemaSource, trackedEncoder, type OutputSchema, type RequestPlan, type TemplateTrack } from "./schema.js";
 import { OutputValidationError, PromptError, ReviewRejectedError, SchemaRejectedError, ToolExecutionError, ToolFailure, ToolInputError } from "./errors.js";
 import { SCHEMA_FALLBACKS, structuredOutput } from "./delivery.js";
@@ -20,6 +20,22 @@ const DEFAULT_VALIDATION_ERROR_MAX_LENGTH = 4096;
  * Override it with `userTurn` on the prompt or the context.
  */
 export const DEFAULT_USER_TURN = 'Begin.';
+
+/**
+ * The user message that asks for the rest of an answer cut off at the output
+ * token limit (`continueRetries`).
+ */
+export const CONTINUE_TURN = 'Your reply was cut off at the length limit. Continue exactly where you stopped: repeat nothing and add no introduction.';
+
+/** Whether text is complete JSON. */
+function isJSON(text: string): boolean {
+  try {
+    JSON.parse(text);
+    return true;
+  } catch {
+    return false;
+  }
+}
 
 /**
  * Represents a tool that can be selected by the retool function.
@@ -245,6 +261,8 @@ export interface PromptInput<
   outputRetries?: number;
   // Number of attempts that will be made to forget context messages of the past in order to complete the request. Defaults to what's on the context, which defaults to 1.
   forgetRetries?: number;
+  // How many times a text answer cut off at the output token limit is continued from where it stopped (the parts are joined into the output). Defaults to what's on the context, which defaults to 0: the cut-off text is the output, after a `textTruncated` event. A structured answer isn't continued: it's asked for again, shorter (outputRetries).
+  continueRetries?: number;
   // Only use tools for this request, don't generate text responses
   toolsOnly?: boolean;
   // Maximum number of tool call iterations allowed. Defaults to 3.
@@ -487,6 +505,8 @@ export type PromptEvent<TOutput, TTools extends Tuple<AnyTool>> =
   { type: 'suspend', request: Request } |
   // `error` is set when the model's output was invalid and it's asked again.
   { type: 'textReset', reason?: string, error?: OutputValidationError, request: Request } |
+  // The reply hit the output token limit (`maxTokens`, or the provider's default). `content` is the text so far; `continuing` when it's being continued (`continueRetries`).
+  { type: 'textTruncated', content: string, continuing: boolean, request: Request } |
   { type: 'schemaFallback', fallback: string, error: SchemaRejectedError, request: Request } |
   { type: 'reviewStart', output: TOutput, attempt: number, request: Request } |
   { type: 'reviewPass', output: TOutput, attempt: number, request: Request } |
@@ -874,6 +894,7 @@ export class Prompt<
 
     let outputRetries = this.input.outputRetries ?? ctx.outputRetries ?? 2;
     let forgetRetries = this.input.forgetRetries ?? ctx.forgetRetries ?? 1;
+    let continueRetries = this.input.continueRetries ?? ctx.continueRetries ?? 0;
     let toolIterations = this.input.toolIterations ?? 3;
     let toolRetries = this.input.toolRetries ?? ctx.toolRetries ?? 2;
     let reviewRetries = this.input.reviewRetries ?? 1;
@@ -889,6 +910,10 @@ export class Prompt<
     // The last tool failure, the cause when the iterations run out.
     let toolFailure: ToolFailure | undefined = undefined;
     let completeText: string = '';
+    // The parts of an answer cut off at the output limit that came before the one being written.
+    let continued = '';
+    // What the model wrote last, for the error when the prompt gives up.
+    let lastText = '';
     // Runtime schema-delivery fallback guard. A model whose descriptor ALLOWS
     // the schema (so the static `canExpress` check passes and structured output
     // is sent) can still fail at runtime in two ways: it returns EMPTY or
@@ -972,6 +997,10 @@ export class Prompt<
       let reasoning: Reasoning | undefined = undefined;
       let content = '';
       let disableTools = false;
+      let iterationUsage: Usage | undefined = undefined;
+      let lengthReason: LengthReason | undefined = undefined;
+      // The reply stopped at the output token limit.
+      let truncated = false;
 
       const streamController = new AbortController();
       const streamAbort = () => streamController.abort();
@@ -1002,7 +1031,7 @@ export class Prompt<
         }
 
         if (chunk.usage) {
-          usage = chunk.usage;
+          usage = iterationUsage = chunk.usage;
           if (!requestUsageSent) {
             yield emit({ type: 'requestUsage', usage: chunk.usage, request });
             requestUsageSent = true;
@@ -1129,6 +1158,9 @@ export class Prompt<
         if (chunk.finishReason) {
           finishReason = chunk.finishReason;
         }
+        if (chunk.lengthReason) {
+          lengthReason = chunk.lengthReason;
+        }
 
         // In immediate mode we might be getting more chunks while executing, emit events as soon as possible.
         if (toolMode === 'immediate') {
@@ -1139,6 +1171,7 @@ export class Prompt<
       }
 
       ctx.signal?.removeEventListener('abort', streamAbort);
+      lastText = continued + content || lastText;
 
       // If the model reasoned, yield it
       if (reasoning) {
@@ -1159,20 +1192,56 @@ export class Prompt<
         break;
       }
 
-      // If we sent too much, forget the past homie 
+      // `length` is two things: the conversation outgrew the context window,
+      // or the reply reached the output limit. Only the first is answered by
+      // forgetting.
       if (finishReason === 'length') {
-        if (usage && forgetRetries > 0) {
-          request.messages = this.forget(request, ctx, usage)
-          forgetRetries--;
+        const reason = lengthReason ?? this.lengthReason(request, ctx, iterationUsage, !!content || toolExecutors.length > 0);
 
-          yield emit({ type: 'textReset', reason: 'length', request });
+        // If we sent too much, forget the past homie 
+        if (reason === 'context') {
+          const sent = iterationUsage ?? this.estimateSent(request, ctx);
+          if (sent && forgetRetries > 0) {
+            request.messages = this.forget(request, ctx, sent);
+            forgetRetries--;
+            continued = '';
 
-          // Lets retry immediately
-          continue;          
-        } else {
-          // Stop iteration - we can't trim without usage info
-          lastError = new PromptError('Model indicated length finish reason but no token usage was provided so context cannot be trimmed.', 'model');
+            yield emit({ type: 'textReset', reason: 'length', request });
+
+            // Lets retry immediately
+            continue;          
+          }
+          lastError = new PromptError(sent
+            ? 'The conversation is over the model\'s context window and no retries to trim it are left.'
+            : 'Model indicated length finish reason but no token usage was provided so context cannot be trimmed.', 'model');
           break;
+        }
+
+        truncated = true;
+        const lastCall = toolExecutors[toolExecutors.length - 1];
+        if (lastCall) {
+          // The call being written when the limit hit: incomplete arguments
+          // never run, and the model is told why.
+          if (!isJSON(lastCall.toolCall.arguments)) {
+            lastCall.toolCall = { ...lastCall.toolCall, invalid: 'your reply was cut off at the output token limit before the arguments were complete. Call the tool again with shorter arguments.' };
+          }
+        } else if (!content && !continued) {
+          lastError = new PromptError('The model reached its output token limit before it wrote an answer (reasoning counts towards the limit). Raise maxTokens or lower the reasoning effort.', 'model');
+          break;
+        } else {
+          // A structured answer would start over rather than pick up mid-JSON.
+          const continuing = continueRetries > 0 && !!content && !onlyTools && (!output || textOutput);
+          yield emit({ type: 'textTruncated', content: continued + content, continuing, request });
+
+          if (continuing) {
+            continueRetries--;
+            continued += content;
+            completeText += content;
+            yield emit({ type: 'text', content, request });
+            yield emitMessage({ role: 'assistant', content, reasoning });
+            yield emitMessage({ role: 'user', content: CONTINUE_TURN });
+            continue;
+          }
         }
       }
 
@@ -1376,8 +1445,15 @@ export class Prompt<
         completeText += content;
       }
 
+      // Text before a tool call is a step, not the start of the answer.
+      if (toolExecutors.length > 0) {
+        continued = '';
+      } else {
+        content = continued + content;
+      }
+
       // Determine if we should stop
-      const stop = finishReason === 'stop' && toolExecutors.length === 0 ||
+      const stop = (finishReason === 'stop' || truncated) && toolExecutors.length === 0 ||
         toolExecutors.some(toolExecutor => toolExecutor.status === 'interrupted');
 
       // If we are finished, parse the output
@@ -1456,6 +1532,7 @@ export class Prompt<
             structured &&
             this.input.runtimeSchemaFallback !== false &&
             failure?.reason === 'json-parsing' &&
+            !truncated &&
             !promotedToPromptDelivery &&
             typeof request.responseFormat === 'object' &&
             (request.responseFormat.schemaDelivery ?? 'auto') === 'auto'
@@ -1466,8 +1543,14 @@ export class Prompt<
 
         }
 
+        // Half an answer: say so rather than point at where its JSON broke.
+        if (truncated && failure && failure.reason !== 'validation') {
+          failure = invalid('Your answer was cut off at the output token limit before it was complete. Answer again, shorter.', failure.reason);
+        }
+
         if (failure) {
           result = undefined;
+          continued = '';
           if (outputRetries > 0) {
             outputRetries--;
 
@@ -1681,7 +1764,7 @@ export class Prompt<
         ? `Maximum iterations (${maxIterations}) reached without a valid response.`
         : `Prompt ${this.input.name} failed without a specified error.`);
       const cause = lastError ?? toolFailure;
-      throw new PromptError(`Prompt ${this.input.name} failed: ${reason}`, cause?.kind ?? 'model', cause);
+      throw new PromptError(`Prompt ${this.input.name} failed: ${reason}`, cause?.kind ?? 'model', cause, lastText || undefined);
     }
 
     yield emit({ type: 'complete', output: result!, request });
@@ -1897,6 +1980,33 @@ export class Prompt<
       default:
         return '[no result]';
     }
+  }
+
+  /**
+   * Which limit a `length` finish hit, when the provider doesn't say: the
+   * output limit when the reply used up `maxTokens`, or wrote anything without
+   * filling the context window; the context window otherwise.
+   */
+  private lengthReason(request: Request, ctx: Context<TContext, TMetadata>, usage: Usage | undefined, wrote: boolean): LengthReason {
+    const output = getOutputTokens(usage);
+    if (request.maxTokens !== undefined && output >= request.maxTokens) {
+      return 'output';
+    }
+    const contextWindow = getModel(request.model)?.contextWindow ?? ctx.contextWindow;
+    if (contextWindow && usage && getTotalTokens(usage) >= contextWindow) {
+      return 'context';
+    }
+    return wrote || output > 0 ? 'output' : 'context';
+  }
+
+  /**
+   * The tokens a request's messages come to, for a response that reported no
+   * usage: from `ctx.estimateUsage`, else the messages' own counts.
+   * Undefined when neither is known.
+   */
+  private estimateSent(request: Request, ctx: Context<TContext, TMetadata>): Usage | undefined {
+    const input = request.messages.reduce((sum, message) => sum + (message.tokens ?? getTotalTokens(ctx.estimateUsage?.(message))), 0);
+    return input > 0 ? { text: { input } } : undefined;
   }
 
   /**

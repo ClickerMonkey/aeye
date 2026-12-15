@@ -349,6 +349,12 @@ export type Context<TContext, TMetadata> = TContext &
   forgetRetries?: number;
 
   /**
+   * How many times a text answer cut off at the output token limit is continued from where it stopped. Defaults to 0:
+   * the cut-off text is the answer.
+   */
+  continueRetries?: number;
+
+  /**
    * Number of attempts to retry tool calls upon failure. Defaults to 2.
    */
   toolRetries?: number;
@@ -1016,6 +1022,15 @@ export interface Request extends BaseRequest
 export type FinishReason = 'stop' | 'length' | 'tool_calls' | 'content_filter' | 'refusal';
 
 /**
+ * Which limit a `length` finish hit.
+ *
+ * - `output`: the reply reached the output token limit (the request's `maxTokens`, or the provider's own default).
+ *   The prompt fit, so trimming it wouldn't help.
+ * - `context`: the conversation no longer fits the model's context window.
+ */
+export type LengthReason = 'output' | 'context';
+
+/**
  * Information about an AI model.
  */
 export interface Model 
@@ -1080,6 +1095,8 @@ export interface Response extends BaseResponse
   toolCalls?: ToolCall[];
   /** Why the response finished generating */
   finishReason: FinishReason;
+  /** Which limit a `length` finish hit, when the provider says */
+  lengthReason?: LengthReason;
   /** Refusal reason if the model declined to respond */
   refusal?: string;
   /** Reasoning trace for reasoning-capable models */
@@ -1117,6 +1134,8 @@ export interface Chunk extends BaseChunk
   toolCall?: ToolCall;
   /** Sent when the response is finished */
   finishReason?: FinishReason;
+  /** Which limit a `length` finish hit, when the provider says */
+  lengthReason?: LengthReason;
   /** Partial refusal reason */
   refusal?: string;
   /** Partial reasoning trace */

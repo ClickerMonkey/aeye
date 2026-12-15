@@ -450,6 +450,7 @@ export function toUsage(usage: TokenUsage | undefined): Usage | undefined {
 export function endChunk(stopReason: string | undefined, usage: TokenUsage | undefined, tier: BedrockServiceTier | undefined): Chunk {
   return {
     finishReason: stopReason ? toFinishReason(stopReason) : undefined,
+    lengthReason: stopReason === 'max_tokens' ? 'output' : stopReason === 'model_context_window_exceeded' ? 'context' : undefined,
     usage: toUsage(usage),
     serviceTier: SERVICE_TIERS.find(([, theirs]) => theirs === tier?.type)?.[0],
   };

@@ -105,6 +105,29 @@ export function supportedRequest<R extends Partial<Request>>(request: R, model: 
 }
 
 /**
+ * The output token limit `AIConfig.maxOutputTokens` gives a request that sets
+ * none, or undefined to send none: the model's limit (or the configured
+ * number when lower), within what the prompt leaves of the context window.
+ *
+ * @param setting - `AIConfig.maxOutputTokens`
+ * @param model - The model the request goes to
+ * @param promptTokens - The prompt's estimated tokens
+ */
+export function defaultMaxTokens(setting: boolean | number | undefined, model: Pick<ModelInfo, 'maxOutputTokens' | 'contextWindow' | 'supportedParameters'>, promptTokens: number): number | undefined {
+  if (!setting || (model.supportedParameters?.size && !model.supportedParameters.has('maxTokens'))) {
+    return undefined;
+  }
+  const limits = [typeof setting === 'number' ? setting : undefined, model.maxOutputTokens || undefined].filter(limit => limit !== undefined);
+  if (limits.length === 0) {
+    return undefined;
+  }
+  // Providers refuse a limit that doesn't fit beside the prompt. The estimate is rough, so it gets a margin.
+  const room = model.contextWindow ? model.contextWindow - Math.ceil(promptTokens * 1.25) - 256 : Infinity;
+  const limit = Math.floor(Math.min(...limits, room));
+  return limit > 0 ? limit : undefined;
+}
+
+/**
  * A model's options for one provider (`ModelInfo.providerOptions[name]`),
  * typed by the provider's `ModelProviderOptions` key.
  */

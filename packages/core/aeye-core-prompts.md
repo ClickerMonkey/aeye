@@ -39,6 +39,7 @@ A `Prompt` only does real work when the context supplies `execute` and/or `strea
 | `toolsComplete?` | `boolean` | Auto-synthesize tool results for unpaired `tool_calls` (abort/interrupt). Default `true`. |
 | `outputRetries?` | `number` | Retries to get valid structured output. Defaults to ctx (2). |
 | `forgetRetries?` | `number` | Context-trimming retries. Defaults to ctx (1). |
+| `continueRetries?` | `number` | Times a text answer cut off at the output token limit is continued and joined. Defaults to ctx (0: the cut-off text is the output). |
 | `validationErrorMaxLength?` | `number` | Truncate validation errors fed back to the model. Default 4096. |
 | `retool?` | `Fn<RetoolResult, [TInput?, ctx]>` | Dynamically select tools (by name or object), or `false` if incompatible. |
 | `dynamic?` | `boolean` | Re-resolve input/content/config/schema/tools each iteration; `undefined` ends the loop. |
@@ -105,6 +106,7 @@ for await (const e of prompt.get('stream', { text: 'hi' }, { stream, messages: [
 Every event carries `request: Request`. Types:
 
 - `request` (`+ iterations`), `textPartial`, `text`, `textComplete`, `textReset` (`+ reason?`, `error?: OutputValidationError` when the output was invalid and the model is asked again)
+- `textTruncated` (`+ content`, `continuing`): the reply hit the output token limit; `content` is the text so far
 - `refusal`, `reason` / `reasonPartial` (reasoning trace)
 - `citations`, `images`, `audioPartial`, `moderation` (what the response carries besides text)
 - `toolParseName`, `toolParseArguments` (`+ args`), `toolArgRepairAttempt` (`+ toolCallId, fields, success`)
@@ -162,6 +164,17 @@ const prompt = new Prompt({
 - `async` handlers are awaited.
 
 Compile-time safety: referencing a non-existent tool name, or accessing a field not on the narrowed tool's `result`/`args`, fails to compile.
+
+## Output token limit
+
+A `length` finish means one of two things, told apart by the provider's `lengthReason` (`'output' | 'context'`), else by usage and whether anything was written. Over the context window, the prompt trims and retries (below). At the output limit (`maxTokens`, or the provider's own default) nothing is trimmed:
+
+- text: `textTruncated` is emitted and the partial text is the output, or it's continued up to `continueRetries` times;
+- structured output: the model is asked for a shorter answer (`outputRetries`);
+- a tool call with cut-off arguments never runs; the model is told why;
+- nothing written (reasoning used the limit): the prompt fails and says so.
+
+A `PromptError` carries what the model had written last as `text`. To stop providers applying a small default of their own, set `maxOutputTokens` on the AI config (`@aeye/ai`).
 
 ## Token / context-window management
 

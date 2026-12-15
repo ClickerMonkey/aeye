@@ -579,8 +579,11 @@ export class ModelRegistry<
    * qualifies. When only deprecated models qualify, they are returned
    * rather than nothing, each flagged `deprecated: true`, and a warning is
    * logged once per model.
+   *
+   * @param metadata - The criteria
+   * @param exclude - Models to leave out, as `provider/id` (ones that turned out to be unavailable)
    */
-  searchModels(metadata: AIBaseMetadata<TProviders>): ScoredModel<TProviderKey>[] {
+  searchModels(metadata: AIBaseMetadata<TProviders>, exclude?: ReadonlySet<string>): ScoredModel<TProviderKey>[] {
     // Filter list by models we have providers for
     const providedModels = this.providedModels();
 
@@ -589,6 +592,7 @@ export class ModelRegistry<
     const deprecated: Array<{ model: ModelInfo<TProviderKey>; applicability: ModelApplicability }> = [];
 
     for (const model of providedModels) {
+      if (exclude?.has(`${model.provider}/${model.id}`)) continue;
       const applicability = this.isModelApplicable(model, metadata);
       if (applicability) {
         (isDeprecated(model) ? deprecated : current).push({ model, applicability });
@@ -711,16 +715,17 @@ export class ModelRegistry<
   /**
    * Select best model based on criteria. A model that runs only in batches
    * (`ModelInfo.batchOnly`) is never selected, even by id: live calls can't
-   * use it (`ai.batch` resolves a model it names itself).
+   * use it (`ai.batch` resolves a model it names itself). `exclude` leaves
+   * models out, as `provider/id`.
    */
-  selectModel(criteria: AIBaseMetadata<TProviders>): SelectedModel<TProviders, TProviderKey> | undefined {
+  selectModel(criteria: AIBaseMetadata<TProviders>, exclude?: ReadonlySet<string>): SelectedModel<TProviders, TProviderKey> | undefined {
     // If model explicitly specified, use it
     const model = getModel(criteria.model);
     const modelId = model?.id;
 
     if (modelId) {
       const model = this.getModel(modelId);
-      if (!model) {
+      if (!model || exclude?.has(`${model.provider}/${model.id}`)) {
         return undefined;
       }
 
@@ -744,7 +749,7 @@ export class ModelRegistry<
     }
 
     // Search and score all compatible models
-    const scored = this.searchModels(criteria);
+    const scored = this.searchModels(criteria, exclude);
     if (scored.length === 0) {
       return undefined;
     }

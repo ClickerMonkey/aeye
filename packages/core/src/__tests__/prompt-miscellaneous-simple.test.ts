@@ -120,6 +120,7 @@ describe('Prompt Remaining Coverage', () => {
         return {
           content: 'partial',
           finishReason: 'length',
+          lengthReason: 'context',
           usage: { text: { input: 100, output: 50, total: 150 } },
           model: 'model-abc',
         } as const;

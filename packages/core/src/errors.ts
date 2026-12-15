@@ -6,7 +6,10 @@ import type { ErrorKind, SchemaTarget } from './types.js';
  * gives up throws one, its `cause` holding the last failure.
  */
 export class PromptError extends Error {
-  constructor(message: string, readonly kind: ErrorKind, readonly cause?: Error) {
+  /**
+   * @param text - What the model had written when the prompt gave up, if anything.
+   */
+  constructor(message: string, readonly kind: ErrorKind, readonly cause?: Error, readonly text?: string) {
     super(message);
     this.name = 'PromptError';
   }
@@ -70,4 +73,39 @@ export class SchemaRejectedError extends Error {
     super(message);
     this.name = 'SchemaRejectedError';
   }
+}
+
+/**
+ * The provider doesn't serve this model for this request: the model is gone
+ * or unknown, or nothing that serves it takes what the request needs
+ * (OpenRouter's 404 "No endpoints found…"). Sending it again can't help;
+ * another model can. The AI layer answers it by falling back to another
+ * model.
+ */
+export class ModelUnavailableError extends Error {
+  constructor(
+    readonly provider: string,
+    readonly model: string,
+    message: string,
+    // The HTTP status, usually 404
+    readonly status?: number,
+    readonly cause?: Error,
+  ) {
+    super(`[${provider}] ${model} is unavailable: ${message}`);
+    this.name = 'ModelUnavailableError';
+  }
+}
+
+/**
+ * Whether an error says its model can't serve the request: a
+ * `ModelUnavailableError`, or a 404 that names a model, on the error or
+ * under it (providers wrap the API's own error as `cause`).
+ */
+export function isModelUnavailable(error: unknown): boolean {
+  for (let e = error, depth = 0; e instanceof Error && depth < 5; e = (e as { cause?: unknown }).cause, depth++) {
+    if (e instanceof ModelUnavailableError || e.name === 'ModelUnavailableError') return true;
+    const { status, $metadata } = e as { status?: number; $metadata?: { httpStatusCode?: number } };
+    if ((status ?? $metadata?.httpStatusCode) === 404 && /model/i.test(e.message)) return true;
+  }
+  return false;
 }

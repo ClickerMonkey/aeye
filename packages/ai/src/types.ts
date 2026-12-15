@@ -628,6 +628,12 @@ export interface RangeConstraint<T> {
 export interface AIBaseMetadata<TProviders extends Providers> {
   // Specific model to use (bypasses selection)
   model?: ModelInput;
+  /**
+   * Models to try in turn when the chosen one turns out to be unavailable (`ModelUnavailableError`: a provider's 404,
+   * such as OpenRouter's "No endpoints found"). Without it, a model picked by selection falls back to the next best
+   * one, and a model that was named fails.
+   */
+  fallbackModels?: ModelInput[];
   // Required capabilities (model must have all)
   required?: ModelCapability[];
   // Optional capabilities (preferred but not required)
@@ -1582,6 +1588,18 @@ export interface AIHooks<T extends AIBaseTypes> {
   ) => Promise<SelectedModelFor<T> | void> | SelectedModelFor<T> | void;
 
   /**
+   * Called when the chosen model is unavailable and the request goes to another one (`fallbackModels`, or the next
+   * best by selection). `onModelSelected` and `beforeRequest` then run for the new model.
+   */
+  onModelFallback?: (
+    ctx: AIContext<T>,
+    request: BaseRequest,
+    unavailable: SelectedModelFor<T>,
+    next: SelectedModelFor<T>,
+    error: Error
+  ) => Promise<void> | void;
+
+  /**
    * Called before making the API request.
    * Use this for budget checks, rate limiting, or logging.
    * Throw an error to cancel the request.
@@ -1738,6 +1756,16 @@ export interface AIConfig<
   // The estimate (in dollars) a call gets when its model isn't free but its estimate came to $0, so a budget can
   // still hold and refuse it (default `DEFAULT_FALLBACK_ESTIMATE`, $0.01). See `AI.guardEstimate`.
   fallbackEstimate?: number;
+
+  /**
+   * Always send an output token limit. Some providers cap a reply at a small default of their own when the request
+   * has no `maxTokens`, which cuts answers short. `true` sends the chosen model's `maxOutputTokens`; a number sends
+   * that, or the model's limit when lower. Either is lowered when the prompt leaves less room in the context window.
+   * A request's own `maxTokens` wins, and nothing is sent when the model's limit isn't known (with `true`) or the
+   * model doesn't take one. Default off: some providers hold the whole limit against rate limits or credit until the
+   * reply ends, so use a number there.
+   */
+  maxOutputTokens?: boolean | number;
 }
 
 /**

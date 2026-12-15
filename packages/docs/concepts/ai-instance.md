@@ -57,6 +57,7 @@ Creates the AI instance with optional configuration. Callbacks in the config, su
   tokens: { /* token estimation config */ },
   defaultCostPerMillionTokens: 5.0,
   fallbackEstimate: 0.01,   // estimate for a paid model whose estimate came to $0
+  maxOutputTokens: true,    // always send an output limit: the model's own, or a number
 })
 ```
 

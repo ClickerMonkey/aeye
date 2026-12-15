@@ -75,6 +75,7 @@ Constructing `new AI(config)` directly is also valid but loses inference; prefer
 | `defaultWeights` / `weightProfiles` | Default and named scoring weights. |
 | `defaultCostPerMillionTokens` | Fallback price for unknown models (default `5.0`). |
 | `fallbackEstimate` | Dollars a call is estimated at when its model isn't free (or lists no prices) but the estimate came to $0, so a budget can still refuse it (default `DEFAULT_FALLBACK_ESTIMATE`, `0.01`). |
+| `maxOutputTokens` | Always send an output token limit, so a provider's small default doesn't cut answers short: `true` for the model's `maxOutputTokens`, or a number (the model's limit when lower). Lowered to fit beside the prompt; a request's own `maxTokens` wins. Default off. |
 | `tokens` | Token-estimation divisors per content type. |
 
 Hooks are not a config field: attach them with `ai.withHooks(...)`. Callbacks in the config (e.g. `providedContext`) are typed from `TContext`/`TMetadata`.

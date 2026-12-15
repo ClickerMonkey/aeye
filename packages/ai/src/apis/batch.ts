@@ -132,6 +132,7 @@ export class BatchAPI<T extends AIBaseTypes> {
     }
     // A batch-only model is sent as the model it batches, the id a provider's batch takes
     const model = this.batchTarget(selected.model);
+    requests = requests.map(request => this.ai.chat.withMaxTokens(request, model));
     for (const request of requests) {
       const usage = this.ai.estimateRequestUsage(request);
       await hooks.beforeRequest?.(fullCtx, request, { ...selected, model }, usage, this.ai.guardEstimate(model, this.batchCost(model, usage), 'batch'));

@@ -35,8 +35,8 @@
  * ```
  */
 
-import { getChunksFromResponse, getResponseFromChunks, structuredOutput, type Executor, type MessageContentType, type ResponseFormat, type Streamer, type Usage } from '@aeye/core';
-import { INPUT_CAPABILITIES, OUTPUT_CAPABILITIES, supportedRequest } from '../common.js';
+import { getChunksFromResponse, getInputTokens, getResponseFromChunks, structuredOutput, type Executor, type MessageContentType, type ResponseFormat, type Streamer, type Usage } from '@aeye/core';
+import { defaultMaxTokens, INPUT_CAPABILITIES, OUTPUT_CAPABILITIES, supportedRequest } from '../common.js';
 import { LENIENT, type Bound } from '@aeye/core';
 import type { AI } from '../ai.js';
 import type {
@@ -47,6 +47,7 @@ import type {
   Chunk,
   ModelCapability,
   ModelHandlerFor,
+  ModelInfo,
   ModelParameter,
   Request,
   Response,
@@ -293,7 +294,31 @@ export class ChatAPI<T extends AIBaseTypes> extends BaseAPI<
    * would otherwise fail the whole request. A model whose parameters aren't known gets the request unchanged.
    */
   protected forModel(request: Request, selected: SelectedModelFor<T>): Request {
-    return supportedRequest(request, selected.model).request;
+    return this.withMaxTokens(supportedRequest(request, selected.model).request, selected.model);
+  }
+
+  /**
+   * The request with the output token limit `AIConfig.maxOutputTokens` asks for, when it sets none.
+   *
+   * @internal
+   */
+  withMaxTokens(request: Request, model: ModelInfo): Request {
+    const setting = this.ai.config.maxOutputTokens;
+    if (!setting || request.maxTokens !== undefined) {
+      return request;
+    }
+    const maxTokens = defaultMaxTokens(setting, model, this.promptTokens(request));
+    return maxTokens === undefined ? request : { ...request, maxTokens };
+  }
+
+  /** A request's estimated prompt tokens: its messages, every tool's definition and the response schema. */
+  private promptTokens(request: Request): number {
+    const tokens = (text: string) => this.ai.estimateRequestUsage({ messages: [{ role: 'user', content: text }] }).text?.input ?? 0;
+    const schemas = [
+      ...(request.tools ?? []).map((tool) => `${tool.name} ${tool.description ?? ''} ${schemaText(tool.parameters)}`),
+      ...(typeof request.responseFormat === 'object' ? [schemaText(request.responseFormat.type)] : []),
+    ];
+    return getInputTokens(this.ai.estimateRequestUsage(request)) + schemas.reduce((sum, text) => sum + tokens(text), 0);
   }
 
   /** The prompt tokens last sent per model and `cacheKey`: the part of the next prompt the provider has cached. */

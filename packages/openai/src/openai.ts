@@ -36,7 +36,7 @@ import type {
 } from '@aeye/ai';
 import { assertZDR, refuseHostedToolsUnderZDR, refuseUnderZDR, zdrRefusal, zdrRequested, type ProviderPrivacy, type ZDRPolicy } from '@aeye/ai';
 import { clampReasoningEffort, detectTier, OPTIONAL_REQUEST_PARAMETERS, supportedRequest, embeddingInputs, embeddingTexts, withEmbeddingTask, type EmbeddingInput, isEmbeddingImage, isModelInfo } from '@aeye/ai';
-import { type AudioFormat, BaseRequest, type Chunk, describeTool, type Executor, type GeneratedImage, getModel, getResponseFromChunks, type MessageContent, type Model, type ModelLike, type ModelSchema, ModelInput, type PlanOptions, planRequest, prepareRequest, type Request, type Response, type SchemaRejectedError, schemaRejection, sentOutput, sentTools, type Streamer, toBase64, toFile, type ToolCall, toText, toURL } from '@aeye/core';
+import { type AudioFormat, BaseRequest, type Chunk, describeTool, type Executor, type GeneratedImage, getModel, getResponseFromChunks, type MessageContent, ModelUnavailableError, type Model, type ModelLike, type ModelSchema, ModelInput, type PlanOptions, planRequest, prepareRequest, type Request, type Response, type SchemaRejectedError, schemaRejection, sentOutput, sentTools, type Streamer, toBase64, toFile, type ToolCall, toText, toURL } from '@aeye/core';
 import OpenAI from 'openai';
 import { chatUsage, MODERATION_MODEL, responsesUsage, toChatAudioFormat, toCitation, toModeration, toServiceTier, transcriptionUsage } from './convert.js';
 import { type OpenAIDecision, type OpenAIDecisionParams, toDecisionAnswer, toDecisionQuestion } from './decisions.js';
@@ -44,7 +44,7 @@ import type { SystemOneDecisionParams } from './systemone.js';
 import { imageParams, imageUsage, partialImages } from './images.js';
 import { OPENAI_SCHEMA_DEFAULTS, openaiModelOptions } from './models.js';
 import { outputItemChunk, responseChunks, responseEndChunk, textInput, toHostedTool, toInputContent, toReasoningItems } from './responses.js';
-import { isContextWindowError, parseContextWindowError, type RetryConfig, RetryContext, type RetryEvents, withRetry } from './retry.js';
+import { errorStatus, isContextWindowError, parseContextWindowError, type RetryConfig, RetryContext, type RetryEvents, withRetry } from './retry.js';
 import { ContextWindowError, ProviderError } from './types.js';
 import { connectWebSocket, realtimeTranscribe, realtimeURL, type RealtimeConnect } from './realtime.js';
 
@@ -1234,9 +1234,33 @@ export class OpenAIProvider<TConfig extends OpenAIConfig = OpenAIConfig> impleme
       if (isContextWindowError(e)) {
         throw new ContextWindowError(this.name, `Context window exceeded during ${op}`, parseContextWindowError(e)?.contextWindow, e);
       }
-      await hooks?.onError?.(request, params, e, run.ctx, run.metadata);
-      throw e;
+      const error = this.unavailable(run, e) ?? e;
+      await hooks?.onError?.(request, params, error, run.ctx, run.metadata);
+      throw error;
     }
+  }
+
+  /**
+   * The error as a `ModelUnavailableError` when it says the model can't serve
+   * the request, so callers move to another model instead of trying again.
+   */
+  protected unavailable(run: OperationRun<TConfig>, error: Error): ModelUnavailableError | undefined {
+    if (error instanceof ModelUnavailableError) return error;
+    return this.isUnavailable(error, errorStatus(error))
+      ? new ModelUnavailableError(this.name, run.model.id, error.message, errorStatus(error), error)
+      : undefined;
+  }
+
+  /**
+   * Whether an API error says the model can't serve the request: a 404 about
+   * the model. (Other 404s, such as a file or a stored response that's gone,
+   * have nothing to do with it.)
+   *
+   * @param error - The API's error
+   * @param status - Its HTTP status
+   */
+  protected isUnavailable(error: Error, status: number): boolean {
+    return status === 404 && ((error as { code?: unknown }).code === 'model_not_found' || /model/i.test(error.message));
   }
 
   /**
@@ -1284,12 +1308,12 @@ export class OpenAIProvider<TConfig extends OpenAIConfig = OpenAIConfig> impleme
         // A reasoning model that spends maxTokens before it can answer is a 400 on Chat Completions
         // (o3, gpt-5 at minimal, measured 2026-11-29): it ran out of tokens, so it ends as `length`
         if (badRequest && OUT_OF_TOKENS.test((e as Error).message)) {
-          const length: Response = { content: '', toolCalls: [], finishReason: 'length', model: run.model };
+          const length: Response = { content: '', toolCalls: [], finishReason: 'length', lengthReason: 'output', model: run.model };
           return { overflow: await this.finish(op, run, request, params, length) };
         }
         throw (badRequest && this.rejectedSchema(request, e)) || e;
       }
-      const overflow: Response = { content: '', toolCalls: [], finishReason: 'length', model: run.model, usage: { text: { input: e.contextWindow } } };
+      const overflow: Response = { content: '', toolCalls: [], finishReason: 'length', lengthReason: 'context', model: run.model, usage: { text: { input: e.contextWindow } } };
       return { overflow: await this.finish(op, run, request, params, overflow) };
     }
   }
@@ -1319,6 +1343,9 @@ export class OpenAIProvider<TConfig extends OpenAIConfig = OpenAIConfig> impleme
       if (run.signal?.aborted) {
         throw new Error('Request aborted');
       }
+    } catch (e) {
+      // A stream can open and then say its model is unavailable
+      throw (e instanceof Error && this.unavailable(run, e)) || e;
     } finally {
       response = getResponseFromChunks(received, run.model);
       await this.finish(op, run, request, params, response);
@@ -1607,6 +1634,11 @@ export class OpenAIProvider<TConfig extends OpenAIConfig = OpenAIConfig> impleme
     const sent = await this.sendChat('chat', run, request, params, async (signal) => {
       const completion = await run.client.chat.completions.create(params, { signal, headers: this.chatHeaders(params) });
       if (!completion.choices?.[0]) {
+        // OpenAI-compatible APIs can answer 200 with the error in the body (OpenRouter): its code is the real status
+        const error = (completion as { error?: { message?: string; code?: number | string } }).error;
+        if (error) {
+          throw Object.assign(new ProviderError(this.name, error.message ?? ''), { code: error.code, error });
+        }
         throw new ProviderError(this.name, 'No choices in response');
       }
       return completion;

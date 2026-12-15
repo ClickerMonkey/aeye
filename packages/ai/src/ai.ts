@@ -457,7 +457,8 @@ export class AI<T extends AIBaseTypes> {
       return merged;
     }
 
-    const merged = (metadatas[0] || {}) as any;
+    // A copy: the first is often a shared default (`defaultMetadata`, a component's `metadata`)
+    const merged = { ...metadatas[0] } as any;
     for (let i = 1; i < metadatas.length; i++) {
       const metadata = metadatas[i] as any;
       for (const key in metadata) {

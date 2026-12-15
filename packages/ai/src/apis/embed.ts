@@ -162,6 +162,11 @@ export function estimateEmbeddingUsage(inputs: EmbeddingInput[]): Usage {
 }
 
 export class EmbedAPI<T extends AIBaseTypes> extends GetAPI<T, EmbeddingRequest, EmbeddingResponse> {
+  /** Another model's vectors don't compare with the ones already stored, so only a named fallback is used. */
+  protected get selectsFallback(): boolean {
+    return false;
+  }
+
   protected getRequiredCapabilities(provided: ModelCapability[], request: EmbeddingRequest): ModelCapability[] {
     const inputs = embeddingInputs(request);
     const images = inputs.some(isEmbeddingImage);
