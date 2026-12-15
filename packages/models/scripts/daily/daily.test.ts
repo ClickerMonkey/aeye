@@ -9,6 +9,7 @@ import { describe, it } from 'node:test';
 import type { ModelInfo } from '@aeye/ai';
 import { carryMissing, isMissing } from '../scraped.js';
 import { acceptedSources, dropProblem, planSources, sourceChange, strayPaths, summary } from './guard.js';
+import { fetchMarkdown, requireMarkdown } from '../scrapers/docs.js';
 import { decide, newYorkDate } from './gate.js';
 import { feedBytes, feedProblem, isDeprecated, signFeed, type FeedManifest } from './feed.js';
 
@@ -62,6 +63,17 @@ describe('the push guard', () => {
     assert.match(dropProblem(sourceChange('openai', before, carryMissing(before, [], '2026-12-06'))) ?? '', /no models at all/);
   });
 
+  it('refuses a source whose models suddenly lose capabilities or prices (its docs were unreadable, 2026-12-14)', () => {
+    const full = before.map(m => model(m.id, { capabilities: new Set(['image']), pricing: { text: { input: 1 } } }));
+    const unpriced = sourceChange('google', full, full.map((m, i) => i < 10 ? model(m.id, { capabilities: new Set(['image']) }) : m));
+    assert.match(dropProblem(unpriced) ?? '', /lost capabilities or prices on 10 of its 20/);
+    const recast = sourceChange('google', full, full.map(m => model(m.id, { capabilities: new Set(['chat']), pricing: m.pricing })));
+    assert.match(dropProblem(recast) ?? '', /lost capabilities or prices on 20 of its 20/);
+    // A few real changes, a new capability or a new price pass
+    const few = sourceChange('google', full, full.map((m, i) => i < 3 ? model(m.id) : model(m.id, { capabilities: new Set(['image', 'chat']), pricing: { text: { input: 2 } } })));
+    assert.equal(dropProblem(few), undefined);
+  });
+
   it('counts models that were already missing once', () => {
     const gone = carryMissing(before, before.slice(1), '2026-12-05');
     const change = sourceChange('openai', gone, carryMissing(gone, before.slice(1), '2026-12-06'));
@@ -81,6 +93,40 @@ describe('the push guard', () => {
     const text = summary([sourceChange('openai', before, carryMissing(before, [...before.slice(1), model('new')], '2026-12-06'))], []);
     assert.match(text, /\+1 new, 1 no longer listed/);
     assert.match(text, /`new`/);
+  });
+});
+
+describe('docs pages', () => {
+  const answering = async (replies: (Response | Error)[], run: () => Promise<void>) => {
+    const real = globalThis.fetch;
+    let calls = 0;
+    globalThis.fetch = (async () => {
+      const reply = replies[Math.min(calls++, replies.length - 1)];
+      if (reply instanceof Error) throw reply;
+      return reply.clone();
+    }) as typeof fetch;
+    try { await run(); } finally { globalThis.fetch = real; }
+    return calls;
+  };
+  const quick = { tries: 3, delay: 1 };
+
+  it('says a missing page is missing, at once', async () => {
+    assert.equal(await answering([new Response('', { status: 404 })], async () => {
+      assert.equal(await fetchMarkdown('https://docs/x.md', quick), undefined);
+    }), 1);
+    await answering([new Response('', { status: 404 })], () => assert.rejects(requireMarkdown('https://docs/x.md'), /is gone/));
+  });
+
+  it('tries a failure again', async () => {
+    assert.equal(await answering([new Response('', { status: 503 }), new Error('reset'), new Response('# Page')], async () => {
+      assert.equal(await fetchMarkdown('https://docs/x.md', quick), '# Page');
+    }), 3);
+  });
+
+  it('fails rather than read a broken site as missing pages', async () => {
+    for (const reply of [new Response('', { status: 429 }), new Response('<!doctype html><title>Sign in</title>')]) {
+      await answering([reply], () => assert.rejects(fetchMarkdown('https://docs/x.md', quick), /Could not read https:\/\/docs\/x\.md/));
+    }
   });
 });
 

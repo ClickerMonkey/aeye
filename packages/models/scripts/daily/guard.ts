@@ -12,6 +12,9 @@
  *   they were at the revision) and the others go on. Its name goes to
  *   `--held=<file>` so the workflow opens an issue.
  *
+ * A source whose models are still listed but suddenly lost capabilities or prices, past the same limits, is held
+ * back too: its docs pages couldn't be read, or changed shape.
+ *
  * A drop someone reviewed and found real is accepted by naming its source in
  * `MODELS_ACCEPT_DROP` (comma-separated; the workflow's `accept_drop` input):
  * its models are then kept as deprecated like any other removal.
@@ -48,6 +51,14 @@ export interface SourceChange {
   readonly dropped: string[];
   /** Models it lists again after they were missing. */
   readonly back: string[];
+  /** Models it still lists, but with a capability or all their prices gone. */
+  readonly reduced: string[];
+}
+
+/** Whether a model lost a capability, or every price it had. */
+function lostData(before: ModelInfo, after: ModelInfo): boolean {
+  return [...before.capabilities].some(capability => !after.capabilities.has(capability))
+    || (Object.keys(before.pricing).length > 0 && Object.keys(after.pricing).length === 0);
 }
 
 /** What changed in one source. */
@@ -55,11 +66,13 @@ export function sourceChange(provider: string, before: readonly ModelInfo[], aft
   const listedBefore = new Set(before.filter(m => !isMissing(m)).map(m => m.id));
   const missingBefore = new Set(before.filter(isMissing).map(m => m.id));
   const listedNow = new Set(after.filter(m => !isMissing(m)).map(m => m.id));
+  const was = new Map(before.filter(m => !isMissing(m)).map(m => [m.id, m]));
   return {
     provider, before: listedBefore.size, now: listedNow.size,
     added: [...listedNow].filter(id => !listedBefore.has(id) && !missingBefore.has(id)).sort(),
     dropped: [...listedBefore].filter(id => !listedNow.has(id)).sort(),
     back: [...listedNow].filter(id => missingBefore.has(id)).sort(),
+    reduced: after.filter(m => !isMissing(m) && was.has(m.id) && lostData(was.get(m.id)!, m)).map(m => m.id).sort(),
   };
 }
 
@@ -68,6 +81,9 @@ export function dropProblem(change: SourceChange, limit = 0.15, min = 3): string
   if (change.before > 0 && change.now === 0) return `${change.provider} lists no models at all (it listed ${change.before})`;
   if (change.dropped.length > min && change.dropped.length > change.before * limit) {
     return `${change.provider} stopped listing ${change.dropped.length} of its ${change.before} models at once (over ${Math.round(limit * 100)}%)`;
+  }
+  if (change.reduced.length > min && change.reduced.length > change.before * limit) {
+    return `${change.provider} lost capabilities or prices on ${change.reduced.length} of its ${change.before} models at once (over ${Math.round(limit * 100)}%)`;
   }
   return undefined;
 }
@@ -121,6 +137,7 @@ export function summary(changes: readonly SourceChange[], problems: readonly str
   if (plan.held.length) {
     lines.push('', 'Held back (kept as they were; the other sources went on):', ...plan.held.map(h => `- ${h.problem}`));
     for (const c of changes.filter(c => held.has(c.provider))) if (c.dropped.length) lines.push(`  - ${c.provider} would have deprecated: ${list(c.dropped)}`);
+    for (const c of changes.filter(c => held.has(c.provider))) if (c.reduced.length) lines.push(`  - ${c.provider} models that lost capabilities or prices: ${list(c.reduced)}`);
     lines.push('', 'If the drop is real, run the workflow by hand with `accept_drop` set to the source to take it.');
   }
   if (problems.length) lines.unshift('Refused:', ...problems.map(p => `- ${p}`), '', 'Changes the scrape would have made:');

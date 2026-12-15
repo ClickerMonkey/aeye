@@ -5,11 +5,39 @@
 import { REASONING_EFFORTS, type ReasoningEffort } from '@aeye/core';
 
 /**
- * Fetch a docs page as Markdown, or undefined when it doesn't exist.
+ * Fetch a docs page as Markdown, or undefined when it doesn't exist (404 or
+ * 410). Any other failure is tried again, then thrown: a docs site that's
+ * down must fail its source's scrape (which keeps the last snapshot), not
+ * read as models that lost their prices and capabilities.
+ *
+ * @param url - The page
+ * @param options - How many times to try, and the wait before the second (doubled each time)
  */
-export async function fetchMarkdown(url: string): Promise<string | undefined> {
-  const response = await fetch(url);
-  return response.ok ? response.text() : undefined;
+export async function fetchMarkdown(url: string, { tries = 4, delay = 1000 }: { tries?: number; delay?: number } = {}): Promise<string | undefined> {
+  for (let attempt = 1; ; attempt++) {
+    let problem: string;
+    try {
+      const response = await fetch(url, { signal: AbortSignal.timeout(60_000) });
+      if (response.status === 404 || response.status === 410) return undefined;
+      const text = await response.text();
+      if (!response.ok) problem = `HTTP ${response.status}`;
+      else if (/^\s*<(!doctype|html)/i.test(text)) problem = 'an HTML page instead of Markdown';
+      else return text;
+    } catch (error) {
+      problem = error instanceof Error ? error.message : String(error);
+    }
+    if (attempt >= tries) throw new Error(`Could not read ${url}: ${problem}`);
+    await new Promise(resolve => setTimeout(resolve, delay * 2 ** (attempt - 1)));
+  }
+}
+
+/**
+ * Fetch a docs page a scrape can't do without: one that's gone is an error.
+ */
+export async function requireMarkdown(url: string): Promise<string> {
+  const page = await fetchMarkdown(url);
+  if (page === undefined) throw new Error(`${url} is gone: the scraper needs its new address`);
+  return page;
 }
 
 /**

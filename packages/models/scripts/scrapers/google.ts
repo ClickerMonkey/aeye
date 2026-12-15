@@ -27,7 +27,7 @@ import { fileURLToPath } from 'url';
 import type { ModelCapability, ModelInfo, ModelParameter, ModelPricing } from '@aeye/ai';
 import type { ReasoningEffort } from '@aeye/core';
 import type { GoogleModelKind, GoogleModelOptions } from '@aeye/google';
-import { amount, fetchMarkdown, isoDate, reasoningEfforts } from './docs.js';
+import { amount, fetchMarkdown, isoDate, reasoningEfforts, requireMarkdown } from './docs.js';
 import { writeScraped } from '../scraped.js';
 import { overrides as googleOverrides } from '../../overrides/google.js';
 import * as fs from 'fs/promises';
@@ -551,13 +551,13 @@ export async function scrapeGoogle(
 
   const [listed, pricingPage, deprecations] = await Promise.all([
     listModels(key),
-    fetchMarkdown(`${DOCS}/pricing.md`),
-    fetchMarkdown(`${DOCS}/deprecations.md`),
+    requireMarkdown(`${DOCS}/pricing.md`),
+    requireMarkdown(`${DOCS}/deprecations.md`),
   ]);
   const usable = listed.filter(m => (m.supportedGenerationMethods ?? []).some(method => CALLABLE.includes(method)));
   console.log(`✓ ${listed.length} models listed, ${usable.length} served on endpoints @aeye calls`);
-  const sections = pricingSections(pricingPage ?? '');
-  const retirements = shutdownDates(deprecations ?? '');
+  const sections = pricingSections(pricingPage);
+  const retirements = shutdownDates(deprecations);
 
   const models: ModelInfo[] = [];
   const missing: string[] = [];
