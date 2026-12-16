@@ -234,9 +234,9 @@ export async function* responseChunks(events: AsyncIterable<OpenAI.Responses.Res
         yield responseEndChunk(event.response);
         break;
       case 'response.failed':
-        throw new ProviderError(provider, event.response.error?.message ?? 'Response failed');
+        throw Object.assign(new ProviderError(provider, event.response.error?.message ?? 'Response failed'), { code: event.response.error?.code });
       case 'error':
-        throw new ProviderError(provider, event.message);
+        throw Object.assign(new ProviderError(provider, event.message), { code: event.code, param: event.param });
     }
   }
 }

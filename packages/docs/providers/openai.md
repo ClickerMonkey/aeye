@@ -54,6 +54,22 @@ const openai = new OpenAIProvider({
 
 Hooks exist for `chat`, `responses`, `imageGenerate`, `imageEdit`, `transcribe`, `speech`, `embed`, `rerank` (for OpenAI-compatible subclasses such as OpenRouter), and `decide`. `connectWebSocket` replaces how a live transcription session opens its WebSocket (Node's built-in `WebSocket` by default). Image analysis runs as chat and reports through the chat (or responses) hooks.
 
+### A ChatGPT plan instead of an API key
+
+`ChatGPTProvider` spends the user's ChatGPT Plus or Pro plan, after they sign in with ChatGPT. OpenAI offers this to open-source and locally hosted apps; a paid or remotely hosted app [asks OpenAI first](https://developers.openai.com/siwc/token-sharing-open-source).
+
+```typescript
+import { ChatGPTProvider, ChatGPTSession, createChatGPTHostId, signInWithChatGPT } from '@aeye/openai';
+import { openaiModels } from '@aeye/models';
+
+const hostId = createChatGPTHostId(); // once for this installation, then kept
+const credentials = await signInWithChatGPT({ appName: 'My App', hostId, open: url => console.log(url) });
+const session = new ChatGPTSession({ credentials, onChange: saveEncrypted });
+const ai = AI.with().providers({ chatgpt: new ChatGPTProvider({ session, models: openaiModels }) }).create();
+```
+
+It does chat (tools, structured output, reasoning, images and files in, and the `web_search` hosted tool) and nothing else, and leaves out the settings the plan refuses, such as `maxTokens` and `temperature`. The [package's README](https://github.com/ClickerMonkey/aeye/tree/main/packages/openai#a-chatgpt-plan-instead-of-an-api-key) covers signing in from a server, several people with a plan each, and errors.
+
 ### Chat Completions or Responses
 
 With `api: 'auto'` (the default), chat requests use Chat Completions unless they need the Responses API:

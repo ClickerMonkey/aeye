@@ -80,6 +80,7 @@ const res = await executor(
 - `apiKey` is **required** on `OpenAIConfig` (typed `string`). Conventionally supply `process.env.OPENAI_API_KEY`.
 - `organization` and `project` map to the OpenAI SDK's `organization` / `project` options.
 - `baseURL` lets you point at an OpenAI-compatible endpoint (e.g. Azure). There is no special env var handling in this package — credentials come from the config object you pass.
+- **A ChatGPT plan instead of a key**: `ChatGPTProvider` (name `chatgpt`) takes a `session` (`ChatGPTSession`, or a function of the call's context that returns one for an app several people use) and `models: openaiModels` from `@aeye/models`. Sign in with `signInWithChatGPT` (a program on the user's computer) or `startChatGPTSignIn` + `finishChatGPTSignIn` (a server); check `hasPlanUsage(credentials)`; store the credentials on every `onChange`. Chat only, through the Responses API: it leaves out `maxTokens`, `temperature` and other settings the plan refuses, `web_search` is the only hosted tool, and there is no zero data retention. Errors: `ChatGPTPlanError` (`limitReached`), `ChatGPTAuthError` (`signInNeeded`). For open-source and locally hosted apps; others need OpenAI's approval.
 
 ## Configuration (`OpenAIConfig`)
 

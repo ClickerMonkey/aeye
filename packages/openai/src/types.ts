@@ -34,6 +34,12 @@ export function providerErrorText(message: string, cause?: Error): string {
  * ```
  */
 export class ProviderError extends Error {
+  /**
+   * Whether trying again can help, where that is known; otherwise the HTTP
+   * status decides.
+   */
+  retryable?: boolean;
+
   constructor(
     // The provider identifier (e.g., 'openai', 'anthropic')
     public provider: string,

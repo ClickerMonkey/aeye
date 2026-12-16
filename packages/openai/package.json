@@ -26,6 +26,7 @@
     "live:matrix": "tsx scripts/live-matrix.ts && npm run live:measured",
     "live:report": "tsx scripts/live-report.ts ../../docs/plans/openai-measured-2026-11.md",
     "live:models": "tsx scripts/list-models.ts",
+    "live:chatgpt": "tsx scripts/live-chatgpt.ts",
     "live:measured": "npm run models:measured -w @aeye/models -- openai"
   },
   "keywords": [

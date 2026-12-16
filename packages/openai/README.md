@@ -83,6 +83,36 @@ const provider = new OpenAIProvider({
 
 With `'auto'`, chat uses Chat Completions unless the model is Responses-only (codex, pre-5.6 pro models, deep-research, computer-use), the request has `hostedTools`, a tool sets `format`, `defer`, or `async`, `reason` sets `mode`, `summary`, or `context`, or the request has tools and a reasoning `effort` other than `none`. Through Responses, reasoning comes back encrypted (unless `store` is on) and is replayed on later turns.
 
+### A ChatGPT plan instead of an API key
+
+`ChatGPTProvider` spends the user's ChatGPT Plus or Pro plan, after they sign in with ChatGPT. OpenAI offers this to open-source and locally hosted apps; a paid or remotely hosted app [asks OpenAI first](https://developers.openai.com/siwc/token-sharing-open-source).
+
+```typescript
+import { ChatGPTProvider, ChatGPTSession, createChatGPTHostId, hasPlanUsage, signInWithChatGPT } from '@aeye/openai';
+import { openaiModels } from '@aeye/models';
+
+// Once for this installation, then kept
+const hostId = saved.hostId ?? createChatGPTHostId();
+
+// A program on the user's own computer: opens the browser and waits for it to come back
+const credentials = saved.credentials ?? await signInWithChatGPT({ appName: 'My App', hostId, open: url => openBrowser(url) });
+if (!hasPlanUsage(credentials)) throw new Error('Signed in, but the plan was not shared');
+
+// Renews the token as it runs out. Store what onChange gives, encrypted: each renewal ends the old refresh token
+const session = new ChatGPTSession({ credentials, onChange: credentials => store({ hostId, credentials }) });
+
+const chatgpt = new ChatGPTProvider({ session, models: openaiModels });
+const ai = AI.with().providers({ chatgpt }).create();
+```
+
+- **Sign-in from a server**: `startChatGPTSignIn` gives the page to open and a pending sign-in (plain JSON) to keep; `finishChatGPTSignIn(pending, callbackUrl)` ends it. OpenAI sends the browser back only to `http://127.0.0.1:<port>/…`, so where the browser runs on another machine it shows an error page, and the user copies that address back to the app.
+- **Several people**: a plan is one person's. Give `session` a function of the call's context that returns the plan of the person the call is for.
+- **What the plan takes**: chat only, with tools, structured output, reasoning, images and files in, and the `web_search` hosted tool. `maxTokens`, `temperature`, `topP`, `metadata` and the other settings it refuses are left out, and other hosted tools throw. There are no images, speech, transcription, embeddings, decisions, batches or zero data retention: use an `OpenAIProvider` beside it for those.
+- **Models**: `listModels` gives the ones the account's plan has, at a price of 0 (a plan has a limit, not a cost per token), so a choice by lowest cost picks them first.
+- **Errors**: `ChatGPTPlanError` when the plan refuses (`limitReached` when it is used up; send the user to `CHATGPT_USAGE_URL`), and `ChatGPTAuthError` when signing in or renewing fails (`signInNeeded` when only a new sign-in helps). Neither moves the call to another provider.
+
+`npm run live:chatgpt -w @aeye/openai` signs in and checks all of this on a real plan.
+
 ### Custom Base URL (for Azure OpenAI or compatible APIs)
 
 ```typescript
@@ -992,6 +1022,7 @@ try {
 - **`RateLimitError`**: Rate limit exceeded (includes `retryAfter` if available)
 - **`ProviderRateLimitError`**: Specialized rate limit error
 - **`ProviderQuotaError`**: Quota/usage limit exceeded
+- **`ChatGPTPlanError`** / **`ChatGPTAuthError`**: A ChatGPT plan refused the request / its sign-in failed (see [A ChatGPT plan instead of an API key](#a-chatgpt-plan-instead-of-an-api-key))
 - **`ContextWindowError`**: Input exceeds the model's context window (chat returns `finishReason: 'length'` instead of throwing)
 
 ## API Reference

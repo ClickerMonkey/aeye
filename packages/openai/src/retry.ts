@@ -7,6 +7,7 @@
 
 import { ModelUnavailableError } from "@aeye/core";
 import { APIError } from "openai";
+import { ProviderError } from "./types.js";
 
 /**
  * Configuration for retry behavior.
@@ -178,6 +179,11 @@ export function isRetryableError(error: any, config: RetryConfig): boolean {
   // A model the provider doesn't serve stays unserved: another model is the answer, not another try
   if (error instanceof ModelUnavailableError) {
     return false;
+  }
+
+  // An error that knows (a used-up plan is a 429 that waiting a moment doesn't help)
+  if (error instanceof ProviderError && error.retryable !== undefined) {
+    return error.retryable;
   }
 
   // Check status code
