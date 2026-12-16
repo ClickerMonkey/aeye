@@ -85,6 +85,8 @@ With `'auto'`, chat uses Chat Completions unless the model is Responses-only (co
 
 ### A ChatGPT plan instead of an API key
 
+> New in 0.17.0, written from OpenAI's docs and not yet tried on a real plan: please report what you find.
+
 `ChatGPTProvider` spends the user's ChatGPT Plus or Pro plan, after they sign in with ChatGPT. OpenAI offers this to open-source and locally hosted apps; a paid or remotely hosted app [asks OpenAI first](https://developers.openai.com/siwc/token-sharing-open-source).
 
 ```typescript

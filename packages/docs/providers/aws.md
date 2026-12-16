@@ -239,6 +239,8 @@ several seconds while Bedrock compiles it.
 
 ## Transcription
 
+> New in 0.17.0, written from AWS's docs and not yet tried on a real account: please report what you find.
+
 Bedrock has no transcription API, so `ai.transcribe` asks a chat model that hears audio (Mistral's Voxtral) for the words, through Converse:
 
 ```typescript
