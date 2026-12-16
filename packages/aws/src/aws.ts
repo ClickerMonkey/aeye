@@ -13,15 +13,20 @@ import type {
   EmbeddingResponse,
   ImageGenerationRequest,
   ImageGenerationResponse,
+  LiveTranscriptionRequest,
   ModelInfo,
-  Provider
+  Provider,
+  TranscriptionChunk,
+  TranscriptionRequest,
+  TranscriptionResponse,
 } from '@aeye/ai';
-import { assertZDR, embeddingInputs, isEmbeddingImage, isModelInfo, supportedRequest, withEmbeddingTask, zdrRefusal, zdrRequested, type ProviderPrivacy, type ZDRPolicy } from '@aeye/ai';
+import { assertZDR, embeddingInputs, isEmbeddingImage, isModelInfo, supportedRequest, transcriptionStreaming, withEmbeddingTask, zdrRefusal, zdrRequested, type ProviderPrivacy, type ZDRPolicy } from '@aeye/ai';
 import {
   Chunk,
   deliverSchema,
   describeTool,
   Executor,
+  type FinishReason,
   getModel,
   getResponseFromChunks,
   type Model,
@@ -50,12 +55,14 @@ import {
   type LoggingConfig,
 } from '@aws-sdk/client-bedrock';
 import {
+  AudioFormat,
   BedrockRuntimeClient,
   ConverseCommand,
   ConverseCommandInput,
   ConverseStreamCommand,
   type GuardrailStreamConfiguration,
   InvokeModelCommand,
+  InvokeModelWithBidirectionalStreamCommand,
   Message as BedrockMessage,
   type OutputFormat,
   type PerformanceConfigLatency,
@@ -65,11 +72,13 @@ import {
 import { convertAWSModel } from './common.js';
 import { pickProfile, regionEntries, withoutVariantSuffix, type BedrockRegionEntry } from './region.js';
 import { awsEmbeddingCalls, awsEmbeddingFamily, parseAWSEmbeddings } from './embeddings.js';
+import { sonicTranscribe } from './live.js';
 import { AWS_SCHEMA_DEFAULTS, awsModelOptions } from './models.js';
 import {
   BEDROCK_PROVIDER,
   contentBlockChunk,
   endChunk,
+  toAudioPart,
   streamChunk,
   toAssistantBlocks,
   toBedrockServiceTier,
@@ -240,7 +249,7 @@ export type PostRequestHook<TRequest = any, TCommand = any, TResponse = any> = (
  * Hooks for different operation types.
  */
 export interface AWSBedrockHooks {
-  // Chat completion hooks (using Converse API)
+  // Chat completion hooks (using Converse API); transcription is a chat call, and reports here too
   chat?: {
     beforeRequest?: PreRequestHook<Request, ConverseCommand | ConverseStreamCommand>;
     afterRequest?: PostRequestHook<Request, ConverseCommand | ConverseStreamCommand, Response>;
@@ -327,6 +336,7 @@ export interface AWSBedrockConfig {
   defaultModels?: {
     chat?: ModelInput;
     imageGenerate?: ModelInput;
+    transcription?: ModelInput;
     embedding?: ModelInput;
   };
   // Hooks for intercepting requests and responses
@@ -344,6 +354,7 @@ export interface AWSBedrockConfig {
  * - Chat completions with Claude, Llama, Mistral, Cohere, and more
  * - Image generation with Stability AI models
  * - Text embeddings with Amazon Titan
+ * - Transcription with chat models that hear audio (Mistral Voxtral), and live with Nova Sonic
  * - Streaming responses
  *
  * Uses AWS SDK v3 for automatic credential discovery and management.
@@ -1071,6 +1082,139 @@ export class AWSBedrockProvider implements Provider<AWSBedrockConfig> {
     } catch (error: any) {
       this.handleAWSError(error);
       throw error;
+    }
+  };
+
+  // ============================================================================
+  // Transcription (recordings: chat models that hear, such as Voxtral; live: Nova Sonic)
+  // ============================================================================
+
+  /**
+   * The model a transcription goes to. Its data says whether it can do it:
+   * `hearing` for any transcription, and `transcribeLive` for which kind.
+   * Refused before anything is sent when it can't, or can't keep a zero data
+   * retention call; a model with no data is tried.
+   */
+  private transcriptionModel(request: TranscriptionRequest | LiveTranscriptionRequest, ctx: AIContextAny, config: AWSBedrockConfig, live: boolean): ModelInput {
+    const modelInput = request.model || ctx.metadata?.model || config.defaultModels?.transcription;
+    if (!modelInput) {
+      throw new AWSError('Model is required for transcription');
+    }
+    this.checkZDR(modelInput, ctx, undefined, config);
+    const model = getModel(modelInput);
+    const info = pickAwsModelInfo(model, ctx);
+    if (info && !info.capabilities.has('hearing')) {
+      throw new AWSError(`${model.id} can't transcribe`);
+    }
+    if (info && live !== (transcriptionStreaming(info) === 'live')) {
+      throw new AWSError(live ? `${model.id} hears only whole recordings, not live audio` : `${model.id} hears only live audio, not recordings`);
+    }
+    return modelInput;
+  }
+
+  /**
+   * A transcription as the chat call that makes it: the recording, then what
+   * to do with it.
+   */
+  private async transcriptionCall(request: TranscriptionRequest, ctx: AIContextAny, config?: AWSBedrockConfig): Promise<{ model: ModelInput; chat: Request }> {
+    const modelInput = this.transcriptionModel(request, ctx, { ...this.config, ...config }, false);
+    const audio = await toAudioPart(request.audio).catch((error: Error) => {
+      throw new AWSError('The audio to transcribe could not be read', error);
+    });
+    if (!audio) {
+      throw new AWSError(`The audio to transcribe is in a format Bedrock doesn't take, or one that can't be told; it takes ${Object.values(AudioFormat).join(', ')}`);
+    }
+    const instruction = [
+      'Transcribe the speech in this audio verbatim. Reply with only the transcript.',
+      request.language && `The language is ${request.language}.`,
+      request.prompt && `Context: ${request.prompt}`,
+    ].filter(Boolean).join(' ');
+    return {
+      model: modelInput,
+      chat: {
+        messages: [{ role: 'user', content: [audio, { type: 'text', content: instruction }] }],
+        // The same words each time, unless asked otherwise
+        temperature: request.temperature ?? 0,
+        extra: request.extra,
+      },
+    };
+  }
+
+  /**
+   * Refuse a transcript that isn't whole.
+   */
+  private checkTranscript(finishReason: FinishReason | undefined): void {
+    if (finishReason === 'length') {
+      throw new AWSError('The transcript was cut off at the model\'s output limit; send the audio in shorter pieces');
+    }
+    if (finishReason === 'content_filter') {
+      throw new AWSError('The transcript was blocked by a content filter');
+    }
+  }
+
+  /**
+   * Transcribe audio with a chat model that hears it. The answer is plain
+   * text: Converse gives no timing, so there are no segments, and
+   * `responseFormat` and `timestampGranularities` change nothing.
+   */
+  transcribe: Provider['transcribe'] = async (request, ctx, config?: AWSBedrockConfig): Promise<TranscriptionResponse> => {
+    const { model, chat } = await this.transcriptionCall(request, ctx, config);
+    const response = await this.executeWithConverse(model, chat, ctx);
+    this.checkTranscript(response.finishReason);
+    return { text: response.content.trim(), model, usage: response.usage };
+  };
+
+  /**
+   * Transcribe audio, streaming the text as the model writes it.
+   */
+  transcribeStream: Provider['transcribeStream'] = async function* (this: AWSBedrockProvider, request: TranscriptionRequest, ctx: AIContextAny, config?: AWSBedrockConfig): AsyncIterable<TranscriptionChunk> {
+    const { model, chat } = await this.transcriptionCall(request, ctx, config);
+    const chunks: Chunk[] = [];
+    for await (const chunk of this.streamWithConverse(model, chat, ctx)) {
+      chunks.push(chunk);
+      if (chunk.content) {
+        yield { delta: chunk.content };
+      }
+    }
+    const response = getResponseFromChunks(chunks, model);
+    this.checkTranscript(response.finishReason);
+    yield { text: response.content.trim(), model, usage: response.usage };
+  };
+
+  /**
+   * Transcribe audio while it is recorded, with a model that hears it live
+   * (Nova Sonic, see `live.ts`): its text comes after each pause.
+   */
+  transcribeLive: Provider['transcribeLive'] = async function* (this: AWSBedrockProvider, request: LiveTranscriptionRequest, ctx: AIContextAny, config?: AWSBedrockConfig): AsyncIterable<TranscriptionChunk> {
+    const modelInput = this.transcriptionModel(request, ctx, { ...this.config, ...config }, true);
+    if (this.config.apiKey) {
+      throw new AWSError('Bedrock takes no API key for live audio (InvokeModelWithBidirectionalStream); use access keys or a role');
+    }
+    const { id } = getModel(modelInput);
+    const modelId = await this.resolveModelId(id, pickAwsModelInfo(getModel(modelInput), ctx));
+    const session = request.extra?.session;
+    try {
+      yield* sonicTranscribe({
+        model: id,
+        audio: request.audio.chunks,
+        sampleRate: request.audio.sampleRate,
+        language: request.language,
+        prompt: request.prompt,
+        signal: ctx.signal,
+        ...(session && typeof session === 'object' ? { session: session as Record<string, unknown> } : {}),
+        open: async (body) => {
+          const response = await this.bedrockRuntimeClient.send(new InvokeModelWithBidirectionalStreamCommand({ modelId, body }), { abortSignal: ctx.signal });
+          if (!response.body) {
+            throw new AWSError('No stream in live transcription');
+          }
+          return response.body;
+        },
+      });
+    } catch (error: any) {
+      if (error instanceof AWSError || ctx.signal?.aborted) {
+        throw error;
+      }
+      this.handleAWSError(error);
     }
   };
 

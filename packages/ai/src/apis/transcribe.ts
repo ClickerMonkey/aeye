@@ -5,7 +5,7 @@
  */
 
 import { accumulateUsage, ModelInput } from '@aeye/core';
-import { pcm16Seconds, pcm16Wav, transcriptionStreaming } from '../pcm.js';
+import { hearsOnlyLive, pcm16Seconds, pcm16Wav, transcriptionStreaming } from '../pcm.js';
 import type { AI } from '../ai.js';
 import type {
   AIBaseTypes,
@@ -13,6 +13,7 @@ import type {
   LiveTranscriptionRequest,
   ModelCapability,
   ModelHandlerFor,
+  ModelInfo,
   ModelParameter,
   SelectedModelFor,
   TranscriptionChunk,
@@ -56,6 +57,11 @@ export class TranscribeAPI<T extends AIBaseTypes> extends BaseAPI<
     }
 
     return Array.from(params);
+  }
+
+  /** A recording never goes to a model that hears only live audio. */
+  protected override canSelect(model: ModelInfo): boolean {
+    return !hearsOnlyLive(model);
   }
 
   protected getNoModelFoundError(): string {
@@ -204,7 +210,13 @@ export class LiveTranscribeAPI<T extends AIBaseTypes> extends BaseAPI<
     return [...provided];
   }
 
-  // Selection prefers a model that hears live audio, then one that streams its text
+  /** Selection picks among the models that hear live audio, and takes one that hears only recordings when there is none. */
+  override async getModelFor(...[request, ctx, forStreaming, exclude]: Parameters<BaseAPI<T, LiveTranscriptionRequest, TranscriptionResponse, TranscriptionChunk>['getModelFor']>): Promise<SelectedModelFor<T> | null> {
+    const deaf = this.ai.registry.listModels().filter(model => transcriptionStreaming(model) !== 'live').map(model => `${model.provider}/${model.id}`);
+    return await super.getModelFor(request, ctx, forStreaming, new Set([...exclude ?? [], ...deaf])) ?? super.getModelFor(request, ctx, forStreaming, exclude);
+  }
+
+  // Among those, one that streams its text
   protected getOptionalParameters(provided: ModelParameter[]): ModelParameter[] {
     return [...provided, 'transcribeLive', 'transcribeStream'];
   }

@@ -147,3 +147,30 @@ export const MODERATION_MODEL = 'omni-moderation-latest';
 export function toChatAudioFormat(format: AudioFormat): OpenAI.Chat.ChatCompletionAudioParam['format'] {
   return format === 'pcm' ? 'pcm16' : format;
 }
+
+/** The audio formats chat APIs name, and the other names each goes by (MIME subtypes and extensions). */
+const AUDIO_NAMES: Record<string, readonly string[]> = {
+  wav: ['wave', 'vnd.wave'],
+  mp3: ['mpeg', 'mpga', 'mpeg3'],
+  ogg: ['oga', 'opus'],
+  flac: [],
+  m4a: ['mp4', 'm4b'],
+  aac: ['aacp'],
+  webm: [],
+  aiff: ['aif'],
+  pcm16: ['pcm'],
+  pcm24: [],
+};
+
+/**
+ * What a chat API calls an audio encoding, from the first of these that says
+ * (a format name, an extension or a MIME type), or undefined.
+ */
+export function audioFormatName(...types: Array<string | undefined>): string | undefined {
+  for (const type of types) {
+    const name = type?.toLowerCase().split(';')[0].trim().replace(/^.*\//, '').replace(/^\./, '').replace(/^x-/, '');
+    const found = name && Object.keys(AUDIO_NAMES).find(format => format === name || AUDIO_NAMES[format].includes(name));
+    if (found) return found;
+  }
+  return undefined;
+}

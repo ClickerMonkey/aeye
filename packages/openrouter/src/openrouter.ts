@@ -542,6 +542,9 @@ export class OpenRouterProvider extends OpenAIProvider<OpenRouterConfig> impleme
     }
   }
 
+  /** OpenRouter passes on any audio format the model's provider takes (openrouter.ai/docs/guides/overview/multimodal/audio, read 2026-12-16). */
+  protected override audioInputFormats: ReadonlySet<string> | undefined = undefined;
+
   /**
    * Transcription uploads the audio as a form, which carries no provider
    * routing: refused when the call requires zero data retention.

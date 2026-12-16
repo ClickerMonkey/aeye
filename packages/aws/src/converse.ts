@@ -17,6 +17,7 @@ import {
   type Reason,
   type Reasoning,
   type ReasoningEffort,
+  type Resource,
   type ServiceTier,
   toBase64,
   toText,
@@ -98,12 +99,26 @@ const FORMAT_ALIASES: Record<string, string> = {
 };
 
 /**
+ * The same for audio, where `mpeg` is MP3 (it is a video format too).
+ */
+const AUDIO_ALIASES: Record<string, string> = {
+  ...FORMAT_ALIASES,
+  mpeg: 'mp3',
+  mpga: 'mp3',
+  wave: 'wav',
+  'vnd.wave': 'wav',
+  'x-flac': 'flac',
+  'x-m4a': 'm4a',
+  oga: 'ogg',
+};
+
+/**
  * The first candidate that names one of the formats Converse accepts.
  */
-function pickFormat<T extends string>(formats: Record<string, T>, candidates: (string | undefined)[]): T | undefined {
+function pickFormat<T extends string>(formats: Record<string, T>, candidates: (string | undefined)[], aliases = FORMAT_ALIASES): T | undefined {
   for (const candidate of candidates) {
-    const name = candidate?.toLowerCase();
-    const format = name && Object.values(formats).find(f => f === (FORMAT_ALIASES[name] ?? name));
+    const name = candidate?.toLowerCase().replace(/^.*\//, '');
+    const format = name && Object.values(formats).find(f => f === (aliases[name] ?? name));
     if (format) {
       return format;
     }
@@ -127,7 +142,7 @@ async function toMedia(part: MessageContent): Promise<{ source: { bytes: Uint8Ar
   if (uri?.startsWith('s3://')) {
     return { source: { s3Location: { uri } }, formats: [part.format, extension(part.name), extension(uri)] };
   }
-  const [, mimeType, data = ''] = /^data:([^;]+);base64,(.*)$/s.exec(await toBase64(part.content, part.format)) ?? [];
+  const [, mimeType, data = ''] = /^data:([^;,]+)[^,]*;base64,(.*)$/s.exec(await toBase64(part.content, part.format)) ?? [];
   return { source: { bytes: Buffer.from(data, 'base64') }, formats: [part.format, mimeType?.split('/')[1], extension(part.name), extension(uri)] };
 }
 
@@ -164,7 +179,7 @@ async function toPartBlocks(part: MessageContent): Promise<ContentBlock[]> {
       return format ? [{ video: { format, source } }] : note('in an unsupported format');
     }
     case 'audio': {
-      const format = pickFormat(AudioFormat, formats);
+      const format = pickFormat(AudioFormat, formats, AUDIO_ALIASES);
       return format ? [{ audio: { format, source } }] : note('in an unsupported format');
     }
     case 'file': {
@@ -172,6 +187,19 @@ async function toPartBlocks(part: MessageContent): Promise<ContentBlock[]> {
       return format ? [{ document: { format, name: documentName(part.name), source } }] : note('in an unsupported format');
     }
   }
+}
+
+/**
+ * A recording as a message part, read once so its bytes can be sent again
+ * (a call made again by inference profile), or undefined when Converse can't
+ * take it.
+ */
+export async function toAudioPart(audio: Resource): Promise<MessageContent | undefined> {
+  const path = typeof audio === 'string' ? audio : audio instanceof URL ? audio.href : 'name' in audio ? audio.name : 'path' in audio ? audio.path : undefined;
+  const name = typeof path === 'string' && !path.startsWith('data:') ? path : undefined;
+  const content = name?.startsWith('s3://') ? name : await toBase64(audio);
+  const part: MessageContent = { type: 'audio', content, name };
+  return (await toPartBlocks(part)).some(block => block.audio) ? part : undefined;
 }
 
 /**

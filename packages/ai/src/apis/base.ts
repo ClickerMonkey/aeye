@@ -153,13 +153,24 @@ export abstract class BaseAPI<
         : metadata;
 
       // Select model
-      const dynamicSelection = registry.selectModel(enrichedMetadata, exclude);
+      const unfit = this.ai.registry.listModels().filter(model => !this.canSelect(model)).map(model => `${model.provider}/${model.id}`);
+      const dynamicSelection = registry.selectModel(enrichedMetadata, unfit.length ? new Set([...exclude ?? [], ...unfit]) : exclude);
       if (!dynamicSelection) {
         return null;
       }
 
       return dynamicSelection;
     }
+  }
+
+  /**
+   * Whether selection may pick a model for this API, beyond the required
+   * capabilities and parameters. A model named outright isn't asked about.
+   *
+   * @param _model The model
+   */
+  protected canSelect(_model: ModelInfo): boolean {
+    return true;
   }
 
   /**

@@ -156,3 +156,13 @@ export function transcriptionStreaming(model: Pick<ModelInfo, 'supportedParamete
   }
   return params?.has('transcribeStream') ? 'text' : 'none';
 }
+
+/**
+ * Whether a transcription model hears only live audio (`transcribeLive` without `transcribeStream`), so a recording
+ * can't go to it. A model that takes both lists both.
+ *
+ * @param model The model
+ */
+export function hearsOnlyLive(model: Pick<ModelInfo, 'supportedParameters'>): boolean {
+  return model.supportedParameters?.has('transcribeLive') === true && !model.supportedParameters.has('transcribeStream');
+}

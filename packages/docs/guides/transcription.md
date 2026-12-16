@@ -74,6 +74,7 @@ for (const segment of response.segments ?? []) {
 |----------|--------|
 | OpenAI | gpt-transcribe (default), gpt-4o-transcribe, gpt-4o-transcribe-diarize, whisper-1; live: gpt-live-transcribe, gpt-realtime-whisper |
 | OpenRouter | Transcription models it lists (default `openai/gpt-transcribe`); no streaming |
+| AWS Bedrock | mistral.voxtral-mini-3b-2507, mistral.voxtral-small-24b-2507; live: amazon.nova-2-sonic-v1:0, amazon.nova-2-5-sonic. Works with zero data retention |
 | Replicate | Whisper (via adapters) |
 
 ## Streaming Transcription
@@ -106,7 +107,7 @@ What happens depends on the model (`transcriptionStreaming(model)` tells which, 
 
 | Tier | Model data | What it does |
 |------|------------|--------------|
-| `live` | `transcribeLive` | Audio streams in while it is spoken and the text streams back (OpenAI Realtime transcription) |
+| `live` | `transcribeLive` | Audio streams in while it is spoken and the text streams back (OpenAI Realtime transcription, Amazon Nova Sonic) |
 | `text` | `transcribeStream` | The whole clip goes as WAV when the chunks end; its text streams back |
 | `none` | neither | The whole clip goes as WAV when the chunks end; its text comes in one piece |
 

@@ -237,6 +237,36 @@ several seconds while Bedrock compiles it.
 `tool_calls`; everything else, including `malformed_model_output` and
 `malformed_tool_use`, as `stop`.
 
+## Transcription
+
+Bedrock has no transcription API, so `ai.transcribe` asks a chat model that hears audio (Mistral's Voxtral) for the words, through Converse:
+
+```typescript
+const ai = AI.with()
+  .providers({ aws: new AWSBedrockProvider({ region: 'us-east-1', privacy: { requireZDR: true, zdrAccount: true } }) })
+  .create({ models: awsModels });
+
+const { text, usage } = await ai.transcribe.get({
+  audio: fs.readFileSync('memo.mp3'),
+  model: 'mistral.voxtral-mini-3b-2507', // or leave it out to have one picked
+  language: 'en',                        // optional
+  prompt: 'Names: Ann, Voxtral',         // optional context
+});
+```
+
+`ai.transcribe.stream` streams the text as it is written. For speech while it is spoken, `ai.transcribe.live` sends the audio to Amazon's Nova Sonic as it is recorded, and its words come after each pause:
+
+```typescript
+for await (const chunk of ai.transcribe.live.stream({ audio: { chunks: microphone, sampleRate: 16000 } })) {
+  if (chunk.delta) process.stdout.write(chunk.delta);
+}
+```
+
+- **Which model**: the data in `@aeye/models` decides. A model with `hearing` transcribes; `transcribeLive` says it hears live audio and `transcribeStream` that it takes recordings. Name Voxtral for `live` and it gets the whole clip once the speaker stops.
+- **Nova Sonic** is made to talk, so it also answers each turn. It is told to say only "ok" and the answer is dropped, but its tokens are in the usage. The last chunk comes 2 to 5 seconds after the audio ends, once no more words do. Bedrock closes a connection after 8 minutes, which is an error here, and takes no API key for it: use access keys or a role.
+
+For a recording, the answer is plain text: Converse gives no timing, so there are no segments, and `responseFormat` changes nothing. Zero data retention is checked as for chat. A transcript cut off at the model's output limit is an error, never a partial answer: send long recordings in pieces. The calls report to the `chat` hooks, and `defaultModels.transcription` sets a default.
+
 ## Model Family Configuration
 
 Enable/disable specific model families and customize model ID mappings:

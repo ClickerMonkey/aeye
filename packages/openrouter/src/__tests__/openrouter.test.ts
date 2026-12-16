@@ -188,6 +188,17 @@ describe('OpenRouterProvider strict structured output enforcement', () => {
  * a decoding grammar). Under `'auto'` no grammar is built and the same
  * request succeeds — which is why this looked like a tool-choice bug.
  */
+describe('OpenRouterProvider audio input', () => {
+  it('sends audio by its real format, whatever it is', async () => {
+    class Open extends OpenRouterProvider {
+      parts = (content: Uint8Array) => this.convertContent([{ type: 'audio', content: Buffer.from(content) }], 'user', this.config);
+    }
+    const provider = new Open({ apiKey: 'test-key' });
+    expect(await provider.parts(Buffer.from('OggS'))).toEqual([{ type: 'input_audio', input_audio: { data: 'T2dnUw==', format: 'ogg' } }]);
+    expect(await provider.parts(Buffer.from('fLaC'))).toMatchObject([{ input_audio: { format: 'flac' } }]);
+  });
+});
+
 describe('OpenRouterProvider tool schema dialects', () => {
   /**
    * Mirrors the real `ModelInfo` captured from a failing run: the curated

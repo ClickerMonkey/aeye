@@ -59,6 +59,31 @@ export const overrides: ProviderOverrides = {
       why: 'OpenAI models on Bedrock take an OpenAI-style reasoning_effort; their cards list no efforts',
       set: { providerOptions: { aws: { reasoning: 'effort' } } },
     },
+    {
+      match: '^(amazon\\.nova-.*embeddings|twelvelabs\\.marengo)',
+      why: 'They take audio to embed it; `hearing` is transcribing it',
+      over: true,
+      set: { capabilities: { remove: ['hearing'] } },
+    },
+    {
+      match: '^amazon\\.nova-.*sonic',
+      why: 'Nova Sonic gives the speaker\'s words while it listens (@aeye/aws transcribeLive) and takes no recordings; speech prices from the AmazonBedrock price list (us-east-1, 2026-12-01), the same for 2.0 and 2.5, which the cards leave out',
+      over: true,
+      set: {
+        capabilities: { add: ['hearing'] },
+        supportedParameters: { add: ['transcribeLive', 'transcribePrompt'] },
+        pricing: { text: { input: 0.33, output: 2.75 }, audio: { input: 3, output: 12 } },
+      },
+    },
+    {
+      match: '^mistral\\.voxtral-',
+      why: 'Voxtral transcribes through Converse (@aeye/aws), which takes these settings; listed so ai.transcribe can pick it with a prompt or a stream',
+      set: {
+        supportedParameters: {
+          add: ['maxTokens', 'temperature', 'topP', 'stop', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'serviceTier', 'transcribePrompt', 'transcribeStream'],
+        },
+      },
+    },
   ],
   models: {
     // Claude that always thinks (Anthropic measured 2026-11-29: `disabled` 400s; forced tool choice 400s except on Fable 5)

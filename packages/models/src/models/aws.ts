@@ -65,10 +65,15 @@ export const awsModels: ModelInfo[] = [{
   maxOutputTokens: 64000,
   tier: 'efficient',
   capabilities: new Set(['hearing', 'audio', 'zdr']),
+  supportedParameters: new Set(['transcribeLive', 'transcribePrompt']),
   pricing: {
     text: {
       output: 2.75,
       input: 0.33
+    },
+    audio: {
+      input: 3,
+      output: 12
     }
   },
   privacy: {
@@ -122,7 +127,7 @@ export const awsModels: ModelInfo[] = [{
   name: 'Amazon Nova Multimodal Embeddings',
   contextWindow: 0,
   tier: 'efficient',
-  capabilities: new Set(['hearing', 'embedding', 'zdr', 'imageEmbedding', 'crossModalEmbedding']),
+  capabilities: new Set(['embedding', 'zdr', 'imageEmbedding', 'crossModalEmbedding']),
   pricing: {},
   providerOptions: {
     aws: {
@@ -145,7 +150,17 @@ export const awsModels: ModelInfo[] = [{
   maxOutputTokens: 64000,
   tier: 'efficient',
   capabilities: new Set(['hearing', 'audio', 'zdr']),
-  pricing: {},
+  supportedParameters: new Set(['transcribeLive', 'transcribePrompt']),
+  pricing: {
+    text: {
+      input: 0.33,
+      output: 2.75
+    },
+    audio: {
+      input: 3,
+      output: 12
+    }
+  },
   privacy: {
     zdr: true,
     zdrBy: "account"
@@ -2058,6 +2073,7 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 32000,
   tier: 'legacy',
   capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'hearing', 'zdr']),
+  supportedParameters: new Set(['maxTokens', 'temperature', 'topP', 'stop', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'serviceTier', 'transcribePrompt', 'transcribeStream']),
   pricing: {
     text: {
       output: 0.04,
@@ -2080,6 +2096,7 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 32000,
   tier: 'legacy',
   capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'hearing', 'zdr']),
+  supportedParameters: new Set(['maxTokens', 'temperature', 'topP', 'stop', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'serviceTier', 'transcribePrompt', 'transcribeStream']),
   pricing: {
     text: {
       input: 0.1,
@@ -3457,7 +3474,7 @@ export const awsModels: ModelInfo[] = [{
   name: 'Marengo Embed v2.7',
   contextWindow: 0,
   tier: 'legacy',
-  capabilities: new Set(['hearing', 'embedding', 'zdr']),
+  capabilities: new Set(['embedding', 'zdr']),
   pricing: {},
   retiresAt: '2026-11-30',
   privacy: {
@@ -3478,7 +3495,7 @@ export const awsModels: ModelInfo[] = [{
   name: 'Marengo Embed 3.0',
   contextWindow: 0,
   tier: 'efficient',
-  capabilities: new Set(['hearing', 'embedding', 'zdr']),
+  capabilities: new Set(['embedding', 'zdr']),
   pricing: {},
   retiresAt: '2027-03-22',
   privacy: {

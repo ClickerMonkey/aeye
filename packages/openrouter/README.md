@@ -214,7 +214,8 @@ AI's `defaultMetadata`, `privacy.requireZDR`, or `defaultParams.providers.zdr`) 
 `provider: { zdr: true, data_collection: 'deny' }` on every request kind (chat, images, embeddings, speech, rerank,
 decisions); selection skips models no ZDR endpoint serves, and a named one is refused with `ZDRError` before sending.
 OpenRouter's ZDR doesn't cover its server tools and the file-parser plugin, or transcription (an audio form carries no
-routing): those are refused too.
+routing): those are refused too. To transcribe with ZDR, use a Bedrock model through `@aeye/aws`, or send the audio in a chat
+message.
 
 ```typescript
 // Every call through the AI requires ZDR

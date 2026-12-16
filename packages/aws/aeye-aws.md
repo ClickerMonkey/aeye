@@ -143,9 +143,11 @@ The registry's `inRegion` holds for the region it was gathered in. After `listMo
 | Prompt caching | `cacheBreakpoint` → `cachePoint`; usage `cached` / `cacheWrite`. Left out for models whose registry pricing has no cache reads | Claude, Nova |
 | Other request fields | `serviceTier` (`fast` → `priority`, `scale` → `reserved`), `metadata` → `requestMetadata`, `extra` → `additionalModelRequestFields` | All Converse models |
 | Image generation | `InvokeModelCommand` | Stability AI (SDXL / SD3) |
+| Transcription (+ streaming) | A Converse chat call with the audio and a fixed instruction, plus `language` and `prompt`; plain text only (no segments); reports to the `chat` hooks; a cut-off transcript throws | Models with `hearing` + `transcribeStream`: Mistral Voxtral |
+| Live transcription (`transcribeLive`) | `InvokeModelWithBidirectionalStream`: PCM in while recorded (resampled to 16 kHz unless 8/16/24), the speaker's words out after each pause; Sonic's own answers are dropped but billed; 8 minutes at most; no API key auth; `extra.session` merges over `sessionStart` | Models with `hearing` + `transcribeLive`: Amazon Nova Sonic |
 | Embeddings | `InvokeModelCommand`, one call per input (Cohere: per 96 texts, per image) | Titan Text; images on Titan Multimodal, Nova Multimodal, Cohere Embed v3/v4 (`imageEmbedding` + `crossModalEmbedding`) |
 
-There is **no** transcription or speech support in this provider.
+There is **no** speech synthesis in this provider.
 
 Strict-schema families supported: `openai`, `anthropic`, `google`. The dialect is the model's data (`ModelInfo.schema`; `@aeye/models` gives Claude `{ base: 'anthropic' }`), else `AWS_SCHEMA_DEFAULTS` (`{ base: 'lenient' }`); strict mode engages only when the model declares `toolsStrict` / `structured`, otherwise it silently degrades to lenient schemas under a shared `SchemaBudget` (which respects Anthropic-style per-request limits). Converse takes no structured output without strict, so the provider plans with `nonStrictOutput: false`: a non-strict output schema goes in the prompt.
 

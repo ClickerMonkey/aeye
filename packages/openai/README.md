@@ -19,7 +19,7 @@ OpenAI provider for the @aeye (AI TypeScript) framework. This package provides a
 - **Function Calling**: Tool/function calling with automatic schema conversion, free-text and grammar tools, tool search, async tools, and allowed tools
 - **Structured Outputs**: JSON mode and schema-based structured outputs
 - **Streaming**: Real-time streaming responses for chat completions
-- **Multi-modal**: Support for text, images, audio, and files in conversations
+- **Multi-modal**: Support for text, images, audio (WAV and MP3; another format is left out with a note in its place), and files in conversations
 - **Extensible**: Base class for OpenAI-compatible providers (Azure OpenAI, OpenRouter, etc.)
 
 ## Installation

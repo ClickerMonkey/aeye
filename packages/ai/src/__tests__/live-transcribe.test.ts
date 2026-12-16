@@ -182,6 +182,22 @@ describe('ai.transcribe.live', () => {
     expect(seen.live).toHaveLength(2);
   });
 
+  it('goes by what a model hears, not by its price', async () => {
+    const { provider, seen } = fakeProvider();
+    const priced = (which: string, perSecond: number) => MODELS.map(m => m.id === which ? { ...m, pricing: { audio: { perSecond } } } : { ...m, pricing: { audio: { perSecond: 1 } } });
+    const among = (models: ModelInfo[]) => AI.with().providers({ fake: { ...provider, listModels: async () => models } }).create({ models });
+
+    // A recording never goes to a model that hears only live audio, however cheap
+    await among(priced('live', 0.0001)).transcribe.get({ audio: Buffer.from('clip') });
+    expect(seen).toMatchObject({ plain: 1, live: [] });
+    await expect(among(MODELS.filter(m => m.id === 'live')).transcribe.get({ audio: Buffer.from('clip') })).rejects.toThrow('No compatible model');
+
+    // Live audio goes to a model that hears it while there is one
+    await among(priced('texty', 0.0001)).transcribe.live.get({ audio: audio() });
+    expect(seen.live).toHaveLength(2);
+    expect((await among(MODELS.filter(m => m.id === 'plain')).transcribe.live.get({ audio: audio() })).text).toBe('one piece');
+  });
+
   it('is reachable from the transcribe API and counts as hearing for the registry', async () => {
     const { provider } = fakeProvider();
     const ai = makeAI({ name: 'fake', config: {}, listModels: provider.listModels, checkHealth: provider.checkHealth, transcribeLive: provider.transcribeLive });

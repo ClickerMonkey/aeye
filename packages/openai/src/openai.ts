@@ -38,7 +38,7 @@ import { assertZDR, refuseHostedToolsUnderZDR, refuseUnderZDR, zdrRefusal, zdrRe
 import { clampReasoningEffort, detectTier, OPTIONAL_REQUEST_PARAMETERS, supportedRequest, embeddingInputs, embeddingTexts, withEmbeddingTask, type EmbeddingInput, isEmbeddingImage, isModelInfo } from '@aeye/ai';
 import { type AudioFormat, BaseRequest, type Chunk, describeTool, type Executor, type GeneratedImage, getModel, getResponseFromChunks, type MessageContent, ModelUnavailableError, type Model, type ModelLike, type ModelSchema, ModelInput, type PlanOptions, planRequest, prepareRequest, type Request, type Response, type SchemaRejectedError, schemaRejection, sentOutput, sentTools, type Streamer, toBase64, toFile, type ToolCall, toText, toURL } from '@aeye/core';
 import OpenAI from 'openai';
-import { chatUsage, MODERATION_MODEL, responsesUsage, toChatAudioFormat, toCitation, toModeration, toServiceTier, transcriptionUsage } from './convert.js';
+import { audioFormatName, chatUsage, MODERATION_MODEL, responsesUsage, toChatAudioFormat, toCitation, toModeration, toServiceTier, transcriptionUsage } from './convert.js';
 import { type OpenAIDecision, type OpenAIDecisionParams, toDecisionAnswer, toDecisionQuestion } from './decisions.js';
 import type { SystemOneDecisionParams } from './systemone.js';
 import { imageParams, imageUsage, partialImages } from './images.js';
@@ -760,9 +760,13 @@ export class OpenAIProvider<TConfig extends OpenAIConfig = OpenAIConfig> impleme
           if (base64 === 'INVALID') {
             return note(`Audio content sent by ${name} could not be converted to base64.`);
           }
-          const [, mimeType = '', data = ''] = /^data:([^;]+);base64,(.+)$/.exec(base64) ?? [];
-          const format = (part.format ?? mimeType).includes('wav') ? 'wav' : 'mp3';
-          return this.getChatContent({ type: 'input_audio', input_audio: { data, format } }, part, config);
+          const [, mimeType, data = ''] = /^data:([^;,]+)[^,]*;base64,(.+)$/s.exec(base64) ?? [];
+          const format = audioFormatName(part.format, mimeType, part.name?.split('.').pop());
+          if (!format || (this.audioInputFormats && !this.audioInputFormats.has(format))) {
+            return note(`Audio content sent by ${name} was left out: ${format ? `${this.name} doesn't take ${format} audio` : 'its format is not known'}.`);
+          }
+          // The SDK knows OpenAI's own formats only; OpenAI-compatible APIs take more
+          return this.getChatContent({ type: 'input_audio', input_audio: { data, format: format as 'wav' | 'mp3' } }, part, config);
         }
 
         case 'file': {
@@ -781,6 +785,13 @@ export class OpenAIProvider<TConfig extends OpenAIConfig = OpenAIConfig> impleme
       }
     }));
   }
+
+  /**
+   * The audio formats chat messages may carry (`audioFormatName`'s names):
+   * Chat Completions takes WAV and MP3. Audio in another is left out, with a
+   * note in its place. Undefined: any, for an API that leaves it to the model.
+   */
+  protected audioInputFormats: ReadonlySet<string> | undefined = new Set(['wav', 'mp3']);
 
   /**
    * Convert @aeye ToolCall to OpenAI format.

@@ -207,7 +207,8 @@ function parseCard(card: string, offers: Map<string, TextPricing>): ModelInfo | 
   add(chat && input('image'), 'vision');
   add(chat && input('video'), 'videoInput');
   add(chat && reasoning, 'reasoning');
-  add(input('audio') || input('speech'), 'hearing');
+  // Hearing is transcribing: audio embeddings don't
+  add((input('audio') || input('speech')) && !output('embedding'), 'hearing');
   add(output('speech') || output('audio'), 'audio');
   add(output('image'), 'image');
   add(output('embedding'), 'embedding');
