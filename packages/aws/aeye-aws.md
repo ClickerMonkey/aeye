@@ -155,9 +155,9 @@ Strict-schema families supported: `openai`, `anthropic`, `google`. The dialect i
 
 Nothing is read from the model id. `listModels` reports what ListFoundationModels states (modalities, streaming, lifecycle); everything else is `ModelInfo` data, which `@aeye/models` fills from Bedrock's model cards and `overrides/aws.ts`:
 
-- `providerOptions.aws` (`AWSModelOptions`): `reasoning` (`claude-adaptive` | `claude-budget` | `nova` | `effort` | `none`), `thinkingOff` (Claude takes `thinking: disabled`), `forcedToolChoice`, and `embedding` (`titan-text` | `titan-multimodal` | `nova-multimodal` | `cohere`). Without data: `AWS_MODEL_DEFAULTS` (reasoning as `reasoning_effort` only when the model lists `reasoningEfforts`, else none; `thinkingOff` and `forcedToolChoice` true; Titan Text embeddings);
+- `providerOptions.aws` (`AWSModelOptions`): `reasoning` (`claude-adaptive` | `claude-budget` | `nova` | `effort` | `none`), `thinkingOff` (Claude takes `thinking: disabled`), `forcedToolChoice`, `samplingTogether` (takes `temperature` and `topP` in one request; Claude after Sonnet 4 doesn't and is sent the temperature), and `embedding` (`titan-text` | `titan-multimodal` | `nova-multimodal` | `cohere`). Without data: `AWS_MODEL_DEFAULTS` (reasoning as `reasoning_effort` only when the model lists `reasoningEfforts`, else none; `thinkingOff`, `forcedToolChoice` and `samplingTogether` true; Titan Text embeddings);
 - `reasoningEfforts`: efforts are clamped to them (Claude 4.6's list has no `xhigh`);
-- `supportedParameters`: settings a model doesn't list are never sent;
+- `supportedParameters`: settings a model doesn't list are never sent (every chat model in `awsModels` has them: Claude 4.7+/5.x and Kimi K3 take no `temperature`/`topP`, GPT-5.4+ no `stop` either). Without this data, a ValidationException that says the model doesn't support `temperature`, `topP`, stop sequences or the service tier is retried without that setting, and the first three are then left out of the model's later calls (the service tier is tried again each time);
 - `schema` and capabilities: as above.
 
 Override per model with the AI config's `modelOverrides`, e.g. `{ modelId: 'my.custom-claude', overrides: { providerOptions: { aws: { reasoning: 'claude-adaptive' } }, schema: { base: 'anthropic' } } }`.

@@ -38,7 +38,7 @@
     "scrape:google": "tsx scripts/scrapers/google.ts",
     "models:feed": "tsx --tsconfig scripts/tsconfig.json scripts/daily/export.ts",
     "models:guard": "tsx --tsconfig scripts/tsconfig.json scripts/daily/guard.ts",
-    "test": "tsx --tsconfig scripts/tsconfig.json --test scripts/daily/daily.test.ts"
+    "test": "tsx --tsconfig scripts/tsconfig.json --test scripts/daily/daily.test.ts scripts/daily/parameters.test.ts"
   },
   "keywords": [
     "ai",

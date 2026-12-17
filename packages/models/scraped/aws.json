@@ -22,7 +22,15 @@
    "providerName": "AI21 Labs",
    "knowledgeCutoff": "Mar 2024",
    "inRegion": true
-  }
+  },
+  "supportedParameters": [
+   "maxTokens",
+   "temperature",
+   "topP",
+   "stop",
+   "tools",
+   "toolChoice"
+  ]
  },
  {
   "provider": "aws",
@@ -46,7 +54,15 @@
    "providerName": "AI21 Labs",
    "knowledgeCutoff": "Mar 2024",
    "inRegion": true
-  }
+  },
+  "supportedParameters": [
+   "maxTokens",
+   "temperature",
+   "topP",
+   "stop",
+   "tools",
+   "toolChoice"
+  ]
  },
  {
   "provider": "aws",
@@ -108,7 +124,17 @@
     "jp.amazon.nova-2-lite-v1:0",
     "global.amazon.nova-2-lite-v1:0"
    ]
-  }
+  },
+  "supportedParameters": [
+   "maxTokens",
+   "temperature",
+   "topP",
+   "stop",
+   "tools",
+   "toolChoice",
+   "reason",
+   "serviceTier"
+  ]
  },
  {
   "provider": "aws",
@@ -191,7 +217,15 @@
     "eu.amazon.nova-lite-v1:0",
     "apac.amazon.nova-lite-v1:0"
    ]
-  }
+  },
+  "supportedParameters": [
+   "maxTokens",
+   "temperature",
+   "topP",
+   "stop",
+   "tools",
+   "toolChoice"
+  ]
  },
  {
   "provider": "aws",
@@ -221,7 +255,15 @@
     "us.amazon.nova-micro-v1:0",
     "eu.amazon.nova-micro-v1:0"
    ]
-  }
+  },
+  "supportedParameters": [
+   "maxTokens",
+   "temperature",
+   "topP",
+   "stop",
+   "tools",
+   "toolChoice"
+  ]
  },
  {
   "provider": "aws",
@@ -254,7 +296,16 @@
     "eu.amazon.nova-pro-v1:0",
     "apac.amazon.nova-pro-v1:0"
    ]
-  }
+  },
+  "supportedParameters": [
+   "maxTokens",
+   "temperature",
+   "topP",
+   "stop",
+   "tools",
+   "toolChoice",
+   "serviceTier"
+  ]
  },
  {
   "provider": "aws",
@@ -347,7 +398,15 @@
     "us.anthropic.claude-3-haiku-20240307-v1:0",
     "eu.anthropic.claude-3-haiku-20240307-v1:0"
    ]
-  }
+  },
+  "supportedParameters": [
+   "maxTokens",
+   "temperature",
+   "topP",
+   "stop",
+   "tools",
+   "toolChoice"
+  ]
  },
  {
   "provider": "aws",
@@ -381,7 +440,16 @@
     "us.anthropic.claude-fable-5",
     "global.anthropic.claude-fable-5"
    ]
-  }
+  },
+  "supportedParameters": [
+   "maxTokens",
+   "stop",
+   "tools",
+   "toolChoice",
+   "responseFormat",
+   "structuredOutput",
+   "reason"
+  ]
  },
  {
   "provider": "aws",
@@ -415,7 +483,16 @@
     "us.anthropic.claude-fable-5-1",
     "global.anthropic.claude-fable-5-1"
    ]
-  }
+  },
+  "supportedParameters": [
+   "maxTokens",
+   "stop",
+   "tools",
+   "toolChoice",
+   "responseFormat",
+   "structuredOutput",
+   "reason"
+  ]
  },
  {
   "provider": "aws",
@@ -449,7 +526,16 @@
     "us.anthropic.claude-fable-5-2",
     "global.anthropic.claude-fable-5-2"
    ]
-  }
+  },
+  "supportedParameters": [
+   "maxTokens",
+   "stop",
+   "tools",
+   "toolChoice",
+   "responseFormat",
+   "structuredOutput",
+   "reason"
+  ]
  },
  {
   "provider": "aws",
@@ -487,7 +573,19 @@
     "in.anthropic.claude-haiku-4-5-20251001-v1:0",
     "global.anthropic.claude-haiku-4-5-20251001-v1:0"
    ]
-  }
+  },
+  "supportedParameters": [
+   "maxTokens",
+   "temperature",
+   "topP",
+   "stop",
+   "tools",
+   "toolChoice",
+   "responseFormat",
+   "structuredOutput",
+   "reason",
+   "serviceTier"
+  ]
  },
  {
   "provider": "aws",
@@ -525,7 +623,16 @@
     "jp.anthropic.claude-haiku-5-5",
     "global.anthropic.claude-haiku-5-5"
    ]
-  }
+  },
+  "supportedParameters": [
+   "maxTokens",
+   "stop",
+   "tools",
+   "toolChoice",
+   "responseFormat",
+   "structuredOutput",
+   "reason"
+  ]
  },
  {
   "provider": "aws",
@@ -559,7 +666,16 @@
     "us.anthropic.claude-mythos-5-1",
     "global.anthropic.claude-mythos-5-1"
    ]
-  }
+  },
+  "supportedParameters": [
+   "maxTokens",
+   "stop",
+   "tools",
+   "toolChoice",
+   "responseFormat",
+   "structuredOutput",
+   "reason"
+  ]
  },
  {
   "provider": "aws",
@@ -593,7 +709,16 @@
     "us.anthropic.claude-mythos-5-2",
     "global.anthropic.claude-mythos-5-2"
    ]
-  }
+  },
+  "supportedParameters": [
+   "maxTokens",
+   "stop",
+   "tools",
+   "toolChoice",
+   "responseFormat",
+   "structuredOutput",
+   "reason"
+  ]
  },
  {
   "provider": "aws",
@@ -625,7 +750,16 @@
    "inferenceIds": [
     "us.anthropic.claude-opus-4-1-20250805-v1:0"
    ]
-  }
+  },
+  "supportedParameters": [
+   "maxTokens",
+   "temperature",
+   "topP",
+   "stop",
+   "tools",
+   "toolChoice",
+   "reason"
+  ]
  },
  {
   "provider": "aws",
@@ -661,7 +795,18 @@
     "eu.anthropic.claude-opus-4-5-20251101-v1:0",
     "global.anthropic.claude-opus-4-5-20251101-v1:0"
    ]
-  }
+  },
+  "supportedParameters": [
+   "maxTokens",
+   "temperature",
+   "stop",
+   "tools",
+   "toolChoice",
+   "responseFormat",
+   "structuredOutput",
+   "reason",
+   "serviceTier"
+  ]
  },
  {
   "provider": "aws",
@@ -697,7 +842,19 @@
     "au.anthropic.claude-opus-4-6-v1",
     "global.anthropic.claude-opus-4-6-v1"
    ]
-  }
+  },
+  "supportedParameters": [
+   "maxTokens",
+   "temperature",
+   "topP",
+   "stop",
+   "tools",
+   "toolChoice",
+   "responseFormat",
+   "structuredOutput",
+   "reason",
+   "serviceTier"
+  ]
  },
  {
   "provider": "aws",
@@ -734,7 +891,16 @@
     "au.anthropic.claude-opus-4-7",
     "global.anthropic.claude-opus-4-7"
    ]
-  }
+  },
+  "supportedParameters": [
+   "maxTokens",
+   "stop",
+   "tools",
+   "toolChoice",
+   "responseFormat",
+   "structuredOutput",
+   "reason"
+  ]
  },
  {
   "provider": "aws",
@@ -771,7 +937,16 @@
     "au.anthropic.claude-opus-4-8",
     "global.anthropic.claude-opus-4-8"
    ]
-  }
+  },
+  "supportedParameters": [
+   "maxTokens",
+   "stop",
+   "tools",
+   "toolChoice",
+   "responseFormat",
+   "structuredOutput",
+   "reason"
+  ]
  },
  {
   "provider": "aws",
@@ -808,7 +983,16 @@
     "in.anthropic.claude-opus-5",
     "global.anthropic.claude-opus-5"
    ]
-  }
+  },
+  "supportedParameters": [
+   "maxTokens",
+   "stop",
+   "tools",
+   "toolChoice",
+   "responseFormat",
+   "structuredOutput",
+   "reason"
+  ]
  },
  {
   "provider": "aws",
@@ -845,7 +1029,16 @@
     "jp.anthropic.claude-opus-5-5",
     "global.anthropic.claude-opus-5-5"
    ]
-  }
+  },
+  "supportedParameters": [
+   "maxTokens",
+   "stop",
+   "tools",
+   "toolChoice",
+   "responseFormat",
+   "structuredOutput",
+   "reason"
+  ]
  },
  {
   "provider": "aws",
@@ -880,7 +1073,16 @@
     "apac.anthropic.claude-sonnet-4-20250514-v1:0",
     "global.anthropic.claude-sonnet-4-20250514-v1:0"
    ]
-  }
+  },
+  "supportedParameters": [
+   "maxTokens",
+   "temperature",
+   "topP",
+   "stop",
+   "tools",
+   "toolChoice",
+   "reason"
+  ]
  },
  {
   "provider": "aws",
@@ -918,7 +1120,19 @@
     "jp.anthropic.claude-sonnet-4-5-20250929-v1:0",
     "global.anthropic.claude-sonnet-4-5-20250929-v1:0"
    ]
-  }
+  },
+  "supportedParameters": [
+   "maxTokens",
+   "temperature",
+   "topP",
+   "stop",
+   "tools",
+   "toolChoice",
+   "responseFormat",
+   "structuredOutput",
+   "reason",
+   "serviceTier"
+  ]
  },
  {
   "provider": "aws",
@@ -955,7 +1169,19 @@
     "jp.anthropic.claude-sonnet-4-6",
     "global.anthropic.claude-sonnet-4-6"
    ]
-  }
+  },
+  "supportedParameters": [
+   "maxTokens",
+   "temperature",
+   "topP",
+   "stop",
+   "tools",
+   "toolChoice",
+   "responseFormat",
+   "structuredOutput",
+   "reason",
+   "serviceTier"
+  ]
  },
  {
   "provider": "aws",
@@ -992,7 +1218,16 @@
     "in.anthropic.claude-sonnet-5",
     "global.anthropic.claude-sonnet-5"
    ]
-  }
+  },
+  "supportedParameters": [
+   "maxTokens",
+   "stop",
+   "tools",
+   "toolChoice",
+   "responseFormat",
+   "structuredOutput",
+   "reason"
+  ]
  },
  {
   "provider": "aws",
@@ -1030,7 +1265,16 @@
     "jp.anthropic.claude-sonnet-5-5",
     "global.anthropic.claude-sonnet-5-5"
    ]
-  }
+  },
+  "supportedParameters": [
+   "maxTokens",
+   "stop",
+   "tools",
+   "toolChoice",
+   "responseFormat",
+   "structuredOutput",
+   "reason"
+  ]
  },
  {
   "provider": "aws",
@@ -1055,7 +1299,15 @@
    "providerName": "Cohere",
    "knowledgeCutoff": "Mar 2024",
    "inRegion": true
-  }
+  },
+  "supportedParameters": [
+   "maxTokens",
+   "temperature",
+   "topP",
+   "stop",
+   "tools",
+   "toolChoice"
+  ]
  },
  {
   "provider": "aws",
@@ -1080,7 +1332,15 @@
    "providerName": "Cohere",
    "knowledgeCutoff": "Mar 2024",
    "inRegion": true
-  }
+  },
+  "supportedParameters": [
+   "maxTokens",
+   "temperature",
+   "topP",
+   "stop",
+   "tools",
+   "toolChoice"
+  ]
  },
  {
   "provider": "aws",
@@ -1171,7 +1431,16 @@
    "inferenceIds": [
     "us.deepseek.r1-v1:0"
    ]
-  }
+  },
+  "supportedParameters": [
+   "maxTokens",
+   "temperature",
+   "topP",
+   "stop",
+   "tools",
+   "toolChoice",
+   "reason"
+  ]
  },
  {
   "provider": "aws",
@@ -1198,7 +1467,17 @@
    "providerName": "DeepSeek",
    "knowledgeCutoff": "Jan 2025",
    "inRegion": true
-  }
+  },
+  "supportedParameters": [
+   "maxTokens",
+   "temperature",
+   "topP",
+   "stop",
+   "tools",
+   "toolChoice",
+   "responseFormat",
+   "structuredOutput"
+  ]
  },
  {
   "provider": "aws",
@@ -1224,7 +1503,18 @@
    "providerName": "DeepSeek",
    "knowledgeCutoff": "Mar 2025",
    "inRegion": true
-  }
+  },
+  "supportedParameters": [
+   "maxTokens",
+   "temperature",
+   "topP",
+   "stop",
+   "tools",
+   "toolChoice",
+   "responseFormat",
+   "structuredOutput",
+   "serviceTier"
+  ]
  },
  {
   "provider": "aws",
@@ -1251,7 +1541,18 @@
   "metadata": {
    "providerName": "Google",
    "inRegion": true
-  }
+  },
+  "supportedParameters": [
+   "maxTokens",
+   "temperature",
+   "topP",
+   "stop",
+   "tools",
+   "toolChoice",
+   "responseFormat",
+   "structuredOutput",
+   "serviceTier"
+  ]
  },
  {
   "provider": "aws",
@@ -1278,7 +1579,18 @@
   "metadata": {
    "providerName": "Google",
    "inRegion": true
-  }
+  },
+  "supportedParameters": [
+   "maxTokens",
+   "temperature",
+   "topP",
+   "stop",
+   "tools",
+   "toolChoice",
+   "responseFormat",
+   "structuredOutput",
+   "serviceTier"
+  ]
  },
  {
   "provider": "aws",
@@ -1303,7 +1615,16 @@
   "metadata": {
    "providerName": "Google",
    "inRegion": true
-  }
+  },
+  "supportedParameters": [
+   "maxTokens",
+   "temperature",
+   "topP",
+   "stop",
+   "tools",
+   "toolChoice",
+   "serviceTier"
+  ]
  },
  {
   "provider": "aws",
@@ -1326,7 +1647,15 @@
    "inferenceIds": [
     "us.meta.llama3-1-405b-instruct-v1:0"
    ]
-  }
+  },
+  "supportedParameters": [
+   "maxTokens",
+   "temperature",
+   "topP",
+   "stop",
+   "tools",
+   "toolChoice"
+  ]
  },
  {
   "provider": "aws",
@@ -1354,7 +1683,15 @@
    "inferenceIds": [
     "us.meta.llama3-1-70b-instruct-v1:0"
    ]
-  }
+  },
+  "supportedParameters": [
+   "maxTokens",
+   "temperature",
+   "topP",
+   "stop",
+   "tools",
+   "toolChoice"
+  ]
  },
  {
   "provider": "aws",
@@ -1382,7 +1719,15 @@
    "inferenceIds": [
     "us.meta.llama3-1-8b-instruct-v1:0"
    ]
-  }
+  },
+  "supportedParameters": [
+   "maxTokens",
+   "temperature",
+   "topP",
+   "stop",
+   "tools",
+   "toolChoice"
+  ]
  },
  {
   "provider": "aws",
@@ -1411,7 +1756,15 @@
    "inferenceIds": [
     "us.meta.llama3-2-11b-instruct-v1:0"
    ]
-  }
+  },
+  "supportedParameters": [
+   "maxTokens",
+   "temperature",
+   "topP",
+   "stop",
+   "tools",
+   "toolChoice"
+  ]
  },
  {
   "provider": "aws",
@@ -1440,7 +1793,15 @@
     "us.meta.llama3-2-1b-instruct-v1:0",
     "eu.meta.llama3-2-1b-instruct-v1:0"
    ]
-  }
+  },
+  "supportedParameters": [
+   "maxTokens",
+   "temperature",
+   "topP",
+   "stop",
+   "tools",
+   "toolChoice"
+  ]
  },
  {
   "provider": "aws",
@@ -1469,7 +1830,15 @@
     "us.meta.llama3-2-3b-instruct-v1:0",
     "eu.meta.llama3-2-3b-instruct-v1:0"
    ]
-  }
+  },
+  "supportedParameters": [
+   "maxTokens",
+   "temperature",
+   "topP",
+   "stop",
+   "tools",
+   "toolChoice"
+  ]
  },
  {
   "provider": "aws",
@@ -1498,7 +1867,15 @@
    "inferenceIds": [
     "us.meta.llama3-2-90b-instruct-v1:0"
    ]
-  }
+  },
+  "supportedParameters": [
+   "maxTokens",
+   "temperature",
+   "topP",
+   "stop",
+   "tools",
+   "toolChoice"
+  ]
  },
  {
   "provider": "aws",
@@ -1526,7 +1903,15 @@
    "inferenceIds": [
     "us.meta.llama3-3-70b-instruct-v1:0"
    ]
-  }
+  },
+  "supportedParameters": [
+   "maxTokens",
+   "temperature",
+   "topP",
+   "stop",
+   "tools",
+   "toolChoice"
+  ]
  },
  {
   "provider": "aws",
@@ -1551,7 +1936,15 @@
    "providerName": "Meta",
    "knowledgeCutoff": "Dec 2023",
    "inRegion": true
-  }
+  },
+  "supportedParameters": [
+   "maxTokens",
+   "temperature",
+   "topP",
+   "stop",
+   "tools",
+   "toolChoice"
+  ]
  },
  {
   "provider": "aws",
@@ -1576,7 +1969,15 @@
    "providerName": "Meta",
    "knowledgeCutoff": "Dec 2023",
    "inRegion": true
-  }
+  },
+  "supportedParameters": [
+   "maxTokens",
+   "temperature",
+   "topP",
+   "stop",
+   "tools",
+   "toolChoice"
+  ]
  },
  {
   "provider": "aws",
@@ -1605,7 +2006,15 @@
    "inferenceIds": [
     "us.meta.llama4-maverick-17b-instruct-v1:0"
    ]
-  }
+  },
+  "supportedParameters": [
+   "maxTokens",
+   "temperature",
+   "topP",
+   "stop",
+   "tools",
+   "toolChoice"
+  ]
  },
  {
   "provider": "aws",
@@ -1634,7 +2043,15 @@
    "inferenceIds": [
     "us.meta.llama4-scout-17b-instruct-v1:0"
    ]
-  }
+  },
+  "supportedParameters": [
+   "maxTokens",
+   "temperature",
+   "topP",
+   "stop",
+   "tools",
+   "toolChoice"
+  ]
  },
  {
   "provider": "aws",
@@ -1660,7 +2077,18 @@
   "metadata": {
    "providerName": "MiniMax",
    "inRegion": true
-  }
+  },
+  "supportedParameters": [
+   "maxTokens",
+   "temperature",
+   "topP",
+   "stop",
+   "tools",
+   "toolChoice",
+   "responseFormat",
+   "structuredOutput",
+   "serviceTier"
+  ]
  },
  {
   "provider": "aws",
@@ -1686,7 +2114,18 @@
   "metadata": {
    "providerName": "MiniMax",
    "inRegion": true
-  }
+  },
+  "supportedParameters": [
+   "maxTokens",
+   "temperature",
+   "topP",
+   "stop",
+   "tools",
+   "toolChoice",
+   "responseFormat",
+   "structuredOutput",
+   "serviceTier"
+  ]
  },
  {
   "provider": "aws",
@@ -1711,7 +2150,18 @@
   "metadata": {
    "providerName": "MiniMax",
    "inRegion": true
-  }
+  },
+  "supportedParameters": [
+   "maxTokens",
+   "temperature",
+   "topP",
+   "stop",
+   "tools",
+   "toolChoice",
+   "responseFormat",
+   "structuredOutput",
+   "serviceTier"
+  ]
  },
  {
   "provider": "aws",
@@ -1737,7 +2187,18 @@
   "metadata": {
    "providerName": "Mistral AI",
    "inRegion": true
-  }
+  },
+  "supportedParameters": [
+   "maxTokens",
+   "temperature",
+   "topP",
+   "stop",
+   "tools",
+   "toolChoice",
+   "responseFormat",
+   "structuredOutput",
+   "serviceTier"
+  ]
  },
  {
   "provider": "aws",
@@ -1764,7 +2225,19 @@
   "metadata": {
    "providerName": "Mistral AI",
    "inRegion": true
-  }
+  },
+  "supportedParameters": [
+   "maxTokens",
+   "temperature",
+   "topP",
+   "stop",
+   "tools",
+   "toolChoice",
+   "responseFormat",
+   "structuredOutput",
+   "reason",
+   "serviceTier"
+  ]
  },
  {
   "provider": "aws",
@@ -1791,7 +2264,18 @@
   "metadata": {
    "providerName": "Mistral AI",
    "inRegion": true
-  }
+  },
+  "supportedParameters": [
+   "maxTokens",
+   "temperature",
+   "topP",
+   "stop",
+   "tools",
+   "toolChoice",
+   "responseFormat",
+   "structuredOutput",
+   "serviceTier"
+  ]
  },
  {
   "provider": "aws",
@@ -1818,7 +2302,18 @@
   "metadata": {
    "providerName": "Mistral AI",
    "inRegion": true
-  }
+  },
+  "supportedParameters": [
+   "maxTokens",
+   "temperature",
+   "topP",
+   "stop",
+   "tools",
+   "toolChoice",
+   "responseFormat",
+   "structuredOutput",
+   "serviceTier"
+  ]
  },
  {
   "provider": "aws",
@@ -1845,7 +2340,18 @@
   "metadata": {
    "providerName": "Mistral AI",
    "inRegion": true
-  }
+  },
+  "supportedParameters": [
+   "maxTokens",
+   "temperature",
+   "topP",
+   "stop",
+   "tools",
+   "toolChoice",
+   "responseFormat",
+   "structuredOutput",
+   "serviceTier"
+  ]
  },
  {
   "provider": "aws",
@@ -1869,7 +2375,16 @@
   "metadata": {
    "providerName": "Mistral AI",
    "inRegion": true
-  }
+  },
+  "supportedParameters": [
+   "maxTokens",
+   "temperature",
+   "topP",
+   "stop",
+   "tools",
+   "toolChoice",
+   "serviceTier"
+  ]
  },
  {
   "provider": "aws",
@@ -1892,7 +2407,16 @@
   "metadata": {
    "providerName": "Mistral AI",
    "inRegion": true
-  }
+  },
+  "supportedParameters": [
+   "maxTokens",
+   "temperature",
+   "topP",
+   "stop",
+   "tools",
+   "toolChoice",
+   "serviceTier"
+  ]
  },
  {
   "provider": "aws",
@@ -1918,7 +2442,18 @@
   "metadata": {
    "providerName": "Mistral AI",
    "inRegion": true
-  }
+  },
+  "supportedParameters": [
+   "maxTokens",
+   "temperature",
+   "topP",
+   "stop",
+   "tools",
+   "toolChoice",
+   "responseFormat",
+   "structuredOutput",
+   "serviceTier"
+  ]
  },
  {
   "provider": "aws",
@@ -1941,7 +2476,16 @@
   "metadata": {
    "providerName": "Mistral AI",
    "inRegion": true
-  }
+  },
+  "supportedParameters": [
+   "maxTokens",
+   "temperature",
+   "topP",
+   "stop",
+   "tools",
+   "toolChoice",
+   "serviceTier"
+  ]
  },
  {
   "provider": "aws",
@@ -1965,7 +2509,16 @@
   "metadata": {
    "providerName": "Mistral AI",
    "inRegion": true
-  }
+  },
+  "supportedParameters": [
+   "maxTokens",
+   "temperature",
+   "topP",
+   "stop",
+   "tools",
+   "toolChoice",
+   "serviceTier"
+  ]
  },
  {
   "provider": "aws",
@@ -1988,7 +2541,16 @@
     "us.mistral.pixtral-large-2502-v1:0",
     "eu.mistral.pixtral-large-2502-v1:0"
    ]
-  }
+  },
+  "supportedParameters": [
+   "maxTokens",
+   "temperature",
+   "topP",
+   "stop",
+   "tools",
+   "toolChoice",
+   "serviceTier"
+  ]
  },
  {
   "provider": "aws",
@@ -2014,7 +2576,18 @@
   "metadata": {
    "providerName": "Mistral AI",
    "inRegion": true
-  }
+  },
+  "supportedParameters": [
+   "maxTokens",
+   "temperature",
+   "topP",
+   "stop",
+   "tools",
+   "toolChoice",
+   "responseFormat",
+   "structuredOutput",
+   "serviceTier"
+  ]
  },
  {
   "provider": "aws",
@@ -2040,7 +2613,18 @@
   "metadata": {
    "providerName": "Mistral AI",
    "inRegion": true
-  }
+  },
+  "supportedParameters": [
+   "maxTokens",
+   "temperature",
+   "topP",
+   "stop",
+   "tools",
+   "toolChoice",
+   "responseFormat",
+   "structuredOutput",
+   "serviceTier"
+  ]
  },
  {
   "provider": "aws",
@@ -2067,7 +2651,19 @@
   "metadata": {
    "providerName": "Moonshot AI",
    "inRegion": true
-  }
+  },
+  "supportedParameters": [
+   "maxTokens",
+   "temperature",
+   "topP",
+   "stop",
+   "tools",
+   "toolChoice",
+   "responseFormat",
+   "structuredOutput",
+   "reason",
+   "serviceTier"
+  ]
  },
  {
   "provider": "aws",
@@ -2094,7 +2690,18 @@
   "metadata": {
    "providerName": "Moonshot AI",
    "inRegion": true
-  }
+  },
+  "supportedParameters": [
+   "maxTokens",
+   "temperature",
+   "topP",
+   "stop",
+   "tools",
+   "toolChoice",
+   "responseFormat",
+   "structuredOutput",
+   "serviceTier"
+  ]
  },
  {
   "provider": "aws",
@@ -2124,7 +2731,16 @@
     "in.moonshotai.kimi-k3",
     "global.moonshotai.kimi-k3"
    ]
-  }
+  },
+  "supportedParameters": [
+   "maxTokens",
+   "stop",
+   "tools",
+   "toolChoice",
+   "responseFormat",
+   "structuredOutput",
+   "serviceTier"
+  ]
  },
  {
   "provider": "aws",
@@ -2154,7 +2770,18 @@
     "in.moonshotai.kimi-k3.1",
     "global.moonshotai.kimi-k3.1"
    ]
-  }
+  },
+  "supportedParameters": [
+   "maxTokens",
+   "temperature",
+   "topP",
+   "stop",
+   "tools",
+   "toolChoice",
+   "responseFormat",
+   "structuredOutput",
+   "serviceTier"
+  ]
  },
  {
   "provider": "aws",
@@ -2184,7 +2811,18 @@
    "inferenceIds": [
     "us-gov.nvidia.nemotron-nano-12b-v2"
    ]
-  }
+  },
+  "supportedParameters": [
+   "maxTokens",
+   "temperature",
+   "topP",
+   "stop",
+   "tools",
+   "toolChoice",
+   "responseFormat",
+   "structuredOutput",
+   "serviceTier"
+  ]
  },
  {
   "provider": "aws",
@@ -2219,7 +2857,19 @@
    "inferenceIds": [
     "us-gov.nvidia.nemotron-nano-3-30b"
    ]
-  }
+  },
+  "supportedParameters": [
+   "maxTokens",
+   "temperature",
+   "topP",
+   "stop",
+   "tools",
+   "toolChoice",
+   "responseFormat",
+   "structuredOutput",
+   "reason",
+   "serviceTier"
+  ]
  },
  {
   "provider": "aws",
@@ -2248,7 +2898,18 @@
    "inferenceIds": [
     "us-gov.nvidia.nemotron-nano-9b-v2"
    ]
-  }
+  },
+  "supportedParameters": [
+   "maxTokens",
+   "temperature",
+   "topP",
+   "stop",
+   "tools",
+   "toolChoice",
+   "responseFormat",
+   "structuredOutput",
+   "serviceTier"
+  ]
  },
  {
   "provider": "aws",
@@ -2283,7 +2944,19 @@
    "inferenceIds": [
     "us-gov.nvidia.nemotron-super-3-120b"
    ]
-  }
+  },
+  "supportedParameters": [
+   "maxTokens",
+   "temperature",
+   "topP",
+   "stop",
+   "tools",
+   "toolChoice",
+   "responseFormat",
+   "structuredOutput",
+   "reason",
+   "serviceTier"
+  ]
  },
  {
   "provider": "aws",
@@ -2315,7 +2988,15 @@
     "us-gov.openai.gpt-5.4",
     "global.openai.gpt-5.4"
    ]
-  }
+  },
+  "supportedParameters": [
+   "maxTokens",
+   "stop",
+   "tools",
+   "toolChoice",
+   "responseFormat",
+   "structuredOutput"
+  ]
  },
  {
   "provider": "aws",
@@ -2346,7 +3027,15 @@
     "us.openai.gpt-5.5",
     "global.openai.gpt-5.5"
    ]
-  }
+  },
+  "supportedParameters": [
+   "maxTokens",
+   "stop",
+   "tools",
+   "toolChoice",
+   "responseFormat",
+   "structuredOutput"
+  ]
  },
  {
   "provider": "aws",
@@ -2378,7 +3067,15 @@
     "us-gov.openai.gpt-5.6-cyber",
     "global.openai.gpt-5.6-cyber"
    ]
-  }
+  },
+  "supportedParameters": [
+   "maxTokens",
+   "stop",
+   "tools",
+   "toolChoice",
+   "responseFormat",
+   "structuredOutput"
+  ]
  },
  {
   "provider": "aws",
@@ -2412,7 +3109,14 @@
     "us-gov.openai.gpt-5.6-luna",
     "global.openai.gpt-5.6-luna"
    ]
-  }
+  },
+  "supportedParameters": [
+   "maxTokens",
+   "tools",
+   "toolChoice",
+   "responseFormat",
+   "structuredOutput"
+  ]
  },
  {
   "provider": "aws",
@@ -2444,7 +3148,14 @@
     "us.openai.gpt-5.6-sol",
     "global.openai.gpt-5.6-sol"
    ]
-  }
+  },
+  "supportedParameters": [
+   "maxTokens",
+   "tools",
+   "toolChoice",
+   "responseFormat",
+   "structuredOutput"
+  ]
  },
  {
   "provider": "aws",
@@ -2478,7 +3189,15 @@
     "us-gov.openai.gpt-5.6-terra",
     "global.openai.gpt-5.6-terra"
    ]
-  }
+  },
+  "supportedParameters": [
+   "maxTokens",
+   "stop",
+   "tools",
+   "toolChoice",
+   "responseFormat",
+   "structuredOutput"
+  ]
  },
  {
   "provider": "aws",
@@ -2511,7 +3230,14 @@
     "us.openai.gpt-6-astra",
     "global.openai.gpt-6-astra"
    ]
-  }
+  },
+  "supportedParameters": [
+   "maxTokens",
+   "tools",
+   "toolChoice",
+   "responseFormat",
+   "structuredOutput"
+  ]
  },
  {
   "provider": "aws",
@@ -2544,7 +3270,17 @@
     "us.openai.gpt-6-cyber",
     "global.openai.gpt-6-cyber"
    ]
-  }
+  },
+  "supportedParameters": [
+   "maxTokens",
+   "temperature",
+   "topP",
+   "stop",
+   "tools",
+   "toolChoice",
+   "responseFormat",
+   "structuredOutput"
+  ]
  },
  {
   "provider": "aws",
@@ -2577,7 +3313,14 @@
     "us.openai.gpt-6-luna",
     "global.openai.gpt-6-luna"
    ]
-  }
+  },
+  "supportedParameters": [
+   "maxTokens",
+   "tools",
+   "toolChoice",
+   "responseFormat",
+   "structuredOutput"
+  ]
  },
  {
   "provider": "aws",
@@ -2610,7 +3353,14 @@
     "us.openai.gpt-6-sol",
     "global.openai.gpt-6-sol"
    ]
-  }
+  },
+  "supportedParameters": [
+   "maxTokens",
+   "tools",
+   "toolChoice",
+   "responseFormat",
+   "structuredOutput"
+  ]
  },
  {
   "provider": "aws",
@@ -2642,7 +3392,14 @@
     "us.openai.gpt-6.1-sol",
     "global.openai.gpt-6.1-sol"
    ]
-  }
+  },
+  "supportedParameters": [
+   "maxTokens",
+   "tools",
+   "toolChoice",
+   "responseFormat",
+   "structuredOutput"
+  ]
  },
  {
   "provider": "aws",
@@ -2674,7 +3431,15 @@
     "us.openai.gpt-6.1-terra",
     "global.openai.gpt-6.1-terra"
    ]
-  }
+  },
+  "supportedParameters": [
+   "maxTokens",
+   "stop",
+   "tools",
+   "toolChoice",
+   "responseFormat",
+   "structuredOutput"
+  ]
  },
  {
   "provider": "aws",
@@ -2706,7 +3471,14 @@
     "us.openai.gpt-6.2-astra",
     "global.openai.gpt-6.2-astra"
    ]
-  }
+  },
+  "supportedParameters": [
+   "maxTokens",
+   "tools",
+   "toolChoice",
+   "responseFormat",
+   "structuredOutput"
+  ]
  },
  {
   "provider": "aws",
@@ -2738,7 +3510,14 @@
     "us.openai.gpt-6.2-sol",
     "global.openai.gpt-6.2-sol"
    ]
-  }
+  },
+  "supportedParameters": [
+   "maxTokens",
+   "tools",
+   "toolChoice",
+   "responseFormat",
+   "structuredOutput"
+  ]
  },
  {
   "provider": "aws",
@@ -2769,7 +3548,14 @@
     "us.openai.gpt-daybreak-blue-5.6-sol",
     "global.openai.gpt-daybreak-blue-5.6-sol"
    ]
-  }
+  },
+  "supportedParameters": [
+   "maxTokens",
+   "tools",
+   "toolChoice",
+   "responseFormat",
+   "structuredOutput"
+  ]
  },
  {
   "provider": "aws",
@@ -2802,7 +3588,14 @@
     "us.openai.gpt-daybreak-blue-6-luna",
     "global.openai.gpt-daybreak-blue-6-luna"
    ]
-  }
+  },
+  "supportedParameters": [
+   "maxTokens",
+   "tools",
+   "toolChoice",
+   "responseFormat",
+   "structuredOutput"
+  ]
  },
  {
   "provider": "aws",
@@ -2835,7 +3628,14 @@
     "us.openai.gpt-daybreak-blue-6-sol",
     "global.openai.gpt-daybreak-blue-6-sol"
    ]
-  }
+  },
+  "supportedParameters": [
+   "maxTokens",
+   "tools",
+   "toolChoice",
+   "responseFormat",
+   "structuredOutput"
+  ]
  },
  {
   "provider": "aws",
@@ -2867,7 +3667,17 @@
    "inferenceIds": [
     "us-gov.openai.gpt-oss-120b-1:0"
    ]
-  }
+  },
+  "supportedParameters": [
+   "maxTokens",
+   "temperature",
+   "topP",
+   "stop",
+   "tools",
+   "toolChoice",
+   "reason",
+   "serviceTier"
+  ]
  },
  {
   "provider": "aws",
@@ -2901,7 +3711,19 @@
    "inferenceIds": [
     "us-gov.openai.gpt-oss-20b-1:0"
    ]
-  }
+  },
+  "supportedParameters": [
+   "maxTokens",
+   "temperature",
+   "topP",
+   "stop",
+   "tools",
+   "toolChoice",
+   "responseFormat",
+   "structuredOutput",
+   "reason",
+   "serviceTier"
+  ]
  },
  {
   "provider": "aws",
@@ -2932,7 +3754,19 @@
   "metadata": {
    "providerName": "OpenAI",
    "inRegion": true
-  }
+  },
+  "supportedParameters": [
+   "maxTokens",
+   "temperature",
+   "topP",
+   "stop",
+   "tools",
+   "toolChoice",
+   "responseFormat",
+   "structuredOutput",
+   "reason",
+   "serviceTier"
+  ]
  },
  {
   "provider": "aws",
@@ -2963,7 +3797,19 @@
   "metadata": {
    "providerName": "OpenAI",
    "inRegion": true
-  }
+  },
+  "supportedParameters": [
+   "maxTokens",
+   "temperature",
+   "topP",
+   "stop",
+   "tools",
+   "toolChoice",
+   "responseFormat",
+   "structuredOutput",
+   "reason",
+   "serviceTier"
+  ]
  },
  {
   "provider": "aws",
@@ -2989,7 +3835,19 @@
   "metadata": {
    "providerName": "Qwen",
    "inRegion": true
-  }
+  },
+  "supportedParameters": [
+   "maxTokens",
+   "temperature",
+   "topP",
+   "stop",
+   "tools",
+   "toolChoice",
+   "responseFormat",
+   "structuredOutput",
+   "reason",
+   "serviceTier"
+  ]
  },
  {
   "provider": "aws",
@@ -3015,7 +3873,19 @@
   "metadata": {
    "providerName": "Qwen",
    "inRegion": true
-  }
+  },
+  "supportedParameters": [
+   "maxTokens",
+   "temperature",
+   "topP",
+   "stop",
+   "tools",
+   "toolChoice",
+   "responseFormat",
+   "structuredOutput",
+   "reason",
+   "serviceTier"
+  ]
  },
  {
   "provider": "aws",
@@ -3041,7 +3911,18 @@
   "metadata": {
    "providerName": "Qwen",
    "inRegion": true
-  }
+  },
+  "supportedParameters": [
+   "maxTokens",
+   "temperature",
+   "topP",
+   "stop",
+   "tools",
+   "toolChoice",
+   "responseFormat",
+   "structuredOutput",
+   "serviceTier"
+  ]
  },
  {
   "provider": "aws",
@@ -3067,7 +3948,18 @@
   "metadata": {
    "providerName": "Qwen",
    "inRegion": true
-  }
+  },
+  "supportedParameters": [
+   "maxTokens",
+   "temperature",
+   "topP",
+   "stop",
+   "tools",
+   "toolChoice",
+   "responseFormat",
+   "structuredOutput",
+   "serviceTier"
+  ]
  },
  {
   "provider": "aws",
@@ -3092,7 +3984,17 @@
   "metadata": {
    "providerName": "Qwen",
    "inRegion": true
-  }
+  },
+  "supportedParameters": [
+   "maxTokens",
+   "temperature",
+   "topP",
+   "stop",
+   "tools",
+   "toolChoice",
+   "responseFormat",
+   "structuredOutput"
+  ]
  },
  {
   "provider": "aws",
@@ -3118,7 +4020,19 @@
   "metadata": {
    "providerName": "Qwen",
    "inRegion": true
-  }
+  },
+  "supportedParameters": [
+   "maxTokens",
+   "temperature",
+   "topP",
+   "stop",
+   "tools",
+   "toolChoice",
+   "responseFormat",
+   "structuredOutput",
+   "reason",
+   "serviceTier"
+  ]
  },
  {
   "provider": "aws",
@@ -3142,7 +4056,16 @@
   "metadata": {
    "providerName": "Qwen",
    "inRegion": true
-  }
+  },
+  "supportedParameters": [
+   "maxTokens",
+   "temperature",
+   "topP",
+   "stop",
+   "tools",
+   "toolChoice",
+   "serviceTier"
+  ]
  },
  {
   "provider": "aws",
@@ -3505,7 +4428,18 @@
   "metadata": {
    "providerName": "Writer",
    "inRegion": true
-  }
+  },
+  "supportedParameters": [
+   "maxTokens",
+   "temperature",
+   "topP",
+   "stop",
+   "tools",
+   "toolChoice",
+   "responseFormat",
+   "structuredOutput",
+   "serviceTier"
+  ]
  },
  {
   "provider": "aws",
@@ -3532,7 +4466,15 @@
    "inferenceIds": [
     "us.writer.palmyra-x4-v1:0"
    ]
-  }
+  },
+  "supportedParameters": [
+   "maxTokens",
+   "temperature",
+   "topP",
+   "stop",
+   "tools",
+   "toolChoice"
+  ]
  },
  {
   "provider": "aws",
@@ -3559,7 +4501,15 @@
    "inferenceIds": [
     "us.writer.palmyra-x5-v1:0"
    ]
-  }
+  },
+  "supportedParameters": [
+   "maxTokens",
+   "temperature",
+   "topP",
+   "stop",
+   "tools",
+   "toolChoice"
+  ]
  },
  {
   "provider": "aws",
@@ -3587,7 +4537,17 @@
     "us.xai.grok-4.6",
     "global.xai.grok-4.6"
    ]
-  }
+  },
+  "supportedParameters": [
+   "maxTokens",
+   "temperature",
+   "topP",
+   "stop",
+   "tools",
+   "toolChoice",
+   "reason",
+   "serviceTier"
+  ]
  },
  {
   "provider": "aws",
@@ -3618,7 +4578,18 @@
     "us.xai.grok-4.7",
     "global.xai.grok-4.7"
    ]
-  }
+  },
+  "supportedParameters": [
+   "maxTokens",
+   "temperature",
+   "topP",
+   "stop",
+   "tools",
+   "toolChoice",
+   "responseFormat",
+   "structuredOutput",
+   "reason"
+  ]
  },
  {
   "provider": "aws",
@@ -3644,7 +4615,18 @@
   "metadata": {
    "providerName": "Z.AI",
    "inRegion": true
-  }
+  },
+  "supportedParameters": [
+   "maxTokens",
+   "temperature",
+   "topP",
+   "stop",
+   "tools",
+   "toolChoice",
+   "responseFormat",
+   "structuredOutput",
+   "serviceTier"
+  ]
  },
  {
   "provider": "aws",
@@ -3670,7 +4652,18 @@
   "metadata": {
    "providerName": "Z.AI",
    "inRegion": true
-  }
+  },
+  "supportedParameters": [
+   "maxTokens",
+   "temperature",
+   "topP",
+   "stop",
+   "tools",
+   "toolChoice",
+   "responseFormat",
+   "structuredOutput",
+   "serviceTier"
+  ]
  },
  {
   "provider": "aws",
@@ -3696,7 +4689,18 @@
   "metadata": {
    "providerName": "Z.AI",
    "inRegion": true
-  }
+  },
+  "supportedParameters": [
+   "maxTokens",
+   "temperature",
+   "topP",
+   "stop",
+   "tools",
+   "toolChoice",
+   "responseFormat",
+   "structuredOutput",
+   "serviceTier"
+  ]
  },
  {
   "provider": "aws",
@@ -3728,7 +4732,19 @@
     "us.zai.glm-5.3",
     "global.zai.glm-5.3"
    ]
-  }
+  },
+  "supportedParameters": [
+   "maxTokens",
+   "temperature",
+   "topP",
+   "stop",
+   "tools",
+   "toolChoice",
+   "responseFormat",
+   "structuredOutput",
+   "reason",
+   "serviceTier"
+  ]
  },
  {
   "provider": "aws",
@@ -3765,6 +4781,18 @@
     "us.zai.glm-5.4",
     "global.zai.glm-5.4"
    ]
-  }
+  },
+  "supportedParameters": [
+   "maxTokens",
+   "temperature",
+   "topP",
+   "stop",
+   "tools",
+   "toolChoice",
+   "responseFormat",
+   "structuredOutput",
+   "reason",
+   "serviceTier"
+  ]
  }
 ]

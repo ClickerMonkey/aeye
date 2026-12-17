@@ -433,6 +433,81 @@ export function toBedrockServiceTier(tier: ServiceTier | undefined): BedrockServ
   return type && { type };
 }
 
+/**
+ * The optional Converse settings a model may refuse, which a request can do
+ * without.
+ */
+export type ConverseSetting = 'temperature' | 'topP' | 'stopSequences' | 'serviceTier';
+
+/**
+ * How Bedrock and the models behind it name each setting in an error. `stop`
+ * is a word, so it counts only in quotes.
+ */
+const SETTING_NAMES: ReadonlyArray<readonly [ConverseSetting, RegExp]> = [
+  ['temperature', /\btemperature\b/i],
+  ['topP', /\btop_?p\b/i],
+  ['stopSequences', /\bstop_?sequences?\b|['"`]stop['"`]/i],
+  ['serviceTier', /\bservice[_ ]?tier\b/i],
+];
+
+/**
+ * How a setting is refused whatever its value. A value out of range isn't
+ * this ("Member must have value less than or equal to 1"): that's the
+ * caller's mistake, and is reported.
+ */
+const SETTING_REFUSED = /\b(deprecated|unsupported|not (currently )?(supported|permitted|allowed|available)|no longer supported|(does not|doesn['’]t|do not|don['’]t) (support|accept|allow)|may only be set to|or unset)\b/i;
+
+/**
+ * How two settings are refused together.
+ */
+const SETTINGS_TOGETHER = /\b(cannot|can['’]t|can not|may not|must not)\b.{0,20}\b(both|together)\b|\bonly one\b/i;
+
+/**
+ * A refusal that depends on the rest of the request (thinking, a tool), so
+ * it says nothing about the model's other requests.
+ */
+const REFUSED_HERE = /\b(when|while|if|unless|thinking|reasoning)\b/i;
+
+/**
+ * What a model refused of a request.
+ */
+export interface SettingsRefusal {
+  /** The settings to leave out, all of them sent. */
+  settings: ConverseSetting[];
+  /** Whether the model refuses them in any request. */
+  always: boolean;
+}
+
+/**
+ * The optional settings a Converse error says the model doesn't take, among
+ * those sent, or undefined when the error is about something else. Of
+ * `temperature` and `topP` refused together, the temperature stays.
+ *
+ * @param error - What the call threw.
+ * @param sent - The settings the request had.
+ */
+export function refusedSettings(error: unknown, sent: ReadonlySet<ConverseSetting>): SettingsRefusal | undefined {
+  if (!(error instanceof Error) || error.name !== 'ValidationException') {
+    return undefined;
+  }
+  const settings = new Set<ConverseSetting>();
+  let always = true;
+  // A sentence at a time (and not at the dot of a "1.0"), so a setting is only tied to what is said of it
+  for (const sentence of error.message.split(/(?<=[.;])\s+|\n/)) {
+    const named = SETTING_NAMES.filter(([setting, name]) => sent.has(setting) && name.test(sentence)).map(([setting]) => setting);
+    const together = named.includes('temperature') && named.includes('topP') && SETTINGS_TOGETHER.test(sentence);
+    if (!together && !SETTING_REFUSED.test(sentence)) {
+      continue;
+    }
+    for (const setting of together ? ['topP'] as const : named) {
+      settings.add(setting);
+      // Refused beside the temperature isn't refused alone, and a model may take one service tier and not another
+      always &&= !together && setting !== 'serviceTier' && !REFUSED_HERE.test(sentence);
+    }
+  }
+  return settings.size ? { settings: [...settings], always } : undefined;
+}
+
 // ============================================================================
 // Response
 // ============================================================================

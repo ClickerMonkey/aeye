@@ -44,6 +44,8 @@ export interface AWSModelOptions {
   thinkingOff?: boolean;
   /** Takes a forced tool choice (`any` / `tool`); without it the forced tools are offered alone instead. */
   forcedToolChoice?: boolean;
+  /** Takes `temperature` and `topP` in one request; Claude after Sonnet 4 takes one or the other, and is sent the temperature. */
+  samplingTogether?: boolean;
   /** How embeddings are called, for an embedding model. */
   embedding?: AWSEmbeddingFamily;
 }
@@ -56,12 +58,13 @@ declare module '@aeye/ai' {
 
 /**
  * The options of a model the provider has no data for: reasoning only as
- * an effort, and only when the model lists efforts; `thinking: disabled`
- * and forced tool choice taken; Titan Text embeddings.
+ * an effort, and only when the model lists efforts; `thinking: disabled`,
+ * forced tool choice and both sampling settings taken; Titan Text embeddings.
  */
 export const AWS_MODEL_DEFAULTS: Readonly<Required<Omit<AWSModelOptions, 'reasoning'>>> & Pick<AWSModelOptions, 'reasoning'> = Object.freeze({
   thinkingOff: true,
   forcedToolChoice: true,
+  samplingTogether: true,
   embedding: 'titan-text' as const,
 });
 

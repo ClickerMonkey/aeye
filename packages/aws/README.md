@@ -451,6 +451,11 @@ const response = await ai.chat.get({
 });
 ```
 
+Bedrock refuses a request that sets something its model doesn't take (Claude 5.x and `temperature`,
+GPT-5.4 and later and `stop`). Such settings are left out: by the model's `supportedParameters` in
+`@aeye/models`, and for a model called without that data, by asking again without `temperature`, `topP`,
+stop sequences or the service tier when Bedrock's error says the model doesn't support it.
+
 ### Multi-Region Setup
 
 ```typescript

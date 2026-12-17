@@ -167,7 +167,11 @@ matching ids:
   `EmbeddingRequest.task`.
 
 General request parameters stay in `supportedParameters`; the AI layer and the providers leave out
-whatever a model doesn't list.
+whatever a model doesn't list. Every chat model of `awsModels`, `openaiModels`, `anthropicModels` and
+`googleModels` has them (tested: `scripts/daily/parameters.test.ts`). Bedrock publishes no such list, so
+the scraper works it out (`scripts/scrapers/converse-params.ts`) from the model card, OpenRouter's Amazon
+Bedrock endpoints for the same model, and its other hosts; rules in `overrides/aws.ts` hold new Claude,
+GPT and Kimi K3 models to what their family refuses.
 
 This replaced the hand-maintained `strictSupport` table: its patterns are now rules in
 `overrides/openai.ts`, `overrides/openrouter.ts` and `overrides/aws.ts`, and every model's

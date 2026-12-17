@@ -17,16 +17,19 @@
 
 import type { ModelPatch, ProviderOverrides } from './types.js';
 
+/** Claude that still takes `temperature` and `topP` (4.6 and earlier): one at a time, as the Claude rule says. */
+const sampling: ModelPatch = { supportedParameters: { add: ['temperature', 'topP'] } };
+
 /** Claude that always thinks: `disabled` is a 400; most also reject a forced tool choice. */
 const alwaysThinks = (forcedToolChoice: boolean): ModelPatch => ({
   providerOptions: { aws: { reasoning: 'claude-adaptive', thinkingOff: false, forcedToolChoice } },
 });
 
 /** Claude before 4.6: a thinking token budget, no adaptive thinking. */
-const budget: ModelPatch = { providerOptions: { aws: { reasoning: 'claude-budget' } } };
+const budget: ModelPatch = { ...sampling, providerOptions: { aws: { reasoning: 'claude-budget' } } };
 
 /** Claude before 4.5: no strict tools or structured output. */
-const notStrict: ModelPatch = { capabilities: { remove: ['toolsStrict'] } };
+const notStrict: ModelPatch = { capabilities: { remove: ['toolsStrict'] }, supportedParameters: { add: ['temperature', 'topP'], remove: ['toolsStrict'] } };
 
 export const overrides: ProviderOverrides = {
   provider: 'aws',
@@ -46,18 +49,31 @@ export const overrides: ProviderOverrides = {
     },
     {
       match: '^anthropic\\.claude-',
-      why: 'Claude on Bedrock: the Anthropic strict dialect through Converse, strict tools (4.5 and later), adaptive thinking (4.6 and later); older models are corrected by id below',
+      why: 'Claude on Bedrock: the Anthropic strict dialect through Converse, strict tools (4.5 and later), adaptive thinking (4.6 and later), and no sampling settings (4.7 and later refuse the request: aeye #201); older models are corrected by id below',
       over: true,
       set: {
         schema: { base: 'anthropic' },
         capabilities: { add: ['toolsStrict'] },
-        providerOptions: { aws: { reasoning: 'claude-adaptive' } },
+        supportedParameters: { add: ['maxTokens', 'stop', 'tools', 'toolChoice', 'toolsStrict'], remove: ['temperature', 'topP'] },
+        providerOptions: { aws: { reasoning: 'claude-adaptive', samplingTogether: false } },
       },
+    },
+    {
+      match: '^openai\\.gpt-(?!oss)',
+      why: 'GPT-5.4 and later refuse temperature, top_p and stop on Bedrock (OpenRouter\'s Amazon Bedrock endpoints, 2026-12-17); new ones arrive before any source lists their parameters',
+      over: true,
+      set: { supportedParameters: { add: ['maxTokens', 'tools', 'toolChoice'], remove: ['temperature', 'topP', 'stop'] } },
+    },
+    {
+      match: '^moonshot(ai)?\\.kimi-k3',
+      why: 'Kimi K3 refuses temperature and top_p on Bedrock (OpenRouter\'s Amazon Bedrock endpoints, 2026-12-17); Bedrock names its variants differently, so they aren\'t always matched there',
+      over: true,
+      set: { supportedParameters: { add: ['maxTokens', 'stop', 'tools', 'toolChoice'], remove: ['temperature', 'topP'] } },
     },
     {
       match: '^openai\\.',
       why: 'OpenAI models on Bedrock take an OpenAI-style reasoning_effort; their cards list no efforts',
-      set: { providerOptions: { aws: { reasoning: 'effort' } } },
+      set: { providerOptions: { aws: { reasoning: 'effort' } }, supportedParameters: { add: ['reason'] } },
     },
     {
       match: '^(amazon\\.nova-.*embeddings|twelvelabs\\.marengo)',
@@ -96,17 +112,17 @@ export const overrides: ProviderOverrides = {
     'anthropic.claude-fable-5-2': alwaysThinks(false),
     'anthropic.claude-mythos-5-2': alwaysThinks(false),
     // Claude 4.6 takes every effort but xhigh (added with Opus 4.7)
-    'anthropic.claude-opus-4-6-v1': { reasoningEfforts: ['low', 'medium', 'high', 'max'] },
-    'anthropic.claude-sonnet-4-6': { reasoningEfforts: ['low', 'medium', 'high', 'max'] },
+    'anthropic.claude-opus-4-6-v1': { ...sampling, reasoningEfforts: ['low', 'medium', 'high', 'max'] },
+    'anthropic.claude-sonnet-4-6': { ...sampling, reasoningEfforts: ['low', 'medium', 'high', 'max'] },
     // Claude 4.5: budgets, strict
     'anthropic.claude-opus-4-5-20251101-v1:0': budget,
     'anthropic.claude-sonnet-4-5-20250929-v1:0': budget,
     'anthropic.claude-haiku-4-5-20251001-v1:0': budget,
     // Claude 4 and 4.1: budgets, not strict
     'anthropic.claude-opus-4-1-20250805-v1:0': { ...budget, ...notStrict },
-    'anthropic.claude-sonnet-4-20250514-v1:0': { ...budget, ...notStrict },
+    'anthropic.claude-sonnet-4-20250514-v1:0': { ...budget, ...notStrict, providerOptions: { aws: { reasoning: 'claude-budget', samplingTogether: true } } },
     // Claude 3 Haiku: no thinking, not strict
-    'anthropic.claude-3-haiku-20240307-v1:0': { ...notStrict, providerOptions: { aws: { reasoning: 'none' } } },
+    'anthropic.claude-3-haiku-20240307-v1:0': { ...notStrict, providerOptions: { aws: { reasoning: 'none', samplingTogether: true } } },
     // Nova 2 Lite reasons through reasoningConfig
     'amazon.nova-2-lite-v1:0': { providerOptions: { aws: { reasoning: 'nova' } } },
     // How each embedding model is called

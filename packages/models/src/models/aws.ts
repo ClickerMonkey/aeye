@@ -17,6 +17,7 @@ export const awsModels: ModelInfo[] = [{
   maxOutputTokens: 4000,
   tier: 'legacy',
   capabilities: new Set(['chat', 'tools', 'streaming', 'zdr']),
+  supportedParameters: new Set(['maxTokens', 'temperature', 'topP', 'stop', 'tools', 'toolChoice']),
   pricing: {
     text: {
       output: 8,
@@ -41,6 +42,7 @@ export const awsModels: ModelInfo[] = [{
   maxOutputTokens: 4000,
   tier: 'legacy',
   capabilities: new Set(['chat', 'tools', 'zdr']),
+  supportedParameters: new Set(['maxTokens', 'temperature', 'topP', 'stop', 'tools', 'toolChoice']),
   pricing: {
     text: {
       input: 0.2,
@@ -92,6 +94,7 @@ export const awsModels: ModelInfo[] = [{
   maxOutputTokens: 64000,
   tier: 'efficient',
   capabilities: new Set(['chat', 'tools', 'streaming', 'vision', 'videoInput', 'reasoning', 'zdr']),
+  supportedParameters: new Set(['maxTokens', 'temperature', 'topP', 'stop', 'tools', 'toolChoice', 'reason', 'serviceTier']),
   pricing: {
     text: {
       input: 0.3,
@@ -194,6 +197,7 @@ export const awsModels: ModelInfo[] = [{
   maxOutputTokens: 10000,
   tier: 'efficient',
   capabilities: new Set(['chat', 'tools', 'streaming', 'vision', 'videoInput', 'zdr']),
+  supportedParameters: new Set(['maxTokens', 'temperature', 'topP', 'stop', 'tools', 'toolChoice']),
   pricing: {
     text: {
       cacheWrite: 0,
@@ -225,6 +229,7 @@ export const awsModels: ModelInfo[] = [{
   maxOutputTokens: 10000,
   tier: 'efficient',
   capabilities: new Set(['chat', 'tools', 'streaming', 'zdr']),
+  supportedParameters: new Set(['maxTokens', 'temperature', 'topP', 'stop', 'tools', 'toolChoice']),
   pricing: {
     text: {
       cacheWrite: 0,
@@ -254,6 +259,7 @@ export const awsModels: ModelInfo[] = [{
   maxOutputTokens: 10000,
   tier: 'efficient',
   capabilities: new Set(['chat', 'tools', 'streaming', 'vision', 'videoInput', 'zdr']),
+  supportedParameters: new Set(['maxTokens', 'temperature', 'topP', 'stop', 'tools', 'toolChoice', 'serviceTier']),
   pricing: {
     text: {
       output: 3.2,
@@ -372,6 +378,7 @@ export const awsModels: ModelInfo[] = [{
   maxOutputTokens: 4000,
   tier: 'efficient',
   capabilities: new Set(['chat', 'tools', 'vision', 'zdr']),
+  supportedParameters: new Set(['maxTokens', 'stop', 'tools', 'toolChoice', 'temperature', 'topP']),
   pricing: {
     text: {
       input: 0.25,
@@ -384,7 +391,8 @@ export const awsModels: ModelInfo[] = [{
   },
   providerOptions: {
     aws: {
-      reasoning: "none"
+      reasoning: "none",
+      samplingTogether: true
     }
   },
   privacy: {
@@ -408,6 +416,7 @@ export const awsModels: ModelInfo[] = [{
   maxOutputTokens: 128000,
   tier: 'efficient',
   capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision', 'reasoning', 'toolsStrict']),
+  supportedParameters: new Set(['maxTokens', 'stop', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason', 'toolsStrict']),
   pricing: {
     text: {
       cacheWrite: 12.5,
@@ -422,6 +431,7 @@ export const awsModels: ModelInfo[] = [{
   providerOptions: {
     aws: {
       reasoning: "claude-adaptive",
+      samplingTogether: false,
       thinkingOff: false,
       forcedToolChoice: true
     }
@@ -448,6 +458,7 @@ export const awsModels: ModelInfo[] = [{
   maxOutputTokens: 128000,
   tier: 'efficient',
   capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision', 'reasoning', 'toolsStrict']),
+  supportedParameters: new Set(['maxTokens', 'stop', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason', 'toolsStrict']),
   pricing: {
     text: {
       output: 50,
@@ -462,6 +473,7 @@ export const awsModels: ModelInfo[] = [{
   providerOptions: {
     aws: {
       reasoning: "claude-adaptive",
+      samplingTogether: false,
       thinkingOff: false,
       forcedToolChoice: false
     }
@@ -488,6 +500,7 @@ export const awsModels: ModelInfo[] = [{
   maxOutputTokens: 128000,
   tier: 'efficient',
   capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision', 'reasoning', 'toolsStrict']),
+  supportedParameters: new Set(['maxTokens', 'stop', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason', 'toolsStrict']),
   pricing: {
     text: {
       cacheWrite: 10,
@@ -502,6 +515,7 @@ export const awsModels: ModelInfo[] = [{
   providerOptions: {
     aws: {
       reasoning: "claude-adaptive",
+      samplingTogether: false,
       thinkingOff: false,
       forcedToolChoice: false
     }
@@ -528,6 +542,7 @@ export const awsModels: ModelInfo[] = [{
   maxOutputTokens: 64000,
   tier: 'efficient',
   capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision', 'reasoning', 'zdr', 'toolsStrict']),
+  supportedParameters: new Set(['maxTokens', 'stop', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason', 'serviceTier', 'toolsStrict', 'temperature', 'topP']),
   pricing: {
     text: {
       input: 1,
@@ -541,7 +556,8 @@ export const awsModels: ModelInfo[] = [{
   },
   providerOptions: {
     aws: {
-      reasoning: "claude-budget"
+      reasoning: "claude-budget",
+      samplingTogether: false
     }
   },
   privacy: {
@@ -569,6 +585,7 @@ export const awsModels: ModelInfo[] = [{
   maxOutputTokens: 128000,
   tier: 'efficient',
   capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision', 'reasoning', 'zdr', 'toolsStrict']),
+  supportedParameters: new Set(['maxTokens', 'stop', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason', 'toolsStrict']),
   pricing: {
     text: {
       cacheWrite: 0.125,
@@ -582,7 +599,8 @@ export const awsModels: ModelInfo[] = [{
   },
   providerOptions: {
     aws: {
-      reasoning: "claude-adaptive"
+      reasoning: "claude-adaptive",
+      samplingTogether: false
     }
   },
   privacy: {
@@ -610,6 +628,7 @@ export const awsModels: ModelInfo[] = [{
   maxOutputTokens: 128000,
   tier: 'efficient',
   capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision', 'reasoning', 'toolsStrict']),
+  supportedParameters: new Set(['maxTokens', 'stop', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason', 'toolsStrict']),
   pricing: {
     text: {
       cached: 0.25,
@@ -624,6 +643,7 @@ export const awsModels: ModelInfo[] = [{
   providerOptions: {
     aws: {
       reasoning: "claude-adaptive",
+      samplingTogether: false,
       thinkingOff: false,
       forcedToolChoice: false
     }
@@ -650,6 +670,7 @@ export const awsModels: ModelInfo[] = [{
   maxOutputTokens: 128000,
   tier: 'efficient',
   capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision', 'reasoning', 'toolsStrict']),
+  supportedParameters: new Set(['maxTokens', 'stop', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason', 'toolsStrict']),
   pricing: {
     text: {
       input: 8,
@@ -664,6 +685,7 @@ export const awsModels: ModelInfo[] = [{
   providerOptions: {
     aws: {
       reasoning: "claude-adaptive",
+      samplingTogether: false,
       thinkingOff: false,
       forcedToolChoice: false
     }
@@ -690,6 +712,7 @@ export const awsModels: ModelInfo[] = [{
   maxOutputTokens: 32000,
   tier: 'legacy',
   capabilities: new Set(['chat', 'tools', 'streaming', 'vision', 'reasoning', 'zdr']),
+  supportedParameters: new Set(['maxTokens', 'stop', 'tools', 'toolChoice', 'reason', 'temperature', 'topP']),
   pricing: {
     text: {
       cached: 1.5,
@@ -704,7 +727,8 @@ export const awsModels: ModelInfo[] = [{
   },
   providerOptions: {
     aws: {
-      reasoning: "claude-budget"
+      reasoning: "claude-budget",
+      samplingTogether: false
     }
   },
   privacy: {
@@ -727,6 +751,7 @@ export const awsModels: ModelInfo[] = [{
   maxOutputTokens: 64000,
   tier: 'legacy',
   capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision', 'reasoning', 'zdr', 'toolsStrict']),
+  supportedParameters: new Set(['maxTokens', 'stop', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason', 'serviceTier', 'toolsStrict', 'temperature', 'topP']),
   pricing: {
     text: {
       output: 25,
@@ -741,7 +766,8 @@ export const awsModels: ModelInfo[] = [{
   },
   providerOptions: {
     aws: {
-      reasoning: "claude-budget"
+      reasoning: "claude-budget",
+      samplingTogether: false
     }
   },
   privacy: {
@@ -766,6 +792,7 @@ export const awsModels: ModelInfo[] = [{
   maxOutputTokens: 128000,
   tier: 'flagship',
   capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision', 'reasoning', 'zdr', 'toolsStrict']),
+  supportedParameters: new Set(['maxTokens', 'stop', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason', 'serviceTier', 'toolsStrict', 'temperature', 'topP']),
   pricing: {
     text: {
       input: 5,
@@ -780,7 +807,8 @@ export const awsModels: ModelInfo[] = [{
   },
   providerOptions: {
     aws: {
-      reasoning: "claude-adaptive"
+      reasoning: "claude-adaptive",
+      samplingTogether: false
     }
   },
   privacy: {
@@ -806,6 +834,7 @@ export const awsModels: ModelInfo[] = [{
   maxOutputTokens: 128000,
   tier: 'flagship',
   capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision', 'reasoning', 'zdr', 'toolsStrict']),
+  supportedParameters: new Set(['maxTokens', 'stop', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason', 'toolsStrict']),
   pricing: {
     text: {
       cached: 0.5,
@@ -819,7 +848,8 @@ export const awsModels: ModelInfo[] = [{
   },
   providerOptions: {
     aws: {
-      reasoning: "claude-adaptive"
+      reasoning: "claude-adaptive",
+      samplingTogether: false
     }
   },
   privacy: {
@@ -846,6 +876,7 @@ export const awsModels: ModelInfo[] = [{
   maxOutputTokens: 128000,
   tier: 'flagship',
   capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision', 'reasoning', 'zdr', 'toolsStrict']),
+  supportedParameters: new Set(['maxTokens', 'stop', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason', 'toolsStrict']),
   pricing: {
     text: {
       output: 25,
@@ -859,7 +890,8 @@ export const awsModels: ModelInfo[] = [{
   },
   providerOptions: {
     aws: {
-      reasoning: "claude-adaptive"
+      reasoning: "claude-adaptive",
+      samplingTogether: false
     }
   },
   privacy: {
@@ -886,6 +918,7 @@ export const awsModels: ModelInfo[] = [{
   maxOutputTokens: 128000,
   tier: 'flagship',
   capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision', 'reasoning', 'zdr', 'toolsStrict']),
+  supportedParameters: new Set(['maxTokens', 'stop', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason', 'toolsStrict']),
   pricing: {
     text: {
       cached: 0.5,
@@ -899,7 +932,8 @@ export const awsModels: ModelInfo[] = [{
   },
   providerOptions: {
     aws: {
-      reasoning: "claude-adaptive"
+      reasoning: "claude-adaptive",
+      samplingTogether: false
     }
   },
   privacy: {
@@ -926,6 +960,7 @@ export const awsModels: ModelInfo[] = [{
   maxOutputTokens: 128000,
   tier: 'flagship',
   capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision', 'reasoning', 'zdr', 'toolsStrict']),
+  supportedParameters: new Set(['maxTokens', 'stop', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason', 'toolsStrict']),
   pricing: {
     text: {
       output: 20,
@@ -940,6 +975,7 @@ export const awsModels: ModelInfo[] = [{
   providerOptions: {
     aws: {
       reasoning: "claude-adaptive",
+      samplingTogether: false,
       thinkingOff: false,
       forcedToolChoice: false
     }
@@ -968,6 +1004,7 @@ export const awsModels: ModelInfo[] = [{
   maxOutputTokens: 64000,
   tier: 'efficient',
   capabilities: new Set(['chat', 'tools', 'streaming', 'vision', 'reasoning', 'zdr']),
+  supportedParameters: new Set(['maxTokens', 'stop', 'tools', 'toolChoice', 'reason', 'temperature', 'topP']),
   pricing: {
     text: {
       input: 3,
@@ -982,7 +1019,8 @@ export const awsModels: ModelInfo[] = [{
   },
   providerOptions: {
     aws: {
-      reasoning: "claude-budget"
+      reasoning: "claude-budget",
+      samplingTogether: true
     }
   },
   privacy: {
@@ -1008,6 +1046,7 @@ export const awsModels: ModelInfo[] = [{
   maxOutputTokens: 64000,
   tier: 'legacy',
   capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision', 'reasoning', 'zdr', 'toolsStrict']),
+  supportedParameters: new Set(['maxTokens', 'stop', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason', 'serviceTier', 'toolsStrict', 'temperature', 'topP']),
   pricing: {
     text: {
       cacheWrite: 3.75,
@@ -1022,7 +1061,8 @@ export const awsModels: ModelInfo[] = [{
   },
   providerOptions: {
     aws: {
-      reasoning: "claude-budget"
+      reasoning: "claude-budget",
+      samplingTogether: false
     }
   },
   privacy: {
@@ -1049,6 +1089,7 @@ export const awsModels: ModelInfo[] = [{
   maxOutputTokens: 64000,
   tier: 'efficient',
   capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision', 'reasoning', 'zdr', 'toolsStrict']),
+  supportedParameters: new Set(['maxTokens', 'stop', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason', 'serviceTier', 'toolsStrict', 'temperature', 'topP']),
   pricing: {
     text: {
       cacheWrite: 3.75,
@@ -1063,7 +1104,8 @@ export const awsModels: ModelInfo[] = [{
   },
   providerOptions: {
     aws: {
-      reasoning: "claude-adaptive"
+      reasoning: "claude-adaptive",
+      samplingTogether: false
     }
   },
   privacy: {
@@ -1090,6 +1132,7 @@ export const awsModels: ModelInfo[] = [{
   maxOutputTokens: 128000,
   tier: 'efficient',
   capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision', 'reasoning', 'zdr', 'toolsStrict']),
+  supportedParameters: new Set(['maxTokens', 'stop', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason', 'toolsStrict']),
   pricing: {
     text: {
       cacheWrite: 2.5,
@@ -1103,7 +1146,8 @@ export const awsModels: ModelInfo[] = [{
   },
   providerOptions: {
     aws: {
-      reasoning: "claude-adaptive"
+      reasoning: "claude-adaptive",
+      samplingTogether: false
     }
   },
   privacy: {
@@ -1130,6 +1174,7 @@ export const awsModels: ModelInfo[] = [{
   maxOutputTokens: 128000,
   tier: 'efficient',
   capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision', 'reasoning', 'zdr', 'toolsStrict']),
+  supportedParameters: new Set(['maxTokens', 'stop', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason', 'toolsStrict']),
   pricing: {
     text: {
       cacheWrite: 2.5,
@@ -1144,6 +1189,7 @@ export const awsModels: ModelInfo[] = [{
   providerOptions: {
     aws: {
       reasoning: "claude-adaptive",
+      samplingTogether: false,
       thinkingOff: false,
       forcedToolChoice: false
     }
@@ -1173,6 +1219,7 @@ export const awsModels: ModelInfo[] = [{
   maxOutputTokens: 4000,
   tier: 'flagship',
   capabilities: new Set(['chat', 'tools', 'streaming', 'zdr']),
+  supportedParameters: new Set(['maxTokens', 'temperature', 'topP', 'stop', 'tools', 'toolChoice']),
   pricing: {
     text: {
       output: 15,
@@ -1197,6 +1244,7 @@ export const awsModels: ModelInfo[] = [{
   maxOutputTokens: 4000,
   tier: 'efficient',
   capabilities: new Set(['chat', 'tools', 'streaming', 'zdr']),
+  supportedParameters: new Set(['maxTokens', 'temperature', 'topP', 'stop', 'tools', 'toolChoice']),
   pricing: {
     text: {
       output: 1.5,
@@ -1301,6 +1349,7 @@ export const awsModels: ModelInfo[] = [{
   maxOutputTokens: 8000,
   tier: 'legacy',
   capabilities: new Set(['chat', 'tools', 'streaming', 'reasoning', 'zdr']),
+  supportedParameters: new Set(['maxTokens', 'temperature', 'topP', 'stop', 'tools', 'toolChoice', 'reason']),
   pricing: {
     text: {
       input: 1.35,
@@ -1328,6 +1377,7 @@ export const awsModels: ModelInfo[] = [{
   maxOutputTokens: 8000,
   tier: 'legacy',
   capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'zdr']),
+  supportedParameters: new Set(['maxTokens', 'temperature', 'topP', 'stop', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput']),
   pricing: {
     text: {
       input: 0.58,
@@ -1352,6 +1402,7 @@ export const awsModels: ModelInfo[] = [{
   maxOutputTokens: 8000,
   tier: 'efficient',
   capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'zdr']),
+  supportedParameters: new Set(['maxTokens', 'temperature', 'topP', 'stop', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'serviceTier']),
   pricing: {
     text: {
       input: 0.62,
@@ -1375,6 +1426,7 @@ export const awsModels: ModelInfo[] = [{
   maxOutputTokens: 8000,
   tier: 'legacy',
   capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision', 'zdr']),
+  supportedParameters: new Set(['maxTokens', 'temperature', 'topP', 'stop', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'serviceTier']),
   pricing: {
     text: {
       output: 0.29,
@@ -1398,6 +1450,7 @@ export const awsModels: ModelInfo[] = [{
   maxOutputTokens: 8000,
   tier: 'legacy',
   capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision', 'zdr']),
+  supportedParameters: new Set(['maxTokens', 'temperature', 'topP', 'stop', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'serviceTier']),
   pricing: {
     text: {
       output: 0.38,
@@ -1421,6 +1474,7 @@ export const awsModels: ModelInfo[] = [{
   maxOutputTokens: 8000,
   tier: 'legacy',
   capabilities: new Set(['chat', 'tools', 'streaming', 'vision', 'zdr']),
+  supportedParameters: new Set(['maxTokens', 'temperature', 'topP', 'stop', 'tools', 'toolChoice', 'serviceTier']),
   pricing: {
     text: {
       output: 0.08,
@@ -1444,6 +1498,7 @@ export const awsModels: ModelInfo[] = [{
   maxOutputTokens: 4000,
   tier: 'flagship',
   capabilities: new Set(['chat', 'tools', 'streaming', 'zdr']),
+  supportedParameters: new Set(['maxTokens', 'temperature', 'topP', 'stop', 'tools', 'toolChoice']),
   pricing: {},
   retiresAt: '2026-07-07',
   privacy: {
@@ -1466,6 +1521,7 @@ export const awsModels: ModelInfo[] = [{
   maxOutputTokens: 4000,
   tier: 'legacy',
   capabilities: new Set(['chat', 'tools', 'streaming', 'zdr']),
+  supportedParameters: new Set(['maxTokens', 'temperature', 'topP', 'stop', 'tools', 'toolChoice']),
   pricing: {
     text: {
       input: 0.72,
@@ -1493,6 +1549,7 @@ export const awsModels: ModelInfo[] = [{
   maxOutputTokens: 4000,
   tier: 'legacy',
   capabilities: new Set(['chat', 'tools', 'streaming', 'zdr']),
+  supportedParameters: new Set(['maxTokens', 'temperature', 'topP', 'stop', 'tools', 'toolChoice']),
   pricing: {
     text: {
       input: 0.22,
@@ -1520,6 +1577,7 @@ export const awsModels: ModelInfo[] = [{
   maxOutputTokens: 4000,
   tier: 'efficient',
   capabilities: new Set(['chat', 'tools', 'streaming', 'vision', 'zdr']),
+  supportedParameters: new Set(['maxTokens', 'temperature', 'topP', 'stop', 'tools', 'toolChoice']),
   pricing: {
     text: {
       input: 0.16,
@@ -1547,6 +1605,7 @@ export const awsModels: ModelInfo[] = [{
   maxOutputTokens: 4000,
   tier: 'efficient',
   capabilities: new Set(['chat', 'tools', 'streaming', 'zdr']),
+  supportedParameters: new Set(['maxTokens', 'temperature', 'topP', 'stop', 'tools', 'toolChoice']),
   pricing: {
     text: {
       output: 0.1,
@@ -1575,6 +1634,7 @@ export const awsModels: ModelInfo[] = [{
   maxOutputTokens: 4000,
   tier: 'efficient',
   capabilities: new Set(['chat', 'tools', 'streaming', 'zdr']),
+  supportedParameters: new Set(['maxTokens', 'temperature', 'topP', 'stop', 'tools', 'toolChoice']),
   pricing: {
     text: {
       output: 0.15,
@@ -1603,6 +1663,7 @@ export const awsModels: ModelInfo[] = [{
   maxOutputTokens: 4000,
   tier: 'flagship',
   capabilities: new Set(['chat', 'tools', 'streaming', 'vision', 'zdr']),
+  supportedParameters: new Set(['maxTokens', 'temperature', 'topP', 'stop', 'tools', 'toolChoice']),
   pricing: {
     text: {
       output: 0.72,
@@ -1630,6 +1691,7 @@ export const awsModels: ModelInfo[] = [{
   maxOutputTokens: 4000,
   tier: 'legacy',
   capabilities: new Set(['chat', 'tools', 'streaming', 'zdr']),
+  supportedParameters: new Set(['maxTokens', 'temperature', 'topP', 'stop', 'tools', 'toolChoice']),
   pricing: {
     text: {
       input: 0.72,
@@ -1657,6 +1719,7 @@ export const awsModels: ModelInfo[] = [{
   maxOutputTokens: 8000,
   tier: 'legacy',
   capabilities: new Set(['chat', 'tools', 'streaming', 'zdr']),
+  supportedParameters: new Set(['maxTokens', 'temperature', 'topP', 'stop', 'tools', 'toolChoice']),
   pricing: {
     text: {
       input: 2.65,
@@ -1681,6 +1744,7 @@ export const awsModels: ModelInfo[] = [{
   maxOutputTokens: 8000,
   tier: 'legacy',
   capabilities: new Set(['chat', 'tools', 'streaming', 'zdr']),
+  supportedParameters: new Set(['maxTokens', 'temperature', 'topP', 'stop', 'tools', 'toolChoice']),
   pricing: {
     text: {
       output: 0.6,
@@ -1705,6 +1769,7 @@ export const awsModels: ModelInfo[] = [{
   maxOutputTokens: 8000,
   tier: 'legacy',
   capabilities: new Set(['chat', 'tools', 'streaming', 'vision', 'zdr']),
+  supportedParameters: new Set(['maxTokens', 'temperature', 'topP', 'stop', 'tools', 'toolChoice']),
   pricing: {
     text: {
       input: 0.24,
@@ -1732,6 +1797,7 @@ export const awsModels: ModelInfo[] = [{
   maxOutputTokens: 8000,
   tier: 'legacy',
   capabilities: new Set(['chat', 'tools', 'streaming', 'vision', 'zdr']),
+  supportedParameters: new Set(['maxTokens', 'temperature', 'topP', 'stop', 'tools', 'toolChoice']),
   pricing: {
     text: {
       output: 0.66,
@@ -1759,6 +1825,7 @@ export const awsModels: ModelInfo[] = [{
   maxOutputTokens: 8000,
   tier: 'legacy',
   capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'zdr']),
+  supportedParameters: new Set(['maxTokens', 'temperature', 'topP', 'stop', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'serviceTier']),
   pricing: {
     text: {
       output: 1.2,
@@ -1782,6 +1849,7 @@ export const awsModels: ModelInfo[] = [{
   maxOutputTokens: 8000,
   tier: 'legacy',
   capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'zdr']),
+  supportedParameters: new Set(['maxTokens', 'temperature', 'topP', 'stop', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'serviceTier']),
   pricing: {
     text: {
       output: 1.2,
@@ -1805,6 +1873,7 @@ export const awsModels: ModelInfo[] = [{
   maxOutputTokens: 8000,
   tier: 'efficient',
   capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'zdr']),
+  supportedParameters: new Set(['maxTokens', 'temperature', 'topP', 'stop', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'serviceTier']),
   pricing: {
     text: {
       output: 1.2,
@@ -1827,6 +1896,7 @@ export const awsModels: ModelInfo[] = [{
   maxOutputTokens: 32000,
   tier: 'legacy',
   capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'zdr']),
+  supportedParameters: new Set(['maxTokens', 'temperature', 'topP', 'stop', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'serviceTier']),
   pricing: {
     text: {
       output: 2,
@@ -1850,6 +1920,7 @@ export const awsModels: ModelInfo[] = [{
   maxOutputTokens: 40000,
   tier: 'efficient',
   capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision', 'reasoning', 'zdr']),
+  supportedParameters: new Set(['maxTokens', 'temperature', 'topP', 'stop', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason', 'serviceTier']),
   pricing: {
     text: {
       input: 0.5,
@@ -1872,6 +1943,7 @@ export const awsModels: ModelInfo[] = [{
   maxOutputTokens: 8000,
   tier: 'legacy',
   capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision', 'zdr']),
+  supportedParameters: new Set(['maxTokens', 'temperature', 'topP', 'stop', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'serviceTier']),
   pricing: {
     text: {
       input: 0.2,
@@ -1895,6 +1967,7 @@ export const awsModels: ModelInfo[] = [{
   maxOutputTokens: 8000,
   tier: 'legacy',
   capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision', 'zdr']),
+  supportedParameters: new Set(['maxTokens', 'temperature', 'topP', 'stop', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'serviceTier']),
   pricing: {
     text: {
       output: 0.1,
@@ -1918,6 +1991,7 @@ export const awsModels: ModelInfo[] = [{
   maxOutputTokens: 8000,
   tier: 'legacy',
   capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision', 'zdr']),
+  supportedParameters: new Set(['maxTokens', 'temperature', 'topP', 'stop', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'serviceTier']),
   pricing: {
     text: {
       output: 0.15,
@@ -1941,6 +2015,7 @@ export const awsModels: ModelInfo[] = [{
   maxOutputTokens: 4000,
   tier: 'legacy',
   capabilities: new Set(['chat', 'tools', 'streaming', 'zdr']),
+  supportedParameters: new Set(['maxTokens', 'temperature', 'topP', 'stop', 'tools', 'toolChoice', 'serviceTier']),
   pricing: {
     text: {
       input: 0.15,
@@ -1964,6 +2039,7 @@ export const awsModels: ModelInfo[] = [{
   maxOutputTokens: 4000,
   tier: 'flagship',
   capabilities: new Set(['chat', 'tools', 'streaming', 'zdr']),
+  supportedParameters: new Set(['maxTokens', 'temperature', 'topP', 'stop', 'tools', 'toolChoice', 'serviceTier']),
   pricing: {
     text: {
       input: 4,
@@ -1986,6 +2062,7 @@ export const awsModels: ModelInfo[] = [{
   maxOutputTokens: 32000,
   tier: 'flagship',
   capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision', 'zdr']),
+  supportedParameters: new Set(['maxTokens', 'temperature', 'topP', 'stop', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'serviceTier']),
   pricing: {
     text: {
       input: 0.5,
@@ -2008,6 +2085,7 @@ export const awsModels: ModelInfo[] = [{
   maxOutputTokens: 4000,
   tier: 'efficient',
   capabilities: new Set(['chat', 'tools', 'streaming', 'zdr']),
+  supportedParameters: new Set(['maxTokens', 'temperature', 'topP', 'stop', 'tools', 'toolChoice', 'serviceTier']),
   pricing: {
     text: {
       input: 1,
@@ -2030,6 +2108,7 @@ export const awsModels: ModelInfo[] = [{
   maxOutputTokens: 4000,
   tier: 'legacy',
   capabilities: new Set(['chat', 'tools', 'streaming', 'zdr']),
+  supportedParameters: new Set(['maxTokens', 'temperature', 'topP', 'stop', 'tools', 'toolChoice', 'serviceTier']),
   pricing: {
     text: {
       output: 0.7,
@@ -2053,6 +2132,7 @@ export const awsModels: ModelInfo[] = [{
   maxOutputTokens: 16000,
   tier: 'flagship',
   capabilities: new Set(['chat', 'tools', 'streaming', 'vision', 'zdr']),
+  supportedParameters: new Set(['maxTokens', 'temperature', 'topP', 'stop', 'tools', 'toolChoice', 'serviceTier']),
   pricing: {},
   privacy: {
     zdr: true,
@@ -2120,6 +2200,7 @@ export const awsModels: ModelInfo[] = [{
   maxOutputTokens: 16000,
   tier: 'legacy',
   capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'reasoning', 'zdr']),
+  supportedParameters: new Set(['maxTokens', 'temperature', 'topP', 'stop', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason', 'serviceTier']),
   pricing: {
     text: {
       input: 0.6,
@@ -2143,6 +2224,7 @@ export const awsModels: ModelInfo[] = [{
   maxOutputTokens: 16000,
   tier: 'legacy',
   capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision', 'zdr']),
+  supportedParameters: new Set(['maxTokens', 'temperature', 'topP', 'stop', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'serviceTier']),
   pricing: {
     text: {
       output: 3,
@@ -2165,6 +2247,7 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 1000000,
   tier: 'efficient',
   capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision', 'zdr']),
+  supportedParameters: new Set(['maxTokens', 'stop', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'serviceTier']),
   pricing: {
     text: {
       input: 3,
@@ -2191,6 +2274,7 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 1000000,
   tier: 'efficient',
   capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision', 'zdr']),
+  supportedParameters: new Set(['maxTokens', 'stop', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'serviceTier']),
   pricing: {
     text: {
       input: 4,
@@ -2218,6 +2302,7 @@ export const awsModels: ModelInfo[] = [{
   maxOutputTokens: 8000,
   tier: 'legacy',
   capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision', 'zdr']),
+  supportedParameters: new Set(['maxTokens', 'temperature', 'topP', 'stop', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'serviceTier']),
   pricing: {
     text: {
       output: 0.6,
@@ -2244,6 +2329,7 @@ export const awsModels: ModelInfo[] = [{
   maxOutputTokens: 8000,
   tier: 'efficient',
   capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'reasoning', 'zdr']),
+  supportedParameters: new Set(['maxTokens', 'temperature', 'topP', 'stop', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason', 'serviceTier']),
   pricing: {
     text: {
       input: 0.06,
@@ -2270,6 +2356,7 @@ export const awsModels: ModelInfo[] = [{
   maxOutputTokens: 8000,
   tier: 'legacy',
   capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'zdr']),
+  supportedParameters: new Set(['maxTokens', 'temperature', 'topP', 'stop', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'serviceTier']),
   pricing: {
     text: {
       input: 0.06,
@@ -2296,6 +2383,7 @@ export const awsModels: ModelInfo[] = [{
   maxOutputTokens: 32000,
   tier: 'efficient',
   capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'reasoning', 'zdr']),
+  supportedParameters: new Set(['maxTokens', 'temperature', 'topP', 'stop', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason', 'serviceTier']),
   pricing: {
     text: {
       output: 0.65,
@@ -2322,6 +2410,7 @@ export const awsModels: ModelInfo[] = [{
   maxOutputTokens: 128000,
   tier: 'efficient',
   capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision', 'zdr']),
+  supportedParameters: new Set(['maxTokens', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason']),
   pricing: {
     text: {
       input: 2.75,
@@ -2355,6 +2444,7 @@ export const awsModels: ModelInfo[] = [{
   maxOutputTokens: 128000,
   tier: 'efficient',
   capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision', 'zdr']),
+  supportedParameters: new Set(['maxTokens', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason']),
   pricing: {
     text: {
       input: 5.5,
@@ -2386,6 +2476,7 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 1050000,
   tier: 'efficient',
   capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision', 'zdr']),
+  supportedParameters: new Set(['maxTokens', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason']),
   pricing: {
     text: {
       input: 13.75,
@@ -2420,6 +2511,7 @@ export const awsModels: ModelInfo[] = [{
   maxOutputTokens: 128000,
   tier: 'efficient',
   capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision', 'zdr']),
+  supportedParameters: new Set(['maxTokens', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason']),
   pricing: {
     text: {
       input: 0.2,
@@ -2455,6 +2547,7 @@ export const awsModels: ModelInfo[] = [{
   maxOutputTokens: 128000,
   tier: 'efficient',
   capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision', 'zdr']),
+  supportedParameters: new Set(['maxTokens', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason']),
   pricing: {
     text: {
       input: 4,
@@ -2488,6 +2581,7 @@ export const awsModels: ModelInfo[] = [{
   maxOutputTokens: 128000,
   tier: 'efficient',
   capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision', 'zdr']),
+  supportedParameters: new Set(['maxTokens', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason']),
   pricing: {
     text: {
       input: 2,
@@ -2523,6 +2617,7 @@ export const awsModels: ModelInfo[] = [{
   maxOutputTokens: 128000,
   tier: 'efficient',
   capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision', 'zdr']),
+  supportedParameters: new Set(['maxTokens', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason']),
   pricing: {
     text: {
       input: 10,
@@ -2557,6 +2652,7 @@ export const awsModels: ModelInfo[] = [{
   maxOutputTokens: 128000,
   tier: 'efficient',
   capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision', 'zdr']),
+  supportedParameters: new Set(['maxTokens', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason']),
   pricing: {
     text: {
       input: 20,
@@ -2591,6 +2687,7 @@ export const awsModels: ModelInfo[] = [{
   maxOutputTokens: 128000,
   tier: 'efficient',
   capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision', 'zdr']),
+  supportedParameters: new Set(['maxTokens', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason']),
   pricing: {
     text: {
       input: 0.1,
@@ -2625,6 +2722,7 @@ export const awsModels: ModelInfo[] = [{
   maxOutputTokens: 128000,
   tier: 'efficient',
   capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision', 'zdr']),
+  supportedParameters: new Set(['maxTokens', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason']),
   pricing: {
     text: {
       input: 2,
@@ -2659,6 +2757,7 @@ export const awsModels: ModelInfo[] = [{
   maxOutputTokens: 131072,
   tier: 'efficient',
   capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision', 'zdr']),
+  supportedParameters: new Set(['maxTokens', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason']),
   pricing: {
     text: {
       input: 2,
@@ -2692,6 +2791,7 @@ export const awsModels: ModelInfo[] = [{
   maxOutputTokens: 128000,
   tier: 'efficient',
   capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision', 'zdr']),
+  supportedParameters: new Set(['maxTokens', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason']),
   pricing: {
     text: {
       input: 1,
@@ -2725,6 +2825,7 @@ export const awsModels: ModelInfo[] = [{
   maxOutputTokens: 128000,
   tier: 'efficient',
   capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision', 'zdr']),
+  supportedParameters: new Set(['maxTokens', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason']),
   pricing: {
     text: {
       input: 8,
@@ -2758,6 +2859,7 @@ export const awsModels: ModelInfo[] = [{
   maxOutputTokens: 128000,
   tier: 'efficient',
   capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision', 'zdr']),
+  supportedParameters: new Set(['maxTokens', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason']),
   pricing: {
     text: {
       input: 2,
@@ -2790,6 +2892,7 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 1050000,
   tier: 'efficient',
   capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision', 'zdr']),
+  supportedParameters: new Set(['maxTokens', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason']),
   pricing: {
     text: {
       input: 4.4,
@@ -2823,6 +2926,7 @@ export const awsModels: ModelInfo[] = [{
   maxOutputTokens: 128000,
   tier: 'efficient',
   capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision', 'zdr']),
+  supportedParameters: new Set(['maxTokens', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason']),
   pricing: {
     text: {
       cached: 0.01,
@@ -2857,6 +2961,7 @@ export const awsModels: ModelInfo[] = [{
   maxOutputTokens: 128000,
   tier: 'efficient',
   capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision', 'zdr']),
+  supportedParameters: new Set(['maxTokens', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason']),
   pricing: {
     text: {
       output: 10,
@@ -2891,6 +2996,7 @@ export const awsModels: ModelInfo[] = [{
   maxOutputTokens: 16000,
   tier: 'efficient',
   capabilities: new Set(['chat', 'tools', 'streaming', 'reasoning', 'zdr']),
+  supportedParameters: new Set(['maxTokens', 'temperature', 'topP', 'stop', 'tools', 'toolChoice', 'reason', 'serviceTier']),
   pricing: {
     text: {
       input: 0.15,
@@ -2922,6 +3028,7 @@ export const awsModels: ModelInfo[] = [{
   maxOutputTokens: 16000,
   tier: 'efficient',
   capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'reasoning', 'zdr']),
+  supportedParameters: new Set(['maxTokens', 'temperature', 'topP', 'stop', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason', 'serviceTier']),
   pricing: {
     text: {
       output: 0.3,
@@ -2953,6 +3060,7 @@ export const awsModels: ModelInfo[] = [{
   maxOutputTokens: 16000,
   tier: 'efficient',
   capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'reasoning', 'zdr']),
+  supportedParameters: new Set(['maxTokens', 'temperature', 'topP', 'stop', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason', 'serviceTier']),
   pricing: {
     text: {
       input: 0.15,
@@ -2981,6 +3089,7 @@ export const awsModels: ModelInfo[] = [{
   maxOutputTokens: 16000,
   tier: 'efficient',
   capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'reasoning', 'zdr']),
+  supportedParameters: new Set(['maxTokens', 'temperature', 'topP', 'stop', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason', 'serviceTier']),
   pricing: {
     text: {
       input: 0.07,
@@ -3009,6 +3118,7 @@ export const awsModels: ModelInfo[] = [{
   maxOutputTokens: 8000,
   tier: 'efficient',
   capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'reasoning', 'zdr']),
+  supportedParameters: new Set(['maxTokens', 'temperature', 'topP', 'stop', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason', 'serviceTier']),
   pricing: {
     text: {
       output: 0.88,
@@ -3031,6 +3141,7 @@ export const awsModels: ModelInfo[] = [{
   maxOutputTokens: 8000,
   tier: 'efficient',
   capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'reasoning', 'zdr']),
+  supportedParameters: new Set(['maxTokens', 'temperature', 'topP', 'stop', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason', 'serviceTier']),
   pricing: {
     text: {
       input: 0.15,
@@ -3053,6 +3164,7 @@ export const awsModels: ModelInfo[] = [{
   maxOutputTokens: 16000,
   tier: 'legacy',
   capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'zdr']),
+  supportedParameters: new Set(['maxTokens', 'temperature', 'topP', 'stop', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'serviceTier']),
   pricing: {
     text: {
       input: 0.15,
@@ -3076,6 +3188,7 @@ export const awsModels: ModelInfo[] = [{
   maxOutputTokens: 16000,
   tier: 'legacy',
   capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'zdr']),
+  supportedParameters: new Set(['maxTokens', 'temperature', 'topP', 'stop', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'serviceTier']),
   pricing: {
     text: {
       input: 0.45,
@@ -3099,6 +3212,7 @@ export const awsModels: ModelInfo[] = [{
   maxOutputTokens: 16000,
   tier: 'efficient',
   capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'zdr']),
+  supportedParameters: new Set(['maxTokens', 'temperature', 'topP', 'stop', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput']),
   pricing: {
     text: {
       input: 0.5,
@@ -3121,6 +3235,7 @@ export const awsModels: ModelInfo[] = [{
   maxOutputTokens: 8000,
   tier: 'efficient',
   capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'reasoning', 'zdr']),
+  supportedParameters: new Set(['maxTokens', 'temperature', 'topP', 'stop', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason', 'serviceTier']),
   pricing: {
     text: {
       output: 1.2,
@@ -3143,6 +3258,7 @@ export const awsModels: ModelInfo[] = [{
   maxOutputTokens: 8000,
   tier: 'efficient',
   capabilities: new Set(['chat', 'tools', 'streaming', 'vision', 'zdr']),
+  supportedParameters: new Set(['maxTokens', 'temperature', 'topP', 'stop', 'tools', 'toolChoice', 'serviceTier']),
   pricing: {
     text: {
       input: 0.53,
@@ -3518,6 +3634,7 @@ export const awsModels: ModelInfo[] = [{
   maxOutputTokens: 4000,
   tier: 'efficient',
   capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision', 'zdr']),
+  supportedParameters: new Set(['maxTokens', 'temperature', 'topP', 'stop', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'serviceTier']),
   pricing: {
     text: {
       input: 0.15,
@@ -3540,6 +3657,7 @@ export const awsModels: ModelInfo[] = [{
   maxOutputTokens: 8000,
   tier: 'legacy',
   capabilities: new Set(['chat', 'tools', 'streaming', 'zdr']),
+  supportedParameters: new Set(['maxTokens', 'temperature', 'topP', 'stop', 'tools', 'toolChoice']),
   pricing: {
     text: {
       output: 10,
@@ -3566,6 +3684,7 @@ export const awsModels: ModelInfo[] = [{
   maxOutputTokens: 8000,
   tier: 'legacy',
   capabilities: new Set(['chat', 'tools', 'streaming', 'zdr']),
+  supportedParameters: new Set(['maxTokens', 'temperature', 'topP', 'stop', 'tools', 'toolChoice']),
   pricing: {
     text: {
       input: 0.6,
@@ -3591,6 +3710,7 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 500000,
   tier: 'efficient',
   capabilities: new Set(['chat', 'tools', 'streaming', 'vision', 'reasoning', 'zdr']),
+  supportedParameters: new Set(['maxTokens', 'temperature', 'topP', 'stop', 'tools', 'toolChoice', 'reason', 'serviceTier']),
   pricing: {
     text: {
       input: 2,
@@ -3617,6 +3737,7 @@ export const awsModels: ModelInfo[] = [{
   maxOutputTokens: 524288,
   tier: 'efficient',
   capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision', 'reasoning', 'zdr']),
+  supportedParameters: new Set(['maxTokens', 'temperature', 'topP', 'stop', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason']),
   pricing: {
     text: {
       input: 2,
@@ -3643,6 +3764,7 @@ export const awsModels: ModelInfo[] = [{
   maxOutputTokens: 128000,
   tier: 'legacy',
   capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'zdr']),
+  supportedParameters: new Set(['maxTokens', 'temperature', 'topP', 'stop', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'serviceTier']),
   pricing: {
     text: {
       output: 2.2,
@@ -3666,6 +3788,7 @@ export const awsModels: ModelInfo[] = [{
   maxOutputTokens: 128000,
   tier: 'legacy',
   capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'zdr']),
+  supportedParameters: new Set(['maxTokens', 'temperature', 'topP', 'stop', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'serviceTier']),
   pricing: {
     text: {
       input: 0.07,
@@ -3689,6 +3812,7 @@ export const awsModels: ModelInfo[] = [{
   maxOutputTokens: 128000,
   tier: 'legacy',
   capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'zdr']),
+  supportedParameters: new Set(['maxTokens', 'temperature', 'topP', 'stop', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'serviceTier']),
   pricing: {
     text: {
       input: 1,
@@ -3712,6 +3836,7 @@ export const awsModels: ModelInfo[] = [{
   maxOutputTokens: 128000,
   tier: 'efficient',
   capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'reasoning', 'zdr']),
+  supportedParameters: new Set(['maxTokens', 'temperature', 'topP', 'stop', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason', 'serviceTier']),
   pricing: {},
   reasoningEfforts: ["low","medium","high","xhigh","max"],
   privacy: {
@@ -3734,6 +3859,7 @@ export const awsModels: ModelInfo[] = [{
   maxOutputTokens: 128000,
   tier: 'efficient',
   capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision', 'videoInput', 'reasoning', 'zdr']),
+  supportedParameters: new Set(['maxTokens', 'temperature', 'topP', 'stop', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason', 'serviceTier']),
   pricing: {
     text: {
       input: 1.4,

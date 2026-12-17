@@ -74,6 +74,11 @@ describe('the push guard', () => {
     assert.equal(dropProblem(few), undefined);
   });
 
+  it('refuses a source whose models suddenly no longer say what they take (#201)', () => {
+    const said = before.map(m => ({ ...m, supportedParameters: new Set(['maxTokens' as const]) }));
+    assert.match(dropProblem(sourceChange('aws', said, before)) ?? '', /on 20 of its 20/);
+  });
+
   it('counts models that were already missing once', () => {
     const gone = carryMissing(before, before.slice(1), '2026-12-05');
     const change = sourceChange('openai', gone, carryMissing(gone, before.slice(1), '2026-12-06'));

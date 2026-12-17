@@ -4,7 +4,9 @@
  * Builds model information without AWS credentials: every model in the
  * Markdown model cards of the Bedrock user guide (ids, modalities, APIs,
  * features, limits, end-of-life dates), priced from AWS's public price list
- * offer files, or from a card's own pricing table where it has one.
+ * offer files, or from a card's own pricing table where it has one. The
+ * request settings each chat model takes come from its card and OpenRouter
+ * (converse-params.ts).
  */
 
 import * as path from 'path';
@@ -12,6 +14,7 @@ import { fileURLToPath } from 'url';
 import type { ModelCapability, ModelInfo, ModelPricing } from '@aeye/ai';
 import { writeModelJSON } from '../codegen.js';
 import { writeScraped } from '../scraped.js';
+import { converseParameters, fetchUpstreamParameters } from './converse-params.js';
 import { amount, bullets, fetchMarkdown, isoDate, reasoningEfforts, section, tableRecords } from './docs.js';
 
 const DOCS = 'https://docs.aws.amazon.com/bedrock/latest/userguide';
@@ -149,7 +152,7 @@ function tokens(text: string | undefined): number | undefined {
  * Convert one model card into ModelInfo, or undefined for models the
  * bedrock-runtime endpoint doesn't serve or that have nothing to offer here.
  */
-function parseCard(card: string, offers: Map<string, TextPricing>): ModelInfo | undefined {
+function parseCard(card: string, offers: Map<string, TextPricing>): { model: ModelInfo; markdown: string } | undefined {
   // Check icons become marks and links their text; other images, emphasis, and escapes go
   const markdown = card
     .replace(/!\[[^\]]*\]\([^)]*icon-yes\.png\)/g, '✓')
@@ -221,7 +224,7 @@ function parseCard(card: string, offers: Map<string, TextPricing>): ModelInfo | 
     : capabilities.has('embedding') ? { embeddings: { cost: text.input } }
     : { text };
 
-  return {
+  const model: ModelInfo = {
     provider: 'aws',
     id,
     name,
@@ -241,6 +244,7 @@ function parseCard(card: string, offers: Map<string, TextPricing>): ModelInfo | 
       inferenceIds: inferenceIds.length ? inferenceIds : undefined,
     },
   };
+  return { model, markdown };
 }
 
 /**
@@ -260,15 +264,25 @@ export async function scrapeAWS(
   }
   console.log(`✓ ${pages.length} model cards, ${offers.size} priced models in ${region}`);
 
-  const models: ModelInfo[] = [];
+  const parsed: { model: ModelInfo; markdown: string }[] = [];
   for (let i = 0; i < pages.length; i += concurrency) {
     await Promise.all(pages.slice(i, i + concurrency).map(async page => {
-      const model = parseCard(await fetchMarkdown(`${DOCS}/${page}`) ?? '', offers);
-      if (model) {
-        models.push(model);
+      const card = parseCard(await fetchMarkdown(`${DOCS}/${page}`) ?? '', offers);
+      if (card) {
+        parsed.push(card);
       }
     }));
   }
+
+  // What each chat model takes: one sent a setting it refuses fails the whole request
+  const chat = parsed.filter(({ model }) => model.capabilities.has('chat'));
+  const upstream = await fetchUpstreamParameters(chat.map(({ model }) => model.name));
+  for (const { model, markdown } of chat) {
+    model.supportedParameters = converseParameters({ capabilities: model.capabilities, card: markdown, upstream: upstream.get(model.name) });
+  }
+  console.log(`✓ Parameters of ${chat.length} chat models, ${upstream.size} checked against OpenRouter`);
+
+  const models = parsed.map(({ model }) => model);
   models.sort((a, b) => a.id.localeCompare(b.id));
   const unpriced = models.filter(m => !Object.keys(m.pricing).length).map(m => m.id);
   console.log(`✓ Parsed ${models.length} bedrock-runtime models${unpriced.length ? `, no prices for: ${unpriced.join(', ')}` : ''}`);

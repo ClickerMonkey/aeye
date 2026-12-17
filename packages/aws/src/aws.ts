@@ -78,6 +78,8 @@ import {
   BEDROCK_PROVIDER,
   contentBlockChunk,
   endChunk,
+  type ConverseSetting,
+  refusedSettings,
   toAudioPart,
   streamChunk,
   toAssistantBlocks,
@@ -388,6 +390,8 @@ export class AWSBedrockProvider implements Provider<AWSBedrockConfig> {
   private bedrockRuntimeClient: BedrockRuntimeClient;
   // Models found to need an inference profile in this region
   private profileOnly = new Set<string>();
+  // Settings models were found to refuse in any request, by model id
+  private refused = new Map<string, Set<ConverseSetting>>();
   // Ids to the id the client region serves each by, from its listings
   private regionIds = new Map<string, string>();
 
@@ -771,6 +775,46 @@ export class AWSBedrockProvider implements Provider<AWSBedrockConfig> {
   }
 
   /**
+   * Make a chat call, and when the model refuses an optional setting
+   * (`temperature`, `topP`, stop sequences, the service tier), make it again
+   * without it. The model data (`supportedParameters`) already keeps settings
+   * a model doesn't take off the wire; this is for a call without that data (a
+   * model called by id alone, or newer than the data). What a model refuses in
+   * any request is left out of its later calls.
+   */
+  private async withoutRefusedSettings<T>(model: Model, request: Request, ctx: AIContextAny, call: (input: Omit<ConverseCommandInput, 'guardrailConfig'>) => Promise<T>): Promise<T> {
+    const omitted = new Set(this.refused.get(model.id));
+    for (;;) {
+      let sent = new Set<ConverseSetting>();
+      try {
+        return await this.byProfileWhenRequired(model.id, async () => {
+          const { serviceTier, inferenceConfig = {}, ...input } = await this.convertRequestToConverse(model, request, ctx);
+          const inference = { ...inferenceConfig };
+          const tier = omitted.has('serviceTier') ? undefined : serviceTier;
+          for (const setting of ['temperature', 'topP', 'stopSequences'] as const) {
+            if (omitted.has(setting)) inference[setting] = undefined;
+          }
+          sent = new Set((['temperature', 'topP', 'stopSequences'] as const).filter(setting => inference[setting] !== undefined));
+          if (tier) sent.add('serviceTier');
+          return call({ ...input, inferenceConfig: inference, serviceTier: tier });
+        });
+      } catch (error) {
+        // Only settings that were sent are named, so each try sends fewer and this ends
+        const refusal = refusedSettings(error, sent);
+        if (!refusal) {
+          throw error;
+        }
+        for (const setting of refusal.settings) {
+          omitted.add(setting);
+        }
+        if (refusal.always) {
+          this.refused.set(model.id, new Set([...this.refused.get(model.id) ?? [], ...refusal.settings]));
+        }
+      }
+    }
+  }
+
+  /**
    * Build the Converse input from a generic @aeye/core Request, without the
    * guardrail, whose shape differs between Converse and ConverseStream.
    */
@@ -812,7 +856,8 @@ export class AWSBedrockProvider implements Provider<AWSBedrockConfig> {
       inferenceConfig: {
         maxTokens,
         temperature: request.temperature,
-        topP: request.topP,
+        // A model that takes one sampling setting or the other is sent the temperature
+        topP: options.samplingTogether || request.temperature === undefined ? request.topP : undefined,
         stopSequences: request.stop
           ? Array.isArray(request.stop) ? request.stop : [request.stop]
           : undefined,
@@ -835,9 +880,9 @@ export class AWSBedrockProvider implements Provider<AWSBedrockConfig> {
     const guardrail = this.config.guardrail;
 
     try {
-      const { command, response } = await this.byProfileWhenRequired(model.id, async () => {
+      const { command, response } = await this.withoutRefusedSettings(model, request, ctx, async input => {
         const command = new ConverseCommand({
-          ...await this.convertRequestToConverse(model, request, ctx),
+          ...input,
           guardrailConfig: guardrail && { guardrailIdentifier: guardrail.guardrailIdentifier, guardrailVersion: guardrail.guardrailVersion, trace: guardrail.trace },
         });
         await this.config.hooks?.chat?.beforeRequest?.(request, command, ctx);
@@ -864,8 +909,8 @@ export class AWSBedrockProvider implements Provider<AWSBedrockConfig> {
     const model = getModel(modelInput);
 
     try {
-      const { command, response } = await this.byProfileWhenRequired(model.id, async () => {
-        const command = new ConverseStreamCommand({ ...await this.convertRequestToConverse(model, request, ctx), guardrailConfig: this.config.guardrail });
+      const { command, response } = await this.withoutRefusedSettings(model, request, ctx, async input => {
+        const command = new ConverseStreamCommand({ ...input, guardrailConfig: this.config.guardrail });
         await this.config.hooks?.chat?.beforeRequest?.(request, command, ctx);
         return { command, response: await this.bedrockRuntimeClient.send(command) };
       });

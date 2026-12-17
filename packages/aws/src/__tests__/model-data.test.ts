@@ -56,13 +56,12 @@ describe.each(chat.map(m => [m.id, m] as const))('%s', (_, model) => {
   it('is sent only what its data says it takes', async () => {
     const input = await sent(everything(model));
     const fields = (input.additionalModelRequestFields ?? {}) as Record<string, any>;
-    const params = model.supportedParameters;
-    if (params?.size) {
-      if (!params.has('temperature')) expect(input.inferenceConfig?.temperature).toBeUndefined();
-      if (!params.has('topP')) expect(input.inferenceConfig?.topP).toBeUndefined();
-      if (!params.has('stop')) expect(input.inferenceConfig?.stopSequences).toBeUndefined();
-      if (!params.has('serviceTier')) expect(input.serviceTier).toBeUndefined();
-    }
+    const params = model.supportedParameters!;
+    expect(params?.size).toBeGreaterThan(0);
+    if (!params.has('temperature')) expect(input.inferenceConfig?.temperature).toBeUndefined();
+    if (!params.has('topP')) expect(input.inferenceConfig?.topP).toBeUndefined();
+    if (!params.has('stop')) expect(input.inferenceConfig?.stopSequences).toBeUndefined();
+    if (!params.has('serviceTier')) expect(input.serviceTier).toBeUndefined();
     // Reasoning is sent the way the data says, and only that way
     if (!options.reasoning.startsWith('claude')) expect(fields.thinking).toBeUndefined();
     if (options.reasoning !== 'nova') expect(fields.reasoningConfig).toBeUndefined();
@@ -79,6 +78,22 @@ describe.each(chat.map(m => [m.id, m] as const))('%s', (_, model) => {
     if (!model.capabilities.has('toolsStrict')) {
       expect(input.toolConfig?.tools?.some(t => t.toolSpec?.strict)).toBeFalsy();
     }
+  });
+
+  it('is sent every setting its data lists', async () => {
+    const input = await sent(everything(model, { reason: undefined }));
+    const params = model.supportedParameters!;
+    expect({
+      temperature: input.inferenceConfig?.temperature,
+      topP: input.inferenceConfig?.topP,
+      stop: input.inferenceConfig?.stopSequences,
+      serviceTier: input.serviceTier?.type,
+    }).toEqual({
+      temperature: params.has('temperature') ? 0.5 : undefined,
+      topP: params.has('topP') && options.samplingTogether ? 0.9 : undefined,
+      stop: params.has('stop') ? ['END'] : undefined,
+      serviceTier: params.has('serviceTier') ? 'flex' : undefined,
+    });
   });
 
   it('is never sent thinking: disabled when it can\'t turn thinking off', async () => {

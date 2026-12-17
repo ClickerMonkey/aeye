@@ -143,6 +143,23 @@ and [ConverseStream](https://docs.aws.amazon.com/bedrock/latest/APIReference/API
 | `metadata` | `requestMetadata`, for filtering invocation logs |
 | `extra` | `additionalModelRequestFields`, merged over the provider's own fields |
 
+### Settings a model doesn't take
+
+Bedrock fails the whole request when a model is sent a setting it refuses (`temperature` is
+deprecated for this model). Such a setting is left out instead, and the model answers:
+
+- **By the model's data.** `awsModels` from `@aeye/models` lists what each chat model takes
+  (`supportedParameters`), and the rest is never sent. Claude from Opus 4.7 and Sonnet 5 on and
+  Kimi K3 take no `temperature` or `topP`; GPT-5.4 and later take no `stop` either; many models have
+  no `serviceTier`.
+- **By Bedrock's answer**, for a model called without that data: when the error names `temperature`,
+  `topP`, stop sequences or the service tier as unsupported, the call is made again without it. What a
+  model refuses in any request is left out of its later calls through the same provider. Other
+  errors, such as a temperature out of range, are reported.
+
+Claude after Sonnet 4 takes `temperature` or `topP`, not both (`providerOptions.aws.samplingTogether: false`),
+and is sent the temperature when a request has both.
+
 ### Reasoning
 
 How a model reasons is its data, `providerOptions.aws.reasoning` (`@aeye/models` sets it for each Bedrock model; nothing is read from the id). A model without it sends `reasoning_effort` when it lists `reasoningEfforts`, and nothing otherwise.

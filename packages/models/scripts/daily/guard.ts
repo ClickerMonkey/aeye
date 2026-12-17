@@ -51,14 +51,15 @@ export interface SourceChange {
   readonly dropped: string[];
   /** Models it lists again after they were missing. */
   readonly back: string[];
-  /** Models it still lists, but with a capability or all their prices gone. */
+  /** Models it still lists, but with a capability, all their prices or all their parameters gone. */
   readonly reduced: string[];
 }
 
-/** Whether a model lost a capability, or every price it had. */
+/** Whether a model lost a capability, every price it had, or every parameter (it would then be sent ones it refuses). */
 function lostData(before: ModelInfo, after: ModelInfo): boolean {
   return [...before.capabilities].some(capability => !after.capabilities.has(capability))
-    || (Object.keys(before.pricing).length > 0 && Object.keys(after.pricing).length === 0);
+    || (Object.keys(before.pricing).length > 0 && Object.keys(after.pricing).length === 0)
+    || (!!before.supportedParameters?.size && !after.supportedParameters?.size);
 }
 
 /** What changed in one source. */
