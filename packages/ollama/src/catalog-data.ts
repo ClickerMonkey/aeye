@@ -778,7 +778,7 @@ export const OLLAMA_CATALOG_DATA: readonly OllamaCatalogModel[] = [
           "tools",
           "reasoning"
         ],
-        "digest": "e118e4d12a70"
+        "digest": "ef5241626449"
       }
     ],
     "recommended": "27b",
@@ -812,7 +812,7 @@ export const OLLAMA_CATALOG_DATA: readonly OllamaCatalogModel[] = [
           "tools",
           "reasoning"
         ],
-        "digest": "459a8d86cc84"
+        "digest": "38658790d3d7"
       }
     ],
     "recommended": "35b-a3b",

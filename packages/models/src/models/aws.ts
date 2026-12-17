@@ -381,8 +381,7 @@ export const awsModels: ModelInfo[] = [{
   supportedParameters: new Set(['maxTokens', 'stop', 'tools', 'toolChoice', 'temperature', 'topP']),
   pricing: {
     text: {
-      input: 0.25,
-      output: 1.25
+      input: 0.25
     }
   },
   retiresAt: '2026-09-10',
@@ -461,8 +460,8 @@ export const awsModels: ModelInfo[] = [{
   supportedParameters: new Set(['maxTokens', 'stop', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason', 'toolsStrict']),
   pricing: {
     text: {
-      output: 50,
       input: 10,
+      output: 50,
       cached: 0.25,
       cacheWrite: 12.5
     }
@@ -505,8 +504,8 @@ export const awsModels: ModelInfo[] = [{
     text: {
       cacheWrite: 10,
       cached: 0.2,
-      output: 40,
-      input: 8
+      input: 8,
+      output: 40
     }
   },
   schema: {
@@ -545,10 +544,10 @@ export const awsModels: ModelInfo[] = [{
   supportedParameters: new Set(['maxTokens', 'stop', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason', 'serviceTier', 'toolsStrict', 'temperature', 'topP']),
   pricing: {
     text: {
+      cacheWrite: 1.25,
       input: 1,
       cached: 0.1,
-      output: 5,
-      cacheWrite: 1.25
+      output: 5
     }
   },
   schema: {
@@ -590,8 +589,8 @@ export const awsModels: ModelInfo[] = [{
     text: {
       cacheWrite: 0.125,
       cached: 0.01,
-      input: 0.1,
-      output: 0.5
+      output: 0.5,
+      input: 0.1
     }
   },
   schema: {
@@ -617,6 +616,7 @@ export const awsModels: ModelInfo[] = [{
       "eu.anthropic.claude-haiku-5-5",
       "au.anthropic.claude-haiku-5-5",
       "jp.anthropic.claude-haiku-5-5",
+      "in.anthropic.claude-haiku-5-5",
       "global.anthropic.claude-haiku-5-5"
     ]
   }
@@ -631,9 +631,9 @@ export const awsModels: ModelInfo[] = [{
   supportedParameters: new Set(['maxTokens', 'stop', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason', 'toolsStrict']),
   pricing: {
     text: {
+      input: 10,
       cached: 0.25,
       output: 50,
-      input: 10,
       cacheWrite: 12.5
     }
   },
@@ -715,9 +715,9 @@ export const awsModels: ModelInfo[] = [{
   supportedParameters: new Set(['maxTokens', 'stop', 'tools', 'toolChoice', 'reason', 'temperature', 'topP']),
   pricing: {
     text: {
+      input: 15,
       cached: 1.5,
       output: 75,
-      input: 15,
       cacheWrite: 18.75
     }
   },
@@ -755,9 +755,9 @@ export const awsModels: ModelInfo[] = [{
   pricing: {
     text: {
       output: 25,
+      input: 5,
       cached: 0.5,
-      cacheWrite: 6.25,
-      input: 5
+      cacheWrite: 6.25
     }
   },
   retiresAt: '2027-05-23',
@@ -837,10 +837,10 @@ export const awsModels: ModelInfo[] = [{
   supportedParameters: new Set(['maxTokens', 'stop', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason', 'toolsStrict']),
   pricing: {
     text: {
-      cached: 0.5,
-      input: 5,
       cacheWrite: 6.25,
-      output: 25
+      cached: 0.5,
+      output: 25,
+      input: 5
     }
   },
   schema: {
@@ -963,9 +963,9 @@ export const awsModels: ModelInfo[] = [{
   supportedParameters: new Set(['maxTokens', 'stop', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason', 'toolsStrict']),
   pricing: {
     text: {
-      output: 20,
       input: 4,
       cached: 0.2,
+      output: 20,
       cacheWrite: 5
     }
   },
@@ -1005,14 +1005,7 @@ export const awsModels: ModelInfo[] = [{
   tier: 'efficient',
   capabilities: new Set(['chat', 'tools', 'streaming', 'vision', 'reasoning', 'zdr']),
   supportedParameters: new Set(['maxTokens', 'stop', 'tools', 'toolChoice', 'reason', 'temperature', 'topP']),
-  pricing: {
-    text: {
-      input: 3,
-      cached: 0.3,
-      cacheWrite: 3.75,
-      output: 15
-    }
-  },
+  pricing: {},
   retiresAt: '2026-10-14',
   schema: {
     base: "anthropic"
@@ -1049,10 +1042,10 @@ export const awsModels: ModelInfo[] = [{
   supportedParameters: new Set(['maxTokens', 'stop', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason', 'serviceTier', 'toolsStrict', 'temperature', 'topP']),
   pricing: {
     text: {
-      cacheWrite: 3.75,
-      output: 15,
       cached: 0.3,
-      input: 3
+      input: 3,
+      cacheWrite: 3.75,
+      output: 15
     }
   },
   retiresAt: '2027-04-08',
@@ -1093,9 +1086,9 @@ export const awsModels: ModelInfo[] = [{
   pricing: {
     text: {
       cacheWrite: 3.75,
-      output: 15,
       input: 3,
-      cached: 0.3
+      cached: 0.3,
+      output: 15
     }
   },
   reasoningEfforts: ["low","medium","high","max"],
@@ -1136,8 +1129,8 @@ export const awsModels: ModelInfo[] = [{
   pricing: {
     text: {
       cacheWrite: 2.5,
-      input: 2,
       output: 10,
+      input: 2,
       cached: 0.2
     }
   },
@@ -1177,9 +1170,9 @@ export const awsModels: ModelInfo[] = [{
   supportedParameters: new Set(['maxTokens', 'stop', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason', 'toolsStrict']),
   pricing: {
     text: {
+      input: 2,
       cacheWrite: 2.5,
       cached: 0.1,
-      input: 2,
       output: 10
     }
   },
@@ -2656,8 +2649,8 @@ export const awsModels: ModelInfo[] = [{
   pricing: {
     text: {
       input: 20,
-      cached: 2,
       cacheWrite: 25,
+      cached: 2,
       output: 100
     }
   },
@@ -2965,9 +2958,9 @@ export const awsModels: ModelInfo[] = [{
   pricing: {
     text: {
       output: 10,
+      cached: 0.2,
       cacheWrite: 2.5,
-      input: 2,
-      cached: 0.2
+      input: 2
     }
   },
   providerOptions: {
@@ -3687,8 +3680,8 @@ export const awsModels: ModelInfo[] = [{
   supportedParameters: new Set(['maxTokens', 'temperature', 'topP', 'stop', 'tools', 'toolChoice']),
   pricing: {
     text: {
-      input: 0.6,
-      output: 6
+      output: 6,
+      input: 0.6
     }
   },
   retiresAt: '2027-03-21',

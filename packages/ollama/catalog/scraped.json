@@ -603,10 +603,10 @@
     "sizes": [
       "27b"
     ],
-    "latestDigest": "e118e4d12a70",
+    "latestDigest": "ef5241626449",
     "tags": {
       "27b": {
-        "digest": "e118e4d12a70",
+        "digest": "ef5241626449",
         "contextLength": 262144,
         "inputs": [
           "Text",
@@ -627,10 +627,10 @@
       "thinking"
     ],
     "sizes": [],
-    "latestDigest": "459a8d86cc84",
+    "latestDigest": "38658790d3d7",
     "tags": {
       "35b-a3b": {
-        "digest": "459a8d86cc84",
+        "digest": "38658790d3d7",
         "contextLength": 1048576,
         "inputs": [
           "Text",
