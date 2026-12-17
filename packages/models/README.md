@@ -96,8 +96,16 @@ Ollama's library and registry; see packages/ollama/README.md), then pushes the r
   is held back alone: its files stay as they were while the others are pushed and published. When
   the drop is real, run the workflow by hand with `accept_drop` set to the source
   (`MODELS_ACCEPT_DROP`); its missing models are then kept as deprecated;
-- the catalog and the packages it is built on build, and the tests of the packages that read it
-  pass (`scripts/daily/build-test.ps1`; again after a rebase when main moved during the run).
+- `npm run models:verify`: the catalog and the packages it is built on build, and the unit tests of the
+  packages that read it pass (`scripts/daily/build-test.ps1`; again after a rebase when main moved during
+  the run). When they fail, each source's new data is tried alone and only the ones that fail are held
+  back. Live provider tests never run here, so a provider's outage or an empty balance can't stop the
+  models.
+
+The same goes for data lost without models going missing: a source where more than 15% of the models
+lose a capability, or all their prices, parameters, reasoning efforts or embedding sizes, is held back.
+A chat model whose provider gives no price, limits or parameters gets OpenRouter's for the same model
+(`scripts/fill.ts`; named in `metadata.fromOpenRouter`).
 
 A refusal, a held-back or failed source, or a day with no feed opens (or comments on) an issue
 labelled `models-refresh`.

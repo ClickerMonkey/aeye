@@ -12,7 +12,7 @@
  *   they were at the revision) and the others go on. Its name goes to
  *   `--held=<file>` so the workflow opens an issue.
  *
- * A source whose models are still listed but suddenly lost capabilities or prices, past the same limits, is held
+ * A source whose models are still listed but suddenly lost capabilities, prices or other data, past the same limits, is held
  * back too: its docs pages couldn't be read, or changed shape.
  *
  * A drop someone reviewed and found real is accepted by naming its source in
@@ -28,6 +28,7 @@ import * as fs from 'fs/promises';
 import * as path from 'path';
 import { fileURLToPath } from 'url';
 import type { ModelInfo } from '@aeye/ai';
+import { hasPrice } from '../fill.js';
 import { fromJSON, isMissing } from '../scraped.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -51,15 +52,20 @@ export interface SourceChange {
   readonly dropped: string[];
   /** Models it lists again after they were missing. */
   readonly back: string[];
-  /** Models it still lists, but with a capability, all their prices or all their parameters gone. */
+  /** Models it still lists, but with a capability, or all their prices, parameters, efforts or embedding sizes, gone. */
   readonly reduced: string[];
 }
 
-/** Whether a model lost a capability, every price it had, or every parameter (it would then be sent ones it refuses). */
+/**
+ * Whether a model lost a capability, or everything of a kind it had: its prices (an empty `text: {}` is no price),
+ * parameters (it would then be sent ones it refuses), reasoning efforts, or embedding sizes.
+ */
 function lostData(before: ModelInfo, after: ModelInfo): boolean {
   return [...before.capabilities].some(capability => !after.capabilities.has(capability))
-    || (Object.keys(before.pricing).length > 0 && Object.keys(after.pricing).length === 0)
-    || (!!before.supportedParameters?.size && !after.supportedParameters?.size);
+    || (hasPrice(before.pricing) && !hasPrice(after.pricing))
+    || (!!before.supportedParameters?.size && !after.supportedParameters?.size)
+    || (!!before.reasoningEfforts?.length && !after.reasoningEfforts?.length)
+    || (!!before.embedding?.dimensions && !after.embedding?.dimensions);
 }
 
 /** What changed in one source. */
@@ -84,7 +90,7 @@ export function dropProblem(change: SourceChange, limit = 0.15, min = 3): string
     return `${change.provider} stopped listing ${change.dropped.length} of its ${change.before} models at once (over ${Math.round(limit * 100)}%)`;
   }
   if (change.reduced.length > min && change.reduced.length > change.before * limit) {
-    return `${change.provider} lost capabilities or prices on ${change.reduced.length} of its ${change.before} models at once (over ${Math.round(limit * 100)}%)`;
+    return `${change.provider} lost capabilities, prices or other data on ${change.reduced.length} of its ${change.before} models at once (over ${Math.round(limit * 100)}%)`;
   }
   return undefined;
 }
@@ -138,7 +144,7 @@ export function summary(changes: readonly SourceChange[], problems: readonly str
   if (plan.held.length) {
     lines.push('', 'Held back (kept as they were; the other sources went on):', ...plan.held.map(h => `- ${h.problem}`));
     for (const c of changes.filter(c => held.has(c.provider))) if (c.dropped.length) lines.push(`  - ${c.provider} would have deprecated: ${list(c.dropped)}`);
-    for (const c of changes.filter(c => held.has(c.provider))) if (c.reduced.length) lines.push(`  - ${c.provider} models that lost capabilities or prices: ${list(c.reduced)}`);
+    for (const c of changes.filter(c => held.has(c.provider))) if (c.reduced.length) lines.push(`  - ${c.provider} models that lost capabilities, prices or other data: ${list(c.reduced)}`);
     lines.push('', 'If the drop is real, run the workflow by hand with `accept_drop` set to the source to take it.');
   }
   if (problems.length) lines.unshift('Refused:', ...problems.map(p => `- ${p}`), '', 'Changes the scrape would have made:');

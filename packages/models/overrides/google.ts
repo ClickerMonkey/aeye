@@ -129,6 +129,7 @@ export const overrides: ProviderOverrides = {
     // Served under another model's name, priced as it (/docs/deprecations, /docs/models "Latest")
     'gemini-3.5-flash': { providerOptions: { google: { aliasOf: 'gemini-3.6-flash' } } },
     'gemini-3.7-flash': { providerOptions: { google: { aliasOf: 'gemini-3.8-flash' } } },
+    'gemini-4-argon': { providerOptions: { google: { aliasOf: 'gemini-4-carbon' } } }, // routed to it since 2026-12-15, at its prices
     // (no docs page of their own: Flex and Priority inference as their targets)
     'gemini-3.1-pro-preview-customtools': { supportedParameters: { add: ['serviceTier'] }, providerOptions: { google: { aliasOf: 'gemini-3.1-pro-preview' } } },
     'gemini-flash-latest': { supportedParameters: { add: ['serviceTier'] }, providerOptions: { google: { aliasOf: 'gemini-3.8-flash' } } },

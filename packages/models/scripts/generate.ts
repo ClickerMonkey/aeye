@@ -1,6 +1,7 @@
 /**
  * `npm run models:merge`: regenerate `src/models/<provider>.ts` from
- * `scraped/<provider>.json` with `overrides/<provider>.ts` merged in, and
+ * `scraped/<provider>.json` with `overrides/<provider>.ts` merged in (and
+ * blanks filled from `scraped/openrouter.json`, see fill.ts), and
  * print what changed against the files it replaces: models added and
  * removed, and per model the capabilities, parameters, schema rules and
  * provider options that changed. Stale overrides (for models the scrape no
@@ -16,6 +17,7 @@ import * as path from 'path';
 import { fileURLToPath, pathToFileURL } from 'url';
 import type { ModelInfo } from '@aeye/ai';
 import { generateMainIndexTS, generateModelsIndexTS, generateModelTS } from './codegen.js';
+import { fillFromOpenRouter } from './fill.js';
 import { mergeOverrides, type MergeReport } from './merge.js';
 import { readScraped, toJSON } from './scraped.js';
 import type { ProviderOverrides } from '../overrides/types.js';
@@ -125,6 +127,7 @@ export function formatDiff(diff: CatalogDiff, report?: MergeReport, limit = 25):
 /** Merge and write some catalogs; returns the diffs. */
 export async function generate(names?: readonly string[], opts: { check?: boolean; quiet?: boolean } = {}): Promise<Array<{ diff: CatalogDiff; report: MergeReport }>> {
   const results: Array<{ diff: CatalogDiff; report: MergeReport }> = [];
+  const openrouter = await readScraped('openrouter') ?? [];
   for (const { provider, exportName } of CATALOGS) {
     if (names?.length && !names.includes(provider)) continue;
     const scraped = await readScraped(provider);
@@ -133,7 +136,8 @@ export async function generate(names?: readonly string[], opts: { check?: boolea
       continue;
     }
     const overrides = await loadOverrides(provider);
-    const { models, report } = mergeOverrides(scraped, overrides);
+    const { models: merged, report } = mergeOverrides(scraped, overrides);
+    const models = fillFromOpenRouter(provider, merged, openrouter);
     models.sort((a, b) => a.id.localeCompare(b.id));
     const before = await currentModels(provider, exportName);
     const diff = diffCatalog(provider, before, models);

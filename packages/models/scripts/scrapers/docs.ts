@@ -16,10 +16,15 @@ import { REASONING_EFFORTS, type ReasoningEffort } from '@aeye/core';
 export async function fetchMarkdown(url: string, { tries = 4, delay = 1000 }: { tries?: number; delay?: number } = {}): Promise<string | undefined> {
   for (let attempt = 1; ; attempt++) {
     let problem: string;
+    let wait = delay * 2 ** (attempt - 1);
     try {
       const response = await fetch(url, { signal: AbortSignal.timeout(60_000) });
       if (response.status === 404 || response.status === 410) return undefined;
       const text = await response.text();
+      if (response.status === 429) {
+        // As long as the site asks for, up to 2 minutes
+        wait = Math.max(wait * 5, Math.min(Number(response.headers.get('retry-after')) || 0, 120) * 1000);
+      }
       if (!response.ok) problem = `HTTP ${response.status}`;
       else if (/^\s*<(!doctype|html)/i.test(text)) problem = 'an HTML page instead of Markdown';
       else return text;
@@ -27,7 +32,7 @@ export async function fetchMarkdown(url: string, { tries = 4, delay = 1000 }: { 
       problem = error instanceof Error ? error.message : String(error);
     }
     if (attempt >= tries) throw new Error(`Could not read ${url}: ${problem}`);
-    await new Promise(resolve => setTimeout(resolve, delay * 2 ** (attempt - 1)));
+    await new Promise(resolve => setTimeout(resolve, wait));
   }
 }
 

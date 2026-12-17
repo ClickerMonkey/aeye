@@ -19,7 +19,22 @@ export const googleModels: ModelInfo[] = [{
   tokenizer: 'Gemini',
   capabilities: new Set(['chat', 'streaming', 'vision', 'json', 'tools', 'toolsStrict', 'structured', 'videoInput', 'hearing', 'reasoning']),
   supportedParameters: new Set(['maxTokens', 'stop', 'seed', 'responseFormat', 'structuredOutput', 'tools', 'toolChoice', 'toolsStrict', 'reason', 'serviceTier', 'frequencyPenalty', 'presencePenalty', 'temperature', 'topP']),
-  pricing: {},
+  pricing: {
+    text: {
+      input: 0.3,
+      output: 2.5,
+      cached: 0.03
+    },
+    audio: {
+      input: 1
+    },
+    reasoning: {
+      output: 2.5
+    },
+    tools: {
+      web_search: 0.014
+    }
+  },
   reasoningEfforts: ["none","minimal","low","medium","high","max"],
   retiresAt: '2026-12-01',
   schema: {
@@ -70,7 +85,10 @@ export const googleModels: ModelInfo[] = [{
     fileSearch: true,
     googleMaps: true,
     batch: true,
-    docs: "https://aistudio.google.com/docs/models/gemini-2.5-flash"
+    docs: "https://aistudio.google.com/docs/models/gemini-2.5-flash",
+    fromOpenRouter: [
+      "pricing"
+    ]
   }
 }, {
   id: 'gemini-2.5-flash-image',
@@ -330,7 +348,22 @@ export const googleModels: ModelInfo[] = [{
   tokenizer: 'Gemini',
   capabilities: new Set(['chat', 'streaming', 'vision', 'json', 'tools', 'toolsStrict', 'structured', 'files', 'videoInput', 'hearing', 'reasoning']),
   supportedParameters: new Set(['maxTokens', 'stop', 'seed', 'responseFormat', 'structuredOutput', 'tools', 'toolChoice', 'toolsStrict', 'reason', 'serviceTier', 'temperature', 'topP']),
-  pricing: {},
+  pricing: {
+    text: {
+      input: 1.25,
+      output: 10,
+      cached: 0.125
+    },
+    audio: {
+      input: 1.25
+    },
+    reasoning: {
+      output: 10
+    },
+    tools: {
+      web_search: 0.014
+    }
+  },
   reasoningEfforts: ["minimal","low","medium","high","max"],
   retiresAt: '2026-12-01',
   schema: {
@@ -381,7 +414,10 @@ export const googleModels: ModelInfo[] = [{
     fileSearch: true,
     googleMaps: true,
     batch: true,
-    docs: "https://aistudio.google.com/docs/models/gemini-2.5-pro"
+    docs: "https://aistudio.google.com/docs/models/gemini-2.5-pro",
+    fromOpenRouter: [
+      "pricing"
+    ]
   }
 }, {
   id: 'gemini-2.5-pro-preview-tts',
@@ -2077,7 +2113,8 @@ export const googleModels: ModelInfo[] = [{
       serverToolInvocations: true,
       toolsWithOutput: true,
       kind: "chat",
-      explicitCaching: false
+      explicitCaching: false,
+      aliasOf: "gemini-4-carbon"
     }
   },
   privacy: {
@@ -2106,22 +2143,6 @@ export const googleModels: ModelInfo[] = [{
     googleMaps: true,
     computerUse: true,
     batch: true,
-    batchPricing: {
-      input: 2,
-      output: 10
-    },
-    flexPricing: {
-      input: 2,
-      output: 10
-    },
-    priorityPricing: {
-      input: 7.2,
-      output: 36
-    },
-    contributorPricing: {
-      input: 2,
-      output: 10
-    },
     docs: "https://aistudio.google.com/docs/models/gemini-4-argon"
   }
 }, {
@@ -2296,10 +2317,6 @@ export const googleModels: ModelInfo[] = [{
       input: 2.7,
       output: 13.5
     },
-    contributorPricing: {
-      input: 0.75,
-      output: 3.75
-    },
     docs: "https://aistudio.google.com/docs/models/gemini-4-hydrogen"
   }
 }, {
@@ -2439,6 +2456,57 @@ export const googleModels: ModelInfo[] = [{
     ],
     defaults: {},
     docs: "https://aistudio.google.com/docs/models/gemini-decision-1"
+  }
+}, {
+  id: 'gemini-decision-2',
+  provider: 'google',
+  name: 'Gemini Decision 2',
+  contextWindow: 262144,
+  maxOutputTokens: 1,
+  tier: 'efficient',
+  tokenizer: 'Gemini',
+  capabilities: new Set(['decision', 'vision', 'hearing', 'videoInput', 'files']),
+  pricing: {
+    text: {
+      input: 0.1
+    },
+    image: {
+      input: 0.1
+    },
+    audio: {
+      input: 0.1
+    }
+  },
+  schema: {
+    base: "google"
+  },
+  providerOptions: {
+    google: {
+      thinking: {
+        style: "none"
+      },
+      partMediaResolution: true,
+      functionResponseParts: true,
+      thoughtSignatures: true,
+      serverToolInvocations: true,
+      toolsWithOutput: true,
+      kind: "decision",
+      explicitCaching: false
+    }
+  },
+  maxQuestions: 1000,
+  privacy: {
+    zdr: false,
+    reason: "the Gemini API logs prompts and responses for abuse monitoring and offers no zero data retention (Vertex AI does)"
+  },
+  metadata: {
+    version: "gemini-decision-2",
+    description: "Gemini Decision 2",
+    methods: [
+      "createDecision"
+    ],
+    defaults: {},
+    docs: "https://aistudio.google.com/docs/models/gemini-decision-2"
   }
 }, {
   id: 'gemini-embedding-001',
@@ -3109,6 +3177,13 @@ export const googleModels: ModelInfo[] = [{
       topK: 64,
       maxTemperature: 2
     },
+    googleSearch: true,
+    codeExecution: true,
+    urlContext: true,
+    fileSearch: true,
+    googleMaps: true,
+    computerUse: true,
+    batch: true,
     cacheStoragePerHour: 0.5,
     scheduledPricing: {
       from: "2027-01-01",

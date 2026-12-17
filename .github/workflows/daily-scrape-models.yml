@@ -17,8 +17,10 @@ name: Daily Model Scraper
 #   as they were) while the others are pushed and published, and an issue says
 #   which. A drop someone reviewed is taken by running this by hand with
 #   `accept_drop` set to the source;
-# - the build and the tests of the packages that read the catalog pass (again
-#   after a rebase, when main moved during the run).
+# - the build and the unit tests of the packages that read the catalog pass (again
+#   after a rebase, when main moved during the run). When they fail, the sources
+#   whose new data causes it are found and held back alone (`npm run models:verify`).
+#   Live provider tests never run here: credits or an outage must not stop the models.
 #
 # A model a source stops listing stays in the catalog, marked deprecated
 # (`metadata.lifecycle: 'deprecated'`, `metadata.missingSince`); the mark is
@@ -142,10 +144,15 @@ jobs:
           "held=$held" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
 
       - name: Build and test the packages that read the catalog
+        id: verify
         if: steps.gate.outputs.run == 'true'
+        working-directory: packages/models
         run: |
-          & ./packages/models/scripts/daily/build-test.ps1
+          npm run models:verify -- "--report=$env:RUNNER_TEMP/report.md" "--held=$env:RUNNER_TEMP/held.txt"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $held = ''
+          if (Test-Path "$env:RUNNER_TEMP/held.txt") { $held = [IO.File]::ReadAllText("$env:RUNNER_TEMP/held.txt").Trim() }
+          "held=$held" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
 
       - name: Push the refresh to main
         if: steps.gate.outputs.run == 'true' && env.PUBLISH == 'true'
@@ -221,7 +228,7 @@ jobs:
             }
 
       - name: Report a failed or held-back source, a missed day, or open an issue
-        if: failure() || steps.scrape.outcome == 'failure' || steps.ollama.outcome == 'failure' || steps.guard.outputs.held != '' || (steps.gate.outputs.missed != '' && steps.gate.outputs.missed != '0')
+        if: failure() || steps.scrape.outcome == 'failure' || steps.ollama.outcome == 'failure' || steps.guard.outputs.held != '' || steps.verify.outputs.held != '' || (steps.gate.outputs.missed != '' && steps.gate.outputs.missed != '0')
         uses: actions/github-script@v9
         env:
           GUARD: ${{ steps.guard.outcome }}
@@ -229,7 +236,7 @@ jobs:
           FAILED: ${{ job.status }}
           SCRAPE: ${{ steps.scrape.outcome }}
           OLLAMA: ${{ steps.ollama.outcome }}
-          HELD: ${{ steps.guard.outputs.held }}
+          HELD: ${{ steps.verify.outputs.held || steps.guard.outputs.held }}
           MISSED: ${{ steps.gate.outputs.missed }}
           LAST: ${{ steps.gate.outputs.last }}
         with:
@@ -247,7 +254,7 @@ jobs:
             if (process.env.GATE === 'failure') leads.push(`The daily run couldn't tell whether today's feed was published ([run](${run})).`);
             else if (failed && process.env.GUARD === 'failure') leads.push(`The daily model refresh was **not pushed** ([run](${run})): files outside the data files changed.`);
             else if (failed) leads.push(`The daily model refresh failed after the safety checks ([run](${run})); nothing after the failed step ran.`);
-            if (held.length) leads.push(`Held back in [this run](${run}): ${held.join(', ')}. It looks like a broken scrape, so its models stay as they were; the other sources were refreshed. If the drop is real, run the workflow by hand with \`accept_drop\` set to the source.`);
+            if (held.length) leads.push(`Held back in [this run](${run}): ${held.join(', ')}. Its new data looks broken (details below), so its models stay as they were; the other sources were refreshed. If the drop is real, run the workflow by hand with \`accept_drop\` set to the source.`);
             if (process.env.SCRAPE === 'failure') leads.push(`Some sources failed to scrape in [this run](${run}); the others were refreshed.`);
             if (process.env.OLLAMA === 'failure') {
               const failed = read('ollama.log').split(String.fromCharCode(10)).filter((line) => line.startsWith('✗ ')).slice(0, 20).join(String.fromCharCode(10));

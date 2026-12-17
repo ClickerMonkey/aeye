@@ -126,13 +126,22 @@ function inEffect(price: Price, today: string): boolean {
 }
 
 /**
+ * A table's rows as cells of plain text. The docs write tables as HTML
+ * (since 2026-12-14), or as `{% table %}` lists with `---` between rows.
+ */
+function tableCells(table: string): string[][] {
+  const rows = /<tr>/.test(table)
+    ? [...table.matchAll(/<tr>([\s\S]*?)<\/tr>/g)].map(row => [...row[1].matchAll(/<t[hd]>([\s\S]*?)<\/t[hd]>/g)].map(cell => cell[1]))
+    : table.split(/\n\s*---\s*\n/).map(row => row.split(/\n\s*\* /).map(cell => cell.replace(/^\s*\* /, '')));
+  return rows.map(row => row.map(cell => cell.replace(/\{%[^%]*%\}/g, '').replace(/\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/\s+/g, ' ').trim()).filter(Boolean));
+}
+
+/**
  * A pricing table's rows: label and paid-tier cell (the last column).
  */
 function tableRows(table: string): Map<string, string> {
   const rows = new Map<string, string>();
-  for (const row of table.split(/\n\s*---\s*\n/).slice(1)) {
-    const cells = row.split(/\n\s*\* /).map(c => c.replace(/\{%[^%]*%\}/g, '').replace(/\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/\s+/g, ' ').trim()).filter(Boolean);
-    const [label, ...rest] = cells.map(c => c.replace(/^\* /, ''));
+  for (const [label, ...rest] of tableCells(table).slice(1)) {
     if (label && rest.length) rows.set(label, rest[rest.length - 1]);
   }
   return rows;
@@ -150,6 +159,11 @@ function pricingTabs(section: string): Map<string, Map<string, string>> {
     const table = /\{% table %\}([\s\S]*?)\{% \/table %\}/.exec(part)?.[1];
     // A page with several models prices its own first
     if (table && !tabs.has(title)) tabs.set(title, tableRows(table));
+  }
+  // HTML tables are titled by the line above them
+  for (const [, title, table] of section.matchAll(/(?:^|\n)([^\n]*)\s*<table>([\s\S]*?)<\/table>/g)) {
+    const name = /^[A-Z][A-Za-z]+$/.test(title.trim()) ? title.trim() : 'Standard';
+    if (!tabs.has(name)) tabs.set(name, tableRows(table));
   }
   if (!tabs.size) {
     const table = /\{% table %\}([\s\S]*?)\{% \/table %\}/.exec(section)?.[1];
@@ -177,7 +191,7 @@ const IMAGE_TOKENS = 1290;
  * reads, hosted search per call, and the over-200K tier, later prices and
  * other tiers (batch, flex, priority) in `extra`.
  */
-function parsePricing(section: string, kind: string, today: string): { pricing: ModelPricing; extra: Record<string, unknown> } {
+export function parsePricing(section: string, kind: string, today: string): { pricing: ModelPricing; extra: Record<string, unknown> } {
   const tabs = pricingTabs(section);
   const standard = tabs.get('Standard') ?? [...tabs.values()][0] ?? new Map<string, string>();
   const pricing: ModelPricing = {};
@@ -287,15 +301,25 @@ interface PageFacts {
 /**
  * A model page's properties table and capability badges.
  */
-function parsePage(markdown: string): PageFacts {
-  const types = /Supported data types[\s\S]*?\*\*Inputs?\*\*([^\n]*)[\s\S]*?\*\*Outputs?\*\*([^\n]*)/.exec(markdown);
-  const list = (text: string | undefined) => (text ?? '').toLowerCase().replace(/\band\b/g, ',').split(/[,/]/).map(s => s.trim()).filter(Boolean);
+export function parsePage(markdown: string): PageFacts {
+  // Each list follows its label on the same line, or (since 2026-12-14) on the lines below it
+  const types = /Supported data types[\s\S]*?\*\*Inputs?\*\*([\s\S]*?)\*\*Outputs?\*\*\s*([^\n]*)/.exec(markdown);
+  const list = (text: string | undefined) => (text ?? '').toLowerCase().replace(/\n\s*\*\s*$/, '').replace(/\band\b/g, ',').split(/[,/]/).map(s => s.trim()).filter(Boolean);
   const badges = new Map<string, { supported: boolean; label?: string; note?: string }>();
   for (const match of markdown.matchAll(/\[\*\*([^*]+)\*\*\]\([^)]*\)\s*\{% badge (?:label=([^%]*?) )?type="([a-z-]+)" \/%\}([^{]*)/g)) {
     badges.set(match[1].trim(), { supported: match[3] === 'supported', label: match[2]?.trim(), note: match[4].replace(/\s+/g, ' ').trim() || undefined });
   }
+  // Without badge tags: `supported`, `not-supported` or `Supported (low, medium, high)` on the line below
+  const plain = /\[\*\*([^*]+)\*\*\]\([^)]*\)\s*\n\s*(not[- ]supported|supported)\b(?: \(([^)\n]*)\))?/gi;
+  const capabilities = /\nCapabilities\s*\n[\s\S]*?<\/tr>/.exec(markdown)?.[0] ?? '';
+  for (const [, name, state, label] of capabilities.matchAll(plain)) {
+    badges.set(name.trim(), { supported: /^supported/i.test(state), label: label?.trim() });
+  }
   const consumption = new Map<string, boolean>();
-  const options = /Consumption options[\s\S]*?(?=\n\s*---)/.exec(markdown)?.[0] ?? '';
+  const options = /Consumption options[\s\S]*?(?=\n\s*---|<\/tr>)/.exec(markdown)?.[0] ?? '';
+  for (const [, name, state] of options.matchAll(plain)) {
+    consumption.set(name.trim(), /^supported/i.test(state));
+  }
   for (const match of options.matchAll(/\[\*\*([^*]+)\*\*\]\([^)]*\)\s*\{% badge (?:label=[^%]*? )?type="([a-z-]+)"/g)) {
     consumption.set(match[1].trim(), match[2] === 'supported');
   }
@@ -314,7 +338,9 @@ function parsePage(markdown: string): PageFacts {
  * 1536, 3072` (a range and the recommended sizes), or a plain list of sizes.
  */
 export function parseDimensions(markdown: string): PageFacts['dimensions'] {
-  const line = /Output dimension[^\n]*/i.exec(markdown)?.[0]?.replace(/^[^*]*\*\*[^*]*\*\*/, '');
+  // The sizes follow the bold label on its line, or on the next one
+  const [, inline, below] = /Output dimension[^\n*]*\*\*([^\n]*)(?:\n([^\n]*))?/i.exec(markdown) ?? [];
+  const line = /\d/.test(inline ?? '') ? inline : below;
   if (!line) return undefined;
   const numbers = (text: string | undefined) => (text ?? '').replace(/(\d),(\d{3})\b/g, '$1$2').split(/[^\d]+/).filter(Boolean).map(Number).filter(n => n >= 1);
   const range = /(\d[\d,]*)\s*(?:-|–|to)\s*(\d[\d,]*)/.exec(line);
@@ -352,8 +378,15 @@ function pricingSections(markdown: string): Map<string, string> {
 /**
  * Shutdown dates on the deprecations page, by model id.
  */
-function shutdownDates(markdown: string): Map<string, string> {
+export function shutdownDates(markdown: string): Map<string, string> {
   const dates = new Map<string, string>();
+  for (const [, table] of markdown.matchAll(/<table>([\s\S]*?)<\/table>/g)) {
+    for (const [model = '', , shutdown = ''] of tableCells(table)) {
+      const id = /^`([a-z0-9.-]+)`/.exec(model)?.[1];
+      const date = /^[A-Z][a-z]+ \d{1,2}, \d{4}/.exec(shutdown)?.[0];
+      if (id && date) dates.set(id, isoDate(date)!);
+    }
+  }
   for (const match of markdown.matchAll(/\*\s+`([a-z0-9.-]+)`\s*\n\s*\*\s+[^\n]*\n\s*\*\s+([A-Z][a-z]+ \d{1,2}, \d{4})/g)) {
     const date = isoDate(match[2]);
     if (date) dates.set(match[1], date);

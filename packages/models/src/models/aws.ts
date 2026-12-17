@@ -3837,7 +3837,12 @@ export const awsModels: ModelInfo[] = [{
   tier: 'efficient',
   capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'reasoning', 'zdr']),
   supportedParameters: new Set(['maxTokens', 'temperature', 'topP', 'stop', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason', 'serviceTier']),
-  pricing: {},
+  pricing: {
+    text: {
+      input: 0.0697,
+      output: 1.4
+    }
+  },
   reasoningEfforts: ["low","medium","high","xhigh","max"],
   privacy: {
     zdr: true,
@@ -3849,6 +3854,9 @@ export const awsModels: ModelInfo[] = [{
     inferenceIds: [
       "us.zai.glm-5.3",
       "global.zai.glm-5.3"
+    ],
+    fromOpenRouter: [
+      "pricing"
     ]
   }
 }, {

@@ -13,10 +13,7 @@
    "json",
    "tools",
    "toolsStrict",
-   "structured",
-   "files",
-   "videoInput",
-   "hearing"
+   "structured"
   ],
   "supportedParameters": [
    "maxTokens",
@@ -64,10 +61,7 @@
    "json",
    "tools",
    "toolsStrict",
-   "structured",
-   "files",
-   "videoInput",
-   "hearing"
+   "structured"
   ],
   "supportedParameters": [
    "maxTokens",
@@ -162,14 +156,13 @@
    "chat",
    "streaming",
    "vision",
+   "image",
    "json",
-   "tools",
-   "toolsStrict",
    "structured",
-   "files",
+   "reasoning",
    "videoInput",
    "hearing",
-   "reasoning"
+   "files"
   ],
   "supportedParameters": [
    "maxTokens",
@@ -177,9 +170,7 @@
    "seed",
    "responseFormat",
    "structuredOutput",
-   "tools",
-   "toolChoice",
-   "toolsStrict",
+   "imageMultiple",
    "reason"
   ],
   "pricing": {
@@ -187,7 +178,7 @@
   },
   "providerOptions": {
    "google": {
-    "kind": "chat",
+    "kind": "image",
     "explicitCaching": false
    }
   },
@@ -219,14 +210,13 @@
    "chat",
    "streaming",
    "vision",
+   "image",
    "json",
-   "tools",
-   "toolsStrict",
    "structured",
-   "files",
+   "reasoning",
    "videoInput",
    "hearing",
-   "reasoning"
+   "files"
   ],
   "supportedParameters": [
    "maxTokens",
@@ -234,9 +224,7 @@
    "seed",
    "responseFormat",
    "structuredOutput",
-   "tools",
-   "toolChoice",
-   "toolsStrict",
+   "imageMultiple",
    "reason"
   ],
   "pricing": {
@@ -244,7 +232,7 @@
   },
   "providerOptions": {
    "google": {
-    "kind": "chat",
+    "kind": "image",
     "explicitCaching": false
    }
   },
@@ -280,9 +268,6 @@
    "tools",
    "toolsStrict",
    "structured",
-   "files",
-   "videoInput",
-   "hearing",
    "reasoning"
   ],
   "supportedParameters": [
@@ -1224,7 +1209,10 @@
   "providerOptions": {
    "google": {
     "kind": "image",
-    "explicitCaching": false
+    "explicitCaching": false,
+    "thinking": {
+     "style": "level"
+    }
    }
   },
   "metadata": {
@@ -1253,7 +1241,11 @@
     "output": 0.75
    },
    "docs": "https://aistudio.google.com/docs/models/gemini-3.1-flash-lite-image"
-  }
+  },
+  "reasoningEfforts": [
+   "minimal",
+   "high"
+  ]
  },
  {
   "id": "gemini-3.1-flash-lite-preview",
@@ -2321,22 +2313,6 @@
    "googleMaps": true,
    "computerUse": true,
    "batch": true,
-   "batchPricing": {
-    "input": 2,
-    "output": 10
-   },
-   "flexPricing": {
-    "input": 2,
-    "output": 10
-   },
-   "priorityPricing": {
-    "input": 7.2,
-    "output": 36
-   },
-   "contributorPricing": {
-    "input": 2,
-    "output": 10
-   },
    "docs": "https://aistudio.google.com/docs/models/gemini-4-argon"
   },
   "reasoningEfforts": [
@@ -2542,10 +2518,6 @@
     "input": 2.7,
     "output": 13.5
    },
-   "contributorPricing": {
-    "input": 0.75,
-    "output": 3.75
-   },
    "docs": "https://aistudio.google.com/docs/models/gemini-4-hydrogen"
   },
   "reasoningEfforts": [
@@ -2701,6 +2673,51 @@
    ],
    "defaults": {},
    "docs": "https://aistudio.google.com/docs/models/gemini-decision-1"
+  }
+ },
+ {
+  "id": "gemini-decision-2",
+  "provider": "google",
+  "name": "Gemini Decision 2",
+  "contextWindow": 262144,
+  "maxOutputTokens": 1,
+  "tokenizer": "Gemini",
+  "capabilities": [
+   "decision",
+   "vision",
+   "hearing",
+   "videoInput",
+   "files"
+  ],
+  "pricing": {
+   "text": {
+    "input": 0.1
+   },
+   "image": {
+    "input": 0.1
+   },
+   "audio": {
+    "input": 0.1
+   }
+  },
+  "maxQuestions": 1000,
+  "providerOptions": {
+   "google": {
+    "kind": "decision",
+    "explicitCaching": false,
+    "thinking": {
+     "style": "none"
+    }
+   }
+  },
+  "metadata": {
+   "version": "gemini-decision-2",
+   "description": "Gemini Decision 2",
+   "methods": [
+    "createDecision"
+   ],
+   "defaults": {},
+   "docs": "https://aistudio.google.com/docs/models/gemini-decision-2"
   }
  },
  {
@@ -3502,6 +3519,13 @@
     "topK": 64,
     "maxTemperature": 2
    },
+   "googleSearch": true,
+   "codeExecution": true,
+   "urlContext": true,
+   "fileSearch": true,
+   "googleMaps": true,
+   "computerUse": true,
+   "batch": true,
    "cacheStoragePerHour": 0.5,
    "scheduledPricing": {
     "from": "2027-01-01",
@@ -3683,22 +3707,13 @@
    "streaming",
    "vision",
    "json",
-   "tools",
-   "toolsStrict",
-   "structured",
-   "files",
-   "videoInput",
-   "hearing"
+   "audio"
   ],
   "supportedParameters": [
    "maxTokens",
    "stop",
    "seed",
-   "responseFormat",
-   "structuredOutput",
-   "tools",
-   "toolChoice",
-   "toolsStrict"
+   "responseFormat"
   ],
   "pricing": {
    "text": {}
@@ -3725,6 +3740,12 @@
     "topK": 64,
     "maxTemperature": 2
    },
+   "googleSearch": false,
+   "codeExecution": false,
+   "urlContext": false,
+   "fileSearch": false,
+   "googleMaps": false,
+   "batch": false,
    "docs": "https://aistudio.google.com/docs/models/lyria-3-clip-preview"
   }
  },
@@ -3740,22 +3761,13 @@
    "streaming",
    "vision",
    "json",
-   "tools",
-   "toolsStrict",
-   "structured",
-   "files",
-   "videoInput",
-   "hearing"
+   "audio"
   ],
   "supportedParameters": [
    "maxTokens",
    "stop",
    "seed",
-   "responseFormat",
-   "structuredOutput",
-   "tools",
-   "toolChoice",
-   "toolsStrict"
+   "responseFormat"
   ],
   "pricing": {
    "text": {}
@@ -3782,6 +3794,12 @@
     "topK": 64,
     "maxTemperature": 2
    },
+   "googleSearch": false,
+   "codeExecution": false,
+   "urlContext": false,
+   "fileSearch": false,
+   "googleMaps": false,
+   "batch": false,
    "docs": "https://aistudio.google.com/docs/models/lyria-3-pro-preview"
   }
  },
@@ -3789,6 +3807,60 @@
   "id": "lyria-3.5",
   "provider": "google",
   "name": "Lyria 3.5",
+  "contextWindow": 1048576,
+  "maxOutputTokens": 65536,
+  "tokenizer": "Gemini",
+  "capabilities": [
+   "chat",
+   "streaming",
+   "vision",
+   "json",
+   "audio"
+  ],
+  "supportedParameters": [
+   "maxTokens",
+   "stop",
+   "seed",
+   "responseFormat"
+  ],
+  "pricing": {
+   "text": {}
+  },
+  "providerOptions": {
+   "google": {
+    "kind": "chat",
+    "explicitCaching": false,
+    "thinking": {
+     "style": "none"
+    }
+   }
+  },
+  "metadata": {
+   "version": "3.5",
+   "description": "Music Generation model",
+   "methods": [
+    "generateContent",
+    "countTokens"
+   ],
+   "defaults": {
+    "temperature": 1,
+    "topP": 0.95,
+    "topK": 64,
+    "maxTemperature": 2
+   },
+   "googleSearch": false,
+   "codeExecution": false,
+   "urlContext": false,
+   "fileSearch": false,
+   "googleMaps": false,
+   "batch": false,
+   "docs": "https://aistudio.google.com/docs/models/lyria-3.5"
+  }
+ },
+ {
+  "id": "lyria-4",
+  "provider": "google",
+  "name": "Lyria 4",
   "contextWindow": 1048576,
   "maxOutputTokens": 65536,
   "tokenizer": "Gemini",
@@ -3812,12 +3884,13 @@
    }
   },
   "metadata": {
-   "version": "3.5",
+   "version": "4.0",
    "description": "Music Generation model",
    "methods": [
     "generateContent",
     "countTokens"
    ],
+   "thinking": true,
    "defaults": {
     "temperature": 1,
     "topP": 0.95,
@@ -3825,7 +3898,7 @@
     "maxTemperature": 2
    },
    "batch": false,
-   "docs": "https://aistudio.google.com/docs/models/lyria-3.5"
+   "docs": "https://aistudio.google.com/docs/models/lyria-4"
   }
  },
  {

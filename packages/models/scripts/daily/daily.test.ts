@@ -66,9 +66,9 @@ describe('the push guard', () => {
   it('refuses a source whose models suddenly lose capabilities or prices (its docs were unreadable, 2026-12-14)', () => {
     const full = before.map(m => model(m.id, { capabilities: new Set(['image']), pricing: { text: { input: 1 } } }));
     const unpriced = sourceChange('google', full, full.map((m, i) => i < 10 ? model(m.id, { capabilities: new Set(['image']) }) : m));
-    assert.match(dropProblem(unpriced) ?? '', /lost capabilities or prices on 10 of its 20/);
+    assert.match(dropProblem(unpriced) ?? '', /lost capabilities, prices or other data on 10 of its 20/);
     const recast = sourceChange('google', full, full.map(m => model(m.id, { capabilities: new Set(['chat']), pricing: m.pricing })));
-    assert.match(dropProblem(recast) ?? '', /lost capabilities or prices on 20 of its 20/);
+    assert.match(dropProblem(recast) ?? '', /lost capabilities, prices or other data on 20 of its 20/);
     // A few real changes, a new capability or a new price pass
     const few = sourceChange('google', full, full.map((m, i) => i < 3 ? model(m.id) : model(m.id, { capabilities: new Set(['image', 'chat']), pricing: { text: { input: 2 } } })));
     assert.equal(dropProblem(few), undefined);
