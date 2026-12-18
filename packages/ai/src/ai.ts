@@ -5,7 +5,7 @@
  * Provides type-safe, scoped access to AI capabilities with hooks and context injection.
  */
 
-import { accumulateUsage, Agent, Events, Extend, Fn, FnResolved, mapSchemaArgs, MessageContentType, Prompt, resolveFn, RetoolResult, Tool, ToolCompatible, Tuple } from '@aeye/core';
+import { accumulateUsage, Agent, Events, Extend, Fn, FnResolved, mapSchemaArgs, MessageContentType, Prompt, resolveFn, RetoolResult, Tool, ToolCompatible, ToolResolution, Tuple } from '@aeye/core';
 import { BatchAPI } from './apis/batch.js';
 import { ChatAPI } from './apis/chat.js';
 import { EmbedAPI } from './apis/embed.js';
@@ -780,7 +780,7 @@ export class AI<T extends AIBaseTypes> {
   >(
     options: AIPromptInput<T, TName, TInput, TOutput, TTools>
   ) {
-    const { input, schema, config, reconfig, retool, validate, review, applicable, metadataFn, onToolIntercept, ...rest } = options;
+    const { input, schema, config, reconfig, retool, validate, review, applicable, metadataFn, onToolIntercept, resolveTool, ...rest } = options;
 
     const hydrateFn = <S, TResult>(optionWithInjection: S, getOptionWithoutInjection: (resolved: FnResolved<Exclude<S, undefined>>) => TResult) => {
       return typeof optionWithInjection === 'function'
@@ -826,6 +826,7 @@ export class AI<T extends AIBaseTypes> {
       })),
       review: review && (async (output, context) => review(output, { ...context, ctx: await getContext(context.ctx) })),
       onToolIntercept: onToolIntercept && (async (tool, args, ctxPartial, call) => onToolIntercept(tool, args, await getContext(ctxPartial), call)),
+      resolveTool: resolveTool && (async (name, ctxPartial, info) => resolveTool(name, await getContext(ctxPartial), info) as ToolResolution<AIContextRequired<T>, AIMetadataRequired<T>> | undefined),
       applicable: hydrateFn(applicable, (r) => (async (ctxPartial) => {
         return r(await getContext(ctxPartial));
       })),

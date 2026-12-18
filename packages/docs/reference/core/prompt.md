@@ -93,6 +93,7 @@ Events emitted during `run()` / `get('stream')`:
 | `moderation` | `Moderation` | Moderation verdicts |
 | `toolParseName` | `{ id, name }` | Tool name parsed |
 | `toolParseArguments` | `{ id, name, args }` | Tool args streaming |
+| `toolResolve` | `{ status, name, called, via?, toolCallId, tool?, keep?, error? }` | A `resolveTool` lookup (`resolved`, `missing` or `failed`) |
 | `toolStart` | `{ name, input }` | Tool execution starting |
 | `toolOutput` | `{ tool, result }` | Tool completed |
 | `toolInterrupt` | `{ tool, message }` | Tool interrupted |

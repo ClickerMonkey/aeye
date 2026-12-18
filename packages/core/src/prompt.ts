@@ -115,6 +115,48 @@ export interface PromptReviewContext<TContext, TMetadata, TInput> {
 }
 
 /**
+ * What a prompt's `resolveTool` gets besides the tool's name and the context.
+ */
+export interface ToolResolveInfo {
+  // The name as the model wrote it. Usually `name`; differs when the request
+  // plan maps the written name back to another (a renamed duplicate).
+  called: string;
+  // The dispatcher the call went through (`run_tool`, when the request had
+  // more tools than the provider takes), if it did.
+  via?: string;
+  // The model's call that named the tool (its `id`, and its raw arguments
+  // as far as they had streamed in).
+  call: ToolCall;
+  // The request the call answered.
+  request: Request;
+  // The prompt's abort signal (`ctx.signal`).
+  signal?: AbortSignal;
+}
+
+/**
+ * What a prompt's `resolveTool` returns for a tool it found: the tool
+ * itself, or the tool with a `keep` choice. `keep` (default `true`) adds the
+ * tool to the tools sent on the run's later requests, so the model sees its
+ * schema from then on; `false` leaves the request as it was (a request
+ * whose tools change misses a provider's prompt cache once), and the tool
+ * still answers further calls by that name in this run.
+ */
+export type ToolResolution<TContext, TMetadata> =
+  | ToolCompatible<TContext, TMetadata>
+  | { tool: ToolCompatible<TContext, TMetadata>; keep?: boolean };
+
+/**
+ * The event of a `resolveTool` lookup, one per distinct name per run:
+ * `resolved` (the tool, and whether it's kept), `missing` (the resolver
+ * returned nothing; the call is answered "Tool not found" as without a
+ * resolver) or `failed` (the resolver threw; treated like `missing`).
+ */
+export type ToolResolveEvent =
+  | { type: 'toolResolve', status: 'resolved', name: string, called: string, via?: string, toolCallId: string, tool: AnyTool, keep: boolean, request: Request }
+  | { type: 'toolResolve', status: 'missing', name: string, called: string, via?: string, toolCallId: string, request: Request }
+  | { type: 'toolResolve', status: 'failed', name: string, called: string, via?: string, toolCallId: string, error: unknown, request: Request };
+
+/**
  * Input structure for defining a prompt.
  * 
  * @template TContext - The context type needed for the prompt's operation.
@@ -369,6 +411,47 @@ export interface PromptInput<
     ctx: Context<TContext, TMetadata>,
     call: ToolCall,
   ) => unknown | false | Promise<unknown | false>;
+  /**
+   * Finds a tool the model called that the request doesn't have ("dynamic
+   * tool calling"), so the call runs instead of failing with "Tool not
+   * found". Called with the tool's name (mapped back through the request's
+   * plan where the plan knows the written name; `info.called` is the name
+   * as written, `info.via` the dispatcher for a call through one), the
+   * prompt's context, and the call. Return the tool (or `{ tool, keep }`),
+   * or `undefined` when there's no such tool.
+   *
+   * - A returned tool's call is parsed, validated and run exactly like a
+   *   declared tool's: the same argument repair, `validate`, claims,
+   *   `onToolIntercept` / `onToolResult`, events, interrupt and suspend.
+   *   Its definition comes from `tool.definition(ctx)`; its `applicable`
+   *   isn't asked (returning it says it applies) and its `instructions`
+   *   don't join the system prompt. The model never saw its schema, so when
+   *   the arguments don't fit, the error it gets shows the tool's arguments
+   *   as TypeScript (within `validationErrorMaxLength`).
+   * - `keep` (default `true`) adds the tool to the tools sent on the run's
+   *   later requests (see `ToolResolution`). `false` keeps the request
+   *   unchanged (better for a provider's prompt cache); the tool still
+   *   answers later calls of the name.
+   * - `undefined`, or a throw, is today's behaviour: the call is answered
+   *   "Tool not found" (with the nearest name where the plan has one) and
+   *   the model retries. A throw never fails the prompt.
+   *
+   * Each distinct name is looked up once per run, the misses and failures
+   * included; calls of the name in the same batch share the lookup. Every
+   * lookup emits a `toolResolve` event (`resolved` · `missing` · `failed`).
+   *
+   * Tool events (`toolStart`, `toolOutput`, …) of a resolved tool carry a
+   * tool that isn't in this prompt's `tools` type: narrow on `tool.name`
+   * with a default branch.
+   *
+   * @example
+   * resolveTool: async (name, ctx) => registry.find(name), // a Tool or undefined
+   */
+  resolveTool?: (
+    name: string,
+    ctx: Context<TContext, TMetadata>,
+    info: ToolResolveInfo,
+  ) => ToolResolution<TContext, TMetadata> | undefined | Promise<ToolResolution<TContext, TMetadata> | undefined>;
   // Optional post-validation hook that runs after decoding succeeds on the final DECODED output (`TOutput`). Can throw to trigger re-prompting.
   validate?: (output: TOutput, ctx: Context<TContext, TMetadata>) => void | Promise<void>;
   /**
@@ -499,6 +582,7 @@ export type PromptEvent<TOutput, TTools extends Tuple<AnyTool>> =
   { type: 'toolParseArguments', tool: PromptTools<TTools>, args: string, request: Request } |
   { type: 'toolArgRepairAttempt', tool: PromptTools<TTools>, toolCallId: string, fields: ReadonlyArray<string>, success: boolean, request: Request } |
   PromptToolEvents<TTools> |
+  ToolResolveEvent |
   { type: 'message', message: Message, request: Request } |
   { type: 'textComplete', content: string, request: Request } |
   { type: 'complete', output: TOutput, request: Request } |
@@ -852,9 +936,52 @@ export class Prompt<
 
     const { config, content, tools, toolObjects, responseFormat, output, textOutput, render } = resolved;
     const toolMode = this.input.toolExecution || 'immediate';
-    const toolMap = new Map<string, { tool: PromptTools<TTools>, definition: ToolDefinition }>(
+    const toolMap = new Map<string, ToolInfo<PromptTools<TTools>>>(
       toolObjects?.map(({ tool, definition }) => [tool.name, { tool, definition }] as any) || []
     );
+
+    // Dynamic tool calling (`resolveTool`): one lookup per distinct name per
+    // run, misses and failures included, shared by every call of the name.
+    const resolveTool = this.input.resolveTool;
+    const lookups = new Map<string, Promise<ToolLookup<PromptTools<TTools>>>>();
+    // Resolved tools that stay: in the tool map and the request's tools from
+    // the next iteration on (and again after a dynamic prompt re-resolves).
+    const kept: ToolInfo<PromptTools<TTools>>[] = [];
+    // The tools were taken off the request (retries used up, `toolsMax`):
+    // a kept tool doesn't put them back.
+    let toolsOff = false;
+    const lookupTool = resolveTool
+      ? (name: string, called: string, call: ToolCall, via?: string): Promise<ToolLookup<PromptTools<TTools>>> => {
+          const cached = lookups.get(name);
+          if (cached) {
+            // Only the first call of a name reports the lookup.
+            return cached.then(({ info }) => ({ info }));
+          }
+          const about = { type: 'toolResolve' as const, name, called, ...(via !== undefined ? { via } : {}), toolCallId: call.id, request };
+          const pending = (async (): Promise<ToolLookup<PromptTools<TTools>>> => {
+            let info: ToolInfo<PromptTools<TTools>>;
+            let keep: boolean;
+            try {
+              const found = await resolveTool(name, ctx, { called, ...(via !== undefined ? { via } : {}), call, request, signal: ctx.signal });
+              if (!found) {
+                return { event: { ...about, status: 'missing' } };
+              }
+              // A Tool has a `kind`; the `{ tool, keep }` form doesn't.
+              const tool = ('kind' in found ? found : found.tool) as PromptTools<TTools>;
+              keep = ('kind' in found ? undefined : found.keep) ?? true;
+              info = { tool, definition: await tool.definition(ctx), resolved: true };
+            } catch (error) {
+              return { event: { ...about, status: 'failed', error } };
+            }
+            if (keep && !toolMap.has(info.tool.name) && !kept.some(entry => entry.tool.name === info.tool.name)) {
+              kept.push(info);
+            }
+            return { info, event: { ...about, status: 'resolved', tool: info.tool, keep } };
+          })();
+          lookups.set(name, pending);
+          return pending;
+        }
+      : undefined;
 
     const onlyTools = toolsOnly || this.input.toolsOnly;
     const systemMessage: Message = {
@@ -955,6 +1082,10 @@ export class Prompt<
     const toolEvents = function* (te: ToolExecution<PromptTools<TTools>>) {
       const { tool, args } = te;
       const toolCallId = te.toolCall.id;
+      // A lookup made while parsing (a dispatched call's tool).
+      if (te.emitResolve()) {
+        yield emit(te.resolution!);
+      }
       if (te.emitRepairAttempt()) {
         yield emit({ type: 'toolArgRepairAttempt', tool: tool!, toolCallId, fields: te.repairAttempt!.fields, success: te.repairAttempt!.success, request });
       }
@@ -987,6 +1118,19 @@ export class Prompt<
       // through to "no tool calls" — wasting time and tokens for an
       // already-cancelled request.
       if (ctx.signal?.aborted) break;
+      // Kept resolved tools join the request from the iteration after they
+      // were found (never mid-request) and survive a dynamic re-resolve.
+      for (const entry of kept) {
+        if (!toolMap.has(entry.tool.name)) {
+          toolMap.set(entry.tool.name, entry);
+        }
+        if (!toolsOff && !request.tools?.some(tool => tool.name === entry.definition.name)) {
+          request.tools = [...(request.tools ?? []), entry.definition];
+        }
+      }
+      // The tools this request sends: a resolved tool outside them is one
+      // the model never saw the schema of.
+      const sentTools = new Set(request.tools?.map(tool => tool.name));
       const toolExecutors: ToolExecution<PromptTools<TTools>>[] = [];
       const toolExecutorMap = new Map<string, ToolExecution<PromptTools<TTools>>>();
       const toolErrorsPrevious = (toolCallErrors + toolParseErrors);
@@ -1070,11 +1214,20 @@ export class Prompt<
         // Handle tool calls
         if (chunk.toolCallNamed) {
           const toolName = chunk.toolCallNamed.name;
-          const toolInfo = toolMap.get(chunk.toolCallNamed.name);
+          let toolInfo = toolMap.get(chunk.toolCallNamed.name);
           // A call to the request's dispatcher (more tools than the provider
           // takes) names its tool in its arguments: resolved once they're in.
           const plan = toolInfo?.definition.plan ?? requestPlan(request);
           const dispatched = !toolInfo && plan.dispatcher?.name === toolName;
+          // A tool the request doesn't have: ask `resolveTool` (once per name).
+          if (!toolInfo && !dispatched && lookupTool) {
+            const name = plan.has(toolName) ? plan.get(toolName as never).requestedName : toolName;
+            const found = await lookupTool(name, toolName, chunk.toolCallNamed);
+            if (found.event) {
+              yield emit(found.event);
+            }
+            toolInfo = found.info;
+          }
           const onToolResult = this.input.onToolResult;
           const onToolIntercept = this.input.onToolIntercept;
           const toolExecutor = newToolExecution(
@@ -1087,30 +1240,33 @@ export class Prompt<
             // build the discriminated event from the runtime tool name +
             // parsed args/result and cast once to the public event type
             // (mirrors the `as PromptEvent<...>` boundary cast in `emitTool`).
+            // The event names the tool that ran (not the dispatcher it was
+            // called through, nor the name a resolved tool was called by).
             onToolResult
-              ? (result, args) => onToolResult({
-                  tool: toolName,
+              ? (tool, result, args) => onToolResult({
+                  tool: tool.name,
                   result,
                   args,
                   ctx,
                   request,
                 } as ToolResultEvent<TContext, TMetadata, TTools>)
               : undefined,
-            // Pre-bind the interceptor with the matched Tool instance + ctx so
-            // newToolExecution only feeds it the parsed args (mirrors the
-            // `present` binding above). Only bound when the tool actually
-            // resolved — an unknown tool errors out before run() and is never
-            // intercepted. Runs inside run() BEFORE the handler; a returned
-            // value short-circuits, false/undefined proceeds, a throw
-            // propagates through run()'s existing catch (interrupt/suspend/error).
-            onToolIntercept && toolInfo
-              ? (args, call) => onToolIntercept(toolInfo.tool, args, ctx, call)
+            // Pre-bind the interceptor with the ctx so newToolExecution only
+            // feeds it the matched Tool instance and the parsed args (mirrors
+            // the `present` binding above). An unknown tool errors out before
+            // run() and is never intercepted. Runs inside run() BEFORE the
+            // handler; a returned value short-circuits, false/undefined
+            // proceeds, a throw propagates through run()'s existing catch
+            // (interrupt/suspend/error).
+            onToolIntercept
+              ? (tool, args, call) => onToolIntercept(tool, args, ctx, call)
               : undefined,
             // The calls the model made before this one in the batch, the
             // ones its parallel claims may have it wait for.
             toolExecutors.slice(),
             plan,
             dispatched ? (name: string) => toolMap.get(name) : undefined,
+            { lookup: lookupTool, sent: (name: string) => sentTools.has(name) },
           );
           toolExecutors.push(toolExecutor);
           toolExecutorMap.set(chunk.toolCallNamed.id, toolExecutor);
@@ -1709,7 +1865,10 @@ export class Prompt<
         }
         fallbacksTaken.forEach(([step, target]) => step.apply(request, target));
 
-        // Update toolMap with new tool objects
+        toolsOff = false;
+
+        // Update toolMap with new tool objects (kept resolved tools are
+        // added back when the next iteration starts)
         toolMap.clear();
         if (dynamicToolObjects) {
           for (const { tool, definition } of dynamicToolObjects) {
@@ -1720,6 +1879,7 @@ export class Prompt<
 
       // If we disabled tools because of hitting retry limits or max tool calls desired, remove them!
       if (disableTools) {
+        toolsOff = true;
         delete request.tools;
         delete request.toolChoice;
         delete request.toolsOneAtATime;
@@ -2151,11 +2311,37 @@ export class Prompt<
 
 type ToolStatus = 'ready' | 'parsed' | 'invalid' | 'executing' | 'success' | 'error' | 'interrupted' | 'suspended';
 
+/** A tool of a prompt's run with its definition. */
+type ToolInfo<T> = {
+  tool: T;
+  definition: ToolDefinition;
+  /** Found by `resolveTool` rather than declared. */
+  resolved?: boolean;
+};
+
+/** A `resolveTool` lookup: the tool if found, and the event when this call made the lookup. */
+type ToolLookup<T> = {
+  info?: ToolInfo<T>;
+  event?: ToolResolveEvent;
+};
+
+/** What a tool call needs for dynamic tool calling (`resolveTool`). */
+type ToolResolving<T> = {
+  /** Looks up a tool the request doesn't have (cached per run); absent without `resolveTool`. */
+  lookup?: (name: string, called: string, call: ToolCall, via?: string) => Promise<ToolLookup<T>>;
+  /** Whether the request this call answers sent the tool of this name. */
+  sent: (name: string) => boolean;
+};
+
 type ToolExecution<T> = {
   toolCall: ToolCall;
   tool?: T;
   definition?: ToolDefinition;
   status: ToolStatus;
+  /** The `toolResolve` event of a lookup this call made while parsing. */
+  resolution?: ToolResolveEvent;
+  /** Returns true exactly once after `resolution` is set. */
+  emitResolve(): boolean;
   emitStart(): boolean;
   emitOutput(): boolean;
   emitError(): boolean;
@@ -2280,6 +2466,41 @@ async function waitForConflicts(claims: ToolClaims, earlier: readonly ToolExecut
   return waited;
 }
 
+/**
+ * The tool arguments inside a dispatcher call's (`{ tool, args }`), as JSON
+ * text; the call's own text when they can't be read.
+ */
+function dispatchedArgs(args: string): string {
+  try {
+    let inner = (JSON.parse(args) as { args?: unknown })?.args;
+    if (typeof inner === 'string') {
+      try {
+        inner = JSON.parse(inner);
+      } catch {
+        // Left as the string: it fails to parse as the tool's arguments.
+      }
+    }
+    return JSON.stringify(inner ?? {});
+  } catch {
+    return args;
+  }
+}
+
+/**
+ * A resolved tool's arguments as TypeScript, for the model that called it
+ * without having seen its schema.
+ */
+function toolSignature(plan: RequestPlan, definition: ToolDefinition): string {
+  let typescript: string;
+  try {
+    typescript = plan.get(definition.name as never).rendered.typescript();
+  } catch {
+    return '';
+  }
+  const about = definition.description ? `// ${definition.description.trim().replace(/\n/g, '\n// ')}\n` : '';
+  return `\n\n${definition.name} is not in your tool list, so here are its arguments (TypeScript):\n\`\`\`ts\n${about}${typescript}\n\`\`\``;
+}
+
 function emitter() {
   const emitter = {
     called: false,
@@ -2298,7 +2519,7 @@ function emitter() {
 function newToolExecution<T extends AnyTool>(
   ctx: Context<any, any>,
   toolCall: ToolCall,
-  toolInfo?: { tool: T, definition: ToolDefinition },
+  toolInfo?: ToolInfo<T>,
   validationErrorMaxLength?: number,
   // Pluggable truncator — the owning Prompt instance forwards its
   // (overridable) `truncateValidationError` method here so a subclass
@@ -2313,7 +2534,7 @@ function newToolExecution<T extends AnyTool>(
   // presented value lands on `toModel` and any throw converts the slot to
   // a normal tool error (correct events + preserved pairing). Absent ⇒
   // `toModel` is just the raw result.
-  present?: (result: any, args: any) => unknown | Promise<unknown>,
+  present?: (tool: T, result: any, args: any) => unknown | Promise<unknown>,
   // Optional per-prompt tool interceptor (PromptInput.onToolIntercept),
   // pre-bound by the loop with the matched Tool instance + ctx so this
   // function only needs the parsed args and the tool call. Runs INSIDE run() BEFORE the tool's
@@ -2324,7 +2545,7 @@ function newToolExecution<T extends AnyTool>(
   // identically to a throw from the handler (PromptSuspend ⇒ suspended,
   // ToolInterrupt ⇒ interrupted, anything else ⇒ tool error). Absent ⇒ the
   // handler always runs.
-  intercept?: (args: any, call: ToolCall) => unknown | false | Promise<unknown | false>,
+  intercept?: (tool: T, args: any, call: ToolCall) => unknown | false | Promise<unknown | false>,
   // The calls the model made before this one in the same batch, in model
   // order: the only calls this one may wait for (ToolInput.parallelClaims).
   earlier: readonly ToolExecution<T>[] = [],
@@ -2332,7 +2553,10 @@ function newToolExecution<T extends AnyTool>(
   plan?: RequestPlan,
   // For a call to the plan's dispatcher: the prompt's tool by the name the
   // call's arguments pick.
-  dispatchTo?: (name: string) => { tool: T, definition: ToolDefinition } | undefined,
+  dispatchTo?: (name: string) => ToolInfo<T> | undefined,
+  // Dynamic tool calling: looks up a dispatched call's tool the prompt
+  // doesn't have, and says which tools the request sent.
+  resolving?: ToolResolving<T>,
 ) {
   // The context the call runs with, which its claims are worked out with too.
   const callCtx = { ...ctx, toolCallId: toolCall.id };
@@ -2345,6 +2569,9 @@ function newToolExecution<T extends AnyTool>(
   const interrupt = emitter();
   const suspend = emitter();
   const repairAttempt = emitter();
+  const resolveEmitter = emitter();
+  // The tool name a dispatcher call's arguments pick, as the model wrote it.
+  let picked: string | undefined;
 
   if (!toolInfo && !dispatchTo) {
     error.ready = true;
@@ -2360,16 +2587,17 @@ function newToolExecution<T extends AnyTool>(
       if (toolInfo || !dispatchTo) {
         return !!toolInfo;
       }
-      let picked: unknown;
+      let named: unknown;
       try {
-        picked = (JSON.parse(execution.toolCall.arguments) as { tool?: unknown })?.tool;
+        named = (JSON.parse(execution.toolCall.arguments) as { tool?: unknown })?.tool;
       } catch {
         return false;
       }
-      if (typeof picked !== 'string') {
+      if (typeof named !== 'string') {
         return false;
       }
-      const name = plan?.has(picked) ? plan.get(picked as never).requestedName : picked;
+      picked = named;
+      const name = plan?.has(named) ? plan.get(named as never).requestedName : named;
       toolInfo = dispatchTo(name);
       if (toolInfo) {
         execution.tool = toolInfo.tool;
@@ -2383,6 +2611,7 @@ function newToolExecution<T extends AnyTool>(
     emitInterrupt: interrupt.emit,
     emitSuspend: suspend.emit,
     emitRepairAttempt: repairAttempt.emit,
+    emitResolve: resolveEmitter.emit,
     parse: once(async () => {
       // Already ran or failed earlier?
       if (execution.status !== 'ready') {
@@ -2392,6 +2621,21 @@ function newToolExecution<T extends AnyTool>(
       const isEmpty = !rawArgs || rawArgs.trim() === '';
       const args = isEmpty ? '{}' : rawArgs;
       execution.resolveDispatched();
+      if (!toolInfo && dispatchTo && picked !== undefined && resolving?.lookup) {
+        // A dispatcher call picking a tool the prompt doesn't have: ask
+        // `resolveTool`, as for a direct call.
+        const name = plan?.has(picked) ? plan.get(picked as never).requestedName : picked;
+        const found = await resolving.lookup(name, picked, execution.toolCall, toolCall.name);
+        if (found.event) {
+          execution.resolution = found.event;
+          resolveEmitter.ready = true;
+        }
+        if (found.info) {
+          toolInfo = found.info;
+          execution.tool = toolInfo.tool;
+          execution.definition = toolInfo.definition;
+        }
+      }
       if (!toolInfo) {
         // A dispatcher call whose `tool` names no tool of the prompt: the
         // plan says what went wrong (and the nearest name).
@@ -2407,10 +2651,32 @@ function newToolExecution<T extends AnyTool>(
         error.ready = true;
         return execution;
       }
+      // How the call decodes: through the plan its request was sent with,
+      // or, for a resolved tool that plan doesn't have (or one called by
+      // another name), through the tool's own plan. The model never saw the
+      // schema of a resolved tool the request didn't send, so a bad call
+      // is shown the tool's arguments.
+      let decodePlan = plan ?? toolInfo.definition.plan;
+      let callName = toolCall.name;
+      let callArgs = args;
+      let signature = '';
+      if (toolInfo.resolved) {
+        const written = dispatchTo ? picked : toolCall.name;
+        if (!(decodePlan?.has(toolInfo.tool.name) && written === toolInfo.tool.name)) {
+          decodePlan = planRequest({ tools: [{ ...toolInfo.definition }], errorFormat: ctx.errorFormat });
+          callName = toolInfo.tool.name;
+          if (dispatchTo) {
+            callArgs = dispatchedArgs(args);
+          }
+          if (!resolving?.sent(toolInfo.tool.name)) {
+            signature = toolSignature(decodePlan, toolInfo.definition);
+          }
+        }
+      }
       if (execution.toolCall.invalid !== undefined) {
         // A relaying provider decoded the call already and says what was wrong.
         execution.status = 'invalid';
-        const formatted = `Error parsing tool arguments: ${execution.toolCall.invalid}`;
+        const formatted = `Error parsing tool arguments: ${execution.toolCall.invalid}${signature}`;
         execution.error = new ToolInputError(toolCall.name, truncate ? truncate(formatted, validationErrorMaxLength) : formatted, args);
         error.ready = true;
         return execution;
@@ -2418,8 +2684,8 @@ function newToolExecution<T extends AnyTool>(
       try {
         execution.args = await toolInfo!.tool.parse(
           ctx,
-          args,
-          plan ?? toolInfo!.definition.plan,
+          callArgs,
+          decodePlan,
           (info) => {
             // String-encoded-field fallback ran a repair attempt
             // (success OR failure). Stash the outcome so the outer
@@ -2430,7 +2696,7 @@ function newToolExecution<T extends AnyTool>(
             execution.repairAttempt = info;
             repairAttempt.ready = true;
           },
-          { name: toolCall.name },
+          { name: callName },
         );
         execution.status = 'parsed';
       } catch (e: any) {
@@ -2446,7 +2712,7 @@ function newToolExecution<T extends AnyTool>(
         const reason = isEmpty
           ? `the tool was called with NO arguments. The schema requires arguments — re-call this tool with the required fields populated. Validation: ${e.message}`
           : e instanceof SchemaParseError ? e.message : `${e.message}, args: ${args}`;
-        const formatted = `Error parsing tool arguments: ${reason}`;
+        const formatted = `Error parsing tool arguments: ${reason}${signature}`;
         // The untruncated raw args go alongside the truncated model-facing
         // message so the diagnostic log gets the full payload.
         execution.error = new ToolInputError(
@@ -2515,7 +2781,7 @@ function newToolExecution<T extends AnyTool>(
         // is intentionally NOT caught here — it flows to the catch below and
         // is routed exactly like a throw from the handler (ToolInterrupt ⇒
         // interrupted, PromptSuspend ⇒ suspended, else ⇒ tool error).
-        const intercepted = intercept ? await intercept(execution.args, execution.toolCall) : false;
+        const intercepted = intercept ? await intercept(toolInfo!.tool, execution.args, execution.toolCall) : false;
         execution.result = intercepted === false || intercepted === undefined
           ? await resolve(toolInfo!.tool.run(execution.args, callCtx))
           : intercepted;
@@ -2528,7 +2794,7 @@ function newToolExecution<T extends AnyTool>(
         // it) while the model-facing channel emits the error, preserving
         // the tool_call ↔ role:'tool' pairing guarantee.
         try {
-          execution.toModel = present ? await present(execution.result, execution.args) : execution.result;
+          execution.toModel = present ? await present(toolInfo!.tool, execution.result, execution.args) : execution.result;
         } catch (e: any) {
           execution.status = 'error';
           execution.error = new ToolExecutionError(toolCall.name, `Error transforming tool result: ${e.message}`, e);

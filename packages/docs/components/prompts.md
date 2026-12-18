@@ -68,6 +68,7 @@ const summarizer = ai.prompt({
 | `validationErrorMaxLength` | `number` | `4096` | Longest error message fed back to the model |
 | `onToolResult` | `(event) => unknown` | — | Transform a tool's result before the model sees it |
 | `onToolIntercept` | `(tool, args, ctx, call) => unknown \| false` | — | Observe, veto or mock a tool call before it runs |
+| `resolveTool` | `(name, ctx, info) => Tool \| { tool, keep } \| undefined` | — | Find a tool the model called that the request doesn't have ([dynamic tool calling](#resolvetool-—-dynamic-tool-calling)) |
 | `toolsComplete` | `boolean` | `true` | Answer every tool call (with a marker) even when the run was aborted or interrupted |
 | `review` | `(output, { input, request, ctx, attempt }) => PromptReview` | — | Review the valid output; feedback sends the model round again |
 | `reviewRetries` | `number` | `1` | Rounds the model gets to answer review feedback |
@@ -310,6 +311,24 @@ const prompt = ai.prompt({
   },
 });
 ```
+
+### `resolveTool` — Dynamic Tool Calling
+
+Models sometimes call a tool the request doesn't have: one named in the prompt's text, one from an earlier conversation, or a catalog too large to send. `resolveTool` gets the name and can return the tool, and the call runs as if it had been declared:
+
+```typescript
+const prompt = ai.prompt({
+  name: 'assistant',
+  content: 'Help the user. More tools you can call: {{catalog}}',
+  tools: [searchTool],
+  resolveTool: async (name, ctx) => toolRegistry.get(name), // a Tool, { tool, keep }, or undefined
+});
+```
+
+- The call is parsed, validated and run on the same path as a declared tool's, with the same events, `onToolIntercept`, `onToolResult`, claims, interrupts and suspends. A streamed call isn't stopped at an unknown name until the resolver has said it doesn't know it.
+- The model never saw the tool's schema, so a call with bad arguments is answered with the error and the tool's arguments as TypeScript.
+- `keep` (default `true`) adds the tool to the run's later requests, so the model sees its schema. Changing the tools makes a provider's prompt cache miss once; return `{ tool, keep: false }` to leave the request alone (the tool still answers later calls).
+- Returning `undefined`, or throwing, keeps the usual "Tool not found" answer. Each name is looked up once per run, and each lookup emits a `toolResolve` event.
 
 ### `reconfig` — Runtime Reconfiguration
 
@@ -562,6 +581,7 @@ for await (const event of summarizer.run(input, ctx)) {
 | `toolParseName` | Tool name parsed from response |
 | `toolParseArguments` | Tool arguments being parsed |
 | `toolArgRepairAttempt` | A field sent as a JSON string was parsed back (`fields`, `success`) |
+| `toolResolve` | A `resolveTool` lookup: `status` is `resolved` (`tool`, `keep`), `missing` or `failed` (`error`) |
 | `toolStart` | Tool execution starting |
 | `toolOutput` | Tool completed successfully |
 | `toolInterrupt` | Tool was interrupted |

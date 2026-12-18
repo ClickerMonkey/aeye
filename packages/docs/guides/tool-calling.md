@@ -269,6 +269,21 @@ const exportReport = ai.tool({
 
 On OpenAI, deferred tools are sent with `defer_loading` and @aeye adds the hosted `tool_search` tool, through the Responses API. Other providers send deferred tools as ordinary tools.
 
+## Dynamic Tool Calling
+
+A model that calls a tool the request doesn't have is normally answered "Tool not found". Give the prompt `resolveTool` and it can supply the tool there and then:
+
+```typescript
+const prompt = ai.prompt({
+  name: 'assistant',
+  content: 'Help the user.',
+  tools: [searchTool],
+  resolveTool: async (name) => registry.get(name), // Tool | { tool, keep } | undefined
+});
+```
+
+The call then runs exactly like a declared tool's. `keep` (default `true`) sends the tool on the run's later requests; `keep: false` leaves the request unchanged, which keeps a provider's prompt cache warm. `undefined` or a throw keeps "Tool not found". See [`resolveTool`](../components/prompts.md#resolvetool-—-dynamic-tool-calling).
+
 ## Async Tools
 
 Mark a slow tool `async: true` to let the model keep working while it runs; its result can arrive on a later turn:

@@ -555,6 +555,7 @@ class Prompt<TContext, TMetadata, TName extends string, TInput extends object, T
 - `toolsOnly?: boolean` / `toolsComplete?: boolean` - Only call tools; auto-pair unanswered tool calls (default `true`)
 - `onToolResult?: (event) => unknown` - Change what the model sees of a tool's successful result (the raw result stays on `get('tools')`)
 - `onToolIntercept?: (tool, args, ctx, call) => unknown | false` - Answer or skip a tool call before it runs
+- `resolveTool?: (name, ctx, info) => Tool | { tool, keep } | undefined` - Find a tool the model called that the request doesn't have; it runs like a declared tool (`keep`, default `true`, sends it on later requests). Emits `toolResolve`
 - `excludeMessages?: boolean` - Leave `ctx.messages` out of the request
 - `metadata?: TMetadata` - Static metadata for this prompt
 - `validate?: (output: TOutput, ctx: Context<TContext, TMetadata>) => void | Promise<void>` - Post-parse validation

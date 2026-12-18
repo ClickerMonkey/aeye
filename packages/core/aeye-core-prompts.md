@@ -46,6 +46,7 @@ A `Prompt` only does real work when the context supplies `execute` and/or `strea
 | `excludeMessages?` | `boolean` | Don't include `ctx.messages` when rendering. |
 | `onToolResult?` | `(event: ToolResultEvent<TContext, TMetadata, TTools>) => unknown \| Promise<unknown>` | Intercept each tool's **success** result before the model sees it; the return value is what's presented (serialized like any tool result). Model-facing only. See [Tool result transformer](#tool-result-transformer). |
 | `onToolIntercept?` | `(tool, args, ctx, call: ToolCall) => unknown \| false` | Runs before each valid tool call: return a value to use it as the result without running the tool, `undefined`/`false` to run it. A throw goes the same way as a throw from the tool (`ToolInterrupt`, `PromptSuspend`, or a tool error). |
+| `resolveTool?` | `(name, ctx, info: ToolResolveInfo) => ToolResolution \| undefined` (or a promise) | Dynamic tool calling: finds a tool the model called that the request doesn't have. Return the `Tool` (or `{ tool, keep }`) and the call runs like a declared one; `undefined` or a throw keeps "Tool not found". `keep` (default `true`) adds the tool to the run's later requests. One lookup per name per run; each emits `toolResolve`. See [Dynamic tool calling](#dynamic-tool-calling). |
 | `metadata?` / `metadataFn?` | `TMetadata` / fn | Execution metadata (model, requirements). |
 | `validate?` | `(output, ctx) => void \| Promise<void>` | Post-parse hook; throw to re-prompt. |
 | `review?` | `(output, context: PromptReviewContext) => PromptReview` | Review the valid output: `{ pass: true }`, or `{ feedback }` to add it as a user message and have the model answer again. Emits `reviewStart`, then `reviewPass` / `reviewFeedback`. |
@@ -110,6 +111,7 @@ Every event carries `request: Request`. Types:
 - `refusal`, `reason` / `reasonPartial` (reasoning trace)
 - `citations`, `images`, `audioPartial`, `moderation` (what the response carries besides text)
 - `toolParseName`, `toolParseArguments` (`+ args`), `toolArgRepairAttempt` (`+ toolCallId, fields, success`)
+- `toolResolve` (`+ status: 'resolved' | 'missing' | 'failed'`, `name`, `called`, `via?`, `toolCallId`; `tool` and `keep` when resolved, `error` when failed): a `resolveTool` lookup, one per distinct name per run
 - tool lifecycle: `toolStart`, `toolOutput` (`+ result` raw, `+ toModel` presented value), `toolInterrupt`, `toolSuspend`, `toolError` (`+ error, rawArgs?`) — each carries `tool`, `toolCallId` (the model's call id, also on its `role: 'tool'` reply) and `args`. `onToolIntercept(tool, args, ctx, call)` gets the `ToolCall` too. A valid call left unrun because a sibling in the batch was invalid (an unknown tool) is answered `[not run: …; call it again]`
 - `message` (`+ message`), `suspend`, `complete` (`+ output`)
 - `schemaFallback` (`+ fallback` step name, `error: SchemaRejectedError`)
@@ -164,6 +166,28 @@ const prompt = new Prompt({
 - `async` handlers are awaited.
 
 Compile-time safety: referencing a non-existent tool name, or accessing a field not on the narrowed tool's `result`/`args`, fails to compile.
+
+## Dynamic tool calling
+
+`resolveTool` finds a tool the model called that the request doesn't have, so the call runs instead of being answered "Tool not found". It gets the tool's name (mapped back through the request's plan where it knows the written name), the prompt's context and `info` (`called`: the name as written; `via`: the dispatcher for a call through one; `call`; `request`; `signal`).
+
+```typescript
+const prompt = new Prompt({
+  name: 'assistant',
+  description: 'Answers with tools',
+  content: 'Help the user. Other tools: {{catalog}}',
+  tools: [searchTool],
+  resolveTool: async (name, ctx) => registry.load(name), // a Tool, { tool, keep }, or undefined
+});
+```
+
+- **Runs like a declared tool.** Its call is parsed, repaired, validated and run on the same path: claims, `onToolIntercept`, `onToolResult`, tool events, `ToolInterrupt`, `PromptSuspend`. Its definition is `tool.definition(ctx)`; its `applicable` isn't asked and its `instructions` don't join the system prompt.
+- **Not stopped early.** A streamed call to an unknown name is stopped at the name; with `resolveTool` the name is looked up first, and only a name it can't resolve is stopped.
+- **The model never saw its schema**, so when its arguments don't fit, the error shows the tool's description and arguments as TypeScript (the whole message within `validationErrorMaxLength`).
+- **`keep`** (default `true`): the tool joins the tools sent from the next request of the run (and stays after a `dynamic` re-resolve), so the model sees its schema from then on. Adding a tool changes the request, so a provider's prompt cache misses once; `{ tool, keep: false }` keeps the request as it was, and the tool still answers later calls of the name.
+- **`undefined` or a throw** is the old behaviour: "Tool not found" (the nearest name, through a dispatcher), and the model retries. A throw never fails the prompt; it is reported on the event.
+- **One lookup per distinct name per run**, misses and failures included; calls of a name in one parallel batch share it. Each lookup emits `toolResolve` with `status` `resolved` (`tool`, `keep`), `missing` or `failed` (`error`).
+- Tool events of a resolved tool carry a tool outside the prompt's `tools` type: narrow on `tool.name` with a default branch.
 
 ## Output token limit
 
