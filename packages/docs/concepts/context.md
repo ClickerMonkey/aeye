@@ -77,7 +77,7 @@ const myTool = ai.tool({
 | `stream` | `Streamer` | Streaming execution function |
 | `instance` | `Instance` | Component instance for event tracking |
 
-Components also read these optional fields, so they can be set for a whole run (for example in `defaultContext`): `outputRetries`, `forgetRetries`, `toolRetries`, `errorFormat` (how bad tool arguments and outputs are told to the model), `schemaFallbacks`, `userTurn`, `maxOutputTokens`, `contextWindow`, `estimateUsage`, `runner`, and `toolCallId` (set for a tool's own call).
+Components also read these optional fields, so they can be set for a whole run (for example in `defaultContext`): `outputRetries`, `forgetRetries`, `toolRetries`, `errorFormat` (how bad tool arguments and outputs are told to the model), `schemaFallbacks`, `userTurn`, `resolveTool` (find a tool the model called that the request doesn't have; a prompt's own wins), `maxOutputTokens`, `contextWindow`, `estimateUsage`, `runner`, and `toolCallId` (set for a tool's own call).
 
 ## Metadata
 

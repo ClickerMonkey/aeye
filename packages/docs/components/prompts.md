@@ -68,7 +68,7 @@ const summarizer = ai.prompt({
 | `validationErrorMaxLength` | `number` | `4096` | Longest error message fed back to the model |
 | `onToolResult` | `(event) => unknown` | — | Transform a tool's result before the model sees it |
 | `onToolIntercept` | `(tool, args, ctx, call) => unknown \| false` | — | Observe, veto or mock a tool call before it runs |
-| `resolveTool` | `(name, ctx, info) => Tool \| { tool, keep } \| undefined` | — | Find a tool the model called that the request doesn't have ([dynamic tool calling](#resolvetool-—-dynamic-tool-calling)) |
+| `resolveTool` | `(name, ctx, info) => Tool \| { tool, keep } \| undefined` | context's | Find a tool the model called that the request doesn't have ([dynamic tool calling](#resolvetool-—-dynamic-tool-calling)) |
 | `toolsComplete` | `boolean` | `true` | Answer every tool call (with a marker) even when the run was aborted or interrupted |
 | `review` | `(output, { input, request, ctx, attempt }) => PromptReview` | — | Review the valid output; feedback sends the model round again |
 | `reviewRetries` | `number` | `1` | Rounds the model gets to answer review feedback |
@@ -328,6 +328,7 @@ const prompt = ai.prompt({
 - The call is parsed, validated and run on the same path as a declared tool's, with the same events, `onToolIntercept`, `onToolResult`, claims, interrupts and suspends. A streamed call isn't stopped at an unknown name until the resolver has said it doesn't know it.
 - The model never saw the tool's schema, so a call with bad arguments is answered with the error and the tool's arguments as TypeScript.
 - `keep` (default `true`) adds the tool to the run's later requests, so the model sees its schema. Changing the tools makes a provider's prompt cache miss once; return `{ tool, keep: false }` to leave the request alone (the tool still answers later calls).
+- Set it on the context instead (`ctx.resolveTool`, or AI-wide in `defaultContext`) to cover every prompt; a prompt's own wins.
 - Returning `undefined`, or throwing, keeps the usual "Tool not found" answer. Each name is looked up once per run, and each lookup emits a `toolResolve` event.
 
 ### `reconfig` — Runtime Reconfiguration

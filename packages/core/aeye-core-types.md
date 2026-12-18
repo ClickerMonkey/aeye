@@ -39,6 +39,7 @@ type Context<TContext, TMetadata> = TContext & {
   outputRetries?: number;       // default 2
   forgetRetries?: number;       // context-trim retries, default 1
   userTurn?: string;            // user message a prompt adds with no conversation; default DEFAULT_USER_TURN ('Begin.')
+  resolveTool?(name, ctx, info): ToolResolution | undefined | Promise<…>; // dynamic tool calling for every prompt; a prompt's own wins
   toolRetries?: number;         // default 2
   errorFormat?: ErrorFormatInput;              // how bad args/outputs are told to the model; default 'full'
   schemaFallbacks?: readonly SchemaFallback[]; // steps when a provider rejects a schema; default SCHEMA_FALLBACKS

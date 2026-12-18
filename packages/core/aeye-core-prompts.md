@@ -46,7 +46,7 @@ A `Prompt` only does real work when the context supplies `execute` and/or `strea
 | `excludeMessages?` | `boolean` | Don't include `ctx.messages` when rendering. |
 | `onToolResult?` | `(event: ToolResultEvent<TContext, TMetadata, TTools>) => unknown \| Promise<unknown>` | Intercept each tool's **success** result before the model sees it; the return value is what's presented (serialized like any tool result). Model-facing only. See [Tool result transformer](#tool-result-transformer). |
 | `onToolIntercept?` | `(tool, args, ctx, call: ToolCall) => unknown \| false` | Runs before each valid tool call: return a value to use it as the result without running the tool, `undefined`/`false` to run it. A throw goes the same way as a throw from the tool (`ToolInterrupt`, `PromptSuspend`, or a tool error). |
-| `resolveTool?` | `(name, ctx, info: ToolResolveInfo) => ToolResolution \| undefined` (or a promise) | Dynamic tool calling: finds a tool the model called that the request doesn't have. Return the `Tool` (or `{ tool, keep }`) and the call runs like a declared one; `undefined` or a throw keeps "Tool not found". `keep` (default `true`) adds the tool to the run's later requests. One lookup per name per run; each emits `toolResolve`. See [Dynamic tool calling](#dynamic-tool-calling). |
+| `resolveTool?` | `(name, ctx, info: ToolResolveInfo) => ToolResolution \| undefined` (or a promise) | Dynamic tool calling: finds a tool the model called that the request doesn't have. Return the `Tool` (or `{ tool, keep }`) and the call runs like a declared one; `undefined` or a throw keeps "Tool not found". `keep` (default `true`) adds the tool to the run's later requests. One lookup per name per run; each emits `toolResolve`. Defaults to `ctx.resolveTool` (the prompt's own wins). See [Dynamic tool calling](#dynamic-tool-calling). |
 | `metadata?` / `metadataFn?` | `TMetadata` / fn | Execution metadata (model, requirements). |
 | `validate?` | `(output, ctx) => void \| Promise<void>` | Post-parse hook; throw to re-prompt. |
 | `review?` | `(output, context: PromptReviewContext) => PromptReview` | Review the valid output: `{ pass: true }`, or `{ feedback }` to add it as a user message and have the model answer again. Emits `reviewStart`, then `reviewPass` / `reviewFeedback`. |
@@ -169,7 +169,7 @@ Compile-time safety: referencing a non-existent tool name, or accessing a field 
 
 ## Dynamic tool calling
 
-`resolveTool` finds a tool the model called that the request doesn't have, so the call runs instead of being answered "Tool not found". It gets the tool's name (mapped back through the request's plan where it knows the written name), the prompt's context and `info` (`called`: the name as written; `via`: the dispatcher for a call through one; `call`; `request`; `signal`).
+`resolveTool` finds a tool the model called that the request doesn't have, so the call runs instead of being answered "Tool not found". Set it on the prompt, or on the context (`ctx.resolveTool`, e.g. AI-wide in `defaultContext`) for every prompt; the prompt's own wins. It gets the tool's name (mapped back through the request's plan where it knows the written name), the prompt's context and `info` (`called`: the name as written; `via`: the dispatcher for a call through one; `call`; `request`; `signal`).
 
 ```typescript
 const prompt = new Prompt({

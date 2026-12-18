@@ -414,7 +414,8 @@ export interface PromptInput<
   /**
    * Finds a tool the model called that the request doesn't have ("dynamic
    * tool calling"), so the call runs instead of failing with "Tool not
-   * found". Called with the tool's name (mapped back through the request's
+   * found". Wins over `ctx.resolveTool`, which applies to every prompt run
+   * with the context. Called with the tool's name (mapped back through the request's
    * plan where the plan knows the written name; `info.called` is the name
    * as written, `info.via` the dispatcher for a call through one), the
    * prompt's context, and the call. Return the tool (or `{ tool, keep }`),
@@ -942,7 +943,8 @@ export class Prompt<
 
     // Dynamic tool calling (`resolveTool`): one lookup per distinct name per
     // run, misses and failures included, shared by every call of the name.
-    const resolveTool = this.input.resolveTool;
+    // The prompt's own resolver wins over the context's.
+    const resolveTool = this.input.resolveTool ?? ctx.resolveTool;
     const lookups = new Map<string, Promise<ToolLookup<PromptTools<TTools>>>>();
     // Resolved tools that stay: in the tool map and the request's tools from
     // the next iteration on (and again after a dynamic prompt re-resolves).

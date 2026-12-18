@@ -289,6 +289,34 @@ describe('Prompt resolveTool', () => {
   });
 });
 
+describe('resolveTool on the context', () => {
+  it('applies to a prompt without its own', async () => {
+    const secret = secretTool();
+    const resolveTool = jest.fn(() => secret);
+    const prompt = new Prompt({ name: 'p', description: 'p', content: 'Go', tools: [echo] });
+    const { execute } = scripted([toolTurn(call('c1', 'secret', { x: 4 })), done]);
+    const ctx = { execute, messages: [], resolveTool };
+    const { replies, resolves } = await run(prompt, ctx);
+
+    expect(replies['c1']).toBe('secret 4');
+    expect(resolveTool).toHaveBeenCalledWith('secret', expect.objectContaining({ execute }), expect.objectContaining({ called: 'secret' }));
+    expect(resolves).toEqual([expect.objectContaining({ status: 'resolved', name: 'secret' })]);
+  });
+
+  it("loses to the prompt's own", async () => {
+    const secret = secretTool();
+    const fromContext = jest.fn(() => secret);
+    const fromPrompt = jest.fn(() => undefined);
+    const prompt = new Prompt({ name: 'p', description: 'p', content: 'Go', tools: [echo], resolveTool: fromPrompt });
+    const { execute } = scripted([toolTurn(call('c1', 'secret', { x: 4 })), done]);
+    const { replies } = await run(prompt, { execute, messages: [], resolveTool: fromContext });
+
+    expect(fromPrompt).toHaveBeenCalledTimes(1);
+    expect(fromContext).not.toHaveBeenCalled();
+    expect(replies['c1']).toMatch(/Tool not found: secret/);
+  });
+});
+
 describe('Prompt resolveTool on a streamed call', () => {
   /**
    * A streamer whose first round names the call, then streams its arguments

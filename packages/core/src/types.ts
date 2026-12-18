@@ -1,6 +1,6 @@
 import type { Bound, ErrorFormatInput, RenderedRequest } from "@aeye/schema";
 import { Resolved } from "./common.js";
-import { AnyPrompt, PromptEvent } from "./prompt.js";
+import { AnyPrompt, PromptEvent, ToolResolution, ToolResolveInfo } from "./prompt.js";
 
 /**
  * Utility type for representing tuples (arrays with at least zero elements).
@@ -379,6 +379,19 @@ export type Context<TContext, TMetadata> = TContext &
    * Defaults to `DEFAULT_USER_TURN`.
    */
   userTurn?: string;
+
+  /**
+   * Finds a tool the model called that the request doesn't have, for every
+   * prompt run with this context ("dynamic tool calling"); a prompt's own
+   * `resolveTool` wins over it. See `PromptInput.resolveTool`.
+   */
+  resolveTool?(
+    name: string,
+    ctx: Context<TContext, TMetadata>,
+    info: ToolResolveInfo,
+  // The tool is loosely typed so the context stays assignable across
+  // context types (a component's runtime context extends its own).
+  ): ToolResolution<any, any> | undefined | Promise<ToolResolution<any, any> | undefined>;
 
   /**
    * The current instance of the component being executed, if any.
