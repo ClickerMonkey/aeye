@@ -293,7 +293,7 @@ export const googleModels: ModelInfo[] = [{
       output: 10
     }
   },
-  retiresAt: '2026-12-18',
+  retiresAt: '2027-01-30',
   schema: {
     base: "google"
   },
@@ -437,7 +437,7 @@ export const googleModels: ModelInfo[] = [{
       output: 20
     }
   },
-  retiresAt: '2026-12-18',
+  retiresAt: '2027-01-30',
   schema: {
     base: "google"
   },
@@ -1219,7 +1219,7 @@ export const googleModels: ModelInfo[] = [{
       output: 20
     }
   },
-  retiresAt: '2026-12-18',
+  retiresAt: '2027-01-30',
   schema: {
     base: "google"
   },
