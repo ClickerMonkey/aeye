@@ -3357,6 +3357,27 @@ export const openaiModels: ModelInfo[] = [{
   },
   metadata: {}
 }, {
+  id: 'gpt-live-1.2',
+  provider: 'openai',
+  name: 'GPT-Live-1.2',
+  contextWindow: 0,
+  tier: 'flagship',
+  capabilities: new Set(['zdr']),
+  pricing: {},
+  schema: {
+    base: "openai"
+  },
+  providerOptions: {
+    openai: {
+      responsesOnly: false
+    }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
+  },
+  metadata: {}
+}, {
   id: 'gpt-live-transcribe',
   provider: 'openai',
   name: 'GPT Live Transcribe',

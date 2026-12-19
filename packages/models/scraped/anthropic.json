@@ -51,9 +51,8 @@
   "providerOptions": {
    "anthropic": {
     "thinking": "always",
-    "sampling": false,
     "forcedToolChoice": true,
-    "midConversationSystem": true,
+    "midConversationSystem": false,
     "pricing": {
      "cacheWrite1h": 20
     }
@@ -121,9 +120,8 @@
   "providerOptions": {
    "anthropic": {
     "thinking": "always",
-    "sampling": false,
-    "forcedToolChoice": false,
-    "midConversationSystem": true,
+    "forcedToolChoice": true,
+    "midConversationSystem": false,
     "pricing": {
      "cacheWrite1h": 20
     }
@@ -191,9 +189,8 @@
   "providerOptions": {
    "anthropic": {
     "thinking": "always",
-    "sampling": false,
-    "forcedToolChoice": false,
-    "midConversationSystem": true,
+    "forcedToolChoice": true,
+    "midConversationSystem": false,
     "fastMode": "ga",
     "pricing": {
      "cacheWrite1h": 16,
@@ -328,11 +325,10 @@
   ],
   "providerOptions": {
    "anthropic": {
-    "thinking": "default",
+    "thinking": "adaptive",
     "thinkingOff": "disabled",
-    "sampling": false,
     "forcedToolChoice": true,
-    "midConversationSystem": true,
+    "midConversationSystem": false,
     "pricing": {
      "cacheWrite1h": 0.2,
      "longContext": {
@@ -547,7 +543,6 @@
    "anthropic": {
     "thinking": "adaptive",
     "thinkingOff": "disabled",
-    "sampling": false,
     "forcedToolChoice": true,
     "midConversationSystem": false,
     "pricing": {
@@ -618,9 +613,8 @@
    "anthropic": {
     "thinking": "adaptive",
     "thinkingOff": "disabled",
-    "sampling": false,
     "forcedToolChoice": true,
-    "midConversationSystem": true,
+    "midConversationSystem": false,
     "pricing": {
      "cacheWrite1h": 10
     }
@@ -687,12 +681,11 @@
   ],
   "providerOptions": {
    "anthropic": {
-    "thinking": "default",
+    "thinking": "adaptive",
     "thinkingOff": "disabled",
-    "sampling": false,
     "forcedToolChoice": true,
-    "midConversationSystem": true,
-    "fastMode": "beta",
+    "midConversationSystem": false,
+    "fastMode": "ga",
     "pricing": {
      "cacheWrite1h": 10,
      "fast": {
@@ -764,9 +757,8 @@
   "providerOptions": {
    "anthropic": {
     "thinking": "always",
-    "sampling": false,
-    "forcedToolChoice": false,
-    "midConversationSystem": true,
+    "forcedToolChoice": true,
+    "midConversationSystem": false,
     "fastMode": "ga",
     "pricing": {
      "cacheWrite1h": 8,
@@ -972,9 +964,8 @@
   ],
   "providerOptions": {
    "anthropic": {
-    "thinking": "default",
+    "thinking": "adaptive",
     "thinkingOff": "disabled",
-    "sampling": false,
     "forcedToolChoice": true,
     "midConversationSystem": false,
     "pricing": {
@@ -1043,11 +1034,10 @@
   ],
   "providerOptions": {
    "anthropic": {
-    "thinking": "default",
+    "thinking": "adaptive",
     "thinkingOff": "between_tools",
-    "sampling": false,
-    "forcedToolChoice": false,
-    "midConversationSystem": true,
+    "forcedToolChoice": true,
+    "midConversationSystem": false,
     "pricing": {
      "cacheWrite1h": 4
     }

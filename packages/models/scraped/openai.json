@@ -3104,6 +3104,22 @@
  },
  {
   "provider": "openai",
+  "id": "gpt-live-1.2",
+  "name": "GPT-Live-1.2",
+  "capabilities": [],
+  "supportedParameters": [],
+  "tier": "flagship",
+  "contextWindow": 0,
+  "pricing": {},
+  "metadata": {},
+  "providerOptions": {
+   "openai": {
+    "responsesOnly": false
+   }
+  }
+ },
+ {
+  "provider": "openai",
   "id": "gpt-live-transcribe",
   "name": "GPT-Live-Transcribe",
   "capabilities": [],
