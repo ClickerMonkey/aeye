@@ -103,7 +103,7 @@ The same schema renders differently per dialect (the full table is in `@aeye/sch
 |---|---|---|---|---|
 | OpenAI strict | `[{ key, value }]` pairs | `null` | "any" as JSON text; recursion yes | root object; size limits above; 128 tools |
 | Anthropic strict | pairs | omitted | both as JSON text | no constraints but `minItems` 0/1; 10 formats; request budgets; output always strict |
-| Google (Gemini) | open object | omitted | `{}`; recursion only through optional values | no string length or pattern; enum cap 40 |
+| Google (Gemini) | open object | omitted | `{}`; tools: no recursion, 3 levels (deeper is JSON text); output: recursion only through optional values | no string length or pattern; enum cap 40 |
 | xAI strict | open object | omitted | flat `anyOf`; no recursion (JSON text) | tools always strict |
 | Ollama / lenient | open object | omitted | `{}`; recursion yes | the code shape |
 

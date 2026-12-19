@@ -77,3 +77,51 @@ describe('guarded recursion: every loop passes through a skippable link', () => 
     },
   );
 });
+
+const gemini = (capabilities: string[]) =>
+  profileFor({ id: 'google/gemini-3.8-flash', provider: 'openrouter', schema: { base: 'google' }, capabilities } as any);
+
+describe('the google base: tools with no recursion, 3 levels deep', () => {
+  it('strict and loose tools; structured output keeps its own rules', () => {
+    for (const p of [gemini(['tools', 'toolsStrict', 'structured']).tool, gemini(['tools']).tool]) {
+      expect([p.recursion, p.maxDepth, p.limits?.maxDepth]).toEqual([false, 3, 3]);
+    }
+    expect(gemini(['tools', 'toolsStrict']).tool.strict).toBe(true);
+    const out = gemini(['structured']).output;
+    expect([out.id, out.recursion]).toEqual(['google-strict', 'guarded']);
+  });
+
+  it('a recursive grammar has no $ref loop at all, fits 3 levels in a request, and round-trips', () => {
+    const req = gemini(['tools', 'toolsStrict']).request([{ kind: 'tool', name: 'make_type', schema: TypeDef }]);
+    const e = req.get('make_type');
+    expect(e.strict).toBe(true);
+    const js = e.rendered.jsonSchema;
+    const defs = (js.$defs ?? {}) as Record<string, JsonSchema>;
+    // No def refers back to itself through any link
+    const all = (j: unknown, out: Set<string>): Set<string> => {
+      if (j && typeof j === 'object') for (const [k, v] of Object.entries(j)) k === '$ref' ? out.add(String(v).replace('#/$defs/', '')) : all(v, out);
+      return out;
+    };
+    const reach = (n: string, seen = new Set<string>()): Set<string> => {
+      for (const m of all(defs[n], new Set())) if (!seen.has(m)) { seen.add(m); reach(m, seen); }
+      return seen;
+    };
+    for (const n of Object.keys(defs)) expect(reach(n).has(n)).toBe(false);
+    expect(e.rendered.measure.depth).toBeLessThanOrEqual(3);
+
+    const value = { name: 'list', generic: { V: { name: 'not', options: { excluded: { name: 'list', generic: { V: { name: 'named', id: 'deep' } } } } } } } as const;
+    const wire = JSON.parse(JSON.stringify(e.encode(value)));
+    expect(JSON.stringify(wire)).toContain('\\"named\\"'); // the deep part went as JSON text
+    const res = e.parse(wire);
+    expect(res.ok && res.value).toEqual(value);
+  });
+
+  it('deeper than 3 levels is JSON text, loose too', () => {
+    const Deep = a.object({ a: a.object({ b: a.object({ c: a.object({ d: a.string() }) }) }) });
+    const r = Deep.render(gemini(['tools']).tool);
+    const c = ((r.jsonSchema.properties as any).a.properties.b.properties.c) as JsonSchema;
+    expect(c.type).toBe('string');
+    const res = r.parse({ a: { b: { c: '{"d":"x"}' } } });
+    expect(res.ok && res.value).toEqual({ a: { b: { c: { d: 'x' } } } });
+  });
+});

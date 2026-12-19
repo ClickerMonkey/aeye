@@ -182,6 +182,9 @@ describe('each profile spells the rest of the shape its own way', () => {
   });
 });
 
+/** What the `google` base adds to a Gemini tool profile's id: no recursion, 3 levels. */
+const GEMINI_TOOLS = '{"rules":{"recursion":false},"limits":{"maxDepth":3},"maxDepth":3}';
+
 describe('profileFor: from the model\'s capabilities', () => {
   const caps = (...c: string[]) => new Set(c);
 
@@ -193,7 +196,7 @@ describe('profileFor: from the model\'s capabilities', () => {
     [{ id: 'claude-3-5-haiku', provider: 'anthropic', schema: { base: 'anthropic' }, capabilities: caps('tools') }, 'anthropic', 'anthropic', 'prompt'],
     [{ id: 'anthropic/claude-sonnet-5', provider: 'openrouter', strictFormat: 'anthropic', capabilities: caps('toolsStrict', 'structured') }, 'anthropic-strict', 'anthropic-strict-output', 'structured'],
     [{ id: '~anthropic/claude-sonnet-latest', provider: 'openrouter', schema: { base: 'anthropic' }, capabilities: caps('toolsStrict', 'structured') }, 'anthropic-strict', 'anthropic-strict-output', 'structured'],
-    [{ id: 'google/gemini-3-flash-preview', provider: 'openrouter', schema: { base: 'google' }, capabilities: caps('toolsStrict', 'structured') }, 'google-strict', 'google-strict', 'structured'],
+    [{ id: 'google/gemini-3-flash-preview', provider: 'openrouter', schema: { base: 'google' }, capabilities: caps('toolsStrict', 'structured') }, `google-strict${GEMINI_TOOLS}~google${GEMINI_TOOLS}`, 'google-strict', 'structured'],
     [{ id: 'x-ai/grok-4.3', provider: 'openrouter', schema: { base: 'xai' }, capabilities: caps('tools', 'json') }, 'xai-strict', 'xai', 'structured'],
     [{ id: 'openai/gpt-oss-120b', provider: 'openrouter', capabilities: caps('tools', 'structured') }, 'lenient', 'lenient', 'structured'],
     [{ id: 'meta-llama/llama-4-scout', provider: 'openrouter', capabilities: caps('tools', 'json') }, 'lenient', 'lenient', 'structured'],

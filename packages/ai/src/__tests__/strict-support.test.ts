@@ -187,7 +187,11 @@ describe('Strict-mode capability handling', () => {
 
       expect(registry.getStrictFormat(registry.getModel('oai')!, true)).toBe(OPENAI_STRICT);
       expect(registry.getStrictFormat(registry.getModel('ant')!, true)).toBe(ANTHROPIC_STRICT);
-      expect(registry.getStrictFormat(registry.getModel('gog')!, true)).toBe(GOOGLE_STRICT);
+      // The google base's tools: Gemini's strict dialect with no recursion and 3 levels
+      const gog = registry.getStrictFormat(registry.getModel('gog')!, true);
+      expect({ ...gog, id: GOOGLE_STRICT.id, recursion: GOOGLE_STRICT.recursion, maxDepth: undefined, limits: undefined, loose: undefined })
+        .toEqual({ ...GOOGLE_STRICT, maxDepth: undefined, limits: undefined, loose: undefined });
+      expect([gog.recursion, gog.maxDepth, gog.loose?.recursion, gog.loose?.maxDepth]).toEqual([false, 3, false, 3]);
     });
   });
 

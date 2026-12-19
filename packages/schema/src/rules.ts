@@ -386,13 +386,27 @@ export function schemaBases(): string[] {
 const both = (dialect: string, loose: string): Pick<ModelSchema, 'tools' | 'output'> => ({ tools: { dialect, loose }, output: { dialect, loose } });
 
 /**
+ * Gemini compiles every function declaration into a grammar, strict
+ * (`VALIDATED`) or not, and a large recursive one is refused: a recursive
+ * grammar of ~30 type shapes (gin's `TypeDef`) answered 502 "Limits exceeded
+ * while trying to flatten schema" or 400 "too many states for serving", strict
+ * and loose, also in the OpenAPI dialect. With no recursion and 3 levels of
+ * nesting it is accepted; 4 or more are refused (measured on OpenRouter,
+ * 2026-12-18). So tool arguments never recurse and nest at most 3 levels;
+ * anything deeper (and every back-edge) is JSON text of the type, decoded
+ * and validated as usual.
+ */
+const GEMINI_TOOL_GRAMMAR = { rules: { recursion: false }, limits: { depth: 3 } } as const satisfies ModelSchemaDialect;
+
+/**
  * The built-in bases, one per dialect family (see `profile.ts` for what each
  * dialect accepts and where the numbers come from):
  *
  * - `lenient`: the code shape, nothing strict (also the default of a model with no rules).
  * - `openai`: OpenAI Structured Outputs; `openai-finetuned`: as `openai`, without the keywords fine-tunes reject.
  * - `anthropic`: Claude strict tools and `output_config.format`, the output with its own profile.
- * - `google`: Gemini's JSON Schema fields; `google-openapi`: Gemini's OpenAPI `Schema`.
+ * - `google`: Gemini's JSON Schema fields; `google-openapi`: Gemini's OpenAPI `Schema`. Their tools
+ *   don't recurse and nest at most 3 levels (`GEMINI_TOOL_GRAMMAR`).
  * - `xai`: Grok, whose tools are always strict.
  * - `ollama`: llama.cpp grammars through Ollama's `format`.
  */
@@ -400,8 +414,8 @@ registerSchemaBase('lenient', both('lenient', 'lenient'));
 registerSchemaBase('openai', both('openai-strict', 'openai'));
 registerSchemaBase('openai-finetuned', { base: 'openai', ...both('openai-finetuned-strict', 'openai') });
 registerSchemaBase('anthropic', { tools: { dialect: 'anthropic-strict', loose: 'anthropic' }, output: { dialect: 'anthropic-strict-output', loose: 'anthropic' } });
-registerSchemaBase('google', both('google-strict', 'google'));
-registerSchemaBase('google-openapi', both('google-openapi', 'google'));
+registerSchemaBase('google', { tools: { dialect: 'google-strict', loose: 'google', ...GEMINI_TOOL_GRAMMAR, looseRules: GEMINI_TOOL_GRAMMAR }, output: { dialect: 'google-strict', loose: 'google' } });
+registerSchemaBase('google-openapi', { tools: { dialect: 'google-openapi', loose: 'google', ...GEMINI_TOOL_GRAMMAR, looseRules: GEMINI_TOOL_GRAMMAR }, output: { dialect: 'google-openapi', loose: 'google' } });
 registerSchemaBase('xai', { tools: { strict: true, dialect: 'xai-strict', loose: 'xai' }, output: { dialect: 'xai-strict', loose: 'xai' } });
 registerSchemaBase('ollama', both('ollama', 'ollama'));
 
