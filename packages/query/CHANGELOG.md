@@ -3,7 +3,7 @@
 Releases before `0.6.0` are recorded in the git log (`chore(release): @aeye/query <version>`
 commits); this file starts here and is the place to look from now on.
 
-## Unreleased
+## 0.18.1
 
 - **Fixed: optional filters fail on Postgres.** `IsNullExpr` emitted a bare `$n IS NULL` for a
   param operand, and Postgres cannot infer a type for a parameter whose only use is a null test
