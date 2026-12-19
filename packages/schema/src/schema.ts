@@ -1062,6 +1062,35 @@ export class UnionType<O extends readonly [AnySchema, ...AnySchema[]]> extends S
       }
       return -1;
     };
+    /**
+     * Wrapped options all look alike on the wire (`{"json": "…"}`), so a model
+     * may write one option's value in the wrong place: another type's JSON text
+     * in the wrapper, or an option's value written out directly where only its
+     * JSON text is offered. When no option takes the value as sent: the
+     * wrapper's text, parsed, is tried against EVERY option (a direct value
+     * against the wrapped ones) before the union fails.
+     */
+    const rewrap = (v: unknown, cx: Cx): unknown => {
+      let inner: unknown = NO_REPAIR;
+      if (isObject(v)) {
+        const keys = Object.keys(v);
+        const x = (v as Record<string, unknown>)[keys[0]!];
+        if (keys.length === 1 && keys[0] === 'json' && typeof x === 'string') {
+          try { inner = JSON.parse(x); } catch { return NO_REPAIR; }
+        } else if (keys.length === 1 && keys[0] === 'entries' && Array.isArray(x)) inner = x;
+      }
+      const tries: [Node, unknown][] = inner !== NO_REPAIR
+        ? nodes.map((n, j) => [wrapped.has(j) ? compiled[j]! : n, inner] as [Node, unknown])
+        : [...wrapped].map((j) => [compiled[j]!, v] as [Node, unknown]);
+      for (const [n, x] of tries) {
+        const d = cx.dryRun();
+        n.run(x, d);
+        if (d.errors.length) continue;
+        if (!cx.dry) cx.stats.repaired++;
+        return n.run(x, cx);
+      }
+      return NO_REPAIR;
+    };
     const printer = () => new Printer(c.env);
     return c.node({
       own: tagged,
@@ -1090,6 +1119,10 @@ export class UnionType<O extends readonly [AnySchema, ...AnySchema[]]> extends S
           return out;
         }
         const i = pick(v, cx);
+        if (i < 0 && wrapped.size && cx.repair) {
+          const out = rewrap(v, cx);
+          if (out !== NO_REPAIR) return out;
+        }
         if (i < 0) {
           if (byTag && !index!.fallback.length && isObject(v) && (v as Record<string, unknown>)[tag!] !== undefined) {
             cx.enter(tag!);
@@ -1715,6 +1748,9 @@ function closestOption(options: readonly AnySchema[], v: unknown, env: ReadonlyM
   });
   return tie ? -1 : best;
 }
+
+/** `rewrap` (a union of wrapped options) found no option to repair to. */
+const NO_REPAIR = Symbol('no-repair');
 
 /** A JSON-text option inside a union, written as `{ "json": "…" }` so it can't be mistaken for a string option. */
 function jsonWrapped(c: Compiler, n: Node, key = 'json'): Node {

@@ -125,3 +125,38 @@ describe('the google base: tools with no recursion, 3 levels deep', () => {
     expect(res.ok && res.value).toEqual({ a: { b: { c: { d: 'x' } } } });
   });
 });
+
+describe('a union of several JSON-text options: a value in the wrong one is repaired', () => {
+  // At depth 3 both object options are JSON text, each wrapped as {"json": "…"}; the number stays.
+  const Pick = a.object({ x: a.object({ y: a.object({
+    u: a.union([a.number(), a.object({ kind: a.literal('a'), n: a.number() }), a.object({ kind: a.literal('b'), s: a.string() })]),
+  }) }) });
+  const r = Pick.render(gemini(['tools']).tool);
+  const at = (u: unknown) => ({ x: { y: { u } } });
+
+  it('renders the options as wrapped JSON text', () => {
+    const anyOf = (r.jsonSchema.properties as any).x.properties.y.properties.u.anyOf as JsonSchema[];
+    expect(anyOf.filter((o) => (o.properties as any)?.json).length).toBe(2);
+  });
+
+  it('either wrapped option takes the other one\'s type', () => {
+    for (const text of ['{"kind":"a","n":1}', '{"kind":"b","s":"hi"}']) {
+      const res = r.parse(at({ json: text }));
+      expect(res.ok && res.value).toEqual(at(JSON.parse(text)));
+    }
+  });
+
+  it('a wrapper holding a plain option\'s value, and a wrapped option\'s value written directly', () => {
+    const num = r.parse(at({ json: '5' }));
+    expect(num.ok && num.value).toEqual(at(5));
+    expect(num.stats.repaired).toBeGreaterThan(0);
+    const direct = r.parse(at({ kind: 'b', s: 'hi' }));
+    expect(direct.ok && direct.value).toEqual(at({ kind: 'b', s: 'hi' }));
+  });
+
+  it('a value no option takes still fails', () => {
+    expect(r.parse(at({ json: '{"kind":"c"}' })).ok).toBe(false);
+    expect(r.parse(at({ json: 'not json' })).ok).toBe(false);
+    expect(r.parse(at({ kind: 'a', n: 'one' })).ok).toBe(false);
+  });
+});

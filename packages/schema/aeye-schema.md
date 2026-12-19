@@ -164,8 +164,19 @@ a call site.
 | `MINIMAL` | pairs | `null` | `{"0":…}` | type array | JSON text | no | none | test dialect: no combinators (tagged unions), no `$defs`, depth 6, enum cap 8 |
 
 "Guarded" recursion: a `$ref` may point back only through an optional or nullable value, or an
-array/record that may be empty (Gemini rejects ref loops through required values). Any other
+array/record that may be empty (Gemini rejects ref loops through required values), counted
+inside the definition that closes the loop (a `$defs` entry is shared by every use). Any other
 back-edge becomes JSON text.
+
+The `google` base rule set (every Gemini model) writes TOOL arguments with no recursion and at
+most 3 levels, strict and loose: Gemini compiles each function declaration into a grammar and
+refuses a large recursive one ("Limits exceeded while trying to flatten schema", "too many states
+for serving"). Deeper values and back-edges are JSON text, decoded and validated as usual.
+Structured output keeps the profiles above.
+
+Where several options of one union are JSON text (each `{"json": "…"}` on the wire), a value the
+model wrote in the wrong one is repaired: the text is tried against every option of the union
+(and an option's value written out directly against the JSON-text ones) before it fails.
 
 **"Strict models see pairs" is a dialect rule, not a strictness rule.** A record is written as
 `[{key, value}]` only where the dialect forbids a schema-valued `additionalProperties`: OpenAI
