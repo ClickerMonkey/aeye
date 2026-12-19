@@ -581,7 +581,12 @@ export class Compiler {
     const p = this.profile;
     const open = this.stack.find((e) => e.name === name);
     if (open) {
-      const allowed = p.defs && (p.recursion === true || (p.recursion === 'guarded' && this.guard > open.guard));
+      // Guarded: a skippable position between the INNERMOST open definition and this use. Measured
+      // from `open` instead, a definition first compiled in a guarded spot (reached through an
+      // optional field) would close the loop unguarded when it is reused from a required one: its
+      // `$defs` entry is shared, so every loop must be guarded inside the definition that closes it.
+      const innermost = this.stack[this.stack.length - 1]!;
+      const allowed = p.defs && (p.recursion === true || (p.recursion === 'guarded' && this.guard > innermost.guard));
       if (allowed) return this.defRef(name, this.defs.get(name)!);
       return this.escape(s, `"${name}" contains itself, which this model cannot describe directly.`, name);
     }
