@@ -3,6 +3,23 @@
 Releases before `0.6.0` are recorded in the git log (`chore(release): @aeye/query <version>`
 commits); this file starts here and is the place to look from now on.
 
+## Unreleased
+
+- **Fixed: optional filters fail on Postgres.** `IsNullExpr` emitted a bare `$n IS NULL` for a
+  param operand, and Postgres cannot infer a type for a parameter whose only use is a null test
+  (`could not determine data type of parameter $n`) — so every generated table fn with an
+  optional arg (`(:p IS NULL OR "col" = :p)`, the `now`-default insert's `CASE WHEN :p IS NULL …`)
+  failed there. SQLite and SQL Server accepted it. Now:
+  - a null test on a value KNOWN at emit time — a literal, or a param the caller supplied (a
+    `null` / `undefined` value counts as NULL) — is FOLDED to the dialect's `TRUE` / `FALSE`
+    (`(1 = 1)` / `(1 = 0)` on SQL Server), on every dialect: `:p IS NULL OR <test>` renders
+    `FALSE OR <test>` when `p` is given and `TRUE OR <test>` when it is null. SQL is rendered
+    per call with its values, so this is exact; the folded slot is no longer bound.
+  - a param given NO value (the SQL shown before a call) keeps its slot, typed through the new
+    `Dialect.nullTestParam` hook: `$n::text IS NULL` on Postgres, unchanged elsewhere. TEXT is
+    exact for a slot read only for its nullness, and each occurrence of a param binds its own
+    slot, so the cast never touches the param's real uses.
+
 ## 0.10.2 – 0.12.0
 
 No changes to query: `@aeye/*` packages are versioned in lockstep, so these releases only

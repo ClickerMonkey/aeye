@@ -34,6 +34,18 @@ export class PostgresDialect extends BaseDialect {
     return `$${index + 1}`;
   }
 
+  /**
+   * `$n::text` — a parameter that is only tested for null has no use for
+   * Postgres to infer its type from (`$1 IS NULL` is refused: "could not
+   * determine data type of parameter $1"). TEXT rather than the param's own
+   * type: the slot is read only for its nullness, every value a driver sends
+   * has a text form, and each occurrence of a param binds its own slot — so the
+   * cast types this slot alone and never the param's real uses.
+   */
+  override nullTestParam(param: SqlText): SqlText {
+    return SqlText.concat([param, SqlText.raw('::text')]);
+  }
+
   /** Native case-insensitive pattern match. */
   override ilike(left: SqlText, right: SqlText): SqlText {
     return SqlText.join([left, SqlText.raw('ILIKE'), right], ' ');

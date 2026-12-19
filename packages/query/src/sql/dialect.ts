@@ -209,6 +209,23 @@ export abstract class Dialect implements DialectEntry {
   }
 
   /**
+   * A bind parameter whose ONLY use is a null test (`<param> IS [NOT] NULL`),
+   * given a type the server can bind it with. Identity by default: SQLite binds
+   * whatever it is handed, and SQL Server's driver declares each parameter's
+   * type when it binds it.
+   *
+   * Postgres infers a parameter's type from where it is used, and a null test
+   * gives it nothing to infer from — `$1 IS NULL` is refused with "could not
+   * determine data type of parameter $1". It overrides this to cast the slot.
+   *
+   * Reached only when the value is NOT known at emit time: a supplied value is
+   * folded to {@link trueSql} / {@link falseSql} instead (see `IsNullExpr`).
+   */
+  nullTestParam(param: SqlText): SqlText {
+    return param;
+  }
+
+  /**
    * The value a driver is handed for a bound parameter. Identity by default; a
    * dialect whose driver cannot bind a JS boolean (SQLite) maps it to `1` / `0`.
    */

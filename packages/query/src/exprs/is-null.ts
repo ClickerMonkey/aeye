@@ -19,6 +19,22 @@ import type { RuntimeContext } from '../runtime/context';
 import type { SourceRow } from '../runtime/row';
 import type { Dialect } from '../sql/dialect';
 import { type SqlContext, SqlText } from '../sql/emit';
+import { LiteralExpr } from './literal';
+import { ParamExpr } from './param';
+
+/**
+ * Whether `expr` is SQL NULL, when that is KNOWN at emit time: a literal, or a
+ * param the caller supplied a value for (`null` / `undefined` binds NULL, as
+ * `ParamExpr.toSQL` binds it). `undefined` when it is not known — a column, a
+ * computed value, a param given no value.
+ */
+function knownNull(expr: Expr, ctx: SqlContext): boolean | undefined {
+  if (expr instanceof LiteralExpr) return expr.value === null;
+  if (expr instanceof ParamExpr && Object.prototype.hasOwnProperty.call(ctx.params, expr.name)) {
+    return ctx.params[expr.name] == null;
+  }
+  return undefined;
+}
 
 /** A `value IS [NOT] NULL` predicate. A `BoolExpr`. */
 export class IsNullExpr extends BoolExpr {
@@ -107,6 +123,20 @@ export class IsNullExpr extends BoolExpr {
    * the OR over them and `IS NOT NULL` the AND of their negations — which also
    * keeps the predicate index-usable. Matches the runtime, where a relation
    * ref with any null key evaluates to NULL.
+   *
+   * A value KNOWN at emit time — a literal, or a param the caller supplied — is
+   * FOLDED to the dialect's `TRUE` / `FALSE`: an optional filter
+   * (`:p IS NULL OR <test>`) reads `FALSE OR <test>` when `p` is given and
+   * `TRUE OR <test>` when it is null. SQL is rendered per call with the values in
+   * hand (a `RenderedSql` is one statement's text AND its params; a param's
+   * value already shapes the text — a document binds through
+   * `Dialect.jsonValue`), so folding is exact. It is also the portable answer:
+   * Postgres cannot type a parameter whose one use is a null test
+   * (`$1 IS NULL` → "could not determine data type of parameter $1").
+   *
+   * A param given NO value binds NULL but keeps its slot, so the SQL shown for a
+   * query before it is called keeps its optional filters; the slot is typed
+   * through {@link Dialect.nullTestParam} (`$1::text IS NULL` on Postgres).
    */
   toSQL(dialect: Dialect, ctx: SqlContext): SqlText {
     const keys = relationKeySqls(this.value, dialect, ctx);
@@ -114,8 +144,11 @@ export class IsNullExpr extends BoolExpr {
       const tests = keys.map((k) => SqlText.concat([k, SqlText.raw(this.not ? ' IS NOT NULL' : ' IS NULL')]));
       return SqlText.join(tests, this.not ? ' AND ' : ' OR ').parens();
     }
+    const known = knownNull(this.value, ctx);
+    if (known !== undefined) return known !== this.not ? dialect.trueSql() : dialect.falseSql();
+    const value = this.value.toSQL(dialect, ctx);
     return SqlText.concat([
-      this.value.toSQL(dialect, ctx),
+      this.value instanceof ParamExpr ? dialect.nullTestParam(value) : value,
       SqlText.raw(this.not ? ' IS NOT NULL' : ' IS NULL'),
     ]);
   }

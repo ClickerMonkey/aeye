@@ -51,7 +51,7 @@ Every kind is one branch of the `ExprDef` union. Availability in the LLM schema 
 | `unary` | `<op> operand` (`-` / `+`). |
 | `comparison` | `left <op> right` → boolean (`= <> < <= > >=`, `like`, `notLike`, `ilike`). A RELATION operand compares by identity in `=`/`<>` only: RHS a same-target relation (FK key) or a `{ pk }` value param; a has-many compares by membership (correlated `EXISTS`). |
 | `logical` | Boolean connective `and` / `or` / `not` over operands. |
-| `is-null` | `value IS [NOT] NULL`. On a belongs-to relation it tests the KEY COLUMNS — i.e. whether the relation is UNSET — so it stays index-usable. |
+| `is-null` | `value IS [NOT] NULL`. On a belongs-to relation it tests the KEY COLUMNS — i.e. whether the relation is UNSET — so it stays index-usable. A literal or SUPPLIED param operand is folded to `TRUE` / `FALSE` in SQL (an optional filter `:p IS NULL OR <test>` becomes `FALSE OR <test>` / `TRUE OR <test>`); a param given no value keeps its slot, typed by `Dialect.nullTestParam` (`$1::text IS NULL` on Postgres, which cannot infer a type from a null test alone). |
 | `between` | `value BETWEEN lower AND upper` (negatable). |
 | `in` | `value IN (list \| subquery)` (negatable). A RELATION `value` matches list `{ pk }` values by FK key (belongs-to) or membership (has-many); a COMPOSITE-key relation may not use the subquery form (`in.relation-composite`). |
 | `case` | `CASE WHEN … THEN … [ELSE …] END`. |
@@ -445,7 +445,7 @@ usual gate.
 
 ### Dialects
 
-Four ship registered: `base` (ANSI), `postgres`, `sqlite`, `sqlserver`. A dialect owns quoting, placeholders, paging (`limitOffset(limit, offset, ordered)`), `ORDER BY` terms (`orderTerm`), the boolean constants (`trueSql` / `falseSql`), how a param reaches the driver (`encodeParam`), JSON, arrays, lateral joins and builtin spellings.
+Four ship registered: `base` (ANSI), `postgres`, `sqlite`, `sqlserver`. A dialect owns quoting, placeholders, paging (`limitOffset(limit, offset, ordered)`), `ORDER BY` terms (`orderTerm`), the boolean constants (`trueSql` / `falseSql`), how a param reaches the driver (`encodeParam`), how a param that is only null-tested is typed (`nullTestParam`: `$n::text` on Postgres, unchanged elsewhere), JSON, arrays, lateral joins and builtin spellings.
 
 | | sqlite | sqlserver |
 |---|---|---|
