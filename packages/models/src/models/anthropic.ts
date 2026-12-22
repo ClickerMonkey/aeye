@@ -681,7 +681,7 @@ export const anthropicModels: ModelInfo[] = [{
   name: 'Claude Opus 5.5',
   contextWindow: 1000000,
   maxOutputTokens: 128000,
-  tier: 'flagship',
+  tier: 'legacy',
   tokenizer: 'Claude',
   capabilities: new Set(['chat', 'streaming', 'tools', 'json', 'vision', 'files', 'structured', 'toolsStrict', 'reasoning', 'zdr']),
   supportedParameters: new Set(['maxTokens', 'stop', 'tools', 'toolChoice', 'toolsStrict', 'responseFormat', 'structuredOutput', 'reason', 'serviceTier']),
@@ -744,6 +744,64 @@ export const anthropicModels: ModelInfo[] = [{
     lifecycle: "active",
     line: "opus",
     created: "2026-09-21",
+    batch: true,
+    citations: true,
+    webSearch: true,
+    codeExecution: true
+  }
+}, {
+  id: 'claude-opus-5-6',
+  provider: 'anthropic',
+  name: 'Claude Opus 5.6',
+  contextWindow: 1000000,
+  maxOutputTokens: 128000,
+  tier: 'flagship',
+  tokenizer: 'Claude',
+  capabilities: new Set(['chat', 'streaming', 'tools', 'json', 'vision', 'files', 'structured', 'toolsStrict', 'reasoning', 'zdr']),
+  supportedParameters: new Set(['maxTokens', 'stop', 'tools', 'toolChoice', 'toolsStrict', 'responseFormat', 'structuredOutput', 'reason', 'serviceTier']),
+  pricing: {
+    text: {
+      input: 4,
+      output: 20,
+      cached: 0.2,
+      cacheWrite: 5
+    },
+    tools: {
+      web_search: 0.01,
+      web_fetch: 0
+    }
+  },
+  reasoningEfforts: ["low","medium","high","xhigh","max"],
+  schema: {
+    base: "anthropic"
+  },
+  providerOptions: {
+    anthropic: {
+      sampling: false,
+      prefill: false,
+      inferenceGeo: true,
+      dynamicWebTools: true,
+      thinking: "always",
+      forcedToolChoice: true,
+      midConversationSystem: false,
+      fastMode: "ga",
+      pricing: {
+        cacheWrite1h: 8,
+        fast: {
+          input: 8,
+          output: 40
+        }
+      }
+    }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
+  },
+  metadata: {
+    lifecycle: "active",
+    line: "opus",
+    created: "2026-12-21",
     batch: true,
     citations: true,
     webSearch: true,
@@ -950,7 +1008,7 @@ export const anthropicModels: ModelInfo[] = [{
   name: 'Claude Sonnet 5.5',
   contextWindow: 1000000,
   maxOutputTokens: 128000,
-  tier: 'flagship',
+  tier: 'legacy',
   tokenizer: 'Claude',
   capabilities: new Set(['chat', 'streaming', 'tools', 'json', 'vision', 'files', 'structured', 'toolsStrict', 'reasoning', 'zdr']),
   supportedParameters: new Set(['maxTokens', 'stop', 'tools', 'toolChoice', 'toolsStrict', 'responseFormat', 'structuredOutput', 'reason', 'serviceTier']),
@@ -1006,6 +1064,59 @@ export const anthropicModels: ModelInfo[] = [{
     lifecycle: "active",
     line: "sonnet",
     created: "2026-09-28",
+    batch: true,
+    citations: true,
+    webSearch: true,
+    codeExecution: true
+  }
+}, {
+  id: 'claude-sonnet-5-6',
+  provider: 'anthropic',
+  name: 'Claude Sonnet 5.6',
+  contextWindow: 1000000,
+  maxOutputTokens: 128000,
+  tier: 'flagship',
+  tokenizer: 'Claude',
+  capabilities: new Set(['chat', 'streaming', 'tools', 'json', 'vision', 'files', 'structured', 'toolsStrict', 'reasoning', 'zdr']),
+  supportedParameters: new Set(['maxTokens', 'stop', 'tools', 'toolChoice', 'toolsStrict', 'responseFormat', 'structuredOutput', 'reason', 'serviceTier']),
+  pricing: {
+    text: {
+      input: 2,
+      output: 10,
+      cached: 0.1,
+      cacheWrite: 2.5
+    },
+    tools: {
+      web_search: 0.01,
+      web_fetch: 0
+    }
+  },
+  reasoningEfforts: ["low","medium","high","xhigh","max"],
+  schema: {
+    base: "anthropic"
+  },
+  providerOptions: {
+    anthropic: {
+      sampling: false,
+      prefill: false,
+      inferenceGeo: true,
+      dynamicWebTools: true,
+      thinking: "always",
+      forcedToolChoice: true,
+      midConversationSystem: false,
+      pricing: {
+        cacheWrite1h: 4
+      }
+    }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
+  },
+  metadata: {
+    lifecycle: "active",
+    line: "sonnet",
+    created: "2026-12-21",
     batch: true,
     citations: true,
     webSearch: true,
