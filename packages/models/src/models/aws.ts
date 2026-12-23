@@ -997,6 +997,45 @@ export const awsModels: ModelInfo[] = [{
     ]
   }
 }, {
+  id: 'anthropic.claude-opus-5-6',
+  provider: 'aws',
+  name: 'Claude Opus 5.6',
+  contextWindow: 1000000,
+  maxOutputTokens: 128000,
+  tier: 'flagship',
+  capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision', 'reasoning', 'zdr', 'toolsStrict']),
+  supportedParameters: new Set(['maxTokens', 'stop', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason', 'toolsStrict']),
+  pricing: {
+    text: {
+      cached: 0.2,
+      cacheWrite: 5,
+      input: 4,
+      output: 20
+    }
+  },
+  schema: {
+    base: "anthropic"
+  },
+  providerOptions: {
+    aws: {
+      reasoning: "claude-adaptive",
+      samplingTogether: false
+    }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
+  },
+  metadata: {
+    providerName: "Anthropic",
+    knowledgeCutoff: "October 2026",
+    inRegion: false,
+    inferenceIds: [
+      "us.anthropic.claude-opus-5-6",
+      "global.anthropic.claude-opus-5-6"
+    ]
+  }
+}, {
   id: 'anthropic.claude-sonnet-4-20250514-v1:0',
   provider: 'aws',
   name: 'Claude Sonnet 4',
@@ -1202,6 +1241,46 @@ export const awsModels: ModelInfo[] = [{
       "au.anthropic.claude-sonnet-5-5",
       "jp.anthropic.claude-sonnet-5-5",
       "global.anthropic.claude-sonnet-5-5"
+    ]
+  }
+}, {
+  id: 'anthropic.claude-sonnet-5-6',
+  provider: 'aws',
+  name: 'Claude Sonnet 5.6',
+  contextWindow: 1000000,
+  maxOutputTokens: 128000,
+  tier: 'efficient',
+  capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision', 'reasoning', 'zdr', 'toolsStrict']),
+  supportedParameters: new Set(['maxTokens', 'stop', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason', 'toolsStrict']),
+  pricing: {
+    text: {
+      cacheWrite: 2.5,
+      cached: 0.1,
+      input: 2,
+      output: 10
+    }
+  },
+  schema: {
+    base: "anthropic"
+  },
+  providerOptions: {
+    aws: {
+      reasoning: "claude-adaptive",
+      samplingTogether: false
+    }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
+  },
+  metadata: {
+    providerName: "Anthropic",
+    knowledgeCutoff: "October 2026",
+    inRegion: false,
+    inferenceIds: [
+      "us.anthropic.claude-sonnet-5-6",
+      "in.anthropic.claude-sonnet-5-6",
+      "global.anthropic.claude-sonnet-5-6"
     ]
   }
 }, {
@@ -2238,7 +2317,7 @@ export const awsModels: ModelInfo[] = [{
   provider: 'aws',
   name: 'Kimi K3',
   contextWindow: 1000000,
-  tier: 'efficient',
+  tier: 'legacy',
   capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision', 'zdr']),
   supportedParameters: new Set(['maxTokens', 'stop', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'serviceTier']),
   pricing: {
@@ -2247,6 +2326,7 @@ export const awsModels: ModelInfo[] = [{
       output: 15
     }
   },
+  retiresAt: '2027-01-30',
   privacy: {
     zdr: true,
     zdrBy: "account"
@@ -2644,7 +2724,7 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 1050000,
   maxOutputTokens: 128000,
   tier: 'efficient',
-  capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision', 'zdr']),
+  capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'zdr']),
   supportedParameters: new Set(['maxTokens', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason']),
   pricing: {
     text: {
@@ -2845,6 +2925,40 @@ export const awsModels: ModelInfo[] = [{
     ]
   }
 }, {
+  id: 'openai.gpt-6.2-cyber',
+  provider: 'aws',
+  name: 'Daybreak Red: GPT-6.2 Cyber',
+  contextWindow: 1050000,
+  maxOutputTokens: 128000,
+  tier: 'efficient',
+  capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'zdr']),
+  supportedParameters: new Set(['maxTokens', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason']),
+  pricing: {
+    text: {
+      input: 40,
+      output: 200,
+      cached: 2,
+      cacheWrite: 50
+    }
+  },
+  providerOptions: {
+    aws: {
+      reasoning: "effort"
+    }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
+  },
+  metadata: {
+    providerName: "OpenAI",
+    inRegion: false,
+    inferenceIds: [
+      "us.openai.gpt-6.2-cyber",
+      "global.openai.gpt-6.2-cyber"
+    ]
+  }
+}, {
   id: 'openai.gpt-6.2-sol',
   provider: 'aws',
   name: 'GPT-6.2 Sol',
@@ -2876,6 +2990,40 @@ export const awsModels: ModelInfo[] = [{
     inferenceIds: [
       "us.openai.gpt-6.2-sol",
       "global.openai.gpt-6.2-sol"
+    ]
+  }
+}, {
+  id: 'openai.gpt-6.3-astra',
+  provider: 'aws',
+  name: 'GPT-6.3 Astra',
+  contextWindow: 1050000,
+  maxOutputTokens: 130000,
+  tier: 'efficient',
+  capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision', 'zdr']),
+  supportedParameters: new Set(['maxTokens', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason']),
+  pricing: {
+    text: {
+      input: 8,
+      output: 40,
+      cached: 0.4,
+      cacheWrite: 10
+    }
+  },
+  providerOptions: {
+    aws: {
+      reasoning: "effort"
+    }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
+  },
+  metadata: {
+    providerName: "OpenAI",
+    inRegion: false,
+    inferenceIds: [
+      "us.openai.gpt-6.3-astra",
+      "global.openai.gpt-6.3-astra"
     ]
   }
 }, {
@@ -3827,16 +3975,17 @@ export const awsModels: ModelInfo[] = [{
   name: 'GLM 5.3',
   contextWindow: 1000000,
   maxOutputTokens: 128000,
-  tier: 'efficient',
+  tier: 'legacy',
   capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'reasoning', 'zdr']),
   supportedParameters: new Set(['maxTokens', 'temperature', 'topP', 'stop', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason', 'serviceTier']),
   pricing: {
     text: {
-      input: 0.0697,
-      output: 1.4
+      input: 0.07740000000000001,
+      output: 1.554
     }
   },
   reasoningEfforts: ["low","medium","high","xhigh","max"],
+  retiresAt: '2027-01-30',
   privacy: {
     zdr: true,
     zdrBy: "account"

@@ -2425,6 +2425,111 @@
   ]
  },
  {
+  "id": "gemini-4-helium",
+  "provider": "google",
+  "name": "Gemini 4 Helium",
+  "contextWindow": 1048576,
+  "maxOutputTokens": 65536,
+  "tokenizer": "Gemini",
+  "capabilities": [
+   "chat",
+   "streaming",
+   "vision",
+   "json",
+   "tools",
+   "toolsStrict",
+   "structured",
+   "files",
+   "videoInput",
+   "hearing",
+   "reasoning"
+  ],
+  "supportedParameters": [
+   "maxTokens",
+   "stop",
+   "seed",
+   "responseFormat",
+   "structuredOutput",
+   "tools",
+   "toolChoice",
+   "toolsStrict",
+   "reason",
+   "serviceTier"
+  ],
+  "pricing": {
+   "text": {
+    "input": 1.5,
+    "output": 7.5,
+    "cached": 0.075
+   },
+   "image": {
+    "input": 1.5
+   },
+   "audio": {
+    "input": 1.5
+   },
+   "reasoning": {
+    "output": 7.5
+   },
+   "tools": {
+    "web_search": 0.014
+   }
+  },
+  "providerOptions": {
+   "google": {
+    "kind": "chat",
+    "explicitCaching": false,
+    "thinking": {
+     "style": "level"
+    },
+    "aliasOf": "gemini-helium"
+   }
+  },
+  "metadata": {
+   "version": "3.0",
+   "description": "Gemini 4 Helium",
+   "methods": [
+    "generateContent",
+    "countTokens",
+    "batchGenerateContent"
+   ],
+   "thinking": true,
+   "defaults": {
+    "temperature": 1,
+    "topP": 0.95,
+    "topK": 64,
+    "maxTemperature": 2
+   },
+   "googleSearch": true,
+   "codeExecution": true,
+   "urlContext": true,
+   "fileSearch": true,
+   "googleMaps": true,
+   "computerUse": true,
+   "batch": true,
+   "batchPricing": {
+    "input": 0.75,
+    "output": 3.75
+   },
+   "flexPricing": {
+    "input": 0.75,
+    "output": 3.75
+   },
+   "priorityPricing": {
+    "input": 2.7,
+    "output": 13.5
+   },
+   "docs": "https://aistudio.google.com/docs/models/gemini-helium"
+  },
+  "reasoningEfforts": [
+   "minimal",
+   "low",
+   "medium",
+   "high",
+   "xhigh"
+  ]
+ },
+ {
   "id": "gemini-4-hydrogen",
   "provider": "google",
   "name": "Gemini 4 Hydrogen",
@@ -3048,6 +3153,110 @@
   }
  },
  {
+  "id": "gemini-helium",
+  "provider": "google",
+  "name": "Gemini Helium",
+  "contextWindow": 1048576,
+  "maxOutputTokens": 65536,
+  "tokenizer": "Gemini",
+  "capabilities": [
+   "chat",
+   "streaming",
+   "vision",
+   "json",
+   "tools",
+   "toolsStrict",
+   "structured",
+   "files",
+   "videoInput",
+   "hearing",
+   "reasoning"
+  ],
+  "supportedParameters": [
+   "maxTokens",
+   "stop",
+   "seed",
+   "responseFormat",
+   "structuredOutput",
+   "tools",
+   "toolChoice",
+   "toolsStrict",
+   "reason",
+   "serviceTier"
+  ],
+  "pricing": {
+   "text": {
+    "input": 1.5,
+    "output": 7.5,
+    "cached": 0.075
+   },
+   "image": {
+    "input": 1.5
+   },
+   "audio": {
+    "input": 1.5
+   },
+   "reasoning": {
+    "output": 7.5
+   },
+   "tools": {
+    "web_search": 0.014
+   }
+  },
+  "providerOptions": {
+   "google": {
+    "kind": "chat",
+    "explicitCaching": false,
+    "thinking": {
+     "style": "level"
+    }
+   }
+  },
+  "metadata": {
+   "version": "3.0",
+   "description": "Gemini Helium",
+   "methods": [
+    "generateContent",
+    "countTokens",
+    "batchGenerateContent"
+   ],
+   "thinking": true,
+   "defaults": {
+    "temperature": 1,
+    "topP": 0.95,
+    "topK": 64,
+    "maxTemperature": 2
+   },
+   "googleSearch": true,
+   "codeExecution": true,
+   "urlContext": true,
+   "fileSearch": true,
+   "googleMaps": true,
+   "computerUse": true,
+   "batch": true,
+   "batchPricing": {
+    "input": 0.75,
+    "output": 3.75
+   },
+   "flexPricing": {
+    "input": 0.75,
+    "output": 3.75
+   },
+   "priorityPricing": {
+    "input": 2.7,
+    "output": 13.5
+   },
+   "docs": "https://aistudio.google.com/docs/models/gemini-helium"
+  },
+  "reasoningEfforts": [
+   "minimal",
+   "low",
+   "medium",
+   "high",
+   "xhigh"
+  ]
+ },
+ {
   "id": "gemini-nano-banana-2.1",
   "provider": "google",
   "name": "Nano Banana 2.1",
@@ -3211,10 +3420,9 @@
    "tools",
    "toolsStrict",
    "structured",
-   "files",
    "videoInput",
-   "hearing",
-   "reasoning"
+   "reasoning",
+   "audio"
   ],
   "supportedParameters": [
    "maxTokens",
@@ -3247,7 +3455,8 @@
     "topP": 0.95,
     "topK": 64,
     "maxTemperature": 2
-   }
+   },
+   "docs": "https://aistudio.google.com/docs/models/gemini-omni-1.1-flash"
   },
   "retiresAt": "2026-12-10"
  },
@@ -3266,10 +3475,9 @@
    "tools",
    "toolsStrict",
    "structured",
-   "files",
    "videoInput",
-   "hearing",
-   "reasoning"
+   "reasoning",
+   "audio"
   ],
   "supportedParameters": [
    "maxTokens",
@@ -3316,7 +3524,8 @@
     "topP": 0.95,
     "topK": 64,
     "maxTemperature": 2
-   }
+   },
+   "docs": "https://aistudio.google.com/docs/models/gemini-omni-1.2-flash"
   }
  },
  {
@@ -3334,10 +3543,9 @@
    "tools",
    "toolsStrict",
    "structured",
-   "files",
    "videoInput",
-   "hearing",
-   "reasoning"
+   "reasoning",
+   "audio"
   ],
   "supportedParameters": [
    "maxTokens",
@@ -3370,7 +3578,8 @@
     "topP": 0.95,
     "topK": 64,
     "maxTemperature": 2
-   }
+   },
+   "docs": "https://aistudio.google.com/docs/models/gemini-omni-flash-preview"
   },
   "retiresAt": "2026-10-22"
  },

@@ -1041,6 +1041,49 @@
  },
  {
   "provider": "aws",
+  "id": "anthropic.claude-opus-5-6",
+  "name": "Claude Opus 5.6",
+  "capabilities": [
+   "chat",
+   "tools",
+   "streaming",
+   "structured",
+   "json",
+   "vision",
+   "reasoning"
+  ],
+  "tier": "flagship",
+  "contextWindow": 1000000,
+  "maxOutputTokens": 128000,
+  "pricing": {
+   "text": {
+    "cached": 0.2,
+    "cacheWrite": 5,
+    "input": 4,
+    "output": 20
+   }
+  },
+  "metadata": {
+   "providerName": "Anthropic",
+   "knowledgeCutoff": "October 2026",
+   "inRegion": false,
+   "inferenceIds": [
+    "us.anthropic.claude-opus-5-6",
+    "global.anthropic.claude-opus-5-6"
+   ]
+  },
+  "supportedParameters": [
+   "maxTokens",
+   "stop",
+   "tools",
+   "toolChoice",
+   "responseFormat",
+   "structuredOutput",
+   "reason"
+  ]
+ },
+ {
+  "provider": "aws",
   "id": "anthropic.claude-sonnet-4-20250514-v1:0",
   "name": "Claude Sonnet 4",
   "capabilities": [
@@ -1256,6 +1299,50 @@
     "au.anthropic.claude-sonnet-5-5",
     "jp.anthropic.claude-sonnet-5-5",
     "global.anthropic.claude-sonnet-5-5"
+   ]
+  },
+  "supportedParameters": [
+   "maxTokens",
+   "stop",
+   "tools",
+   "toolChoice",
+   "responseFormat",
+   "structuredOutput",
+   "reason"
+  ]
+ },
+ {
+  "provider": "aws",
+  "id": "anthropic.claude-sonnet-5-6",
+  "name": "Claude Sonnet 5.6",
+  "capabilities": [
+   "chat",
+   "tools",
+   "streaming",
+   "structured",
+   "json",
+   "vision",
+   "reasoning"
+  ],
+  "tier": "efficient",
+  "contextWindow": 1000000,
+  "maxOutputTokens": 128000,
+  "pricing": {
+   "text": {
+    "cacheWrite": 2.5,
+    "cached": 0.1,
+    "input": 2,
+    "output": 10
+   }
+  },
+  "metadata": {
+   "providerName": "Anthropic",
+   "knowledgeCutoff": "October 2026",
+   "inRegion": false,
+   "inferenceIds": [
+    "us.anthropic.claude-sonnet-5-6",
+    "in.anthropic.claude-sonnet-5-6",
+    "global.anthropic.claude-sonnet-5-6"
    ]
   },
   "supportedParameters": [
@@ -2707,7 +2794,7 @@
    "json",
    "vision"
   ],
-  "tier": "efficient",
+  "tier": "legacy",
   "contextWindow": 1000000,
   "pricing": {
    "text": {
@@ -2715,6 +2802,7 @@
     "output": 15
    }
   },
+  "retiresAt": "2027-01-30",
   "metadata": {
    "providerName": "Moonshot AI",
    "inRegion": true,
@@ -3240,8 +3328,7 @@
    "tools",
    "streaming",
    "structured",
-   "json",
-   "vision"
+   "json"
   ],
   "tier": "efficient",
   "contextWindow": 1050000,
@@ -3474,6 +3561,45 @@
  },
  {
   "provider": "aws",
+  "id": "openai.gpt-6.2-cyber",
+  "name": "Daybreak Red: GPT-6.2 Cyber",
+  "capabilities": [
+   "chat",
+   "tools",
+   "streaming",
+   "structured",
+   "json"
+  ],
+  "tier": "efficient",
+  "contextWindow": 1050000,
+  "maxOutputTokens": 128000,
+  "pricing": {
+   "text": {
+    "input": 40,
+    "output": 200,
+    "cached": 2,
+    "cacheWrite": 50
+   }
+  },
+  "metadata": {
+   "providerName": "OpenAI",
+   "inRegion": false,
+   "inferenceIds": [
+    "us.openai.gpt-6.2-cyber",
+    "global.openai.gpt-6.2-cyber"
+   ]
+  },
+  "supportedParameters": [
+   "maxTokens",
+   "stop",
+   "tools",
+   "toolChoice",
+   "responseFormat",
+   "structuredOutput"
+  ]
+ },
+ {
+  "provider": "aws",
   "id": "openai.gpt-6.2-sol",
   "name": "GPT-6.2 Sol",
   "capabilities": [
@@ -3501,6 +3627,45 @@
    "inferenceIds": [
     "us.openai.gpt-6.2-sol",
     "global.openai.gpt-6.2-sol"
+   ]
+  },
+  "supportedParameters": [
+   "maxTokens",
+   "tools",
+   "toolChoice",
+   "responseFormat",
+   "structuredOutput"
+  ]
+ },
+ {
+  "provider": "aws",
+  "id": "openai.gpt-6.3-astra",
+  "name": "GPT-6.3 Astra",
+  "capabilities": [
+   "chat",
+   "tools",
+   "streaming",
+   "structured",
+   "json",
+   "vision"
+  ],
+  "tier": "efficient",
+  "contextWindow": 1050000,
+  "maxOutputTokens": 130000,
+  "pricing": {
+   "text": {
+    "input": 8,
+    "output": 40,
+    "cached": 0.4,
+    "cacheWrite": 10
+   }
+  },
+  "metadata": {
+   "providerName": "OpenAI",
+   "inRegion": false,
+   "inferenceIds": [
+    "us.openai.gpt-6.3-astra",
+    "global.openai.gpt-6.3-astra"
    ]
   },
   "supportedParameters": [
@@ -4704,7 +4869,7 @@
    "json",
    "reasoning"
   ],
-  "tier": "efficient",
+  "tier": "legacy",
   "contextWindow": 1000000,
   "maxOutputTokens": 128000,
   "pricing": {},
@@ -4715,6 +4880,7 @@
    "xhigh",
    "max"
   ],
+  "retiresAt": "2027-01-30",
   "metadata": {
    "providerName": "Z.AI",
    "inRegion": false,

@@ -2233,6 +2233,94 @@ export const googleModels: ModelInfo[] = [{
     docs: "https://aistudio.google.com/docs/models/gemini-4-carbon"
   }
 }, {
+  id: 'gemini-4-helium',
+  provider: 'google',
+  name: 'Gemini 4 Helium',
+  contextWindow: 1048576,
+  maxOutputTokens: 65536,
+  tier: 'efficient',
+  tokenizer: 'Gemini',
+  capabilities: new Set(['chat', 'streaming', 'vision', 'json', 'tools', 'toolsStrict', 'structured', 'files', 'videoInput', 'hearing', 'reasoning']),
+  supportedParameters: new Set(['maxTokens', 'stop', 'seed', 'responseFormat', 'structuredOutput', 'tools', 'toolChoice', 'toolsStrict', 'reason', 'serviceTier']),
+  pricing: {
+    text: {
+      input: 1.5,
+      output: 7.5,
+      cached: 0.075
+    },
+    image: {
+      input: 1.5
+    },
+    audio: {
+      input: 1.5
+    },
+    reasoning: {
+      output: 7.5
+    },
+    tools: {
+      web_search: 0.014
+    }
+  },
+  reasoningEfforts: ["minimal","low","medium","high","xhigh"],
+  schema: {
+    base: "google"
+  },
+  providerOptions: {
+    google: {
+      thinking: {
+        style: "level"
+      },
+      partMediaResolution: true,
+      functionResponseParts: true,
+      thoughtSignatures: true,
+      serverToolInvocations: true,
+      toolsWithOutput: true,
+      kind: "chat",
+      explicitCaching: false,
+      aliasOf: "gemini-helium"
+    }
+  },
+  privacy: {
+    zdr: false,
+    reason: "the Gemini API logs prompts and responses for abuse monitoring and offers no zero data retention (Vertex AI does)"
+  },
+  metadata: {
+    version: "3.0",
+    description: "Gemini 4 Helium",
+    methods: [
+      "generateContent",
+      "countTokens",
+      "batchGenerateContent"
+    ],
+    thinking: true,
+    defaults: {
+      temperature: 1,
+      topP: 0.95,
+      topK: 64,
+      maxTemperature: 2
+    },
+    googleSearch: true,
+    codeExecution: true,
+    urlContext: true,
+    fileSearch: true,
+    googleMaps: true,
+    computerUse: true,
+    batch: true,
+    batchPricing: {
+      input: 0.75,
+      output: 3.75
+    },
+    flexPricing: {
+      input: 0.75,
+      output: 3.75
+    },
+    priorityPricing: {
+      input: 2.7,
+      output: 13.5
+    },
+    docs: "https://aistudio.google.com/docs/models/gemini-helium"
+  }
+}, {
   id: 'gemini-4-hydrogen',
   provider: 'google',
   name: 'Gemini 4 Hydrogen',
@@ -2844,6 +2932,93 @@ export const googleModels: ModelInfo[] = [{
       topK: 64,
       maxTemperature: 2
     }
+  }
+}, {
+  id: 'gemini-helium',
+  provider: 'google',
+  name: 'Gemini Helium',
+  contextWindow: 1048576,
+  maxOutputTokens: 65536,
+  tier: 'efficient',
+  tokenizer: 'Gemini',
+  capabilities: new Set(['chat', 'streaming', 'vision', 'json', 'tools', 'toolsStrict', 'structured', 'files', 'videoInput', 'hearing', 'reasoning']),
+  supportedParameters: new Set(['maxTokens', 'stop', 'seed', 'responseFormat', 'structuredOutput', 'tools', 'toolChoice', 'toolsStrict', 'reason', 'serviceTier']),
+  pricing: {
+    text: {
+      input: 1.5,
+      output: 7.5,
+      cached: 0.075
+    },
+    image: {
+      input: 1.5
+    },
+    audio: {
+      input: 1.5
+    },
+    reasoning: {
+      output: 7.5
+    },
+    tools: {
+      web_search: 0.014
+    }
+  },
+  reasoningEfforts: ["minimal","low","medium","high","xhigh"],
+  schema: {
+    base: "google"
+  },
+  providerOptions: {
+    google: {
+      thinking: {
+        style: "level"
+      },
+      partMediaResolution: true,
+      functionResponseParts: true,
+      thoughtSignatures: true,
+      serverToolInvocations: true,
+      toolsWithOutput: true,
+      kind: "chat",
+      explicitCaching: false
+    }
+  },
+  privacy: {
+    zdr: false,
+    reason: "the Gemini API logs prompts and responses for abuse monitoring and offers no zero data retention (Vertex AI does)"
+  },
+  metadata: {
+    version: "3.0",
+    description: "Gemini Helium",
+    methods: [
+      "generateContent",
+      "countTokens",
+      "batchGenerateContent"
+    ],
+    thinking: true,
+    defaults: {
+      temperature: 1,
+      topP: 0.95,
+      topK: 64,
+      maxTemperature: 2
+    },
+    googleSearch: true,
+    codeExecution: true,
+    urlContext: true,
+    fileSearch: true,
+    googleMaps: true,
+    computerUse: true,
+    batch: true,
+    batchPricing: {
+      input: 0.75,
+      output: 3.75
+    },
+    flexPricing: {
+      input: 0.75,
+      output: 3.75
+    },
+    priorityPricing: {
+      input: 2.7,
+      output: 13.5
+    },
+    docs: "https://aistudio.google.com/docs/models/gemini-helium"
   }
 }, {
   id: 'gemini-nano-banana-2.1',
