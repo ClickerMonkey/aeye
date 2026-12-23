@@ -76,7 +76,8 @@ describe.each(chatModels)('%s: only what its data allows goes on the wire', (_id
     if (!thinking) return;
     if (thinking.thinkingLevel) {
       expect(options?.style).toBe('level');
-      expect(model.reasoningEfforts).toContain(thinking.thinkingLevel.toLowerCase());
+      // A model newer than its docs page lists no levels: it is sent the ones every level model takes
+      expect(model.reasoningEfforts ?? ['low', 'medium', 'high']).toContain(thinking.thinkingLevel.toLowerCase());
     }
     if (thinking.thinkingBudget !== undefined) {
       expect(options?.style).toBe('budget');

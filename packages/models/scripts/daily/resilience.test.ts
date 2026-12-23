@@ -10,7 +10,8 @@ import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import type { ModelInfo } from '@aeye/ai';
 import { fillFromOpenRouter, hasPrice } from '../fill.js';
-import { parseDimensions, parsePage, parsePricing, shutdownDates } from '../scrapers/google.js';
+import { parseCard } from '../scrapers/aws.js';
+import { pageModel, parseDimensions, parsePage, parsePricing, shutdownDates } from '../scrapers/google.js';
 import { dropProblem, sourceChange } from './guard.js';
 import { changedSources, isolate, sourceFiles } from './verify.js';
 
@@ -147,4 +148,34 @@ describe('reading Google\'s pages, in HTML tables or the older tags', () => {
     assert.deepEqual([...shutdownDates(`<table>\n${row('Model', 'Release date', 'Shutdown date')}${row('`gemini-9-pro`', 'June 17, 2025', 'December 1, 2026')}${row('`gemini-9-live`', 'June 1, 2026', 'No shutdown date announced')}</table>`)], [['gemini-9-pro', '2026-12-01']]);
     assert.deepEqual([...shutdownDates('* `gemini-9-pro`\n* June 17, 2025\n* December 1, 2026\n')], [['gemini-9-pro', '2026-12-01']]);
   });
+
+  it('reads which model a page is about, for one redirected from an old name', () => {
+    assert.equal(pageModel(`# Gemini Nine\n\nGemini Nine (\`gemini-nine\`)\n<table>${row('Property', 'Description')}${row('Model code', '`gemini-nine`')}</table>`), 'gemini-nine');
+    assert.equal(pageModel('# Not a model page'), undefined);
+  });
+});
+
+describe('reading Bedrock model cards, with checks as icons alone or (since 2026-12-20) followed by words', () => {
+  const card = (words: boolean) => {
+    const mark = (label: string, on: boolean) => `![${on ? '' : 'not-'}supported](https://docs.aws.amazon.com/images/icons/icon-${on ? 'yes' : 'no'}.png) ${label}${words ? ` — ${on ? 'Yes' : 'No'}` : ''}`;
+    return [
+      '# Acme One', '', '+ **Context window:** 300K tokens', '',
+      '| **Input Modalities** | **Output Modalities** | **[APIs supported](apis.html)** | **[Endpoints supported](endpoints.html)** | ', '| --- | --- | --- | --- | ',
+      `| ${mark('Image', true)} | ${mark('Image', false)} | ${mark('Invoke', true)} | ${mark('bedrock-runtime', true)} | `,
+      `| ${mark('Text', true)} | ${mark('Text', true)} | ${mark('Converse', true)} |  | `,
+      `| ${mark('Video', false)} | ${mark('Video', false)} |  |  | `, '',
+      '**Features supported using `bedrock-runtime` endpoint**', '', '| **Supported** | **Not Supported** | ', '| --- | --- | ',
+      `|  + ${mark('[Response streaming](/api.html)', true)}<br />+ ${mark('[Guardrails](guardrails.html)', true)}  |  + ${mark('[Structured outputs](structured-output.md)', false)}  | `, '',
+      '| **Endpoint** | **Model ID** | **In-Region endpoint URL** | **Geo inference ID** | **Global inference ID** | ', '| --- | --- | --- | --- | --- | ',
+      '| bedrock-runtime | acme.one-v1:0 | https://bedrock-runtime.{region}.amazonaws.com | Not supported | Not supported | ', '',
+    ].join('\n');
+  };
+
+  for (const words of [false, true]) {
+    it(words ? 'icons followed by words' : 'icons alone', () => {
+      const model = parseCard(card(words), new Map())?.model;
+      assert.equal(model?.id, 'acme.one-v1:0');
+      assert.deepEqual([...model.capabilities].sort(), ['chat', 'streaming', 'tools', 'vision']);
+    });
+  }
 });

@@ -122,12 +122,14 @@ interface OpenRouterEntry {
   supported_parameters?: string[];
 }
 
-async function getJSON<T>(url: string, tries = 4, delay = 1000): Promise<T> {
+/** A JSON response, or undefined for one that doesn't exist (404); any other failure is tried again, then thrown. */
+async function getJSON<T>(url: string, tries = 4, delay = 1000): Promise<T | undefined> {
   for (let attempt = 1; ; attempt++) {
     let problem: string;
     try {
       const response = await fetch(url, { signal: AbortSignal.timeout(60_000) });
       if (response.ok) return await response.json() as T;
+      if (response.status === 404) return undefined;
       problem = `HTTP ${response.status}`;
     } catch (error) {
       problem = error instanceof Error ? error.message : String(error);
@@ -140,10 +142,12 @@ async function getJSON<T>(url: string, tries = 4, delay = 1000): Promise<T> {
 /**
  * What OpenRouter says about each named model it also has, by the name given.
  * A failure is thrown after several tries: it must fail the scrape (which
- * keeps the last snapshot), not read as models that take everything.
+ * keeps the last snapshot), not read as models that take everything. A model
+ * listed without endpoints (404: gpt-5.6-cyber, 2026-12-22) isn't a failure:
+ * the list itself says what it takes.
  */
 export async function fetchUpstreamParameters(names: readonly string[], concurrency = 8): Promise<Map<string, UpstreamParameters>> {
-  const { data } = await getJSON<{ data: OpenRouterEntry[] }>(`${OPENROUTER}/models`);
+  const data = (await getJSON<{ data: OpenRouterEntry[] }>(`${OPENROUTER}/models`))?.data;
   if (!data?.length) {
     throw new Error('OpenRouter lists no models');
   }
@@ -159,9 +163,9 @@ export async function fetchUpstreamParameters(names: readonly string[], concurre
   });
   for (let i = 0; i < wanted.length; i += concurrency) {
     await Promise.all(wanted.slice(i, i + concurrency).map(async ([name, twin]) => {
-      const { data: model } = await getJSON<{ data: { endpoints: { provider_name: string; supported_parameters?: string[] }[] } }>(`${OPENROUTER}/models/${twin.id}/endpoints`);
+      const model = (await getJSON<{ data: { endpoints: { provider_name: string; supported_parameters?: string[] }[] } }>(`${OPENROUTER}/models/${twin.id}/endpoints`))?.data;
       found.set(name, {
-        bedrock: model.endpoints.filter(e => e.provider_name === 'Amazon Bedrock' && e.supported_parameters?.length).map(e => e.supported_parameters!),
+        bedrock: (model?.endpoints ?? []).filter(e => e.provider_name === 'Amazon Bedrock' && e.supported_parameters?.length).map(e => e.supported_parameters!),
         any: twin.supported_parameters ?? [],
       });
     }));

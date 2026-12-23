@@ -352,6 +352,15 @@ export function parseDimensions(markdown: string): PageFacts['dimensions'] {
 }
 
 /**
+ * The model a page is about: the first id in its properties table. The docs
+ * redirect a renamed model's page to its new name's (gemini-4-helium to
+ * gemini-helium), which doesn't name the old one.
+ */
+export function pageModel(markdown: string): string | undefined {
+  return /\nModel code\s*\n[\s\S]*?`([a-z0-9.-]+)`/.exec(markdown)?.[1];
+}
+
+/**
  * The `## Pricing` section of a page.
  */
 function pagePricing(markdown: string): string {
@@ -599,10 +608,15 @@ export async function scrapeGoogle(
       const id = api.name.replace(/^models\//, '');
       const page = await fetchMarkdown(`${DOCS}/models/${id}.md`);
       // A page that exists has the model's id in its properties table
-      const own = page && page.includes(`\`${id}\``) ? page : undefined;
+      const named = !!page?.includes(`\`${id}\``);
+      // One without it was redirected to the page of the model this one is now served as
+      const renamed = page && !named ? pageModel(page) : undefined;
+      const target = usable.some(m => m.name === `models/${renamed}`) ? renamed : undefined;
+      const own = named || target ? page : undefined;
       const facts = own ? parsePage(own) : undefined;
       const info = toInfo(api, facts);
       if (facts) applyFacts(info, facts);
+      if (target) (info.providerOptions!.google as GoogleModelOptions).aliasOf = target;
       const kind = (info.providerOptions!.google as GoogleModelOptions).kind!;
       const section = (own && pagePricing(own)) || sections.get(id) || sections.get(id.replace(/-preview.*$/, '')) || '';
       if (section) {
@@ -614,7 +628,7 @@ export async function scrapeGoogle(
       }
       const retires = retirements.get(id);
       if (retires) info.retiresAt = retires;
-      info.metadata = { ...info.metadata, docs: own ? `${DOCS}/models/${id}` : undefined };
+      info.metadata = { ...info.metadata, docs: own ? `${DOCS}/models/${target ?? id}` : undefined };
       models.push(info);
     }));
   }

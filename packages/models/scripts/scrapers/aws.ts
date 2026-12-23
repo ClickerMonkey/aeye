@@ -152,14 +152,16 @@ function tokens(text: string | undefined): number | undefined {
  * Convert one model card into ModelInfo, or undefined for models the
  * bedrock-runtime endpoint doesn't serve or that have nothing to offer here.
  */
-function parseCard(card: string, offers: Map<string, TextPricing>): { model: ModelInfo; markdown: string } | undefined {
-  // Check icons become marks and links their text; other images, emphasis, and escapes go
+export function parseCard(card: string, offers: Map<string, TextPricing>): { model: ModelInfo; markdown: string } | undefined {
+  // Check icons become marks and links their text; other images, emphasis, and escapes go, and so does the
+  // mark in words that follows a label since 2026-12-20 ('✓ Text — Yes')
   const markdown = card
     .replace(/!\[[^\]]*\]\([^)]*icon-yes\.png\)/g, '✓')
     .replace(/!\[[^\]]*\]\([^)]*icon-no\.png\)/g, '✗')
     .replace(/!\[[^\]]*\]\([^)]*\)/g, '')
     .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
-    .replace(/\*\*|\\(?=[^|])/g, '');
+    .replace(/\*\*|\\(?=[^|])/g, '')
+    .replace(/([✓✗] [^|<\n✓✗]*?) — (?:Yes|No)\b/g, '$1');
 
   const access = tableRecords(markdown, /Model ID/).find(row => row.get('Endpoint') === 'bedrock-runtime');
   const inferenceIds = [access?.get('Geo inference ID'), access?.get('Global inference ID')]
@@ -272,6 +274,11 @@ export async function scrapeAWS(
         parsed.push(card);
       }
     }));
+  }
+
+  // Cards without a model in any of them are cards this can't read, not models that are gone
+  if (!parsed.length) {
+    throw new Error(`None of the ${pages.length} Bedrock model cards could be read: their format has changed`);
   }
 
   // What each chat model takes: one sent a setting it refuses fails the whole request

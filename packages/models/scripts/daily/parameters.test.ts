@@ -15,7 +15,7 @@ import { awsModels } from '../../src/models/aws.js';
 import { googleModels } from '../../src/models/google.js';
 import { openaiModels } from '../../src/models/openai.js';
 import { mergeOverrides } from '../merge.js';
-import { cardRefusesSampling, cardTakesServiceTier, converseParameters, twinKey } from '../scrapers/converse-params.js';
+import { cardRefusesSampling, cardTakesServiceTier, converseParameters, fetchUpstreamParameters, twinKey } from '../scrapers/converse-params.js';
 
 const chat = (models: readonly ModelInfo[]) => models.filter(m => m.capabilities.has('chat'));
 const ids = (models: readonly ModelInfo[]) => models.map(m => m.id);
@@ -99,6 +99,17 @@ describe('reading what a Bedrock model takes', () => {
     assert.ok(!cardTakesServiceTier(tiers('✓ | ✗ | ✗ | ✗')));
     assert.ok(!cardTakesServiceTier(`the Converse API supports Standard only.\n${tiers('✓ | ✓ | ✓ | ✗')}`));
     assert.ok(!cardTakesServiceTier('no table'));
+  });
+
+  it('goes by the list for a model OpenRouter lists without endpoints (404), and keeps the others', async (t) => {
+    const entry = (id: string) => ({ id: `acme/${id}`, name: `Acme: ${id}`, supported_parameters: ['max_tokens'] });
+    t.mock.method(globalThis, 'fetch', async (url: string) =>
+      url.endsWith('/models') ? Response.json({ data: [entry('One'), entry('Two')] })
+      : url.includes('/One/') ? new Response('', { status: 404 })
+      : Response.json({ data: { endpoints: [{ provider_name: 'Amazon Bedrock', supported_parameters: ['stop'] }] } }));
+    const found = await fetchUpstreamParameters(['One', 'Two']);
+    assert.deepEqual(found.get('One'), { bedrock: [], any: ['max_tokens'] });
+    assert.deepEqual(found.get('Two'), { bedrock: [['stop']], any: ['max_tokens'] });
   });
 
   it('lists what its capabilities take', () => {
