@@ -1,6 +1,6 @@
 {
   "name": "@aeye/ollama",
-  "version": "0.18.2",
+  "version": "0.18.3",
   "description": "@aeye Ollama - local and cloud Ollama models for @aeye: chat, embeddings, and System One decisions",
   "type": "module",
   "main": "dist/index.js",
@@ -54,13 +54,13 @@
     "aeye-*.md"
   ],
   "dependencies": {
-    "@aeye/ai": "^0.18.2",
-    "@aeye/core": "^0.18.2",
-    "@aeye/openai": "^0.18.2",
+    "@aeye/ai": "^0.18.3",
+    "@aeye/core": "^0.18.3",
+    "@aeye/openai": "^0.18.3",
     "openai": "^7.45.1"
   },
   "devDependencies": {
-    "@aeye/schema": "^0.18.2",
+    "@aeye/schema": "^0.18.3",
     "@types/jest": "^30.0.0",
     "jest": "^30.2.0",
     "ts-jest": "^29.4.5",
