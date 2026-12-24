@@ -530,6 +530,7 @@ export const awsModels: ModelInfo[] = [{
     inRegion: false,
     inferenceIds: [
       "us.anthropic.claude-fable-5-2",
+      "eu.anthropic.claude-fable-5-2",
       "global.anthropic.claude-fable-5-2"
     ]
   }
@@ -701,6 +702,7 @@ export const awsModels: ModelInfo[] = [{
     inRegion: false,
     inferenceIds: [
       "us.anthropic.claude-mythos-5-2",
+      "eu.anthropic.claude-mythos-5-2",
       "global.anthropic.claude-mythos-5-2"
     ]
   }
