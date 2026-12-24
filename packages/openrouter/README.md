@@ -323,7 +323,7 @@ const job = await ai.batch.submit(requests, { metadata: { model: 'openai/gpt-5.4
 const done = await ai.batch.wait(job, {});
 ```
 
-Rerank, decision and embedding costs come back as `usage.cost`: OpenRouter's full cost, which under BYOK is its fee plus the upstream provider's bill (`openRouterCost(usage)`), as for chat. Rerank and decisions run the provider's `hooks.rerank` / `hooks.decide`. Decisions use OpenRouter's alpha endpoint, outside the versioned API. Change the defaults with `defaultModels.rerank` and `defaultModels.decision`.
+Rerank, decision and embedding costs come back as `usage.cost`: OpenRouter's full cost, which under BYOK is its fee plus the upstream provider's bill (`openRouterCost(usage)`), as for chat. Rerank and decisions run the provider's `hooks.rerank` / `hooks.decide`. Decisions use OpenRouter's alpha endpoint, outside the versioned API. A decision's `images` go in its `state` as data URLs (Jev takes PNG and JPEG). Change the defaults with `defaultModels.rerank` and `defaultModels.decision`.
 
 OpenRouter reports a batch's cost only for the whole batch: `job.cost` (with BYOK, its fee plus the provider's bill). Batch results carry token counts but no cost.
 

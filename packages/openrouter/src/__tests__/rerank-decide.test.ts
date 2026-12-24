@@ -64,6 +64,21 @@ describe('decide', () => {
     });
     expect(response.usage).toEqual({ text: { input: 421, output: 70 }, cost: 0.00002 });
   });
+
+  it('sends images as parts of the state, after a text or a conversation, never as `images`', async () => {
+    mockPost.mockResolvedValue({ model: 'm', answers: {}, usage: { input_tokens: 1, output_tokens: 0 } });
+    const png = Buffer.from([0x89, 0x50, 0x4e, 0x47]);
+    const part = { type: 'image_url', image_url: { url: `data:image/png;base64,${png.toString('base64')}` } };
+    const jpeg = 'data:image/jpeg;base64,/9j/';
+
+    await provider.decide!({ input: 'Two pictures.', images: [png, jpeg], questions: {} }, ctx);
+    await provider.decide!({ input: [{ role: 'user', content: 'Look.' }], images: [png], questions: {} }, ctx);
+
+    const [text, chat] = mockPost.mock.calls.map(([, { body }]) => body);
+    expect(text.state).toEqual(['Two pictures.', part, { type: 'image_url', image_url: { url: jpeg } }]);
+    expect(chat.state).toEqual([expect.objectContaining({ role: 'user' }), part]);
+    expect(text).not.toHaveProperty('images');
+  });
 });
 
 describe('hooks', () => {

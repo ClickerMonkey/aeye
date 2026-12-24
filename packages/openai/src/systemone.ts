@@ -26,8 +26,8 @@ export type SystemOneQuestion =
  */
 export interface SystemOneDecisionParams {
   model: string;
-  // Text, or a conversation (sent as JSON)
-  state: string | OpenAI.Chat.ChatCompletionMessageParam[];
+  // Text, or a conversation (sent as JSON); a server that takes no `images` (OpenRouter) gets them as parts of a list
+  state: string | Array<OpenAI.Chat.ChatCompletionMessageParam | string | OpenAI.Chat.ChatCompletionContentPartImage>;
   questions: Record<string, SystemOneQuestion>;
   // Images shared by every question, as plain base64 (no data URL prefix), in order
   images?: string[];

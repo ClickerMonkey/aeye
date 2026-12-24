@@ -17,7 +17,7 @@
 
 import type { AIContextAny, BatchJob, EmbeddingInput, EmbeddingRequest, EmbeddingResponse, SpeechRequest, TranscriptionRequest, ImageEditRequest, ImageGenerationRequest, ImageGenerationResponse, ImageOutputOptions, Message, ModelCapability, ModelInfo, ModelParameter, ModelTokenizer, Provider } from '@aeye/ai';
 import { detectTier, embeddingImageURL, INPUT_CAPABILITIES, isEmbeddingImage, OUTPUT_CAPABILITIES, refuseHostedToolsUnderZDR, refuseUnderZDR, type ModelPrivacy, type ZDRPolicy } from '@aeye/ai';
-import { type Chunk, type GeneratedImage, type HostedTool, type MessageContent, type Reasoning, type ModelSchema, REASONING_EFFORTS, replaysTo, type Request, type Resource, type Response, type SchemaRejectedError, schemaRejection, type Usage, withAllowedTools } from '@aeye/core';
+import { type Chunk, type GeneratedImage, type HostedTool, type MessageContent, type Reasoning, type ModelSchema, REASONING_EFFORTS, replaysTo, type Request, type Resource, type Response, type SchemaRejectedError, schemaRejection, type Usage, toBase64, withAllowedTools } from '@aeye/core';
 import { type BatchSubmission, type DefaultModels, OpenAIConfig, OpenAIProvider, type OperationRun, ProviderError, type RerankParams, fromSystemOneAnswers, toSystemOneParams } from '@aeye/openai';
 import OpenAI from 'openai';
 import { fetchModels, fetchZDREndpoints } from './source.js';
@@ -873,8 +873,8 @@ export class OpenRouterProvider extends OpenAIProvider<OpenRouterConfig> impleme
 
   /**
    * Typed answers about an input, from System One models such as Jev and
-   * Kev or other decision models. A conversation goes in as chat messages.
-   * Decisions are an alpha endpoint, outside the versioned API.
+   * Kev or other decision models. A conversation goes in as chat messages,
+   * and images after it as data URLs (Jev takes PNG and JPEG). Decisions are an alpha endpoint, outside the versioned API.
    *
    * @param request Decision request parameters
    * @param ctx Context object
@@ -883,9 +883,15 @@ export class OpenRouterProvider extends OpenAIProvider<OpenRouterConfig> impleme
    */
   override decide: Provider['decide'] = async (request, ctx, config?: OpenRouterConfig) => {
     const run = this.prepare('decide', request, ctx, undefined, config, undefined, 'decision');
-    const state = typeof request.input === 'string' ? request.input : await this.convertMessages({ messages: request.input }, run.config);
+    const { images = [], ...evidence } = request;
+    const input = typeof request.input === 'string' ? request.input : await this.convertMessages({ messages: request.input }, run.config);
+    // OpenRouter refuses System One's `images`: each goes in the state's list as a part, by data URL
+    const state = images.length === 0 ? input : [
+      ...(typeof input === 'string' ? [input] : input),
+      ...await Promise.all(images.map(async (image) => ({ type: 'image_url' as const, image_url: { url: await toBase64(image, 'image/png') } }))),
+    ];
     const routing = this.routing(run.config, run.zdr);
-    const params = { ...await toSystemOneParams(run.model.id, state, request), ...(routing ? { provider: routing } : {}) };
+    const params = { ...await toSystemOneParams(run.model.id, state, evidence), ...(routing ? { provider: routing } : {}) };
     const url = new URL('../alpha/decisions', `${run.client.baseURL}/`).href;
     const result = await this.send('decide', run, request, params, (signal) => run.client.post<OpenRouterDecision>(url, { body: params, signal }));
     return this.finish('decide', run, request, params, {
