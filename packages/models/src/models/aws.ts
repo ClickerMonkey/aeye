@@ -3982,8 +3982,8 @@ export const awsModels: ModelInfo[] = [{
   supportedParameters: new Set(['maxTokens', 'temperature', 'topP', 'stop', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason', 'serviceTier']),
   pricing: {
     text: {
-      input: 0.07740000000000001,
-      output: 1.554
+      input: 0.44999999999999996,
+      output: 2
     }
   },
   reasoningEfforts: ["low","medium","high","xhigh","max"],
