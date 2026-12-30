@@ -154,7 +154,7 @@ ai.models.select(criteria)                     // SelectedModel | undefined
 await ai.models.refresh()                      // re-fetch from providers + modelSources
 ```
 
-`ModelCapability` = `'chat' | 'tools' | 'vision' | 'files' | 'videoInput' | 'json' | 'structured' | 'streaming' | 'reasoning' | 'image' | 'audio' | 'hearing' | 'embedding' | 'imageEmbedding' | 'crossModalEmbedding' | 'rerank' | 'decision' | 'zdr' | 'toolsStrict'`. `ModelTier` = `'flagship' | 'efficient' | 'legacy' | 'experimental'`.
+`ModelCapability` = `'chat' | 'tools' | 'vision' | 'files' | 'videoInput' | 'json' | 'structured' | 'streaming' | 'reasoning' | 'image' | 'audio' | 'hearing' | 'embedding' | 'imageEmbedding' | 'crossModalEmbedding' | 'rerank' | 'decision' | 'zdr' | 'toolsStrict'`; `MODEL_CAPABILITIES` lists them at runtime and `isModelCapability(name)` checks a string against them. `ModelTier` = `'flagship' | 'efficient' | 'legacy' | 'experimental'`.
 
 ## Tools, prompts & agents
 

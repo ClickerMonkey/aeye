@@ -135,6 +135,26 @@ export type ModelCapability =
   // covers the lenient case, so no separate `structuredStrict` capability.)
   | 'toolsStrict';
 
+/** Every {@link ModelCapability}, keyed so a capability added to the union must be listed here to compile. */
+const CAPABILITY_KEYS: { readonly [K in ModelCapability]: true } = {
+  chat: true, tools: true, vision: true, files: true, videoInput: true, json: true, structured: true, streaming: true,
+  reasoning: true, image: true, audio: true, hearing: true, embedding: true, imageEmbedding: true,
+  crossModalEmbedding: true, rerank: true, decision: true, zdr: true, toolsStrict: true,
+};
+
+/**
+ * Every {@link ModelCapability} at runtime, for code that reads capability names from outside (config, a wire
+ * format, a UI) and checks them.
+ */
+export const MODEL_CAPABILITIES: readonly ModelCapability[] = Object.freeze(
+  Object.keys(CAPABILITY_KEYS).filter(isModelCapability),
+);
+
+/** Whether a string is one of the {@link ModelCapability} names. */
+export function isModelCapability(name: string): name is ModelCapability {
+  return Object.prototype.hasOwnProperty.call(CAPABILITY_KEYS, name);
+}
+
 /**
  * Model performance and quality tiers.
  * Used for categorizing models by their capabilities and cost.
