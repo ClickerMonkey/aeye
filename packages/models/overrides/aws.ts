@@ -139,13 +139,14 @@ export const overrides: ProviderOverrides = {
     // Nova 2 Lite reasons through reasoningConfig
     'amazon.nova-2-lite-v1:0': { providerOptions: { aws: { reasoning: 'nova' } } },
     // How each embedding model is called. Vector sizes come from OpenRouter's entries for the same models (fill.ts);
-    // the ones OpenRouter doesn't list are the default sizes Amazon and TwelveLabs document for them.
+    // Nova Multimodal Embeddings' is its documented default (docs.aws.amazon.com/nova/latest/userguide/
+    // embeddings-schema.html: embeddingDimension 256 | 384 | 1024 | 3072, default 3072; read 2026-12-30). Titan G1
+    // text-02 and the Marengo models have no size in Amazon's or TwelveLabs' docs, so they stay unsized.
     'amazon.titan-embed-text-v1': { providerOptions: { aws: { embedding: 'titan-text' } } },
     'amazon.titan-embed-text-v2:0': { providerOptions: { aws: { embedding: 'titan-text' } } },
-    'amazon.titan-embed-g1-text-02': { embedding: { dimensions: 1536 }, providerOptions: { aws: { embedding: 'titan-text' } } },
+    'amazon.titan-embed-g1-text-02': { providerOptions: { aws: { embedding: 'titan-text' } } },
     'amazon.titan-embed-image-v1': { capabilities: { add: ['imageEmbedding', 'crossModalEmbedding'] }, providerOptions: { aws: { embedding: 'titan-multimodal' } } },
     'amazon.nova-2-multimodal-embeddings-v1:0': { embedding: { dimensions: 3072 }, capabilities: { add: ['imageEmbedding', 'crossModalEmbedding'] }, providerOptions: { aws: { embedding: 'nova-multimodal' } } },
-    'twelvelabs.marengo-embed-2-7-v1:0': { embedding: { dimensions: 1024 } },
     'cohere.embed-english-v3': { capabilities: { add: ['imageEmbedding', 'crossModalEmbedding'] }, providerOptions: { aws: { embedding: 'cohere' } } },
     'cohere.embed-multilingual-v3': { capabilities: { add: ['imageEmbedding', 'crossModalEmbedding'] }, providerOptions: { aws: { embedding: 'cohere' } } },
     'cohere.embed-v4:0': { capabilities: { add: ['imageEmbedding', 'crossModalEmbedding'] }, providerOptions: { aws: { embedding: 'cohere' } } },

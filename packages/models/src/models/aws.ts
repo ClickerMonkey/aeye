@@ -307,9 +307,6 @@ export const awsModels: ModelInfo[] = [{
       embedding: "titan-text"
     }
   },
-  embedding: {
-    dimensions: 1536
-  },
   privacy: {
     zdr: true,
     zdrBy: "account"
@@ -3891,9 +3888,6 @@ export const awsModels: ModelInfo[] = [{
   capabilities: new Set(['embedding', 'zdr']),
   pricing: {},
   retiresAt: '2026-11-30',
-  embedding: {
-    dimensions: 1024
-  },
   privacy: {
     zdr: true,
     zdrBy: "account"
