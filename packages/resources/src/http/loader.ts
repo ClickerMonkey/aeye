@@ -7,6 +7,7 @@
 import { Buffer } from "node:buffer";
 import { htmlVisibleTextLength } from "../html/markdown.js";
 import type { FetchFn, PageRenderer, RenderMode, ResolveOptions, ResourceRegistryLike, ResourceSource, ResourceStat, ResourceType } from "../types.js";
+import { AddressRefusedError, guardedFetch } from "./address.js";
 import { GENERIC_TEXT_TYPE, assertNotAborted, basenameFromLocation, effectiveMimeType, isAbortError } from "../utils.js";
 import { type ContentType, decodeText, isGenericMimeType, isUtf8Charset, looksBinary, parseContentType, sniffMagic, sniffText } from "./sniff.js";
 
@@ -23,7 +24,14 @@ export type DetectedBy = "content" | "header" | "extension" | "text" | "default"
 export type TypeInference = Pick<ResourceRegistryLike, "inferType">;
 
 /** Options for one fetch: those of {@link ResolveOptions} that apply to http. */
-export type HttpFetchOptions = Pick<ResolveOptions, "signal" | "headers" | "timeoutMs" | "maxBytes" | "fetch" | "renderer" | "render">;
+export type HttpFetchOptions = Pick<ResolveOptions, "signal" | "headers" | "timeoutMs" | "maxBytes" | "fetch" | "addresses" | "renderer" | "render">;
+
+/** The fetch a request goes through: the guarded one when address rules are given, else the given or global one. */
+function fetchOf(options: HttpFetchOptions): FetchFn {
+  if (options.addresses === undefined) return options.fetch ?? fetch;
+  if (options.fetch !== undefined) throw new TypeError("Give `fetch` or `addresses`, not both: a guarded fetch makes its own connections");
+  return guardedFetch(options.addresses);
+}
 
 /** A fetched URL as a resource source, with what the fetch found out. */
 export interface HttpResource {
@@ -190,11 +198,12 @@ async function render(
 /**
  * Fetches a URL into a resource: the body's bytes with the type worked out (see {@link detectType}), text transcoded
  * to utf-8, and html run through `options.renderer` when `options.render` (default `auto`) says so. Throws on a
- * non-2xx status, a timeout, or a body over the byte limit.
+ * non-2xx status, a timeout, or a body over the byte limit, and (with `options.addresses`) on a URL or redirect the
+ * rules refuse (`AddressRefusedError`, `RedirectError`).
  */
 export async function fetchResource(url: string, registry: TypeInference, options: HttpFetchOptions = {}): Promise<HttpResource> {
   assertNotAborted(options.signal);
-  const doFetch: FetchFn = options.fetch ?? fetch;
+  const doFetch = fetchOf(options);
   const maxBytes = options.maxBytes ?? DEFAULT_MAX_BYTES;
   const signal = withTimeout(options.signal, options.timeoutMs ?? DEFAULT_TIMEOUT_MS);
   const response = await doFetch(url, { redirect: "follow", ...(options.headers ? { headers: options.headers } : {}), ...(signal ? { signal } : {}) });
@@ -259,11 +268,12 @@ export async function fetchResource(url: string, registry: TypeInference, option
 
 /**
  * Probes a URL with a HEAD request for its type, size and modified time without downloading it. Servers that reject
- * HEAD, and network failures, still give the URL itself, so callers can de-duplicate.
+ * HEAD, and network failures, still give the URL itself, so callers can de-duplicate; a URL `options.addresses`
+ * refuses throws.
  */
 export async function statUrl(url: string, registry: TypeInference, options: HttpFetchOptions = {}): Promise<ResourceStat> {
   assertNotAborted(options.signal);
-  const doFetch: FetchFn = options.fetch ?? fetch;
+  const doFetch = fetchOf(options);
   const signal = withTimeout(options.signal, options.timeoutMs ?? DEFAULT_TIMEOUT_MS);
   try {
     const response = await doFetch(url, { method: "HEAD", redirect: "follow", ...(options.headers ? { headers: options.headers } : {}), ...(signal ? { signal } : {}) });
@@ -280,7 +290,7 @@ export async function statUrl(url: string, registry: TypeInference, options: Htt
     if (size !== undefined) stat.size = size;
     return stat;
   } catch (error) {
-    if (options.signal?.aborted || isAbortError(error)) throw error;
+    if (options.signal?.aborted || isAbortError(error) || error instanceof AddressRefusedError) throw error;
     return { location: url };
   }
 }

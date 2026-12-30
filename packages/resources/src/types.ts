@@ -1,3 +1,4 @@
+import type { AddressPolicy } from "./http/address.js";
 import type { Readable } from "node:stream";
 import type { HtmlToMarkdownOptions } from "./html/markdown.js";
 import type { ResourceVersion, Table } from "./versions.js";
@@ -346,6 +347,13 @@ export interface ResolveOptions {
   maxBytes?: number;
   /** The fetch function URLs are fetched with. Defaults to the global `fetch`. */
   fetch?: FetchFn;
+  /**
+   * Fetch URLs only where these rules allow, every redirect checked, each host resolved once and connected to at
+   * the address that was checked, so DNS rebinding can't reach a private address (see `guardedFetch`). For URLs
+   * someone else named. Not with `fetch` (the guarded fetch makes its own connections). A renderer's own requests
+   * are its own to check.
+   */
+  addresses?: AddressPolicy;
   /** Runs script-built web pages; see {@link PageRenderer}. */
   renderer?: PageRenderer;
   /** When fetched html goes through {@link ResolveOptions.renderer}. Defaults to `auto`. */

@@ -121,6 +121,7 @@ The url resolver fetches with `fetchResource(url, registry, options)`, also usab
 ```ts
 const page = await fetchResource("https://site.dev/docs", registry, {
   fetch,            // FetchFn, default global fetch (inject to test or proxy)
+  addresses,        // AddressPolicy: fetch only public addresses, pinned (see below); not with `fetch`
   headers, timeoutMs /* 30000 */, maxBytes /* 50 MiB */, signal,
   renderer,         // PageRenderer, optional
   render: "auto",   // "never" | "auto" | "always"
@@ -145,6 +146,33 @@ page.charset; page.renderedBy; page.renderError; page.requestedUrl; page.url; pa
 - **Redirects** are followed; the source is located at the final URL (`metadata.requestedUrl` keeps the
   asked one). Non-2xx, timeouts and bodies over `maxBytes` throw; aborts throw an `AbortError`.
 - `statUrl` probes with HEAD for type, size and modified time (falls back to the URL itself).
+
+### Fetching URLs someone else named
+
+A URL an LLM, a user or a web page gave can point at this machine (`http://127.0.0.1:4300/…`), its network or a
+cloud metadata address, directly, through a redirect, or through a name whose DNS answer changes between a check and
+the connection (DNS rebinding). Give `addresses` and the loader fetches through `guardedFetch`:
+
+```ts
+import { AddressRefusedError, RedirectError, fetchResource, guardedFetch, vetAddress } from "@aeye/resources";
+
+await fetchResource(url, registry, { addresses: { allowPrivate: false, maxRedirects: 5 } });
+// or as a FetchFn of its own:
+const safeFetch = guardedFetch({ lookup /* HostLookup, default dns.lookup all */, ca /* extra trusted CAs */ });
+```
+
+- Only http and https. Each hop (redirects are followed by hand, as `fetch` follows them) has its host resolved
+  **once**; it is refused (`AddressRefusedError`, `refusal`: `not-http` | `private` | `unresolved`) when any of its
+  addresses is loopback, private, link-local, CGNAT, benchmarking, documentation, multicast or reserved (IPv4-mapped
+  IPv6 included), or its name is `localhost`, `*.localhost`, `*.local` or `*.internal`.
+- The connection goes to the **address that was checked** (node's http/https with that address as the lookup's
+  only answer, a fresh connection each time): the name stays in the `Host` header and is the TLS server name and
+  the name the certificate is checked against, so the server sees an ordinary request.
+- Redirects past `maxRedirects` (20) or without a location throw `RedirectError`. Credentials (`authorization`,
+  `cookie`) don't follow a redirect to another origin; a 303 (and a 301/302 after a POST) becomes a GET.
+- `allowPrivate: true` lets every address through and resolves nothing itself. `connect` replaces the transport
+  (tests). `isPrivateAddress`, `isLocalName` and `vetAddress(url, policy)` (the address to connect to) are exported.
+- A page renderer's own requests aren't covered: a renderer checks those itself.
 
 ### Content sniffing helpers
 

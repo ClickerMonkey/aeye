@@ -25,7 +25,7 @@ slices[0].embedText;  // led by its heading path
 
 | Import | Contents |
 |---|---|
-| `@aeye/resources` | `ResourceRegistry`, types, converters, sectioners, `splitMarkdownSections`, `splitCodeBlocks`, `buildResourceGraph`, `fetchResource` |
+| `@aeye/resources` | `ResourceRegistry`, types, converters, sectioners, `splitMarkdownSections`, `splitCodeBlocks`, `buildResourceGraph`, `fetchResource`, `guardedFetch` (public addresses only, pinned against DNS rebinding) |
 | `@aeye/resources/default` | `createDefaultResourceRegistry()` and `defaultResourceRegistry`, with every built-in parser, slicer and resolver |
 | `@aeye/resources/versions` | The LLM-ready version shapes (zod schemas and types); browser safe |
 | `@aeye/resources/section-keys` | Stable section keys from document structure |

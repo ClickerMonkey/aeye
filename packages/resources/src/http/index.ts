@@ -1,4 +1,16 @@
 export {
+  AddressRefusedError,
+  RedirectError,
+  guardedFetch,
+  isLocalName,
+  isPrivateAddress,
+  pinnedConnect,
+  pinnedRequestOptions,
+  systemLookup,
+  vetAddress,
+} from "./address.js";
+export type { AddressPolicy, AddressRefusal, HostLookup, PinnedConnect } from "./address.js";
+export {
   DEFAULT_MAX_BYTES,
   DEFAULT_TIMEOUT_MS,
   detectType,
