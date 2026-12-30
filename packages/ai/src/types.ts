@@ -335,6 +335,14 @@ export interface ModelInfo<TProvider extends string = string> extends Model {
    */
   embedding?: ModelEmbedding;
   /**
+   * How an image edit's mask (`ImageEditRequest.mask`) reaches this model
+   * (image models): as the model's own mask, described to it in words with
+   * the mask as a picture after the one to edit, or dropped. `@aeye/models`
+   * fills it from what each provider package does with a mask. Unset:
+   * unknown (read it as `'dropped'`).
+   */
+  imageMask?: ModelImageMask;
+  /**
    * What the provider keeps of a call to this model, and whether and how it
    * can keep nothing (zero data retention). `zdr` agrees with the `zdr`
    * capability. Read by selection and the providers when a call requires
@@ -445,7 +453,21 @@ export interface ModelProviderOptions {
 }
 
 /**
- * Tokenizer type used by the model.
+ * How an image edit's mask reaches a model (`ModelInfo.imageMask`):
+ *
+ * - `real`: the mask itself, as the model's mask input (transparent where
+ *   the picture may change): OpenAI's image models, Replicate's fill and
+ *   inpainting models
+ * - `described`: told to the model in words, with the mask as a picture
+ *   after the one to edit (it has no mask input): Gemini image models
+ * - `dropped`: not sent; only the picture and its references are
+ *   (OpenRouter, Bedrock, Replicate models without a mask input)
+ */
+export type ModelImageMask = 'real' | 'described' | 'dropped';
+
+/**
+ * Tokenizer type used by the model (`ModelInfo.tokenizer`); its characters
+ * per token are in `TOKENIZER_CHARS_PER_TOKEN`.
  */
 export type ModelTokenizer = 'Other' | 'GPT' | 'Mistral' | 'Llama3' | 'Qwen3' | 'Qwen' | 'Gemini' | 'Gemma' | 'DeepSeek' | 'Claude' | 'Grok' | 'Llama4' | 'Llama2' | 'Cohere' | 'Nova' | 'Router' | 'Media';
 

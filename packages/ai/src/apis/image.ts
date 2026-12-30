@@ -27,6 +27,7 @@ import type {
   Usage
 } from '../types.js';
 import { BaseAPI } from './base.js';
+import { estimateTokens } from '../tokens.js';
 
 /**
  * Output tokens for one 1024×1024 image by quality, from OpenAI's published
@@ -56,7 +57,7 @@ function estimateImageUsage(request: ImageOutputOptions, model: ModelInfo, input
   const [width, height] = (request.size || '1024x1024').split('x').map(Number);
   const count = request.n || 1;
   return {
-    text: { input: Math.ceil(request.prompt.length / 4) },
+    text: { input: estimateTokens(request.prompt, model) },
     image: {
       input: inputImages ? inputImages * 1000 : undefined,
       tokens: model.pricing.image?.tokens

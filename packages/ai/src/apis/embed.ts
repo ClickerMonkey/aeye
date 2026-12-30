@@ -31,6 +31,7 @@ import type {
   SelectedModelFor
 } from '../types.js';
 import { GetAPI } from './get.js';
+import { estimateTokens } from '../tokens.js';
 
 /**
  * Images sent to a model that embeds text only.
@@ -155,7 +156,7 @@ export function estimateEmbeddingUsage(inputs: EmbeddingInput[]): Usage {
   return {
     embeddings: {
       count: inputs.length,
-      tokens: Math.ceil(texts.reduce((sum, text) => sum + text.length, 0) / 4),
+      tokens: estimateTokens(texts.reduce((sum, text) => sum + text.length, 0)),
       ...(images ? { images } : {}),
     },
   };

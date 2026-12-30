@@ -23,6 +23,7 @@ interface ModelInfo {
   schema?: ModelSchema;                // Its JSON Schema dialects, strictness and exact limits (see below)
   providerOptions?: ModelProviderOptions; // What only its provider reads, e.g. providerOptions.anthropic
   embedding?: ModelEmbedding;        // Embedding models: native dimensions, dimensionRange, task prefixes ({ document, query })
+  imageMask?: ModelImageMask;        // Image models: how an edit's mask reaches it ('real' | 'described' | 'dropped')
   privacy?: ModelPrivacy;              // Zero data retention: zdr, zdrBy, reason, zdrEndpoints
   maxQuestions?: number;               // Decision models: most questions per call
   maxRequestBytes?: number;            // Decision models: most bytes per request

@@ -17,6 +17,7 @@ import type {
   SpeechResponse
 } from '../types.js';
 import { BaseAPI } from './base.js';
+import { estimateTokens } from '../tokens.js';
 
 export class SpeechAPI<T extends AIBaseTypes> extends BaseAPI<
   T,
@@ -87,7 +88,7 @@ export class SpeechAPI<T extends AIBaseTypes> extends BaseAPI<
   // ============================================================================
 
   protected estimateRequestUsage(request: SpeechRequest): Usage {
-    const tokens = Math.ceil(request.text.length / 4);
+    const tokens = estimateTokens(request.text);
     // Estimate output audio duration (rough estimate: 150 words per minute, 4 chars per word)
     const estimatedMinutes = (request.text.length / 4 / 150);
     const estimatedSeconds = estimatedMinutes * 60;

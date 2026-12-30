@@ -23,6 +23,7 @@ interface ModelInfo<TProvider = string> {
   schema?: ModelSchema;                     // the schema dialects and limits it reads (@aeye/schema)
   providerOptions?: ModelProviderOptions;   // what only one provider reads, under its name
   embedding?: ModelEmbedding;               // vector size, dimensions, task prefixes
+  imageMask?: ModelImageMask;               // how an image edit's mask reaches the model
   privacy?: ModelPrivacy;                   // zero data retention
   maxQuestions?: number;                    // decision models: questions per request
   maxRequestBytes?: number;
