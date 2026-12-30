@@ -3,7 +3,8 @@
  * characters per token. Each tokenizer family (`ModelInfo.tokenizer`) has a
  * measured average; a model whose tokenizer isn't known reads at GPT's.
  * Estimates are for sizing and budgets before a call, never for billing:
- * the provider's reported usage is what a call costs.
+ * the provider's reported usage is what a call costs. Also at `@aeye/ai/tokens`,
+ * which imports nothing at runtime (browser bundles).
  */
 
 import type { ModelInfo, ModelTokenizer } from './types.js';
