@@ -62,6 +62,8 @@ export const overrides: ProviderOverrides = {
     { match: '^google/gemini-embedding-(001|2)', why: 'Gemini embedding models give 3072 numbers unless asked for fewer', set: { embedding: { dimensions: 3072 } } },
     { match: '^amazon/titan-embed-image-v1$', why: 'Titan Multimodal Embeddings G1: 1024 numbers by default', set: { embedding: { dimensions: 1024 } } },
     { match: '^mistralai/codestral-embed', why: 'Codestral Embed: 1536 numbers by default', set: { embedding: { dimensions: 1536 } } },
+    { match: '^cohere/embed-v4(:|$)', why: 'Cohere Embed v4: 1536 numbers unless asked for fewer (docs.cohere.com, Embed v4)', set: { embedding: { dimensions: 1536 } } },
+    { match: '^mongodb/voyage-(code-)?4(-large|-lite)?$', why: 'Voyage 4 models: 1024 numbers unless asked for another size (docs.voyageai.com, Text embeddings)', set: { embedding: { dimensions: 1024 } } },
     { match: '^qwen/qwen3-embedding-4b$', why: 'Qwen3 Embedding 4B: 2560 numbers', set: { embedding: { dimensions: 2560 } } },
     { match: '^qwen/qwen3-embedding-8b$', why: 'Qwen3 Embedding 8B: 4096 numbers', set: { embedding: { dimensions: 4096 } } },
     {

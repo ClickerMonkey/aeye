@@ -1,7 +1,8 @@
 /**
  * `npm run models:merge`: regenerate `src/models/<provider>.ts` from
  * `scraped/<provider>.json` with `overrides/<provider>.ts` merged in (and
- * blanks filled from `scraped/openrouter.json`, see fill.ts), and
+ * blanks filled from `scraped/openrouter.json`, see fill.ts, and each image
+ * model's mask handling, see masks.ts), and
  * print what changed against the files it replaces: models added and
  * removed, and per model the capabilities, parameters, schema rules and
  * provider options that changed. Stale overrides (for models the scrape no
@@ -18,6 +19,7 @@ import { fileURLToPath, pathToFileURL } from 'url';
 import type { ModelInfo } from '@aeye/ai';
 import { generateMainIndexTS, generateModelsIndexTS, generateModelTS } from './codegen.js';
 import { fillFromOpenRouter } from './fill.js';
+import { fillImageMasks, maskedTransformers } from './masks.js';
 import { mergeOverrides, type MergeReport } from './merge.js';
 import { readScraped, toJSON } from './scraped.js';
 import type { ProviderOverrides } from '../overrides/types.js';
@@ -128,6 +130,9 @@ export function formatDiff(diff: CatalogDiff, report?: MergeReport, limit = 25):
 export async function generate(names?: readonly string[], opts: { check?: boolean; quiet?: boolean } = {}): Promise<Array<{ diff: CatalogDiff; report: MergeReport }>> {
   const results: Array<{ diff: CatalogDiff; report: MergeReport }> = [];
   const openrouter = await readScraped('openrouter') ?? [];
+  // OpenRouter's catalog with its overrides: the embedding sizes its descriptions don't state are there
+  const sized = mergeOverrides(openrouter, await loadOverrides('openrouter')).models;
+  const masked = await maskedTransformers(path.join(SRC, 'transformers/replicate'));
   for (const { provider, exportName } of CATALOGS) {
     if (names?.length && !names.includes(provider)) continue;
     const scraped = await readScraped(provider);
@@ -137,7 +142,7 @@ export async function generate(names?: readonly string[], opts: { check?: boolea
     }
     const overrides = await loadOverrides(provider);
     const { models: merged, report } = mergeOverrides(scraped, overrides);
-    const models = fillFromOpenRouter(provider, merged, openrouter);
+    const models = fillImageMasks(provider, fillFromOpenRouter(provider, merged, openrouter, sized), masked);
     models.sort((a, b) => a.id.localeCompare(b.id));
     const before = await currentModels(provider, exportName);
     const diff = diffCatalog(provider, before, models);

@@ -66,6 +66,7 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 256000,
   maxOutputTokens: 64000,
   tier: 'efficient',
+  tokenizer: 'Nova',
   capabilities: new Set(['hearing', 'audio', 'zdr']),
   supportedParameters: new Set(['transcribeLive', 'transcribePrompt']),
   pricing: {
@@ -93,6 +94,7 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 1000000,
   maxOutputTokens: 64000,
   tier: 'efficient',
+  tokenizer: 'Nova',
   capabilities: new Set(['chat', 'tools', 'streaming', 'vision', 'videoInput', 'reasoning', 'zdr']),
   supportedParameters: new Set(['maxTokens', 'temperature', 'topP', 'stop', 'tools', 'toolChoice', 'reason', 'serviceTier']),
   pricing: {
@@ -130,12 +132,16 @@ export const awsModels: ModelInfo[] = [{
   name: 'Amazon Nova Multimodal Embeddings',
   contextWindow: 0,
   tier: 'efficient',
+  tokenizer: 'Nova',
   capabilities: new Set(['embedding', 'zdr', 'imageEmbedding', 'crossModalEmbedding']),
   pricing: {},
   providerOptions: {
     aws: {
       embedding: "nova-multimodal"
     }
+  },
+  embedding: {
+    dimensions: 3072
   },
   privacy: {
     zdr: true,
@@ -152,6 +158,7 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 1000000,
   maxOutputTokens: 64000,
   tier: 'efficient',
+  tokenizer: 'Nova',
   capabilities: new Set(['hearing', 'audio', 'zdr']),
   supportedParameters: new Set(['transcribeLive', 'transcribePrompt']),
   pricing: {
@@ -178,9 +185,11 @@ export const awsModels: ModelInfo[] = [{
   name: 'Nova Canvas',
   contextWindow: 0,
   tier: 'efficient',
+  tokenizer: 'Nova',
   capabilities: new Set(['image', 'zdr']),
   pricing: {},
   retiresAt: '2026-09-30',
+  imageMask: 'dropped',
   privacy: {
     zdr: true,
     zdrBy: "account"
@@ -196,6 +205,7 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 300000,
   maxOutputTokens: 10000,
   tier: 'efficient',
+  tokenizer: 'Nova',
   capabilities: new Set(['chat', 'tools', 'streaming', 'vision', 'videoInput', 'zdr']),
   supportedParameters: new Set(['maxTokens', 'temperature', 'topP', 'stop', 'tools', 'toolChoice']),
   pricing: {
@@ -228,6 +238,7 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 128000,
   maxOutputTokens: 10000,
   tier: 'efficient',
+  tokenizer: 'Nova',
   capabilities: new Set(['chat', 'tools', 'streaming', 'zdr']),
   supportedParameters: new Set(['maxTokens', 'temperature', 'topP', 'stop', 'tools', 'toolChoice']),
   pricing: {
@@ -258,6 +269,7 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 300000,
   maxOutputTokens: 10000,
   tier: 'efficient',
+  tokenizer: 'Nova',
   capabilities: new Set(['chat', 'tools', 'streaming', 'vision', 'videoInput', 'zdr']),
   supportedParameters: new Set(['maxTokens', 'temperature', 'topP', 'stop', 'tools', 'toolChoice', 'serviceTier']),
   pricing: {
@@ -295,6 +307,9 @@ export const awsModels: ModelInfo[] = [{
       embedding: "titan-text"
     }
   },
+  embedding: {
+    dimensions: 1536
+  },
   privacy: {
     zdr: true,
     zdrBy: "account"
@@ -316,13 +331,19 @@ export const awsModels: ModelInfo[] = [{
       embedding: "titan-multimodal"
     }
   },
+  embedding: {
+    dimensions: 1024
+  },
   privacy: {
     zdr: true,
     zdrBy: "account"
   },
   metadata: {
     providerName: "Amazon",
-    inRegion: true
+    inRegion: true,
+    fromOpenRouter: [
+      "embedding.dimensions"
+    ]
   }
 }, {
   id: 'amazon.titan-embed-text-v1',
@@ -341,13 +362,19 @@ export const awsModels: ModelInfo[] = [{
       embedding: "titan-text"
     }
   },
+  embedding: {
+    dimensions: 1536
+  },
   privacy: {
     zdr: true,
     zdrBy: "account"
   },
   metadata: {
     providerName: "Amazon",
-    inRegion: true
+    inRegion: true,
+    fromOpenRouter: [
+      "embedding.dimensions"
+    ]
   }
 }, {
   id: 'amazon.titan-embed-text-v2:0',
@@ -362,13 +389,19 @@ export const awsModels: ModelInfo[] = [{
       embedding: "titan-text"
     }
   },
+  embedding: {
+    dimensions: 1024
+  },
   privacy: {
     zdr: true,
     zdrBy: "account"
   },
   metadata: {
     providerName: "Amazon",
-    inRegion: true
+    inRegion: true,
+    fromOpenRouter: [
+      "embedding.dimensions"
+    ]
   }
 }, {
   id: 'anthropic.claude-3-haiku-20240307-v1:0',
@@ -377,6 +410,7 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 200000,
   maxOutputTokens: 4000,
   tier: 'efficient',
+  tokenizer: 'Claude',
   capabilities: new Set(['chat', 'tools', 'vision', 'zdr']),
   supportedParameters: new Set(['maxTokens', 'stop', 'tools', 'toolChoice', 'temperature', 'topP']),
   pricing: {
@@ -414,6 +448,7 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 1000000,
   maxOutputTokens: 128000,
   tier: 'efficient',
+  tokenizer: 'Claude',
   capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision', 'reasoning', 'toolsStrict']),
   supportedParameters: new Set(['maxTokens', 'stop', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason', 'toolsStrict']),
   pricing: {
@@ -456,6 +491,7 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 1000000,
   maxOutputTokens: 128000,
   tier: 'efficient',
+  tokenizer: 'Claude',
   capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision', 'reasoning', 'toolsStrict']),
   supportedParameters: new Set(['maxTokens', 'stop', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason', 'toolsStrict']),
   pricing: {
@@ -498,6 +534,7 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 1000000,
   maxOutputTokens: 128000,
   tier: 'efficient',
+  tokenizer: 'Claude',
   capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision', 'reasoning', 'toolsStrict']),
   supportedParameters: new Set(['maxTokens', 'stop', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason', 'toolsStrict']),
   pricing: {
@@ -541,6 +578,7 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 200000,
   maxOutputTokens: 64000,
   tier: 'efficient',
+  tokenizer: 'Claude',
   capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision', 'reasoning', 'zdr', 'toolsStrict']),
   supportedParameters: new Set(['maxTokens', 'stop', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason', 'serviceTier', 'toolsStrict', 'temperature', 'topP']),
   pricing: {
@@ -584,6 +622,7 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 1000000,
   maxOutputTokens: 128000,
   tier: 'efficient',
+  tokenizer: 'Claude',
   capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision', 'reasoning', 'zdr', 'toolsStrict']),
   supportedParameters: new Set(['maxTokens', 'stop', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason', 'toolsStrict']),
   pricing: {
@@ -628,6 +667,7 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 1000000,
   maxOutputTokens: 128000,
   tier: 'efficient',
+  tokenizer: 'Claude',
   capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision', 'reasoning', 'toolsStrict']),
   supportedParameters: new Set(['maxTokens', 'stop', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason', 'toolsStrict']),
   pricing: {
@@ -670,6 +710,7 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 1000000,
   maxOutputTokens: 128000,
   tier: 'efficient',
+  tokenizer: 'Claude',
   capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision', 'reasoning', 'toolsStrict']),
   supportedParameters: new Set(['maxTokens', 'stop', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason', 'toolsStrict']),
   pricing: {
@@ -713,6 +754,7 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 200000,
   maxOutputTokens: 32000,
   tier: 'legacy',
+  tokenizer: 'Claude',
   capabilities: new Set(['chat', 'tools', 'streaming', 'vision', 'reasoning', 'zdr']),
   supportedParameters: new Set(['maxTokens', 'stop', 'tools', 'toolChoice', 'reason', 'temperature', 'topP']),
   pricing: {
@@ -752,6 +794,7 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 200000,
   maxOutputTokens: 64000,
   tier: 'legacy',
+  tokenizer: 'Claude',
   capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision', 'reasoning', 'zdr', 'toolsStrict']),
   supportedParameters: new Set(['maxTokens', 'stop', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason', 'serviceTier', 'toolsStrict', 'temperature', 'topP']),
   pricing: {
@@ -793,6 +836,7 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 1000000,
   maxOutputTokens: 128000,
   tier: 'flagship',
+  tokenizer: 'Claude',
   capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision', 'reasoning', 'zdr', 'toolsStrict']),
   supportedParameters: new Set(['maxTokens', 'stop', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason', 'serviceTier', 'toolsStrict', 'temperature', 'topP']),
   pricing: {
@@ -835,6 +879,7 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 1000000,
   maxOutputTokens: 128000,
   tier: 'flagship',
+  tokenizer: 'Claude',
   capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision', 'reasoning', 'zdr', 'toolsStrict']),
   supportedParameters: new Set(['maxTokens', 'stop', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason', 'toolsStrict']),
   pricing: {
@@ -877,6 +922,7 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 1000000,
   maxOutputTokens: 128000,
   tier: 'flagship',
+  tokenizer: 'Claude',
   capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision', 'reasoning', 'zdr', 'toolsStrict']),
   supportedParameters: new Set(['maxTokens', 'stop', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason', 'toolsStrict']),
   pricing: {
@@ -919,6 +965,7 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 1000000,
   maxOutputTokens: 128000,
   tier: 'flagship',
+  tokenizer: 'Claude',
   capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision', 'reasoning', 'zdr', 'toolsStrict']),
   supportedParameters: new Set(['maxTokens', 'stop', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason', 'toolsStrict']),
   pricing: {
@@ -961,6 +1008,7 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 1000000,
   maxOutputTokens: 128000,
   tier: 'flagship',
+  tokenizer: 'Claude',
   capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision', 'reasoning', 'zdr', 'toolsStrict']),
   supportedParameters: new Set(['maxTokens', 'stop', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason', 'toolsStrict']),
   pricing: {
@@ -1005,6 +1053,7 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 1000000,
   maxOutputTokens: 128000,
   tier: 'flagship',
+  tokenizer: 'Claude',
   capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision', 'reasoning', 'zdr', 'toolsStrict']),
   supportedParameters: new Set(['maxTokens', 'stop', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason', 'toolsStrict']),
   pricing: {
@@ -1044,6 +1093,7 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 200000,
   maxOutputTokens: 64000,
   tier: 'efficient',
+  tokenizer: 'Claude',
   capabilities: new Set(['chat', 'tools', 'streaming', 'vision', 'reasoning', 'zdr']),
   supportedParameters: new Set(['maxTokens', 'stop', 'tools', 'toolChoice', 'reason', 'temperature', 'topP']),
   pricing: {},
@@ -1079,6 +1129,7 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 200000,
   maxOutputTokens: 64000,
   tier: 'legacy',
+  tokenizer: 'Claude',
   capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision', 'reasoning', 'zdr', 'toolsStrict']),
   supportedParameters: new Set(['maxTokens', 'stop', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason', 'serviceTier', 'toolsStrict', 'temperature', 'topP']),
   pricing: {
@@ -1122,6 +1173,7 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 1000000,
   maxOutputTokens: 64000,
   tier: 'efficient',
+  tokenizer: 'Claude',
   capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision', 'reasoning', 'zdr', 'toolsStrict']),
   supportedParameters: new Set(['maxTokens', 'stop', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason', 'serviceTier', 'toolsStrict', 'temperature', 'topP']),
   pricing: {
@@ -1165,6 +1217,7 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 1000000,
   maxOutputTokens: 128000,
   tier: 'efficient',
+  tokenizer: 'Claude',
   capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision', 'reasoning', 'zdr', 'toolsStrict']),
   supportedParameters: new Set(['maxTokens', 'stop', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason', 'toolsStrict']),
   pricing: {
@@ -1207,6 +1260,7 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 1000000,
   maxOutputTokens: 128000,
   tier: 'efficient',
+  tokenizer: 'Claude',
   capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision', 'reasoning', 'zdr', 'toolsStrict']),
   supportedParameters: new Set(['maxTokens', 'stop', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason', 'toolsStrict']),
   pricing: {
@@ -1252,6 +1306,7 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 1000000,
   maxOutputTokens: 128000,
   tier: 'efficient',
+  tokenizer: 'Claude',
   capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision', 'reasoning', 'zdr', 'toolsStrict']),
   supportedParameters: new Set(['maxTokens', 'stop', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason', 'toolsStrict']),
   pricing: {
@@ -1292,6 +1347,7 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 128000,
   maxOutputTokens: 4000,
   tier: 'flagship',
+  tokenizer: 'Cohere',
   capabilities: new Set(['chat', 'tools', 'streaming', 'zdr']),
   supportedParameters: new Set(['maxTokens', 'temperature', 'topP', 'stop', 'tools', 'toolChoice']),
   pricing: {
@@ -1317,6 +1373,7 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 128000,
   maxOutputTokens: 4000,
   tier: 'efficient',
+  tokenizer: 'Cohere',
   capabilities: new Set(['chat', 'tools', 'streaming', 'zdr']),
   supportedParameters: new Set(['maxTokens', 'temperature', 'topP', 'stop', 'tools', 'toolChoice']),
   pricing: {
@@ -1341,6 +1398,7 @@ export const awsModels: ModelInfo[] = [{
   name: 'Embed English',
   contextWindow: 512,
   tier: 'efficient',
+  tokenizer: 'Cohere',
   capabilities: new Set(['embedding', 'zdr', 'imageEmbedding', 'crossModalEmbedding']),
   pricing: {
     embeddings: {
@@ -1352,13 +1410,19 @@ export const awsModels: ModelInfo[] = [{
       embedding: "cohere"
     }
   },
+  embedding: {
+    dimensions: 1024
+  },
   privacy: {
     zdr: true,
     zdrBy: "account"
   },
   metadata: {
     providerName: "Cohere",
-    inRegion: true
+    inRegion: true,
+    fromOpenRouter: [
+      "embedding.dimensions"
+    ]
   }
 }, {
   id: 'cohere.embed-multilingual-v3',
@@ -1366,6 +1430,7 @@ export const awsModels: ModelInfo[] = [{
   name: 'Embed Multilingual',
   contextWindow: 512,
   tier: 'efficient',
+  tokenizer: 'Cohere',
   capabilities: new Set(['embedding', 'zdr', 'imageEmbedding', 'crossModalEmbedding']),
   pricing: {
     embeddings: {
@@ -1377,13 +1442,19 @@ export const awsModels: ModelInfo[] = [{
       embedding: "cohere"
     }
   },
+  embedding: {
+    dimensions: 1024
+  },
   privacy: {
     zdr: true,
     zdrBy: "account"
   },
   metadata: {
     providerName: "Cohere",
-    inRegion: true
+    inRegion: true,
+    fromOpenRouter: [
+      "embedding.dimensions"
+    ]
   }
 }, {
   id: 'cohere.embed-v4:0',
@@ -1391,6 +1462,7 @@ export const awsModels: ModelInfo[] = [{
   name: 'Embed v4',
   contextWindow: 128000,
   tier: 'efficient',
+  tokenizer: 'Cohere',
   capabilities: new Set(['embedding', 'zdr', 'imageEmbedding', 'crossModalEmbedding']),
   pricing: {
     embeddings: {
@@ -1401,6 +1473,9 @@ export const awsModels: ModelInfo[] = [{
     aws: {
       embedding: "cohere"
     }
+  },
+  embedding: {
+    dimensions: 1536
   },
   privacy: {
     zdr: true,
@@ -1413,6 +1488,9 @@ export const awsModels: ModelInfo[] = [{
       "us.cohere.embed-v4:0",
       "eu.cohere.embed-v4:0",
       "global.cohere.embed-v4:0"
+    ],
+    fromOpenRouter: [
+      "embedding.dimensions"
     ]
   }
 }, {
@@ -1422,6 +1500,7 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 128000,
   maxOutputTokens: 8000,
   tier: 'legacy',
+  tokenizer: 'DeepSeek',
   capabilities: new Set(['chat', 'tools', 'streaming', 'reasoning', 'zdr']),
   supportedParameters: new Set(['maxTokens', 'temperature', 'topP', 'stop', 'tools', 'toolChoice', 'reason']),
   pricing: {
@@ -1450,6 +1529,7 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 128000,
   maxOutputTokens: 8000,
   tier: 'legacy',
+  tokenizer: 'DeepSeek',
   capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'zdr']),
   supportedParameters: new Set(['maxTokens', 'temperature', 'topP', 'stop', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput']),
   pricing: {
@@ -1475,6 +1555,7 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 164000,
   maxOutputTokens: 8000,
   tier: 'efficient',
+  tokenizer: 'DeepSeek',
   capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'zdr']),
   supportedParameters: new Set(['maxTokens', 'temperature', 'topP', 'stop', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'serviceTier']),
   pricing: {
@@ -1499,6 +1580,7 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 128000,
   maxOutputTokens: 8000,
   tier: 'legacy',
+  tokenizer: 'Gemma',
   capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision', 'zdr']),
   supportedParameters: new Set(['maxTokens', 'temperature', 'topP', 'stop', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'serviceTier']),
   pricing: {
@@ -1523,6 +1605,7 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 128000,
   maxOutputTokens: 8000,
   tier: 'legacy',
+  tokenizer: 'Gemma',
   capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision', 'zdr']),
   supportedParameters: new Set(['maxTokens', 'temperature', 'topP', 'stop', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'serviceTier']),
   pricing: {
@@ -1547,6 +1630,7 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 128000,
   maxOutputTokens: 8000,
   tier: 'legacy',
+  tokenizer: 'Gemma',
   capabilities: new Set(['chat', 'tools', 'streaming', 'vision', 'zdr']),
   supportedParameters: new Set(['maxTokens', 'temperature', 'topP', 'stop', 'tools', 'toolChoice', 'serviceTier']),
   pricing: {
@@ -1571,6 +1655,7 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 128000,
   maxOutputTokens: 4000,
   tier: 'flagship',
+  tokenizer: 'Llama3',
   capabilities: new Set(['chat', 'tools', 'streaming', 'zdr']),
   supportedParameters: new Set(['maxTokens', 'temperature', 'topP', 'stop', 'tools', 'toolChoice']),
   pricing: {},
@@ -1594,6 +1679,7 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 128000,
   maxOutputTokens: 4000,
   tier: 'legacy',
+  tokenizer: 'Llama3',
   capabilities: new Set(['chat', 'tools', 'streaming', 'zdr']),
   supportedParameters: new Set(['maxTokens', 'temperature', 'topP', 'stop', 'tools', 'toolChoice']),
   pricing: {
@@ -1622,6 +1708,7 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 128000,
   maxOutputTokens: 4000,
   tier: 'legacy',
+  tokenizer: 'Llama3',
   capabilities: new Set(['chat', 'tools', 'streaming', 'zdr']),
   supportedParameters: new Set(['maxTokens', 'temperature', 'topP', 'stop', 'tools', 'toolChoice']),
   pricing: {
@@ -1650,6 +1737,7 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 128000,
   maxOutputTokens: 4000,
   tier: 'efficient',
+  tokenizer: 'Llama3',
   capabilities: new Set(['chat', 'tools', 'streaming', 'vision', 'zdr']),
   supportedParameters: new Set(['maxTokens', 'temperature', 'topP', 'stop', 'tools', 'toolChoice']),
   pricing: {
@@ -1678,6 +1766,7 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 128000,
   maxOutputTokens: 4000,
   tier: 'efficient',
+  tokenizer: 'Llama3',
   capabilities: new Set(['chat', 'tools', 'streaming', 'zdr']),
   supportedParameters: new Set(['maxTokens', 'temperature', 'topP', 'stop', 'tools', 'toolChoice']),
   pricing: {
@@ -1707,6 +1796,7 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 128000,
   maxOutputTokens: 4000,
   tier: 'efficient',
+  tokenizer: 'Llama3',
   capabilities: new Set(['chat', 'tools', 'streaming', 'zdr']),
   supportedParameters: new Set(['maxTokens', 'temperature', 'topP', 'stop', 'tools', 'toolChoice']),
   pricing: {
@@ -1736,6 +1826,7 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 128000,
   maxOutputTokens: 4000,
   tier: 'flagship',
+  tokenizer: 'Llama3',
   capabilities: new Set(['chat', 'tools', 'streaming', 'vision', 'zdr']),
   supportedParameters: new Set(['maxTokens', 'temperature', 'topP', 'stop', 'tools', 'toolChoice']),
   pricing: {
@@ -1764,6 +1855,7 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 128000,
   maxOutputTokens: 4000,
   tier: 'legacy',
+  tokenizer: 'Llama3',
   capabilities: new Set(['chat', 'tools', 'streaming', 'zdr']),
   supportedParameters: new Set(['maxTokens', 'temperature', 'topP', 'stop', 'tools', 'toolChoice']),
   pricing: {
@@ -1792,6 +1884,7 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 8000,
   maxOutputTokens: 8000,
   tier: 'legacy',
+  tokenizer: 'Llama3',
   capabilities: new Set(['chat', 'tools', 'streaming', 'zdr']),
   supportedParameters: new Set(['maxTokens', 'temperature', 'topP', 'stop', 'tools', 'toolChoice']),
   pricing: {
@@ -1817,6 +1910,7 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 8000,
   maxOutputTokens: 8000,
   tier: 'legacy',
+  tokenizer: 'Llama3',
   capabilities: new Set(['chat', 'tools', 'streaming', 'zdr']),
   supportedParameters: new Set(['maxTokens', 'temperature', 'topP', 'stop', 'tools', 'toolChoice']),
   pricing: {
@@ -1842,6 +1936,7 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 1000000,
   maxOutputTokens: 8000,
   tier: 'legacy',
+  tokenizer: 'Llama4',
   capabilities: new Set(['chat', 'tools', 'streaming', 'vision', 'zdr']),
   supportedParameters: new Set(['maxTokens', 'temperature', 'topP', 'stop', 'tools', 'toolChoice']),
   pricing: {
@@ -1870,6 +1965,7 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 10000000,
   maxOutputTokens: 8000,
   tier: 'legacy',
+  tokenizer: 'Llama4',
   capabilities: new Set(['chat', 'tools', 'streaming', 'vision', 'zdr']),
   supportedParameters: new Set(['maxTokens', 'temperature', 'topP', 'stop', 'tools', 'toolChoice']),
   pricing: {
@@ -1969,6 +2065,7 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 256000,
   maxOutputTokens: 32000,
   tier: 'legacy',
+  tokenizer: 'Mistral',
   capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'zdr']),
   supportedParameters: new Set(['maxTokens', 'temperature', 'topP', 'stop', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'serviceTier']),
   pricing: {
@@ -1993,6 +2090,7 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 128000,
   maxOutputTokens: 40000,
   tier: 'efficient',
+  tokenizer: 'Mistral',
   capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision', 'reasoning', 'zdr']),
   supportedParameters: new Set(['maxTokens', 'temperature', 'topP', 'stop', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason', 'serviceTier']),
   pricing: {
@@ -2016,6 +2114,7 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 128000,
   maxOutputTokens: 8000,
   tier: 'legacy',
+  tokenizer: 'Mistral',
   capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision', 'zdr']),
   supportedParameters: new Set(['maxTokens', 'temperature', 'topP', 'stop', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'serviceTier']),
   pricing: {
@@ -2040,6 +2139,7 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 128000,
   maxOutputTokens: 8000,
   tier: 'legacy',
+  tokenizer: 'Mistral',
   capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision', 'zdr']),
   supportedParameters: new Set(['maxTokens', 'temperature', 'topP', 'stop', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'serviceTier']),
   pricing: {
@@ -2064,6 +2164,7 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 128000,
   maxOutputTokens: 8000,
   tier: 'legacy',
+  tokenizer: 'Mistral',
   capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision', 'zdr']),
   supportedParameters: new Set(['maxTokens', 'temperature', 'topP', 'stop', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'serviceTier']),
   pricing: {
@@ -2088,6 +2189,7 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 32000,
   maxOutputTokens: 4000,
   tier: 'legacy',
+  tokenizer: 'Mistral',
   capabilities: new Set(['chat', 'tools', 'streaming', 'zdr']),
   supportedParameters: new Set(['maxTokens', 'temperature', 'topP', 'stop', 'tools', 'toolChoice', 'serviceTier']),
   pricing: {
@@ -2112,6 +2214,7 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 32000,
   maxOutputTokens: 4000,
   tier: 'flagship',
+  tokenizer: 'Mistral',
   capabilities: new Set(['chat', 'tools', 'streaming', 'zdr']),
   supportedParameters: new Set(['maxTokens', 'temperature', 'topP', 'stop', 'tools', 'toolChoice', 'serviceTier']),
   pricing: {
@@ -2135,6 +2238,7 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 256000,
   maxOutputTokens: 32000,
   tier: 'flagship',
+  tokenizer: 'Mistral',
   capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision', 'zdr']),
   supportedParameters: new Set(['maxTokens', 'temperature', 'topP', 'stop', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'serviceTier']),
   pricing: {
@@ -2158,6 +2262,7 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 32000,
   maxOutputTokens: 4000,
   tier: 'efficient',
+  tokenizer: 'Mistral',
   capabilities: new Set(['chat', 'tools', 'streaming', 'zdr']),
   supportedParameters: new Set(['maxTokens', 'temperature', 'topP', 'stop', 'tools', 'toolChoice', 'serviceTier']),
   pricing: {
@@ -2181,6 +2286,7 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 32000,
   maxOutputTokens: 4000,
   tier: 'legacy',
+  tokenizer: 'Mistral',
   capabilities: new Set(['chat', 'tools', 'streaming', 'zdr']),
   supportedParameters: new Set(['maxTokens', 'temperature', 'topP', 'stop', 'tools', 'toolChoice', 'serviceTier']),
   pricing: {
@@ -2205,6 +2311,7 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 128000,
   maxOutputTokens: 16000,
   tier: 'flagship',
+  tokenizer: 'Mistral',
   capabilities: new Set(['chat', 'tools', 'streaming', 'vision', 'zdr']),
   supportedParameters: new Set(['maxTokens', 'temperature', 'topP', 'stop', 'tools', 'toolChoice', 'serviceTier']),
   pricing: {},
@@ -2226,6 +2333,7 @@ export const awsModels: ModelInfo[] = [{
   name: 'Voxtral Mini 3B 2507',
   contextWindow: 32000,
   tier: 'legacy',
+  tokenizer: 'Mistral',
   capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'hearing', 'zdr']),
   supportedParameters: new Set(['maxTokens', 'temperature', 'topP', 'stop', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'serviceTier', 'transcribePrompt', 'transcribeStream']),
   pricing: {
@@ -2249,6 +2357,7 @@ export const awsModels: ModelInfo[] = [{
   name: 'Voxtral Small 24B 2507',
   contextWindow: 32000,
   tier: 'legacy',
+  tokenizer: 'Mistral',
   capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'hearing', 'zdr']),
   supportedParameters: new Set(['maxTokens', 'temperature', 'topP', 'stop', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'serviceTier', 'transcribePrompt', 'transcribeStream']),
   pricing: {
@@ -2484,6 +2593,7 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 1050000,
   maxOutputTokens: 128000,
   tier: 'efficient',
+  tokenizer: 'GPT',
   capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision', 'zdr']),
   supportedParameters: new Set(['maxTokens', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason']),
   pricing: {
@@ -2518,6 +2628,7 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 1050000,
   maxOutputTokens: 128000,
   tier: 'efficient',
+  tokenizer: 'GPT',
   capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision', 'zdr']),
   supportedParameters: new Set(['maxTokens', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason']),
   pricing: {
@@ -2550,6 +2661,7 @@ export const awsModels: ModelInfo[] = [{
   name: 'Daybreak Red: GPT-5.6 Cyber',
   contextWindow: 1050000,
   tier: 'efficient',
+  tokenizer: 'GPT',
   capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision', 'zdr']),
   supportedParameters: new Set(['maxTokens', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason']),
   pricing: {
@@ -2585,6 +2697,7 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 1050000,
   maxOutputTokens: 128000,
   tier: 'efficient',
+  tokenizer: 'GPT',
   capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision', 'zdr']),
   supportedParameters: new Set(['maxTokens', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason']),
   pricing: {
@@ -2621,6 +2734,7 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 1050000,
   maxOutputTokens: 128000,
   tier: 'efficient',
+  tokenizer: 'GPT',
   capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision', 'zdr']),
   supportedParameters: new Set(['maxTokens', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason']),
   pricing: {
@@ -2655,6 +2769,7 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 1050000,
   maxOutputTokens: 128000,
   tier: 'efficient',
+  tokenizer: 'GPT',
   capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision', 'zdr']),
   supportedParameters: new Set(['maxTokens', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason']),
   pricing: {
@@ -2691,6 +2806,7 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 1050000,
   maxOutputTokens: 128000,
   tier: 'efficient',
+  tokenizer: 'GPT',
   capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision', 'zdr']),
   supportedParameters: new Set(['maxTokens', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason']),
   pricing: {
@@ -2726,6 +2842,7 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 1050000,
   maxOutputTokens: 128000,
   tier: 'efficient',
+  tokenizer: 'GPT',
   capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'zdr']),
   supportedParameters: new Set(['maxTokens', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason']),
   pricing: {
@@ -2761,6 +2878,7 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 1050000,
   maxOutputTokens: 128000,
   tier: 'efficient',
+  tokenizer: 'GPT',
   capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision', 'zdr']),
   supportedParameters: new Set(['maxTokens', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason']),
   pricing: {
@@ -2796,6 +2914,7 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 1050000,
   maxOutputTokens: 128000,
   tier: 'efficient',
+  tokenizer: 'GPT',
   capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision', 'zdr']),
   supportedParameters: new Set(['maxTokens', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason']),
   pricing: {
@@ -2831,6 +2950,7 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 1000000,
   maxOutputTokens: 131072,
   tier: 'efficient',
+  tokenizer: 'GPT',
   capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision', 'zdr']),
   supportedParameters: new Set(['maxTokens', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason']),
   pricing: {
@@ -2865,6 +2985,7 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 1050000,
   maxOutputTokens: 128000,
   tier: 'efficient',
+  tokenizer: 'GPT',
   capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision', 'zdr']),
   supportedParameters: new Set(['maxTokens', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason']),
   pricing: {
@@ -2899,6 +3020,7 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 1050000,
   maxOutputTokens: 128000,
   tier: 'efficient',
+  tokenizer: 'GPT',
   capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision', 'zdr']),
   supportedParameters: new Set(['maxTokens', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason']),
   pricing: {
@@ -2933,6 +3055,7 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 1050000,
   maxOutputTokens: 128000,
   tier: 'efficient',
+  tokenizer: 'GPT',
   capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'zdr']),
   supportedParameters: new Set(['maxTokens', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason']),
   pricing: {
@@ -2967,6 +3090,7 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 1050000,
   maxOutputTokens: 128000,
   tier: 'efficient',
+  tokenizer: 'GPT',
   capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision', 'zdr']),
   supportedParameters: new Set(['maxTokens', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason']),
   pricing: {
@@ -3001,6 +3125,7 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 1050000,
   maxOutputTokens: 130000,
   tier: 'efficient',
+  tokenizer: 'GPT',
   capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision', 'zdr']),
   supportedParameters: new Set(['maxTokens', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason']),
   pricing: {
@@ -3034,6 +3159,7 @@ export const awsModels: ModelInfo[] = [{
   name: 'Daybreak Blue: GPT-5.6 Sol',
   contextWindow: 1050000,
   tier: 'efficient',
+  tokenizer: 'GPT',
   capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision', 'zdr']),
   supportedParameters: new Set(['maxTokens', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason']),
   pricing: {
@@ -3068,6 +3194,7 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 1050000,
   maxOutputTokens: 128000,
   tier: 'efficient',
+  tokenizer: 'GPT',
   capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision', 'zdr']),
   supportedParameters: new Set(['maxTokens', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason']),
   pricing: {
@@ -3103,6 +3230,7 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 1050000,
   maxOutputTokens: 128000,
   tier: 'efficient',
+  tokenizer: 'GPT',
   capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision', 'zdr']),
   supportedParameters: new Set(['maxTokens', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason']),
   pricing: {
@@ -3138,6 +3266,7 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 128000,
   maxOutputTokens: 16000,
   tier: 'efficient',
+  tokenizer: 'GPT',
   capabilities: new Set(['chat', 'tools', 'streaming', 'reasoning', 'zdr']),
   supportedParameters: new Set(['maxTokens', 'temperature', 'topP', 'stop', 'tools', 'toolChoice', 'reason', 'serviceTier']),
   pricing: {
@@ -3170,6 +3299,7 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 128000,
   maxOutputTokens: 16000,
   tier: 'efficient',
+  tokenizer: 'GPT',
   capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'reasoning', 'zdr']),
   supportedParameters: new Set(['maxTokens', 'temperature', 'topP', 'stop', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason', 'serviceTier']),
   pricing: {
@@ -3202,6 +3332,7 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 128000,
   maxOutputTokens: 16000,
   tier: 'efficient',
+  tokenizer: 'GPT',
   capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'reasoning', 'zdr']),
   supportedParameters: new Set(['maxTokens', 'temperature', 'topP', 'stop', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason', 'serviceTier']),
   pricing: {
@@ -3231,6 +3362,7 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 128000,
   maxOutputTokens: 16000,
   tier: 'efficient',
+  tokenizer: 'GPT',
   capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'reasoning', 'zdr']),
   supportedParameters: new Set(['maxTokens', 'temperature', 'topP', 'stop', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason', 'serviceTier']),
   pricing: {
@@ -3260,6 +3392,7 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 256000,
   maxOutputTokens: 8000,
   tier: 'efficient',
+  tokenizer: 'Qwen3',
   capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'reasoning', 'zdr']),
   supportedParameters: new Set(['maxTokens', 'temperature', 'topP', 'stop', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason', 'serviceTier']),
   pricing: {
@@ -3283,6 +3416,7 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 32000,
   maxOutputTokens: 8000,
   tier: 'efficient',
+  tokenizer: 'Qwen3',
   capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'reasoning', 'zdr']),
   supportedParameters: new Set(['maxTokens', 'temperature', 'topP', 'stop', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason', 'serviceTier']),
   pricing: {
@@ -3306,6 +3440,7 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 256000,
   maxOutputTokens: 16000,
   tier: 'legacy',
+  tokenizer: 'Qwen3',
   capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'zdr']),
   supportedParameters: new Set(['maxTokens', 'temperature', 'topP', 'stop', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'serviceTier']),
   pricing: {
@@ -3330,6 +3465,7 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 256000,
   maxOutputTokens: 16000,
   tier: 'legacy',
+  tokenizer: 'Qwen3',
   capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'zdr']),
   supportedParameters: new Set(['maxTokens', 'temperature', 'topP', 'stop', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'serviceTier']),
   pricing: {
@@ -3354,6 +3490,7 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 256000,
   maxOutputTokens: 16000,
   tier: 'efficient',
+  tokenizer: 'Qwen3',
   capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'zdr']),
   supportedParameters: new Set(['maxTokens', 'temperature', 'topP', 'stop', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput']),
   pricing: {
@@ -3377,6 +3514,7 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 256000,
   maxOutputTokens: 8000,
   tier: 'efficient',
+  tokenizer: 'Qwen3',
   capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'reasoning', 'zdr']),
   supportedParameters: new Set(['maxTokens', 'temperature', 'topP', 'stop', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason', 'serviceTier']),
   pricing: {
@@ -3400,6 +3538,7 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 256000,
   maxOutputTokens: 8000,
   tier: 'efficient',
+  tokenizer: 'Qwen3',
   capabilities: new Set(['chat', 'tools', 'streaming', 'vision', 'zdr']),
   supportedParameters: new Set(['maxTokens', 'temperature', 'topP', 'stop', 'tools', 'toolChoice', 'serviceTier']),
   pricing: {
@@ -3425,6 +3564,7 @@ export const awsModels: ModelInfo[] = [{
   capabilities: new Set(['image', 'zdr']),
   pricing: {},
   retiresAt: '2027-05-09',
+  imageMask: 'dropped',
   privacy: {
     zdr: true,
     zdrBy: "account"
@@ -3442,6 +3582,7 @@ export const awsModels: ModelInfo[] = [{
   capabilities: new Set(['image', 'zdr']),
   pricing: {},
   retiresAt: '2027-05-09',
+  imageMask: 'dropped',
   privacy: {
     zdr: true,
     zdrBy: "account"
@@ -3462,6 +3603,7 @@ export const awsModels: ModelInfo[] = [{
   capabilities: new Set(['image', 'zdr']),
   pricing: {},
   retiresAt: '2027-05-09',
+  imageMask: 'dropped',
   privacy: {
     zdr: true,
     zdrBy: "account"
@@ -3482,6 +3624,7 @@ export const awsModels: ModelInfo[] = [{
   capabilities: new Set(['image', 'zdr']),
   pricing: {},
   retiresAt: '2027-05-09',
+  imageMask: 'dropped',
   privacy: {
     zdr: true,
     zdrBy: "account"
@@ -3502,6 +3645,7 @@ export const awsModels: ModelInfo[] = [{
   capabilities: new Set(['image', 'zdr']),
   pricing: {},
   retiresAt: '2027-05-09',
+  imageMask: 'dropped',
   privacy: {
     zdr: true,
     zdrBy: "account"
@@ -3522,6 +3666,7 @@ export const awsModels: ModelInfo[] = [{
   capabilities: new Set(['image', 'zdr']),
   pricing: {},
   retiresAt: '2027-05-09',
+  imageMask: 'dropped',
   privacy: {
     zdr: true,
     zdrBy: "account"
@@ -3542,6 +3687,7 @@ export const awsModels: ModelInfo[] = [{
   capabilities: new Set(['image', 'zdr']),
   pricing: {},
   retiresAt: '2027-05-09',
+  imageMask: 'dropped',
   privacy: {
     zdr: true,
     zdrBy: "account"
@@ -3559,6 +3705,7 @@ export const awsModels: ModelInfo[] = [{
   capabilities: new Set(['image', 'zdr']),
   pricing: {},
   retiresAt: '2027-05-09',
+  imageMask: 'dropped',
   privacy: {
     zdr: true,
     zdrBy: "account"
@@ -3579,6 +3726,7 @@ export const awsModels: ModelInfo[] = [{
   capabilities: new Set(['image', 'zdr']),
   pricing: {},
   retiresAt: '2027-05-09',
+  imageMask: 'dropped',
   privacy: {
     zdr: true,
     zdrBy: "account"
@@ -3599,6 +3747,7 @@ export const awsModels: ModelInfo[] = [{
   capabilities: new Set(['image', 'zdr']),
   pricing: {},
   retiresAt: '2027-05-09',
+  imageMask: 'dropped',
   privacy: {
     zdr: true,
     zdrBy: "account"
@@ -3619,6 +3768,7 @@ export const awsModels: ModelInfo[] = [{
   capabilities: new Set(['image', 'zdr']),
   pricing: {},
   retiresAt: '2027-05-09',
+  imageMask: 'dropped',
   privacy: {
     zdr: true,
     zdrBy: "account"
@@ -3639,6 +3789,7 @@ export const awsModels: ModelInfo[] = [{
   capabilities: new Set(['image', 'zdr']),
   pricing: {},
   retiresAt: '2027-05-09',
+  imageMask: 'dropped',
   privacy: {
     zdr: true,
     zdrBy: "account"
@@ -3659,6 +3810,7 @@ export const awsModels: ModelInfo[] = [{
   capabilities: new Set(['image', 'zdr']),
   pricing: {},
   retiresAt: '2027-05-09',
+  imageMask: 'dropped',
   privacy: {
     zdr: true,
     zdrBy: "account"
@@ -3679,6 +3831,7 @@ export const awsModels: ModelInfo[] = [{
   capabilities: new Set(['image', 'zdr']),
   pricing: {},
   retiresAt: '2027-05-09',
+  imageMask: 'dropped',
   privacy: {
     zdr: true,
     zdrBy: "account"
@@ -3696,6 +3849,7 @@ export const awsModels: ModelInfo[] = [{
   capabilities: new Set(['image', 'zdr']),
   pricing: {},
   retiresAt: '2027-05-09',
+  imageMask: 'dropped',
   privacy: {
     zdr: true,
     zdrBy: "account"
@@ -3716,6 +3870,7 @@ export const awsModels: ModelInfo[] = [{
   capabilities: new Set(['image', 'zdr']),
   pricing: {},
   retiresAt: '2027-05-09',
+  imageMask: 'dropped',
   privacy: {
     zdr: true,
     zdrBy: "account"
@@ -3736,6 +3891,9 @@ export const awsModels: ModelInfo[] = [{
   capabilities: new Set(['embedding', 'zdr']),
   pricing: {},
   retiresAt: '2026-11-30',
+  embedding: {
+    dimensions: 1024
+  },
   privacy: {
     zdr: true,
     zdrBy: "account"
@@ -3852,6 +4010,7 @@ export const awsModels: ModelInfo[] = [{
   name: 'Grok 4.6',
   contextWindow: 500000,
   tier: 'efficient',
+  tokenizer: 'Grok',
   capabilities: new Set(['chat', 'tools', 'streaming', 'vision', 'reasoning', 'zdr']),
   supportedParameters: new Set(['maxTokens', 'temperature', 'topP', 'stop', 'tools', 'toolChoice', 'reason', 'serviceTier']),
   pricing: {
@@ -3879,6 +4038,7 @@ export const awsModels: ModelInfo[] = [{
   contextWindow: 524288,
   maxOutputTokens: 524288,
   tier: 'efficient',
+  tokenizer: 'Grok',
   capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision', 'reasoning', 'zdr']),
   supportedParameters: new Set(['maxTokens', 'temperature', 'topP', 'stop', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason']),
   pricing: {

@@ -3695,6 +3695,7 @@ export const openrouterModels: ModelInfo[] = [{
       tokens: 2.69461077844311
     }
   },
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "no endpoint OpenRouter lists as zero data retention serves black-forest-labs/flux-3-1-image"
@@ -3749,6 +3750,7 @@ export const openrouterModels: ModelInfo[] = [{
       tokens: 9.82035928143713
     }
   },
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "no endpoint OpenRouter lists as zero data retention serves black-forest-labs/flux-3-image"
@@ -3780,6 +3782,7 @@ export const openrouterModels: ModelInfo[] = [{
       tokens: 1.91616766467066
     }
   },
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "no endpoint OpenRouter lists as zero data retention serves black-forest-labs/flux-3-image-klein"
@@ -3882,6 +3885,7 @@ export const openrouterModels: ModelInfo[] = [{
       tokens: 14.6484375
     }
   },
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "no endpoint OpenRouter lists as zero data retention serves black-forest-labs/flux.2-flex"
@@ -3913,6 +3917,7 @@ export const openrouterModels: ModelInfo[] = [{
       tokens: 3.41796875
     }
   },
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "no endpoint OpenRouter lists as zero data retention serves black-forest-labs/flux.2-klein-4b"
@@ -3945,6 +3950,7 @@ export const openrouterModels: ModelInfo[] = [{
       tokens: 17.08984375
     }
   },
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "no endpoint OpenRouter lists as zero data retention serves black-forest-labs/flux.2-max"
@@ -3976,6 +3982,7 @@ export const openrouterModels: ModelInfo[] = [{
       tokens: 7.32421875
     }
   },
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "no endpoint OpenRouter lists as zero data retention serves black-forest-labs/flux.2-pro"
@@ -4867,6 +4874,7 @@ export const openrouterModels: ModelInfo[] = [{
       tokens: 9.580838323353289
     }
   },
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "no endpoint OpenRouter lists as zero data retention serves bytedance-seed/seedream-4.5"
@@ -4899,6 +4907,7 @@ export const openrouterModels: ModelInfo[] = [{
       tokens: 4.31137724550898
     }
   },
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "no endpoint OpenRouter lists as zero data retention serves bytedance-seed/seedream-5-0-flash"
@@ -4931,6 +4940,7 @@ export const openrouterModels: ModelInfo[] = [{
       tokens: 8.38323353293413
     }
   },
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "no endpoint OpenRouter lists as zero data retention serves bytedance-seed/seedream-5-0-lite"
@@ -4962,6 +4972,7 @@ export const openrouterModels: ModelInfo[] = [{
       tokens: 10.7784431137725
     }
   },
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "no endpoint OpenRouter lists as zero data retention serves bytedance-seed/seedream-5-0-pro"
@@ -4994,6 +5005,7 @@ export const openrouterModels: ModelInfo[] = [{
       tokens: 4.79041916167665
     }
   },
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "no endpoint OpenRouter lists as zero data retention serves bytedance-seed/seedream-5-5"
@@ -5832,6 +5844,9 @@ export const openrouterModels: ModelInfo[] = [{
     embeddings: {
       cost: 0.12
     }
+  },
+  embedding: {
+    dimensions: 1536
   },
   privacy: {
     zdr: true,
@@ -8406,6 +8421,7 @@ export const openrouterModels: ModelInfo[] = [{
   schema: {
     base: "google"
   },
+  imageMask: 'dropped',
   privacy: {
     zdr: true,
     zdrBy: "request",
@@ -8842,6 +8858,7 @@ export const openrouterModels: ModelInfo[] = [{
   schema: {
     base: "google"
   },
+  imageMask: 'dropped',
   privacy: {
     zdr: true,
     zdrBy: "request",
@@ -8897,6 +8914,7 @@ export const openrouterModels: ModelInfo[] = [{
   schema: {
     base: "google"
   },
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "no endpoint OpenRouter lists as zero data retention serves google/gemini-3-pro-image-preview"
@@ -8941,6 +8959,7 @@ export const openrouterModels: ModelInfo[] = [{
   schema: {
     base: "google"
   },
+  imageMask: 'dropped',
   privacy: {
     zdr: true,
     zdrBy: "request",
@@ -8989,6 +9008,7 @@ export const openrouterModels: ModelInfo[] = [{
   schema: {
     base: "google"
   },
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "no endpoint OpenRouter lists as zero data retention serves google/gemini-3.1-flash-image-preview"
@@ -9089,6 +9109,7 @@ export const openrouterModels: ModelInfo[] = [{
   schema: {
     base: "google"
   },
+  imageMask: 'dropped',
   privacy: {
     zdr: true,
     zdrBy: "request",
@@ -9140,6 +9161,7 @@ export const openrouterModels: ModelInfo[] = [{
   schema: {
     base: "google"
   },
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "no endpoint OpenRouter lists as zero data retention serves google/gemini-3.1-flash-lite-image:batch"
@@ -10854,6 +10876,7 @@ export const openrouterModels: ModelInfo[] = [{
     }
   },
   reasoningEfforts: ["none","minimal","high"],
+  imageMask: 'dropped',
   privacy: {
     zdr: true,
     zdrBy: "request",
@@ -10901,6 +10924,7 @@ export const openrouterModels: ModelInfo[] = [{
   reasoningEfforts: ["none","minimal","high"],
   batchOnly: true,
   batchOf: 'google/gemini-nano-banana-2.1',
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "no endpoint OpenRouter lists as zero data retention serves google/gemini-nano-banana-2.1:batch"
@@ -10934,6 +10958,7 @@ export const openrouterModels: ModelInfo[] = [{
     }
   },
   reasoningEfforts: ["none","minimal","high"],
+  imageMask: 'dropped',
   privacy: {
     zdr: true,
     zdrBy: "request",
@@ -10981,6 +11006,7 @@ export const openrouterModels: ModelInfo[] = [{
   reasoningEfforts: ["none","minimal","high"],
   batchOnly: true,
   batchOf: 'google/gemini-nano-banana-3',
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "no endpoint OpenRouter lists as zero data retention serves google/gemini-nano-banana-3:batch"
@@ -13729,6 +13755,7 @@ export const openrouterModels: ModelInfo[] = [{
       tokens: 14.3712574850299
     }
   },
+  imageMask: 'dropped',
   privacy: {
     zdr: true,
     zdrBy: "request",
@@ -13763,6 +13790,7 @@ export const openrouterModels: ModelInfo[] = [{
       tokens: 14.3712574850299
     }
   },
+  imageMask: 'dropped',
   privacy: {
     zdr: true,
     zdrBy: "request",
@@ -13796,6 +13824,7 @@ export const openrouterModels: ModelInfo[] = [{
       tokens: 7.185628742514971
     }
   },
+  imageMask: 'dropped',
   privacy: {
     zdr: true,
     zdrBy: "request",
@@ -13829,6 +13858,7 @@ export const openrouterModels: ModelInfo[] = [{
       tokens: 3.59281437125749
     }
   },
+  imageMask: 'dropped',
   privacy: {
     zdr: true,
     zdrBy: "request",
@@ -14813,6 +14843,7 @@ export const openrouterModels: ModelInfo[] = [{
       tokens: 2.39520958083832
     }
   },
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "no endpoint OpenRouter lists as zero data retention serves meta/muse-image"
@@ -14845,6 +14876,7 @@ export const openrouterModels: ModelInfo[] = [{
       tokens: 2.39520958083832
     }
   },
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "no endpoint OpenRouter lists as zero data retention serves meta/muse-image-2"
@@ -15154,6 +15186,7 @@ export const openrouterModels: ModelInfo[] = [{
       tokens: 38
     }
   },
+  imageMask: 'dropped',
   privacy: {
     zdr: true,
     zdrBy: "request",
@@ -15190,6 +15223,7 @@ export const openrouterModels: ModelInfo[] = [{
       tokens: 19
     }
   },
+  imageMask: 'dropped',
   privacy: {
     zdr: true,
     zdrBy: "request",
@@ -15226,6 +15260,7 @@ export const openrouterModels: ModelInfo[] = [{
       tokens: 34
     }
   },
+  imageMask: 'dropped',
   privacy: {
     zdr: true,
     zdrBy: "request",
@@ -15263,6 +15298,7 @@ export const openrouterModels: ModelInfo[] = [{
       tokens: 10
     }
   },
+  imageMask: 'dropped',
   privacy: {
     zdr: true,
     zdrBy: "request",
@@ -15887,6 +15923,7 @@ export const openrouterModels: ModelInfo[] = [{
       tokens: 3.8
     }
   },
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "no endpoint OpenRouter lists as zero data retention serves minimax/minimax-h3-image"
@@ -15921,6 +15958,7 @@ export const openrouterModels: ModelInfo[] = [{
       tokens: 7.6
     }
   },
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "no endpoint OpenRouter lists as zero data retention serves minimax/minimax-h3-image-highspeed"
@@ -18054,6 +18092,9 @@ export const openrouterModels: ModelInfo[] = [{
       cost: 0.06
     }
   },
+  embedding: {
+    dimensions: 1024
+  },
   privacy: {
     zdr: false,
     reason: "no endpoint OpenRouter lists as zero data retention serves mongodb/voyage-4"
@@ -18082,6 +18123,9 @@ export const openrouterModels: ModelInfo[] = [{
     embeddings: {
       cost: 0.12
     }
+  },
+  embedding: {
+    dimensions: 1024
   },
   privacy: {
     zdr: false,
@@ -18112,6 +18156,9 @@ export const openrouterModels: ModelInfo[] = [{
       cost: 0.02
     }
   },
+  embedding: {
+    dimensions: 1024
+  },
   privacy: {
     zdr: false,
     reason: "no endpoint OpenRouter lists as zero data retention serves mongodb/voyage-4-lite"
@@ -18140,6 +18187,9 @@ export const openrouterModels: ModelInfo[] = [{
     embeddings: {
       cost: 0.12
     }
+  },
+  embedding: {
+    dimensions: 1024
   },
   privacy: {
     zdr: false,
@@ -20885,6 +20935,7 @@ export const openrouterModels: ModelInfo[] = [{
   schema: {
     base: "openai"
   },
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "no endpoint OpenRouter lists as zero data retention serves openai/gpt-5-image"
@@ -20929,6 +20980,7 @@ export const openrouterModels: ModelInfo[] = [{
   schema: {
     base: "openai"
   },
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "no endpoint OpenRouter lists as zero data retention serves openai/gpt-5-image-mini"
@@ -21782,6 +21834,7 @@ export const openrouterModels: ModelInfo[] = [{
   schema: {
     base: "openai"
   },
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "no endpoint OpenRouter lists as zero data retention serves openai/gpt-5.4-image-2"
@@ -24344,6 +24397,7 @@ export const openrouterModels: ModelInfo[] = [{
       web_search: 0.01
     }
   },
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "no endpoint OpenRouter lists as zero data retention serves openai/gpt-image-1"
@@ -24380,6 +24434,7 @@ export const openrouterModels: ModelInfo[] = [{
     }
   },
   retiresAt: '2026-12-01',
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "no endpoint OpenRouter lists as zero data retention serves openai/gpt-image-1-mini"
@@ -24418,6 +24473,7 @@ export const openrouterModels: ModelInfo[] = [{
     }
   },
   retiresAt: '2027-02-10',
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "no endpoint OpenRouter lists as zero data retention serves openai/gpt-image-2"
@@ -24453,6 +24509,7 @@ export const openrouterModels: ModelInfo[] = [{
       tokens: 30
     }
   },
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "no endpoint OpenRouter lists as zero data retention serves openai/gpt-image-2.5-flare"
@@ -24491,6 +24548,7 @@ export const openrouterModels: ModelInfo[] = [{
   },
   batchOnly: true,
   batchOf: 'openai/gpt-image-2.5-flare',
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "no endpoint OpenRouter lists as zero data retention serves openai/gpt-image-2.5-flare:batch"
@@ -24521,6 +24579,7 @@ export const openrouterModels: ModelInfo[] = [{
       tokens: 30
     }
   },
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "no endpoint OpenRouter lists as zero data retention serves openai/gpt-image-2.5-sunburst"
@@ -24559,6 +24618,7 @@ export const openrouterModels: ModelInfo[] = [{
   },
   batchOnly: true,
   batchOf: 'openai/gpt-image-2.5-sunburst',
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "no endpoint OpenRouter lists as zero data retention serves openai/gpt-image-2.5-sunburst:batch"
@@ -24590,6 +24650,7 @@ export const openrouterModels: ModelInfo[] = [{
       tokens: 30
     }
   },
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "no endpoint OpenRouter lists as zero data retention serves openai/gpt-image-2.6-flare"
@@ -24628,6 +24689,7 @@ export const openrouterModels: ModelInfo[] = [{
   },
   batchOnly: true,
   batchOf: 'openai/gpt-image-2.6-flare',
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "no endpoint OpenRouter lists as zero data retention serves openai/gpt-image-2.6-flare:batch"
@@ -24659,6 +24721,7 @@ export const openrouterModels: ModelInfo[] = [{
       tokens: 30
     }
   },
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "no endpoint OpenRouter lists as zero data retention serves openai/gpt-image-2.6-sunburst"
@@ -24697,6 +24760,7 @@ export const openrouterModels: ModelInfo[] = [{
   },
   batchOnly: true,
   batchOf: 'openai/gpt-image-2.6-sunburst',
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "no endpoint OpenRouter lists as zero data retention serves openai/gpt-image-2.6-sunburst:batch"
@@ -25491,6 +25555,7 @@ export const openrouterModels: ModelInfo[] = [{
   pricing: {
     text: {}
   },
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "no endpoint OpenRouter lists as zero data retention serves openrouter/auto"
@@ -25514,6 +25579,7 @@ export const openrouterModels: ModelInfo[] = [{
   pricing: {
     text: {}
   },
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "no endpoint OpenRouter lists as zero data retention serves openrouter/auto-beta"
@@ -25537,6 +25603,7 @@ export const openrouterModels: ModelInfo[] = [{
   pricing: {
     text: {}
   },
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "no endpoint OpenRouter lists as zero data retention serves openrouter/auto-code"
@@ -26882,6 +26949,7 @@ export const openrouterModels: ModelInfo[] = [{
       tokens: 11.0179640718563
     }
   },
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "no endpoint OpenRouter lists as zero data retention serves qwen/qwen-image-2.1-pro"
@@ -26913,6 +26981,7 @@ export const openrouterModels: ModelInfo[] = [{
       tokens: 4.40718562874251
     }
   },
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "no endpoint OpenRouter lists as zero data retention serves qwen/qwen-image-2.1-turbo"
@@ -26945,6 +27014,7 @@ export const openrouterModels: ModelInfo[] = [{
       tokens: 7.185628742514971
     }
   },
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "no endpoint OpenRouter lists as zero data retention serves qwen/qwen-image-3"
@@ -26977,6 +27047,7 @@ export const openrouterModels: ModelInfo[] = [{
       tokens: 9.580838323353289
     }
   },
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "no endpoint OpenRouter lists as zero data retention serves qwen/qwen-image-3-pro"
@@ -29105,6 +29176,7 @@ export const openrouterModels: ModelInfo[] = [{
     }
   },
   retiresAt: '2026-12-30',
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "no endpoint OpenRouter lists as zero data retention serves recraft/recraft-v2"
@@ -29137,6 +29209,7 @@ export const openrouterModels: ModelInfo[] = [{
       tokens: 9.580838323353289
     }
   },
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "no endpoint OpenRouter lists as zero data retention serves recraft/recraft-v3"
@@ -29163,6 +29236,7 @@ export const openrouterModels: ModelInfo[] = [{
       tokens: 9.580838323353289
     }
   },
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "no endpoint OpenRouter lists as zero data retention serves recraft/recraft-v4"
@@ -29193,6 +29267,7 @@ export const openrouterModels: ModelInfo[] = [{
       tokens: 59.8802395209581
     }
   },
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "no endpoint OpenRouter lists as zero data retention serves recraft/recraft-v4-pro"
@@ -29223,6 +29298,7 @@ export const openrouterModels: ModelInfo[] = [{
       tokens: 71.8562874251497
     }
   },
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "no endpoint OpenRouter lists as zero data retention serves recraft/recraft-v4-pro-vector"
@@ -29249,6 +29325,7 @@ export const openrouterModels: ModelInfo[] = [{
       tokens: 8.38323353293413
     }
   },
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "no endpoint OpenRouter lists as zero data retention serves recraft/recraft-v4-styles"
@@ -29275,6 +29352,7 @@ export const openrouterModels: ModelInfo[] = [{
       tokens: 23.9520958083832
     }
   },
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "no endpoint OpenRouter lists as zero data retention serves recraft/recraft-v4-styles-pro"
@@ -29301,6 +29379,7 @@ export const openrouterModels: ModelInfo[] = [{
       tokens: 28.742514970059897
     }
   },
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "no endpoint OpenRouter lists as zero data retention serves recraft/recraft-v4-styles-pro-vector"
@@ -29327,6 +29406,7 @@ export const openrouterModels: ModelInfo[] = [{
       tokens: 11.9760479041916
     }
   },
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "no endpoint OpenRouter lists as zero data retention serves recraft/recraft-v4-styles-vector"
@@ -29353,6 +29433,7 @@ export const openrouterModels: ModelInfo[] = [{
       tokens: 19.1616766467066
     }
   },
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "no endpoint OpenRouter lists as zero data retention serves recraft/recraft-v4-vector"
@@ -29379,6 +29460,7 @@ export const openrouterModels: ModelInfo[] = [{
       tokens: 8.38323353293413
     }
   },
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "no endpoint OpenRouter lists as zero data retention serves recraft/recraft-v4.1"
@@ -29409,6 +29491,7 @@ export const openrouterModels: ModelInfo[] = [{
       tokens: 1.67664670658683
     }
   },
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "no endpoint OpenRouter lists as zero data retention serves recraft/recraft-v4.1-flash"
@@ -29440,6 +29523,7 @@ export const openrouterModels: ModelInfo[] = [{
       tokens: 1.67664670658683
     }
   },
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "no endpoint OpenRouter lists as zero data retention serves recraft/recraft-v4.1-flash-v2"
@@ -29471,6 +29555,7 @@ export const openrouterModels: ModelInfo[] = [{
       tokens: 50.2994011976048
     }
   },
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "no endpoint OpenRouter lists as zero data retention serves recraft/recraft-v4.1-pro"
@@ -29501,6 +29586,7 @@ export const openrouterModels: ModelInfo[] = [{
       tokens: 71.8562874251497
     }
   },
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "no endpoint OpenRouter lists as zero data retention serves recraft/recraft-v4.1-pro-vector"
@@ -29531,6 +29617,7 @@ export const openrouterModels: ModelInfo[] = [{
       tokens: 8.38323353293413
     }
   },
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "no endpoint OpenRouter lists as zero data retention serves recraft/recraft-v4.1-utility"
@@ -29557,6 +29644,7 @@ export const openrouterModels: ModelInfo[] = [{
       tokens: 50.2994011976048
     }
   },
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "no endpoint OpenRouter lists as zero data retention serves recraft/recraft-v4.1-utility-pro"
@@ -29587,6 +29675,7 @@ export const openrouterModels: ModelInfo[] = [{
       tokens: 19.1616766467066
     }
   },
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "no endpoint OpenRouter lists as zero data retention serves recraft/recraft-v4.1-vector"
@@ -29617,6 +29706,7 @@ export const openrouterModels: ModelInfo[] = [{
       tokens: 2.39520958083832
     }
   },
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "no endpoint OpenRouter lists as zero data retention serves recraft/remove-background"
@@ -30725,6 +30815,7 @@ export const openrouterModels: ModelInfo[] = [{
       tokens: 4.79041916167665
     }
   },
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "no endpoint OpenRouter lists as zero data retention serves sourceful/riverflow-v2-fast"
@@ -30756,6 +30847,7 @@ export const openrouterModels: ModelInfo[] = [{
       tokens: 35.9281437125749
     }
   },
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "no endpoint OpenRouter lists as zero data retention serves sourceful/riverflow-v2-pro"
@@ -30789,6 +30881,7 @@ export const openrouterModels: ModelInfo[] = [{
     }
   },
   reasoningEfforts: ["low","medium","high"],
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "no endpoint OpenRouter lists as zero data retention serves sourceful/riverflow-v2.5-fast"
@@ -30821,6 +30914,7 @@ export const openrouterModels: ModelInfo[] = [{
     }
   },
   reasoningEfforts: ["low","medium","high","xhigh"],
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "no endpoint OpenRouter lists as zero data retention serves sourceful/riverflow-v2.5-pro"
@@ -30849,6 +30943,7 @@ export const openrouterModels: ModelInfo[] = [{
     }
   },
   reasoningEfforts: ["low","medium","high","xhigh"],
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "no endpoint OpenRouter lists as zero data retention serves sourceful/riverflow-v2.6-pro"
@@ -30881,6 +30976,7 @@ export const openrouterModels: ModelInfo[] = [{
     }
   },
   reasoningEfforts: ["low","medium","high","xhigh"],
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "no endpoint OpenRouter lists as zero data retention serves sourceful/riverflow-v2.7-pro"
@@ -31287,6 +31383,7 @@ export const openrouterModels: ModelInfo[] = [{
       tokens: 1.5999999999999999
     }
   },
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "no endpoint OpenRouter lists as zero data retention serves tencent/hy-image-v3.5-preview"
@@ -31414,6 +31511,7 @@ export const openrouterModels: ModelInfo[] = [{
       tokens: 1.5999999999999999
     }
   },
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "no endpoint OpenRouter lists as zero data retention serves tencent/hy-world-2.1-panorama"
@@ -32959,6 +33057,7 @@ export const openrouterModels: ModelInfo[] = [{
       tokens: 9.580838323353289
     }
   },
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "no endpoint OpenRouter lists as zero data retention serves x-ai/grok-imagine-image-2.0"
@@ -32993,6 +33092,7 @@ export const openrouterModels: ModelInfo[] = [{
   },
   batchOnly: true,
   batchOf: 'x-ai/grok-imagine-image-2.0',
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "no endpoint OpenRouter lists as zero data retention serves x-ai/grok-imagine-image-2.0:batch"

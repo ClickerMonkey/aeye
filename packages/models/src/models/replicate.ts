@@ -78,6 +78,9 @@ export const replicateModels: ModelInfo[] = [{
   tokenizer: 'Mistral',
   capabilities: new Set(['embedding']),
   pricing: {},
+  embedding: {
+    dimensions: 4096
+  },
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -121,6 +124,7 @@ export const replicateModels: ModelInfo[] = [{
     },
     perRequest: 0.003
   },
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -194,6 +198,7 @@ export const replicateModels: ModelInfo[] = [{
       ]
     }
   },
+  imageMask: 'real',
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -327,6 +332,7 @@ export const replicateModels: ModelInfo[] = [{
       ]
     }
   },
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -354,6 +360,7 @@ export const replicateModels: ModelInfo[] = [{
   capabilities: new Set(['image']),
   supportedParameters: new Set(['seed', 'imageMultiple', 'imageFormat']),
   pricing: {},
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -394,6 +401,7 @@ export const replicateModels: ModelInfo[] = [{
       ]
     }
   },
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -446,6 +454,9 @@ export const replicateModels: ModelInfo[] = [{
   tokenizer: 'Other',
   capabilities: new Set(['embedding', 'imageEmbedding', 'crossModalEmbedding']),
   pricing: {},
+  embedding: {
+    dimensions: 768
+  },
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -472,6 +483,9 @@ export const replicateModels: ModelInfo[] = [{
   tokenizer: 'Llama2',
   capabilities: new Set(['embedding']),
   pricing: {},
+  embedding: {
+    dimensions: 5120
+  },
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -626,6 +640,7 @@ export const replicateModels: ModelInfo[] = [{
   capabilities: new Set(['vision', 'image']),
   supportedParameters: new Set(['imageStyle']),
   pricing: {},
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -704,6 +719,9 @@ export const replicateModels: ModelInfo[] = [{
   tokenizer: 'Other',
   capabilities: new Set(['embedding']),
   pricing: {},
+  embedding: {
+    dimensions: 1024
+  },
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -733,6 +751,7 @@ export const replicateModels: ModelInfo[] = [{
   pricing: {
     perRequest: 0.04
   },
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -775,6 +794,7 @@ export const replicateModels: ModelInfo[] = [{
     },
     perRequest: 0.06
   },
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -801,6 +821,7 @@ export const replicateModels: ModelInfo[] = [{
   capabilities: new Set(['image', 'vision']),
   supportedParameters: new Set(['seed', 'imageFormat']),
   pricing: {},
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -843,6 +864,7 @@ export const replicateModels: ModelInfo[] = [{
       ]
     }
   },
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -869,6 +891,7 @@ export const replicateModels: ModelInfo[] = [{
   capabilities: new Set(['image', 'vision']),
   supportedParameters: new Set(['seed', 'imageMultiple', 'imageFormat']),
   pricing: {},
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -910,6 +933,7 @@ export const replicateModels: ModelInfo[] = [{
       ]
     }
   },
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -952,6 +976,7 @@ export const replicateModels: ModelInfo[] = [{
     },
     perRequest: 0.055
   },
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -994,6 +1019,7 @@ export const replicateModels: ModelInfo[] = [{
     },
     perRequest: 0.01
   },
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -1036,6 +1062,7 @@ export const replicateModels: ModelInfo[] = [{
     },
     perRequest: 0.055
   },
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -1078,6 +1105,7 @@ export const replicateModels: ModelInfo[] = [{
     },
     perRequest: 0.01
   },
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -1109,6 +1137,7 @@ export const replicateModels: ModelInfo[] = [{
       output: []
     }
   },
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -1151,6 +1180,7 @@ export const replicateModels: ModelInfo[] = [{
       ]
     }
   },
+  imageMask: 'real',
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -1192,6 +1222,7 @@ export const replicateModels: ModelInfo[] = [{
       ]
     }
   },
+  imageMask: 'real',
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -1234,6 +1265,7 @@ export const replicateModels: ModelInfo[] = [{
     },
     perRequest: 0.02
   },
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -1277,6 +1309,7 @@ export const replicateModels: ModelInfo[] = [{
     },
     perRequest: 0.05
   },
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -1319,6 +1352,7 @@ export const replicateModels: ModelInfo[] = [{
     },
     perRequest: 0.055
   },
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -1361,6 +1395,7 @@ export const replicateModels: ModelInfo[] = [{
     },
     perRequest: 0.055
   },
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -1402,6 +1437,7 @@ export const replicateModels: ModelInfo[] = [{
       ]
     }
   },
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -1472,6 +1508,7 @@ export const replicateModels: ModelInfo[] = [{
     },
     perRequest: 0.01
   },
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -1498,6 +1535,7 @@ export const replicateModels: ModelInfo[] = [{
   capabilities: new Set(['vision', 'image']),
   supportedParameters: new Set(['seed', 'imageMultiple', 'imageFormat']),
   pricing: {},
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -1540,6 +1578,7 @@ export const replicateModels: ModelInfo[] = [{
     },
     perRequest: 0.003
   },
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -1581,6 +1620,7 @@ export const replicateModels: ModelInfo[] = [{
     },
     perRequest: 0.004
   },
+  imageMask: 'real',
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -1607,6 +1647,7 @@ export const replicateModels: ModelInfo[] = [{
   capabilities: new Set(['vision', 'image']),
   supportedParameters: new Set(['seed']),
   pricing: {},
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -1648,6 +1689,7 @@ export const replicateModels: ModelInfo[] = [{
       ]
     }
   },
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -1675,6 +1717,7 @@ export const replicateModels: ModelInfo[] = [{
   capabilities: new Set(['image']),
   supportedParameters: new Set(['seed']),
   pricing: {},
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -1716,6 +1759,7 @@ export const replicateModels: ModelInfo[] = [{
       ]
     }
   },
+  imageMask: 'real',
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -1742,6 +1786,7 @@ export const replicateModels: ModelInfo[] = [{
   capabilities: new Set(['image']),
   supportedParameters: new Set(['seed']),
   pricing: {},
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -1767,6 +1812,7 @@ export const replicateModels: ModelInfo[] = [{
   tokenizer: 'Other',
   capabilities: new Set(['image']),
   pricing: {},
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -1795,6 +1841,7 @@ export const replicateModels: ModelInfo[] = [{
   pricing: {
     perRequest: 0.05
   },
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -1865,6 +1912,7 @@ export const replicateModels: ModelInfo[] = [{
     },
     perRequest: 0.06
   },
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -1892,6 +1940,7 @@ export const replicateModels: ModelInfo[] = [{
   capabilities: new Set(['vision', 'image']),
   supportedParameters: new Set(['seed', 'imageMultiple', 'imageFormat']),
   pricing: {},
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -1934,6 +1983,7 @@ export const replicateModels: ModelInfo[] = [{
       ]
     }
   },
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -1961,6 +2011,7 @@ export const replicateModels: ModelInfo[] = [{
   capabilities: new Set(['vision', 'image']),
   supportedParameters: new Set(['seed']),
   pricing: {},
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -2007,6 +2058,7 @@ export const replicateModels: ModelInfo[] = [{
       ]
     }
   },
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -2053,6 +2105,7 @@ export const replicateModels: ModelInfo[] = [{
       ]
     }
   },
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -2110,6 +2163,9 @@ export const replicateModels: ModelInfo[] = [{
   tokenizer: 'Other',
   capabilities: new Set(['embedding']),
   pricing: {},
+  embedding: {
+    dimensions: 1024
+  },
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -2167,6 +2223,7 @@ export const replicateModels: ModelInfo[] = [{
   pricing: {
     perRequest: 0.0001
   },
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -2199,6 +2256,7 @@ export const replicateModels: ModelInfo[] = [{
     },
     perRequest: 0.0025
   },
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -2292,6 +2350,7 @@ export const replicateModels: ModelInfo[] = [{
     },
     perRequest: 0.0028
   },
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -2333,6 +2392,7 @@ export const replicateModels: ModelInfo[] = [{
       ]
     }
   },
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -2402,6 +2462,7 @@ export const replicateModels: ModelInfo[] = [{
       ]
     }
   },
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -2469,6 +2530,7 @@ export const replicateModels: ModelInfo[] = [{
       ]
     }
   },
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -2495,6 +2557,7 @@ export const replicateModels: ModelInfo[] = [{
   tokenizer: 'Other',
   capabilities: new Set(['vision', 'image']),
   pricing: {},
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -2556,6 +2619,7 @@ export const replicateModels: ModelInfo[] = [{
       output: []
     }
   },
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -2598,6 +2662,7 @@ export const replicateModels: ModelInfo[] = [{
       ]
     }
   },
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -2641,6 +2706,7 @@ export const replicateModels: ModelInfo[] = [{
     },
     perRequest: 0.05
   },
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -2703,6 +2769,7 @@ export const replicateModels: ModelInfo[] = [{
     },
     perRequest: 0.00035
   },
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -2743,6 +2810,7 @@ export const replicateModels: ModelInfo[] = [{
       ]
     }
   },
+  imageMask: 'real',
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -2771,6 +2839,7 @@ export const replicateModels: ModelInfo[] = [{
       output: []
     }
   },
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -2813,6 +2882,7 @@ export const replicateModels: ModelInfo[] = [{
       ]
     }
   },
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -2856,6 +2926,7 @@ export const replicateModels: ModelInfo[] = [{
     },
     perRequest: 0.004
   },
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -2886,6 +2957,7 @@ export const replicateModels: ModelInfo[] = [{
       output: []
     }
   },
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -2973,6 +3045,9 @@ export const replicateModels: ModelInfo[] = [{
       output: []
     }
   },
+  embedding: {
+    dimensions: 3584
+  },
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -3027,6 +3102,9 @@ export const replicateModels: ModelInfo[] = [{
   capabilities: new Set(['embedding', 'imageEmbedding', 'crossModalEmbedding', 'vision', 'hearing']),
   pricing: {
     perRequest: 0.0003
+  },
+  embedding: {
+    dimensions: 1024
   },
   privacy: {
     zdr: false,
@@ -3135,6 +3213,7 @@ export const replicateModels: ModelInfo[] = [{
     },
     perRequest: 0.003
   },
+  imageMask: 'real',
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -3256,6 +3335,7 @@ export const replicateModels: ModelInfo[] = [{
     },
     perRequest: 0.0035
   },
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -3282,6 +3362,7 @@ export const replicateModels: ModelInfo[] = [{
   capabilities: new Set(['vision', 'image']),
   supportedParameters: new Set(['seed']),
   pricing: {},
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -3324,6 +3405,7 @@ export const replicateModels: ModelInfo[] = [{
     },
     perRequest: 0.0345
   },
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -3365,6 +3447,7 @@ export const replicateModels: ModelInfo[] = [{
       ]
     }
   },
+  imageMask: 'real',
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -3407,6 +3490,7 @@ export const replicateModels: ModelInfo[] = [{
       ]
     }
   },
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -3448,6 +3532,7 @@ export const replicateModels: ModelInfo[] = [{
       ]
     }
   },
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -3515,6 +3600,7 @@ export const replicateModels: ModelInfo[] = [{
       ]
     }
   },
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -3558,6 +3644,7 @@ export const replicateModels: ModelInfo[] = [{
     },
     perRequest: 0.01
   },
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -3600,6 +3687,7 @@ export const replicateModels: ModelInfo[] = [{
     },
     perRequest: 0.02
   },
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -3626,6 +3714,7 @@ export const replicateModels: ModelInfo[] = [{
   capabilities: new Set(['image', 'vision']),
   supportedParameters: new Set(['seed', 'imageFormat']),
   pricing: {},
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -3668,6 +3757,7 @@ export const replicateModels: ModelInfo[] = [{
     },
     perRequest: 0.05
   },
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -3710,6 +3800,7 @@ export const replicateModels: ModelInfo[] = [{
     },
     perRequest: 0.01
   },
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -3751,6 +3842,7 @@ export const replicateModels: ModelInfo[] = [{
       ]
     }
   },
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -3777,6 +3869,7 @@ export const replicateModels: ModelInfo[] = [{
   capabilities: new Set(['vision', 'image', 'streaming']),
   supportedParameters: new Set(['seed', 'imageMultiple']),
   pricing: {},
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -3819,6 +3912,7 @@ export const replicateModels: ModelInfo[] = [{
     },
     perRequest: 0.002
   },
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -3886,6 +3980,7 @@ export const replicateModels: ModelInfo[] = [{
       ]
     }
   },
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -3927,6 +4022,7 @@ export const replicateModels: ModelInfo[] = [{
     },
     perRequest: 0.005
   },
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -3970,6 +4066,7 @@ export const replicateModels: ModelInfo[] = [{
     },
     perRequest: 0.005
   },
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -4013,6 +4110,7 @@ export const replicateModels: ModelInfo[] = [{
     },
     perRequest: 0.00035
   },
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -4086,6 +4184,7 @@ export const replicateModels: ModelInfo[] = [{
     },
     perRequest: 0.01
   },
+  imageMask: 'real',
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -4127,6 +4226,7 @@ export const replicateModels: ModelInfo[] = [{
       ]
     }
   },
+  imageMask: 'real',
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -4169,6 +4269,7 @@ export const replicateModels: ModelInfo[] = [{
       ]
     }
   },
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -4236,6 +4337,7 @@ export const replicateModels: ModelInfo[] = [{
     },
     perRequest: 0.02
   },
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -4318,6 +4420,7 @@ export const replicateModels: ModelInfo[] = [{
   capabilities: new Set(['image']),
   supportedParameters: new Set(['imageFormat']),
   pricing: {},
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -4344,6 +4447,7 @@ export const replicateModels: ModelInfo[] = [{
   capabilities: new Set(['image']),
   supportedParameters: new Set(['imageFormat']),
   pricing: {},
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -4370,6 +4474,7 @@ export const replicateModels: ModelInfo[] = [{
   capabilities: new Set(['image']),
   supportedParameters: new Set(['imageFormat']),
   pricing: {},
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -4412,6 +4517,7 @@ export const replicateModels: ModelInfo[] = [{
     },
     perRequest: 0.004
   },
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -4438,6 +4544,7 @@ export const replicateModels: ModelInfo[] = [{
   capabilities: new Set(['image']),
   supportedParameters: new Set(['imageFormat']),
   pricing: {},
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -4505,6 +4612,7 @@ export const replicateModels: ModelInfo[] = [{
     },
     perRequest: 0.01
   },
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -4530,6 +4638,7 @@ export const replicateModels: ModelInfo[] = [{
   tokenizer: 'Other',
   capabilities: new Set(['vision', 'image']),
   pricing: {},
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -4571,6 +4680,7 @@ export const replicateModels: ModelInfo[] = [{
     },
     perRequest: 0.018
   },
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -4612,6 +4722,7 @@ export const replicateModels: ModelInfo[] = [{
       ]
     }
   },
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -4638,6 +4749,9 @@ export const replicateModels: ModelInfo[] = [{
   tokenizer: 'Other',
   capabilities: new Set(['embedding']),
   pricing: {},
+  embedding: {
+    dimensions: 768
+  },
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -4670,6 +4784,7 @@ export const replicateModels: ModelInfo[] = [{
       output: []
     }
   },
+  imageMask: 'real',
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -4696,6 +4811,7 @@ export const replicateModels: ModelInfo[] = [{
   capabilities: new Set(['image']),
   supportedParameters: new Set(['seed', 'imageStyle', 'imageBackground']),
   pricing: {},
+  imageMask: 'real',
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -4738,6 +4854,7 @@ export const replicateModels: ModelInfo[] = [{
     },
     perRequest: 0.04
   },
+  imageMask: 'real',
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -4779,6 +4896,7 @@ export const replicateModels: ModelInfo[] = [{
       ]
     }
   },
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -4805,6 +4923,7 @@ export const replicateModels: ModelInfo[] = [{
   capabilities: new Set(['image']),
   supportedParameters: new Set(['seed', 'imageStyle']),
   pricing: {},
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -4831,6 +4950,7 @@ export const replicateModels: ModelInfo[] = [{
   capabilities: new Set(['image', 'vision']),
   supportedParameters: new Set(['seed']),
   pricing: {},
+  imageMask: 'real',
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -4857,6 +4977,7 @@ export const replicateModels: ModelInfo[] = [{
   capabilities: new Set(['image']),
   supportedParameters: new Set(['seed', 'imageStyle']),
   pricing: {},
+  imageMask: 'real',
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -4899,6 +5020,7 @@ export const replicateModels: ModelInfo[] = [{
     },
     perRequest: 0.04
   },
+  imageMask: 'real',
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -5001,6 +5123,7 @@ export const replicateModels: ModelInfo[] = [{
     },
     perRequest: 0.01
   },
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -5041,6 +5164,7 @@ export const replicateModels: ModelInfo[] = [{
       ]
     }
   },
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -5067,6 +5191,7 @@ export const replicateModels: ModelInfo[] = [{
   tokenizer: 'Other',
   capabilities: new Set(['vision', 'image']),
   pricing: {},
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -5154,6 +5279,7 @@ export const replicateModels: ModelInfo[] = [{
       output: []
     }
   },
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -5180,6 +5306,9 @@ export const replicateModels: ModelInfo[] = [{
   capabilities: new Set(['embedding', 'imageEmbedding', 'crossModalEmbedding', 'vision']),
   pricing: {
     perRequest: 0.002
+  },
+  embedding: {
+    dimensions: 768
   },
   privacy: {
     zdr: false,
@@ -5232,6 +5361,7 @@ export const replicateModels: ModelInfo[] = [{
   capabilities: new Set(['image']),
   supportedParameters: new Set(['imageStyle', 'imageMultiple']),
   pricing: {},
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -5325,6 +5455,7 @@ export const replicateModels: ModelInfo[] = [{
       ]
     }
   },
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -5366,6 +5497,7 @@ export const replicateModels: ModelInfo[] = [{
       ]
     }
   },
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -5459,6 +5591,7 @@ export const replicateModels: ModelInfo[] = [{
       ]
     }
   },
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -5501,6 +5634,7 @@ export const replicateModels: ModelInfo[] = [{
       ]
     }
   },
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -5529,6 +5663,7 @@ export const replicateModels: ModelInfo[] = [{
   pricing: {
     perRequest: 0.0002
   },
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -5631,6 +5766,7 @@ export const replicateModels: ModelInfo[] = [{
       ]
     }
   },
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -5673,6 +5809,7 @@ export const replicateModels: ModelInfo[] = [{
       ]
     }
   },
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -5715,6 +5852,7 @@ export const replicateModels: ModelInfo[] = [{
       ]
     }
   },
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -5809,6 +5947,7 @@ export const replicateModels: ModelInfo[] = [{
       ]
     }
   },
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -5867,6 +6006,9 @@ export const replicateModels: ModelInfo[] = [{
   tokenizer: 'Other',
   capabilities: new Set(['embedding']),
   pricing: {},
+  embedding: {
+    dimensions: 768
+  },
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -5966,6 +6108,7 @@ export const replicateModels: ModelInfo[] = [{
     },
     perRequest: 0.05
   },
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -5993,6 +6136,7 @@ export const replicateModels: ModelInfo[] = [{
   capabilities: new Set(['image']),
   supportedParameters: new Set(['seed', 'imageMultiple']),
   pricing: {},
+  imageMask: 'real',
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -6068,6 +6212,7 @@ export const replicateModels: ModelInfo[] = [{
       ]
     }
   },
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -6222,6 +6367,7 @@ export const replicateModels: ModelInfo[] = [{
       ]
     }
   },
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -6306,6 +6452,9 @@ export const replicateModels: ModelInfo[] = [{
   tokenizer: 'Other',
   capabilities: new Set(['embedding']),
   pricing: {},
+  embedding: {
+    dimensions: 1024
+  },
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -6348,6 +6497,7 @@ export const replicateModels: ModelInfo[] = [{
       ]
     }
   },
+  imageMask: 'real',
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -6390,6 +6540,7 @@ export const replicateModels: ModelInfo[] = [{
     },
     perRequest: 0.003
   },
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -6459,6 +6610,7 @@ export const replicateModels: ModelInfo[] = [{
     },
     perRequest: 0.04
   },
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -6485,6 +6637,7 @@ export const replicateModels: ModelInfo[] = [{
   capabilities: new Set(['image', 'vision', 'streaming']),
   supportedParameters: new Set(['seed']),
   pricing: {},
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -6537,6 +6690,9 @@ export const replicateModels: ModelInfo[] = [{
   tokenizer: 'Other',
   capabilities: new Set(['embedding']),
   pricing: {},
+  embedding: {
+    dimensions: 768
+  },
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -6578,6 +6734,7 @@ export const replicateModels: ModelInfo[] = [{
       ]
     }
   },
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -6705,6 +6862,7 @@ export const replicateModels: ModelInfo[] = [{
       ]
     }
   },
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -6732,6 +6890,7 @@ export const replicateModels: ModelInfo[] = [{
   capabilities: new Set(['image', 'vision']),
   supportedParameters: new Set(['imageMultiple']),
   pricing: {},
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -6910,6 +7069,7 @@ export const replicateModels: ModelInfo[] = [{
     },
     perRequest: 0.004
   },
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -6951,6 +7111,7 @@ export const replicateModels: ModelInfo[] = [{
       ]
     }
   },
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -6977,6 +7138,9 @@ export const replicateModels: ModelInfo[] = [{
   tokenizer: 'Other',
   capabilities: new Set(['embedding']),
   pricing: {},
+  embedding: {
+    dimensions: 1024
+  },
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -6992,7 +7156,10 @@ export const replicateModels: ModelInfo[] = [{
     visibility: "public",
     source: "replicate",
     latestVersionId: "9cf9f015a9cb9c61d1a2610659cdac4a4ca222f2d3707a68517b18c198a9add1",
-    cogVersion: "0.8.6"
+    cogVersion: "0.8.6",
+    fromOpenRouter: [
+      "embedding.dimensions"
+    ]
   }
 }, {
   id: 'nateraw/jina-embeddings-v2-base-en',
@@ -7003,6 +7170,9 @@ export const replicateModels: ModelInfo[] = [{
   tokenizer: 'Other',
   capabilities: new Set(['embedding']),
   pricing: {},
+  embedding: {
+    dimensions: 768
+  },
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -7055,6 +7225,7 @@ export const replicateModels: ModelInfo[] = [{
   tokenizer: 'Other',
   capabilities: new Set(['vision', 'image']),
   pricing: {},
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -7097,6 +7268,7 @@ export const replicateModels: ModelInfo[] = [{
     },
     perRequest: 0.002
   },
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -7196,6 +7368,7 @@ export const replicateModels: ModelInfo[] = [{
     },
     perRequest: 0.003
   },
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -7223,6 +7396,7 @@ export const replicateModels: ModelInfo[] = [{
   capabilities: new Set(['image']),
   supportedParameters: new Set(['seed', 'imageFormat']),
   pricing: {},
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -7438,6 +7612,7 @@ export const replicateModels: ModelInfo[] = [{
   capabilities: new Set(['image', 'vision']),
   supportedParameters: new Set(['imageMultiple', 'imageFormat', 'imageBackground']),
   pricing: {},
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -7510,6 +7685,7 @@ export const replicateModels: ModelInfo[] = [{
     },
     perRequest: 0.006
   },
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -7618,6 +7794,7 @@ export const replicateModels: ModelInfo[] = [{
       ]
     }
   },
+  imageMask: 'real',
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -7660,6 +7837,7 @@ export const replicateModels: ModelInfo[] = [{
       ]
     }
   },
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -7690,6 +7868,7 @@ export const replicateModels: ModelInfo[] = [{
     },
     perRequest: 0.003
   },
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -7761,6 +7940,7 @@ export const replicateModels: ModelInfo[] = [{
       ]
     }
   },
+  imageMask: 'real',
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -7792,6 +7972,7 @@ export const replicateModels: ModelInfo[] = [{
       output: []
     }
   },
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -7819,6 +8000,7 @@ export const replicateModels: ModelInfo[] = [{
   capabilities: new Set(['vision', 'image']),
   supportedParameters: new Set(['seed', 'imageFormat']),
   pricing: {},
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -7861,6 +8043,7 @@ export const replicateModels: ModelInfo[] = [{
       ]
     }
   },
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -7902,6 +8085,7 @@ export const replicateModels: ModelInfo[] = [{
       ]
     }
   },
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -7944,6 +8128,7 @@ export const replicateModels: ModelInfo[] = [{
       ]
     }
   },
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -7984,6 +8169,7 @@ export const replicateModels: ModelInfo[] = [{
       ]
     }
   },
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -8010,6 +8196,7 @@ export const replicateModels: ModelInfo[] = [{
   capabilities: new Set(['image']),
   supportedParameters: new Set(['seed', 'imageFormat']),
   pricing: {},
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -8051,6 +8238,7 @@ export const replicateModels: ModelInfo[] = [{
       ]
     }
   },
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -8093,6 +8281,7 @@ export const replicateModels: ModelInfo[] = [{
       ]
     }
   },
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -8134,6 +8323,7 @@ export const replicateModels: ModelInfo[] = [{
       ]
     }
   },
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -8175,6 +8365,7 @@ export const replicateModels: ModelInfo[] = [{
     },
     perRequest: 0.03
   },
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -8216,6 +8407,7 @@ export const replicateModels: ModelInfo[] = [{
     },
     perRequest: 0.006
   },
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -8241,6 +8433,7 @@ export const replicateModels: ModelInfo[] = [{
   capabilities: new Set(['image']),
   supportedParameters: new Set(['imageStyle']),
   pricing: {},
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -8266,6 +8459,7 @@ export const replicateModels: ModelInfo[] = [{
   capabilities: new Set(['image']),
   supportedParameters: new Set(['imageStyle']),
   pricing: {},
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -8291,6 +8485,9 @@ export const replicateModels: ModelInfo[] = [{
   tokenizer: 'Other',
   capabilities: new Set(['embedding']),
   pricing: {},
+  embedding: {
+    dimensions: 768
+  },
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -8477,6 +8674,7 @@ export const replicateModels: ModelInfo[] = [{
     },
     perRequest: 0.055
   },
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -8504,6 +8702,7 @@ export const replicateModels: ModelInfo[] = [{
   capabilities: new Set(['image', 'vision']),
   supportedParameters: new Set(['seed']),
   pricing: {},
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -8667,6 +8866,7 @@ export const replicateModels: ModelInfo[] = [{
       ]
     }
   },
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -8710,6 +8910,7 @@ export const replicateModels: ModelInfo[] = [{
     },
     perRequest: 0.0054
   },
+  imageMask: 'real',
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -8753,6 +8954,7 @@ export const replicateModels: ModelInfo[] = [{
     },
     perRequest: 0.003
   },
+  imageMask: 'real',
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -8821,6 +9023,7 @@ export const replicateModels: ModelInfo[] = [{
       ]
     }
   },
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -8848,6 +9051,7 @@ export const replicateModels: ModelInfo[] = [{
   capabilities: new Set(['image', 'vision']),
   supportedParameters: new Set(['seed', 'imageFormat']),
   pricing: {},
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -8890,6 +9094,7 @@ export const replicateModels: ModelInfo[] = [{
     },
     perRequest: 0.002
   },
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -8932,6 +9137,7 @@ export const replicateModels: ModelInfo[] = [{
     },
     perRequest: 0.004
   },
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -9006,6 +9212,7 @@ export const replicateModels: ModelInfo[] = [{
       ]
     }
   },
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -9047,6 +9254,7 @@ export const replicateModels: ModelInfo[] = [{
     },
     perRequest: 0.0005
   },
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -9088,6 +9296,7 @@ export const replicateModels: ModelInfo[] = [{
       ]
     }
   },
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -9130,6 +9339,7 @@ export const replicateModels: ModelInfo[] = [{
       ]
     }
   },
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -9171,6 +9381,7 @@ export const replicateModels: ModelInfo[] = [{
       ]
     }
   },
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -9241,6 +9452,7 @@ export const replicateModels: ModelInfo[] = [{
     },
     perRequest: 0.01
   },
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -9282,6 +9494,7 @@ export const replicateModels: ModelInfo[] = [{
       ]
     }
   },
+  imageMask: 'real',
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -9456,6 +9669,7 @@ export const replicateModels: ModelInfo[] = [{
   tier: 'legacy',
   capabilities: new Set(['vision', 'image']),
   pricing: {},
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -9486,6 +9700,7 @@ export const replicateModels: ModelInfo[] = [{
       output: []
     }
   },
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -9647,6 +9862,7 @@ export const replicateModels: ModelInfo[] = [{
   tier: 'efficient',
   capabilities: new Set(['vision', 'image']),
   pricing: {},
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -9689,6 +9905,7 @@ export const replicateModels: ModelInfo[] = [{
       ]
     }
   },
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -9743,6 +9960,7 @@ export const replicateModels: ModelInfo[] = [{
   tokenizer: 'Other',
   capabilities: new Set(['vision', 'image']),
   pricing: {},
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -9797,6 +10015,7 @@ export const replicateModels: ModelInfo[] = [{
   capabilities: new Set(['vision', 'image']),
   supportedParameters: new Set(['seed']),
   pricing: {},
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -9823,6 +10042,7 @@ export const replicateModels: ModelInfo[] = [{
   capabilities: new Set(['image']),
   supportedParameters: new Set(['seed', 'imageMultiple', 'imageFormat']),
   pricing: {},
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -9903,6 +10123,7 @@ export const replicateModels: ModelInfo[] = [{
   capabilities: new Set(['vision', 'image']),
   supportedParameters: new Set(['seed', 'imageFormat', 'imageMultiple']),
   pricing: {},
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -9930,6 +10151,9 @@ export const replicateModels: ModelInfo[] = [{
   capabilities: new Set(['embedding', 'imageEmbedding', 'crossModalEmbedding', 'vision']),
   supportedParameters: new Set(['embeddingDimensions']),
   pricing: {},
+  embedding: {
+    dimensions: 1024
+  },
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -10010,6 +10234,7 @@ export const replicateModels: ModelInfo[] = [{
   capabilities: new Set(['vision', 'image']),
   supportedParameters: new Set(['seed']),
   pricing: {},
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -10036,6 +10261,7 @@ export const replicateModels: ModelInfo[] = [{
   capabilities: new Set(['vision', 'image']),
   supportedParameters: new Set(['seed', 'imageFormat']),
   pricing: {},
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"
@@ -10088,6 +10314,7 @@ export const replicateModels: ModelInfo[] = [{
   capabilities: new Set(['vision', 'image']),
   supportedParameters: new Set(['seed']),
   pricing: {},
+  imageMask: 'dropped',
   privacy: {
     zdr: false,
     reason: "Replicate keeps a prediction's inputs, outputs and logs for an hour"

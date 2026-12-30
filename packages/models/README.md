@@ -104,8 +104,11 @@ Ollama's library and registry; see packages/ollama/README.md), then pushes the r
 
 The same goes for data lost without models going missing: a source where more than 15% of the models
 lose a capability, or all their prices, parameters, reasoning efforts or embedding sizes, is held back.
-A chat model whose provider gives no price, limits or parameters gets OpenRouter's for the same model
-(`scripts/fill.ts`; named in `metadata.fromOpenRouter`).
+A chat model whose provider gives no price, limits, parameters or tokenizer gets OpenRouter's for the same
+model, and an embedding model with no vector size gets OpenRouter's size for the same model (`scripts/fill.ts`;
+named in `metadata.fromOpenRouter`). A value that doesn't look right (a size out of range, OpenRouter entries that
+disagree) fills nothing, so one odd entry never stops the refresh. Image models get `imageMask` from what their
+provider does with an edit's mask (`scripts/masks.ts`).
 
 A refusal, a held-back or failed source, or a day with no feed opens (or comments on) an issue
 labelled `models-refresh`.

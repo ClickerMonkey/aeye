@@ -71,6 +71,7 @@ interface ModelInfo {
   schema?: ModelSchema;               // JSON Schema rules: base dialect, strictness, exact limits (see below)
   providerOptions?: ModelProviderOptions; // what only the provider reads, e.g. providerOptions.anthropic.thinking
   embedding?: ModelEmbedding;         // embedding models: native dimensions, dimensionRange, task prefixes
+  imageMask?: ModelImageMask;         // image models: how an edit's mask reaches it ('real' | 'described' | 'dropped')
   privacy?: ModelPrivacy;             // zero data retention: whether and how a call keeps nothing (see below)
   reasoningEfforts?: ReasoningEffort[]; // efforts the model accepts, lowest to highest
   retiresAt?: string;                 // ISO date the provider stops serving it
@@ -163,8 +164,19 @@ matching ids:
   OpenAI v3 1 to native, Gemini 128 to 3072 with 768/1536/3072 recommended), and the text the model
   reads before each input of a task (`prefixes`: E5, BGE v1.5 and Qwen3 Embedding on OpenRouter).
   Sizes come from the Gemini model pages, OpenRouter descriptions (`describedDimensions`) and the
-  overrides; prefixes from each model's card (overrides). Providers apply them for
+  overrides, and a model whose provider doesn't say gets OpenRouter's size for the same model
+  (`scripts/fill.ts`, matched by id across providers: Bedrock's `cohere.embed-english-v3` is OpenRouter's
+  `cohere/embed-english-v3.0`); prefixes from each model's card (overrides). Providers apply them for
   `EmbeddingRequest.task`.
+
+- **`imageMask`** on image models: how `ImageEditRequest.mask` reaches the model, from what each provider
+  package does with it (`scripts/masks.ts`): `real` (OpenAI; Replicate models whose transformer passes the mask,
+  the fill and inpainting ones), `described` (Gemini: in words, the mask as a picture after the one to edit),
+  `dropped` (OpenRouter, Bedrock, other Replicate models).
+
+- **`tokenizer`** says which family's characters-per-token ratio estimates use (`charsPerToken`, `estimateTokens`
+  and `TOKENIZER_CHARS_PER_TOKEN` in `@aeye/ai`). OpenAI's models are `GPT`, Bedrock's by vendor (overrides) or
+  OpenRouter's twin.
 
 General request parameters stay in `supportedParameters`; the AI layer and the providers leave out
 whatever a model doesn't list. Every chat model of `awsModels`, `openaiModels`, `anthropicModels` and

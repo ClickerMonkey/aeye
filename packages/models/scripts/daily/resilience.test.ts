@@ -1,7 +1,7 @@
 /**
  * One hiccup doesn't keep every model from going out: a source whose data is
  * broken is found and held back alone, data lost quietly is noticed, blanks
- * are filled from OpenRouter, and Google's pages are read in both the markups
+ * (tokenizers and embedding sizes too) are filled from OpenRouter, and Google's pages are read in both the markups
  * they have had (tables became HTML on 2026-12-14, and prices, thinking
  * levels, sizes and dates read as missing).
  */
@@ -9,7 +9,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import type { ModelInfo } from '@aeye/ai';
-import { fillFromOpenRouter, hasPrice } from '../fill.js';
+import { embeddingKey, fillFromOpenRouter, hasPrice } from '../fill.js';
 import { parseCard } from '../scrapers/aws.js';
 import { pageModel, parseDimensions, parsePage, parsePricing, shutdownDates } from '../scrapers/google.js';
 import { dropProblem, sourceChange } from './guard.js';
@@ -105,6 +105,49 @@ describe('filling blanks from OpenRouter', () => {
     assert.deepEqual(fillFromOpenRouter('google', [blank], [{ ...twin, id: 'google/gemini-9-flash:free' }]), [blank]);
     const gemma = model('gemma-4-31b-it', { name: 'Gemma 4 31B' });
     assert.ok(!hasPrice(fillFromOpenRouter('google', [gemma], [{ ...twin, id: 'google/gemma-4-31b-it', name: 'Google: Gemma 4 31B' }])[0].pricing));
+  });
+});
+
+describe('filling tokenizers and embedding sizes from OpenRouter', () => {
+  const embedder = (id: string, extra: Partial<ModelInfo> = {}) => model(id, { capabilities: new Set(['embedding']), ...extra });
+
+  it('fills a chat model\'s tokenizer from its twin, never a vague one', () => {
+    const twin = model('google/gemini-9-flash', { name: 'Google: Gemini 9 Flash', tokenizer: 'Gemini' });
+    const blank = model('gemini-9-flash', { name: 'Gemini 9 Flash' });
+    const [out] = fillFromOpenRouter('google', [blank], [twin]);
+    assert.equal(out.tokenizer, 'Gemini');
+    assert.deepEqual(out.metadata?.fromOpenRouter, ['tokenizer']);
+    assert.deepEqual(fillFromOpenRouter('google', [blank], [{ ...twin, tokenizer: 'Other' }]), [blank]);
+    assert.equal(fillFromOpenRouter('google', [{ ...blank, tokenizer: 'Gemma' }], [twin])[0].tokenizer, 'Gemma');
+  });
+
+  it('fills an embedding model\'s size from OpenRouter\'s entry for the same model, whoever serves it', () => {
+    const sized = [embedder('cohere/embed-english-v3.0', { embedding: { dimensions: 1024 } }), embedder('baai/bge-large-en-v1.5', { embedding: { dimensions: 1024 } })];
+    const [bedrock] = fillFromOpenRouter('aws', [embedder('cohere.embed-english-v3', { name: 'Embed English' })], [], sized);
+    assert.equal(bedrock.embedding?.dimensions, 1024);
+    assert.deepEqual(bedrock.metadata?.fromOpenRouter, ['embedding.dimensions']);
+    const [replicate] = fillFromOpenRouter('replicate', [embedder('nateraw/bge-large-en-v1.5', { embedding: { prefixes: { query: 'q: ' } } })], [], sized);
+    assert.deepEqual(replicate.embedding, { prefixes: { query: 'q: ' }, dimensions: 1024 });
+  });
+
+  it('keeps a size the provider gives, and fills none from odd or disagreeing entries', () => {
+    const own = embedder('cohere.embed-english-v3', { embedding: { dimensions: 384 } });
+    assert.deepEqual(fillFromOpenRouter('aws', [own], [], [embedder('cohere/embed-english-v3.0', { embedding: { dimensions: 1024 } })]), [own]);
+    const blank = embedder('cohere.embed-english-v3');
+    for (const dimensions of [Number.NaN, 0, 3.5, 1e9, '1024' as unknown as number]) {
+      assert.deepEqual(fillFromOpenRouter('aws', [blank], [], [embedder('cohere/embed-english-v3.0', { embedding: { dimensions } })]), [blank]);
+    }
+    const disagree = [embedder('cohere/embed-english-v3.0', { embedding: { dimensions: 1024 } }), embedder('cohere/embed-english-v3.0:batch', { embedding: { dimensions: 512 } })];
+    assert.deepEqual(fillFromOpenRouter('aws', [blank], [], disagree), [blank]);
+    assert.deepEqual(fillFromOpenRouter('aws', [blank], [], [{ ...blank, id: 'x/y', capabilities: undefined } as unknown as ModelInfo]), [blank]);
+  });
+
+  it('reduces embedding ids to the model they name', () => {
+    assert.equal(embeddingKey('amazon.titan-embed-text-v2:0'), 'titan-embed-text-v2');
+    assert.equal(embeddingKey('amazon/titan-embed-text-v2'), 'titan-embed-text-v2');
+    assert.equal(embeddingKey('cohere/embed-english-v3.0'), 'embed-english-v3');
+    assert.equal(embeddingKey('nateraw/bge-large-en-v1.5'), 'bge-large-en-v1.5');
+    assert.equal(embeddingKey('text-embedding-3-small'), 'text-embedding-3-small');
   });
 });
 

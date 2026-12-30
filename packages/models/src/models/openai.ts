@@ -16,6 +16,7 @@ export const openaiModels: ModelInfo[] = [{
   contextWindow: 400000,
   maxOutputTokens: 128000,
   tier: 'flagship',
+  tokenizer: 'GPT',
   capabilities: new Set(['chat', 'streaming', 'tools', 'structured', 'json', 'vision', 'toolsStrict', 'zdr', 'reasoning', 'files']),
   supportedParameters: new Set(['maxTokens', 'serviceTier', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'seed', 'reason', 'verbosity']),
   pricing: {
@@ -72,6 +73,7 @@ export const openaiModels: ModelInfo[] = [{
   name: 'chatgpt-image-latest',
   contextWindow: 0,
   tier: 'flagship',
+  tokenizer: 'GPT',
   capabilities: new Set(['image']),
   supportedParameters: new Set(['imageBackground', 'imageMultiple', 'imageFormat', 'imageStream']),
   pricing: {
@@ -97,6 +99,7 @@ export const openaiModels: ModelInfo[] = [{
       partialImages: true
     }
   },
+  imageMask: 'real',
   privacy: {
     zdr: false,
     zdrBy: "account",
@@ -113,6 +116,7 @@ export const openaiModels: ModelInfo[] = [{
   contextWindow: 1047576,
   maxOutputTokens: 32768,
   tier: 'flagship',
+  tokenizer: 'GPT',
   capabilities: new Set(['chat', 'streaming', 'tools', 'structured', 'json', 'vision', 'files', 'toolsStrict', 'zdr']),
   supportedParameters: new Set(['maxTokens', 'serviceTier', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'temperature', 'topP', 'frequencyPenalty', 'presencePenalty', 'stop', 'seed', 'logitBias', 'logProbabilities']),
   pricing: {
@@ -158,6 +162,7 @@ export const openaiModels: ModelInfo[] = [{
   contextWindow: 1047576,
   maxOutputTokens: 32768,
   tier: 'flagship',
+  tokenizer: 'GPT',
   capabilities: new Set(['chat', 'streaming', 'tools', 'structured', 'json', 'vision', 'files', 'toolsStrict', 'zdr']),
   supportedParameters: new Set(['maxTokens', 'serviceTier', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'temperature', 'topP', 'frequencyPenalty', 'presencePenalty', 'stop', 'seed', 'logitBias', 'logProbabilities']),
   pricing: {
@@ -190,6 +195,7 @@ export const openaiModels: ModelInfo[] = [{
   contextWindow: 1047576,
   maxOutputTokens: 32768,
   tier: 'efficient',
+  tokenizer: 'GPT',
   capabilities: new Set(['chat', 'streaming', 'tools', 'structured', 'json', 'vision', 'files', 'toolsStrict', 'zdr']),
   supportedParameters: new Set(['maxTokens', 'serviceTier', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'temperature', 'topP', 'frequencyPenalty', 'presencePenalty', 'stop', 'seed', 'logitBias', 'logProbabilities']),
   pricing: {
@@ -235,6 +241,7 @@ export const openaiModels: ModelInfo[] = [{
   contextWindow: 1047576,
   maxOutputTokens: 32768,
   tier: 'efficient',
+  tokenizer: 'GPT',
   capabilities: new Set(['chat', 'streaming', 'tools', 'structured', 'json', 'vision', 'files', 'toolsStrict', 'zdr']),
   supportedParameters: new Set(['maxTokens', 'serviceTier', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'temperature', 'topP', 'frequencyPenalty', 'presencePenalty', 'stop', 'seed', 'logitBias', 'logProbabilities']),
   pricing: {
@@ -267,6 +274,7 @@ export const openaiModels: ModelInfo[] = [{
   contextWindow: 128000,
   maxOutputTokens: 16384,
   tier: 'flagship',
+  tokenizer: 'GPT',
   capabilities: new Set(['chat', 'streaming', 'tools', 'structured', 'json', 'vision', 'files', 'toolsStrict', 'zdr']),
   supportedParameters: new Set(['maxTokens', 'serviceTier', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'temperature', 'topP', 'frequencyPenalty', 'presencePenalty', 'stop', 'seed', 'logitBias', 'logProbabilities']),
   pricing: {
@@ -312,6 +320,7 @@ export const openaiModels: ModelInfo[] = [{
   contextWindow: 128000,
   maxOutputTokens: 16384,
   tier: 'flagship',
+  tokenizer: 'GPT',
   capabilities: new Set(['chat', 'streaming', 'tools', 'structured', 'json', 'vision', 'files', 'toolsStrict', 'zdr']),
   supportedParameters: new Set(['maxTokens', 'serviceTier', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'temperature', 'topP', 'frequencyPenalty', 'presencePenalty', 'stop', 'seed', 'logitBias', 'logProbabilities']),
   pricing: {
@@ -344,6 +353,7 @@ export const openaiModels: ModelInfo[] = [{
   contextWindow: 128000,
   maxOutputTokens: 16384,
   tier: 'flagship',
+  tokenizer: 'GPT',
   capabilities: new Set(['chat', 'streaming', 'tools', 'structured', 'json', 'vision', 'files', 'toolsStrict', 'zdr']),
   supportedParameters: new Set(['maxTokens', 'serviceTier', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'temperature', 'topP', 'frequencyPenalty', 'presencePenalty', 'stop', 'seed', 'logitBias', 'logProbabilities']),
   pricing: {
@@ -376,6 +386,7 @@ export const openaiModels: ModelInfo[] = [{
   contextWindow: 128000,
   maxOutputTokens: 16384,
   tier: 'efficient',
+  tokenizer: 'GPT',
   capabilities: new Set(['chat', 'streaming', 'tools', 'structured', 'json', 'vision', 'files', 'toolsStrict', 'zdr']),
   supportedParameters: new Set(['maxTokens', 'serviceTier', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'temperature', 'topP', 'frequencyPenalty', 'presencePenalty', 'stop', 'seed', 'logitBias', 'logProbabilities']),
   pricing: {
@@ -442,6 +453,7 @@ export const openaiModels: ModelInfo[] = [{
   contextWindow: 128000,
   maxOutputTokens: 16384,
   tier: 'efficient',
+  tokenizer: 'GPT',
   capabilities: new Set(['chat', 'streaming', 'tools', 'structured', 'json', 'vision', 'files', 'toolsStrict', 'zdr']),
   supportedParameters: new Set(['maxTokens', 'serviceTier', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'temperature', 'topP', 'frequencyPenalty', 'presencePenalty', 'stop', 'seed', 'logitBias', 'logProbabilities']),
   pricing: {
@@ -474,6 +486,7 @@ export const openaiModels: ModelInfo[] = [{
   contextWindow: 16000,
   maxOutputTokens: 2000,
   tier: 'efficient',
+  tokenizer: 'GPT',
   capabilities: new Set(['hearing', 'zdr']),
   supportedParameters: new Set(['transcribeStream', 'transcribePrompt', 'transcribeLive']),
   pricing: {
@@ -515,6 +528,7 @@ export const openaiModels: ModelInfo[] = [{
   contextWindow: 16000,
   maxOutputTokens: 2000,
   tier: 'efficient',
+  tokenizer: 'GPT',
   capabilities: new Set(['hearing', 'zdr']),
   supportedParameters: new Set(['transcribeStream', 'transcribePrompt']),
   pricing: {
@@ -550,6 +564,7 @@ export const openaiModels: ModelInfo[] = [{
   contextWindow: 16000,
   maxOutputTokens: 2000,
   tier: 'efficient',
+  tokenizer: 'GPT',
   capabilities: new Set(['hearing', 'zdr']),
   supportedParameters: new Set(['transcribeStream', 'transcribePrompt', 'transcribeLive']),
   pricing: {
@@ -585,6 +600,7 @@ export const openaiModels: ModelInfo[] = [{
   name: 'GPT-4o mini TTS',
   contextWindow: 0,
   tier: 'efficient',
+  tokenizer: 'GPT',
   capabilities: new Set(['audio', 'zdr']),
   supportedParameters: new Set(['speechInstructions']),
   pricing: {
@@ -615,6 +631,7 @@ export const openaiModels: ModelInfo[] = [{
   name: 'GPT-4o mini TTS',
   contextWindow: 0,
   tier: 'efficient',
+  tokenizer: 'GPT',
   capabilities: new Set(['audio', 'zdr']),
   supportedParameters: new Set(['speechInstructions']),
   pricing: {
@@ -645,6 +662,7 @@ export const openaiModels: ModelInfo[] = [{
   name: 'GPT-4o mini TTS',
   contextWindow: 0,
   tier: 'efficient',
+  tokenizer: 'GPT',
   capabilities: new Set(['audio', 'zdr']),
   supportedParameters: new Set(['speechInstructions']),
   pricing: {
@@ -676,6 +694,7 @@ export const openaiModels: ModelInfo[] = [{
   contextWindow: 16000,
   maxOutputTokens: 2000,
   tier: 'flagship',
+  tokenizer: 'GPT',
   capabilities: new Set(['hearing', 'zdr']),
   supportedParameters: new Set(['transcribeStream', 'transcribePrompt', 'transcribeLive']),
   pricing: {
@@ -717,6 +736,7 @@ export const openaiModels: ModelInfo[] = [{
   contextWindow: 16000,
   maxOutputTokens: 2000,
   tier: 'flagship',
+  tokenizer: 'GPT',
   capabilities: new Set(['hearing', 'zdr']),
   supportedParameters: new Set(['transcribeStream']),
   pricing: {
@@ -758,6 +778,7 @@ export const openaiModels: ModelInfo[] = [{
   contextWindow: 400000,
   maxOutputTokens: 128000,
   tier: 'flagship',
+  tokenizer: 'GPT',
   capabilities: new Set(['chat', 'streaming', 'tools', 'structured', 'json', 'vision', 'files', 'reasoning', 'toolsStrict', 'zdr']),
   supportedParameters: new Set(['maxTokens', 'serviceTier', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason', 'verbosity', 'seed']),
   pricing: {
@@ -817,6 +838,7 @@ export const openaiModels: ModelInfo[] = [{
   contextWindow: 400000,
   maxOutputTokens: 128000,
   tier: 'flagship',
+  tokenizer: 'GPT',
   capabilities: new Set(['chat', 'streaming', 'tools', 'structured', 'json', 'vision', 'files', 'reasoning', 'toolsStrict', 'zdr']),
   supportedParameters: new Set(['maxTokens', 'serviceTier', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason', 'verbosity']),
   pricing: {
@@ -852,6 +874,7 @@ export const openaiModels: ModelInfo[] = [{
   contextWindow: 400000,
   maxOutputTokens: 128000,
   tier: 'efficient',
+  tokenizer: 'GPT',
   capabilities: new Set(['chat', 'streaming', 'tools', 'structured', 'json', 'vision', 'files', 'reasoning', 'toolsStrict', 'zdr']),
   supportedParameters: new Set(['maxTokens', 'serviceTier', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason', 'verbosity', 'seed']),
   pricing: {
@@ -911,6 +934,7 @@ export const openaiModels: ModelInfo[] = [{
   contextWindow: 400000,
   maxOutputTokens: 128000,
   tier: 'efficient',
+  tokenizer: 'GPT',
   capabilities: new Set(['chat', 'streaming', 'tools', 'structured', 'json', 'vision', 'files', 'reasoning', 'toolsStrict', 'zdr']),
   supportedParameters: new Set(['maxTokens', 'serviceTier', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason', 'verbosity']),
   pricing: {
@@ -946,6 +970,7 @@ export const openaiModels: ModelInfo[] = [{
   contextWindow: 400000,
   maxOutputTokens: 128000,
   tier: 'flagship',
+  tokenizer: 'GPT',
   capabilities: new Set(['chat', 'streaming', 'tools', 'structured', 'json', 'vision', 'files', 'reasoning', 'toolsStrict', 'zdr']),
   supportedParameters: new Set(['maxTokens', 'serviceTier', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason', 'verbosity', 'seed']),
   pricing: {
@@ -1005,6 +1030,7 @@ export const openaiModels: ModelInfo[] = [{
   contextWindow: 400000,
   maxOutputTokens: 128000,
   tier: 'flagship',
+  tokenizer: 'GPT',
   capabilities: new Set(['chat', 'streaming', 'tools', 'structured', 'json', 'vision', 'files', 'reasoning', 'toolsStrict', 'zdr']),
   supportedParameters: new Set(['maxTokens', 'serviceTier', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason', 'verbosity']),
   pricing: {
@@ -1040,6 +1066,7 @@ export const openaiModels: ModelInfo[] = [{
   contextWindow: 400000,
   maxOutputTokens: 272000,
   tier: 'flagship',
+  tokenizer: 'GPT',
   capabilities: new Set(['chat', 'streaming', 'tools', 'structured', 'json', 'vision', 'files', 'reasoning', 'toolsStrict', 'zdr']),
   supportedParameters: new Set(['maxTokens', 'serviceTier', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason', 'verbosity']),
   pricing: {
@@ -1096,6 +1123,7 @@ export const openaiModels: ModelInfo[] = [{
   contextWindow: 400000,
   maxOutputTokens: 272000,
   tier: 'flagship',
+  tokenizer: 'GPT',
   capabilities: new Set(['chat', 'streaming', 'tools', 'structured', 'json', 'vision', 'files', 'reasoning', 'toolsStrict', 'zdr']),
   supportedParameters: new Set(['maxTokens', 'serviceTier', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason', 'verbosity']),
   pricing: {
@@ -1129,6 +1157,7 @@ export const openaiModels: ModelInfo[] = [{
   contextWindow: 400000,
   maxOutputTokens: 128000,
   tier: 'flagship',
+  tokenizer: 'GPT',
   capabilities: new Set(['chat', 'streaming', 'tools', 'structured', 'json', 'vision', 'files', 'reasoning', 'toolsStrict', 'zdr']),
   supportedParameters: new Set(['maxTokens', 'serviceTier', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason', 'verbosity', 'temperature', 'topP', 'frequencyPenalty', 'presencePenalty', 'logProbabilities', 'seed']),
   pricing: {
@@ -1192,6 +1221,7 @@ export const openaiModels: ModelInfo[] = [{
   contextWindow: 400000,
   maxOutputTokens: 128000,
   tier: 'flagship',
+  tokenizer: 'GPT',
   capabilities: new Set(['chat', 'streaming', 'tools', 'structured', 'json', 'vision', 'files', 'reasoning', 'toolsStrict', 'zdr']),
   supportedParameters: new Set(['maxTokens', 'serviceTier', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason', 'verbosity']),
   pricing: {
@@ -1225,6 +1255,7 @@ export const openaiModels: ModelInfo[] = [{
   contextWindow: 400000,
   maxOutputTokens: 128000,
   tier: 'flagship',
+  tokenizer: 'GPT',
   capabilities: new Set(['chat', 'streaming', 'tools', 'structured', 'json', 'vision', 'files', 'reasoning', 'toolsStrict', 'zdr']),
   supportedParameters: new Set(['maxTokens', 'serviceTier', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason', 'verbosity', 'temperature', 'topP', 'frequencyPenalty', 'presencePenalty', 'logProbabilities', 'seed']),
   pricing: {
@@ -1287,6 +1318,7 @@ export const openaiModels: ModelInfo[] = [{
   contextWindow: 400000,
   maxOutputTokens: 128000,
   tier: 'flagship',
+  tokenizer: 'GPT',
   capabilities: new Set(['chat', 'streaming', 'tools', 'structured', 'json', 'vision', 'files', 'reasoning', 'toolsStrict', 'zdr']),
   supportedParameters: new Set(['maxTokens', 'serviceTier', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason', 'verbosity']),
   pricing: {
@@ -1319,6 +1351,7 @@ export const openaiModels: ModelInfo[] = [{
   contextWindow: 400000,
   maxOutputTokens: 128000,
   tier: 'flagship',
+  tokenizer: 'GPT',
   capabilities: new Set(['chat', 'streaming', 'tools', 'vision', 'reasoning', 'toolsStrict', 'zdr', 'structured']),
   supportedParameters: new Set(['maxTokens', 'serviceTier', 'tools', 'toolChoice', 'reason', 'verbosity']),
   pricing: {
@@ -1372,6 +1405,7 @@ export const openaiModels: ModelInfo[] = [{
   contextWindow: 400000,
   maxOutputTokens: 128000,
   tier: 'flagship',
+  tokenizer: 'GPT',
   capabilities: new Set(['chat', 'streaming', 'tools', 'vision', 'reasoning', 'toolsStrict', 'zdr']),
   supportedParameters: new Set(['maxTokens', 'serviceTier', 'tools', 'toolChoice', 'reason', 'verbosity']),
   pricing: {
@@ -1402,6 +1436,7 @@ export const openaiModels: ModelInfo[] = [{
   contextWindow: 400000,
   maxOutputTokens: 128000,
   tier: 'flagship',
+  tokenizer: 'GPT',
   capabilities: new Set(['chat', 'streaming', 'tools', 'structured', 'json', 'vision', 'reasoning', 'toolsStrict', 'zdr']),
   supportedParameters: new Set(['maxTokens', 'serviceTier', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason', 'verbosity', 'temperature', 'topP', 'logProbabilities']),
   pricing: {
@@ -1459,6 +1494,7 @@ export const openaiModels: ModelInfo[] = [{
   contextWindow: 1050000,
   maxOutputTokens: 128000,
   tier: 'flagship',
+  tokenizer: 'GPT',
   capabilities: new Set(['chat', 'streaming', 'tools', 'structured', 'json', 'vision', 'files', 'reasoning', 'toolsStrict', 'zdr']),
   supportedParameters: new Set(['maxTokens', 'serviceTier', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason', 'verbosity', 'temperature', 'topP', 'frequencyPenalty', 'presencePenalty', 'logProbabilities', 'seed']),
   pricing: {
@@ -1522,6 +1558,7 @@ export const openaiModels: ModelInfo[] = [{
   contextWindow: 1050000,
   maxOutputTokens: 128000,
   tier: 'flagship',
+  tokenizer: 'GPT',
   capabilities: new Set(['chat', 'streaming', 'tools', 'structured', 'json', 'vision', 'files', 'reasoning', 'toolsStrict', 'zdr']),
   supportedParameters: new Set(['maxTokens', 'serviceTier', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason', 'verbosity']),
   pricing: {
@@ -1554,6 +1591,7 @@ export const openaiModels: ModelInfo[] = [{
   contextWindow: 400000,
   maxOutputTokens: 128000,
   tier: 'efficient',
+  tokenizer: 'GPT',
   capabilities: new Set(['chat', 'streaming', 'tools', 'structured', 'json', 'vision', 'files', 'reasoning', 'toolsStrict', 'zdr']),
   supportedParameters: new Set(['maxTokens', 'serviceTier', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason', 'verbosity', 'temperature', 'topP', 'frequencyPenalty', 'presencePenalty', 'logProbabilities', 'seed']),
   pricing: {
@@ -1617,6 +1655,7 @@ export const openaiModels: ModelInfo[] = [{
   contextWindow: 400000,
   maxOutputTokens: 128000,
   tier: 'efficient',
+  tokenizer: 'GPT',
   capabilities: new Set(['chat', 'streaming', 'tools', 'structured', 'json', 'vision', 'files', 'reasoning', 'toolsStrict', 'zdr']),
   supportedParameters: new Set(['maxTokens', 'serviceTier', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason', 'verbosity']),
   pricing: {
@@ -1649,6 +1688,7 @@ export const openaiModels: ModelInfo[] = [{
   contextWindow: 400000,
   maxOutputTokens: 128000,
   tier: 'flagship',
+  tokenizer: 'GPT',
   capabilities: new Set(['chat', 'streaming', 'tools', 'structured', 'json', 'vision', 'files', 'reasoning', 'toolsStrict', 'zdr']),
   supportedParameters: new Set(['maxTokens', 'serviceTier', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason', 'verbosity', 'temperature', 'topP', 'frequencyPenalty', 'presencePenalty', 'logProbabilities', 'seed']),
   pricing: {
@@ -1734,6 +1774,7 @@ export const openaiModels: ModelInfo[] = [{
   contextWindow: 400000,
   maxOutputTokens: 128000,
   tier: 'flagship',
+  tokenizer: 'GPT',
   capabilities: new Set(['chat', 'streaming', 'tools', 'structured', 'json', 'vision', 'files', 'reasoning', 'toolsStrict', 'zdr']),
   supportedParameters: new Set(['maxTokens', 'serviceTier', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason', 'verbosity']),
   pricing: {
@@ -1767,6 +1808,7 @@ export const openaiModels: ModelInfo[] = [{
   contextWindow: 1050000,
   maxOutputTokens: 128000,
   tier: 'flagship',
+  tokenizer: 'GPT',
   capabilities: new Set(['chat', 'streaming', 'tools', 'vision', 'reasoning', 'toolsStrict', 'zdr', 'structured']),
   supportedParameters: new Set(['maxTokens', 'serviceTier', 'tools', 'toolChoice', 'reason', 'verbosity']),
   pricing: {
@@ -1821,6 +1863,7 @@ export const openaiModels: ModelInfo[] = [{
   contextWindow: 1050000,
   maxOutputTokens: 128000,
   tier: 'flagship',
+  tokenizer: 'GPT',
   capabilities: new Set(['chat', 'streaming', 'tools', 'vision', 'reasoning', 'toolsStrict', 'zdr']),
   supportedParameters: new Set(['maxTokens', 'serviceTier', 'tools', 'toolChoice', 'reason', 'verbosity']),
   pricing: {
@@ -1852,6 +1895,7 @@ export const openaiModels: ModelInfo[] = [{
   contextWindow: 1050000,
   maxOutputTokens: 128000,
   tier: 'flagship',
+  tokenizer: 'GPT',
   capabilities: new Set(['chat', 'streaming', 'tools', 'structured', 'json', 'vision', 'files', 'reasoning', 'toolsStrict', 'zdr']),
   supportedParameters: new Set(['maxTokens', 'serviceTier', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason', 'verbosity', 'temperature', 'topP', 'frequencyPenalty', 'presencePenalty', 'logProbabilities', 'seed']),
   pricing: {
@@ -1915,6 +1959,7 @@ export const openaiModels: ModelInfo[] = [{
   contextWindow: 1050000,
   maxOutputTokens: 128000,
   tier: 'flagship',
+  tokenizer: 'GPT',
   capabilities: new Set(['chat', 'streaming', 'tools', 'structured', 'json', 'vision', 'files', 'reasoning', 'toolsStrict', 'zdr']),
   supportedParameters: new Set(['maxTokens', 'serviceTier', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason', 'verbosity']),
   pricing: {
@@ -1947,6 +1992,7 @@ export const openaiModels: ModelInfo[] = [{
   contextWindow: 1050000,
   maxOutputTokens: 128000,
   tier: 'flagship',
+  tokenizer: 'GPT',
   capabilities: new Set(['chat', 'tools', 'structured', 'json', 'vision', 'reasoning', 'toolsStrict', 'zdr']),
   supportedParameters: new Set(['maxTokens', 'serviceTier', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason', 'verbosity']),
   pricing: {
@@ -2001,6 +2047,7 @@ export const openaiModels: ModelInfo[] = [{
   contextWindow: 1050000,
   maxOutputTokens: 128000,
   tier: 'flagship',
+  tokenizer: 'GPT',
   capabilities: new Set(['chat', 'tools', 'structured', 'json', 'vision', 'reasoning', 'toolsStrict', 'zdr']),
   supportedParameters: new Set(['maxTokens', 'serviceTier', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason', 'verbosity']),
   pricing: {
@@ -2032,6 +2079,7 @@ export const openaiModels: ModelInfo[] = [{
   contextWindow: 1050000,
   maxOutputTokens: 128000,
   tier: 'flagship',
+  tokenizer: 'GPT',
   capabilities: new Set(['chat', 'streaming', 'tools', 'structured', 'json', 'vision', 'reasoning', 'toolsStrict', 'zdr', 'files']),
   supportedParameters: new Set(['maxTokens', 'serviceTier', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason', 'verbosity', 'temperature', 'topP', 'frequencyPenalty', 'presencePenalty', 'logProbabilities', 'seed']),
   pricing: {
@@ -2124,6 +2172,7 @@ export const openaiModels: ModelInfo[] = [{
   contextWindow: 1050000,
   maxOutputTokens: 128000,
   tier: 'flagship',
+  tokenizer: 'GPT',
   capabilities: new Set(['chat', 'streaming', 'tools', 'structured', 'json', 'vision', 'reasoning', 'toolsStrict', 'zdr', 'files']),
   supportedParameters: new Set(['maxTokens', 'serviceTier', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason', 'verbosity', 'temperature', 'topP', 'frequencyPenalty', 'presencePenalty', 'logProbabilities', 'seed']),
   pricing: {
@@ -2196,6 +2245,7 @@ export const openaiModels: ModelInfo[] = [{
   contextWindow: 1050000,
   maxOutputTokens: 128000,
   tier: 'flagship',
+  tokenizer: 'GPT',
   capabilities: new Set(['chat', 'streaming', 'tools', 'structured', 'json', 'vision', 'reasoning', 'toolsStrict', 'zdr', 'files']),
   supportedParameters: new Set(['maxTokens', 'serviceTier', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason', 'verbosity', 'temperature', 'topP', 'frequencyPenalty', 'presencePenalty', 'logProbabilities', 'seed']),
   pricing: {
@@ -2267,6 +2317,7 @@ export const openaiModels: ModelInfo[] = [{
   contextWindow: 1050000,
   maxOutputTokens: 128000,
   tier: 'flagship',
+  tokenizer: 'GPT',
   capabilities: new Set(['chat', 'streaming', 'tools', 'structured', 'json', 'vision', 'reasoning', 'toolsStrict', 'zdr', 'files']),
   supportedParameters: new Set(['maxTokens', 'serviceTier', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason', 'verbosity', 'seed']),
   pricing: {
@@ -2333,6 +2384,7 @@ export const openaiModels: ModelInfo[] = [{
   contextWindow: 1050000,
   maxOutputTokens: 128000,
   tier: 'flagship',
+  tokenizer: 'GPT',
   capabilities: new Set(['chat', 'streaming', 'tools', 'structured', 'json', 'vision', 'reasoning', 'decision', 'toolsStrict', 'zdr', 'files']),
   supportedParameters: new Set(['maxTokens', 'serviceTier', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason', 'verbosity', 'temperature', 'topP', 'logProbabilities', 'seed']),
   pricing: {
@@ -2424,6 +2476,7 @@ export const openaiModels: ModelInfo[] = [{
   contextWindow: 1050000,
   maxOutputTokens: 128000,
   tier: 'flagship',
+  tokenizer: 'GPT',
   capabilities: new Set(['chat', 'streaming', 'tools', 'structured', 'json', 'vision', 'reasoning', 'toolsStrict', 'zdr', 'files']),
   supportedParameters: new Set(['maxTokens', 'serviceTier', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason', 'verbosity', 'temperature', 'topP', 'frequencyPenalty', 'presencePenalty', 'logProbabilities', 'seed']),
   pricing: {
@@ -2497,6 +2550,7 @@ export const openaiModels: ModelInfo[] = [{
   contextWindow: 1050000,
   maxOutputTokens: 128000,
   tier: 'flagship',
+  tokenizer: 'GPT',
   capabilities: new Set(['chat', 'streaming', 'tools', 'structured', 'json', 'vision', 'reasoning', 'toolsStrict', 'zdr', 'files']),
   supportedParameters: new Set(['maxTokens', 'serviceTier', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason', 'verbosity', 'seed']),
   pricing: {
@@ -2563,6 +2617,7 @@ export const openaiModels: ModelInfo[] = [{
   contextWindow: 1050000,
   maxOutputTokens: 128000,
   tier: 'flagship',
+  tokenizer: 'GPT',
   capabilities: new Set(['chat', 'streaming', 'tools', 'structured', 'json', 'vision', 'reasoning', 'toolsStrict', 'zdr', 'files']),
   supportedParameters: new Set(['maxTokens', 'serviceTier', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason', 'verbosity', 'temperature', 'topP', 'frequencyPenalty', 'presencePenalty', 'logProbabilities', 'seed']),
   pricing: {
@@ -2636,6 +2691,7 @@ export const openaiModels: ModelInfo[] = [{
   contextWindow: 1050000,
   maxOutputTokens: 128000,
   tier: 'flagship',
+  tokenizer: 'GPT',
   capabilities: new Set(['chat', 'streaming', 'tools', 'structured', 'json', 'vision', 'reasoning', 'toolsStrict', 'zdr', 'files']),
   supportedParameters: new Set(['maxTokens', 'serviceTier', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason', 'verbosity', 'seed']),
   pricing: {
@@ -2701,6 +2757,7 @@ export const openaiModels: ModelInfo[] = [{
   contextWindow: 1050000,
   maxOutputTokens: 128000,
   tier: 'flagship',
+  tokenizer: 'GPT',
   capabilities: new Set(['chat', 'streaming', 'tools', 'structured', 'json', 'vision', 'reasoning', 'toolsStrict', 'zdr', 'files']),
   supportedParameters: new Set(['maxTokens', 'serviceTier', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason', 'verbosity', 'seed']),
   pricing: {
@@ -2766,6 +2823,7 @@ export const openaiModels: ModelInfo[] = [{
   contextWindow: 1050000,
   maxOutputTokens: 128000,
   tier: 'flagship',
+  tokenizer: 'GPT',
   capabilities: new Set(['chat', 'streaming', 'tools', 'structured', 'json', 'vision', 'hearing', 'reasoning', 'toolsStrict', 'zdr']),
   supportedParameters: new Set(['maxTokens', 'serviceTier', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason', 'verbosity']),
   pricing: {
@@ -2798,6 +2856,7 @@ export const openaiModels: ModelInfo[] = [{
   contextWindow: 128000,
   maxOutputTokens: 16384,
   tier: 'flagship',
+  tokenizer: 'GPT',
   capabilities: new Set(['chat', 'streaming', 'tools', 'hearing', 'audio', 'zdr', 'files', 'toolsStrict']),
   supportedParameters: new Set(['maxTokens', 'serviceTier', 'tools', 'toolChoice', 'temperature', 'topP', 'frequencyPenalty', 'presencePenalty', 'stop', 'seed', 'logitBias']),
   pricing: {
@@ -2841,6 +2900,7 @@ export const openaiModels: ModelInfo[] = [{
   contextWindow: 128000,
   maxOutputTokens: 16384,
   tier: 'flagship',
+  tokenizer: 'GPT',
   capabilities: new Set(['chat', 'streaming', 'tools', 'hearing', 'audio', 'zdr', 'files', 'toolsStrict']),
   supportedParameters: new Set(['maxTokens', 'serviceTier', 'tools', 'toolChoice', 'temperature', 'topP', 'frequencyPenalty', 'presencePenalty', 'stop', 'seed', 'logitBias']),
   pricing: {
@@ -2883,6 +2943,7 @@ export const openaiModels: ModelInfo[] = [{
   contextWindow: 128000,
   maxOutputTokens: 16384,
   tier: 'flagship',
+  tokenizer: 'GPT',
   capabilities: new Set(['chat', 'streaming', 'tools', 'hearing', 'audio', 'zdr']),
   supportedParameters: new Set(['maxTokens', 'serviceTier', 'tools', 'toolChoice', 'temperature', 'topP', 'frequencyPenalty', 'presencePenalty', 'stop', 'seed', 'logitBias', 'logProbabilities']),
   pricing: {
@@ -2918,6 +2979,7 @@ export const openaiModels: ModelInfo[] = [{
   contextWindow: 128000,
   maxOutputTokens: 16384,
   tier: 'efficient',
+  tokenizer: 'GPT',
   capabilities: new Set(['chat', 'tools', 'hearing', 'audio', 'zdr', 'files', 'toolsStrict']),
   supportedParameters: new Set(['maxTokens', 'serviceTier', 'tools', 'toolChoice', 'temperature', 'topP', 'frequencyPenalty', 'presencePenalty', 'stop', 'seed', 'logitBias']),
   pricing: {
@@ -2957,6 +3019,7 @@ export const openaiModels: ModelInfo[] = [{
   contextWindow: 128000,
   maxOutputTokens: 16384,
   tier: 'efficient',
+  tokenizer: 'GPT',
   capabilities: new Set(['chat', 'tools', 'hearing', 'audio', 'zdr']),
   supportedParameters: new Set(['maxTokens', 'serviceTier', 'tools', 'toolChoice', 'temperature', 'topP', 'frequencyPenalty', 'presencePenalty', 'stop', 'seed', 'logitBias', 'logProbabilities']),
   pricing: {
@@ -2987,6 +3050,7 @@ export const openaiModels: ModelInfo[] = [{
   name: 'GPT Image 1 mini',
   contextWindow: 0,
   tier: 'efficient',
+  tokenizer: 'GPT',
   capabilities: new Set(['image', 'zdr']),
   supportedParameters: new Set(['imageBackground', 'imageMultiple', 'imageFormat', 'imageStream']),
   pricing: {
@@ -3011,6 +3075,7 @@ export const openaiModels: ModelInfo[] = [{
       partialImages: true
     }
   },
+  imageMask: 'real',
   privacy: {
     zdr: true,
     zdrBy: "account"
@@ -3025,6 +3090,7 @@ export const openaiModels: ModelInfo[] = [{
   name: 'GPT Image 1.5',
   contextWindow: 0,
   tier: 'flagship',
+  tokenizer: 'GPT',
   capabilities: new Set(['image', 'zdr']),
   supportedParameters: new Set(['imageBackground', 'imageMultiple', 'imageFormat', 'imageStream']),
   pricing: {
@@ -3050,6 +3116,7 @@ export const openaiModels: ModelInfo[] = [{
       partialImages: true
     }
   },
+  imageMask: 'real',
   privacy: {
     zdr: true,
     zdrBy: "account"
@@ -3064,6 +3131,7 @@ export const openaiModels: ModelInfo[] = [{
   name: 'GPT-Image-2',
   contextWindow: 0,
   tier: 'flagship',
+  tokenizer: 'GPT',
   capabilities: new Set(['image', 'zdr']),
   supportedParameters: new Set(['imageBackground', 'imageMultiple', 'imageFormat', 'imageStream']),
   pricing: {},
@@ -3079,6 +3147,7 @@ export const openaiModels: ModelInfo[] = [{
       partialImages: false
     }
   },
+  imageMask: 'real',
   privacy: {
     zdr: true,
     zdrBy: "account"
@@ -3090,6 +3159,7 @@ export const openaiModels: ModelInfo[] = [{
   name: 'GPT-Image-2',
   contextWindow: 0,
   tier: 'flagship',
+  tokenizer: 'GPT',
   capabilities: new Set(['image', 'zdr']),
   supportedParameters: new Set(['imageBackground', 'imageMultiple', 'imageFormat', 'imageStream']),
   pricing: {},
@@ -3102,6 +3172,7 @@ export const openaiModels: ModelInfo[] = [{
       responsesOnly: false
     }
   },
+  imageMask: 'real',
   privacy: {
     zdr: true,
     zdrBy: "account"
@@ -3113,6 +3184,7 @@ export const openaiModels: ModelInfo[] = [{
   name: 'GPT-Image-2.5 Flare',
   contextWindow: 0,
   tier: 'flagship',
+  tokenizer: 'GPT',
   capabilities: new Set(['image']),
   supportedParameters: new Set(['imageBackground', 'imageMultiple', 'imageFormat', 'imageStream']),
   pricing: {
@@ -3136,6 +3208,7 @@ export const openaiModels: ModelInfo[] = [{
       partialImages: false
     }
   },
+  imageMask: 'real',
   privacy: {
     zdr: false,
     zdrBy: "account",
@@ -3148,6 +3221,7 @@ export const openaiModels: ModelInfo[] = [{
   name: 'GPT-Image-2.5 Flare',
   contextWindow: 0,
   tier: 'flagship',
+  tokenizer: 'GPT',
   capabilities: new Set(['image']),
   supportedParameters: new Set(['imageBackground', 'imageMultiple', 'imageFormat', 'imageStream']),
   pricing: {
@@ -3168,6 +3242,7 @@ export const openaiModels: ModelInfo[] = [{
       responsesOnly: false
     }
   },
+  imageMask: 'real',
   privacy: {
     zdr: false,
     zdrBy: "account",
@@ -3180,6 +3255,7 @@ export const openaiModels: ModelInfo[] = [{
   name: 'GPT-Image-2.5 Sunburst',
   contextWindow: 0,
   tier: 'flagship',
+  tokenizer: 'GPT',
   capabilities: new Set(['image']),
   supportedParameters: new Set(['imageBackground', 'imageMultiple', 'imageFormat', 'imageStream']),
   pricing: {
@@ -3203,6 +3279,7 @@ export const openaiModels: ModelInfo[] = [{
       partialImages: false
     }
   },
+  imageMask: 'real',
   privacy: {
     zdr: false,
     zdrBy: "account",
@@ -3215,6 +3292,7 @@ export const openaiModels: ModelInfo[] = [{
   name: 'GPT-Image-2.5 Sunburst',
   contextWindow: 0,
   tier: 'flagship',
+  tokenizer: 'GPT',
   capabilities: new Set(['image']),
   supportedParameters: new Set(['imageBackground', 'imageMultiple', 'imageFormat', 'imageStream']),
   pricing: {
@@ -3235,6 +3313,7 @@ export const openaiModels: ModelInfo[] = [{
       responsesOnly: false
     }
   },
+  imageMask: 'real',
   privacy: {
     zdr: false,
     zdrBy: "account",
@@ -3247,6 +3326,7 @@ export const openaiModels: ModelInfo[] = [{
   name: 'GPT-Image-2.6 Flare',
   contextWindow: 0,
   tier: 'flagship',
+  tokenizer: 'GPT',
   capabilities: new Set(['image']),
   supportedParameters: new Set(['imageBackground', 'imageMultiple', 'imageFormat', 'imageStream']),
   pricing: {
@@ -3270,6 +3350,7 @@ export const openaiModels: ModelInfo[] = [{
       partialImages: false
     }
   },
+  imageMask: 'real',
   privacy: {
     zdr: false,
     zdrBy: "account",
@@ -3282,6 +3363,7 @@ export const openaiModels: ModelInfo[] = [{
   name: 'GPT-Image-2.6 Sunburst',
   contextWindow: 0,
   tier: 'flagship',
+  tokenizer: 'GPT',
   capabilities: new Set(['image']),
   supportedParameters: new Set(['imageBackground', 'imageMultiple', 'imageFormat', 'imageStream']),
   pricing: {
@@ -3305,6 +3387,7 @@ export const openaiModels: ModelInfo[] = [{
       partialImages: false
     }
   },
+  imageMask: 'real',
   privacy: {
     zdr: false,
     zdrBy: "account",
@@ -3317,6 +3400,7 @@ export const openaiModels: ModelInfo[] = [{
   name: 'GPT-Live-1',
   contextWindow: 0,
   tier: 'flagship',
+  tokenizer: 'GPT',
   capabilities: new Set(['zdr']),
   pricing: {},
   retiresAt: '2027-06-01',
@@ -3341,6 +3425,7 @@ export const openaiModels: ModelInfo[] = [{
   name: 'GPT-Live-1.1',
   contextWindow: 0,
   tier: 'flagship',
+  tokenizer: 'GPT',
   capabilities: new Set(['zdr']),
   pricing: {},
   schema: {
@@ -3362,6 +3447,7 @@ export const openaiModels: ModelInfo[] = [{
   name: 'GPT-Live-1.2',
   contextWindow: 0,
   tier: 'flagship',
+  tokenizer: 'GPT',
   capabilities: new Set(['zdr']),
   pricing: {},
   schema: {
@@ -3383,6 +3469,7 @@ export const openaiModels: ModelInfo[] = [{
   name: 'GPT Live Transcribe',
   contextWindow: 0,
   tier: 'flagship',
+  tokenizer: 'GPT',
   capabilities: new Set(['zdr', 'hearing']),
   supportedParameters: new Set(['transcribeLive', 'transcribePrompt']),
   pricing: {
@@ -3411,6 +3498,7 @@ export const openaiModels: ModelInfo[] = [{
   contextWindow: 32000,
   maxOutputTokens: 4096,
   tier: 'flagship',
+  tokenizer: 'GPT',
   capabilities: new Set(['toolsStrict', 'zdr']),
   pricing: {
     text: {
@@ -3449,6 +3537,7 @@ export const openaiModels: ModelInfo[] = [{
   contextWindow: 32000,
   maxOutputTokens: 4096,
   tier: 'flagship',
+  tokenizer: 'GPT',
   capabilities: new Set(['toolsStrict', 'zdr']),
   pricing: {
     text: {
@@ -3486,6 +3575,7 @@ export const openaiModels: ModelInfo[] = [{
   contextWindow: 128000,
   maxOutputTokens: 32000,
   tier: 'flagship',
+  tokenizer: 'GPT',
   capabilities: new Set(['toolsStrict', 'zdr']),
   pricing: {
     text: {
@@ -3524,6 +3614,7 @@ export const openaiModels: ModelInfo[] = [{
   contextWindow: 128000,
   maxOutputTokens: 32000,
   tier: 'flagship',
+  tokenizer: 'GPT',
   capabilities: new Set(['toolsStrict', 'zdr']),
   pricing: {
     text: {
@@ -3561,6 +3652,7 @@ export const openaiModels: ModelInfo[] = [{
   contextWindow: 128000,
   maxOutputTokens: 32000,
   tier: 'efficient',
+  tokenizer: 'GPT',
   capabilities: new Set(['toolsStrict', 'zdr']),
   pricing: {
     text: {
@@ -3598,6 +3690,7 @@ export const openaiModels: ModelInfo[] = [{
   contextWindow: 32000,
   maxOutputTokens: 4096,
   tier: 'flagship',
+  tokenizer: 'GPT',
   capabilities: new Set(['toolsStrict', 'zdr']),
   pricing: {
     text: {
@@ -3636,6 +3729,7 @@ export const openaiModels: ModelInfo[] = [{
   contextWindow: 32000,
   maxOutputTokens: 4096,
   tier: 'efficient',
+  tokenizer: 'GPT',
   capabilities: new Set(['toolsStrict', 'zdr']),
   pricing: {
     text: {
@@ -3667,6 +3761,7 @@ export const openaiModels: ModelInfo[] = [{
   contextWindow: 32000,
   maxOutputTokens: 4096,
   tier: 'efficient',
+  tokenizer: 'GPT',
   capabilities: new Set(['toolsStrict', 'zdr']),
   pricing: {
     text: {
@@ -3698,6 +3793,7 @@ export const openaiModels: ModelInfo[] = [{
   contextWindow: 16000,
   maxOutputTokens: 2000,
   tier: 'flagship',
+  tokenizer: 'GPT',
   capabilities: new Set(['toolsStrict', 'zdr']),
   pricing: {},
   schema: {
@@ -3722,6 +3818,7 @@ export const openaiModels: ModelInfo[] = [{
   contextWindow: 16000,
   maxOutputTokens: 2000,
   tier: 'flagship',
+  tokenizer: 'GPT',
   capabilities: new Set(['zdr', 'hearing']),
   supportedParameters: new Set(['transcribeLive', 'transcribePrompt']),
   pricing: {
@@ -3751,6 +3848,7 @@ export const openaiModels: ModelInfo[] = [{
   name: 'GPT-Transcribe',
   contextWindow: 0,
   tier: 'flagship',
+  tokenizer: 'GPT',
   capabilities: new Set(['hearing', 'zdr']),
   supportedParameters: new Set(['transcribeStream', 'transcribePrompt']),
   pricing: {
@@ -3783,6 +3881,7 @@ export const openaiModels: ModelInfo[] = [{
   contextWindow: 200000,
   maxOutputTokens: 100000,
   tier: 'flagship',
+  tokenizer: 'GPT',
   capabilities: new Set(['chat', 'streaming', 'tools', 'structured', 'json', 'vision', 'files', 'reasoning', 'toolsStrict', 'zdr']),
   supportedParameters: new Set(['maxTokens', 'serviceTier', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason', 'seed']),
   pricing: {
@@ -3846,6 +3945,7 @@ export const openaiModels: ModelInfo[] = [{
   contextWindow: 200000,
   maxOutputTokens: 100000,
   tier: 'flagship',
+  tokenizer: 'GPT',
   capabilities: new Set(['chat', 'streaming', 'tools', 'structured', 'json', 'vision', 'files', 'reasoning', 'toolsStrict', 'zdr']),
   supportedParameters: new Set(['maxTokens', 'serviceTier', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason', 'verbosity']),
   pricing: {
@@ -3881,6 +3981,7 @@ export const openaiModels: ModelInfo[] = [{
   contextWindow: 200000,
   maxOutputTokens: 100000,
   tier: 'flagship',
+  tokenizer: 'GPT',
   capabilities: new Set(['chat', 'tools', 'structured', 'json', 'vision', 'reasoning', 'toolsStrict', 'zdr']),
   supportedParameters: new Set(['maxTokens', 'serviceTier', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason']),
   pricing: {
@@ -3936,6 +4037,7 @@ export const openaiModels: ModelInfo[] = [{
   contextWindow: 200000,
   maxOutputTokens: 100000,
   tier: 'flagship',
+  tokenizer: 'GPT',
   capabilities: new Set(['chat', 'tools', 'structured', 'json', 'vision', 'reasoning', 'toolsStrict', 'zdr']),
   supportedParameters: new Set(['maxTokens', 'serviceTier', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'reason', 'verbosity']),
   pricing: {
@@ -3968,6 +4070,7 @@ export const openaiModels: ModelInfo[] = [{
   name: 'omni-moderation',
   contextWindow: 0,
   tier: 'flagship',
+  tokenizer: 'GPT',
   capabilities: new Set(['zdr']),
   pricing: {},
   schema: {
@@ -3989,6 +4092,7 @@ export const openaiModels: ModelInfo[] = [{
   name: 'text-embedding-3-large',
   contextWindow: 0,
   tier: 'flagship',
+  tokenizer: 'GPT',
   capabilities: new Set(['embedding', 'zdr']),
   supportedParameters: new Set(['embeddingDimensions']),
   pricing: {
@@ -4023,6 +4127,7 @@ export const openaiModels: ModelInfo[] = [{
   name: 'text-embedding-3-small',
   contextWindow: 0,
   tier: 'efficient',
+  tokenizer: 'GPT',
   capabilities: new Set(['embedding', 'zdr']),
   supportedParameters: new Set(['embeddingDimensions']),
   pricing: {
@@ -4057,6 +4162,7 @@ export const openaiModels: ModelInfo[] = [{
   name: 'text-embedding-ada-002',
   contextWindow: 0,
   tier: 'flagship',
+  tokenizer: 'GPT',
   capabilities: new Set(['embedding', 'zdr']),
   pricing: {
     embeddings: {
@@ -4086,6 +4192,7 @@ export const openaiModels: ModelInfo[] = [{
   name: 'TTS-1',
   contextWindow: 0,
   tier: 'flagship',
+  tokenizer: 'GPT',
   capabilities: new Set(['audio', 'zdr']),
   supportedParameters: new Set(['speechInstructions']),
   pricing: {},
@@ -4109,6 +4216,7 @@ export const openaiModels: ModelInfo[] = [{
   name: 'TTS-1',
   contextWindow: 0,
   tier: 'flagship',
+  tokenizer: 'GPT',
   capabilities: new Set(['audio', 'zdr']),
   supportedParameters: new Set(['speechInstructions']),
   pricing: {},
@@ -4132,6 +4240,7 @@ export const openaiModels: ModelInfo[] = [{
   name: 'TTS-1 HD',
   contextWindow: 0,
   tier: 'flagship',
+  tokenizer: 'GPT',
   capabilities: new Set(['audio', 'zdr']),
   supportedParameters: new Set(['speechInstructions']),
   pricing: {},
@@ -4155,6 +4264,7 @@ export const openaiModels: ModelInfo[] = [{
   name: 'TTS-1 HD',
   contextWindow: 0,
   tier: 'flagship',
+  tokenizer: 'GPT',
   capabilities: new Set(['audio', 'zdr']),
   supportedParameters: new Set(['speechInstructions']),
   pricing: {},
@@ -4178,6 +4288,7 @@ export const openaiModels: ModelInfo[] = [{
   name: 'Whisper',
   contextWindow: 0,
   tier: 'flagship',
+  tokenizer: 'GPT',
   capabilities: new Set(['hearing', 'zdr']),
   supportedParameters: new Set(['transcribePrompt', 'transcribeLive']),
   pricing: {},

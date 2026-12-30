@@ -147,6 +147,7 @@ export const googleModels: ModelInfo[] = [{
       }
     }
   },
+  imageMask: 'described',
   privacy: {
     zdr: false,
     reason: "the Gemini API logs prompts and responses for abuse monitoring and offers no zero data retention (Vertex AI does)"
@@ -635,6 +636,7 @@ export const googleModels: ModelInfo[] = [{
       }
     }
   },
+  imageMask: 'described',
   privacy: {
     zdr: false,
     reason: "the Gemini API logs prompts and responses for abuse monitoring and offers no zero data retention (Vertex AI does)"
@@ -726,6 +728,7 @@ export const googleModels: ModelInfo[] = [{
       }
     }
   },
+  imageMask: 'described',
   privacy: {
     zdr: false,
     reason: "the Gemini API logs prompts and responses for abuse monitoring and offers no zero data retention (Vertex AI does)"
@@ -814,6 +817,7 @@ export const googleModels: ModelInfo[] = [{
       }
     }
   },
+  imageMask: 'described',
   privacy: {
     zdr: false,
     reason: "the Gemini API logs prompts and responses for abuse monitoring and offers no zero data retention (Vertex AI does)"
@@ -910,6 +914,7 @@ export const googleModels: ModelInfo[] = [{
       }
     }
   },
+  imageMask: 'described',
   privacy: {
     zdr: false,
     reason: "the Gemini API logs prompts and responses for abuse monitoring and offers no zero data retention (Vertex AI does)"
@@ -1080,6 +1085,7 @@ export const googleModels: ModelInfo[] = [{
       }
     }
   },
+  imageMask: 'described',
   privacy: {
     zdr: false,
     reason: "the Gemini API logs prompts and responses for abuse monitoring and offers no zero data retention (Vertex AI does)"
@@ -3087,6 +3093,7 @@ export const googleModels: ModelInfo[] = [{
       }
     }
   },
+  imageMask: 'described',
   privacy: {
     zdr: false,
     reason: "the Gemini API logs prompts and responses for abuse monitoring and offers no zero data retention (Vertex AI does)"
@@ -3185,6 +3192,7 @@ export const googleModels: ModelInfo[] = [{
       }
     }
   },
+  imageMask: 'described',
   privacy: {
     zdr: false,
     reason: "the Gemini API logs prompts and responses for abuse monitoring and offers no zero data retention (Vertex AI does)"
@@ -3586,6 +3594,7 @@ export const googleModels: ModelInfo[] = [{
       }
     }
   },
+  imageMask: 'described',
   privacy: {
     zdr: false,
     reason: "the Gemini API logs prompts and responses for abuse monitoring and offers no zero data retention (Vertex AI does)"

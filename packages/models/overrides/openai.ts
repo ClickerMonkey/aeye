@@ -34,6 +34,8 @@ export const overrides: ProviderOverrides = {
     // read 2026-11-30). @aeye/openai refuses a ZDR call without `privacy.zdrAccount` and sends `store: false`.
     privacy: { zdr: true, zdrBy: 'account' },
     capabilities: { add: ['zdr' as const] },
+    // Every OpenAI model reads text with OpenAI's tokenizers (o200k, cl100k); the scrape doesn't say
+    tokenizer: 'GPT',
   },
   rules: [
     {

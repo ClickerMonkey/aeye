@@ -75,6 +75,19 @@ export const overrides: ProviderOverrides = {
       why: 'OpenAI models on Bedrock take an OpenAI-style reasoning_effort; their cards list no efforts',
       set: { providerOptions: { aws: { reasoning: 'effort' } }, supportedParameters: { add: ['reason'] } },
     },
+    // The tokenizer of each vendor's models, which Bedrock's cards don't give (the others come from OpenRouter's
+    // twin, see fill.ts)
+    { match: '^anthropic\\.', why: 'Claude reads text with Claude\'s tokenizer', set: { tokenizer: 'Claude' } },
+    { match: '^amazon\\.nova-', why: 'Nova models read text with Nova\'s tokenizer', set: { tokenizer: 'Nova' } },
+    { match: '^cohere\\.', why: 'Cohere models read text with Cohere\'s tokenizer', set: { tokenizer: 'Cohere' } },
+    { match: '^deepseek\\.', why: 'DeepSeek models read text with DeepSeek\'s tokenizer', set: { tokenizer: 'DeepSeek' } },
+    { match: '^google\\.gemma-', why: 'Gemma reads text with Gemma\'s tokenizer', set: { tokenizer: 'Gemma' } },
+    { match: '^meta\\.llama3-', why: 'Llama 3 models read text with the Llama 3 tokenizer', set: { tokenizer: 'Llama3' } },
+    { match: '^meta\\.llama4-', why: 'Llama 4 models read text with the Llama 4 tokenizer', set: { tokenizer: 'Llama4' } },
+    { match: '^mistral\\.', why: 'Mistral models read text with Mistral\'s tokenizer', set: { tokenizer: 'Mistral' } },
+    { match: '^openai\\.', why: 'OpenAI models read text with OpenAI\'s tokenizers', set: { tokenizer: 'GPT' } },
+    { match: '^qwen\\.qwen3', why: 'Qwen3 models read text with the Qwen3 tokenizer', set: { tokenizer: 'Qwen3' } },
+    { match: '^xai\\.grok-', why: 'Grok reads text with Grok\'s tokenizer', set: { tokenizer: 'Grok' } },
     {
       match: '^(amazon\\.nova-.*embeddings|twelvelabs\\.marengo)',
       why: 'They take audio to embed it; `hearing` is transcribing it',
@@ -125,12 +138,14 @@ export const overrides: ProviderOverrides = {
     'anthropic.claude-3-haiku-20240307-v1:0': { ...notStrict, providerOptions: { aws: { reasoning: 'none', samplingTogether: true } } },
     // Nova 2 Lite reasons through reasoningConfig
     'amazon.nova-2-lite-v1:0': { providerOptions: { aws: { reasoning: 'nova' } } },
-    // How each embedding model is called
+    // How each embedding model is called. Vector sizes come from OpenRouter's entries for the same models (fill.ts);
+    // the ones OpenRouter doesn't list are the default sizes Amazon and TwelveLabs document for them.
     'amazon.titan-embed-text-v1': { providerOptions: { aws: { embedding: 'titan-text' } } },
     'amazon.titan-embed-text-v2:0': { providerOptions: { aws: { embedding: 'titan-text' } } },
-    'amazon.titan-embed-g1-text-02': { providerOptions: { aws: { embedding: 'titan-text' } } },
+    'amazon.titan-embed-g1-text-02': { embedding: { dimensions: 1536 }, providerOptions: { aws: { embedding: 'titan-text' } } },
     'amazon.titan-embed-image-v1': { capabilities: { add: ['imageEmbedding', 'crossModalEmbedding'] }, providerOptions: { aws: { embedding: 'titan-multimodal' } } },
-    'amazon.nova-2-multimodal-embeddings-v1:0': { capabilities: { add: ['imageEmbedding', 'crossModalEmbedding'] }, providerOptions: { aws: { embedding: 'nova-multimodal' } } },
+    'amazon.nova-2-multimodal-embeddings-v1:0': { embedding: { dimensions: 3072 }, capabilities: { add: ['imageEmbedding', 'crossModalEmbedding'] }, providerOptions: { aws: { embedding: 'nova-multimodal' } } },
+    'twelvelabs.marengo-embed-2-7-v1:0': { embedding: { dimensions: 1024 } },
     'cohere.embed-english-v3': { capabilities: { add: ['imageEmbedding', 'crossModalEmbedding'] }, providerOptions: { aws: { embedding: 'cohere' } } },
     'cohere.embed-multilingual-v3': { capabilities: { add: ['imageEmbedding', 'crossModalEmbedding'] }, providerOptions: { aws: { embedding: 'cohere' } } },
     'cohere.embed-v4:0': { capabilities: { add: ['imageEmbedding', 'crossModalEmbedding'] }, providerOptions: { aws: { embedding: 'cohere' } } },
