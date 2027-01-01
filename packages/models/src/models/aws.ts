@@ -2476,6 +2476,32 @@ export const awsModels: ModelInfo[] = [{
     ]
   }
 }, {
+  id: 'moonshotai.kimi-k3.2-flash',
+  provider: 'aws',
+  name: 'Kimi K3.2 Flash',
+  contextWindow: 1000000,
+  tier: 'efficient',
+  capabilities: new Set(['chat', 'tools', 'streaming', 'structured', 'json', 'vision', 'zdr']),
+  supportedParameters: new Set(['maxTokens', 'stop', 'tools', 'toolChoice', 'responseFormat', 'structuredOutput', 'serviceTier']),
+  pricing: {
+    text: {
+      input: 0.36,
+      output: 1.44
+    }
+  },
+  privacy: {
+    zdr: true,
+    zdrBy: "account"
+  },
+  metadata: {
+    providerName: "Moonshot AI",
+    inRegion: true,
+    inferenceIds: [
+      "us.moonshotai.kimi-k3.2-flash",
+      "global.moonshotai.kimi-k3.2-flash"
+    ]
+  }
+}, {
   id: 'nvidia.nemotron-nano-12b-v2',
   provider: 'aws',
   name: 'NVIDIA Nemotron Nano 12B v2 VL BF16',

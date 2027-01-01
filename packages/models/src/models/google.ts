@@ -1446,18 +1446,18 @@ export const googleModels: ModelInfo[] = [{
   supportedParameters: new Set(['maxTokens', 'stop', 'seed', 'responseFormat', 'structuredOutput', 'tools', 'toolChoice', 'toolsStrict', 'reason', 'serviceTier']),
   pricing: {
     text: {
-      input: 0.75,
-      output: 3.75,
-      cached: 0.075
+      input: 1.5,
+      output: 7.5,
+      cached: 0.15
     },
     image: {
-      input: 0.75
+      input: 1.5
     },
     audio: {
-      input: 0.75
+      input: 1.5
     },
     reasoning: {
-      output: 3.75
+      output: 7.5
     },
     tools: {
       web_search: 0.014
@@ -1667,18 +1667,18 @@ export const googleModels: ModelInfo[] = [{
   supportedParameters: new Set(['maxTokens', 'stop', 'seed', 'responseFormat', 'structuredOutput', 'tools', 'toolChoice', 'toolsStrict', 'reason', 'serviceTier']),
   pricing: {
     text: {
-      input: 0.75,
-      output: 3.75,
-      cached: 0.075
+      input: 1.5,
+      output: 7.5,
+      cached: 0.15
     },
     image: {
-      input: 0.75
+      input: 1.5
     },
     audio: {
-      input: 0.75
+      input: 1.5
     },
     reasoning: {
-      output: 3.75
+      output: 7.5
     },
     tools: {
       web_search: 0.014
@@ -1729,23 +1729,18 @@ export const googleModels: ModelInfo[] = [{
     googleMaps: true,
     computerUse: true,
     batch: true,
-    cacheStoragePerHour: 0.5,
-    scheduledPricing: {
-      from: "2027-01-01",
-      input: 1.5,
-      output: 7.5
-    },
+    cacheStoragePerHour: 1,
     batchPricing: {
-      input: 0.375,
-      output: 1.875
+      input: 0.75,
+      output: 3.75
     },
     flexPricing: {
-      input: 0.375,
-      output: 1.875
+      input: 0.75,
+      output: 3.75
     },
     priorityPricing: {
-      input: 1.35,
-      output: 6.75
+      input: 2.7,
+      output: 13.5
     },
     docs: "https://aistudio.google.com/docs/models/gemini-3.6-flash"
   }
@@ -1761,18 +1756,18 @@ export const googleModels: ModelInfo[] = [{
   supportedParameters: new Set(['maxTokens', 'stop', 'seed', 'responseFormat', 'structuredOutput', 'tools', 'toolChoice', 'toolsStrict', 'reason', 'serviceTier']),
   pricing: {
     text: {
-      input: 0.75,
-      output: 3.75,
-      cached: 0.075
+      input: 1.5,
+      output: 7.5,
+      cached: 0.15
     },
     image: {
-      input: 0.75
+      input: 1.5
     },
     audio: {
-      input: 0.75
+      input: 1.5
     },
     reasoning: {
-      output: 3.75
+      output: 7.5
     },
     tools: {
       web_search: 0.014
@@ -1838,18 +1833,18 @@ export const googleModels: ModelInfo[] = [{
   supportedParameters: new Set(['maxTokens', 'stop', 'seed', 'responseFormat', 'structuredOutput', 'tools', 'toolChoice', 'toolsStrict', 'reason', 'serviceTier']),
   pricing: {
     text: {
-      input: 0.75,
-      output: 3.75,
-      cached: 0.075
+      input: 1.5,
+      output: 7.5,
+      cached: 0.15
     },
     image: {
-      input: 0.75
+      input: 1.5
     },
     audio: {
-      input: 0.75
+      input: 1.5
     },
     reasoning: {
-      output: 3.75
+      output: 7.5
     },
     tools: {
       web_search: 0.014
@@ -1900,23 +1895,18 @@ export const googleModels: ModelInfo[] = [{
     googleMaps: true,
     computerUse: true,
     batch: true,
-    cacheStoragePerHour: 0.5,
-    scheduledPricing: {
-      from: "2027-01-01",
-      input: 1.5,
-      output: 7.5
-    },
+    cacheStoragePerHour: 1,
     batchPricing: {
-      input: 0.375,
-      output: 1.875
+      input: 0.75,
+      output: 3.75
     },
     flexPricing: {
-      input: 0.375,
-      output: 1.875
+      input: 0.75,
+      output: 3.75
     },
     priorityPricing: {
-      input: 1.35,
-      output: 6.75
+      input: 2.7,
+      output: 13.5
     },
     docs: "https://aistudio.google.com/docs/models/gemini-3.8-flash"
   }
@@ -1932,10 +1922,10 @@ export const googleModels: ModelInfo[] = [{
   supportedParameters: new Set(['speechInstructions']),
   pricing: {
     text: {
-      input: 0.5
+      input: 1
     },
     audio: {
-      output: 6
+      output: 12
     }
   },
   schema: {
@@ -1978,22 +1968,17 @@ export const googleModels: ModelInfo[] = [{
       maxTemperature: 2
     },
     batch: true,
-    scheduledPricing: {
-      from: "2027-01-01",
-      input: 1,
-      output: 12
-    },
     batchPricing: {
-      input: 0.25,
-      output: 0.00075
+      input: 0.5,
+      output: 0.0015
     },
     flexPricing: {
-      input: 0.25,
-      output: 0.00075
+      input: 0.5,
+      output: 0.0015
     },
     priorityPricing: {
-      input: 0.9,
-      output: 0.0027
+      input: 1.8,
+      output: 0.0054
     },
     docs: "https://aistudio.google.com/docs/models/gemini-3.8-flash-lite-tts"
   }
@@ -2009,10 +1994,10 @@ export const googleModels: ModelInfo[] = [{
   supportedParameters: new Set(['speechInstructions']),
   pricing: {
     text: {
-      input: 0.5
+      input: 1
     },
     audio: {
-      output: 9
+      output: 18
     }
   },
   schema: {
@@ -2055,22 +2040,17 @@ export const googleModels: ModelInfo[] = [{
       maxTemperature: 2
     },
     batch: true,
-    scheduledPricing: {
-      from: "2027-01-01",
-      input: 1,
-      output: 18
-    },
     batchPricing: {
-      input: 0.25,
-      output: 0.001125
+      input: 0.5,
+      output: 0.00225
     },
     flexPricing: {
-      input: 0.25,
-      output: 0.001125
+      input: 0.5,
+      output: 0.00225
     },
     priorityPricing: {
-      input: 0.9,
-      output: 0.00405
+      input: 1.8,
+      output: 0.0081
     },
     docs: "https://aistudio.google.com/docs/models/gemini-3.8-flash-tts"
   }
@@ -2813,18 +2793,18 @@ export const googleModels: ModelInfo[] = [{
   supportedParameters: new Set(['maxTokens', 'stop', 'seed', 'responseFormat', 'structuredOutput', 'tools', 'toolChoice', 'toolsStrict', 'reason', 'serviceTier']),
   pricing: {
     text: {
-      input: 0.75,
-      output: 3.75,
-      cached: 0.075
+      input: 1.5,
+      output: 7.5,
+      cached: 0.15
     },
     image: {
-      input: 0.75
+      input: 1.5
     },
     audio: {
-      input: 0.75
+      input: 1.5
     },
     reasoning: {
-      output: 3.75
+      output: 7.5
     },
     tools: {
       web_search: 0.014
@@ -3305,18 +3285,18 @@ export const googleModels: ModelInfo[] = [{
   supportedParameters: new Set(['maxTokens', 'stop', 'seed', 'responseFormat', 'structuredOutput', 'tools', 'toolChoice', 'toolsStrict', 'reason', 'temperature', 'topP', 'serviceTier']),
   pricing: {
     text: {
-      input: 1,
-      output: 5,
-      cached: 0.1
+      input: 2,
+      output: 10,
+      cached: 0.2
     },
     image: {
-      input: 1
+      input: 2
     },
     audio: {
-      input: 1
+      input: 2
     },
     reasoning: {
-      output: 5
+      output: 10
     },
     tools: {
       web_search: 0.014
@@ -3367,15 +3347,10 @@ export const googleModels: ModelInfo[] = [{
     googleMaps: true,
     computerUse: true,
     batch: true,
-    cacheStoragePerHour: 0.5,
-    scheduledPricing: {
-      from: "2027-01-01",
-      input: 2,
-      output: 10
-    },
+    cacheStoragePerHour: 1,
     batchPricing: {
-      input: 0.5,
-      output: 2.5
+      input: 1,
+      output: 5
     },
     docs: "https://aistudio.google.com/docs/models/gemini-robotics-er-2-preview"
   }

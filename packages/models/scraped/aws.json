@@ -2867,6 +2867,46 @@
  },
  {
   "provider": "aws",
+  "id": "moonshotai.kimi-k3.2-flash",
+  "name": "Kimi K3.2 Flash",
+  "capabilities": [
+   "chat",
+   "tools",
+   "streaming",
+   "structured",
+   "json",
+   "vision"
+  ],
+  "tier": "efficient",
+  "contextWindow": 1000000,
+  "pricing": {
+   "text": {
+    "input": 0.36,
+    "output": 1.44
+   }
+  },
+  "metadata": {
+   "providerName": "Moonshot AI",
+   "inRegion": true,
+   "inferenceIds": [
+    "us.moonshotai.kimi-k3.2-flash",
+    "global.moonshotai.kimi-k3.2-flash"
+   ]
+  },
+  "supportedParameters": [
+   "maxTokens",
+   "temperature",
+   "topP",
+   "stop",
+   "tools",
+   "toolChoice",
+   "responseFormat",
+   "structuredOutput",
+   "serviceTier"
+  ]
+ },
+ {
+  "provider": "aws",
   "id": "nvidia.nemotron-nano-12b-v2",
   "name": "NVIDIA Nemotron Nano 12B v2 VL BF16",
   "capabilities": [
